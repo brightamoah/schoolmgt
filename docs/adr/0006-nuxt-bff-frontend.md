@@ -12,7 +12,7 @@ and domain services must not be publicly exposed.
 
 - Build four **Nuxt 4** applications on Cloudflare Workers: `portal`, `admin`, `parent`, `student`.
 - Each app includes a **BFF** (Nitro server routes) that:
-  - owns the opaque session cookie and OIDC callback;
+  - owns the encrypted host-only session cookie and login/logout endpoints;
   - aggregates 2–3 services for a screen;
   - shapes DTOs for the UI;
   - never contains business invariants or SQL.
@@ -34,12 +34,12 @@ preview environments, synthetic checks.
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| SPA + public API | Tokens in browser; CORS; slower first paint; harder session security. |
-| One app with role-based UI | Couples audiences; larger bundles; weaker UX; bigger blast radius. |
-| Next.js | Viable, but team is Vue/Nuxt and existing repo is Nuxt. |
-| Server-rendered monolith | Contradicts service boundaries; mixes UI and domain. |
+| Option                     | Why rejected                                                          |
+| -------------------------- | --------------------------------------------------------------------- |
+| SPA + public API           | Tokens in browser; CORS; slower first paint; harder session security. |
+| One app with role-based UI | Couples audiences; larger bundles; weaker UX; bigger blast radius.    |
+| Next.js                    | Viable, but team is Vue/Nuxt and existing repo is Nuxt.               |
+| Server-rendered monolith   | Contradicts service boundaries; mixes UI and domain.                  |
 
 ## References
 

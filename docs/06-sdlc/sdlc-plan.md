@@ -47,32 +47,33 @@ gantt
                                        :milestone, g7, 2028-07-03, 0d
 ```
 
-| Phase | Duration | Primary outcome |
-|---|---|---|
-| 0 Discovery & feasibility | 4 weeks | Validated problem, scope, business case, risks |
-| 1 Architecture & planning | 6 weeks | Signed-off architecture, data model, plan, threat model |
-| 2 Foundation | 10 weeks | Walking skeleton: CI/CD, auth, tenancy, one vertical slice, observability |
-| 3 Core MVP | 18 weeks | Admissions → enrolment → attendance → assessment → billing/payments |
-| 4 Expansion | 16 weeks | Scheduling, HR/payroll, LMS, library, transport, hostel, reporting, integrations |
-| 5 Hardening & compliance | 8 weeks | Pen test, load, DR, accessibility, SOC 2 readiness |
-| 6 Pilot & UAT | 8 weeks | 3–5 pilot institutions live, migration rehearsed, hypercare |
-| 7 GA & operate | 8 weeks + ongoing | Wave rollout, SLOs, cost optimisation, roadmap |
+| Phase                     | Duration          | Primary outcome                                                                  |
+| ------------------------- | ----------------- | -------------------------------------------------------------------------------- |
+| 0 Discovery & feasibility | 4 weeks           | Validated problem, scope, business case, risks                                   |
+| 1 Architecture & planning | 6 weeks           | Signed-off architecture, data model, plan, threat model                          |
+| 2 Foundation              | 10 weeks          | Walking skeleton: CI/CD, auth, tenancy, one vertical slice, observability        |
+| 3 Core MVP                | 18 weeks          | Admissions → enrolment → attendance → assessment → billing/payments              |
+| 4 Expansion               | 16 weeks          | Scheduling, HR/payroll, LMS, library, transport, hostel, reporting, integrations |
+| 5 Hardening & compliance  | 8 weeks           | Pen test, load, DR, accessibility, SOC 2 readiness                               |
+| 6 Pilot & UAT             | 8 weeks           | 3–5 pilot institutions live, migration rehearsed, hypercare                      |
+| 7 GA & operate            | 8 weeks + ongoing | Wave rollout, SLOs, cost optimisation, roadmap                                   |
 
 ## 3. Phase 0 — Discovery & feasibility
 
 **Goal:** Decide whether and how to build, with evidence.
 
-| Workstream | Deliverables |
-|---|---|
-| Stakeholder discovery | Interviews with 10–15 institutions across levels; process maps; pain points |
-| Market & competition | Segment analysis, build/buy/partner, differentiation |
-| Regulatory scan | Data protection, child data, financial records, education reporting per market |
-| Domain model draft | Institution types, academic structures, finance flows, roles |
-| Technical spikes | Cloudflare Workers limits, Hyperdrive + RLS, Drizzle migrations, DO rate limiting, R2 upload |
-| Business case | TAM/SAM/SOM, pricing hypothesis, cost model, 3-year forecast |
-| Risk register | Top 15 risks with owners and mitigations |
+| Workstream            | Deliverables                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| Stakeholder discovery | Interviews with 10–15 institutions across levels; process maps; pain points                  |
+| Market & competition  | Segment analysis, build/buy/partner, differentiation                                         |
+| Regulatory scan       | Data protection, child data, financial records, education reporting per market               |
+| Domain model draft    | Institution types, academic structures, finance flows, roles                                 |
+| Technical spikes      | Cloudflare Workers limits, Hyperdrive + RLS, Drizzle migrations, DO rate limiting, R2 upload |
+| Business case         | TAM/SAM/SOM, pricing hypothesis, cost model, 3-year forecast                                 |
+| Risk register         | Top 15 risks with owners and mitigations                                                     |
 
 **Gate G0 — Feasibility approved**
+
 - [ ] Problem validated with ≥ 10 institutions.
 - [ ] Target segments and launch market chosen.
 - [ ] Regulatory constraints understood; DPIA screening done.
@@ -84,17 +85,18 @@ gantt
 
 **Goal:** A buildable, secure, operable design.
 
-| Workstream | Deliverables |
-|---|---|
-| Architecture | This documentation set, C4 views, service catalog, ADRs |
-| Data | ERDs, conventions, core DDL, retention, residency |
-| Security | Threat model, identity model, compliance matrix, IR plan |
-| Delivery | Roadmap, RACI, estimates, environments, CI/CD design |
-| Product | Requirements, acceptance criteria, prioritised backlog, designs |
-| Operations | SLOs, observability, backup/DR, runbooks skeleton |
-| Vendor | Postgres, IdP, PSP, email/SMS decisions; DPAs |
+| Workstream   | Deliverables                                                    |
+| ------------ | --------------------------------------------------------------- |
+| Architecture | This documentation set, C4 views, service catalog, ADRs         |
+| Data         | ERDs, conventions, core DDL, retention, residency               |
+| Security     | Threat model, identity model, compliance matrix, IR plan        |
+| Delivery     | Roadmap, RACI, estimates, environments, CI/CD design            |
+| Product      | Requirements, acceptance criteria, prioritised backlog, designs |
+| Operations   | SLOs, observability, backup/DR, runbooks skeleton               |
+| Vendor       | Postgres, IdP, PSP, email/SMS decisions; DPAs                   |
 
 **Gate G1 — Architecture baseline**
+
 - [ ] Architecture, data and security docs reviewed and accepted.
 - [ ] ADRs for irreversible decisions accepted.
 - [ ] Threat model covers top 10 risks.
@@ -107,20 +109,21 @@ gantt
 
 **Goal:** A production-shaped skeleton that can carry features safely.
 
-| Workstream | Deliverables |
-|---|---|
-| Monorepo | pnpm + Turborepo, packages, service template, generators |
-| CI/CD | Lint, typecheck, unit, SAST, SCA, build, preview, deploy, rollback |
-| Infrastructure | Cloudflare account, DNS, WAF, R2, Queues, Hyperdrive, Terraform |
-| Identity | OIDC IdP, sessions, MFA, SCIM skeleton, authorization PDP |
-| Tenancy | Tenant provisioning Workflow, cells, RLS, cross-tenant tests |
-| Data | Postgres, Drizzle migrations, outbox/inbox, audit |
-| Observability | OTel, Tail Workers, Logpush, dashboards, alerts, SLOs |
-| Vertical slice | Login → tenant → institution → create user → audit → dashboard |
-| Frontend | Design system, auth BFF, layout, i18n, a11y baseline |
-| Docs | Runbooks, on-call, incident process, service README template |
+| Workstream     | Deliverables                                                                                               |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| Monorepo       | pnpm + Turborepo, packages, service template, generators                                                   |
+| CI/CD          | Lint, typecheck, unit, SAST, SCA, build, preview, deploy, rollback                                         |
+| Infrastructure | Cloudflare account, DNS, WAF, R2, Queues, Hyperdrive, Terraform                                            |
+| Identity       | Self-hosted credentials + `nuxt-auth-utils`, optional SSO, sessions, MFA, SCIM skeleton, authorization PDP |
+| Tenancy        | Tenant provisioning Workflow, cells, RLS, cross-tenant tests                                               |
+| Data           | Postgres, Drizzle migrations, outbox/inbox, audit                                                          |
+| Observability  | OTel, Tail Workers, Logpush, dashboards, alerts, SLOs                                                      |
+| Vertical slice | Login → tenant → institution → create user → audit → dashboard                                             |
+| Frontend       | Design system, auth BFF, layout, i18n, a11y baseline                                                       |
+| Docs           | Runbooks, on-call, incident process, service README template                                               |
 
 **Gate G2 — Walking skeleton**
+
 - [ ] One command boots local stack; preview environment per PR.
 - [ ] Deploy to staging is automated, < 15 min, rollback < 5 min.
 - [ ] Tenant provisioning works end-to-end and is idempotent.
@@ -134,19 +137,20 @@ gantt
 
 **Goal:** Run a real institution's core term without spreadsheets.
 
-| Increment | Scope | Key services |
-|---|---|---|
-| 3.1 Academic setup | Institutions, years, terms, levels, programmes, courses, sections | academic, tenant |
-| 3.2 Admissions | Intakes, forms, applications, documents, review, offers, conversion | admissions, document, notification |
-| 3.3 Student & enrolment | Learners, guardians, relationships, enrolment, capacity | student, billing (fee assignment) |
-| 3.4 Attendance | Daily/period registers, offline PWA, corrections, alerts | attendance, scheduling (basic) |
-| 3.5 Assessment | Schemes, assessments, marks, moderation, report cards | assessment, document |
-| 3.6 Billing & payments | Fee schedules, invoices, PSP, webhooks, reconciliation, ledger | billing, payments, ledger |
-| 3.7 Portals | Admin, parent, student, teacher surfaces | apps |
-| 3.8 Reporting | Core dashboards and exports | reporting |
-| 3.9 Integrations | Email/SMS, webhooks, CSV import/export | notification, integration |
+| Increment               | Scope                                                               | Key services                       |
+| ----------------------- | ------------------------------------------------------------------- | ---------------------------------- |
+| 3.1 Academic setup      | Institutions, years, terms, levels, programmes, courses, sections   | academic, tenant                   |
+| 3.2 Admissions          | Intakes, forms, applications, documents, review, offers, conversion | admissions, document, notification |
+| 3.3 Student & enrolment | Learners, guardians, relationships, enrolment, capacity             | student, billing (fee assignment)  |
+| 3.4 Attendance          | Daily/period registers, offline PWA, corrections, alerts            | attendance, scheduling (basic)     |
+| 3.5 Assessment          | Schemes, assessments, marks, moderation, report cards               | assessment, document               |
+| 3.6 Billing & payments  | Fee schedules, invoices, PSP, webhooks, reconciliation, ledger      | billing, payments, ledger          |
+| 3.7 Portals             | Admin, parent, student, teacher surfaces                            | apps                               |
+| 3.8 Reporting           | Core dashboards and exports                                         | reporting                          |
+| 3.9 Integrations        | Email/SMS, webhooks, CSV import/export                              | notification, integration          |
 
 **Gate G3 — MVP pilot-ready**
+
 - [ ] End-to-end: apply → offer → enrol → invoice → pay → attend → assess → report card.
 - [ ] Payment reconciliation ≥ 99.5% in test; no double capture.
 - [ ] Offline attendance sync exactly-once.
@@ -160,22 +164,23 @@ gantt
 
 **Goal:** Cover the operational breadth a school group needs.
 
-| Increment | Scope |
-|---|---|
-| 4.1 Scheduling | Periods, timetable generation, rooms, exams, substitutions |
-| 4.2 HR & payroll | Staff, contracts, leave, payroll runs, statutory exports |
-| 4.3 Ledger & procurement | Budgets, POs, vendor bills, assets, statements |
-| 4.4 LMS | Modules, resources, assignments, submissions, quizzes, Stream |
-| 4.5 Library | Catalogue, loans, reservations, fines |
-| 4.6 Transport | Routes, vehicles, drivers, trips, guardian visibility |
-| 4.7 Hostel | Rooms, beds, allocations, roll-call, exeat |
-| 4.8 Health & wellbeing | Visits, medication, immunisation, consent |
-| 4.9 Communication | Announcements, conversations, moderation, preferences |
-| 4.10 Engagement | Behaviour, clubs, alumni, fundraising |
-| 4.11 Integrations | Google/Microsoft, Moodle, accounting, EMIS, devices |
-| 4.12 Analytics | Cross-institution dashboards, scheduled reports |
+| Increment                | Scope                                                         |
+| ------------------------ | ------------------------------------------------------------- |
+| 4.1 Scheduling           | Periods, timetable generation, rooms, exams, substitutions    |
+| 4.2 HR & payroll         | Staff, contracts, leave, payroll runs, statutory exports      |
+| 4.3 Ledger & procurement | Budgets, POs, vendor bills, assets, statements                |
+| 4.4 LMS                  | Modules, resources, assignments, submissions, quizzes, Stream |
+| 4.5 Library              | Catalogue, loans, reservations, fines                         |
+| 4.6 Transport            | Routes, vehicles, drivers, trips, guardian visibility         |
+| 4.7 Hostel               | Rooms, beds, allocations, roll-call, exeat                    |
+| 4.8 Health & wellbeing   | Visits, medication, immunisation, consent                     |
+| 4.9 Communication        | Announcements, conversations, moderation, preferences         |
+| 4.10 Engagement          | Behaviour, clubs, alumni, fundraising                         |
+| 4.11 Integrations        | Google/Microsoft, Moodle, accounting, EMIS, devices           |
+| 4.12 Analytics           | Cross-institution dashboards, scheduled reports               |
 
 **Gate G4 — Feature complete**
+
 - [ ] All GA capabilities meet their requirements and acceptance tests.
 - [ ] Every service has SLO, runbook, capacity card.
 - [ ] Data migration tooling supports the pilot institutions.
@@ -187,18 +192,19 @@ gantt
 
 **Goal:** Prove the platform survives reality and audits.
 
-| Workstream | Activities |
-|---|---|
-| Performance | Load test 50k concurrent, 10k RPS; soak 24 h; DB saturation; queue lag |
-| Resilience | Chaos: DB failover, queue outage, DO hot key, region failover; game days |
-| Security | External pen test, DAST, API fuzz, threat-model update, remediation |
-| Privacy | DPIA, ROPA, DSAR rehearsal, retention jobs, subprocessor review |
-| Accessibility | Manual audit (WCAG 2.2 AA), screen reader, keyboard, low vision |
-| Compliance | SOC 2 Type I evidence, policies, vendor DPAs, training |
-| Data | Restore drills, reconciliation, migration rehearsal, cutover runbook |
-| Operations | On-call rotation, incident drills, status page, support playbooks |
+| Workstream    | Activities                                                               |
+| ------------- | ------------------------------------------------------------------------ |
+| Performance   | Load test 50k concurrent, 10k RPS; soak 24 h; DB saturation; queue lag   |
+| Resilience    | Chaos: DB failover, queue outage, DO hot key, region failover; game days |
+| Security      | External pen test, DAST, API fuzz, threat-model update, remediation      |
+| Privacy       | DPIA, ROPA, DSAR rehearsal, retention jobs, subprocessor review          |
+| Accessibility | Manual audit (WCAG 2.2 AA), screen reader, keyboard, low vision          |
+| Compliance    | SOC 2 Type I evidence, policies, vendor DPAs, training                   |
+| Data          | Restore drills, reconciliation, migration rehearsal, cutover runbook     |
+| Operations    | On-call rotation, incident drills, status page, support playbooks        |
 
 **Gate G5 — Production readiness**
+
 - [ ] Load/soak targets met with headroom.
 - [ ] DR restore tested: RTO/RPO met; data reconciled.
 - [ ] Pen test critical/high fixed; medium risk-accepted with dates.
@@ -209,21 +215,23 @@ gantt
 - [ ] Rollback and incident communication tested.
 
 <a id="phase-6-pilot-uat"></a>
+
 ## 9. Phase 6 — Pilot & UAT
 
 **Goal:** Real institutions, real data, real term; controlled blast radius.
 
-| Workstream | Activities |
-|---|---|
-| Pilot cohort | 3–5 institutions across levels; signed agreements; named champions |
-| Migration | Extract, profile, map, clean, dry run, reconcile, cutover, rollback |
-| UAT | Scripted journeys per persona; defect triage; sign-off |
-| Training | Role-based training, quick guides, in-app help, office hours |
-| Hypercare | Daily stand-up, dedicated support, on-call, fast fixes |
-| Feedback | Usage analytics, NPS/CSAT, weekly review, backlog re-prioritisation |
-| Readiness | Wave 1 onboarding checklist, data protection review, billing setup |
+| Workstream   | Activities                                                          |
+| ------------ | ------------------------------------------------------------------- |
+| Pilot cohort | 3–5 institutions across levels; signed agreements; named champions  |
+| Migration    | Extract, profile, map, clean, dry run, reconcile, cutover, rollback |
+| UAT          | Scripted journeys per persona; defect triage; sign-off              |
+| Training     | Role-based training, quick guides, in-app help, office hours        |
+| Hypercare    | Daily stand-up, dedicated support, on-call, fast fixes              |
+| Feedback     | Usage analytics, NPS/CSAT, weekly review, backlog re-prioritisation |
+| Readiness    | Wave 1 onboarding checklist, data protection review, billing setup  |
 
 **Gate G6 — Pilot exit**
+
 - [ ] Pilot institutions complete a full cycle (admissions → results/billing).
 - [ ] Critical defects = 0; high defects have fixes or accepted workarounds.
 - [ ] Data reconciled; no unexplained financial balances.
@@ -236,17 +244,18 @@ gantt
 
 **Goal:** Scale adoption without scaling risk.
 
-| Workstream | Activities |
-|---|---|
-| Rollout | Waves by segment/region; capacity gates; rollback plan |
-| Reliability | SLO reviews, error budgets, capacity planning, cost per learner |
-| Security | Continuous scanning, annual pen test, bug bounty, access reviews |
-| Product | Roadmap: marketplace, AI copilots, advanced analytics, deeper integrations |
-| Customer | Onboarding playbooks, certification, community, support tiers |
-| Compliance | SOC 2 Type II, ISO 27001, regional expansions, DPIA updates |
-| Platform | Service consolidation/splitting based on evidence; debt reduction |
+| Workstream  | Activities                                                                 |
+| ----------- | -------------------------------------------------------------------------- |
+| Rollout     | Waves by segment/region; capacity gates; rollback plan                     |
+| Reliability | SLO reviews, error budgets, capacity planning, cost per learner            |
+| Security    | Continuous scanning, annual pen test, bug bounty, access reviews           |
+| Product     | Roadmap: marketplace, AI copilots, advanced analytics, deeper integrations |
+| Customer    | Onboarding playbooks, certification, community, support tiers              |
+| Compliance  | SOC 2 Type II, ISO 27001, regional expansions, DPIA updates                |
+| Platform    | Service consolidation/splitting based on evidence; debt reduction          |
 
 **Gate G7 — GA**
+
 - [ ] Wave 1 live with SLOs met for 30 days.
 - [ ] Support and onboarding scaled; runbooks current.
 - [ ] Unit economics within plan; cost per learner tracked.
@@ -256,42 +265,42 @@ gantt
 
 ## 11. RACI
 
-| Activity | Sponsor | Product | Architecture | Eng Lead | QA | Security | SRE | Compliance | CS |
-|---|---|---|---|---|---|---|---|---|---|
-| Business case | A | R | C | C | I | C | C | C | C |
-| Requirements | I | A/R | C | C | C | C | I | C | C |
-| Architecture/ADRs | I | C | A/R | C | I | C | C | I | I |
-| Threat model | I | I | C | C | C | A/R | C | C | I |
-| Delivery plan | A | R | C | R | C | C | C | I | C |
-| Implementation | I | C | C | A/R | C | C | C | I | I |
-| Testing | I | C | I | C | A/R | C | C | I | I |
-| Security review | I | I | C | C | C | A/R | C | C | I |
-| Deployment | I | I | C | R | C | C | A/R | I | I |
-| Data migration | I | C | C | R | C | C | C | C | A |
-| UAT | I | A | I | C | R | I | I | I | R |
-| Go-live | A | R | C | R | C | C | R | C | R |
-| Incident | I | I | C | R | I | C | A/R | C | C |
-| Compliance audit | A | I | C | C | I | C | C | A/R | I |
+| Activity          | Sponsor | Product | Architecture | Eng Lead | QA  | Security | SRE | Compliance | CS  |
+| ----------------- | ------- | ------- | ------------ | -------- | --- | -------- | --- | ---------- | --- |
+| Business case     | A       | R       | C            | C        | I   | C        | C   | C          | C   |
+| Requirements      | I       | A/R     | C            | C        | C   | C        | I   | C          | C   |
+| Architecture/ADRs | I       | C       | A/R          | C        | I   | C        | C   | I          | I   |
+| Threat model      | I       | I       | C            | C        | C   | A/R      | C   | C          | I   |
+| Delivery plan     | A       | R       | C            | R        | C   | C        | C   | I          | C   |
+| Implementation    | I       | C       | C            | A/R      | C   | C        | C   | I          | I   |
+| Testing           | I       | C       | I            | C        | A/R | C        | C   | I          | I   |
+| Security review   | I       | I       | C            | C        | C   | A/R      | C   | C          | I   |
+| Deployment        | I       | I       | C            | R        | C   | C        | A/R | I          | I   |
+| Data migration    | I       | C       | C            | R        | C   | C        | C   | C          | A   |
+| UAT               | I       | A       | I            | C        | R   | I        | I   | I          | R   |
+| Go-live           | A       | R       | C            | R        | C   | C        | R   | C          | R   |
+| Incident          | I       | I       | C            | R        | I   | C        | A/R | C          | C   |
+| Compliance audit  | A       | I       | C            | C        | I   | C        | C   | A/R        | I   |
 
 `R` responsible, `A` accountable, `C` consulted, `I` informed.
 
 ## 12. Team composition (baseline)
 
-| Role | FTE | Notes |
-|---|---|---|
-| Product manager | 2 | Core + platform |
-| Product designer | 1.5 | Design system + research |
-| Business analyst | 1 | Requirements, UAT, migration mapping |
-| Architect / tech lead | 2 | Backend + platform |
-| Full-stack engineers | 8 | TypeScript/Nuxt/Nitro |
-| Data engineer | 1 | Schema, migrations, reporting |
-| Platform/SRE | 2 | Cloudflare, CI/CD, observability, DR |
-| QA engineer | 2 | Automation + manual UAT |
-| Security engineer | 1 | AppSec, cloud, compliance support |
-| Compliance/DPO | 0.5 | Privacy, audits, contracts |
-| Customer success / training | 2 | Pilots, onboarding, support |
-| Technical writer | 0.5 | Docs, help, API portal |
-| **Total** | **~21** | Plus fractional legal/finance |
+| Role                        | FTE     | Notes                                |
+| --------------------------- | ------- | ------------------------------------ |
+| Product manager             | 2       | Core + platform                      |
+| Product designer            | 1.5     | Design system + research             |
+| Business analyst            | 1       | Requirements, UAT, migration mapping |
+| Architect / tech lead       | 2       | Backend + platform                   |
+| Full-stack engineers        | 8       | TypeScript/Nuxt/Nitro                |
+| Data engineer               | 1       | Schema, migrations, reporting        |
+| Platform/SRE                | 2       | Cloudflare, CI/CD, observability, DR |
+| QA engineer                 | 2       | Automation + manual UAT              |
+| Security engineer           | 1       | AppSec, cloud, compliance support    |
+| Compliance/DPO              | 0.5     | Privacy, audits, contracts           |
+| Customer success / training | 2       | Pilots, onboarding, support          |
+| Technical writer            | 0.5     | Docs, help, API portal               |
+| **Total**                   | **~21** | Plus fractional legal/finance        |
 
 ## 13. Ways of working
 
@@ -346,15 +355,15 @@ gantt
 
 ## 14. Quality gates by phase
 
-| Gate | Security | Data | Quality | Ops | Compliance |
-|---|---|---|---|---|---|
-| G1 | Threat model | ERD + conventions | Test strategy | SLO draft | DPIA screening |
-| G2 | Auth review | RLS + migrations | CI + unit/integration | Dashboards/alerts | Data map |
-| G3 | Pen-test scope | Reconciliation | E2E + a11y | Runbooks | DPIA core |
-| G4 | No critical/high | Migration tooling | Contract + load | Capacity cards | Vendor DPAs |
-| G5 | Pen test passed | Restore tested | Soak + chaos | DR drill | SOC 2 readiness |
-| G6 | Incident drill | Migration reconciled | UAT sign-off | Hypercare | DSAR rehearsal |
-| G7 | Continuous | Retention jobs | SLO 30 days | Cost review | Type II plan |
+| Gate | Security         | Data                 | Quality               | Ops               | Compliance      |
+| ---- | ---------------- | -------------------- | --------------------- | ----------------- | --------------- |
+| G1   | Threat model     | ERD + conventions    | Test strategy         | SLO draft         | DPIA screening  |
+| G2   | Auth review      | RLS + migrations     | CI + unit/integration | Dashboards/alerts | Data map        |
+| G3   | Pen-test scope   | Reconciliation       | E2E + a11y            | Runbooks          | DPIA core       |
+| G4   | No critical/high | Migration tooling    | Contract + load       | Capacity cards    | Vendor DPAs     |
+| G5   | Pen test passed  | Restore tested       | Soak + chaos          | DR drill          | SOC 2 readiness |
+| G6   | Incident drill   | Migration reconciled | UAT sign-off          | Hypercare         | DSAR rehearsal  |
+| G7   | Continuous       | Retention jobs       | SLO 30 days           | Cost review       | Type II plan    |
 
 ## 15. Data migration strategy
 

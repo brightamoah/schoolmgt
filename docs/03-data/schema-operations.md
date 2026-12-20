@@ -6,6 +6,9 @@
 > communication and engagement. All tables carry `tenant_id` and RLS. Cross-context references are
 > opaque UUIDs (no cross-schema FKs).
 >
+> The implementation uses PostgreSQL enums for status/type/state columns; `text` + `CHECK` below is
+> illustrative only. See [AGENTS.md](../../AGENTS.md).
+>
 > For brevity, the standard audit/concurrency columns (`created_at`, `updated_at`, `created_by`,
 > `updated_by`, `version`) are shown only where behaviour matters. Every mutable table must include
 > them per [Database conventions](database-conventions.md); append-only tables omit `updated_*` and
@@ -915,15 +918,15 @@ begin
 end $$;
 ```
 
-| Data | Control |
-|---|---|
-| Health notes, incident narratives | Encrypted at rest; restricted roles; read audited |
-| Attendance corrections | Additive; original preserved; audit |
-| Library loans/fines | One active loan per copy; fines link to billing |
-| Transport GPS | Short retention (30 days) unless incident hold |
-| Hostel roll-call | Missing learners alert immediately; immutable after lock |
-| Inventory | No negative stock; movements immutable |
-| LMS submissions | Versioned; one active per attempt; timestamped server-side |
-| Messages | Moderation + retention; attachments scanned |
-| Donations | Reconcile to ledger; donor anonymity honored |
-| Safeguarding | Separate access path; no broad export/search |
+| Data                              | Control                                                    |
+| --------------------------------- | ---------------------------------------------------------- |
+| Health notes, incident narratives | Encrypted at rest; restricted roles; read audited          |
+| Attendance corrections            | Additive; original preserved; audit                        |
+| Library loans/fines               | One active loan per copy; fines link to billing            |
+| Transport GPS                     | Short retention (30 days) unless incident hold             |
+| Hostel roll-call                  | Missing learners alert immediately; immutable after lock   |
+| Inventory                         | No negative stock; movements immutable                     |
+| LMS submissions                   | Versioned; one active per attempt; timestamped server-side |
+| Messages                          | Moderation + retention; attachments scanned                |
+| Donations                         | Reconcile to ledger; donor anonymity honored               |
+| Safeguarding                      | Separate access path; no broad export/search               |

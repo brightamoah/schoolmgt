@@ -7,12 +7,12 @@
 
 ## 1. Applications
 
-| App | Audience | Rendering | Key surfaces |
-|---|---|---|---|
-| `apps/portal` | Public, prospective families, staff entry | SSR + cache + islands | Programme discovery, application start, login, help |
-| `apps/admin` | Institution administrators, registrars, finance, HR | SSR (private) | Configuration, admissions, enrolment, billing, reports, settings |
-| `apps/parent` | Guardians | SSR + PWA | Children, attendance, results, invoices, payments, messages, consent |
-| `apps/student` | Learners (age-appropriate) | SSR + PWA | Timetable, assignments, resources, results, messages |
+| App            | Audience                                            | Rendering             | Key surfaces                                                         |
+| -------------- | --------------------------------------------------- | --------------------- | -------------------------------------------------------------------- |
+| `apps/portal`  | Public, prospective families, staff entry           | SSR + cache + islands | Programme discovery, application start, login, help                  |
+| `apps/admin`   | Institution administrators, registrars, finance, HR | SSR (private)         | Configuration, admissions, enrolment, billing, reports, settings     |
+| `apps/parent`  | Guardians                                           | SSR + PWA             | Children, attendance, results, invoices, payments, messages, consent |
+| `apps/student` | Learners (age-appropriate)                          | SSR + PWA             | Timetable, assignments, resources, results, messages                 |
 
 Shared: `packages/ui` (design system), `packages/contracts` (Zod DTOs), `packages/platform`
 (telemetry, error types).
@@ -42,71 +42,79 @@ flowchart LR
 sequenceDiagram
   participant U as Browser
   participant A as Nuxt BFF
-  participant IDP as OIDC IdP
+  participant T as tenant-service
   participant I as identity-service
-  participant D as DO revocation
+  participant P as Postgres
 
-  U->>A: GET /login
-  A->>IDP: authorize (PKCE, state, nonce)
-  IDP->>U: login + MFA
-  IDP->>A: callback (code)
-  A->>IDP: exchange code (server-side)
-  A->>I: create session (user, tenant, assurance)
-  I-->>A: opaque session id
-  A-->>U: Set-Cookie HttpOnly Secure SameSite=Lax
+  U->>A: POST /api/auth/login (host = tenant domain)
+  A->>T: resolve host → tenant
+  A->>I: email + password + tenant_id
+  I->>P: user + active membership
+  I-->>A: session_id + expiry
+  A-->>U: encrypted host-only session cookie
   U->>A: request + cookie
-  A->>I: validate (KV cache / Postgres)
-  A->>D: check revocation version
+  A->>A: validate cookie + tenant match
+  Note over A: Optional enterprise SSO path uses SAML/OIDC instead of password.
 ```
 
 Rules:
 
-- **No access/refresh token in browser storage.** The browser only has an opaque session cookie.
-- Cookies: `HttpOnly`, `Secure`, `SameSite=Lax` (or `Strict` for admin), `__Host-` prefix where
-  possible, narrow `Path`, no `Domain` unless required by custom domains.
-- CSRF: double-submit token or origin check for state-changing requests; `SameSite` is not enough.
-- Session idle timeout 30 min (admin 15 min); absolute lifetime 12 h; rotation on privilege change.
-- Step-up MFA for money movement, role changes, transcript issuance, bulk export.
-- Logout revokes server-side; "log out all devices" revokes all sessions.
-- Tenant switch issues a new session context and audits the switch.
-- CSP with nonces/hashes; no inline scripts; `frame-ancestors 'none'`; Trusted Types where supported.
+- **No access/refresh token in browser storage.** The browser only has an encrypted session cookie.
+- Cookies: `HttpOnly`, `Secure` in production, `SameSite=Lax`, **host-only** (no `Domain`), narrow
+  `Path`. Separate tenant domains therefore have separate sessions.
+- CSRF: origin check for state-changing requests; double-submit token later.
+- Session idle timeout 30 min (admin 15 min) is planned; absolute lifetime 8 h.
+- Step-up MFA for money movement, role changes, transcript issuance, bulk export (planned).
+- Logout revokes the `identity.sessions` row and clears the cookie.
+- Tenant switch means visiting another host and authenticating there; it never reuses the cookie.
+- CSP with nonces/hashes; no inline scripts; `frame-ancestors 'none'`.
 
 ## 4. BFF responsibilities
 
-| Responsibility | In BFF | In domain service |
-|---|---|---|
-| Session cookie handling | ✅ | — |
-| OIDC callback | ✅ | — |
-| Response shaping for UI | ✅ | — |
-| Aggregating 2–3 services | ✅ (read-only) | — |
-| Business invariants | ❌ | ✅ |
-| Database access | ❌ | ✅ |
-| Authorization decision | Enforce | Decide/verify |
-| File upload signing | Request | ✅ |
-| Rate limiting | Edge + gateway | Per-tenant quotas |
+| Responsibility                 | In BFF         | In domain service |
+| ------------------------------ | -------------- | ----------------- |
+| Session cookie handling        | ✅             | —                 |
+| Login/logout/session endpoints | ✅             | —                 |
+| Response shaping for UI        | ✅             | —                 |
+| Aggregating 2–3 services       | ✅ (read-only) | —                 |
+| Business invariants            | ❌             | ✅                |
+| Database access                | ❌             | ✅                |
+| Authorization decision         | Enforce        | Decide/verify     |
+| File upload signing            | Request        | ✅                |
+| Rate limiting                  | Edge + gateway | Per-tenant quotas |
 
 BFF routes live in `apps/<app>/server/api/**`. They may call services only through typed clients
 generated from OpenAPI/contracts. They must not contain SQL or Drizzle.
 
 ## 5. Data fetching and state
 
-| Concern | Choice |
-|---|---|
-| Server data | `useAsyncData` / `useFetch` against BFF routes |
-| Mutations | `$fetch` with typed request/response, optimistic UI only where safe |
-| Client state | Pinia for UI/session-adjacent state only; no duplicated server truth |
-| Forms | Zod schema shared with server; validate on blur + submit; server is authoritative |
-| Realtime | SSE/WebSocket to a DO (messaging, live trip, presence) with reconnect/backoff |
-| Offline | IndexedDB queue for attendance/marks; service worker sync; conflict surfaced |
-| Pagination | Cursor-based; virtualized tables for large lists |
-| Errors | Problem Details → user-friendly message + recovery action + trace ID |
+| Concern      | Choice                                                                            |
+| ------------ | --------------------------------------------------------------------------------- |
+| Server data  | `useAsyncData` / `useFetch` against BFF routes                                    |
+| Mutations    | `$fetch` with typed request/response, optimistic UI only where safe               |
+| Client state | Pinia for UI/session-adjacent state only; no duplicated server truth              |
+| Forms        | Zod schema shared with server; validate on blur + submit; server is authoritative |
+| Realtime     | SSE/WebSocket to a DO (messaging, live trip, presence) with reconnect/backoff     |
+| Offline      | IndexedDB queue for attendance/marks; service worker sync; conflict surfaced      |
+| Pagination   | Cursor-based; virtualized tables for large lists                                  |
+| Errors       | Problem Details → user-friendly message + recovery action + trace ID              |
 
 **Server state rule:** after a mutation, update from the response or revalidate; never assume the
 write succeeded because the request returned 200 without a body. Show "processing" for async work.
 
-## 6. Rendering and performance
+### 5.1 Nuxt auto-imports (non-negotiable)
 
-| Technique | Use |
+- Nuxt auto-imports Vue APIs, components, composables and `app/utils` functions. Keep this enabled;
+  do not disable it to satisfy a local preference.
+- Explicit imports are allowed/required only for: server-only libraries, type-only imports, Node
+  built-ins, third-party modules with side effects, or a deliberate name collision.
+- `apps/portal/nuxt.config.ts` sets `imports.autoImport = true` explicitly as a guard. A composable
+  such as `useAppInfo()` is consumed without an import.
+- The standalone Nitro services are **not** Nuxt apps, so they import `defineEventHandler` from
+  `h3` explicitly. That is a runtime/type requirement, not a frontend convention.
+
+## 6. Rendering and performance| Technique | Use |
+
 |---|---|
 | SSR | Authenticated first paint, SEO for public pages |
 | Streaming | Large dashboards; shell first, data streams |
@@ -186,13 +194,13 @@ sequenceDiagram
 
 ## 11. Real-time and offline
 
-| Feature | Mechanism | Failure behaviour |
-|---|---|---|
-| Messaging | WebSocket to DO, fallback to polling | Queue messages; show "reconnecting" |
-| Live trip | DO state + SSE | Last known position + timestamp |
-| Attendance offline | IndexedDB + service worker | Sync on reconnect; conflict resolution |
-| Marks offline | IndexedDB draft | Explicit "not submitted" until synced |
-| Notifications | Web Push + in-app inbox | In-app always available |
+| Feature            | Mechanism                            | Failure behaviour                      |
+| ------------------ | ------------------------------------ | -------------------------------------- |
+| Messaging          | WebSocket to DO, fallback to polling | Queue messages; show "reconnecting"    |
+| Live trip          | DO state + SSE                       | Last known position + timestamp        |
+| Attendance offline | IndexedDB + service worker           | Sync on reconnect; conflict resolution |
+| Marks offline      | IndexedDB draft                      | Explicit "not submitted" until synced  |
+| Notifications      | Web Push + in-app inbox              | In-app always available                |
 
 Offline rules:
 
@@ -215,15 +223,15 @@ Offline rules:
 
 ## 13. Testing
 
-| Level | Tool | Scope |
-|---|---|---|
-| Unit | Vitest | composables, stores, formatters, guards |
-| Component | Vitest + Testing Library | UI behaviour, a11y roles |
-| Visual | Playwright screenshots | Design system regressions |
-| E2E | Playwright | Critical journeys per persona |
-| Accessibility | axe-core | Every page/component |
-| Performance | Lighthouse CI | Budgets on key routes |
-| Contract | Generated clients + mock server | BFF ↔ services |
+| Level         | Tool                            | Scope                                   |
+| ------------- | ------------------------------- | --------------------------------------- |
+| Unit          | Vitest                          | composables, stores, formatters, guards |
+| Component     | Vitest + Testing Library        | UI behaviour, a11y roles                |
+| Visual        | Playwright screenshots          | Design system regressions               |
+| E2E           | Playwright                      | Critical journeys per persona           |
+| Accessibility | axe-core                        | Every page/component                    |
+| Performance   | Lighthouse CI                   | Budgets on key routes                   |
+| Contract      | Generated clients + mock server | BFF ↔ services                          |
 
 Critical E2E journeys: login/MFA, apply, enrol, take attendance (online/offline), enter marks,
 publish results, pay invoice, download receipt, invite guardian, switch tenant, export report.

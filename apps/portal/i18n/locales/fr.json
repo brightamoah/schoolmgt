@@ -1,0 +1,202 @@
+{
+  "app": {
+    "name": "Athena",
+    "tagline": "La gestion scolaire, sans le bruit."
+  },
+  "common": {
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "fullName": "Nom complet",
+    "language": "Langue",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "backToSignIn": "Retour à la connexion",
+    "backToDashboard": "Retour au tableau de bord",
+    "loading": "Chargement…",
+    "saving": "Enregistrement…",
+    "sending": "Envoi…",
+    "verifying": "Vérification…",
+    "optional": "Facultatif",
+    "required": "Obligatoire",
+    "requestNewLink": "Demander un nouveau lien"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "changePassword": "Changer le mot de passe",
+    "mailSettings": "E-mail de l'établissement"
+  },
+  "home": {
+    "features": {
+      "security": {
+        "title": "Identité auto-hébergée",
+        "description": "Les comptes, sessions et réinitialisations restent sous votre contrôle."
+      },
+      "tenancy": {
+        "title": "Pensé pour les établissements",
+        "description": "Chaque école conserve ses personnes, son identité e-mail et ses frontières de données."
+      },
+      "locales": {
+        "title": "Prêt en trois langues",
+        "description": "Anglais, français et espagnol dans tout le portail."
+      }
+    },
+    "welcomeTenant": "Bienvenue à {tenant}",
+    "institutionPortal": "Portail de l'établissement",
+    "ctaTitle": "Prêt à commencer ?",
+    "ctaDescription": "Connectez-vous pour accéder aux dossiers académiques, aux cours, aux présences et aux outils scolaires."
+  },
+  "about": {
+    "title": "À propos d'Athena",
+    "description": "Athena est une plateforme multi-tenant de gestion scolaire pour tous les niveaux d'enseignement.",
+    "tagline": "Conçu pour tous les niveaux d'enseignement — de la petite enfance aux universités.",
+    "missionTitle": "Mission de la plateforme",
+    "missionDesc": "Remplacer les outils scolaires obsolètes et fragmentés par une plateforme moderne conçue pour Cloudflare, garantissant l'isolation des données, l'autonomie des établissements et des performances ultra-rapides.",
+    "capabilitiesTitle": "Piliers architecturaux essentiels",
+    "pillars": {
+      "tenancy": {
+        "title": "Multi-tenant strict",
+        "description": "Chaque établissement conserve ses propres domaines, sa communication personnalisée, son serveur SMTP dédié et une isolation stricte des données."
+      },
+      "academics": {
+        "title": "Modèle académique universel",
+        "description": "Barèmes de notation configurables, trimestres, découpage des classes et suivi pédagogique adaptés à toute autorité éducative."
+      },
+      "security": {
+        "title": "Identité auto-hébergée et Zero Trust",
+        "description": "Cookies de session restreints au domaine, sécurité des mots de passe PBKDF2, contrôle d'accès basé sur les rôles et traçabilité immuable."
+      },
+      "scale": {
+        "title": "Performance en périphérie et vérité PostgreSQL",
+        "description": "Le routage en périphérie Cloudflare Workers combiné au pooling PostgreSQL Hyperdrive garantit une capacité de 1 million d'utilisateurs actifs quotidiens."
+      }
+    },
+    "backHome": "Retour à l'accueil"
+  },
+  "auth": {
+    "highlights": {
+      "secure": "Comptes sécurisés et auto-hébergés",
+      "institution": "Votre établissement, votre domaine",
+      "multilingual": "Anglais, français et espagnol"
+    },
+    "login": {
+      "title": "Se connecter",
+      "description": "Utilisez le compte fourni par votre établissement.",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Vous n'avez pas de compte ?",
+      "createAccount": "Créez-en un",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "error": "E-mail ou mot de passe invalide, ou accès refusé à cet établissement.",
+      "genericError": "Impossible de se connecter. Veuillez réessayer."
+    },
+    "signup": {
+      "title": "Créer un compte",
+      "description": "Créez votre propre compte pour {tenant}.",
+      "lead": "Créez votre propre compte pour cet établissement.",
+      "disabled": "{tenant} n'accepte pas les inscriptions libre-service. Demandez une invitation à l'administrateur de votre établissement.",
+      "role": "Je suis",
+      "roleLearner": "Élève",
+      "roleGuardian": "Parent ou tuteur",
+      "passwordHint": "Au moins 12 caractères.",
+      "submit": "Créer le compte",
+      "submitting": "Création du compte…",
+      "successTitle": "Vérifiez votre e-mail",
+      "success": "Nous avons envoyé un lien de vérification à {email}. Ouvrez-le pour activer votre compte {tenant}.",
+      "resend": "Renvoyer l'e-mail de vérification",
+      "resent": "Un nouvel e-mail de vérification a été envoyé.",
+      "already": "Vous avez déjà un compte ?",
+      "error": "Impossible de créer le compte. Veuillez réessayer."
+    },
+    "verify": {
+      "title": "Vérification de l'e-mail",
+      "verifying": "Vérification de votre e-mail…",
+      "success": "Votre e-mail est vérifié. Vous pouvez maintenant vous connecter.",
+      "error": "Ce lien de vérification est invalide ou a expiré.",
+      "missingToken": "Ce lien de vérification n'a pas de jeton.",
+      "resendHint": "Saisissez votre e-mail pour demander un nouveau lien de vérification.",
+      "resend": "Renvoyer l'e-mail de vérification",
+      "resent": "Si le compte doit être vérifié, un nouveau lien a été envoyé.",
+      "resendError": "Impossible de renvoyer l'e-mail de vérification."
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "description": "Saisissez votre e-mail et nous vous enverrons un lien de réinitialisation.",
+      "submit": "Envoyer le lien",
+      "submitting": "Envoi…",
+      "success": "Si un compte existe pour {email}, nous avons envoyé un lien de réinitialisation. Il expire dans une heure.",
+      "error": "Impossible de demander une réinitialisation. Veuillez réessayer."
+    },
+    "reset": {
+      "title": "Choisir un nouveau mot de passe",
+      "passwordHint": "Au moins 12 caractères.",
+      "mismatch": "Les mots de passe ne correspondent pas.",
+      "missingToken": "Ce lien de réinitialisation n'a pas de jeton. Demandez un nouveau lien.",
+      "submit": "Changer le mot de passe",
+      "submitting": "Enregistrement…",
+      "success": "Votre mot de passe a été modifié et toutes les autres sessions ont été déconnectées.",
+      "signInAgain": "Se connecter avec le nouveau mot de passe",
+      "error": "Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau."
+    }
+  },
+  "account": {
+    "password": {
+      "title": "Changer le mot de passe",
+      "description": "Choisissez un mot de passe fort que vous n'avez jamais utilisé.",
+      "success": "Votre mot de passe a été modifié. Les autres sessions ont été déconnectées.",
+      "error": "Impossible de modifier votre mot de passe.",
+      "submit": "Changer le mot de passe"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Tableau de bord administrateur",
+      "signedInAs": "Connecté en tant que {name} ({role}) à {tenant}.",
+      "loading": "Chargement de la session…",
+      "links": "Raccourcis",
+      "profileTitle": "Contexte de l'établissement",
+      "institutionLabel": "Établissement",
+      "roleLabel": "Rôle d'accès",
+      "domainLabel": "Hôte canonique",
+      "sessionLabel": "Sécurité de la session",
+      "sessionActive": "Liée au domaine et active",
+      "mailLabel": "Service d'e-mail",
+      "mailTenant": "Serveur SMTP personnalisé",
+      "mailDefault": "SMTP par défaut du système",
+      "mailDesc": "Configurez les identifiants SMTP de l'établissement, le chiffrement et les en-têtes d'envoi.",
+      "passwordDesc": "Mettez à jour vos identifiants et révoquez les sessions utilisateur obsolètes.",
+      "quickActions": "Outils de gestion"
+    },
+    "mail": {
+      "title": "E-mail de l'établissement",
+      "descriptionTenant": "Cet établissement envoie ses e-mails via son propre serveur SMTP.",
+      "descriptionDefault": "Cet établissement utilise actuellement le SMTP de l'application. Enregistrez le serveur SMTP de votre école ci-dessous pour que la vérification, la réinitialisation et les e-mails scolaires viennent de votre propre domaine.",
+      "tenantBadge": "SMTP de l'établissement",
+      "defaultBadge": "Par défaut",
+      "smtpHost": "Hôte SMTP",
+      "port": "Port",
+      "secure": "Utiliser TLS implicite (généralement le port 465 ; désactivez pour STARTTLS sur 587)",
+      "username": "Nom d'utilisateur SMTP",
+      "smtpPassword": "Mot de passe SMTP",
+      "passwordHint": "Le mot de passe est chiffré au repos et n'est plus jamais affiché. Saisissez-le à nouveau pour enregistrer.",
+      "fromName": "Nom de l'expéditeur",
+      "fromEmail": "E-mail de l'expéditeur",
+      "replyTo": "Répondre à",
+      "save": "Enregistrer les paramètres SMTP",
+      "saveSuccess": "Paramètres SMTP enregistrés. Cet établissement envoie désormais ses propres e-mails avec ce serveur.",
+      "saveError": "Impossible d'enregistrer les paramètres SMTP.",
+      "testTitle": "Envoyer un test",
+      "testDescription": "Testez la configuration effective avant de l'utiliser pour les e-mails de l'école.",
+      "testTo": "Envoyer à",
+      "testSubmit": "Envoyer l'e-mail de test",
+      "testing": "Envoi…",
+      "testSuccess": "E-mail de test envoyé via la configuration SMTP {source}.",
+      "testLog": "E-mail de test affiché dans le journal de développement ; SMTP n'est disponible que sur Cloudflare.",
+      "testError": "Le test SMTP a échoué.",
+      "loadError": "Impossible de charger les paramètres d'e-mail.",
+      "loading": "Chargement des paramètres d'e-mail…"
+    }
+  }
+}

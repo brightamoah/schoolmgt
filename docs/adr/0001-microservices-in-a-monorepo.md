@@ -37,12 +37,12 @@ catalog with SLOs, outbox/inbox, distributed tracing, phased rollout.
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| Modular monolith | Faster initially but contradicts the requirement; scaling and blast-radius limits; extraction later is expensive. |
-| Multi-repo | Version skew, dependency hell, slow cross-cutting changes; worse for a small team. |
-| Function-per-endpoint | No bounded context, shared data, unmanageable contracts. |
-| All services upfront | Too much operational surface for the team and timeline. |
+| Option                | Why rejected                                                                                                      |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Modular monolith      | Faster initially but contradicts the requirement; scaling and blast-radius limits; extraction later is expensive. |
+| Multi-repo            | Version skew, dependency hell, slow cross-cutting changes; worse for a small team.                                |
+| Function-per-endpoint | No bounded context, shared data, unmanageable contracts.                                                          |
+| All services upfront  | Too much operational surface for the team and timeline.                                                           |
 
 ## References
 

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "athena-audit-dev",
+  "main": ".output/server/index.mjs",
+  // Internal service: reachable only through service bindings, never on *.workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SERVICE_NAME": "audit",
+    "ENVIRONMENT": "dev"
+  },
+  "assets": {
+    "directory": ".output/public"
+  }
+}

@@ -1,0 +1,868 @@
+{
+  "type": "base",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "5a58841e-fa3e-4aab-ac91-5f9259678d80",
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "identity"],
+      "writes": ["s|sch|identity", "n|sch|identity", "e|sch|identity"]
+    },
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "tenant"],
+      "writes": ["s|sch|tenant", "n|sch|tenant", "e|sch|tenant"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "identity", "memberships"],
+      "writes": [
+        "s|tbl|identity.memberships",
+        "n|tbl|identity.memberships",
+        "e|tbl|identity.memberships",
+        "n|rel|identity.memberships",
+        "n|type|identity.memberships",
+        "n|rel|identity.memberships_pkey"
+      ],
+      "reads": ["n|sch|identity"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "identity", "sessions"],
+      "writes": [
+        "s|tbl|identity.sessions",
+        "n|tbl|identity.sessions",
+        "e|tbl|identity.sessions",
+        "n|rel|identity.sessions",
+        "n|type|identity.sessions",
+        "n|rel|identity.sessions_pkey"
+      ],
+      "reads": ["n|sch|identity"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "identity", "users"],
+      "writes": [
+        "s|tbl|identity.users",
+        "n|tbl|identity.users",
+        "e|tbl|identity.users",
+        "n|rel|identity.users",
+        "n|type|identity.users",
+        "n|rel|identity.users_pkey",
+        "n|rel|identity.users_email_key"
+      ],
+      "reads": ["n|sch|identity"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "tenant", "domains"],
+      "writes": [
+        "s|tbl|tenant.domains",
+        "n|tbl|tenant.domains",
+        "e|tbl|tenant.domains",
+        "n|rel|tenant.domains",
+        "n|type|tenant.domains",
+        "n|rel|tenant.domains_pkey"
+      ],
+      "reads": ["n|sch|tenant"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "tenant", "tenants"],
+      "writes": [
+        "s|tbl|tenant.tenants",
+        "n|tbl|tenant.tenants",
+        "e|tbl|tenant.tenants",
+        "n|rel|tenant.tenants",
+        "n|type|tenant.tenants",
+        "n|rel|tenant.tenants_pkey",
+        "n|rel|tenant.tenants_slug_key"
+      ],
+      "reads": ["n|sch|tenant"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "memberships",
+        "identity_memberships_tenant_user_unique"
+      ],
+      "writes": [
+        "s|idx|identity.identity_memberships_tenant_user_unique",
+        "n|idx|identity.identity_memberships_tenant_user_unique",
+        "e|idx|identity.identity_memberships_tenant_user_unique",
+        "n|rel|identity.identity_memberships_tenant_user_unique"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "n|col|identity.memberships.tenant_id",
+        "n|col|identity.memberships.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "tenant", "domains", "tenant_domains_host_unique"],
+      "writes": [
+        "s|idx|tenant.tenant_domains_host_unique",
+        "n|idx|tenant.tenant_domains_host_unique",
+        "e|idx|tenant.tenant_domains_host_unique",
+        "n|rel|tenant.tenant_domains_host_unique"
+      ],
+      "reads": ["n|tbl|tenant.domains", "n|sch|tenant", "n|col|tenant.domains.host"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "identity", "memberships"],
+      "writes": [
+        "s|fk|identity.memberships.memberships_user_id_users_id_fkey",
+        "n|fk|identity.memberships.memberships_user_id_users_id_fkey",
+        "e|fk|identity.memberships.memberships_user_id_users_id_fkey",
+        "n|con|identity.memberships.memberships_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.memberships.user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "identity", "sessions"],
+      "writes": [
+        "s|fk|identity.sessions.sessions_user_id_users_id_fkey",
+        "n|fk|identity.sessions.sessions_user_id_users_id_fkey",
+        "e|fk|identity.sessions.sessions_user_id_users_id_fkey",
+        "n|con|identity.sessions.sessions_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.sessions",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.sessions.user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "tenant", "domains"],
+      "writes": [
+        "s|fk|tenant.domains.domains_tenant_id_tenants_id_fkey",
+        "n|fk|tenant.domains.domains_tenant_id_tenants_id_fkey",
+        "e|fk|tenant.domains.domains_tenant_id_tenants_id_fkey",
+        "n|con|tenant.domains.domains_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|tenant.domains",
+        "n|sch|tenant",
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant",
+        "n|col|tenant.domains.tenant_id",
+        "n|col|tenant.tenants.id",
+        "e|uniqueness|tenant.tenants.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "name": "identity",
+      "entityType": "schemas"
+    },
+    {
+      "name": "tenant",
+      "entityType": "schemas"
+    },
+    {
+      "schema": "identity",
+      "name": "memberships",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "identity",
+      "name": "sessions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "identity",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "tenant",
+      "name": "domains",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "tenant",
+      "name": "tenants",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "tenant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "role",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'learner'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'active'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "tenant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "revoked_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "last_seen_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "ip",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "user_agent",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "password_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'active'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "email_verified_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "last_login_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "domains",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "domains",
+      "name": "tenant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "domains",
+      "name": "host",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "domains",
+      "name": "is_primary",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "domains",
+      "name": "verified_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "domains",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'active'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "default_locale",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'en'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "timezone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'UTC'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "identity_memberships_tenant_user_unique",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tenant_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "tenant",
+      "table": "domains",
+      "name": "tenant_domains_host_unique",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "host",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "memberships_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "identity",
+      "tableTo": "users",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "sessions_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "identity",
+      "tableTo": "users",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "tenant",
+      "table": "domains",
+      "name": "domains_tenant_id_tenants_id_fkey",
+      "nameExplicit": false,
+      "columns": ["tenant_id"],
+      "schemaTo": "tenant",
+      "tableTo": "tenants",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "identity",
+      "table": "memberships",
+      "name": "memberships_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "identity",
+      "table": "sessions",
+      "name": "sessions_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "tenant",
+      "table": "domains",
+      "name": "domains_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "tenants_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "identity",
+      "table": "users",
+      "name": "users_email_key",
+      "nameExplicit": false,
+      "columns": ["email"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "tenant",
+      "table": "tenants",
+      "name": "tenants_slug_key",
+      "nameExplicit": false,
+      "columns": ["slug"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    }
+  ]
+}

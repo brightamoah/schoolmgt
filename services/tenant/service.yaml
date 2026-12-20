@@ -1,0 +1,17 @@
+name: tenant-service
+bounded_context: tenant
+tier: 1
+owner: platform-team
+data:
+  schema: tenant
+  classification: confidential
+  retention: per_data_catalog
+api:
+  public: false
+  version: v1
+slo:
+  availability: 99.9
+  latency_p95_ms: 300
+dependencies:
+  sync: [authorization-service, audit-service]
+  async: [notification-service]

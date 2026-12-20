@@ -24,7 +24,7 @@ that span creche → primary → secondary → tertiary are forced into multiple
 > **One trustworthy system of record for every learner, every shilling and every decision — from
 > the first day of creche to the day a doctorate is conferred.**
 
-Athena is a multi-tenant platform that models *education* rather than a particular school type. It
+Athena is a multi-tenant platform that models _education_ rather than a particular school type. It
 provides a stable core (people, academic structure, enrolment, money, assessment, communication)
 and configurable edges (institution levels, calendars, curricula, grading, fees, workflows) so the
 same product serves a nursery, a 2,000-pupil secondary school, a TVET institute and a university
@@ -32,30 +32,30 @@ consortium without forking the codebase.
 
 ### Product principles
 
-| # | Principle | Consequence |
-|---|---|---|
-| P1 | **Configuration over customisation** | Institution types, terms, grading scales and fee rules are data. No code forks per customer. |
-| P2 | **One learner record** | A learner can progress creche → university with one identity and a continuous record. |
-| P3 | **Money must reconcile** | Every payment is allocated, every invoice is explainable, every adjustment is auditable. |
-| P4 | **Teacher time is sacred** | Any repetitive task must take fewer clicks than the spreadsheet it replaces. |
-| P5 | **Privacy by default** | Children's data is the highest classification; minimum collection, strict purpose limitation. |
-| P6 | **Works on a weak network** | Portals remain usable on 3G and low-end Android; critical flows are offline-tolerant. |
-| P7 | **Open by contract** | Everything a customer or partner needs is available through versioned APIs, events and webhooks. |
-| P8 | **Accessible to everyone** | WCAG 2.2 AA is a release gate for all learner- and family-facing surfaces. |
+| #   | Principle                            | Consequence                                                                                      |
+| --- | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| P1  | **Configuration over customisation** | Institution types, terms, grading scales and fee rules are data. No code forks per customer.     |
+| P2  | **One learner record**               | A learner can progress creche → university with one identity and a continuous record.            |
+| P3  | **Money must reconcile**             | Every payment is allocated, every invoice is explainable, every adjustment is auditable.         |
+| P4  | **Teacher time is sacred**           | Any repetitive task must take fewer clicks than the spreadsheet it replaces.                     |
+| P5  | **Privacy by default**               | Children's data is the highest classification; minimum collection, strict purpose limitation.    |
+| P6  | **Works on a weak network**          | Portals remain usable on 3G and low-end Android; critical flows are offline-tolerant.            |
+| P7  | **Open by contract**                 | Everything a customer or partner needs is available through versioned APIs, events and webhooks. |
+| P8  | **Accessible to everyone**           | WCAG 2.2 AA is a release gate for all learner- and family-facing surfaces.                       |
 
 ## 3. Goals and non-goals
 
 ### Goals (18 months)
 
-| ID | Goal | Measure |
-|---|---|---|
-| G1 | Replace spreadsheet-based administration for pilot institutions | ≥ 90% of pilot enrolment, attendance, billing and reporting performed in Athena |
-| G2 | Single learner record across levels | 100% of progressing learners retain one `student_id` and transcript history |
-| G3 | Financially trustworthy | ≥ 99.5% of payments auto-reconciled; zero unexplained ledger balances |
-| G4 | Fast, reliable operations | p95 API < 300 ms read / 800 ms write; 99.9% monthly availability |
-| G5 | Safe and compliant | No critical/high findings open at GA; SOC 2 Type I readiness; GDPR/UK GDPR compliance |
-| G6 | Open ecosystem | Public API, webhooks and at least 10 certified integrations at GA |
-| G7 | Sustainable delivery | Change failure rate < 15%, lead time < 1 day, MTTR < 30 min |
+| ID  | Goal                                                            | Measure                                                                               |
+| --- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| G1  | Replace spreadsheet-based administration for pilot institutions | ≥ 90% of pilot enrolment, attendance, billing and reporting performed in Athena       |
+| G2  | Single learner record across levels                             | 100% of progressing learners retain one `student_id` and transcript history           |
+| G3  | Financially trustworthy                                         | ≥ 99.5% of payments auto-reconciled; zero unexplained ledger balances                 |
+| G4  | Fast, reliable operations                                       | p95 API < 300 ms read / 800 ms write; 99.9% monthly availability                      |
+| G5  | Safe and compliant                                              | No critical/high findings open at GA; SOC 2 Type I readiness; GDPR/UK GDPR compliance |
+| G6  | Open ecosystem                                                  | Public API, webhooks and at least 10 certified integrations at GA                     |
+| G7  | Sustainable delivery                                            | Change failure rate < 15%, lead time < 1 day, MTTR < 30 min                           |
 
 ### Non-goals (v1)
 
@@ -73,34 +73,34 @@ consortium without forking the codebase.
 
 The domain model must express all of these without schema changes. "Level" is data, not code.
 
-| Type | Examples | Distinct needs |
-|---|---|---|
-| **Early years** | Creche, nursery, daycare, reception | Ratios, naps/meals, daily diaries, pick-up authorisation, allergy/medical, developmental observations |
-| **Primary** | Grades 1–6 | Class-teacher model, continuous assessment, guardian communication, after-school care |
-| **Secondary** | Grades 7–12, JHS/SHS | Subject teachers, option streams, terminal exams, transcripts, boarding, careers |
-| **TVET / vocational** | Technical institutes, polytechnics | Competency-based training, workshop/placement hours, trade certification, industry assessors |
-| **College / university** | Undergraduate, postgraduate, professional schools | Programmes, credit hours, GPA/CGPA, course registration, academic standing, research, grants |
-| **Multi-academy trust / group** | Groups of schools, education districts | Cross-institution reporting, shared services, central finance, delegated administration |
-| **Training provider** | Corporate academies, short courses | Cohorts, rolling intakes, certificates, corporate billing |
+| Type                            | Examples                                          | Distinct needs                                                                                        |
+| ------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Early years**                 | Creche, nursery, daycare, reception               | Ratios, naps/meals, daily diaries, pick-up authorisation, allergy/medical, developmental observations |
+| **Primary**                     | Grades 1–6                                        | Class-teacher model, continuous assessment, guardian communication, after-school care                 |
+| **Secondary**                   | Grades 7–12, JHS/SHS                              | Subject teachers, option streams, terminal exams, transcripts, boarding, careers                      |
+| **TVET / vocational**           | Technical institutes, polytechnics                | Competency-based training, workshop/placement hours, trade certification, industry assessors          |
+| **College / university**        | Undergraduate, postgraduate, professional schools | Programmes, credit hours, GPA/CGPA, course registration, academic standing, research, grants          |
+| **Multi-academy trust / group** | Groups of schools, education districts            | Cross-institution reporting, shared services, central finance, delegated administration               |
+| **Training provider**           | Corporate academies, short courses                | Cohorts, rolling intakes, certificates, corporate billing                                             |
 
 ### 4.2 Personas
 
-| Persona | Primary jobs | Key surfaces |
-|---|---|---|
-| **Prospective family** | Discover programmes, apply, upload documents, track offer | Public site, admissions portal |
-| **Guardian / parent** | See attendance, results, balance; pay; communicate; authorise | Parent app/PWA |
-| **Learner (minor)** | Timetable, assignments, resources, results | Student portal (age-appropriate) |
-| **Learner (adult)** | Registration, transcripts, fees, research | Student portal |
-| **Teacher** | Register, gradebook, lesson resources, communicate, interventions | Teacher workspace |
-| **Head of department / principal** | Approve, monitor performance, handle escalations | Admin console |
-| **Registrar / admissions officer** | Applications, offers, enrolment, records, transcripts | Admin console |
-| **Bursar / finance officer** | Fee setup, invoicing, reconciliation, refunds, reports | Finance console |
-| **HR / payroll officer** | Contracts, leave, payroll runs, statutory returns | HR console |
-| **Operations staff** | Library, transport, hostel, inventory, health | Operations console |
-| **IT administrator** | Users, roles, SSO, integrations, audit | Admin console |
-| **Platform operator (Athena)** | Provision tenants, monitor, support (break-glass) | Control plane |
-| **Auditor / accreditation body** | Read-only evidence, reports, audit trail | Auditor portal |
-| **Partner developer** | Integrate via API/webhooks | Developer portal |
+| Persona                            | Primary jobs                                                      | Key surfaces                     |
+| ---------------------------------- | ----------------------------------------------------------------- | -------------------------------- |
+| **Prospective family**             | Discover programmes, apply, upload documents, track offer         | Public site, admissions portal   |
+| **Guardian / parent**              | See attendance, results, balance; pay; communicate; authorise     | Parent app/PWA                   |
+| **Learner (minor)**                | Timetable, assignments, resources, results                        | Student portal (age-appropriate) |
+| **Learner (adult)**                | Registration, transcripts, fees, research                         | Student portal                   |
+| **Teacher**                        | Register, gradebook, lesson resources, communicate, interventions | Teacher workspace                |
+| **Head of department / principal** | Approve, monitor performance, handle escalations                  | Admin console                    |
+| **Registrar / admissions officer** | Applications, offers, enrolment, records, transcripts             | Admin console                    |
+| **Bursar / finance officer**       | Fee setup, invoicing, reconciliation, refunds, reports            | Finance console                  |
+| **HR / payroll officer**           | Contracts, leave, payroll runs, statutory returns                 | HR console                       |
+| **Operations staff**               | Library, transport, hostel, inventory, health                     | Operations console               |
+| **IT administrator**               | Users, roles, SSO, integrations, audit                            | Admin console                    |
+| **Platform operator (Athena)**     | Provision tenants, monitor, support (break-glass)                 | Control plane                    |
+| **Auditor / accreditation body**   | Read-only evidence, reports, audit trail                          | Auditor portal                   |
+| **Partner developer**              | Integrate via API/webhooks                                        | Developer portal                 |
 
 ### 4.3 Journey: one learner, many levels
 
@@ -175,56 +175,56 @@ flowchart TB
 
 ### Feature scope by release
 
-| Capability | MVP | GA | Post-GA |
-|---|---|---|---|
-| Tenancy, identity, RBAC/ABAC, audit | ✅ | ✅ | ✅ |
-| Academic calendar, levels, programmes, courses | ✅ | ✅ | ✅ |
-| Admissions + offers + document checklist | ✅ | ✅ | ✅ |
-| Student records, guardians, enrolment | ✅ | ✅ | ✅ |
-| Attendance (daily + period) | ✅ | ✅ | ✅ |
-| Assessment, gradebook, report cards | ✅ | ✅ | ✅ |
-| Fee schedules, invoices, online payments | ✅ | ✅ | ✅ |
-| Email/SMS/in-app notifications | ✅ | ✅ | ✅ |
-| Parent + student + teacher + admin portals | ✅ | ✅ | ✅ |
-| Timetable & room scheduling | Partial | ✅ | ✅ |
-| HR, leave, payroll | — | ✅ | ✅ |
-| General ledger, procurement, budgets | — | ✅ | ✅ |
-| LMS (assignments, resources, quizzes) | — | ✅ | ✅ |
-| Library, transport, hostel, inventory | — | ✅ | ✅ |
-| Alumni, fundraising, research | — | Partial | ✅ |
-| Marketplace, custom fields, workflow designer | — | Partial | ✅ |
-| AI copilots (timetable, interventions, drafting) | — | — | ✅ |
+| Capability                                       | MVP     | GA      | Post-GA |
+| ------------------------------------------------ | ------- | ------- | ------- |
+| Tenancy, identity, RBAC/ABAC, audit              | ✅      | ✅      | ✅      |
+| Academic calendar, levels, programmes, courses   | ✅      | ✅      | ✅      |
+| Admissions + offers + document checklist         | ✅      | ✅      | ✅      |
+| Student records, guardians, enrolment            | ✅      | ✅      | ✅      |
+| Attendance (daily + period)                      | ✅      | ✅      | ✅      |
+| Assessment, gradebook, report cards              | ✅      | ✅      | ✅      |
+| Fee schedules, invoices, online payments         | ✅      | ✅      | ✅      |
+| Email/SMS/in-app notifications                   | ✅      | ✅      | ✅      |
+| Parent + student + teacher + admin portals       | ✅      | ✅      | ✅      |
+| Timetable & room scheduling                      | Partial | ✅      | ✅      |
+| HR, leave, payroll                               | —       | ✅      | ✅      |
+| General ledger, procurement, budgets             | —       | ✅      | ✅      |
+| LMS (assignments, resources, quizzes)            | —       | ✅      | ✅      |
+| Library, transport, hostel, inventory            | —       | ✅      | ✅      |
+| Alumni, fundraising, research                    | —       | Partial | ✅      |
+| Marketplace, custom fields, workflow designer    | —       | Partial | ✅      |
+| AI copilots (timetable, interventions, drafting) | —       | —       | ✅      |
 
 ## 6. Success measures
 
-| Category | Metric | Target at 12 months post-GA |
-|---|---|---|
-| Adoption | Weekly active staff / licensed staff | ≥ 70% |
-| Adoption | Guardians active in last 30 days | ≥ 55% |
-| Efficiency | Time to produce term report cards | ≤ 1 day (from ~2 weeks) |
-| Efficiency | Invoice-to-cash cycle | ≤ 14 days median |
-| Quality | Support tickets per 100 learners/month | ≤ 3 |
-| Reliability | Availability (core APIs) | ≥ 99.9% |
-| Reliability | Payment reconciliation rate | ≥ 99.5% |
-| Security | Critical/high vulnerabilities open > 30 days | 0 |
-| Satisfaction | Staff NPS | ≥ 30 |
-| Satisfaction | Guardian CSAT | ≥ 4.2/5 |
+| Category     | Metric                                       | Target at 12 months post-GA |
+| ------------ | -------------------------------------------- | --------------------------- |
+| Adoption     | Weekly active staff / licensed staff         | ≥ 70%                       |
+| Adoption     | Guardians active in last 30 days             | ≥ 55%                       |
+| Efficiency   | Time to produce term report cards            | ≤ 1 day (from ~2 weeks)     |
+| Efficiency   | Invoice-to-cash cycle                        | ≤ 14 days median            |
+| Quality      | Support tickets per 100 learners/month       | ≤ 3                         |
+| Reliability  | Availability (core APIs)                     | ≥ 99.9%                     |
+| Reliability  | Payment reconciliation rate                  | ≥ 99.5%                     |
+| Security     | Critical/high vulnerabilities open > 30 days | 0                           |
+| Satisfaction | Staff NPS                                    | ≥ 30                        |
+| Satisfaction | Guardian CSAT                                | ≥ 4.2/5                     |
 
 ## 7. Constraints and assumptions
 
-| Type | Constraint / assumption | Impact |
-|---|---|---|
-| Regulatory | Learner data includes minors; GDPR/UK GDPR, local data-protection acts and FERPA-style rules apply | Privacy-by-design, DPIA, parental consent, retention rules |
-| Regulatory | Financial records must be auditable for 7+ years in most jurisdictions | Immutable ledger, WORM audit archive |
-| Market | Customers have intermittent connectivity and low-end devices | PWA, offline queues, small bundles |
-| Market | Schools expect local payment methods (mobile money, bank transfer, cards) | Pluggable PSP adapters |
-| Commercial | Multi-tenant SaaS with enterprise dedicated-deployment option | RLS default + "cell" isolation |
-| Operational | Small platform team initially | Managed services, golden paths, automation over bespoke ops |
-| Contractual | Data residency may be required per country | Region-pinned cells, per-tenant KMS keys |
-| Scale | 1,000,000 daily active users; 100,000 peak concurrent sessions; 10,000 RPS sustained | Edge-first Workers, read replicas, caching, cell sharding; confirm load model in Phase 1 |
-| Platform | Cloudflare Workers, Durable Objects, KV, R2, Queues, Workflows, Hyperdrive, Analytics Engine | Cloudflare-native services; PostgreSQL and identity are reviewed exceptions |
-| Timeline | 18 months to GA with a team of ~20 | Phased service delivery (ADR-0009) |
-| Existing | Current repo is a Nuxt prototype | Migrate to `apps/portal` in Phase 2 |
+| Type        | Constraint / assumption                                                                            | Impact                                                                                   |
+| ----------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Regulatory  | Learner data includes minors; GDPR/UK GDPR, local data-protection acts and FERPA-style rules apply | Privacy-by-design, DPIA, parental consent, retention rules                               |
+| Regulatory  | Financial records must be auditable for 7+ years in most jurisdictions                             | Immutable ledger, WORM audit archive                                                     |
+| Market      | Customers have intermittent connectivity and low-end devices                                       | PWA, offline queues, small bundles                                                       |
+| Market      | Schools expect local payment methods (mobile money, bank transfer, cards)                          | Pluggable PSP adapters                                                                   |
+| Commercial  | Multi-tenant SaaS with enterprise dedicated-deployment option                                      | RLS default + "cell" isolation                                                           |
+| Operational | Small platform team initially                                                                      | Managed services, golden paths, automation over bespoke ops                              |
+| Contractual | Data residency may be required per country                                                         | Region-pinned cells, per-tenant KMS keys                                                 |
+| Scale       | 1,000,000 daily active users; 100,000 peak concurrent sessions; 10,000 RPS sustained               | Edge-first Workers, read replicas, caching, cell sharding; confirm load model in Phase 1 |
+| Platform    | Cloudflare Workers, Durable Objects, KV, R2, Queues, Workflows, Hyperdrive, Analytics Engine       | Cloudflare-native services; PostgreSQL and identity are reviewed exceptions              |
+| Timeline    | 18 months to GA with a team of ~20                                                                 | Phased service delivery (ADR-0009)                                                       |
+| Existing    | Current repo is a Nuxt prototype                                                                   | Migrate to `apps/portal` in Phase 2                                                      |
 
 ## 8. What "done" means for v1
 

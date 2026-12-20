@@ -1,0 +1,17 @@
+name: gateway-service
+bounded_context: gateway
+tier: 0
+owner: platform-team
+data:
+  schema: gateway
+  classification: confidential
+  retention: per_data_catalog
+api:
+  public: true
+  version: v1
+slo:
+  availability: 99.9
+  latency_p95_ms: 300
+dependencies:
+  sync: [authorization-service, audit-service]
+  async: [notification-service]

@@ -1,0 +1,1190 @@
+{
+  "fr": {
+    "app.name": {
+      "sourceHash": "412b726dc9dc6f02318798948a421e124f1ca5946be39b87cca764e063d6ebca",
+      "value": "Athena"
+    },
+    "app.tagline": {
+      "sourceHash": "c51131f379d1555e11945e0e466488e9407f8bef4893b57da05d4a6dc9a8cd05",
+      "value": "La gestion scolaire, sans le bruit."
+    },
+    "common.email": {
+      "sourceHash": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "value": "E-mail"
+    },
+    "common.password": {
+      "sourceHash": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+      "value": "Mot de passe"
+    },
+    "common.currentPassword": {
+      "sourceHash": "72ed2bd767cef62711f4293e17fef76dfe2858fe169db0a6b5c757193d45aa0c",
+      "value": "Mot de passe actuel"
+    },
+    "common.newPassword": {
+      "sourceHash": "3dd9df4441fb348f669bdae9739d50a873549c30e3344415f6ea098d9050db81",
+      "value": "Nouveau mot de passe"
+    },
+    "common.confirmPassword": {
+      "sourceHash": "5ac265f396a2c58687aad7b507b0561b9d47eed260ef8610c4fb4a83f504e03c",
+      "value": "Confirmer le mot de passe"
+    },
+    "common.fullName": {
+      "sourceHash": "f13a64ba2fea87ef6360c1f2e9bcd3286cc1551a90cb62a8d9345ebf97fbc29f",
+      "value": "Nom complet"
+    },
+    "common.language": {
+      "sourceHash": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1",
+      "value": "Langue"
+    },
+    "common.signIn": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Se connecter"
+    },
+    "common.signOut": {
+      "sourceHash": "48f0d3d397d49f135f116d947a805b49f084f637154a8e9913e7233a11dc16a0",
+      "value": "Se déconnecter"
+    },
+    "common.backToSignIn": {
+      "sourceHash": "71fe31ccd37c3268aebf694ffa7af26569e03f3af4454dc98c3746170c403745",
+      "value": "Retour à la connexion"
+    },
+    "common.backToDashboard": {
+      "sourceHash": "b59e0c1cc1e1faf9992102fd5de403ef189780b774c84400339edefd3ade7ccd",
+      "value": "Retour au tableau de bord"
+    },
+    "common.loading": {
+      "sourceHash": "ba3bbbe10d8bef66441c88536ce7b8e724e2829b59a3da658654f4961cd61ae5",
+      "value": "Chargement…"
+    },
+    "common.saving": {
+      "sourceHash": "23e39291d6135814ed7c936e278974544b0df5fbf0eb0427b6700979b7472a93",
+      "value": "Enregistrement…"
+    },
+    "common.sending": {
+      "sourceHash": "b8ed5279e897be5def6b902caa5121b3c1ee6957209f715187878a93ae0ca8be",
+      "value": "Envoi…"
+    },
+    "common.verifying": {
+      "sourceHash": "63bbd08c916b4e99c5ea654a7ededb31b6ac8c8285fe05c0d9553afeb8b04323",
+      "value": "Vérification…"
+    },
+    "common.optional": {
+      "sourceHash": "59be71333c960fd08e7e4fe9862206d9355f0a9884121a5b50ef8b36efdfe4cf",
+      "value": "Facultatif"
+    },
+    "common.required": {
+      "sourceHash": "4850b174b713d88cfc63de107830d5388929020e78abc91fc19bba7a6821625f",
+      "value": "Obligatoire"
+    },
+    "common.requestNewLink": {
+      "sourceHash": "6e14e7d721d75a60f4ade62668dddc8cb78f430f45e58d9e6cff620b1515f8ff",
+      "value": "Demander un nouveau lien"
+    },
+    "nav.dashboard": {
+      "sourceHash": "67b696468610b879ed7f224dbf6b0861f27e39d20454cb9d7af1ec52d3e5eeaa",
+      "value": "Tableau de bord"
+    },
+    "nav.changePassword": {
+      "sourceHash": "3f9c991f63a9a376bb02fee8db355879a987ce640654bc66d20b4c6ff2e999be",
+      "value": "Changer le mot de passe"
+    },
+    "nav.mailSettings": {
+      "sourceHash": "f1d425b8fc0c701bf4dd2b4db1c14b4870fbbc97ff116a39d130066b30ebc60c",
+      "value": "E-mail de l'établissement"
+    },
+    "home.features.security.title": {
+      "sourceHash": "3ad4d6d5b77a6254548935c0fadf0e5f538b61d2fe0c1a52584df9abcbe5c3c0",
+      "value": "Identité auto-hébergée"
+    },
+    "home.features.security.description": {
+      "sourceHash": "5388522076554bfc78cd0eedf21ab7aa69440863d22dc448dd1e898ed747b243",
+      "value": "Les comptes, sessions et réinitialisations restent sous votre contrôle."
+    },
+    "home.features.tenancy.title": {
+      "sourceHash": "c02fa06fc6b5e78300f06d58ab4c374dfc91f4c46ec7c75b5f14d2c57a3dc4c3",
+      "value": "Pensé pour les établissements"
+    },
+    "home.features.tenancy.description": {
+      "sourceHash": "fb89c3089ff164bd3a081ef94780658d9ff7b183469cd07b1a9e85509feed5e2",
+      "value": "Chaque école conserve ses personnes, son identité e-mail et ses frontières de données."
+    },
+    "home.features.locales.title": {
+      "sourceHash": "90f9762c0dfe97cb68bf882382bd29e0dbce04a78d5e34de8181322ad7129a33",
+      "value": "Prêt en trois langues"
+    },
+    "home.features.locales.description": {
+      "sourceHash": "ae863df352211a1256af40ef3321b374dd266fda1a9b4f4a1eef1b020452896c",
+      "value": "Anglais, français et espagnol dans tout le portail."
+    },
+    "about.title": {
+      "sourceHash": "708d406732033913d19ff2b822fa86fa9847f1f2bfdf43c6632cd976b30089a4",
+      "value": "À propos d'Athena"
+    },
+    "about.description": {
+      "sourceHash": "fdbfb20608253f0649d8b6137569b6df5a46dbf1f481f3be6db1b9f34128c20e",
+      "value": "Athena est une plateforme multi-tenant de gestion scolaire pour tous les niveaux d'enseignement."
+    },
+    "auth.highlights.secure": {
+      "sourceHash": "69b59cdf60b93988e49b373a9cca2455da3b1d6bfc392bbaa86282d14f45f3d4",
+      "value": "Comptes sécurisés et auto-hébergés"
+    },
+    "auth.highlights.institution": {
+      "sourceHash": "09dc4bdfc164edcc542cc7dc4b18fc2bac9a3fea67c7e149769476f848430684",
+      "value": "Votre établissement, votre domaine"
+    },
+    "auth.highlights.multilingual": {
+      "sourceHash": "9a8cfb6698df2a498de9e2241a3ce04681be182f2c54b6885d87ac34dffcae71",
+      "value": "Anglais, français et espagnol"
+    },
+    "auth.login.title": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Se connecter"
+    },
+    "auth.login.description": {
+      "sourceHash": "c90d9d9835b5ce8faee9a349a3edf77f84a4a3a1f2cda0cae6489e8d10729431",
+      "value": "Utilisez le compte fourni par votre établissement."
+    },
+    "auth.login.forgot": {
+      "sourceHash": "30c1d8d3e912889307433b5fec7c012faf4c224ce8e0526ce2879c7a52cbd6cd",
+      "value": "Mot de passe oublié ?"
+    },
+    "auth.login.noAccount": {
+      "sourceHash": "1b545b23fae3997ad22c178200f7abf60572dcbb17cbcb10fbf7e358e457dcec",
+      "value": "Vous n'avez pas de compte ?"
+    },
+    "auth.login.createAccount": {
+      "sourceHash": "b6ab95ea074921f69ca0d07c48cca688ca5406a08c82f4953b5131eb18c379e4",
+      "value": "Créez-en un"
+    },
+    "auth.login.submit": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Se connecter"
+    },
+    "auth.login.submitting": {
+      "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
+      "value": "Connexion…"
+    },
+    "auth.login.error": {
+      "sourceHash": "7bb8611de17979d8112b36c553de9c583ceea8c101d2c59423aecd9d08c67434",
+      "value": "E-mail ou mot de passe invalide, ou accès refusé à cet établissement."
+    },
+    "auth.login.genericError": {
+      "sourceHash": "1c7cf279e076fea2b8176fb3816770acb661d581071a2b0e7d9addd6545e8253",
+      "value": "Impossible de se connecter. Veuillez réessayer."
+    },
+    "auth.signup.title": {
+      "sourceHash": "86033f75a4c0876adfabca55e558f0ae8f9fa098506123fae47b7601411cc3e2",
+      "value": "Créer un compte"
+    },
+    "auth.signup.description": {
+      "sourceHash": "79037291cb8fbbee10ff1d6397f9781dd5d25e9f4a9a98145a1d959ce8af89c6",
+      "value": "Créez votre propre compte pour {tenant}."
+    },
+    "auth.signup.lead": {
+      "sourceHash": "c80fc1db480724fcd7451e0178233b6fdb14b688571e460b89396b96d6b74d90",
+      "value": "Créez votre propre compte pour cet établissement."
+    },
+    "auth.signup.disabled": {
+      "sourceHash": "127a969d44b56edde9aa68fb5a3f1e2c047f2882818e571537e1bdcf300e436b",
+      "value": "{tenant} n'accepte pas les inscriptions libre-service. Demandez une invitation à l'administrateur de votre établissement."
+    },
+    "auth.signup.role": {
+      "sourceHash": "487880432b69c5f316de1af54ab8774b2aa14475d12dcb24f2980dffcf724f7c",
+      "value": "Je suis"
+    },
+    "auth.signup.roleLearner": {
+      "sourceHash": "0815286c81c0a2b10ca38fcc85bb966b9dab29baeb5d2b1286adc5b831f443ed",
+      "value": "Élève"
+    },
+    "auth.signup.roleGuardian": {
+      "sourceHash": "1d228f258f494c8a88b8b785a63b8ea22ef34a530f6e9bd5899bbcecd3fce678",
+      "value": "Parent ou tuteur"
+    },
+    "auth.signup.passwordHint": {
+      "sourceHash": "b46e3217f4cd18a40183aef61b538602349860f15cca38676e86ba26114e5fed",
+      "value": "Au moins 12 caractères."
+    },
+    "auth.signup.submit": {
+      "sourceHash": "798ca2ce18bf2038bc13aaa33ebfe6db7020df5b4bba40f68e21462a9207db3d",
+      "value": "Créer le compte"
+    },
+    "auth.signup.submitting": {
+      "sourceHash": "f2daf61e527b4f1cc077bff842c08d60cb55659f295db8b3827822d10056f80f",
+      "value": "Création du compte…"
+    },
+    "auth.signup.successTitle": {
+      "sourceHash": "7732287944e204a9b51ad6c271126f3e0140974f66936e21caed22f0d9c792fd",
+      "value": "Vérifiez votre e-mail"
+    },
+    "auth.signup.success": {
+      "sourceHash": "8476e46561736d3211cf6a6beb8d7e68ba552aa0badd87eb539ce5fd5a9f266b",
+      "value": "Nous avons envoyé un lien de vérification à {email}. Ouvrez-le pour activer votre compte {tenant}."
+    },
+    "auth.signup.resend": {
+      "sourceHash": "900852de7cb8725f4e7f6ea076b7a7be127729c5510212f13973a14640fd232a",
+      "value": "Renvoyer l'e-mail de vérification"
+    },
+    "auth.signup.resent": {
+      "sourceHash": "10399378985a95455b926561e133138e739dba155f9dd94e76ffffd5d8f7ec96",
+      "value": "Un nouvel e-mail de vérification a été envoyé."
+    },
+    "auth.signup.already": {
+      "sourceHash": "e77fea936d3e011848f62b927213d94d95a71bdca16e3d7490bcbd65e16824f0",
+      "value": "Vous avez déjà un compte ?"
+    },
+    "auth.signup.error": {
+      "sourceHash": "406e179388978d1c6babf568b91307bc2a4d7ff50b0643e6a5c6d6b6ab16c316",
+      "value": "Impossible de créer le compte. Veuillez réessayer."
+    },
+    "auth.verify.title": {
+      "sourceHash": "4d225196c4e23a7cbc975959c8a333b4a3d57e7cb5dfebfa9ff1a2bbf1a55ab8",
+      "value": "Vérification de l'e-mail"
+    },
+    "auth.verify.verifying": {
+      "sourceHash": "4cfab226b632242bfde036723f2ba2f62f559de6702ec5704a8bab872782543e",
+      "value": "Vérification de votre e-mail…"
+    },
+    "auth.verify.success": {
+      "sourceHash": "3d596f0cf730f432b9a8b2854a27e28419cecc1172663bf225dd1c6f3b603522",
+      "value": "Votre e-mail est vérifié. Vous pouvez maintenant vous connecter."
+    },
+    "auth.verify.error": {
+      "sourceHash": "f54594c2b6cc58864eb21da06f4819ceddc547ca9d1b71906aa65abc2f70f3a3",
+      "value": "Ce lien de vérification est invalide ou a expiré."
+    },
+    "auth.verify.missingToken": {
+      "sourceHash": "4966b6763056c353017b01bcc5e85aa1508a4dadff2dbc964c077bc878c527cf",
+      "value": "Ce lien de vérification n'a pas de jeton."
+    },
+    "auth.verify.resendHint": {
+      "sourceHash": "25fb1da58abe5f87542a342f3cca7c446a31153abf8dc0bccae0554dea21489e",
+      "value": "Saisissez votre e-mail pour demander un nouveau lien de vérification."
+    },
+    "auth.verify.resend": {
+      "sourceHash": "900852de7cb8725f4e7f6ea076b7a7be127729c5510212f13973a14640fd232a",
+      "value": "Renvoyer l'e-mail de vérification"
+    },
+    "auth.verify.resent": {
+      "sourceHash": "b3fb007eda763c2746e087259c588ea76a542a3b93cad8e6eec331dfcaab156e",
+      "value": "Si le compte doit être vérifié, un nouveau lien a été envoyé."
+    },
+    "auth.verify.resendError": {
+      "sourceHash": "f7d24e0d48297faaf5c683c147498956935e0c1fe90f9fb5a0d8073bf1dee4bb",
+      "value": "Impossible de renvoyer l'e-mail de vérification."
+    },
+    "auth.forgot.title": {
+      "sourceHash": "bb42f8cd525dba08abc84f46244ced5e6aa3e3ead62480a47015f161c7049ac7",
+      "value": "Mot de passe oublié"
+    },
+    "auth.forgot.description": {
+      "sourceHash": "1d117884ffd65349141a8cf159360bcf4a305f7e4914f48cdd41ad45f34f08a7",
+      "value": "Saisissez votre e-mail et nous vous enverrons un lien de réinitialisation."
+    },
+    "auth.forgot.submit": {
+      "sourceHash": "708c5d67ba8e28180491d9ba9532242470f83e2cd577387055cdd27226b760c4",
+      "value": "Envoyer le lien"
+    },
+    "auth.forgot.submitting": {
+      "sourceHash": "b8ed5279e897be5def6b902caa5121b3c1ee6957209f715187878a93ae0ca8be",
+      "value": "Envoi…"
+    },
+    "auth.forgot.success": {
+      "sourceHash": "ef9ad0e22e56a5090d5d7aee5af9b01f52e6008b02b07b54ccaa31514c9f7230",
+      "value": "Si un compte existe pour {email}, nous avons envoyé un lien de réinitialisation. Il expire dans une heure."
+    },
+    "auth.forgot.error": {
+      "sourceHash": "91bd0e28cfe5e4ebabc929e2e8bb89bfb413582c17808cc3a2c176f81a2e3c83",
+      "value": "Impossible de demander une réinitialisation. Veuillez réessayer."
+    },
+    "auth.reset.title": {
+      "sourceHash": "833b8512168fcc8844457a5355c6db45c59f0f18850b1be02e636f22be9ff429",
+      "value": "Choisir un nouveau mot de passe"
+    },
+    "auth.reset.passwordHint": {
+      "sourceHash": "b46e3217f4cd18a40183aef61b538602349860f15cca38676e86ba26114e5fed",
+      "value": "Au moins 12 caractères."
+    },
+    "auth.reset.mismatch": {
+      "sourceHash": "f694aaa8da2c0516e83b31f138b07d8bc8acd63b8b024534c0b46215097aa431",
+      "value": "Les mots de passe ne correspondent pas."
+    },
+    "auth.reset.missingToken": {
+      "sourceHash": "d28d623b36e57b823e81e5856b6ee6f3d21818cd08e03437d531347094e7615a",
+      "value": "Ce lien de réinitialisation n'a pas de jeton. Demandez un nouveau lien."
+    },
+    "auth.reset.submit": {
+      "sourceHash": "3f9c991f63a9a376bb02fee8db355879a987ce640654bc66d20b4c6ff2e999be",
+      "value": "Changer le mot de passe"
+    },
+    "auth.reset.submitting": {
+      "sourceHash": "23e39291d6135814ed7c936e278974544b0df5fbf0eb0427b6700979b7472a93",
+      "value": "Enregistrement…"
+    },
+    "auth.reset.success": {
+      "sourceHash": "15e85184c1ade8d7c9b22306c1bd1babcb1cdcb8f748ddad487ded112c6ccd8c",
+      "value": "Votre mot de passe a été modifié et toutes les autres sessions ont été déconnectées."
+    },
+    "auth.reset.signInAgain": {
+      "sourceHash": "0c77656273dde0f767015ff3c72fdc35db2d52a52901f1ccf5f93f74689ec079",
+      "value": "Se connecter avec le nouveau mot de passe"
+    },
+    "auth.reset.error": {
+      "sourceHash": "81af3a42112c1814702d64af7bf9f387ceb7f7263adf2920b637de2ac5253c8f",
+      "value": "Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau."
+    },
+    "account.password.title": {
+      "sourceHash": "3f9c991f63a9a376bb02fee8db355879a987ce640654bc66d20b4c6ff2e999be",
+      "value": "Changer le mot de passe"
+    },
+    "account.password.description": {
+      "sourceHash": "338476ea892ccfbb7b6974889babb8d16086361a951f1d975777e6b60b6d7efa",
+      "value": "Choisissez un mot de passe fort que vous n'avez jamais utilisé."
+    },
+    "account.password.success": {
+      "sourceHash": "4a2e670891b4f34fe4eac364b8ef81fe3438ad5aba22ef8abbb31bc774efe4f1",
+      "value": "Votre mot de passe a été modifié. Les autres sessions ont été déconnectées."
+    },
+    "account.password.error": {
+      "sourceHash": "7eb1480a34534f8644251c68aeba172233f9c190609140154aa7f660a088c46a",
+      "value": "Impossible de modifier votre mot de passe."
+    },
+    "account.password.submit": {
+      "sourceHash": "3f9c991f63a9a376bb02fee8db355879a987ce640654bc66d20b4c6ff2e999be",
+      "value": "Changer le mot de passe"
+    },
+    "admin.dashboard.title": {
+      "sourceHash": "dd02f0d0cb1d9cf97838485629e0360df88d9ec45234c46109779abfd738e829",
+      "value": "Tableau de bord administrateur"
+    },
+    "admin.dashboard.signedInAs": {
+      "sourceHash": "c006271fd0989acd85158856c9b0c24db9249896e9b5ef6dd03904494005d638",
+      "value": "Connecté en tant que {name} ({role}) à {tenant}."
+    },
+    "admin.dashboard.loading": {
+      "sourceHash": "3d3c04cbc07b2cc869cc8826900dba6c4a82d61a6a838692e8e83de96d34029c",
+      "value": "Chargement de la session…"
+    },
+    "admin.dashboard.links": {
+      "sourceHash": "46e978d0c19397c7d0318f6440950c15e046f5841a0feb03c35fdc68e1dfc68a",
+      "value": "Raccourcis"
+    },
+    "admin.mail.title": {
+      "sourceHash": "f1d425b8fc0c701bf4dd2b4db1c14b4870fbbc97ff116a39d130066b30ebc60c",
+      "value": "E-mail de l'établissement"
+    },
+    "admin.mail.descriptionTenant": {
+      "sourceHash": "0627c8495625429ba6c1b83cc04fd9db59f1b379e5d7ea5c2d678973550d0dda",
+      "value": "Cet établissement envoie ses e-mails via son propre serveur SMTP."
+    },
+    "admin.mail.descriptionDefault": {
+      "sourceHash": "0f732c66ed1f43cefd7076de089d942d8f7b5f6313fd569f76268df2ec3874c8",
+      "value": "Cet établissement utilise actuellement le SMTP de l'application. Enregistrez le serveur SMTP de votre école ci-dessous pour que la vérification, la réinitialisation et les e-mails scolaires viennent de votre propre domaine."
+    },
+    "admin.mail.tenantBadge": {
+      "sourceHash": "3162087c82e68389b950b3d95623fe753d8c0d50770a937394a9af25f48a78bf",
+      "value": "SMTP de l'établissement"
+    },
+    "admin.mail.defaultBadge": {
+      "sourceHash": "1907ed3c20082f72d4692bdb73bf59ae14895726c450f236f78f2dcb259ffe98",
+      "value": "Par défaut"
+    },
+    "admin.mail.smtpHost": {
+      "sourceHash": "ab328f83926c40ddac11163635824f6d861edb56ac12d51746b551ae55beeb50",
+      "value": "Hôte SMTP"
+    },
+    "admin.mail.port": {
+      "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
+      "value": "Port"
+    },
+    "admin.mail.secure": {
+      "sourceHash": "73ffefde8ed192250cbf1c81c4bd92f5d647aad2409e4042507f0d2c26ebeb9c",
+      "value": "Utiliser TLS implicite (généralement le port 465 ; désactivez pour STARTTLS sur 587)"
+    },
+    "admin.mail.username": {
+      "sourceHash": "ccbee5c5ef65685abf8b6441761565f9cae12c7ee91c0d65e4c335358fe3f985",
+      "value": "Nom d'utilisateur SMTP"
+    },
+    "admin.mail.smtpPassword": {
+      "sourceHash": "74eae55b2fbdccca0449a7694b5f5c30693bbf4944f02695d58edcc6472c0fc2",
+      "value": "Mot de passe SMTP"
+    },
+    "admin.mail.passwordHint": {
+      "sourceHash": "d2059827d66f8f596d976add82b1f7a9ef34c30368652ccb5995104ddc97d749",
+      "value": "Le mot de passe est chiffré au repos et n'est plus jamais affiché. Saisissez-le à nouveau pour enregistrer."
+    },
+    "admin.mail.fromName": {
+      "sourceHash": "b28f93eabf3b40d2ab6ac8cbdaaa626434d302168d2a6451e8d54cccbcc192c7",
+      "value": "Nom de l'expéditeur"
+    },
+    "admin.mail.fromEmail": {
+      "sourceHash": "f1fec5345ea65ba99cec0831488fc5b59f104b91d1ef5a5439f11b448c0cce91",
+      "value": "E-mail de l'expéditeur"
+    },
+    "admin.mail.replyTo": {
+      "sourceHash": "6b9c49b7292f9579fd881dfcc624967dc3a5702f63d7ac7ce54771b5a6e9f73a",
+      "value": "Répondre à"
+    },
+    "admin.mail.save": {
+      "sourceHash": "9349c031543405975e1e2dda31f5004b749f15805310c833bbf1c26db26f542a",
+      "value": "Enregistrer les paramètres SMTP"
+    },
+    "admin.mail.saveSuccess": {
+      "sourceHash": "36ebe62b9a79203b9e0f231d7e0d834b18089e3292e7997db4b79f5ce57999f8",
+      "value": "Paramètres SMTP enregistrés. Cet établissement envoie désormais ses propres e-mails avec ce serveur."
+    },
+    "admin.mail.saveError": {
+      "sourceHash": "b026218ff29ebb12fa006bffc6f87da9a3c06acc26a5e2bb42fbaea0de49c1a9",
+      "value": "Impossible d'enregistrer les paramètres SMTP."
+    },
+    "admin.mail.testTitle": {
+      "sourceHash": "edc014363ddb8cf9e7bd64603f5f485f1a6cbe549ed9a131116e48c846f8c72d",
+      "value": "Envoyer un test"
+    },
+    "admin.mail.testDescription": {
+      "sourceHash": "800291b74b1880d1b432ed0b7aa6963ada81b00950fe602ba7ff54a1cbf98cca",
+      "value": "Testez la configuration effective avant de l'utiliser pour les e-mails de l'école."
+    },
+    "admin.mail.testTo": {
+      "sourceHash": "9bcbb3bc11e28c336a117a7dc8f19cf10af18deff70cea40d3defac51602b490",
+      "value": "Envoyer à"
+    },
+    "admin.mail.testSubmit": {
+      "sourceHash": "46ebd7db3f8cf6caefdb366ccba12cda0f1b4de8e6e7eaf914a3d9e4c9452219",
+      "value": "Envoyer l'e-mail de test"
+    },
+    "admin.mail.testing": {
+      "sourceHash": "b8ed5279e897be5def6b902caa5121b3c1ee6957209f715187878a93ae0ca8be",
+      "value": "Envoi…"
+    },
+    "admin.mail.testSuccess": {
+      "sourceHash": "2b29455eb3f9f1e97d89a63585c7c37e78ed18877b587b216757a9459c224a28",
+      "value": "E-mail de test envoyé via la configuration SMTP {source}."
+    },
+    "admin.mail.testLog": {
+      "sourceHash": "f2f84ace612c5d8f88d6f64f803367335ff895cb1f282156ac3b8c7d836add84",
+      "value": "E-mail de test affiché dans le journal de développement ; SMTP n'est disponible que sur Cloudflare."
+    },
+    "admin.mail.testError": {
+      "sourceHash": "7ffa17d9c69654a58c3d3765fe3dcbd0bd59b1f9a89c81365a7fa67ec6af8225",
+      "value": "Le test SMTP a échoué."
+    },
+    "admin.mail.loadError": {
+      "sourceHash": "1a7f5ed492bbbbe135a37f710c905a0785ff07bdb40f17f076c51d289ee1f428",
+      "value": "Impossible de charger les paramètres d'e-mail."
+    },
+    "admin.mail.loading": {
+      "sourceHash": "dea46ee63c5338737bcc8e1158722946e903558b9c50b1dd5b65b13da43c2dfd",
+      "value": "Chargement des paramètres d'e-mail…"
+    },
+    "home.welcomeTenant": {
+      "sourceHash": "005b62a879cb8d38a2d81cf8e8456b6aa5c0d8a2cac8d9e6801e98b25c6e2111",
+      "value": "Bienvenue à {tenant}"
+    },
+    "home.institutionPortal": {
+      "sourceHash": "b03aea8a57d8468b2d951d4bb05f9a07d2b5c683a8e9c88019d16afb3f984de7",
+      "value": "Portail de l'établissement"
+    },
+    "home.ctaTitle": {
+      "sourceHash": "86f9b5088f8be96947890d0ece436b2ca47680301ea20f601d2aa67dba1f8382",
+      "value": "Prêt à commencer ?"
+    },
+    "home.ctaDescription": {
+      "sourceHash": "627f099936a44557fc05c5a93a8fbd8dd2526204e88ea61ec9b85aa28bb248db",
+      "value": "Connectez-vous pour accéder aux dossiers académiques, aux cours, aux présences et aux outils scolaires."
+    },
+    "about.tagline": {
+      "sourceHash": "952a900cf66778de53bb33612eb9b0f7433cfe2ed36720be060340bc550e9c82",
+      "value": "Conçu pour tous les niveaux d'enseignement — de la petite enfance aux universités."
+    },
+    "about.missionTitle": {
+      "sourceHash": "7294ef533b3b0147579df693fb1fcf1ed0473121608b8a736c20b8f267e3047e",
+      "value": "Mission de la plateforme"
+    },
+    "about.missionDesc": {
+      "sourceHash": "19426a4d7162fb997edd42a26f23fdeca765e4c047c7fb6e77addfc2159eff07",
+      "value": "Remplacer les outils scolaires obsolètes et fragmentés par une plateforme moderne conçue pour Cloudflare, garantissant l'isolation des données, l'autonomie des établissements et des performances ultra-rapides."
+    },
+    "about.capabilitiesTitle": {
+      "sourceHash": "ebba8bbadd02583ba232099c4a5a17d96f86de03a353ae1c477b7e226bf87d66",
+      "value": "Piliers architecturaux essentiels"
+    },
+    "about.pillars.tenancy.title": {
+      "sourceHash": "5a95a1dbe647caf6e62a460fc3fab5b5fec7bffd0f75fca67c225bd900206ece",
+      "value": "Multi-tenant strict"
+    },
+    "about.pillars.tenancy.description": {
+      "sourceHash": "6575961df43acb51040f63804bddfc26ee1f144f6253929d66dab3283d85587a",
+      "value": "Chaque établissement conserve ses propres domaines, sa communication personnalisée, son serveur SMTP dédié et une isolation stricte des données."
+    },
+    "about.pillars.academics.title": {
+      "sourceHash": "dc1796019dd097f1332087856d3ee5cc6321022386f546d8b6c019a5eb84725a",
+      "value": "Modèle académique universel"
+    },
+    "about.pillars.academics.description": {
+      "sourceHash": "5b663f3b6ab00dd26db965b55b8b025ff8da8451e7e0cbe72ad5ddbfce9ea6f9",
+      "value": "Barèmes de notation configurables, trimestres, découpage des classes et suivi pédagogique adaptés à toute autorité éducative."
+    },
+    "about.pillars.security.title": {
+      "sourceHash": "af203d7a9ac2f1e7a33f556e88fbe5aed6c06f9d137c260bc29ec1b80b9ef4d9",
+      "value": "Identité auto-hébergée et Zero Trust"
+    },
+    "about.pillars.security.description": {
+      "sourceHash": "72d2313c161af4c421d195093d85b9908ab420118c69ef2850841e4b220ad41d",
+      "value": "Cookies de session restreints au domaine, sécurité des mots de passe PBKDF2, contrôle d'accès basé sur les rôles et traçabilité immuable."
+    },
+    "about.pillars.scale.title": {
+      "sourceHash": "27529afafe0f03265394e447af77fbee3f6d981709b8aae639e06f329f4b475a",
+      "value": "Performance en périphérie et vérité PostgreSQL"
+    },
+    "about.pillars.scale.description": {
+      "sourceHash": "b373d5af6b34d94ada9a335e6c8450aac7685f1c47fc6e02e36436f3fed80e73",
+      "value": "Le routage en périphérie Cloudflare Workers combiné au pooling PostgreSQL Hyperdrive garantit une capacité de 1 million d'utilisateurs actifs quotidiens."
+    },
+    "about.backHome": {
+      "sourceHash": "eec78426776352f1ec59953c188e053590e17399c3948d810c1b020a8f224da4",
+      "value": "Retour à l'accueil"
+    },
+    "admin.dashboard.profileTitle": {
+      "sourceHash": "be935533233975d1d92abcb24591d721bd0926d4eb3cf891c0170f9ddf3cfef9",
+      "value": "Contexte de l'établissement"
+    },
+    "admin.dashboard.institutionLabel": {
+      "sourceHash": "65a1553729e30faf7ed329a80f1f3d6999751d84f49a117d1d8be87f25175fb3",
+      "value": "Établissement"
+    },
+    "admin.dashboard.roleLabel": {
+      "sourceHash": "b2395ff630db9364c8c41d932aab2153026e4603507fc88410889c81280c98e1",
+      "value": "Rôle d'accès"
+    },
+    "admin.dashboard.domainLabel": {
+      "sourceHash": "ba76c499009308126d5a9ffabaae64bd703b30589f5c94ac5021cc8134a85f1d",
+      "value": "Hôte canonique"
+    },
+    "admin.dashboard.sessionLabel": {
+      "sourceHash": "86e758ba3d6577236ac9a9ad7d9483e4ea3aedac91ca7b36b768c8577ae43246",
+      "value": "Sécurité de la session"
+    },
+    "admin.dashboard.sessionActive": {
+      "sourceHash": "b833f4259316d2794f246da710ef3e6151aea0983cff1fa729601b98988df8b4",
+      "value": "Liée au domaine et active"
+    },
+    "admin.dashboard.mailLabel": {
+      "sourceHash": "616149f563e4b00d9df114cf4d14d053be295021361b2848be5d55060d447c81",
+      "value": "Service d'e-mail"
+    },
+    "admin.dashboard.mailTenant": {
+      "sourceHash": "ee7d06a4c330bb4f90aac1720017abb46388a955232f751c8a26ac1635403e4e",
+      "value": "Serveur SMTP personnalisé"
+    },
+    "admin.dashboard.mailDefault": {
+      "sourceHash": "8e892df25c8e4c233efe609f5a275d5646e6a472654b83332506c58b48c82b35",
+      "value": "SMTP par défaut du système"
+    },
+    "admin.dashboard.mailDesc": {
+      "sourceHash": "81f456abb0177388905ccd0cfad1a42c80a52b9784e7c7b127ffb2c9aa898058",
+      "value": "Configurez les identifiants SMTP de l'établissement, le chiffrement et les en-têtes d'envoi."
+    },
+    "admin.dashboard.passwordDesc": {
+      "sourceHash": "60219f7bba517cfaeb14ea25f44c159c6d3db007130bea83b8b9a2c93d0e363b",
+      "value": "Mettez à jour vos identifiants et révoquez les sessions utilisateur obsolètes."
+    },
+    "admin.dashboard.quickActions": {
+      "sourceHash": "de106105ee9f1dd9ffae4ffa139e038f00530f9ccdb7320bbfca56071ef47270",
+      "value": "Outils de gestion"
+    }
+  },
+  "es": {
+    "app.name": {
+      "sourceHash": "412b726dc9dc6f02318798948a421e124f1ca5946be39b87cca764e063d6ebca",
+      "value": "Athena"
+    },
+    "app.tagline": {
+      "sourceHash": "c51131f379d1555e11945e0e466488e9407f8bef4893b57da05d4a6dc9a8cd05",
+      "value": "Gestión escolar, sin ruido."
+    },
+    "common.email": {
+      "sourceHash": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "value": "Correo electrónico"
+    },
+    "common.password": {
+      "sourceHash": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+      "value": "Contraseña"
+    },
+    "common.currentPassword": {
+      "sourceHash": "72ed2bd767cef62711f4293e17fef76dfe2858fe169db0a6b5c757193d45aa0c",
+      "value": "Contraseña actual"
+    },
+    "common.newPassword": {
+      "sourceHash": "3dd9df4441fb348f669bdae9739d50a873549c30e3344415f6ea098d9050db81",
+      "value": "Nueva contraseña"
+    },
+    "common.confirmPassword": {
+      "sourceHash": "5ac265f396a2c58687aad7b507b0561b9d47eed260ef8610c4fb4a83f504e03c",
+      "value": "Confirmar contraseña"
+    },
+    "common.fullName": {
+      "sourceHash": "f13a64ba2fea87ef6360c1f2e9bcd3286cc1551a90cb62a8d9345ebf97fbc29f",
+      "value": "Nombre completo"
+    },
+    "common.language": {
+      "sourceHash": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1",
+      "value": "Idioma"
+    },
+    "common.signIn": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Iniciar sesión"
+    },
+    "common.signOut": {
+      "sourceHash": "48f0d3d397d49f135f116d947a805b49f084f637154a8e9913e7233a11dc16a0",
+      "value": "Cerrar sesión"
+    },
+    "common.backToSignIn": {
+      "sourceHash": "71fe31ccd37c3268aebf694ffa7af26569e03f3af4454dc98c3746170c403745",
+      "value": "Volver al inicio de sesión"
+    },
+    "common.backToDashboard": {
+      "sourceHash": "b59e0c1cc1e1faf9992102fd5de403ef189780b774c84400339edefd3ade7ccd",
+      "value": "Volver al panel"
+    },
+    "common.loading": {
+      "sourceHash": "ba3bbbe10d8bef66441c88536ce7b8e724e2829b59a3da658654f4961cd61ae5",
+      "value": "Cargando…"
+    },
+    "common.saving": {
+      "sourceHash": "23e39291d6135814ed7c936e278974544b0df5fbf0eb0427b6700979b7472a93",
+      "value": "Guardando…"
+    },
+    "common.sending": {
+      "sourceHash": "b8ed5279e897be5def6b902caa5121b3c1ee6957209f715187878a93ae0ca8be",
+      "value": "Enviando…"
+    },
+    "common.verifying": {
+      "sourceHash": "63bbd08c916b4e99c5ea654a7ededb31b6ac8c8285fe05c0d9553afeb8b04323",
+      "value": "Verificando…"
+    },
+    "common.optional": {
+      "sourceHash": "59be71333c960fd08e7e4fe9862206d9355f0a9884121a5b50ef8b36efdfe4cf",
+      "value": "Opcional"
+    },
+    "common.required": {
+      "sourceHash": "4850b174b713d88cfc63de107830d5388929020e78abc91fc19bba7a6821625f",
+      "value": "Obligatorio"
+    },
+    "common.requestNewLink": {
+      "sourceHash": "6e14e7d721d75a60f4ade62668dddc8cb78f430f45e58d9e6cff620b1515f8ff",
+      "value": "Solicitar un nuevo enlace"
+    },
+    "nav.dashboard": {
+      "sourceHash": "67b696468610b879ed7f224dbf6b0861f27e39d20454cb9d7af1ec52d3e5eeaa",
+      "value": "Panel"
+    },
+    "nav.changePassword": {
+      "sourceHash": "3f9c991f63a9a376bb02fee8db355879a987ce640654bc66d20b4c6ff2e999be",
+      "value": "Cambiar contraseña"
+    },
+    "nav.mailSettings": {
+      "sourceHash": "f1d425b8fc0c701bf4dd2b4db1c14b4870fbbc97ff116a39d130066b30ebc60c",
+      "value": "Correo del centro"
+    },
+    "home.features.security.title": {
+      "sourceHash": "3ad4d6d5b77a6254548935c0fadf0e5f538b61d2fe0c1a52584df9abcbe5c3c0",
+      "value": "Identidad autoalojada"
+    },
+    "home.features.security.description": {
+      "sourceHash": "5388522076554bfc78cd0eedf21ab7aa69440863d22dc448dd1e898ed747b243",
+      "value": "Las cuentas, sesiones y restablecimientos siguen bajo tu control."
+    },
+    "home.features.tenancy.title": {
+      "sourceHash": "c02fa06fc6b5e78300f06d58ab4c374dfc91f4c46ec7c75b5f14d2c57a3dc4c3",
+      "value": "Hecho para centros"
+    },
+    "home.features.tenancy.description": {
+      "sourceHash": "fb89c3089ff164bd3a081ef94780658d9ff7b183469cd07b1a9e85509feed5e2",
+      "value": "Cada escuela conserva sus personas, su identidad de correo y sus límites de datos."
+    },
+    "home.features.locales.title": {
+      "sourceHash": "90f9762c0dfe97cb68bf882382bd29e0dbce04a78d5e34de8181322ad7129a33",
+      "value": "Listo en tres idiomas"
+    },
+    "home.features.locales.description": {
+      "sourceHash": "ae863df352211a1256af40ef3321b374dd266fda1a9b4f4a1eef1b020452896c",
+      "value": "Inglés, francés y español en todo el portal."
+    },
+    "about.title": {
+      "sourceHash": "708d406732033913d19ff2b822fa86fa9847f1f2bfdf43c6632cd976b30089a4",
+      "value": "Acerca de Athena"
+    },
+    "about.description": {
+      "sourceHash": "fdbfb20608253f0649d8b6137569b6df5a46dbf1f481f3be6db1b9f34128c20e",
+      "value": "Athena es una plataforma multiinquilino de gestión escolar para todos los niveles educativos."
+    },
+    "auth.highlights.secure": {
+      "sourceHash": "69b59cdf60b93988e49b373a9cca2455da3b1d6bfc392bbaa86282d14f45f3d4",
+      "value": "Cuentas seguras y autoalojadas"
+    },
+    "auth.highlights.institution": {
+      "sourceHash": "09dc4bdfc164edcc542cc7dc4b18fc2bac9a3fea67c7e149769476f848430684",
+      "value": "Tu centro, tu dominio"
+    },
+    "auth.highlights.multilingual": {
+      "sourceHash": "9a8cfb6698df2a498de9e2241a3ce04681be182f2c54b6885d87ac34dffcae71",
+      "value": "Inglés, francés y español"
+    },
+    "auth.login.title": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Iniciar sesión"
+    },
+    "auth.login.description": {
+      "sourceHash": "c90d9d9835b5ce8faee9a349a3edf77f84a4a3a1f2cda0cae6489e8d10729431",
+      "value": "Usa la cuenta que te dio tu centro."
+    },
+    "auth.login.forgot": {
+      "sourceHash": "30c1d8d3e912889307433b5fec7c012faf4c224ce8e0526ce2879c7a52cbd6cd",
+      "value": "¿Olvidaste tu contraseña?"
+    },
+    "auth.login.noAccount": {
+      "sourceHash": "1b545b23fae3997ad22c178200f7abf60572dcbb17cbcb10fbf7e358e457dcec",
+      "value": "¿No tienes cuenta?"
+    },
+    "auth.login.createAccount": {
+      "sourceHash": "b6ab95ea074921f69ca0d07c48cca688ca5406a08c82f4953b5131eb18c379e4",
+      "value": "Crea una"
+    },
+    "auth.login.submit": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Iniciar sesión"
+    },
+    "auth.login.submitting": {
+      "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
+      "value": "Iniciando sesión…"
+    },
+    "auth.login.error": {
+      "sourceHash": "7bb8611de17979d8112b36c553de9c583ceea8c101d2c59423aecd9d08c67434",
+      "value": "Correo o contraseña incorrectos, o sin acceso a este centro."
+    },
+    "auth.login.genericError": {
+      "sourceHash": "1c7cf279e076fea2b8176fb3816770acb661d581071a2b0e7d9addd6545e8253",
+      "value": "No se pudo iniciar sesión. Inténtalo de nuevo."
+    },
+    "auth.signup.title": {
+      "sourceHash": "86033f75a4c0876adfabca55e558f0ae8f9fa098506123fae47b7601411cc3e2",
+      "value": "Crear una cuenta"
+    },
+    "auth.signup.description": {
+      "sourceHash": "79037291cb8fbbee10ff1d6397f9781dd5d25e9f4a9a98145a1d959ce8af89c6",
+      "value": "Crea tu propia cuenta para {tenant}."
+    },
+    "auth.signup.lead": {
+      "sourceHash": "c80fc1db480724fcd7451e0178233b6fdb14b688571e460b89396b96d6b74d90",
+      "value": "Crea tu propia cuenta para este centro."
+    },
+    "auth.signup.disabled": {
+      "sourceHash": "127a969d44b56edde9aa68fb5a3f1e2c047f2882818e571537e1bdcf300e436b",
+      "value": "{tenant} no acepta registro por cuenta propia. Pide una invitación al administrador de tu centro."
+    },
+    "auth.signup.role": {
+      "sourceHash": "487880432b69c5f316de1af54ab8774b2aa14475d12dcb24f2980dffcf724f7c",
+      "value": "Soy"
+    },
+    "auth.signup.roleLearner": {
+      "sourceHash": "0815286c81c0a2b10ca38fcc85bb966b9dab29baeb5d2b1286adc5b831f443ed",
+      "value": "Estudiante"
+    },
+    "auth.signup.roleGuardian": {
+      "sourceHash": "1d228f258f494c8a88b8b785a63b8ea22ef34a530f6e9bd5899bbcecd3fce678",
+      "value": "Tutor"
+    },
+    "auth.signup.passwordHint": {
+      "sourceHash": "b46e3217f4cd18a40183aef61b538602349860f15cca38676e86ba26114e5fed",
+      "value": "Al menos 12 caracteres."
+    },
+    "auth.signup.submit": {
+      "sourceHash": "798ca2ce18bf2038bc13aaa33ebfe6db7020df5b4bba40f68e21462a9207db3d",
+      "value": "Crear cuenta"
+    },
+    "auth.signup.submitting": {
+      "sourceHash": "f2daf61e527b4f1cc077bff842c08d60cb55659f295db8b3827822d10056f80f",
+      "value": "Creando cuenta…"
+    },
+    "auth.signup.successTitle": {
+      "sourceHash": "7732287944e204a9b51ad6c271126f3e0140974f66936e21caed22f0d9c792fd",
+      "value": "Revisa tu correo"
+    },
+    "auth.signup.success": {
+      "sourceHash": "8476e46561736d3211cf6a6beb8d7e68ba552aa0badd87eb539ce5fd5a9f266b",
+      "value": "Enviamos un enlace de verificación a {email}. Ábrelo para activar tu cuenta de {tenant}."
+    },
+    "auth.signup.resend": {
+      "sourceHash": "900852de7cb8725f4e7f6ea076b7a7be127729c5510212f13973a14640fd232a",
+      "value": "Reenviar correo de verificación"
+    },
+    "auth.signup.resent": {
+      "sourceHash": "10399378985a95455b926561e133138e739dba155f9dd94e76ffffd5d8f7ec96",
+      "value": "Se ha enviado un nuevo correo de verificación."
+    },
+    "auth.signup.already": {
+      "sourceHash": "e77fea936d3e011848f62b927213d94d95a71bdca16e3d7490bcbd65e16824f0",
+      "value": "¿Ya tienes cuenta?"
+    },
+    "auth.signup.error": {
+      "sourceHash": "406e179388978d1c6babf568b91307bc2a4d7ff50b0643e6a5c6d6b6ab16c316",
+      "value": "No se pudo crear la cuenta. Inténtalo de nuevo."
+    },
+    "auth.verify.title": {
+      "sourceHash": "4d225196c4e23a7cbc975959c8a333b4a3d57e7cb5dfebfa9ff1a2bbf1a55ab8",
+      "value": "Verificación de correo"
+    },
+    "auth.verify.verifying": {
+      "sourceHash": "4cfab226b632242bfde036723f2ba2f62f559de6702ec5704a8bab872782543e",
+      "value": "Verificando tu correo…"
+    },
+    "auth.verify.success": {
+      "sourceHash": "3d596f0cf730f432b9a8b2854a27e28419cecc1172663bf225dd1c6f3b603522",
+      "value": "Tu correo está verificado. Ya puedes iniciar sesión."
+    },
+    "auth.verify.error": {
+      "sourceHash": "f54594c2b6cc58864eb21da06f4819ceddc547ca9d1b71906aa65abc2f70f3a3",
+      "value": "Este enlace de verificación no es válido o ha caducado."
+    },
+    "auth.verify.missingToken": {
+      "sourceHash": "4966b6763056c353017b01bcc5e85aa1508a4dadff2dbc964c077bc878c527cf",
+      "value": "A este enlace de verificación le falta el token."
+    },
+    "auth.verify.resendHint": {
+      "sourceHash": "25fb1da58abe5f87542a342f3cca7c446a31153abf8dc0bccae0554dea21489e",
+      "value": "Introduce tu correo para solicitar un nuevo enlace de verificación."
+    },
+    "auth.verify.resend": {
+      "sourceHash": "900852de7cb8725f4e7f6ea076b7a7be127729c5510212f13973a14640fd232a",
+      "value": "Reenviar correo de verificación"
+    },
+    "auth.verify.resent": {
+      "sourceHash": "b3fb007eda763c2746e087259c588ea76a542a3b93cad8e6eec331dfcaab156e",
+      "value": "Si la cuenta necesita verificación, se ha enviado un nuevo enlace."
+    },
+    "auth.verify.resendError": {
+      "sourceHash": "f7d24e0d48297faaf5c683c147498956935e0c1fe90f9fb5a0d8073bf1dee4bb",
+      "value": "No se pudo reenviar el correo de verificación."
+    },
+    "auth.forgot.title": {
+      "sourceHash": "bb42f8cd525dba08abc84f46244ced5e6aa3e3ead62480a47015f161c7049ac7",
+      "value": "Olvidé mi contraseña"
+    },
+    "auth.forgot.description": {
+      "sourceHash": "1d117884ffd65349141a8cf159360bcf4a305f7e4914f48cdd41ad45f34f08a7",
+      "value": "Introduce tu correo y te enviaremos un enlace de restablecimiento."
+    },
+    "auth.forgot.submit": {
+      "sourceHash": "708c5d67ba8e28180491d9ba9532242470f83e2cd577387055cdd27226b760c4",
+      "value": "Enviar enlace"
+    },
+    "auth.forgot.submitting": {
+      "sourceHash": "b8ed5279e897be5def6b902caa5121b3c1ee6957209f715187878a93ae0ca8be",
+      "value": "Enviando…"
+    },
+    "auth.forgot.success": {
+      "sourceHash": "ef9ad0e22e56a5090d5d7aee5af9b01f52e6008b02b07b54ccaa31514c9f7230",
+      "value": "Si existe una cuenta para {email}, enviamos un enlace de restablecimiento. Caduca en una hora."
+    },
+    "auth.forgot.error": {
+      "sourceHash": "91bd0e28cfe5e4ebabc929e2e8bb89bfb413582c17808cc3a2c176f81a2e3c83",
+      "value": "No se pudo solicitar el restablecimiento. Inténtalo de nuevo."
+    },
+    "auth.reset.title": {
+      "sourceHash": "833b8512168fcc8844457a5355c6db45c59f0f18850b1be02e636f22be9ff429",
+      "value": "Elige una nueva contraseña"
+    },
+    "auth.reset.passwordHint": {
+      "sourceHash": "b46e3217f4cd18a40183aef61b538602349860f15cca38676e86ba26114e5fed",
+      "value": "Al menos 12 caracteres."
+    },
+    "auth.reset.mismatch": {
+      "sourceHash": "f694aaa8da2c0516e83b31f138b07d8bc8acd63b8b024534c0b46215097aa431",
+      "value": "Las contraseñas no coinciden."
+    },
+    "auth.reset.missingToken": {
+      "sourceHash": "d28d623b36e57b823e81e5856b6ee6f3d21818cd08e03437d531347094e7615a",
+      "value": "A este enlace le falta el token. Solicita uno nuevo."
+    },
+    "auth.reset.submit": {
+      "sourceHash": "3f9c991f63a9a376bb02fee8db355879a987ce640654bc66d20b4c6ff2e999be",
+      "value": "Cambiar contraseña"
+    },
+    "auth.reset.submitting": {
+      "sourceHash": "23e39291d6135814ed7c936e278974544b0df5fbf0eb0427b6700979b7472a93",
+      "value": "Guardando…"
+    },
+    "auth.reset.success": {
+      "sourceHash": "15e85184c1ade8d7c9b22306c1bd1babcb1cdcb8f748ddad487ded112c6ccd8c",
+      "value": "Tu contraseña se ha cambiado y se cerraron las demás sesiones."
+    },
+    "auth.reset.signInAgain": {
+      "sourceHash": "0c77656273dde0f767015ff3c72fdc35db2d52a52901f1ccf5f93f74689ec079",
+      "value": "Inicia sesión con tu nueva contraseña"
+    },
+    "auth.reset.error": {
+      "sourceHash": "81af3a42112c1814702d64af7bf9f387ceb7f7263adf2920b637de2ac5253c8f",
+      "value": "Este enlace no es válido o ha caducado. Solicita uno nuevo."
+    },
+    "account.password.title": {
+      "sourceHash": "3f9c991f63a9a376bb02fee8db355879a987ce640654bc66d20b4c6ff2e999be",
+      "value": "Cambiar contraseña"
+    },
+    "account.password.description": {
+      "sourceHash": "338476ea892ccfbb7b6974889babb8d16086361a951f1d975777e6b60b6d7efa",
+      "value": "Elige una contraseña segura que no hayas usado antes."
+    },
+    "account.password.success": {
+      "sourceHash": "4a2e670891b4f34fe4eac364b8ef81fe3438ad5aba22ef8abbb31bc774efe4f1",
+      "value": "Tu contraseña se ha cambiado. Se cerraron las demás sesiones."
+    },
+    "account.password.error": {
+      "sourceHash": "7eb1480a34534f8644251c68aeba172233f9c190609140154aa7f660a088c46a",
+      "value": "No se pudo cambiar tu contraseña."
+    },
+    "account.password.submit": {
+      "sourceHash": "3f9c991f63a9a376bb02fee8db355879a987ce640654bc66d20b4c6ff2e999be",
+      "value": "Cambiar contraseña"
+    },
+    "admin.dashboard.title": {
+      "sourceHash": "dd02f0d0cb1d9cf97838485629e0360df88d9ec45234c46109779abfd738e829",
+      "value": "Panel de administración"
+    },
+    "admin.dashboard.signedInAs": {
+      "sourceHash": "c006271fd0989acd85158856c9b0c24db9249896e9b5ef6dd03904494005d638",
+      "value": "Sesión iniciada como {name} ({role}) en {tenant}."
+    },
+    "admin.dashboard.loading": {
+      "sourceHash": "3d3c04cbc07b2cc869cc8826900dba6c4a82d61a6a838692e8e83de96d34029c",
+      "value": "Cargando sesión…"
+    },
+    "admin.dashboard.links": {
+      "sourceHash": "46e978d0c19397c7d0318f6440950c15e046f5841a0feb03c35fdc68e1dfc68a",
+      "value": "Accesos rápidos"
+    },
+    "admin.mail.title": {
+      "sourceHash": "f1d425b8fc0c701bf4dd2b4db1c14b4870fbbc97ff116a39d130066b30ebc60c",
+      "value": "Correo del centro"
+    },
+    "admin.mail.descriptionTenant": {
+      "sourceHash": "0627c8495625429ba6c1b83cc04fd9db59f1b379e5d7ea5c2d678973550d0dda",
+      "value": "Este centro envía correos a través de su propio servidor SMTP."
+    },
+    "admin.mail.descriptionDefault": {
+      "sourceHash": "0f732c66ed1f43cefd7076de089d942d8f7b5f6313fd569f76268df2ec3874c8",
+      "value": "Este centro usa actualmente el SMTP de la aplicación. Guarda el servidor SMTP de tu escuela para que la verificación, el restablecimiento y los correos escolares salgan de tu propio dominio."
+    },
+    "admin.mail.tenantBadge": {
+      "sourceHash": "3162087c82e68389b950b3d95623fe753d8c0d50770a937394a9af25f48a78bf",
+      "value": "SMTP del centro"
+    },
+    "admin.mail.defaultBadge": {
+      "sourceHash": "1907ed3c20082f72d4692bdb73bf59ae14895726c450f236f78f2dcb259ffe98",
+      "value": "Predeterminado"
+    },
+    "admin.mail.smtpHost": {
+      "sourceHash": "ab328f83926c40ddac11163635824f6d861edb56ac12d51746b551ae55beeb50",
+      "value": "Host SMTP"
+    },
+    "admin.mail.port": {
+      "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
+      "value": "Puerto"
+    },
+    "admin.mail.secure": {
+      "sourceHash": "73ffefde8ed192250cbf1c81c4bd92f5d647aad2409e4042507f0d2c26ebeb9c",
+      "value": "Usar TLS implícito (normalmente puerto 465; desactívalo para STARTTLS en 587)"
+    },
+    "admin.mail.username": {
+      "sourceHash": "ccbee5c5ef65685abf8b6441761565f9cae12c7ee91c0d65e4c335358fe3f985",
+      "value": "Usuario SMTP"
+    },
+    "admin.mail.smtpPassword": {
+      "sourceHash": "74eae55b2fbdccca0449a7694b5f5c30693bbf4944f02695d58edcc6472c0fc2",
+      "value": "Contraseña SMTP"
+    },
+    "admin.mail.passwordHint": {
+      "sourceHash": "d2059827d66f8f596d976add82b1f7a9ef34c30368652ccb5995104ddc97d749",
+      "value": "La contraseña se cifra en reposo y nunca se vuelve a mostrar. Vuelve a introducirla para guardar."
+    },
+    "admin.mail.fromName": {
+      "sourceHash": "b28f93eabf3b40d2ab6ac8cbdaaa626434d302168d2a6451e8d54cccbcc192c7",
+      "value": "Nombre del remitente"
+    },
+    "admin.mail.fromEmail": {
+      "sourceHash": "f1fec5345ea65ba99cec0831488fc5b59f104b91d1ef5a5439f11b448c0cce91",
+      "value": "Correo del remitente"
+    },
+    "admin.mail.replyTo": {
+      "sourceHash": "6b9c49b7292f9579fd881dfcc624967dc3a5702f63d7ac7ce54771b5a6e9f73a",
+      "value": "Responder a"
+    },
+    "admin.mail.save": {
+      "sourceHash": "9349c031543405975e1e2dda31f5004b749f15805310c833bbf1c26db26f542a",
+      "value": "Guardar configuración SMTP"
+    },
+    "admin.mail.saveSuccess": {
+      "sourceHash": "36ebe62b9a79203b9e0f231d7e0d834b18089e3292e7997db4b79f5ce57999f8",
+      "value": "Configuración SMTP guardada. Este centro ya envía sus propios correos con este servidor."
+    },
+    "admin.mail.saveError": {
+      "sourceHash": "b026218ff29ebb12fa006bffc6f87da9a3c06acc26a5e2bb42fbaea0de49c1a9",
+      "value": "No se pudo guardar la configuración SMTP."
+    },
+    "admin.mail.testTitle": {
+      "sourceHash": "edc014363ddb8cf9e7bd64603f5f485f1a6cbe549ed9a131116e48c846f8c72d",
+      "value": "Enviar una prueba"
+    },
+    "admin.mail.testDescription": {
+      "sourceHash": "800291b74b1880d1b432ed0b7aa6963ada81b00950fe602ba7ff54a1cbf98cca",
+      "value": "Prueba la configuración efectiva antes de usarla para los correos del centro."
+    },
+    "admin.mail.testTo": {
+      "sourceHash": "9bcbb3bc11e28c336a117a7dc8f19cf10af18deff70cea40d3defac51602b490",
+      "value": "Enviar a"
+    },
+    "admin.mail.testSubmit": {
+      "sourceHash": "46ebd7db3f8cf6caefdb366ccba12cda0f1b4de8e6e7eaf914a3d9e4c9452219",
+      "value": "Enviar correo de prueba"
+    },
+    "admin.mail.testing": {
+      "sourceHash": "b8ed5279e897be5def6b902caa5121b3c1ee6957209f715187878a93ae0ca8be",
+      "value": "Enviando…"
+    },
+    "admin.mail.testSuccess": {
+      "sourceHash": "2b29455eb3f9f1e97d89a63585c7c37e78ed18877b587b216757a9459c224a28",
+      "value": "Correo de prueba enviado mediante la configuración SMTP {source}."
+    },
+    "admin.mail.testLog": {
+      "sourceHash": "f2f84ace612c5d8f88d6f64f803367335ff895cb1f282156ac3b8c7d836add84",
+      "value": "Correo de prueba mostrado en el registro de desarrollo; SMTP solo está disponible en Cloudflare."
+    },
+    "admin.mail.testError": {
+      "sourceHash": "7ffa17d9c69654a58c3d3765fe3dcbd0bd59b1f9a89c81365a7fa67ec6af8225",
+      "value": "La prueba SMTP falló."
+    },
+    "admin.mail.loadError": {
+      "sourceHash": "1a7f5ed492bbbbe135a37f710c905a0785ff07bdb40f17f076c51d289ee1f428",
+      "value": "No se pudo cargar la configuración de correo."
+    },
+    "admin.mail.loading": {
+      "sourceHash": "dea46ee63c5338737bcc8e1158722946e903558b9c50b1dd5b65b13da43c2dfd",
+      "value": "Cargando configuración de correo…"
+    },
+    "home.welcomeTenant": {
+      "sourceHash": "005b62a879cb8d38a2d81cf8e8456b6aa5c0d8a2cac8d9e6801e98b25c6e2111",
+      "value": "Bienvenido a {tenant}"
+    },
+    "home.institutionPortal": {
+      "sourceHash": "b03aea8a57d8468b2d951d4bb05f9a07d2b5c683a8e9c88019d16afb3f984de7",
+      "value": "Portal de la institución"
+    },
+    "home.ctaTitle": {
+      "sourceHash": "86f9b5088f8be96947890d0ece436b2ca47680301ea20f601d2aa67dba1f8382",
+      "value": "¿Listo para empezar?"
+    },
+    "home.ctaDescription": {
+      "sourceHash": "627f099936a44557fc05c5a93a8fbd8dd2526204e88ea61ec9b85aa28bb248db",
+      "value": "Inicie sesión para acceder a expedientes académicos, cursos, asistencia y herramientas institucionales."
+    },
+    "about.tagline": {
+      "sourceHash": "952a900cf66778de53bb33612eb9b0f7433cfe2ed36720be060340bc550e9c82",
+      "value": "Diseñado para todos los niveles educativos, desde la educación inicial hasta las universidades."
+    },
+    "about.missionTitle": {
+      "sourceHash": "7294ef533b3b0147579df693fb1fcf1ed0473121608b8a736c20b8f267e3047e",
+      "value": "Misión de la plataforma"
+    },
+    "about.missionDesc": {
+      "sourceHash": "19426a4d7162fb997edd42a26f23fdeca765e4c047c7fb6e77addfc2159eff07",
+      "value": "Reemplazar las herramientas escolares obsoletas y fragmentadas por una plataforma moderna basada en Cloudflare que garantiza el aislamiento de datos, la autonomía institucional y un rendimiento ultrarrápido."
+    },
+    "about.capabilitiesTitle": {
+      "sourceHash": "ebba8bbadd02583ba232099c4a5a17d96f86de03a353ae1c477b7e226bf87d66",
+      "value": "Pilares arquitectónicos fundamentales"
+    },
+    "about.pillars.tenancy.title": {
+      "sourceHash": "5a95a1dbe647caf6e62a460fc3fab5b5fec7bffd0f75fca67c225bd900206ece",
+      "value": "Multi-inquilino estricto"
+    },
+    "about.pillars.tenancy.description": {
+      "sourceHash": "6575961df43acb51040f63804bddfc26ee1f144f6253929d66dab3283d85587a",
+      "value": "Cada institución mantiene sus propios dominios, comunicaciones personalizadas, servidor SMTP dedicado y un estricto aislamiento de base de datos."
+    },
+    "about.pillars.academics.title": {
+      "sourceHash": "dc1796019dd097f1332087856d3ee5cc6321022386f546d8b6c019a5eb84725a",
+      "value": "Modelo académico universal"
+    },
+    "about.pillars.academics.description": {
+      "sourceHash": "5b663f3b6ab00dd26db965b55b8b025ff8da8451e7e0cbe72ad5ddbfce9ea6f9",
+      "value": "Escalas de calificación configurables, períodos académicos, divisiones de clase y seguimiento del estudiante adaptables a cualquier sistema educativo."
+    },
+    "about.pillars.security.title": {
+      "sourceHash": "af203d7a9ac2f1e7a33f556e88fbe5aed6c06f9d137c260bc29ec1b80b9ef4d9",
+      "value": "Identidad autoalojada y Zero Trust"
+    },
+    "about.pillars.security.description": {
+      "sourceHash": "72d2313c161af4c421d195093d85b9908ab420118c69ef2850841e4b220ad41d",
+      "value": "Cookies de sesión vinculadas al dominio, seguridad de contraseñas PBKDF2, control de acceso basado en roles y trazabilidad inmutable."
+    },
+    "about.pillars.scale.title": {
+      "sourceHash": "27529afafe0f03265394e447af77fbee3f6d981709b8aae639e06f329f4b475a",
+      "value": "Rendimiento en el borde y verdad en PostgreSQL"
+    },
+    "about.pillars.scale.description": {
+      "sourceHash": "b373d5af6b34d94ada9a335e6c8450aac7685f1c47fc6e02e36436f3fed80e73",
+      "value": "El enrutamiento perimetral con Cloudflare Workers junto con la agrupación de conexiones PostgreSQL Hyperdrive garantiza la capacidad para 1 millón de usuarios activos diarios."
+    },
+    "about.backHome": {
+      "sourceHash": "eec78426776352f1ec59953c188e053590e17399c3948d810c1b020a8f224da4",
+      "value": "Volver al inicio"
+    },
+    "admin.dashboard.profileTitle": {
+      "sourceHash": "be935533233975d1d92abcb24591d721bd0926d4eb3cf891c0170f9ddf3cfef9",
+      "value": "Contexto de la institución"
+    },
+    "admin.dashboard.institutionLabel": {
+      "sourceHash": "65a1553729e30faf7ed329a80f1f3d6999751d84f49a117d1d8be87f25175fb3",
+      "value": "Institución"
+    },
+    "admin.dashboard.roleLabel": {
+      "sourceHash": "b2395ff630db9364c8c41d932aab2153026e4603507fc88410889c81280c98e1",
+      "value": "Rol de acceso"
+    },
+    "admin.dashboard.domainLabel": {
+      "sourceHash": "ba76c499009308126d5a9ffabaae64bd703b30589f5c94ac5021cc8134a85f1d",
+      "value": "Host canónico"
+    },
+    "admin.dashboard.sessionLabel": {
+      "sourceHash": "86e758ba3d6577236ac9a9ad7d9483e4ea3aedac91ca7b36b768c8577ae43246",
+      "value": "Seguridad de la sesión"
+    },
+    "admin.dashboard.sessionActive": {
+      "sourceHash": "b833f4259316d2794f246da710ef3e6151aea0983cff1fa729601b98988df8b4",
+      "value": "Vinculada al dominio y activa"
+    },
+    "admin.dashboard.mailLabel": {
+      "sourceHash": "616149f563e4b00d9df114cf4d14d053be295021361b2848be5d55060d447c81",
+      "value": "Servicio de correo"
+    },
+    "admin.dashboard.mailTenant": {
+      "sourceHash": "ee7d06a4c330bb4f90aac1720017abb46388a955232f751c8a26ac1635403e4e",
+      "value": "Servidor SMTP personalizado"
+    },
+    "admin.dashboard.mailDefault": {
+      "sourceHash": "8e892df25c8e4c233efe609f5a275d5646e6a472654b83332506c58b48c82b35",
+      "value": "SMTP predeterminado del sistema"
+    },
+    "admin.dashboard.mailDesc": {
+      "sourceHash": "81f456abb0177388905ccd0cfad1a42c80a52b9784e7c7b127ffb2c9aa898058",
+      "value": "Configure las credenciales SMTP de la institución, el cifrado y los encabezados de salida."
+    },
+    "admin.dashboard.passwordDesc": {
+      "sourceHash": "60219f7bba517cfaeb14ea25f44c159c6d3db007130bea83b8b9a2c93d0e363b",
+      "value": "Actualice sus credenciales e invalide las sesiones de usuario obsoletas."
+    },
+    "admin.dashboard.quickActions": {
+      "sourceHash": "de106105ee9f1dd9ffae4ffa139e038f00530f9ccdb7320bbfca56071ef47270",
+      "value": "Herramientas de gestión"
+    }
+  }
+}

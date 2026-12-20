@@ -1,6 +1,11 @@
 # 0005 — Managed identity + Cedar/ReBAC
 
-> **Status:** Accepted · **Date:** 2026-11-10 · **Owner:** Security & Architecture
+> **Status:** Partially superseded by [ADR-0012](0012-self-hosted-auth-nuxt-auth-utils.md) (§Customer
+> identity and §Sessions) · **Date:** 2026-11-10
+> The Authorization decision (Cedar/ReBAC) remains in force. §Service-to-service is amended by
+> [ADR-0013](0013-internal-service-authentication.md): signed service tokens are the phase 2 target;
+> phase 1 uses a shared internal token with binding-only reachability.
+> **Owner:** Security & Architecture
 
 ## Context
 
@@ -35,13 +40,13 @@ vectors, invalidation events, session authority in Postgres, pen test.
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| Build auth in-house | High security risk and cost; not differentiated. |
-| Keycloak self-hosted | Another cluster to operate; conflicts with low-ops goal. |
-| Cloudflare Access for customers | Workforce-oriented; not a CIAM for millions of parents/learners. |
-| RBAC only | Cannot express guardian/teacher relationships safely. |
-| OpenFGA/SpiceDB hosted | Another service/DB to operate; Cedar + Postgres covers current graph. |
+| Option                          | Why rejected                                                          |
+| ------------------------------- | --------------------------------------------------------------------- |
+| Build auth in-house             | High security risk and cost; not differentiated.                      |
+| Keycloak self-hosted            | Another cluster to operate; conflicts with low-ops goal.              |
+| Cloudflare Access for customers | Workforce-oriented; not a CIAM for millions of parents/learners.      |
+| RBAC only                       | Cannot express guardian/teacher relationships safely.                 |
+| OpenFGA/SpiceDB hosted          | Another service/DB to operate; Cedar + Postgres covers current graph. |
 
 ## References
 

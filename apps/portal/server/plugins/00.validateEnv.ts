@@ -1,0 +1,24 @@
+export default defineNitroPlugin(() => {
+  const config = useRuntimeConfig();
+
+  if (!config.appSecret || config.appSecret.length < 32) {
+    throw new Error(
+      "NUXT_APP_SECRET is required and must be at least 32 characters. Sessions cannot be sealed safely.",
+    );
+  }
+
+  if (!config.internalServiceToken || config.internalServiceToken.length < 32) {
+    throw new Error("NUXT_INTERNAL_SERVICE_TOKEN is required and must be at least 32 characters.");
+  }
+
+  for (const [key, value] of [
+    ["tenantServiceUrl", config.tenantServiceUrl],
+    ["identityServiceUrl", config.identityServiceUrl],
+    ["notificationServiceUrl", config.notificationServiceUrl],
+    ["translationServiceUrl", config.translationServiceUrl],
+  ] as const) {
+    if (!URL.canParse(value)) {
+      throw new Error(`${key} must be a valid URL.`);
+    }
+  }
+});

@@ -1,0 +1,17 @@
+name: translation-service
+bounded_context: localization
+tier: 2
+owner: platform-team
+data:
+  schema: none
+  classification: internal
+  retention: none
+api:
+  public: false
+  version: v1
+slo:
+  availability: 99.9
+  latency_p95_ms: 800
+dependencies:
+  sync: [azure-translator]
+  async: []

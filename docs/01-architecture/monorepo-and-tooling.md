@@ -74,27 +74,37 @@ schoolmgt/
 
 - **Apps** are replaceable presentation layers. They never own business invariants or SQL.
 - **Services** are the deployable unit and the ownership boundary.
-- **Packages** are shared *technical* capabilities and contracts. Domain rules do not live in
+- **Packages** are shared _technical_ capabilities and contracts. Domain rules do not live in
   packages shared across bounded contexts.
 - **Infra** is code, reviewed like code, with plan output in pull requests.
 - **Docs** travel with the code they describe.
 
 ### Migrating the current prototype
 
-The repository currently has a single Nuxt app (`app/`, `server/`, `shared/`, `public/`). In Phase 2:
+The Nuxt prototype has been moved into `apps/portal/` and the root is now a pnpm/Turborepo workspace.
+The original internal Nuxt layout is unchanged.
 
-1. Move the Nuxt app into `apps/portal/` without changing its internal Nuxt structure.
-2. Keep `server/api/health.get.ts` as a BFF health route; move admin placeholders into `apps/admin/`.
-3. Make the root `package.json` a private workspace root (`private: true`, no app dependencies).
-4. Add `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, shared configs and the service
-   generator.
-5. Create `services/gateway`, `services/tenant`, `services/identity`, `services/authorization`,
-   `services/audit` from the template; wire them through service bindings.
-6. Delete nothing until the new path is verified; migrate route by route behind a flag.
+Completed:
 
-The existing prototype is useful for UI exploration but must not become a second source of truth.
+1. Moved `app/`, `server/`, `shared/`, `public/`, `nuxt.config.ts` and `tsconfig.json` into
+   `apps/portal/`.
+2. Converted the root `package.json` into a private workspace root with Turborepo scripts.
+3. Added `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, shared packages and the first
+   service skeletons.
+4. Created `services/gateway`, `tenant`, `identity`, `authorization` and `audit` with health routes,
+   security headers, Wrangler configs and `service.yaml`.
+
+Remaining:
+
+1. Replace the prototype pages with the real portal shell and auth BFF.
+2. Implement tenant provisioning, session/identity flows and the authorization PDP.
+3. Add PostgreSQL/Hyperdrive, Drizzle migrations and RLS to the first service.
+4. Add Terraform-managed Cloudflare resources and preview environments.
+
+The prototype remains useful for UI exploration but must not become a second source of truth.
 
 ## 2. Technology baseline| Concern | Choice | Notes |
+
 |---|---|---|
 | Package manager | pnpm 10 (workspaces, strict peer deps) | Lockfile committed; `packageManager` pinned. |
 | Task runner | Turborepo 2 | Affected builds; remote cache in R2. |
@@ -104,8 +114,8 @@ The existing prototype is useful for UI exploration but must not become a second
 | Frontend | Nuxt 4, Vue 3, Nuxt UI, Tailwind | SSR + islands; PWA. |
 | Validation | Zod | Every boundary; schemas are the source of types. |
 | ORM | Drizzle ORM + Drizzle Kit | `postgres-js` driver through Hyperdrive. |
-| Database | PostgreSQL 17 | Regional, per-service schema. |
-| Testing | Vitest, `@cloudflare/vitest-pool-workers`, Playwright, Pact-style contracts | See [Test strategy](../08-quality/test-strategy.md). |
+| Database | PostgreSQL 18 | Regional, per-service schema. |
+| Testing | Vitest, `@cloudflare/vitest-pool-workers`, Playwright, Pact-style contracts | Tests live in a dedicated `test/` folder, never beside source. See [Test strategy](../08-quality/test-strategy.md). |
 | Lint/format | ESLint 9 flat config, Prettier, Stylelint | CI enforced. |
 | Git hooks | Husky + lint-staged + commitlint | Conventional Commits. |
 | Versioning | Changesets (packages), service deploy tags | Independent service deploys. |
@@ -137,14 +147,14 @@ flowchart TD
   APPS --> CONTRACTS
 ```
 
-| From | May import | Must never import |
-|---|---|---|
-| `domain` | `domain-kit`, standard library | Drizzle, Cloudflare bindings, HTTP, another domain |
-| `application` | `domain`, `contracts`, ports | Drizzle, R2/KV/Queues, H3/Nitro |
-| `infrastructure` | `domain`, `application` ports, `cloudflare` | HTTP handlers |
-| `http` | `application`, `contracts`, `platform` | Drizzle directly, another service's source |
-| `apps/*` | `contracts`, `ui`, `platform` | `services/*/src`, Drizzle, service bindings directly |
-| Any service | its own code, `packages/*` | another service's source code |
+| From             | May import                                  | Must never import                                    |
+| ---------------- | ------------------------------------------- | ---------------------------------------------------- |
+| `domain`         | `domain-kit`, standard library              | Drizzle, Cloudflare bindings, HTTP, another domain   |
+| `application`    | `domain`, `contracts`, ports                | Drizzle, R2/KV/Queues, H3/Nitro                      |
+| `infrastructure` | `domain`, `application` ports, `cloudflare` | HTTP handlers                                        |
+| `http`           | `application`, `contracts`, `platform`      | Drizzle directly, another service's source           |
+| `apps/*`         | `contracts`, `ui`, `platform`               | `services/*/src`, Drizzle, service bindings directly |
+| Any service      | its own code, `packages/*`                  | another service's source code                        |
 
 Enforcement:
 
@@ -183,14 +193,14 @@ Enforcement:
 
 ### 4.2 What is banned
 
-| Pattern | Rule |
-|---|---|
-| `any` (explicit or implicit) | `@typescript-eslint/no-explicit-any: error` |
-| Unsafe `as SomeType` on external/untrusted data | `no-restricted-syntax` + review; use Zod parse |
-| `@ts-ignore` | `@typescript-eslint/ban-ts-comment: error`; `@ts-expect-error` requires description + expiry ticket |
-| Non-null assertion on untrusted values | `@typescript-eslint/no-non-null-assertion: error` |
-| Floating promises | `@typescript-eslint/no-floating-promises: error` |
-| Unawaited async in handlers | `@typescript-eslint/no-misused-promises: error` |
+| Pattern                                         | Rule                                                                                                |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `any` (explicit or implicit)                    | `@typescript-eslint/no-explicit-any: error`                                                         |
+| Unsafe `as SomeType` on external/untrusted data | `no-restricted-syntax` + review; use Zod parse                                                      |
+| `@ts-ignore`                                    | `@typescript-eslint/ban-ts-comment: error`; `@ts-expect-error` requires description + expiry ticket |
+| Non-null assertion on untrusted values          | `@typescript-eslint/no-non-null-assertion: error`                                                   |
+| Floating promises                               | `@typescript-eslint/no-floating-promises: error`                                                    |
+| Unawaited async in handlers                     | `@typescript-eslint/no-misused-promises: error`                                                     |
 
 ### 4.3 What is allowed (documented exceptions)
 
@@ -204,16 +214,16 @@ Enforcement:
 
 ### 4.4 Type sources
 
-| Source | Type mechanism |
-|---|---|
-| HTTP request | `readValidatedBody(event, schema.parse)` → `z.infer<typeof schema>` |
-| Query string | `readValidatedQuery(event, schema.parse)` |
-| Database row | `InferSelectModel<typeof table>` |
-| Insert | `InferInsertModel<typeof table>` |
-| Domain entity | Explicit class/interface; no Drizzle leakage |
-| Events | JSON Schema + Zod generated types, runtime validation |
-| Cloudflare env | `Env` interface + H3 module augmentation |
-| API response | `ApiResponse<T>` / `ProblemDetails` from `@athena/contracts` |
+| Source         | Type mechanism                                                      |
+| -------------- | ------------------------------------------------------------------- |
+| HTTP request   | `readValidatedBody(event, schema.parse)` → `z.infer<typeof schema>` |
+| Query string   | `readValidatedQuery(event, schema.parse)`                           |
+| Database row   | `InferSelectModel<typeof table>`                                    |
+| Insert         | `InferInsertModel<typeof table>`                                    |
+| Domain entity  | Explicit class/interface; no Drizzle leakage                        |
+| Events         | JSON Schema + Zod generated types, runtime validation               |
+| Cloudflare env | `Env` interface + H3 module augmentation                            |
+| API response   | `ApiResponse<T>` / `ProblemDetails` from `@athena/contracts`        |
 
 ### 4.5 H3 context augmentation
 
@@ -242,9 +252,19 @@ not cast.
 
 ```ts
 // services/student/src/http/enrolments.post.ts
+import { defineRouteMeta } from 'nitropack/runtime';
 import { enrolStudentSchema } from '@athena/contracts/student';
 import { defineEventHandler, readValidatedBody, setResponseStatus } from 'h3';
 import { EnrolStudent } from '../application/enrolStudent';
+
+defineRouteMeta({
+  openAPI: {
+    tags: ['enrolments'],
+    summary: 'Enrol a learner',
+    operationId: 'enrolStudent',
+    responses: { '201': { description: 'Enrolment created' } },
+  },
+});
 
 export default defineEventHandler(async (event) => {
   const input = await readValidatedBody(event, enrolStudentSchema.parse);
@@ -255,6 +275,9 @@ export default defineEventHandler(async (event) => {
   return result; // typed DTO
 });
 ```
+
+Every new route declares `defineRouteMeta`; Nitro adds it to `/openapi.json` and Swagger UI at
+`/docs` automatically. There is no separate spec file to maintain.
 
 ```ts
 // services/student/src/application/enrolStudent.ts
@@ -278,38 +301,54 @@ export class EnrolStudent {
 
 The domain has no Cloudflare or Drizzle import; the composition root wires the implementations.
 
-## 5. The C#-inspired layering, applied per service
+### 4.7 Test layout
+
+Tests live in a dedicated `test/` folder per package/service:
 
 ```text
+packages/contracts/
+├── src/index.ts
+└── test/index.test.ts
+```
+
+- Do not place `*.test.ts` next to source files.
+- Tests import from `../src/...`; they are not part of the production bundle.
+- `tsconfig.json` includes both `src/**/*.ts` and `test/**/*.ts`.
+- Vitest discovers `test/**/*.test.ts`; a test file with no assertions or no coverage of the
+  behaviour is a review defect.
+
+## 5. The C#-inspired layering, applied per service```text
+
 services/student/
 ├── src/
-│   ├── domain/
-│   │   ├── entities/            # Student, Enrolment, Guardian
-│   │   ├── value-objects/       # StudentNumber, Relationship, EffectivePeriod
-│   │   ├── policies/            # capacity, status transitions, consent rules
-│   │   ├── errors/              # DomainError subclasses
-│   │   └── ports/               # repository + service interfaces
-│   ├── application/
-│   │   ├── enrolStudent.ts      # use case (one public method)
-│   │   ├── withdrawStudent.ts
-│   │   └── dtos.ts
-│   ├── infrastructure/
-│   │   ├── db/schema.ts         # Drizzle tables for schema `student`
-│   │   ├── db/repositories.ts   # implements ports
-│   │   ├── cloudflare/          # KV/R2/Queue/DO adapters
-│   │   └── outbox.ts
-│   ├── http/
-│   │   ├── enrolments.post.ts
-│   │   └── students.get.ts
-│   ├── composition.ts           # dependency wiring per request
-│   └── worker.ts                # Nitro entry / bindings
-├── drizzle/                     # generated migrations
-├── test/                        # unit, integration, contract
+│ ├── domain/
+│ │ ├── entities/ # Student, Enrolment, Guardian
+│ │ ├── value-objects/ # StudentNumber, Relationship, EffectivePeriod
+│ │ ├── policies/ # capacity, status transitions, consent rules
+│ │ ├── errors/ # DomainError subclasses
+│ │ └── ports/ # repository + service interfaces
+│ ├── application/
+│ │ ├── enrolStudent.ts # use case (one public method)
+│ │ ├── withdrawStudent.ts
+│ │ └── dtos.ts
+│ ├── infrastructure/
+│ │ ├── db/schema.ts # Drizzle tables for schema `student`
+│ │ ├── db/repositories.ts # implements ports
+│ │ ├── cloudflare/ # KV/R2/Queue/DO adapters
+│ │ └── outbox.ts
+│ ├── http/
+│ │ ├── enrolments.post.ts
+│ │ └── students.get.ts
+│ ├── composition.ts # dependency wiring per request
+│ └── worker.ts # Nitro entry / bindings
+├── drizzle/ # generated migrations
+├── test/ # unit, integration, contract
 ├── wrangler.jsonc
 ├── service.yaml
 ├── openapi.yaml
 └── README.md
-```
+
+````
 
 **Rules**
 
@@ -321,9 +360,21 @@ services/student/
 - Cross-cutting concerns (auth, tracing, idempotency, audit) are middleware/adapters, not repeated in
   every handler.
 
-## 6. Cloudflare bindings and configuration
+### 5.1 Schema and query layout
 
-Each Worker has its own `wrangler.jsonc` (no shared global bindings).
+```text
+packages/database/src/schema/<schema>/<entity>.ts
+services/<service>/src/queries/<schema>/<entity>.ts
+````
+
+- Schema files are split by entity; related tables may share a file.
+- All option-like columns use PostgreSQL enums, never text.
+- Routes contain no database queries. They call query functions from `queries/`.
+- Query modules use relational queries (`db.query.*.findFirst/findMany` with `with`) by default;
+  `db.select`/joins are reserved for complex aggregates, reports, CTEs and window functions.
+- `getDatabase(event)` is allowed in a route; the query itself is not.
+
+## 6. Cloudflare bindings and configurationEach Worker has its own `wrangler.jsonc` (no shared global bindings).
 
 ```jsonc
 {
@@ -363,22 +414,22 @@ Rules:
 
 ```bash
 pnpm install
-pnpm db:up                 # Docker Postgres 17 + seed (or Neon branch)
+pnpm db:up                 # Docker Postgres 18 + seed (or Neon branch)
 pnpm db:migrate            # apply service migrations
 pnpm dev                   # Turborepo: apps + selected services via Miniflare
 pnpm dev --filter=portal --filter=student-service
 ```
 
-| Concern | Local approach |
-|---|---|
-| Workers runtime | `wrangler dev` / Miniflare; same bindings via `wrangler.jsonc` |
-| Database | Docker Postgres or a Neon branch; `HYPERDRIVE` local connection string |
-| Queues/Workflows/DO | Miniflare emulation; integration tests use `vitest-pool-workers` |
-| R2 | Miniflare local bucket |
-| Identity | Local OIDC stub or IdP dev tenant; never production credentials |
-| Email/SMS | Captured by a local sink; no real sends |
-| Payments | PSP sandbox keys; webhook replay fixtures |
-| Feature flags | Local config file, tenant-scoped |
+| Concern             | Local approach                                                               |
+| ------------------- | ---------------------------------------------------------------------------- |
+| Workers runtime     | `wrangler dev` / Miniflare; same bindings via `wrangler.jsonc`               |
+| Database            | Docker Postgres or a Neon branch; `HYPERDRIVE` local connection string       |
+| Queues/Workflows/DO | Miniflare emulation; integration tests use `vitest-pool-workers`             |
+| R2                  | Miniflare local bucket                                                       |
+| Identity            | Self-hosted auth stub or enterprise SSO tenant; never production credentials |
+| Email/SMS           | Captured by a local sink; no real sends                                      |
+| Payments            | PSP sandbox keys; webhook replay fixtures                                    |
+| Feature flags       | Local config file, tenant-scoped                                             |
 
 Parity rule: if a behaviour cannot be exercised locally or in a preview environment, it is not done.
 
@@ -424,21 +475,21 @@ Generated code is a starting point; reviewers still verify security, tenancy and
 
 ## 10. Conventions
 
-| Item | Convention | Example |
-|---|---|---|
-| TS files | `camelCase.ts` | `enrolStudent.ts` |
-| Vue components | `PascalCase.vue` | `StudentCard.vue` |
-| Nuxt routes | file-based, `[id]` for params | `server/api/students/[id].get.ts` |
-| Service name | singular domain + `-service` | `student-service` |
-| DB schema | singular domain | `student` |
-| Tables | plural `snake_case` | `student_guardians` |
-| API paths | plural `kebab-case` | `/v1/student-guardians` |
-| Events | `athena.<context>.<past-tense>.v<major>` | `athena.student.enrolled.v1` |
-| Permissions | `resource:action` | `invoice:void` |
-| Feature flags | `domain.capability` | `finance.autopay` |
-| Branches | `feat/<ticket>-<slug>`, `fix/...`, `chore/...` | `feat/SMS-142-guardian-portal` |
-| Commits | Conventional Commits | `feat(student): add guardian linkage` |
-| ADRs | `NNNN-title.md` | `0010-event-schema-registry.md` |
+| Item           | Convention                                     | Example                               |
+| -------------- | ---------------------------------------------- | ------------------------------------- |
+| TS files       | `camelCase.ts`                                 | `enrolStudent.ts`                     |
+| Vue components | `PascalCase.vue`                               | `StudentCard.vue`                     |
+| Nuxt routes    | file-based, `[id]` for params                  | `server/api/students/[id].get.ts`     |
+| Service name   | singular domain + `-service`                   | `student-service`                     |
+| DB schema      | singular domain                                | `student`                             |
+| Tables         | plural `snake_case`                            | `student_guardians`                   |
+| API paths      | plural `kebab-case`                            | `/v1/student-guardians`               |
+| Events         | `athena.<context>.<past-tense>.v<major>`       | `athena.student.enrolled.v1`          |
+| Permissions    | `resource:action`                              | `invoice:void`                        |
+| Feature flags  | `domain.capability`                            | `finance.autopay`                     |
+| Branches       | `feat/<ticket>-<slug>`, `fix/...`, `chore/...` | `feat/SMS-142-guardian-portal`        |
+| Commits        | Conventional Commits                           | `feat(student): add guardian linkage` |
+| ADRs           | `NNNN-title.md`                                | `0010-event-schema-registry.md`       |
 
 ## 11. Pull request checklist
 
@@ -458,12 +509,12 @@ Generated code is a starting point; reviewers still verify security, tenancy and
 
 ## 12. Tooling decisions and alternatives
 
-| Choice | Why | Alternative considered |
-|---|---|---|
-| pnpm + Turborepo | Fast, simple, language-agnostic, R2 remote cache | Nx (more powerful graph, heavier) |
-| Nitro for services | Same TS stack, Cloudflare preset, H3 helpers | Hono (leaner RPC), raw Workers |
-| Drizzle | Typed SQL + migrations, good Postgres support | Kysely (more explicit), Prisma (less CF-native) |
-| Zod | Runtime + static types, shared contracts | Valibot (smaller), TypeBox |
-| Vitest + workers pool | Real Worker runtime in tests | Jest (slower, no Workers pool) |
-| Changesets | Independent package versioning | Fixed monorepo version |
-| Wrangler + Terraform | Code deploy + account resources | Wrangler only (account drift), Terraform only (Worker code friction) |
+| Choice                | Why                                              | Alternative considered                                               |
+| --------------------- | ------------------------------------------------ | -------------------------------------------------------------------- |
+| pnpm + Turborepo      | Fast, simple, language-agnostic, R2 remote cache | Nx (more powerful graph, heavier)                                    |
+| Nitro for services    | Same TS stack, Cloudflare preset, H3 helpers     | Hono (leaner RPC), raw Workers                                       |
+| Drizzle               | Typed SQL + migrations, good Postgres support    | Kysely (more explicit), Prisma (less CF-native)                      |
+| Zod                   | Runtime + static types, shared contracts         | Valibot (smaller), TypeBox                                           |
+| Vitest + workers pool | Real Worker runtime in tests                     | Jest (slower, no Workers pool)                                       |
+| Changesets            | Independent package versioning                   | Fixed monorepo version                                               |
+| Wrangler + Terraform  | Code deploy + account resources                  | Wrangler only (account drift), Terraform only (Worker code friction) |

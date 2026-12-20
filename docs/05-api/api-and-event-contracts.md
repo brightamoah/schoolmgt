@@ -5,17 +5,20 @@
 > Public and internal APIs are contracts, not implementation details. They are versioned, documented
 > with OpenAPI 3.1, tested for compatibility, and generated from the same Zod schemas used at runtime.
 > Wire format is **snake_case** for API JSON and events; TypeScript may map to camelCase internally.
+>
+> **Runtime discovery:** every service generates `/openapi.json` from Nitro route metadata and
+> serves Swagger UI at `/docs`; see [Service API explorer](service-api-index.md) and `pnpm apis`.
 
 ## 1. API styles
 
-| Interface | Style | Transport | Audience |
-|---|---|---|---|
-| Public API | REST/JSON + OpenAPI 3.1 | HTTPS via gateway | Customers, partners |
-| App/BFF API | REST/JSON (private) | HTTPS via gateway | Athena frontends |
-| Internal service API | REST/JSON over service binding | Cloudflare internal | Other services |
-| Events | CloudEvents 1.0 JSON | Cloudflare Queues | Services, integrations |
-| Webhooks | CloudEvents + HMAC | HTTPS | Partners |
-| Bulk import/export | Async job + R2 signed URL | HTTPS | Admins |
+| Interface            | Style                          | Transport           | Audience               |
+| -------------------- | ------------------------------ | ------------------- | ---------------------- |
+| Public API           | REST/JSON + OpenAPI 3.1        | HTTPS via gateway   | Customers, partners    |
+| App/BFF API          | REST/JSON (private)            | HTTPS via gateway   | Athena frontends       |
+| Internal service API | REST/JSON over service binding | Cloudflare internal | Other services         |
+| Events               | CloudEvents 1.0 JSON           | Cloudflare Queues   | Services, integrations |
+| Webhooks             | CloudEvents + HMAC             | HTTPS               | Partners               |
+| Bulk import/export   | Async job + R2 signed URL      | HTTPS               | Admins                 |
 
 GraphQL is not used initially. If a partner/analytics graph is needed later, it is a BFF over the
 same contracts, not a second source of truth.
@@ -27,53 +30,53 @@ https://{tenant-host}/api/v1/{resource}
 https://api.athena.example/v1/{resource}          # platform/public API
 ```
 
-| Rule | Example |
-|---|---|
-| Plural nouns | `/v1/students` |
-| Kebab-case segments | `/v1/student-guardians` |
-| IDs in path | `/v1/students/{student_id}` |
-| Sub-resources | `/v1/students/{id}/enrolments` |
-| Actions as sub-resources | `/v1/invoices/{id}/void`, `/v1/transcripts/{id}/issue` |
-| No verbs for CRUD | `POST /v1/students`, not `/createStudent` |
-| Tenant from token | Never `/v1/tenants/{tenant_id}/students` for tenant users |
-| Platform admin | `/v1/platform/tenants/{id}` (separate scope, audited) |
+| Rule                     | Example                                                   |
+| ------------------------ | --------------------------------------------------------- |
+| Plural nouns             | `/v1/students`                                            |
+| Kebab-case segments      | `/v1/student-guardians`                                   |
+| IDs in path              | `/v1/students/{student_id}`                               |
+| Sub-resources            | `/v1/students/{id}/enrolments`                            |
+| Actions as sub-resources | `/v1/invoices/{id}/void`, `/v1/transcripts/{id}/issue`    |
+| No verbs for CRUD        | `POST /v1/students`, not `/createStudent`                 |
+| Tenant from token        | Never `/v1/tenants/{tenant_id}/students` for tenant users |
+| Platform admin           | `/v1/platform/tenants/{id}` (separate scope, audited)     |
 
 Status codes:
 
-| Code | Use |
-|---|---|
-| 200 | OK |
-| 201 | Created + `Location` |
-| 202 | Accepted (async job) + `Location` |
-| 204 | No content |
-| 400 | Malformed request |
-| 401 | Not authenticated |
-| 403 | Authenticated but not permitted |
-| 404 | Not found **or not visible in tenant** |
-| 409 | Conflict/idempotency/version |
-| 412 | Precondition failed (`If-Match`) |
-| 422 | Validation error (field-level) |
-| 429 | Rate limited + `Retry-After` |
-| 500 | Unexpected (no internals leaked) |
-| 503 | Dependency unavailable + `Retry-After` |
+| Code | Use                                    |
+| ---- | -------------------------------------- |
+| 200  | OK                                     |
+| 201  | Created + `Location`                   |
+| 202  | Accepted (async job) + `Location`      |
+| 204  | No content                             |
+| 400  | Malformed request                      |
+| 401  | Not authenticated                      |
+| 403  | Authenticated but not permitted        |
+| 404  | Not found **or not visible in tenant** |
+| 409  | Conflict/idempotency/version           |
+| 412  | Precondition failed (`If-Match`)       |
+| 422  | Validation error (field-level)         |
+| 429  | Rate limited + `Retry-After`           |
+| 500  | Unexpected (no internals leaked)       |
+| 503  | Dependency unavailable + `Retry-After` |
 
 ## 3. Request and response format
 
 ### 3.1 Headers
 
-| Header | Direction | Purpose |
-|---|---|---|
-| `Authorization: Bearer <token>` | Request | OAuth2/API key |
-| `Content-Type: application/json` | Request | JSON only |
-| `Accept: application/json` | Request | JSON only |
-| `Idempotency-Key` | Request | Write dedupe (UUID) |
-| `If-Match` | Request | Optimistic concurrency |
-| `traceparent` | Both | W3C distributed trace |
-| `X-Request-Id` | Both | Human support ID |
-| `ETag` | Response | Version/concurrency |
-| `Location` | Response | Created/async resource |
-| `RateLimit-*`, `Retry-After` | Response | Quotas |
-| `Sunset`, `Deprecation` | Response | Version lifecycle |
+| Header                           | Direction | Purpose                |
+| -------------------------------- | --------- | ---------------------- |
+| `Authorization: Bearer <token>`  | Request   | OAuth2/API key         |
+| `Content-Type: application/json` | Request   | JSON only              |
+| `Accept: application/json`       | Request   | JSON only              |
+| `Idempotency-Key`                | Request   | Write dedupe (UUID)    |
+| `If-Match`                       | Request   | Optimistic concurrency |
+| `traceparent`                    | Both      | W3C distributed trace  |
+| `X-Request-Id`                   | Both      | Human support ID       |
+| `ETag`                           | Response  | Version/concurrency    |
+| `Location`                       | Response  | Created/async resource |
+| `RateLimit-*`, `Retry-After`     | Response  | Quotas                 |
+| `Sunset`, `Deprecation`          | Response  | Version lifecycle      |
 
 ### 3.2 Success envelope
 
@@ -95,7 +98,7 @@ List:
 
 ```json
 {
-  "data": [ { "id": "..." }, { "id": "..." } ],
+  "data": [{ "id": "..." }, { "id": "..." }],
   "page_info": {
     "next_cursor": "eyJjcmVhdGVkX2F0IjoiMjAyNi0wOS0wMVQwODowMDowMFoiLCJpZCI6Ii4uLiJ9",
     "has_more": true,
@@ -143,16 +146,16 @@ Rules:
 
 ## 5. Pagination, filtering, sorting
 
-| Concern | Standard |
-|---|---|
-| Pagination | Cursor: `?limit=25&after=<cursor>`; max 100 |
-| Response | `page_info.next_cursor`, `has_more` |
-| Filtering | Allowlisted params: `?status=active&term_id=...`; repeated/comma lists |
-| Date ranges | `?created_from=...&created_to=...` (inclusive start, exclusive end) |
-| Sorting | `?sort=created_at` / `-created_at`; allowlist only |
-| Search | `?q=` with type allowlist; no arbitrary query language |
-| Sparse fields | `?fields=id,status,student_number` (allowlist) |
-| Expansion | `?include=guardians` (bounded, authorization-checked) |
+| Concern       | Standard                                                               |
+| ------------- | ---------------------------------------------------------------------- |
+| Pagination    | Cursor: `?limit=25&after=<cursor>`; max 100                            |
+| Response      | `page_info.next_cursor`, `has_more`                                    |
+| Filtering     | Allowlisted params: `?status=active&term_id=...`; repeated/comma lists |
+| Date ranges   | `?created_from=...&created_to=...` (inclusive start, exclusive end)    |
+| Sorting       | `?sort=created_at` / `-created_at`; allowlist only                     |
+| Search        | `?q=` with type allowlist; no arbitrary query language                 |
+| Sparse fields | `?fields=id,status,student_number` (allowlist)                         |
+| Expansion     | `?include=guardians` (bounded, authorization-checked)                  |
 
 No unbounded `limit`, no `OFFSET` for large sets, no client-controlled SQL/column names.
 
@@ -176,27 +179,27 @@ No unbounded `limit`, no `OFFSET` for large sets, no client-controlled SQL/colum
 
 ## 7. Authentication and scopes
 
-| Client | Auth | Scopes |
-|---|---|---|
-| Web app | OIDC + BFF session cookie | Session-bound permissions |
-| Mobile app | OIDC + PKCE, refresh rotation | Session-bound |
-| Partner API | OAuth2 client credentials | Explicit scopes |
-| Simple integration | API key (hashed) | Limited scopes |
-| Internal service | Service JWT | Service + tenant scopes |
+| Client             | Auth                                                 | Scopes                    |
+| ------------------ | ---------------------------------------------------- | ------------------------- |
+| Web app            | Self-hosted login + `nuxt-auth-utils` session cookie | Session-bound permissions |
+| Mobile app         | Self-hosted login + secure cookie/token exchange     | Session-bound             |
+| Partner API        | OAuth2 client credentials                            | Explicit scopes           |
+| Simple integration | API key (hashed)                                     | Limited scopes            |
+| Internal service   | Shared internal token (phase 1); signed per-caller token (phase 2) — [ADR-0013](../adr/0013-internal-service-authentication.md) | Service + tenant scopes (phase 2) |
 
 Scopes are coarse (`students:read`, `invoices:write`); fine-grained permissions are enforced by the
 PDP. A token's tenant claim is authoritative; a request body `tenant_id` is ignored/rejected.
 
 ## 8. Rate limits and quotas
 
-| Scope | Example | Enforcement |
-|---|---|---|
-| Per IP | 60 req/min unauthenticated | Edge/DO |
-| Per user | 600 req/min | Gateway/DO |
-| Per tenant | 5,000 req/min | Gateway/DO |
-| Per endpoint | Login 10/min, export 2/hour, payment 20/min | DO |
-| Bulk | 5 concurrent jobs | Queue admission |
-| Payload | 1 MB JSON; 25 MB upload (direct R2) | Edge |
+| Scope        | Example                                     | Enforcement     |
+| ------------ | ------------------------------------------- | --------------- |
+| Per IP       | 60 req/min unauthenticated                  | Edge/DO         |
+| Per user     | 600 req/min                                 | Gateway/DO      |
+| Per tenant   | 5,000 req/min                               | Gateway/DO      |
+| Per endpoint | Login 10/min, export 2/hour, payment 20/min | DO              |
+| Bulk         | 5 concurrent jobs                           | Queue admission |
+| Payload      | 1 MB JSON; 25 MB upload (direct R2)         | Edge            |
 
 Response:
 
@@ -234,16 +237,20 @@ Quotas are visible to tenant admins; a 429 includes a machine-readable reason.
 
 ## 11. Internal service APIs
 
-- Exposed only via service bindings; no public route.
+- Exposed only via service bindings; no public route (`workers_dev: false`, `preview_urls: false`).
 - Same JSON conventions, but optimized for service needs (batch, context).
-- Internal JWT with `aud`, `tenant_id`, `scope`, `trace_id`, `exp ≤ 60s`.
+- Phase 1 (implemented): every `/internal/**` route requires `x-athena-internal-token` (constant-time
+  compare, ≥ 32 characters, per environment); missing/invalid → `401 INTERNAL_AUTH_REQUIRED`.
+- Phase 2 (target): signed token with `aud`, `tenant_id`, `scope`, `trace_id`, `exp ≤ 60s`.
+- OpenAPI for internal routes is served only by `nitro dev`, never in production.
 - Timeout/deadline headers; idempotency keys; no retries on non-idempotent calls.
 - Contract tests between consumer and provider; consumer-driven where practical.
 - A service cannot call another service's database.
 
 ```http
 POST /internal/students/{id}/context
-Authorization: Bearer <service-jwt>
+x-athena-internal-token: <per-environment token>      # phase 1
+# Authorization: Bearer <service-token>               # phase 2
 x-athena-deadline-ms: 1500
 traceparent: 00-...
 ```

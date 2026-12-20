@@ -1,0 +1,28 @@
+{
+  "name": "@athena/tenant-service",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/validate-env.mjs \u0026\u0026 nitro dev --port 3002",
+    "build": "nitro build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rimraf .output .nitro"
+  },
+  "dependencies": {
+    "@athena/contracts": "workspace:*",
+    "@athena/database": "workspace:*",
+    "@athena/platform": "workspace:*",
+    "drizzle-orm": "1.0.0-rc.5",
+    "h3": "^1.15.11",
+    "nitropack": "^2.13.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261110.1",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}

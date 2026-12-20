@@ -7,15 +7,15 @@
 
 ## 1. Environments
 
-| Environment | Purpose | Data | Who | Lifetime |
-|---|---|---|---|---|
-| **Local** | Development | Synthetic + local Postgres/Miniflare | Engineers | Persistent |
-| **Preview** | Per-PR review | Branch database + seeded tenant | PR author/reviewers | TTL 72 h |
-| **Dev** | Integration | Synthetic | Engineering | Persistent |
-| **Staging** | Production-like validation | Anonymised/synthetic, never prod PII | Engineering/QA/security | Persistent |
-| **Production** | Customers | Real tenant data | Operated by platform | Persistent |
-| **Sandbox** | Partner/developer | Synthetic tenant | Partners | Persistent |
-| **Training** | Customer training | Synthetic | Customer success | Persistent |
+| Environment    | Purpose                    | Data                                 | Who                     | Lifetime   |
+| -------------- | -------------------------- | ------------------------------------ | ----------------------- | ---------- |
+| **Local**      | Development                | Synthetic + local Postgres/Miniflare | Engineers               | Persistent |
+| **Preview**    | Per-PR review              | Branch database + seeded tenant      | PR author/reviewers     | TTL 72 h   |
+| **Dev**        | Integration                | Synthetic                            | Engineering             | Persistent |
+| **Staging**    | Production-like validation | Anonymised/synthetic, never prod PII | Engineering/QA/security | Persistent |
+| **Production** | Customers                  | Real tenant data                     | Operated by platform    | Persistent |
+| **Sandbox**    | Partner/developer          | Synthetic tenant                     | Partners                | Persistent |
+| **Training**   | Customer training          | Synthetic                            | Customer success        | Persistent |
 
 Rules:
 
@@ -66,13 +66,13 @@ flowchart TB
 
 ## 3. Infrastructure as code
 
-| Layer | Tool | Scope |
-|---|---|---|
-| Cloudflare account resources | Terraform/OpenTofu | DNS, zones, WAF, API Shield, Access, R2, Queues, Hyperdrive, Logpush, Waiting Room, Turnstile, custom hostnames |
-| Worker code and bindings | Wrangler | Worker versions, routes, vars, secrets references, service bindings |
-| Postgres | Provider IaC/CLI + Drizzle | Databases, roles, extensions, schemas, migrations |
-| Observability | Terraform + config | Dashboards, alerts, SLOs, synthetics |
-| CI/CD | GitHub Actions workflows | Pipelines, environments, approvals |
+| Layer                        | Tool                       | Scope                                                                                                           |
+| ---------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Cloudflare account resources | Terraform/OpenTofu         | DNS, zones, WAF, API Shield, Access, R2, Queues, Hyperdrive, Logpush, Waiting Room, Turnstile, custom hostnames |
+| Worker code and bindings     | Wrangler                   | Worker versions, routes, vars, secrets references, service bindings                                             |
+| Postgres                     | Provider IaC/CLI + Drizzle | Databases, roles, extensions, schemas, migrations                                                               |
+| Observability                | Terraform + config         | Dashboards, alerts, SLOs, synthetics                                                                            |
+| CI/CD                        | GitHub Actions workflows   | Pipelines, environments, approvals                                                                              |
 
 Rules:
 
@@ -132,25 +132,25 @@ flowchart LR
 
 ### Required checks
 
-| Check | Tool | Blocking |
-|---|---|---|
-| Format/lint | Prettier, ESLint | Yes |
-| Typecheck | `tsc --noEmit` per project | Yes |
-| Unit | Vitest | Yes |
-| Integration | `@cloudflare/vitest-pool-workers` + Postgres | Yes |
-| Contract | Pact-style / OpenAPI diff | Yes |
-| SAST | CodeQL + Semgrep | Yes |
-| SCA/license | OSV/Dependabot + license check | Yes |
-| Secret scan | Gitleaks | Yes |
-| IaC scan | Checkov/tfsec/Conftest | Yes |
-| Migration test | Empty + previous schema | Yes |
-| Cross-tenant tests | Seeded two tenants | Yes |
-| E2E | Playwright | Yes (critical) |
-| Accessibility | axe | Yes (critical) |
-| Performance budget | Lighthouse CI | Yes |
-| DAST | ZAP baseline | Yes (no high) |
-| Preview deploy | Wrangler | Yes |
-| SBOM/sign | CycloneDX + cosign/attestation | Yes (release) |
+| Check              | Tool                                         | Blocking       |
+| ------------------ | -------------------------------------------- | -------------- |
+| Format/lint        | Prettier, ESLint                             | Yes            |
+| Typecheck          | `tsc --noEmit` per project                   | Yes            |
+| Unit               | Vitest                                       | Yes            |
+| Integration        | `@cloudflare/vitest-pool-workers` + Postgres | Yes            |
+| Contract           | Pact-style / OpenAPI diff                    | Yes            |
+| SAST               | CodeQL + Semgrep                             | Yes            |
+| SCA/license        | OSV/Dependabot + license check               | Yes            |
+| Secret scan        | Gitleaks                                     | Yes            |
+| IaC scan           | Checkov/tfsec/Conftest                       | Yes            |
+| Migration test     | Empty + previous schema                      | Yes            |
+| Cross-tenant tests | Seeded two tenants                           | Yes            |
+| E2E                | Playwright                                   | Yes (critical) |
+| Accessibility      | axe                                          | Yes (critical) |
+| Performance budget | Lighthouse CI                                | Yes            |
+| DAST               | ZAP baseline                                 | Yes (no high)  |
+| Preview deploy     | Wrangler                                     | Yes            |
+| SBOM/sign          | CycloneDX + cosign/attestation               | Yes (release)  |
 
 ### Caching
 
@@ -207,13 +207,13 @@ Rules:
 
 ## 6. Release management
 
-| Type | Cadence | Approval | Rollback |
-|---|---|---|---|
-| Service deploy | On merge (affected service) | CI + code review | Previous version |
-| Database migration | Before service deploy | Data owner + on-call | Forward migration |
-| Public API change | Versioned | API guild | Deprecation window |
-| Major release | Weekly/monthly train | Release manager | Version rollback + comms |
-| Emergency fix | Immediate | Incident commander + peer | Immediate |
+| Type               | Cadence                     | Approval                  | Rollback                 |
+| ------------------ | --------------------------- | ------------------------- | ------------------------ |
+| Service deploy     | On merge (affected service) | CI + code review          | Previous version         |
+| Database migration | Before service deploy       | Data owner + on-call      | Forward migration        |
+| Public API change  | Versioned                   | API guild                 | Deprecation window       |
+| Major release      | Weekly/monthly train        | Release manager           | Version rollback + comms |
+| Emergency fix      | Immediate                   | Incident commander + peer | Immediate                |
 
 - Semantic versioning for packages; deploy tags for services.
 - Changelog generated from Conventional Commits.
@@ -223,8 +223,13 @@ Rules:
 
 ## 7. Secrets and identity in CI
 
-- GitHub Actions uses OIDC to Cloudflare where supported; otherwise a scoped API token stored as an
-  environment secret.
+- Cloudflare does not federate GitHub OIDC for Wrangler deploys. Deploys use a **scoped Cloudflare API
+  token** stored as a secret of a **protected GitHub environment** (required reviewers for
+  production), one token per environment, rotated at least every 90 days and on any suspected
+  exposure. CI builds and `wrangler deploy --dry-run` need no Cloudflare or runtime secrets.
+- Runtime secrets (`NUXT_APP_SECRET`, `NITRO_INTERNAL_SERVICE_TOKEN` /
+  `NUXT_INTERNAL_SERVICE_TOKEN`, mail keys) are set as Worker secrets per environment and validated
+  at Worker start, never at build.
 - Tokens are least privilege: Workers Scripts:Edit only for deploy; R2/Queues/Terraform scoped
   separately.
 - Production secrets are in Cloudflare Secrets Store, referenced by binding; never in GitHub.
@@ -242,45 +247,45 @@ Rules:
 
 ## 9. Infrastructure inventory
 
-| Capability | Cloudflare service | Notes |
-|---|---|---|
-| Compute | Workers | One per service/app; paid plan |
-| Static/assets | Workers/Pages + Cache | Immutable assets; CDN |
-| Database | Hyperdrive → PostgreSQL | Regional; provider per cell |
-| Objects | R2 | Versioning; lifecycle; object lock for audit |
-| Cache/config | KV | Versioned keys; TTL |
-| Coordination | Durable Objects | Sharded; alarms |
-| Async | Queues + DLQ | Batch consumers |
-| Workflows | Workflows | Long-running jobs |
-| Metrics | Analytics Engine | High-cardinality ops metrics |
-| Logs | Workers Logs/Tail Workers, Logpush | To R2/SIEM |
-| Search | Postgres FTS + Vectorize | No external search initially |
-| AI | Workers AI, AI Gateway, Vectorize | Guardrails; opt-in |
-| Images/video | Images, Stream | Signed/private where needed |
-| Realtime | Realtime/Calls, DO WebSockets | Live classes/messaging |
-| Email in | Email Routing/Workers | Support/admissions inboxes |
-| Email/SMS out | External providers via integration-service | DPA required |
-| Devices | Tunnel, Spectrum | On-prem devices without inbound ports |
-| Access | Access, Gateway, WARP | Workforce only |
-| Edge security | WAF, DDoS, Bot Mgmt, Turnstile, API Shield, Page Shield | Terraform-managed |
-| Peak control | Waiting Room, Load Balancing | Results/registration |
-| Custom domains | Cloudflare for SaaS (custom hostnames) | TLS automation |
-| Residency | Regional Services / Data Localization | Where required |
-| Feature flags | Flagship (where available) or KV/DO config | Server-side |
+| Capability     | Cloudflare service                                      | Notes                                        |
+| -------------- | ------------------------------------------------------- | -------------------------------------------- |
+| Compute        | Workers                                                 | One per service/app; paid plan               |
+| Static/assets  | Workers/Pages + Cache                                   | Immutable assets; CDN                        |
+| Database       | Hyperdrive → PostgreSQL                                 | Regional; provider per cell                  |
+| Objects        | R2                                                      | Versioning; lifecycle; object lock for audit |
+| Cache/config   | KV                                                      | Versioned keys; TTL                          |
+| Coordination   | Durable Objects                                         | Sharded; alarms                              |
+| Async          | Queues + DLQ                                            | Batch consumers                              |
+| Workflows      | Workflows                                               | Long-running jobs                            |
+| Metrics        | Analytics Engine                                        | High-cardinality ops metrics                 |
+| Logs           | Workers Logs/Tail Workers, Logpush                      | To R2/SIEM                                   |
+| Search         | Postgres FTS + Vectorize                                | No external search initially                 |
+| AI             | Workers AI, AI Gateway, Vectorize                       | Guardrails; opt-in                           |
+| Images/video   | Images, Stream                                          | Signed/private where needed                  |
+| Realtime       | Realtime/Calls, DO WebSockets                           | Live classes/messaging                       |
+| Email in       | Email Routing/Workers                                   | Support/admissions inboxes                   |
+| Email/SMS out  | External providers via integration-service              | DPA required                                 |
+| Devices        | Tunnel, Spectrum                                        | On-prem devices without inbound ports        |
+| Access         | Access, Gateway, WARP                                   | Workforce only                               |
+| Edge security  | WAF, DDoS, Bot Mgmt, Turnstile, API Shield, Page Shield | Terraform-managed                            |
+| Peak control   | Waiting Room, Load Balancing                            | Results/registration                         |
+| Custom domains | Cloudflare for SaaS (custom hostnames)                  | TLS automation                               |
+| Residency      | Regional Services / Data Localization                   | Where required                               |
+| Feature flags  | Flagship (where available) or KV/DO config              | Server-side                                  |
 
 ## 10. Capacity and scaling operations
 
-| Layer | Signal | Action |
-|---|---|---|
-| Edge | Cache hit ratio, 5xx, WAF blocks | Tune cache/rules; scale Waiting Room |
-| Gateway | RPS, 429s, latency | Adjust quotas; route; scale |
-| Workers | CPU, errors, duration | Optimize code; split work; Workflows |
-| Hyperdrive | Pool saturation, latency | Tune pool; add replicas; cell split |
-| Postgres | QPS, locks, replication lag, disk | Index; partition; replica; shard cell |
-| Queues | Backlog, age, DLQ | Increase consumers; batch; throttle producers |
-| DO | Requests/s per object | Shard key; move work |
-| R2 | Ops rate, storage | Lifecycle; multipart; cache |
-| Workflows | Running/stuck | Inspect; retry; terminate with audit |
+| Layer      | Signal                            | Action                                        |
+| ---------- | --------------------------------- | --------------------------------------------- |
+| Edge       | Cache hit ratio, 5xx, WAF blocks  | Tune cache/rules; scale Waiting Room          |
+| Gateway    | RPS, 429s, latency                | Adjust quotas; route; scale                   |
+| Workers    | CPU, errors, duration             | Optimize code; split work; Workflows          |
+| Hyperdrive | Pool saturation, latency          | Tune pool; add replicas; cell split           |
+| Postgres   | QPS, locks, replication lag, disk | Index; partition; replica; shard cell         |
+| Queues     | Backlog, age, DLQ                 | Increase consumers; batch; throttle producers |
+| DO         | Requests/s per object             | Shard key; move work                          |
+| R2         | Ops rate, storage                 | Lifecycle; multipart; cache                   |
+| Workflows  | Running/stuck                     | Inspect; retry; terminate with audit          |
 
 Capacity reviews monthly; load tests before each wave; cost per tenant/learner tracked.
 
@@ -297,15 +302,15 @@ Capacity reviews monthly; load tests before each wave; cost per tenant/learner t
 
 ## 12. Disaster recovery (infrastructure)
 
-| Component | Backup | Restore | Test |
-|---|---|---|---|
-| Postgres | PITR 35 days + daily snapshots + monthly archive | New instance, replay to timestamp | Monthly Tier 1 |
-| R2 | Versioning + cross-region replication for critical buckets | Copy/restore | Quarterly |
-| Queues | DLQ + outbox replay | Replay from outbox | Quarterly |
-| Workflows | Durable state | Resume/restart | Quarterly |
-| Terraform | Git + state backups | Re-apply | Quarterly |
-| Secrets | Secrets Store + escrowed recovery | Rotate/reissue | Semi-annual |
-| DNS | Terraform | Re-apply/failover | Quarterly |
+| Component | Backup                                                     | Restore                           | Test           |
+| --------- | ---------------------------------------------------------- | --------------------------------- | -------------- |
+| Postgres  | PITR 35 days + daily snapshots + monthly archive           | New instance, replay to timestamp | Monthly Tier 1 |
+| R2        | Versioning + cross-region replication for critical buckets | Copy/restore                      | Quarterly      |
+| Queues    | DLQ + outbox replay                                        | Replay from outbox                | Quarterly      |
+| Workflows | Durable state                                              | Resume/restart                    | Quarterly      |
+| Terraform | Git + state backups                                        | Re-apply                          | Quarterly      |
+| Secrets   | Secrets Store + escrowed recovery                          | Rotate/reissue                    | Semi-annual    |
+| DNS       | Terraform                                                  | Re-apply/failover                 | Quarterly      |
 
 See [Observability, SRE & DR](observability-sre-dr.md) for RTO/RPO and runbooks.
 

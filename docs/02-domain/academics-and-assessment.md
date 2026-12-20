@@ -9,14 +9,14 @@
 
 ### 1.1 Supported structures
 
-| Structure | Use | Model |
-|---|---|---|
-| Fixed terms | Most K-12 | `academic_year` → 3 terms, fixed dates |
-| Semesters | Colleges/universities | `academic_year` → 2 semesters (+ summer) |
-| Trimesters | Some schools/universities | 3 equal terms |
-| Blocks/modules | TVET, professional courses | Term → short blocks; course runs in a block |
+| Structure       | Use                             | Model                                                |
+| --------------- | ------------------------------- | ---------------------------------------------------- |
+| Fixed terms     | Most K-12                       | `academic_year` → 3 terms, fixed dates               |
+| Semesters       | Colleges/universities           | `academic_year` → 2 semesters (+ summer)             |
+| Trimesters      | Some schools/universities       | 3 equal terms                                        |
+| Blocks/modules  | TVET, professional courses      | Term → short blocks; course runs in a block          |
 | Rolling intakes | Training providers, early years | Multiple intakes per year; enrolment effective dates |
-| Year-round | Early years/daycare | Continuous with holiday closures |
+| Year-round      | Early years/daycare             | Continuous with holiday closures                     |
 
 Rules:
 
@@ -29,13 +29,13 @@ Rules:
 
 ### 1.2 Calendar invariants
 
-| Invariant | Enforcement |
-|---|---|
-| No term outside its academic year | Check constraint / application validation |
-| No duplicate term sequence in a year | Unique `(academic_year_id, sequence)` |
-| Term close requires no unpublished results (configurable) | Workflow check |
-| Calendar changes after start are audited | Audit event with before/after |
-| Scheduling uses institution timezone | All date rules resolved in IANA timezone |
+| Invariant                                                 | Enforcement                               |
+| --------------------------------------------------------- | ----------------------------------------- |
+| No term outside its academic year                         | Check constraint / application validation |
+| No duplicate term sequence in a year                      | Unique `(academic_year_id, sequence)`     |
+| Term close requires no unpublished results (configurable) | Workflow check                            |
+| Calendar changes after start are audited                  | Audit event with before/after             |
+| Scheduling uses institution timezone                      | All date rules resolved in IANA timezone  |
 
 ## 2. Structure and delivery
 
@@ -69,15 +69,15 @@ Tenant
 
 ### 2.3 Section rules
 
-| Rule | Detail |
-|---|---|
-| Capacity | `capacity` + reserved seats; enrolment cannot exceed without override |
-| Teacher assignment | One lead teacher + optional co-teachers/assistants; role-scoped |
-| Room | Optional; scheduling enforces no double-booking |
-| Delivery mode | `in_person`, `online`, `hybrid`, `workplace` |
-| Language | Section language for materials/communication |
-| Roster | Derived from active enrolments; cached in KV |
-| Merge/split | New section with transfer records; never mutate history |
+| Rule               | Detail                                                                |
+| ------------------ | --------------------------------------------------------------------- |
+| Capacity           | `capacity` + reserved seats; enrolment cannot exceed without override |
+| Teacher assignment | One lead teacher + optional co-teachers/assistants; role-scoped       |
+| Room               | Optional; scheduling enforces no double-booking                       |
+| Delivery mode      | `in_person`, `online`, `hybrid`, `workplace`                          |
+| Language           | Section language for materials/communication                          |
+| Roster             | Derived from active enrolments; cached in KV                          |
+| Merge/split        | New section with transfer records; never mutate history               |
 
 ## 3. Curriculum
 
@@ -92,29 +92,29 @@ Tenant
 
 ### 4.1 Assessment types
 
-| Type | Typical use | Scoring |
-|---|---|---|
-| Diagnostic | Early years, placement | Descriptive/competency |
-| Formative | Continuous assessment | Points/percentage, low weight |
-| Summative | Term exams, projects | Points/percentage |
-| Practical | TVET, labs, clinical | Rubric/competency |
-| Observation | Early years | Developmental bands |
-| Quiz | LMS | Auto-scored |
-| Thesis/dissertation | Tertiary | Rubric + committee |
+| Type                | Typical use            | Scoring                       |
+| ------------------- | ---------------------- | ----------------------------- |
+| Diagnostic          | Early years, placement | Descriptive/competency        |
+| Formative           | Continuous assessment  | Points/percentage, low weight |
+| Summative           | Term exams, projects   | Points/percentage             |
+| Practical           | TVET, labs, clinical   | Rubric/competency             |
+| Observation         | Early years            | Developmental bands           |
+| Quiz                | LMS                    | Auto-scored                   |
+| Thesis/dissertation | Tertiary               | Rubric + committee            |
 
 ### 4.2 Assessment definition
 
-| Field | Purpose |
-|---|---|
-| `type` | Behaviour and default grading |
-| `weight` | Contribution to a grouping (e.g. coursework 40%, exam 60%) |
-| `max_score` | Upper bound |
-| `rubric_id` | Criteria-based scoring |
-| `due_at` / `opens_at` | Timing |
-| `grouping` | Category used for weighting/drop rules |
-| `is_exam` | Exam scheduling/invigilation |
-| `published_at` | Visibility gate |
-| `scheme_version_id` | Grading scheme used |
+| Field                 | Purpose                                                    |
+| --------------------- | ---------------------------------------------------------- |
+| `type`                | Behaviour and default grading                              |
+| `weight`              | Contribution to a grouping (e.g. coursework 40%, exam 60%) |
+| `max_score`           | Upper bound                                                |
+| `rubric_id`           | Criteria-based scoring                                     |
+| `due_at` / `opens_at` | Timing                                                     |
+| `grouping`            | Category used for weighting/drop rules                     |
+| `is_exam`             | Exam scheduling/invigilation                               |
+| `published_at`        | Visibility gate                                            |
+| `scheme_version_id`   | Grading scheme used                                        |
 
 ### 4.3 Weighted total
 
@@ -213,15 +213,15 @@ Controls:
 
 ## 7. Progression and academic standing
 
-| Decision | Inputs | Outcomes |
-|---|---|---|
-| Promote | Credits/GPA/attendance/competency | Next level/term |
-| Repeat | Failed required courses | Repeat term/section |
-| Refer/supplementary | Near-pass | Resit assessment |
-| Probation | GPA below threshold | Conditions + monitoring |
-| Exclude | Repeated failure/disciplinary | Exit with appeal |
-| Graduate | All requirements met | Award + transcript |
-| Transfer credit | External evidence | Exemption with record |
+| Decision            | Inputs                            | Outcomes                |
+| ------------------- | --------------------------------- | ----------------------- |
+| Promote             | Credits/GPA/attendance/competency | Next level/term         |
+| Repeat              | Failed required courses           | Repeat term/section     |
+| Refer/supplementary | Near-pass                         | Resit assessment        |
+| Probation           | GPA below threshold               | Conditions + monitoring |
+| Exclude             | Repeated failure/disciplinary     | Exit with appeal        |
+| Graduate            | All requirements met              | Award + transcript      |
+| Transfer credit     | External evidence                 | Exemption with record   |
 
 Rules:
 
@@ -232,42 +232,42 @@ Rules:
 
 ## 8. Cross-level edge cases
 
-| Case | Handling |
-|---|---|
-| Learner moves creche → primary in same group | Same person, new student record/enrolment; history retained |
-| Learner changes programme mid-year | Close enrolment, create new; fees prorated by policy |
-| Multi-campus learner | Enrolment per campus; shared person identity |
-| Joint/dual award | Programme links to multiple awarding bodies; transcript lists both |
-| External candidate | Student record with `candidate` type; no full enrolment |
-| Incarcerated/remote learner | Delivery mode + access accommodations; no special schema |
-| Special needs/IEP | Support plan linked to learner; accommodations applied to assessments |
-| Name change | New profile version; historical documents retain the name at issue |
-| Deceased learner | Status + communication suppression + retention/legal rules |
+| Case                                         | Handling                                                              |
+| -------------------------------------------- | --------------------------------------------------------------------- |
+| Learner moves creche → primary in same group | Same person, new student record/enrolment; history retained           |
+| Learner changes programme mid-year           | Close enrolment, create new; fees prorated by policy                  |
+| Multi-campus learner                         | Enrolment per campus; shared person identity                          |
+| Joint/dual award                             | Programme links to multiple awarding bodies; transcript lists both    |
+| External candidate                           | Student record with `candidate` type; no full enrolment               |
+| Incarcerated/remote learner                  | Delivery mode + access accommodations; no special schema              |
+| Special needs/IEP                            | Support plan linked to learner; accommodations applied to assessments |
+| Name change                                  | New profile version; historical documents retain the name at issue    |
+| Deceased learner                             | Status + communication suppression + retention/legal rules            |
 
 ## 9. Academic data integrity
 
-| Control | Detail |
-|---|---|
+| Control          | Detail                                                          |
+| ---------------- | --------------------------------------------------------------- |
 | Effective dating | Programme/curriculum/scheme versions selected by date/enrolment |
-| Snapshotting | Publication freezes inputs; no retroactive mutation |
-| Versioning | Every structural change creates a version |
-| Audit | Who changed what, when, before/after |
-| Reconciliation | Recomputed totals compared to stored totals nightly |
-| Test vectors | Golden tests for weighting, rounding, GPA, competency rules |
-| Access | Marks are confidential; staff see only assigned sections |
-| Backup | PITR + immutable snapshots for transcripts |
+| Snapshotting     | Publication freezes inputs; no retroactive mutation             |
+| Versioning       | Every structural change creates a version                       |
+| Audit            | Who changed what, when, before/after                            |
+| Reconciliation   | Recomputed totals compared to stored totals nightly             |
+| Test vectors     | Golden tests for weighting, rounding, GPA, competency rules     |
+| Access           | Marks are confidential; staff see only assigned sections        |
+| Backup           | PITR + immutable snapshots for transcripts                      |
 
 ## 10. APIs and events (summary)
 
-| Action | API | Event |
-|---|---|---|
-| Create academic year/term | `POST /v1/academic-years`, `/terms` | `academic.year.created.v1` |
-| Publish curriculum | `POST /v1/curricula/{id}/publish` | `academic.curriculum.published.v1` |
-| Create section | `POST /v1/sections` | `academic.section.created.v1` |
-| Record marks | `PUT /v1/assessments/{id}/scores` | `assessment.scores.updated.v1` (internal) |
-| Publish results | `POST /v1/sections/{id}/publications` | `assessment.published.v1` |
-| Issue report card | `POST /v1/report-cards/{id}/issue` | `assessment.report_card.issued.v1` |
-| Issue transcript | `POST /v1/transcripts` | `assessment.transcript.issued.v1` |
+| Action                    | API                                   | Event                                     |
+| ------------------------- | ------------------------------------- | ----------------------------------------- |
+| Create academic year/term | `POST /v1/academic-years`, `/terms`   | `academic.year.created.v1`                |
+| Publish curriculum        | `POST /v1/curricula/{id}/publish`     | `academic.curriculum.published.v1`        |
+| Create section            | `POST /v1/sections`                   | `academic.section.created.v1`             |
+| Record marks              | `PUT /v1/assessments/{id}/scores`     | `assessment.scores.updated.v1` (internal) |
+| Publish results           | `POST /v1/sections/{id}/publications` | `assessment.published.v1`                 |
+| Issue report card         | `POST /v1/report-cards/{id}/issue`    | `assessment.report_card.issued.v1`        |
+| Issue transcript          | `POST /v1/transcripts`                | `assessment.transcript.issued.v1`         |
 
 All write APIs accept `Idempotency-Key`; all reads are tenant- and scope-filtered. See
 [API & event contracts](../05-api/api-and-event-contracts.md).

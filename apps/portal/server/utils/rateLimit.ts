@@ -1,0 +1,76 @@
+import type { H3Event } from "h3";
+
+type RateLimitBinding = {
+  limit: (options: { key: string }) => Promise<{ success: boolean }>;
+};
+
+type Bucket = { count: number; resetAt: number };
+
+/** Mirrors the `AUTH_RATE_LIMITER` binding in wrangler.jsonc (10 requests / 60 s per key). */
+const DEV_LIMIT = 10;
+const DEV_WINDOW_MS = 60_000;
+const devBuckets = new Map<string, Bucket>();
+
+function devLimit(key: string): boolean {
+  const now = Date.now();
+  const bucket = devBuckets.get(key);
+
+  if (!bucket || bucket.resetAt <= now) {
+    if (devBuckets.size > 10_000) devBuckets.clear();
+    devBuckets.set(key, { count: 1, resetAt: now + DEV_WINDOW_MS });
+    return true;
+  }
+
+  bucket.count += 1;
+  return bucket.count <= DEV_LIMIT;
+}
+
+function getBinding(event: H3Event): RateLimitBinding | undefined {
+  const binding = getCloudflareEnv(event)?.["AUTH_RATE_LIMITER"];
+  return binding && typeof binding === "object" && "limit" in binding
+    ? (binding as RateLimitBinding)
+    : undefined;
+}
+
+function clientIp(event: H3Event): string {
+  return getRequestHeader(event, "cf-connecting-ip")
+    ?? getRequestIP(event, { xForwardedFor: false })
+    ?? "unknown";
+}
+
+/**
+ * Throttles an auth action per client IP and, when given, per subject (for example the email).
+ * Uses the Workers Rate Limiting binding in production; the in-memory fallback is for local
+ * development only and a missing binding fails closed outside dev.
+ */
+export async function enforceRateLimit(
+  event: H3Event,
+  action: string,
+  subject?: string,
+): Promise<void> {
+  const tenant = await resolveTenant(event);
+  const keys = [`${action}:${tenant.id}:ip:${clientIp(event)}`];
+  if (subject) keys.push(`${action}:${tenant.id}:subject:${subject.toLowerCase()}`);
+
+  const binding = getBinding(event);
+
+  if (!binding && !import.meta.dev) {
+    console.error("[portal] AUTH_RATE_LIMITER binding is missing; refusing auth requests.");
+    throw createError({ statusCode: 503, statusMessage: "SERVICE_UNAVAILABLE" });
+  }
+
+  for (const key of keys) {
+    const allowed = binding
+      ? (await binding.limit({ key })).success
+      : devLimit(key);
+
+    if (!allowed) {
+      setResponseHeader(event, "retry-after", 60);
+      throw createError({
+        statusCode: 429,
+        statusMessage: "RATE_LIMITED",
+        message: "Too many attempts. Wait a minute and try again.",
+      });
+    }
+  }
+}

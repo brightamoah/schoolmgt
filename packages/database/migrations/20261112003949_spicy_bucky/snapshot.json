@@ -1,0 +1,266 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "6c3a091f-dab8-4ccb-ad77-c7e2e53931c8",
+  "prevIds": [
+    "fea4fdd4-fa1d-4697-84df-7134ae060c05"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "membership_role"
+      ],
+      "writes": [
+        "s|enum|identity.membership_role",
+        "n|enum|identity.membership_role",
+        "e|enum|identity.membership_role",
+        "n|type|identity.membership_role"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "membership_status"
+      ],
+      "writes": [
+        "s|enum|identity.membership_status",
+        "n|enum|identity.membership_status",
+        "e|enum|identity.membership_status",
+        "n|type|identity.membership_status"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "user_status"
+      ],
+      "writes": [
+        "s|enum|identity.user_status",
+        "n|enum|identity.user_status",
+        "e|enum|identity.user_status",
+        "n|type|identity.user_status"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "tenant_status"
+      ],
+      "writes": [
+        "s|enum|tenant.tenant_status",
+        "n|enum|tenant.tenant_status",
+        "e|enum|tenant.tenant_status",
+        "n|type|tenant.tenant_status"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "memberships",
+        "role"
+      ],
+      "writes": [
+        "s|colprop|identity.memberships.role.type",
+        "s|colprop|identity.memberships.role.default"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "n|col|identity.memberships.role",
+        "n|enum|identity.membership_role"
+      ],
+      "sqlHash": "7eabbc44d1bfd087"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "memberships",
+        "status"
+      ],
+      "writes": [
+        "s|colprop|identity.memberships.status.type",
+        "s|colprop|identity.memberships.status.default"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "n|col|identity.memberships.status",
+        "n|enum|identity.membership_status"
+      ],
+      "sqlHash": "13aa30c7d0801af0"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "users",
+        "status"
+      ],
+      "writes": [
+        "s|colprop|identity.users.status.type",
+        "s|colprop|identity.users.status.default"
+      ],
+      "reads": [
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.users.status",
+        "n|enum|identity.user_status"
+      ],
+      "sqlHash": "4edd8b8a42664566"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "tenants",
+        "status"
+      ],
+      "writes": [
+        "s|colprop|tenant.tenants.status.type",
+        "s|colprop|tenant.tenants.status.default"
+      ],
+      "reads": [
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant",
+        "n|col|tenant.tenants.status",
+        "n|enum|tenant.tenant_status"
+      ],
+      "sqlHash": "d389e0ec79ae9504"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "membership_role",
+        "values": [
+          "tenant_admin",
+          "institution_admin",
+          "principal",
+          "registrar",
+          "admissions_officer",
+          "teacher",
+          "teaching_assistant",
+          "finance_officer",
+          "bursar",
+          "hr_officer",
+          "payroll_officer",
+          "librarian",
+          "transport_manager",
+          "hostel_warden",
+          "nurse",
+          "counselor",
+          "guardian",
+          "learner",
+          "auditor",
+          "integration"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "membership_status",
+        "values": [
+          "invited",
+          "active",
+          "disabled"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "user_status",
+        "values": [
+          "invited",
+          "active",
+          "suspended",
+          "deactivated"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "tenant_status",
+        "values": [
+          "trial",
+          "active",
+          "past_due",
+          "suspended",
+          "offboarding",
+          "deleted"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"identity\",\"memberships\",\"role\"]",
+      "set": {
+        "type": "membership_role",
+        "typeSchema": "identity"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"identity\",\"memberships\",\"status\"]",
+      "set": {
+        "type": "membership_status",
+        "typeSchema": "identity"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"identity\",\"users\",\"status\"]",
+      "set": {
+        "type": "user_status",
+        "typeSchema": "identity"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"tenant\",\"tenants\",\"status\"]",
+      "set": {
+        "type": "tenant_status",
+        "typeSchema": "tenant"
+      }
+    }
+  ]
+}

@@ -4,23 +4,27 @@ A multi-tenant, API-first, event-driven school management platform for **every e
 creche and nursery, primary, secondary, TVET, college and university — designed for production scale
 (1M daily active users, 100k peak concurrent sessions) on **Cloudflare**.
 
-> **Current state:** planning baseline + Nuxt 4 prototype. The production architecture, database
-> schemas, security model and delivery plan live in [`docs/`](docs/README.md). The existing Nuxt app
-> is a prototype that will move to `apps/portal` in Phase 2.
+> **Current state:** Phase 2 foundation scaffolded. The production architecture, database schemas,
+> security model and delivery plan live in [`docs/`](docs/README.md). The Nuxt prototype now lives in
+> `apps/portal` with Nuxt UI, English/French/Spanish i18n and antfu ESLint; seven Cloudflare Workers,
+> four shared packages, Drizzle v1 RC and self-hosted `nuxt-auth-utils` login are in place with CI and
+> Wrangler validation.
 
 ## Start here
 
-| Audience | Document |
-|---|---|
-| Everyone | [Documentation index](docs/README.md) · **[Navigation map](docs/NAVIGATION.md)** |
-| Big picture | [Full context diagram](docs/01-architecture/full-context.md) |
-| Product / scope | [Vision & scope](docs/00-product/vision-and-scope.md) · [Requirements](docs/00-product/requirements.md) |
-| Architecture | [System architecture](docs/01-architecture/system-architecture.md) · [Service catalog](docs/01-architecture/service-catalog.md) |
-| Cloudflare review | [Review of the supplied implementation plan](docs/01-architecture/cloudflare-platform-review.md) |
-| Engineering | [Monorepo & tooling](docs/01-architecture/monorepo-and-tooling.md) · [DB conventions](docs/03-data/database-conventions.md) |
-| Security | [Security architecture](docs/04-security/security-architecture.md) · [Identity & access](docs/04-security/identity-and-access.md) |
-| Delivery | [SDLC plan](docs/06-sdlc/sdlc-plan.md) · [Roadmap, risks & cost](docs/09-roadmap/roadmap-risks-cost.md) |
-| Decisions | [ADRs](docs/adr/README.md) |
+| Audience          | Document                                                                                                                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Everyone          | [Documentation index](docs/README.md) · **[Navigation map](docs/NAVIGATION.md)**                                                                                                                                                              |
+| Progress          | [Master action checklist](docs/06-sdlc/action-checklist.md)                                                                                                                                                                                   |
+| Big picture       | [Full context diagram](docs/01-architecture/full-context.md)                                                                                                                                                                                  |
+| Product / scope   | [Vision & scope](docs/00-product/vision-and-scope.md) · [Requirements](docs/00-product/requirements.md)                                                                                                                                       |
+| Architecture      | [System architecture](docs/01-architecture/system-architecture.md) · [Service catalog](docs/01-architecture/service-catalog.md)                                                                                                               |
+| Cloudflare review | [Review of the supplied implementation plan](docs/01-architecture/cloudflare-platform-review.md)                                                                                                                                              |
+| Auth & tenancy    | [Identity & access](docs/04-security/identity-and-access.md) · [Drizzle & migrations](docs/03-data/drizzle-and-migrations.md) · [Domain-scoped sessions](docs/01-architecture/multi-tenancy.md#41-domain-scoped-sessions-implemented-pattern) |
+| Engineering       | [Monorepo & tooling](docs/01-architecture/monorepo-and-tooling.md) · [DB conventions](docs/03-data/database-conventions.md)                                                                                                                   |
+| Security          | [Security architecture](docs/04-security/security-architecture.md) · [Identity & access](docs/04-security/identity-and-access.md)                                                                                                             |
+| Delivery          | [SDLC plan](docs/06-sdlc/sdlc-plan.md) · [Roadmap, risks & cost](docs/09-roadmap/roadmap-risks-cost.md) · [Hosting](docs/07-devops/hosting-services.md)                                                                                       |
+| Decisions         | [ADRs](docs/adr/README.md)                                                                                                                                                                                                                    |
 
 ## Target architecture in one view
 
@@ -46,30 +50,134 @@ flowchart LR
   predicates.
 - **Cloudflare-native** — WAF, Turnstile, API Shield, R2, Queues, Workflows, DO, Hyperdrive,
   Analytics Engine, Logpush, Images, Stream, AI Gateway.
-- **Deliberate exceptions** — PostgreSQL, managed OIDC identity and money/messaging providers are
-  outside Cloudflare, with documented reasons and exit paths.
+- **Deliberate exceptions** — PostgreSQL and money/messaging providers are outside Cloudflare, with
+  documented reasons and exit paths. Authentication is self-hosted, not a managed CIAM dependency.
 
 ## Repository today
 
 ```text
-app/            Nuxt 4 prototype (pages, layouts)
-server/         Prototype Nitro routes (health, admin placeholder)
-shared/         Reserved for shared types/schemas
-public/         Static assets
-docs/           Production plan, architecture, schemas, security, SDLC
+apps/
+└── portal/                 Nuxt 4 BFF + Nuxt UI, en/fr/es i18n, antfu ESLint
+services/
+├── gateway/                edge router skeleton (health, OpenAPI, Swagger UI)
+├── tenant/                 tenancy skeleton
+├── identity/               auth, users, sessions, verification, password reset
+├── notification/           worker-mailer SMTP, per-tenant SMTP settings, templates
+├── translation/            Azure Translator gateway for app-wide translation
+├── authorization/          authorization skeleton
+└── audit/                  audit skeleton
+packages/
+├── contracts/              shared API/health/auth types and Zod schemas
+├── database/               Drizzle v1 RC schema, migrations, seed, MCP config
+├── platform/               errors, problem details, security headers, password hashing
+└── domain-kit/             Result, DomainError, UUIDv7
+docs/                       architecture, schemas, security, SDLC, ADRs
+.github/workflows/ci.yml    lint, typecheck, test, build, Wrangler validation
 ```
 
-The target monorepo layout (`apps/*`, `services/*`, `packages/*`, `infra/*`, `tools/*`) is defined in
-[docs/01-architecture/monorepo-and-tooling.md](docs/01-architecture/monorepo-and-tooling.md).
+The seven services expose health, security headers, service metadata, generated OpenAPI and Swagger UI.
+`tenant-service` resolves hosts to tenants; `identity-service` owns self-hosted credentials,
+memberships, sessions, email verification and password reset; `notification-service` owns SMTP
+selection and delivery; `translation-service` owns Azure Translator access. The Nuxt BFF uses
+`nuxt-auth-utils` for host-only sessions. The next increment is RLS/`withTenant`, tenant provisioning
+and authorization decisions.
 
-## Prototype development
+## Development
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000
+pnpm dev                 # portal :3000 + services :3001-:3006 via Turborepo
+pnpm typecheck
+pnpm test
+pnpm lint
 pnpm build
-pnpm preview
+pnpm apis                # list each service's Swagger UI, OpenAPI and health URL
+# Swagger UI: http://localhost:3001/docs
+
+# one Worker
+pnpm --filter @athena/gateway dev
 ```
+
+## Database & self-hosted auth
+
+```bash
+# 1. Start Postgres and set NITRO_DATABASE_URL in services/{tenant,identity,notification}/.env
+#    (also set DATABASE_URL for Drizzle CLI/seed)
+#    Every service and the portal share one internal token:
+#    NITRO_INTERNAL_SERVICE_TOKEN (services) = NUXT_INTERNAL_SERVICE_TOKEN (portal),
+#    32+ chars, e.g. openssl rand -base64 32. Calls to /internal/** without it get 401.
+# 2. Create the portal env
+cp apps/portal/.env.example apps/portal/.env
+# set NUXT_APP_SECRET and NUXT_INTERNAL_SERVICE_TOKEN (32+ chars each)
+
+# 3. Create the notification env (fallback SMTP + encryption key)
+cp services/notification/.env.example services/notification/.env
+
+# 4. Create the translation env (Azure Translator key + region)
+cp services/translation/.env.example services/translation/.env
+
+# 5. Apply schema and seed the demo tenant/admin
+pnpm db:migrate
+pnpm db:doctor   # warns when the runtime role bypasses row-level security
+pnpm db:seed     # local databases only; keeps an existing admin password unless --reset-admin-password
+
+# 6. Run everything
+pnpm dev
+```
+
+Open `http://akoma.localhost:3000/auth/login` with:
+
+```text
+admin@akoma.localhost
+ChangeMe123!
+```
+
+The demo tenant has self-service signup enabled. The auth surface includes signup, email
+verification, resend verification, forgot password, reset password and change password. The
+notification service uses the application SMTP until a school saves its own SMTP in
+**Admin → Institution email settings**.
+
+The seed maps `localhost`, `127.0.0.1`, `[::1]`, `akoma.localhost` and `admin.akoma.localhost` to the demo tenant. Cookies are
+host-only, so each tenant domain gets a separate session. See
+[Drizzle & migrations](docs/03-data/drizzle-and-migrations.md) and
+[domain-scoped sessions](docs/01-architecture/multi-tenancy.md#41-domain-scoped-sessions-implemented-pattern).
+New to the code? Start with the [code navigation guide](docs/CODE-GUIDE.md).
+
+### Frontend conventions
+
+- **Nuxt UI first.** Use Nuxt UI components; create a custom component only when no equivalent exists.
+- **Layouts + page meta:** pages set `pageTitle`, `pageDescription`, `pageWidth` and `middleware` with
+  `definePageMeta()`; the default layout renders the header and content width.
+- **Component names include their folder:** `components/auth/loginForm.vue` is `<AuthLoginForm>`.
+- **i18n:** English is the only authored locale. Edit `apps/portal/i18n/locales/en.json`, start the
+  translation service, then run `pnpm i18n:sync` to generate French and Spanish. Canonical and
+  `hreflang` links use the incoming tenant host; `NUXT_PUBLIC_I18N_BASE_URL` is only a fallback.
+- **Zod schemas** live in `packages/contracts/src/schemas/<domain>/<entity>.ts`, never in routes.
+- **Lint:** `pnpm lint` runs the root antfu config plus the Nuxt ESLint config. Use `pnpm lint:fix`.
+- **Navigation:** page data is loaded lazily with skeletons; host-to-tenant resolution is cached and
+  `<NuxtLoadingIndicator />` provides route feedback.
+
+Validate a Cloudflare bundle without deploying:
+
+```bash
+cd services/gateway
+pnpm exec wrangler deploy --dry-run --outdir .wrangler-dry
+```
+
+## Troubleshooting: `relation "tenant.domains" does not exist`
+
+The service reached Postgres but the schema was not applied to that database. Run:
+
+```bash
+DATABASE_URL='postgres://...' pnpm db:doctor
+DATABASE_URL='postgres://...' pnpm db:migrate
+DATABASE_URL='postgres://...' pnpm db:doctor
+DATABASE_URL='postgres://...' pnpm db:seed
+```
+
+Make sure `DATABASE_URL` (CLI) and `NITRO_DATABASE_URL`/`HYPERDRIVE` (service) point at the same
+database. For Neon, use the **direct** URL for migrations and the pooled URL only for runtime. Full
+steps: [Hosting & deployment](docs/07-devops/hosting-services.md).
 
 ## Non-negotiables
 

@@ -38,17 +38,17 @@ Layer 2, it must not become a sandboxed extension.
 
 ## 2. Configuration as the first extension mechanism
 
-| Domain | Configurable | Stored as |
-|---|---|---|
-| Academic structure | Institution types, levels, terms, promotion rules | Versioned rows, not enums |
-| Curriculum | Framework, outcomes, credit rules | Versioned curriculum |
-| Grading | Schemes, bands, GPA formulas, competency rubrics | Versioned scheme + tested formula |
-| Fees | Items, cohorts, instalments, discounts, late fees | Effective-dated schedules |
-| Workflows | Approval chains, thresholds, escalation | Versioned state machine |
-| Forms | Admissions, consent, surveys | JSON schema + validation |
-| Communication | Templates, languages, sender identities | Versioned templates |
-| Branding | Logo, colours, typography, domain | Tenant theme |
-| Permissions | Roles composed from a fixed permission catalog | Role bundles + assignments |
+| Domain             | Configurable                                      | Stored as                         |
+| ------------------ | ------------------------------------------------- | --------------------------------- |
+| Academic structure | Institution types, levels, terms, promotion rules | Versioned rows, not enums         |
+| Curriculum         | Framework, outcomes, credit rules                 | Versioned curriculum              |
+| Grading            | Schemes, bands, GPA formulas, competency rubrics  | Versioned scheme + tested formula |
+| Fees               | Items, cohorts, instalments, discounts, late fees | Effective-dated schedules         |
+| Workflows          | Approval chains, thresholds, escalation           | Versioned state machine           |
+| Forms              | Admissions, consent, surveys                      | JSON schema + validation          |
+| Communication      | Templates, languages, sender identities           | Versioned templates               |
+| Branding           | Logo, colours, typography, domain                 | Tenant theme                      |
+| Permissions        | Roles composed from a fixed permission catalog    | Role bundles + assignments        |
 
 Configuration is validated on write, versioned on publish, and auditable. Published versions are
 immutable; changes create a new version and can be rolled back.
@@ -148,15 +148,15 @@ flowchart LR
 
 ### Extension contract
 
-| Capability | Mechanism | Constraint |
-|---|---|---|
-| Read data | Scoped API via service binding | Only permissions granted at install; tenant-filtered |
-| React to events | Queue subscription | At-least-once; idempotent; no PII beyond granted scope |
-| Store state | Extension KV/DO/R2 namespace | Quota per tenant; no core DB access |
-| Call external APIs | Outbound Worker with allowlist | Egress logged; no arbitrary internal network |
-| UI | Sandboxed iframe / UI slots | CSP, no parent DOM access, postMessage only |
-| Secrets | Secrets Store scoped to extension | Rotation, no logging |
-| Billing | Metered usage events | Per-tenant quotas |
+| Capability         | Mechanism                         | Constraint                                             |
+| ------------------ | --------------------------------- | ------------------------------------------------------ |
+| Read data          | Scoped API via service binding    | Only permissions granted at install; tenant-filtered   |
+| React to events    | Queue subscription                | At-least-once; idempotent; no PII beyond granted scope |
+| Store state        | Extension KV/DO/R2 namespace      | Quota per tenant; no core DB access                    |
+| Call external APIs | Outbound Worker with allowlist    | Egress logged; no arbitrary internal network           |
+| UI                 | Sandboxed iframe / UI slots       | CSP, no parent DOM access, postMessage only            |
+| Secrets            | Secrets Store scoped to extension | Rotation, no logging                                   |
+| Billing            | Metered usage events              | Per-tenant quotas                                      |
 
 ### Security requirements
 
@@ -174,12 +174,12 @@ API + configuration only. This avoids opening a large security surface before th
 
 ## 7. Feature flags and entitlements
 
-| Concept | Meaning | Enforcement |
-|---|---|---|
-| **Plan entitlement** | What the tenant bought | Server-side in every service; gateway hints only |
-| **Feature flag** | Gradual rollout / kill switch | Evaluated server-side per tenant/user |
-| **Quota** | Numeric limit | Gateway + service |
-| **Experiment** | A/B test | Explicit consent, no impact on legal/financial behaviour |
+| Concept              | Meaning                       | Enforcement                                              |
+| -------------------- | ----------------------------- | -------------------------------------------------------- |
+| **Plan entitlement** | What the tenant bought        | Server-side in every service; gateway hints only         |
+| **Feature flag**     | Gradual rollout / kill switch | Evaluated server-side per tenant/user                    |
+| **Quota**            | Numeric limit                 | Gateway + service                                        |
+| **Experiment**       | A/B test                      | Explicit consent, no impact on legal/financial behaviour |
 
 Rules:
 
@@ -200,20 +200,20 @@ Rules:
 
 ## 9. Integration adapters
 
-| Category | Adapters | Direction |
-|---|---|---|
-| Payments | Stripe, local card/bank/mobile-money PSPs | Out + webhooks |
-| Email | Transactional provider | Out |
-| SMS | Local aggregators | Out |
-| Push | Web Push / FCM | Out |
-| Identity | OIDC/SAML IdP, SCIM | In/out |
-| Productivity | Google Workspace, Microsoft 365 | Out/in |
-| LMS | Moodle, Canvas (LTI/OneRoster) | In/out |
-| Accounting | Xero, QuickBooks, local packages | Out |
-| Government | EMIS/statutory returns | Out |
-| Devices | Biometric, turnstiles, cameras via Tunnel | In |
-| Analytics | Warehouse export | Out |
-| AI | Model providers via AI Gateway | Out |
+| Category     | Adapters                                           | Direction      |
+| ------------ | -------------------------------------------------- | -------------- |
+| Payments     | Stripe, local card/bank/mobile-money PSPs          | Out + webhooks |
+| Email        | Transactional provider                             | Out            |
+| SMS          | Local aggregators                                  | Out            |
+| Push         | Web Push / FCM                                     | Out            |
+| Identity     | Self-hosted credentials + optional SAML/OIDC, SCIM | In/out         |
+| Productivity | Google Workspace, Microsoft 365                    | Out/in         |
+| LMS          | Moodle, Canvas (LTI/OneRoster)                     | In/out         |
+| Accounting   | Xero, QuickBooks, local packages                   | Out            |
+| Government   | EMIS/statutory returns                             | Out            |
+| Devices      | Biometric, turnstiles, cameras via Tunnel          | In             |
+| Analytics    | Warehouse export                                   | Out            |
+| AI           | Model providers via AI Gateway                     | Out            |
 
 Adapter rules:
 
@@ -248,13 +248,13 @@ stateDiagram-v2
 
 ## 11. Anti-patterns (rejected)
 
-| Anti-pattern | Why it is rejected |
-|---|---|
-| Customer-specific branches | Unmaintainable; security patches diverge. |
+| Anti-pattern                        | Why it is rejected                                  |
+| ----------------------------------- | --------------------------------------------------- |
+| Customer-specific branches          | Unmaintainable; security patches diverge.           |
 | Direct database access for partners | Bypasses authorization, audit and tenant isolation. |
-| Arbitrary code in the core Worker | No isolation; a bug can take down all tenants. |
-| Plugins that can read all tenants | Violates the core isolation invariant. |
-| Unversioned webhooks | Breaks integrations silently. |
-| Custom fields used for money/grades | Bypasses validation and audit. |
-| Feature flags as permissions | Security bypass. |
-| Silent extension egress | Data exfiltration risk. |
+| Arbitrary code in the core Worker   | No isolation; a bug can take down all tenants.      |
+| Plugins that can read all tenants   | Violates the core isolation invariant.              |
+| Unversioned webhooks                | Breaks integrations silently.                       |
+| Custom fields used for money/grades | Bypasses validation and audit.                      |
+| Feature flags as permissions        | Security bypass.                                    |
+| Silent extension egress             | Data exfiltration risk.                             |

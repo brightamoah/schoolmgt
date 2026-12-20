@@ -32,12 +32,12 @@ Miniflare + `vitest-pool-workers`, documented exit paths, limit monitoring.
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| AWS Lambda@Edge / regional Lambda | More operational complexity; weaker edge integration; cold starts. |
-| Containers on ECS/Kubernetes | Higher ops burden, slower scale-to-zero, unnecessary for request/response. |
-| Vercel/Netlify | Less control over WAF/queues/DO/storage; cost at scale. |
-| Cloudflare Pages Functions only | Insufficient for long-running/queued workflows and service composition. |
+| Option                            | Why rejected                                                               |
+| --------------------------------- | -------------------------------------------------------------------------- |
+| AWS Lambda@Edge / regional Lambda | More operational complexity; weaker edge integration; cold starts.         |
+| Containers on ECS/Kubernetes      | Higher ops burden, slower scale-to-zero, unnecessary for request/response. |
+| Vercel/Netlify                    | Less control over WAF/queues/DO/storage; cost at scale.                    |
+| Cloudflare Pages Functions only   | Insufficient for long-running/queued workflows and service composition.    |
 
 ## References
 

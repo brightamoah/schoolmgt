@@ -1,0 +1,48 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "athena-portal-dev",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": [
+    "nodejs_compat_v2"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".output/public"
+  },
+  "services": [
+    {
+      "binding": "TENANT",
+      "service": "athena-tenant-dev"
+    },
+    {
+      "binding": "IDENTITY",
+      "service": "athena-identity-dev"
+    },
+    {
+      "binding": "NOTIFICATION",
+      "service": "athena-notification-dev"
+    },
+    {
+      "binding": "TRANSLATION",
+      "service": "athena-translation-dev"
+    }
+  ],
+  // Workers Rate Limiting for auth endpoints: 10 requests per 60 s per key (see server/utils/rateLimit.ts).
+  "ratelimits": [
+    {
+      "name": "AUTH_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "SERVICE_NAME": "portal",
+    "ENVIRONMENT": "dev"
+  }
+}

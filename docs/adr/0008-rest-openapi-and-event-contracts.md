@@ -33,12 +33,12 @@ versioned events.
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| GraphQL-first | Complexity, authorization per field, caching, N+1; not needed for v1. |
-| gRPC/Protobuf internal | Tooling and debugging overhead; JSON contracts suffice at current scale. |
-| tRPC | Great for a monolith, poor for public/partner contracts and cross-language. |
-| Unversioned REST | Breaks integrations silently. |
+| Option                 | Why rejected                                                                |
+| ---------------------- | --------------------------------------------------------------------------- |
+| GraphQL-first          | Complexity, authorization per field, caching, N+1; not needed for v1.       |
+| gRPC/Protobuf internal | Tooling and debugging overhead; JSON contracts suffice at current scale.    |
+| tRPC                   | Great for a monolith, poor for public/partner contracts and cross-language. |
+| Unversioned REST       | Breaks integrations silently.                                               |
 
 ## References
 

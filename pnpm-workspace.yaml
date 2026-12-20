@@ -1,2 +1,42 @@
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - "@cloudflare/workers-types@5.20261110.1"
+  - "@cloudflare/workerd-darwin-64@1.20261110.1"
+  - "@cloudflare/workerd-darwin-arm64@1.20261110.1"
+  - "@cloudflare/workerd-linux-64@1.20261110.1"
+  - "@cloudflare/workerd-linux-arm64@1.20261110.1"
+  - "@cloudflare/workerd-windows-64@1.20261110.1"
+  - miniflare@5.20261110.0-beta
+  - workerd@1.20261110.1
+  - wrangler@4.160.0
+
+supportedArchitectures:
+  cpu:
+    - current
+    - x64
+    - arm64
+  os:
+    - current
+    - linux
+
+trustPolicy: no-downgrade
+# semver 6.3.1 is the latest 6.x release required by Babel's transitive graph.
+# It has no newer 6.x build with stronger provenance, so keep this single carve-out.
+trustPolicyExclude:
+  - semver@6.3.1
+
+shellEmulator: true
+
+packages:
+  - apps/*
+  - services/*
+  - packages/*
+
 allowBuilds:
   esbuild: true
+  vue-demi: true
+  workerd: true
+
+permissions:
+  drizzle-kit:
+    skills: true

@@ -1,0 +1,42 @@
+{
+  "name": "@athena/portal",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/validate-env.mjs && nuxt dev",
+    "build": "node scripts/i18n-sync.mjs --check && nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "i18n:sync": "node scripts/i18n-sync.mjs",
+    "i18n:check": "node scripts/i18n-sync.mjs --check",
+    "clean": "rimraf .nuxt .output"
+  },
+  "dependencies": {
+    "@athena/contracts": "workspace:*",
+    "@athena/platform": "workspace:*",
+    "@nuxt/image": "2.2.1",
+    "@nuxt/ui": "^4.12.0",
+    "@nuxtjs/i18n": "^10.6.0",
+    "nuxt": "^4.6.4",
+    "nuxt-auth-utils": "^0.6.2",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.40",
+    "vue-router": "^5.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@iconify-json/circle-flags": "^1.2.14",
+    "@iconify-json/lucide": "^1.2.153",
+    "@nuxt/eslint": "^1.17.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-format": "^2.0.1",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.3.14"
+  }
+}

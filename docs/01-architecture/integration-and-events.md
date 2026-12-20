@@ -7,17 +7,17 @@
 
 ## 1. Decision summary
 
-| Need | Mechanism | Guarantee |
-|---|---|---|
-| Read data now | Service binding (sync HTTP/RPC) | At-most-once response; caller handles timeout |
-| Command needing an answer | Service binding + idempotency key | Effect-once |
-| State change others care about | Transactional outbox → Queue | At-least-once delivery |
-| Multi-step business process | Workflow (orchestration) | Durable, resumable, compensatable |
-| Strict ordering / single writer | Durable Object | Serialized per object |
-| Rate limiting / sequence / locks | Durable Object | Strong per key |
-| Partner notification | Webhook via `integration-service` | At-least-once with retries + DLQ |
-| Cache / reference data | KV | Eventually consistent, versioned |
-| Large payload | R2 object + reference in event | Durable object storage |
+| Need                             | Mechanism                         | Guarantee                                     |
+| -------------------------------- | --------------------------------- | --------------------------------------------- |
+| Read data now                    | Service binding (sync HTTP/RPC)   | At-most-once response; caller handles timeout |
+| Command needing an answer        | Service binding + idempotency key | Effect-once                                   |
+| State change others care about   | Transactional outbox → Queue      | At-least-once delivery                        |
+| Multi-step business process      | Workflow (orchestration)          | Durable, resumable, compensatable             |
+| Strict ordering / single writer  | Durable Object                    | Serialized per object                         |
+| Rate limiting / sequence / locks | Durable Object                    | Strong per key                                |
+| Partner notification             | Webhook via `integration-service` | At-least-once with retries + DLQ              |
+| Cache / reference data           | KV                                | Eventually consistent, versioned              |
+| Large payload                    | R2 object + reference in event    | Durable object storage                        |
 
 **No distributed transactions.** No service writes another service's tables. No two-phase commit.
 
@@ -31,8 +31,8 @@ sequenceDiagram
   participant P as Policy/decision cache
 
   A->>A: build request (tenant, trace, deadline, idempotency)
-  A->>B: service binding + signed internal JWT
-  B->>B: verify signature, audience, expiry, tenant
+  A->>B: service binding + internal token (phase 2: signed token)
+  B->>B: verify token (constant time), validate tenant
   B->>P: authorize (cache / PDP)
   B->>B: validate input (Zod)
   B->>B: execute use case (transaction)
@@ -51,10 +51,15 @@ sequenceDiagram
 4. **No sync chains deeper than 2.** A → B → C is allowed for read enrichment; A → B → C → D is not.
 5. **Bulkheads.** Per-dependency concurrency caps; a slow service cannot exhaust the caller.
 6. **Contract tests.** Provider and consumer share `packages/contracts`; CI fails on breaking change.
-7. **Internal auth.** Signed service JWT: `iss=athena`, `aud=<target>`, `sub`, `tenant_id`, `scope`,
-   `trace_id`, `exp ≤ 60s`. Gateway strips inbound internal headers. No static shared secret.
-8. **Tenant propagation.** Tenant comes from the verified token, never from a query parameter or
-   client header.
+7. **Internal auth** ([ADR-0013](../adr/0013-internal-service-authentication.md)). Phase 1
+   (implemented): binding-only reachability (`workers_dev: false`, `preview_urls: false`) and a
+   per-environment shared token in `x-athena-internal-token` on every `/internal/**` route, compared
+   in constant time. Phase 2 (target): signed per-caller token with `iss=athena`, `aud=<target>`,
+   `sub`, `tenant_id`, `scope`, `trace_id`, `exp ≤ 60s`, and rotation through a dual-token window.
+   Gateway strips inbound internal headers.
+8. **Tenant propagation.** Tenant is resolved by the BFF/gateway from the verified host or session
+   and passed by the authenticated caller; it is never taken from a browser-supplied query parameter
+   or header. In phase 2 it moves into the signed token's `tenant_id` claim.
 
 ## 3. Transactional outbox
 
@@ -218,23 +223,23 @@ Rules:
 
 ### Event catalog (initial)
 
-| Event | Producer | Primary consumers | Contains |
-|---|---|---|---|
-| `athena.tenant.provisioned.v1` | tenant | identity, authorization, academic, notification | tenant, region, plan |
-| `athena.identity.user.created.v1` | identity | authorization, notification, audit | user, tenant, roles pending |
-| `athena.academic.section.created.v1` | academic | scheduling, attendance, assessment, student | section, term, course |
-| `athena.admissions.applicant.converted.v1` | admissions | student, billing, notification | applicant, programme, term |
-| `athena.student.enrolled.v1` | student | billing, attendance, assessment, notification, reporting | enrolment, student, section |
-| `athena.student.withdrawn.v1` | student | billing, attendance, notification, reporting | enrolment, effective date, reason |
-| `athena.attendance.recorded.v1` | attendance | reporting, notification (thresholds) | session, student, status |
-| `athena.assessment.published.v1` | assessment | notification, reporting, student | section, term, publication id |
-| `athena.billing.invoice.issued.v1` | billing | payments, notification, ledger, reporting | invoice, payer, amount, due date |
-| `athena.payments.captured.v1` | payments | billing, ledger, notification, reporting | payment, amount, currency, PSP ref |
-| `athena.payments.refunded.v1` | payments | billing, ledger, notification | refund, payment, amount |
-| `athena.ledger.journal.posted.v1` | ledger | reporting, audit | journal, accounts, amount |
-| `athena.hr.staff.hired.v1` | hr | payroll, authorization, notification | staff, contract, start date |
-| `athena.audit.event.recorded.v1` | audit | SIEM (Logpush) | audit hash, category |
-| `athena.document.uploaded.v1` | document | search, integration, business owner | document, owner, classification |
+| Event                                      | Producer   | Primary consumers                                        | Contains                           |
+| ------------------------------------------ | ---------- | -------------------------------------------------------- | ---------------------------------- |
+| `athena.tenant.provisioned.v1`             | tenant     | identity, authorization, academic, notification          | tenant, region, plan               |
+| `athena.identity.user.created.v1`          | identity   | authorization, notification, audit                       | user, tenant, roles pending        |
+| `athena.academic.section.created.v1`       | academic   | scheduling, attendance, assessment, student              | section, term, course              |
+| `athena.admissions.applicant.converted.v1` | admissions | student, billing, notification                           | applicant, programme, term         |
+| `athena.student.enrolled.v1`               | student    | billing, attendance, assessment, notification, reporting | enrolment, student, section        |
+| `athena.student.withdrawn.v1`              | student    | billing, attendance, notification, reporting             | enrolment, effective date, reason  |
+| `athena.attendance.recorded.v1`            | attendance | reporting, notification (thresholds)                     | session, student, status           |
+| `athena.assessment.published.v1`           | assessment | notification, reporting, student                         | section, term, publication id      |
+| `athena.billing.invoice.issued.v1`         | billing    | payments, notification, ledger, reporting                | invoice, payer, amount, due date   |
+| `athena.payments.captured.v1`              | payments   | billing, ledger, notification, reporting                 | payment, amount, currency, PSP ref |
+| `athena.payments.refunded.v1`              | payments   | billing, ledger, notification                            | refund, payment, amount            |
+| `athena.ledger.journal.posted.v1`          | ledger     | reporting, audit                                         | journal, accounts, amount          |
+| `athena.hr.staff.hired.v1`                 | hr         | payroll, authorization, notification                     | staff, contract, start date        |
+| `athena.audit.event.recorded.v1`           | audit      | SIEM (Logpush)                                           | audit hash, category               |
+| `athena.document.uploaded.v1`              | document   | search, integration, business owner                      | document, owner, classification    |
 
 ## 6. Workflows (durable orchestration)
 
@@ -279,17 +284,17 @@ flowchart LR
 A Durable Object provides **single-threaded, strongly consistent** execution per key. It is the
 right tool for coordination — not for storing business records.
 
-| DO class | Key | Purpose | Fallback if unavailable |
-|---|---|---|---|
-| `RateLimiter` | `tenant:route:bucket` | Token bucket per tenant/IP/route | Edge rate-limiting rules; fail closed for auth/payments |
-| `IdempotencyStore` | `tenant:client:key` | Deduplicate write requests | Database unique constraint |
-| `SequenceAllocator` | `tenant:doc_type` | Invoice/receipt numbers | DB sequence with retry |
-| `SeatReserver` | `section_id` | Atomic capacity reservation | DB row lock |
-| `PublicationLock` | `section:term` | One publisher at a time | DB advisory lock |
-| `SessionRevoker` | `tenant:user` | Immediate session cutoff | Postgres version check |
-| `LiveTrip` | `vehicle_id` | Real-time transport state | Last known snapshot |
-| `Presence` | `conversation_id` | Typing/presence/WebSocket fan-out | Polling |
-| `AuditChain` | `tenant:stream:day` | Hash-chain head | DB row lock + reconciliation |
+| DO class            | Key                   | Purpose                           | Fallback if unavailable                                 |
+| ------------------- | --------------------- | --------------------------------- | ------------------------------------------------------- |
+| `RateLimiter`       | `tenant:route:bucket` | Token bucket per tenant/IP/route  | Edge rate-limiting rules; fail closed for auth/payments |
+| `IdempotencyStore`  | `tenant:client:key`   | Deduplicate write requests        | Database unique constraint                              |
+| `SequenceAllocator` | `tenant:doc_type`     | Invoice/receipt numbers           | DB sequence with retry                                  |
+| `SeatReserver`      | `section_id`          | Atomic capacity reservation       | DB row lock                                             |
+| `PublicationLock`   | `section:term`        | One publisher at a time           | DB advisory lock                                        |
+| `SessionRevoker`    | `tenant:user`         | Immediate session cutoff          | Postgres version check                                  |
+| `LiveTrip`          | `vehicle_id`          | Real-time transport state         | Last known snapshot                                     |
+| `Presence`          | `conversation_id`     | Typing/presence/WebSocket fan-out | Polling                                                 |
+| `AuditChain`        | `tenant:stream:day`   | Hash-chain head                   | DB row lock + reconciliation                            |
 
 Rules:
 
@@ -325,13 +330,13 @@ Rules:
 
 ## 9. Sagas and consistency
 
-| Process | Style | Compensation |
-|---|---|---|
-| Enrolment | Orchestrated Workflow | Release seat, void draft invoice, notify |
-| Payment allocation | Choreographed events | Reverse allocation, credit note |
-| Tenant offboarding | Orchestrated Workflow | Restore access within grace period, then delete |
-| Payroll approval | Orchestrated Workflow | Unlock run before lock; after lock, corrective run |
-| Report card publication | Orchestrated + DO lock | Unpublish (new version), notify correction |
+| Process                 | Style                  | Compensation                                       |
+| ----------------------- | ---------------------- | -------------------------------------------------- |
+| Enrolment               | Orchestrated Workflow  | Release seat, void draft invoice, notify           |
+| Payment allocation      | Choreographed events   | Reverse allocation, credit note                    |
+| Tenant offboarding      | Orchestrated Workflow  | Restore access within grace period, then delete    |
+| Payroll approval        | Orchestrated Workflow  | Unlock run before lock; after lock, corrective run |
+| Report card publication | Orchestrated + DO lock | Unpublish (new version), notify correction         |
 
 Rules:
 
@@ -342,16 +347,16 @@ Rules:
 
 ## 10. Failure handling and operations
 
-| Failure | Behaviour | Alert |
-|---|---|---|
-| Outbox relay down | Events accumulate; no loss | Lag > 5 min (P2), > 30 min (P1) |
-| Queue publish failure | Retry with backoff; outbox row retained | Publish error rate > 1% |
-| Consumer failure | Retry; then DLQ | DLQ > 0 |
-| Poison message | DLQ; no infinite retry | Immediate P3 |
-| Workflow step failure | Retry; then pause + operator | Workflow failed > 15 min |
-| DO hot object | Latency; possible throttling | > 100 req/s per object |
-| Duplicate event | Inbox dedupe | Spike in duplicates (info) |
-| Schema mismatch | Consumer rejects to DLQ | Any schema error |
+| Failure               | Behaviour                               | Alert                           |
+| --------------------- | --------------------------------------- | ------------------------------- |
+| Outbox relay down     | Events accumulate; no loss              | Lag > 5 min (P2), > 30 min (P1) |
+| Queue publish failure | Retry with backoff; outbox row retained | Publish error rate > 1%         |
+| Consumer failure      | Retry; then DLQ                         | DLQ > 0                         |
+| Poison message        | DLQ; no infinite retry                  | Immediate P3                    |
+| Workflow step failure | Retry; then pause + operator            | Workflow failed > 15 min        |
+| DO hot object         | Latency; possible throttling            | > 100 req/s per object          |
+| Duplicate event       | Inbox dedupe                            | Spike in duplicates (info)      |
+| Schema mismatch       | Consumer rejects to DLQ                 | Any schema error                |
 
 **Replay tooling:** an operator CLI/Worker endpoint lists DLQ messages, shows payload references,
 allows replay to the original or a repair queue, and records an audit event. Replay is idempotent.

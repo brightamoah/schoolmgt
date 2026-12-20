@@ -7,14 +7,14 @@
 
 ## 1. Scope
 
-| Area | Service | In scope |
-|---|---|---|
-| Fee configuration | billing | Fee schedules, items, cohorts, instalments, discounts, scholarships |
-| Invoicing | billing | Invoices, credit notes, statements, dunning |
-| Payments | payments | PSP integration, capture, refunds, settlement, reconciliation |
-| Accounting | ledger | Chart of accounts, journals, periods, budgets, statements |
-| Payroll | payroll | Runs, payslips, statutory rules, bank files |
-| Procurement | ledger/inventory | Requisitions, POs, receipts, vendor bills, assets |
+| Area              | Service          | In scope                                                            |
+| ----------------- | ---------------- | ------------------------------------------------------------------- |
+| Fee configuration | billing          | Fee schedules, items, cohorts, instalments, discounts, scholarships |
+| Invoicing         | billing          | Invoices, credit notes, statements, dunning                         |
+| Payments          | payments         | PSP integration, capture, refunds, settlement, reconciliation       |
+| Accounting        | ledger           | Chart of accounts, journals, periods, budgets, statements           |
+| Payroll           | payroll          | Runs, payslips, statutory rules, bank files                         |
+| Procurement       | ledger/inventory | Requisitions, POs, receipts, vendor bills, assets                   |
 
 ## 2. Money rules (non-negotiable)
 
@@ -54,14 +54,14 @@ A fee schedule is selected by:
 
 Fee items can be:
 
-| Type | Example | Behaviour |
-|---|---|---|
-| Mandatory | Tuition | Always invoiced |
-| Optional | Bus route, meals | Invoiced on selection/consent |
-| Conditional | Lab fee for science | Rule-based |
-| Instalment | Tuition in 3 parts | Split by due dates |
-| One-off | Admission fee | Once per learner |
-| Recurring | Monthly daycare | Per period |
+| Type        | Example             | Behaviour                     |
+| ----------- | ------------------- | ----------------------------- |
+| Mandatory   | Tuition             | Always invoiced               |
+| Optional    | Bus route, meals    | Invoiced on selection/consent |
+| Conditional | Lab fee for science | Rule-based                    |
+| Instalment  | Tuition in 3 parts  | Split by due dates            |
+| One-off     | Admission fee       | Once per learner              |
+| Recurring   | Monthly daycare     | Per period                    |
 
 Rules:
 
@@ -103,13 +103,13 @@ is essential for scholarships and corporate billing.
 
 ### 4.1 Providers
 
-| Provider type | Examples | Integration |
-|---|---|---|
-| Cards | Stripe, Adyen | Hosted checkout / payment element; webhooks |
-| Bank transfer | Local banks | Virtual account/reference; manual or file reconciliation |
-| Mobile money | MTN MoMo, M-Pesa, Airtel | Provider API + webhooks; polling fallback |
-| Cash/cheque | Front desk | Recorded by authorized staff with receipt |
-| Sponsors | Corporate/charity | Invoice + remittance advice |
+| Provider type | Examples                 | Integration                                              |
+| ------------- | ------------------------ | -------------------------------------------------------- |
+| Cards         | Stripe, Adyen            | Hosted checkout / payment element; webhooks              |
+| Bank transfer | Local banks              | Virtual account/reference; manual or file reconciliation |
+| Mobile money  | MTN MoMo, M-Pesa, Airtel | Provider API + webhooks; polling fallback                |
+| Cash/cheque   | Front desk               | Recorded by authorized staff with receipt                |
+| Sponsors      | Corporate/charity        | Invoice + remittance advice                              |
 
 Each provider is an adapter with capabilities: currencies, methods, refunds, partial refunds,
 webhooks, settlement reports, 3-D Secure.
@@ -191,13 +191,13 @@ Refunds and chargebacks reverse the relevant accounts. FX differences post to an
 
 ### 5.1 Chart of accounts
 
-| Type | Normal balance | Examples |
-|---|---|---|
-| Asset | Debit | Bank, cash, receivables, prepaid |
-| Liability | Credit | Payables, deferred revenue, tax payable |
-| Equity | Credit | Retained earnings, reserves |
-| Revenue | Credit | Tuition, transport, meals, grants |
-| Expense | Debit | Salaries, utilities, supplies, fees |
+| Type      | Normal balance | Examples                                |
+| --------- | -------------- | --------------------------------------- |
+| Asset     | Debit          | Bank, cash, receivables, prepaid        |
+| Liability | Credit         | Payables, deferred revenue, tax payable |
+| Equity    | Credit         | Retained earnings, reserves             |
+| Revenue   | Credit         | Tuition, transport, meals, grants       |
+| Expense   | Debit          | Salaries, utilities, supplies, fees     |
 
 Accounts are tenant-defined within a standard template; codes are unique per institution/group.
 Dimensions: institution, campus, programme, fund, cost centre, project.
@@ -317,44 +317,44 @@ Rules:
 
 ## 8. Roles and segregation of duties
 
-| Action | Roles | Control |
-|---|---|---|
-| Configure fees | Finance admin | Approval + audit |
-| Issue invoice | Billing officer | Idempotent, audited |
-| Record cash | Front desk cashier | Receipt + daily cash-up |
-| Refund | Finance manager | Dual approval, threshold |
-| Credit note | Finance manager | Reason + approval |
-| Post journal | Accountant | Balanced, period check |
-| Close period | Financial controller | Checklist + dual control |
-| Payroll run | Payroll officer | Reviewer + approver |
-| Bank file | Payroll manager | Dual approval + out-of-band check |
+| Action         | Roles                | Control                           |
+| -------------- | -------------------- | --------------------------------- |
+| Configure fees | Finance admin        | Approval + audit                  |
+| Issue invoice  | Billing officer      | Idempotent, audited               |
+| Record cash    | Front desk cashier   | Receipt + daily cash-up           |
+| Refund         | Finance manager      | Dual approval, threshold          |
+| Credit note    | Finance manager      | Reason + approval                 |
+| Post journal   | Accountant           | Balanced, period check            |
+| Close period   | Financial controller | Checklist + dual control          |
+| Payroll run    | Payroll officer      | Reviewer + approver               |
+| Bank file      | Payroll manager      | Dual approval + out-of-band check |
 
 Conflicts are blocked by policy, not just convention: a user cannot approve their own refund, run,
 or journal above threshold.
 
 ## 9. Failure handling
 
-| Failure | Behaviour |
-|---|---|
-| PSP timeout on capture | Mark `pending`; reconcile; never mark paid optimistically |
-| Duplicate webhook | Deduplicate by provider event ID; acknowledge |
-| Webhook arrives before intent commit | Store raw event; retry processing; idempotent |
-| Allocation service down | Payment stays as unallocated credit; retry via Queue |
-| Ledger posting fails | Payment/invoice remain; outbox retries; alert; no partial journal |
-| Bank file generation fails | No file released; retry; alert |
-| Period closed unexpectedly | Reject posting; queue for authorised adjustment |
-| FX rate missing | Reject cross-currency posting; require rate |
+| Failure                              | Behaviour                                                         |
+| ------------------------------------ | ----------------------------------------------------------------- |
+| PSP timeout on capture               | Mark `pending`; reconcile; never mark paid optimistically         |
+| Duplicate webhook                    | Deduplicate by provider event ID; acknowledge                     |
+| Webhook arrives before intent commit | Store raw event; retry processing; idempotent                     |
+| Allocation service down              | Payment stays as unallocated credit; retry via Queue              |
+| Ledger posting fails                 | Payment/invoice remain; outbox retries; alert; no partial journal |
+| Bank file generation fails           | No file released; retry; alert                                    |
+| Period closed unexpectedly           | Reject posting; queue for authorised adjustment                   |
+| FX rate missing                      | Reject cross-currency posting; require rate                       |
 
 ## 10. Reporting and reconciliation SLOs
 
-| Metric | Target |
-|---|---|
-| Payments auto-reconciled | ≥ 99.5% |
-| Unmatched payments age | < 2 business days median |
-| Invoice generation (1,000 learners) | ≤ 2 min (async) |
-| Daily settlement reconciliation | Complete by 10:00 local next day |
-| Ledger imbalance | 0 |
-| Refund approval turnaround | ≤ 2 business days |
+| Metric                              | Target                           |
+| ----------------------------------- | -------------------------------- |
+| Payments auto-reconciled            | ≥ 99.5%                          |
+| Unmatched payments age              | < 2 business days median         |
+| Invoice generation (1,000 learners) | ≤ 2 min (async)                  |
+| Daily settlement reconciliation     | Complete by 10:00 local next day |
+| Ledger imbalance                    | 0                                |
+| Refund approval turnaround          | ≤ 2 business days                |
 
 ## 11. Data retention and audit
 

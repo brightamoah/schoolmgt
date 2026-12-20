@@ -1,17 +1,41 @@
 {
-  "name": "schoolmgt",
+  "name": "athena",
   "type": "module",
+  "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22"
   },
-  "dependencies": {
-    "nuxt": "^4.6.4",
-    "vue": "^3.5.40",
-    "vue-router": "^5.2.0"
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "eslint . && pnpm --filter @athena/portal lint",
+    "lint:fix": "eslint . --fix && pnpm --filter @athena/portal lint:fix",
+    "i18n:sync": "pnpm --filter @athena/portal i18n:sync",
+    "i18n:check": "pnpm --filter @athena/portal i18n:check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "apis": "node scripts/list-apis.mjs",
+    "db:generate": "pnpm --filter @athena/database db:generate",
+    "db:migrate": "pnpm --filter @athena/database db:migrate",
+    "db:seed": "pnpm --filter @athena/database db:seed",
+    "db:doctor": "pnpm --filter @athena/database db:doctor",
+    "db:studio": "pnpm --filter @athena/database db:studio",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "@cloudflare/workers-types": "^5.20261110.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-format": "^2.0.1",
+    "prettier": "^3.9.10",
+    "turbo": "^2.11.11",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.160.0"
   }
 }

@@ -4,6 +4,9 @@
 >
 > Reference DDL for billing, payments, ledger and assessment. Financial and published academic
 > records are **append-only or versioned**; corrections are new documents, never silent updates.
+>
+> The implementation uses PostgreSQL enums for status/type/state columns; `text` + `CHECK` below is
+> illustrative only. See [AGENTS.md](../../AGENTS.md).
 
 ## 1. Billing
 

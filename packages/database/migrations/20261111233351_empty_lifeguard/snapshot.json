@@ -1,0 +1,138 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "fea4fdd4-fa1d-4697-84df-7134ae060c05",
+  "prevIds": [
+    "5a58841e-fa3e-4aab-ac91-5f9259678d80"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "memberships",
+        "id"
+      ],
+      "writes": [
+        "s|colprop|identity.memberships.id.default"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "n|col|identity.memberships.id"
+      ],
+      "sqlHash": "71e011470269dd2b"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "sessions",
+        "id"
+      ],
+      "writes": [
+        "s|colprop|identity.sessions.id.default"
+      ],
+      "reads": [
+        "n|tbl|identity.sessions",
+        "n|sch|identity",
+        "n|col|identity.sessions.id"
+      ],
+      "sqlHash": "3b82169dd65ba153"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "users",
+        "id"
+      ],
+      "writes": [
+        "s|colprop|identity.users.id.default"
+      ],
+      "reads": [
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.users.id"
+      ],
+      "sqlHash": "da8f8aee6c642382"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "domains",
+        "id"
+      ],
+      "writes": [
+        "s|colprop|tenant.domains.id.default"
+      ],
+      "reads": [
+        "n|tbl|tenant.domains",
+        "n|sch|tenant",
+        "n|col|tenant.domains.id"
+      ],
+      "sqlHash": "a642d5d195408da8"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "tenants",
+        "id"
+      ],
+      "writes": [
+        "s|colprop|tenant.tenants.id.default"
+      ],
+      "reads": [
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant",
+        "n|col|tenant.tenants.id"
+      ],
+      "sqlHash": "2455a135acc5a4f2"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"identity\",\"memberships\",\"id\"]",
+      "set": {
+        "default": "uuidv7()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"identity\",\"sessions\",\"id\"]",
+      "set": {
+        "default": "uuidv7()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"identity\",\"users\",\"id\"]",
+      "set": {
+        "default": "uuidv7()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"tenant\",\"domains\",\"id\"]",
+      "set": {
+        "default": "uuidv7()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"tenant\",\"tenants\",\"id\"]",
+      "set": {
+        "default": "uuidv7()"
+      }
+    }
+  ]
+}

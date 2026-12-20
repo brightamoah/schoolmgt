@@ -1,0 +1,35 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "athena-gateway-dev",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SERVICE_NAME": "gateway",
+    "ENVIRONMENT": "dev"
+  },
+  "services": [
+    {
+      "binding": "TENANT",
+      "service": "athena-tenant-dev"
+    },
+    {
+      "binding": "IDENTITY",
+      "service": "athena-identity-dev"
+    },
+    {
+      "binding": "AUTHORIZATION",
+      "service": "athena-authorization-dev"
+    },
+    {
+      "binding": "AUDIT",
+      "service": "athena-audit-dev"
+    }
+  ],
+  "assets": {
+    "directory": ".output/public"
+  }
+}

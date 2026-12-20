@@ -36,13 +36,13 @@ monitoring of queue age and DO request rates.
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| Kafka/Redpanda | Extra cluster, ops, cost; not needed for current volume. |
-| Temporal | Excellent but another platform to operate; Workflows covers v1. |
-| Direct Queue publish from handlers | Dual-write data loss/inconsistency. |
-| DO as primary event store | Not a database; storage/throughput limits. |
-| Cron + DB polling only | Higher latency, thundering herd, poor fan-out. |
+| Option                             | Why rejected                                                    |
+| ---------------------------------- | --------------------------------------------------------------- |
+| Kafka/Redpanda                     | Extra cluster, ops, cost; not needed for current volume.        |
+| Temporal                           | Excellent but another platform to operate; Workflows covers v1. |
+| Direct Queue publish from handlers | Dual-write data loss/inconsistency.                             |
+| DO as primary event store          | Not a database; storage/throughput limits.                      |
+| Cron + DB polling only             | Higher latency, thundering herd, poor fan-out.                  |
 
 ## References
 

@@ -19,48 +19,48 @@ flowchart TB
   S --> U --> A --> I --> W --> C --> E2E
 ```
 
-| Level | Tool | Scope | Speed |
-|---|---|---|---|
-| Static | `tsc`, ESLint, Semgrep, CodeQL, tfsec/Checkov | Types, lint, security, IaC | Seconds |
-| Unit | Vitest | Domain entities, value objects, policies, money/grading math | ms |
-| Application | Vitest + fakes | Use cases, orchestration, error paths | ms |
-| Infrastructure | Vitest + Postgres (Docker/Neon branch) | Repositories, constraints, RLS, migrations | Seconds |
-| Worker | `@cloudflare/vitest-pool-workers` / Miniflare | Routes, bindings, service bindings, queues, DO, workflows | Seconds |
-| Contract | OpenAPI diff, Pact-style, JSON Schema | API and event compatibility | Seconds |
-| E2E | Playwright | Critical journeys per persona | Minutes |
-| Accessibility | axe-core + manual | WCAG 2.2 AA | Minutes |
-| Performance | k6, Lighthouse CI | Latency, throughput, web vitals | Minutes |
-| Security | ZAP, API fuzz, dependency/IaC scans | OWASP, authz, input | Minutes |
-| Resilience | Chaos scripts | DB/queue/DO/provider failures | Scheduled |
-| Migration | Reconciliation scripts | Legacy data → Athena | Per migration |
-| UAT | Scripted + exploratory | Real institution workflows | Pilot |
+| Level          | Tool                                          | Scope                                                        | Speed         |
+| -------------- | --------------------------------------------- | ------------------------------------------------------------ | ------------- |
+| Static         | `tsc`, ESLint, Semgrep, CodeQL, tfsec/Checkov | Types, lint, security, IaC                                   | Seconds       |
+| Unit           | Vitest                                        | Domain entities, value objects, policies, money/grading math | ms            |
+| Application    | Vitest + fakes                                | Use cases, orchestration, error paths                        | ms            |
+| Infrastructure | Vitest + Postgres (Docker/Neon branch)        | Repositories, constraints, RLS, migrations                   | Seconds       |
+| Worker         | `@cloudflare/vitest-pool-workers` / Miniflare | Routes, bindings, service bindings, queues, DO, workflows    | Seconds       |
+| Contract       | OpenAPI diff, Pact-style, JSON Schema         | API and event compatibility                                  | Seconds       |
+| E2E            | Playwright                                    | Critical journeys per persona                                | Minutes       |
+| Accessibility  | axe-core + manual                             | WCAG 2.2 AA                                                  | Minutes       |
+| Performance    | k6, Lighthouse CI                             | Latency, throughput, web vitals                              | Minutes       |
+| Security       | ZAP, API fuzz, dependency/IaC scans           | OWASP, authz, input                                          | Minutes       |
+| Resilience     | Chaos scripts                                 | DB/queue/DO/provider failures                                | Scheduled     |
+| Migration      | Reconciliation scripts                        | Legacy data → Athena                                         | Per migration |
+| UAT            | Scripted + exploratory                        | Real institution workflows                                   | Pilot         |
 
 ## 2. What must be tested for every service
 
-| Area | Minimum |
-|---|---|
+| Area              | Minimum                                                    |
+| ----------------- | ---------------------------------------------------------- |
 | Domain invariants | Unit tests for every rule (money, capacity, dates, grades) |
-| Authorization | 401/403/404 for every route; relationship/scope matrix |
-| Tenant isolation | Two tenants; foreign IDs; list/search/export; cache keys |
-| Input validation | Valid, missing, malformed, oversized, injection strings |
-| Idempotency | Duplicate request/event returns one effect |
-| Concurrency | Optimistic lock conflict; race on capacity/sequence |
-| Transactions | Rollback on failure; no partial writes |
-| Events | Published via outbox; schema valid; consumer idempotent |
-| Failure paths | Timeout, dependency 5xx, circuit breaker, DLQ |
-| Observability | Trace/metric/log emitted; PII redacted |
-| Migrations | Empty + previous schema; expand/contract |
-| Performance | Hot endpoint p95 within budget under seed load |
-| Accessibility | If UI: axe + keyboard + screen reader smoke |
+| Authorization     | 401/403/404 for every route; relationship/scope matrix     |
+| Tenant isolation  | Two tenants; foreign IDs; list/search/export; cache keys   |
+| Input validation  | Valid, missing, malformed, oversized, injection strings    |
+| Idempotency       | Duplicate request/event returns one effect                 |
+| Concurrency       | Optimistic lock conflict; race on capacity/sequence        |
+| Transactions      | Rollback on failure; no partial writes                     |
+| Events            | Published via outbox; schema valid; consumer idempotent    |
+| Failure paths     | Timeout, dependency 5xx, circuit breaker, DLQ              |
+| Observability     | Trace/metric/log emitted; PII redacted                     |
+| Migrations        | Empty + previous schema; expand/contract                   |
+| Performance       | Hot endpoint p95 within budget under seed load             |
+| Accessibility     | If UI: axe + keyboard + screen reader smoke                |
 
 ## 3. Test environments and data
 
-| Environment | Data | Use |
-|---|---|---|
-| Local | Synthetic, seeded | Unit/integration/worker tests |
-| Preview (per PR) | Branch DB + seeded tenants | E2E, a11y, visual, DAST |
-| Staging | Anonymised/synthetic, production-like volume | Load, chaos, UAT, migration rehearsal |
-| Production | Real | Synthetics, canary, read-only smoke |
+| Environment      | Data                                         | Use                                   |
+| ---------------- | -------------------------------------------- | ------------------------------------- |
+| Local            | Synthetic, seeded                            | Unit/integration/worker tests         |
+| Preview (per PR) | Branch DB + seeded tenants                   | E2E, a11y, visual, DAST               |
+| Staging          | Anonymised/synthetic, production-like volume | Load, chaos, UAT, migration rehearsal |
+| Production       | Real                                         | Synthetics, canary, read-only smoke   |
 
 Rules:
 
@@ -108,15 +108,15 @@ it('computes weighted total and GPA', () => {
 
 Use `@cloudflare/vitest-pool-workers` so code runs in the real Workers runtime.
 
-| Binding | Test |
-|---|---|
-| Service binding | Call target Worker; verify JWT/audience/tenant; timeout |
-| KV | Cache hit/miss, TTL, versioned keys, stale behavior |
-| R2 | Upload/download, presigned URL, metadata, scan event |
-| Queue | Publish, consume, retry, DLQ, duplicate |
-| Durable Object | Concurrency, alarm, eviction/rehydrate, hot-key behavior |
-| Workflow | Step retry, compensation, resume, status |
-| Hyperdrive/Postgres | Transaction, RLS, pool behavior |
+| Binding             | Test                                                     |
+| ------------------- | -------------------------------------------------------- |
+| Service binding     | Call target Worker; `/internal/**` rejects missing/wrong `x-athena-internal-token` and encoded/doubled-slash path variants (401); tenant validated; timeout |
+| KV                  | Cache hit/miss, TTL, versioned keys, stale behavior      |
+| R2                  | Upload/download, presigned URL, metadata, scan event     |
+| Queue               | Publish, consume, retry, DLQ, duplicate                  |
+| Durable Object      | Concurrency, alarm, eviction/rehydrate, hot-key behavior |
+| Workflow            | Step retry, compensation, resume, status                 |
+| Hyperdrive/Postgres | Transaction, RLS, pool behavior                          |
 
 Rules:
 
@@ -163,16 +163,16 @@ Each journey runs on desktop and a mobile viewport, in the primary locale and on
 
 ## 9. Accessibility testing
 
-| Check | Tool | Gate |
-|---|---|---|
-| Automated | axe-core on every page/component | Zero critical/serious |
-| Keyboard | Manual per journey | All actions reachable |
-| Screen reader | NVDA/VoiceOver smoke | Core journeys announced correctly |
-| Contrast | Token audit | WCAG AA |
-| Zoom/reflow | 200%/400% | No loss of content |
-| Reduced motion | Manual | No essential motion |
-| Forms | Manual | Labels, errors, instructions |
-| Tables | Manual | Headers, captions, sorting |
+| Check          | Tool                             | Gate                              |
+| -------------- | -------------------------------- | --------------------------------- |
+| Automated      | axe-core on every page/component | Zero critical/serious             |
+| Keyboard       | Manual per journey               | All actions reachable             |
+| Screen reader  | NVDA/VoiceOver smoke             | Core journeys announced correctly |
+| Contrast       | Token audit                      | WCAG AA                           |
+| Zoom/reflow    | 200%/400%                        | No loss of content                |
+| Reduced motion | Manual                           | No essential motion               |
+| Forms          | Manual                           | Labels, errors, instructions      |
+| Tables         | Manual                           | Headers, captions, sorting        |
 
 Accessibility is tested in CI (axe) and manually before each gate; a failure blocks release for
 learner/guardian surfaces.
@@ -187,51 +187,51 @@ learner/guardian surfaces.
 
 ### API/load (k6)
 
-| Scenario | Target |
-|---|---|
-| Baseline | 1k RPS, 30 min, p95 within SLO |
-| Peak | 10k RPS, 15 min, error < 0.1% |
-| Burst | 30k RPS, 5 min, graceful 429/503, no cascade |
-| Soak | 5k RPS, 24 h, no memory/connection leak |
-| Attendance burst | 50k records/min, exactly-once |
-| Payment webhook | 500/s, no duplicate capture |
-| Report cards | 10k learners, ≤ 5 min/500, queue lag bounded |
-| DB saturation | Pool < 70%, replica lag < 5 s |
+| Scenario         | Target                                       |
+| ---------------- | -------------------------------------------- |
+| Baseline         | 1k RPS, 30 min, p95 within SLO               |
+| Peak             | 10k RPS, 15 min, error < 0.1%                |
+| Burst            | 30k RPS, 5 min, graceful 429/503, no cascade |
+| Soak             | 5k RPS, 24 h, no memory/connection leak      |
+| Attendance burst | 50k records/min, exactly-once                |
+| Payment webhook  | 500/s, no duplicate capture                  |
+| Report cards     | 10k learners, ≤ 5 min/500, queue lag bounded |
+| DB saturation    | Pool < 70%, replica lag < 5 s                |
 
 Load tests run in staging with production-like data volume; results are stored with release
 evidence.
 
 ## 11. Security testing
 
-| Test | Frequency | Gate |
-|---|---|---|
-| SAST (CodeQL/Semgrep) | Every PR | No new high |
-| SCA/dependency | Every PR | No critical/high |
-| Secret scan | Every commit | Zero |
-| IaC scan | Every PR | No high |
-| DAST (ZAP) | Every release/preview | No high |
-| API fuzz (auth/payment) | Weekly | No crash/bypass |
-| Authorization matrix | Every PR | 100% routes |
-| Cross-tenant suite | Every PR | Zero leaks |
-| Penetration test | Pre-GA + annual | Critical/high fixed |
-| Threat model review | Per feature | Signed off |
-| Dependency confusion | Quarterly | Scoped registry |
-| Cloudflare config review | Quarterly | WAF/API Shield/Access correct |
+| Test                     | Frequency             | Gate                          |
+| ------------------------ | --------------------- | ----------------------------- |
+| SAST (CodeQL/Semgrep)    | Every PR              | No new high                   |
+| SCA/dependency           | Every PR              | No critical/high              |
+| Secret scan              | Every commit          | Zero                          |
+| IaC scan                 | Every PR              | No high                       |
+| DAST (ZAP)               | Every release/preview | No high                       |
+| API fuzz (auth/payment)  | Weekly                | No crash/bypass               |
+| Authorization matrix     | Every PR              | 100% routes                   |
+| Cross-tenant suite       | Every PR              | Zero leaks                    |
+| Penetration test         | Pre-GA + annual       | Critical/high fixed           |
+| Threat model review      | Per feature           | Signed off                    |
+| Dependency confusion     | Quarterly             | Scoped registry               |
+| Cloudflare config review | Quarterly             | WAF/API Shield/Access correct |
 
 ## 12. Resilience and chaos
 
-| Scenario | Expected |
-|---|---|
-| DB primary down | Writes fail fast; reads serve cache/replica; alert; failover |
-| Hyperdrive pool exhausted | 503/backpressure; no cascade |
-| Queue down | Outbox retains; retries; no data loss |
-| Poison message | DLQ; other messages continue |
-| DO hot key | Shard/fallback; no global outage |
-| KV stale | Authority revalidates; no auth bypass |
-| PSP timeout | Payment pending; no double charge |
-| IdP down | Existing sessions continue; login degraded |
-| R2 down | Documents unavailable; metadata intact |
-| Region failure | Failover within RTO/RPO |
+| Scenario                  | Expected                                                     |
+| ------------------------- | ------------------------------------------------------------ |
+| DB primary down           | Writes fail fast; reads serve cache/replica; alert; failover |
+| Hyperdrive pool exhausted | 503/backpressure; no cascade                                 |
+| Queue down                | Outbox retains; retries; no data loss                        |
+| Poison message            | DLQ; other messages continue                                 |
+| DO hot key                | Shard/fallback; no global outage                             |
+| KV stale                  | Authority revalidates; no auth bypass                        |
+| PSP timeout               | Payment pending; no double charge                            |
+| IdP down                  | Existing sessions continue; login degraded                   |
+| R2 down                   | Documents unavailable; metadata intact                       |
+| Region failure            | Failover within RTO/RPO                                      |
 
 Run monthly in staging; quarterly in production with a canary tenant and kill switch.
 
@@ -260,17 +260,17 @@ No migration is "done" until the reconciliation report is signed and archived.
 
 ## 15. Coverage and quality metrics
 
-| Metric | Target |
-|---|---|
-| Line coverage (overall) | ≥ 80% |
-| Coverage on money/auth/grading | ≥ 90% |
-| Mutation score (core modules) | ≥ 70% (stretch) |
-| Flaky test rate | < 1% |
-| Test suite duration (PR) | ≤ 15 min |
-| Escaped defects (per release) | Trending down |
-| Critical journeys passing | 100% |
-| Cross-tenant tests | 100% |
-| Accessibility critical issues | 0 |
+| Metric                         | Target          |
+| ------------------------------ | --------------- |
+| Line coverage (overall)        | ≥ 80%           |
+| Coverage on money/auth/grading | ≥ 90%           |
+| Mutation score (core modules)  | ≥ 70% (stretch) |
+| Flaky test rate                | < 1%            |
+| Test suite duration (PR)       | ≤ 15 min        |
+| Escaped defects (per release)  | Trending down   |
+| Critical journeys passing      | 100%            |
+| Cross-tenant tests             | 100%            |
+| Accessibility critical issues  | 0               |
 
 Coverage is a guide, not a goal; missing invariant tests are defects regardless of coverage.
 

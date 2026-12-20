@@ -1,0 +1,387 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "c7a715f4-216e-4e9b-8dc2-4389b55c9430",
+  "prevIds": [
+    "8f9003f7-fabb-4e35-b6e0-afee187501da"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "locale"
+      ],
+      "writes": [
+        "s|enum|tenant.locale",
+        "n|enum|tenant.locale",
+        "e|enum|tenant.locale",
+        "n|type|tenant.locale"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "alter_rls",
+      "statementTarget": [
+        "table",
+        "identity",
+        "memberships"
+      ],
+      "writes": [
+        "s|rls|identity.memberships"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity"
+      ],
+      "sqlHash": "0d85325626566337"
+    },
+    {
+      "statementType": "alter_rls",
+      "statementTarget": [
+        "table",
+        "identity",
+        "sessions"
+      ],
+      "writes": [
+        "s|rls|identity.sessions"
+      ],
+      "reads": [
+        "n|tbl|identity.sessions",
+        "n|sch|identity"
+      ],
+      "sqlHash": "cdec71f8fabbe4eb"
+    },
+    {
+      "statementType": "alter_rls",
+      "statementTarget": [
+        "table",
+        "identity",
+        "auth_tokens"
+      ],
+      "writes": [
+        "s|rls|identity.auth_tokens"
+      ],
+      "reads": [
+        "n|tbl|identity.auth_tokens",
+        "n|sch|identity"
+      ],
+      "sqlHash": "d99ceb3a5a5b0221"
+    },
+    {
+      "statementType": "alter_rls",
+      "statementTarget": [
+        "table",
+        "notification",
+        "mail_settings"
+      ],
+      "writes": [
+        "s|rls|notification.mail_settings"
+      ],
+      "reads": [
+        "n|tbl|notification.mail_settings",
+        "n|sch|notification"
+      ],
+      "sqlHash": "03fd6544425c4153"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "tenants",
+        "default_locale"
+      ],
+      "writes": [
+        "s|colprop|tenant.tenants.default_locale.type",
+        "s|colprop|tenant.tenants.default_locale.default"
+      ],
+      "reads": [
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant",
+        "n|col|tenant.tenants.default_locale",
+        "n|enum|tenant.locale"
+      ],
+      "sqlHash": "6815c5915666d621"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "sessions",
+        "identity_sessions_user_idx"
+      ],
+      "writes": [
+        "s|idx|identity.identity_sessions_user_idx",
+        "n|idx|identity.identity_sessions_user_idx",
+        "e|idx|identity.identity_sessions_user_idx",
+        "n|rel|identity.identity_sessions_user_idx"
+      ],
+      "reads": [
+        "n|tbl|identity.sessions",
+        "n|sch|identity",
+        "n|col|identity.sessions.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "memberships",
+        "identity_memberships_user_idx"
+      ],
+      "writes": [
+        "s|idx|identity.identity_memberships_user_idx",
+        "n|idx|identity.identity_memberships_user_idx",
+        "e|idx|identity.identity_memberships_user_idx",
+        "n|rel|identity.identity_memberships_user_idx"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "n|col|identity.memberships.user_id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "sessions"
+      ],
+      "writes": [
+        "s|pol|identity.sessions.tenant_isolation",
+        "n|pol|identity.sessions.tenant_isolation",
+        "e|pol|identity.sessions.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.sessions",
+        "n|sch|identity",
+        "e|rls|identity.sessions"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "auth_tokens"
+      ],
+      "writes": [
+        "s|pol|identity.auth_tokens.tenant_isolation",
+        "n|pol|identity.auth_tokens.tenant_isolation",
+        "e|pol|identity.auth_tokens.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.auth_tokens",
+        "n|sch|identity",
+        "e|rls|identity.auth_tokens"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "memberships"
+      ],
+      "writes": [
+        "s|pol|identity.memberships.tenant_isolation",
+        "n|pol|identity.memberships.tenant_isolation",
+        "e|pol|identity.memberships.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "e|rls|identity.memberships"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "notification",
+        "mail_settings"
+      ],
+      "writes": [
+        "s|pol|notification.mail_settings.tenant_isolation",
+        "n|pol|notification.mail_settings.tenant_isolation",
+        "e|pol|notification.mail_settings.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|notification.mail_settings",
+        "n|sch|notification",
+        "e|rls|notification.mail_settings"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "locale",
+        "values": [
+          "en",
+          "fr",
+          "es"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "sessions",
+        "name": "identity_sessions_user_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "memberships",
+        "name": "identity_memberships_user_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "sessions",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(\"identity\".\"sessions\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid or \"identity\".\"sessions\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid)",
+        "withCheck": "(\"identity\".\"sessions\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid or \"identity\".\"sessions\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(\"identity\".\"auth_tokens\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid or \"identity\".\"auth_tokens\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid)",
+        "withCheck": "(\"identity\".\"auth_tokens\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid or \"identity\".\"auth_tokens\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "memberships",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(\"identity\".\"memberships\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid or \"identity\".\"memberships\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid)",
+        "withCheck": "(\"identity\".\"memberships\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid or \"identity\".\"memberships\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"notification\".\"mail_settings\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"notification\".\"mail_settings\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "tables\u0000[\"identity\",\"memberships\"]",
+      "set": {
+        "isRlsEnabled": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "tables\u0000[\"identity\",\"sessions\"]",
+      "set": {
+        "isRlsEnabled": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "tables\u0000[\"identity\",\"auth_tokens\"]",
+      "set": {
+        "isRlsEnabled": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "tables\u0000[\"notification\",\"mail_settings\"]",
+      "set": {
+        "isRlsEnabled": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"tenant\",\"tenants\",\"default_locale\"]",
+      "set": {
+        "type": "locale",
+        "typeSchema": "tenant"
+      }
+    }
+  ]
+}

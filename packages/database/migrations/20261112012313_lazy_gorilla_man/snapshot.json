@@ -1,0 +1,767 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "8f9003f7-fabb-4e35-b6e0-afee187501da",
+  "prevIds": [
+    "6c3a091f-dab8-4ccb-ad77-c7e2e53931c8"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "notification"
+      ],
+      "writes": [
+        "s|sch|notification",
+        "n|sch|notification",
+        "e|sch|notification"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "auth_token_purpose"
+      ],
+      "writes": [
+        "s|enum|identity.auth_token_purpose",
+        "n|enum|identity.auth_token_purpose",
+        "e|enum|identity.auth_token_purpose",
+        "n|type|identity.auth_token_purpose"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "notification",
+        "mail_provider"
+      ],
+      "writes": [
+        "s|enum|notification.mail_provider",
+        "n|enum|notification.mail_provider",
+        "e|enum|notification.mail_provider",
+        "n|type|notification.mail_provider"
+      ],
+      "reads": [
+        "n|sch|notification"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "notification",
+        "mail_status"
+      ],
+      "writes": [
+        "s|enum|notification.mail_status",
+        "n|enum|notification.mail_status",
+        "e|enum|notification.mail_status",
+        "n|type|notification.mail_status"
+      ],
+      "reads": [
+        "n|sch|notification"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "identity",
+        "auth_tokens"
+      ],
+      "writes": [
+        "s|tbl|identity.auth_tokens",
+        "n|tbl|identity.auth_tokens",
+        "e|tbl|identity.auth_tokens",
+        "n|rel|identity.auth_tokens",
+        "n|type|identity.auth_tokens",
+        "n|rel|identity.auth_tokens_pkey",
+        "n|rel|identity.auth_tokens_token_hash_key"
+      ],
+      "reads": [
+        "n|sch|identity",
+        "n|enum|identity.auth_token_purpose"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "notification",
+        "mail_settings"
+      ],
+      "writes": [
+        "s|tbl|notification.mail_settings",
+        "n|tbl|notification.mail_settings",
+        "e|tbl|notification.mail_settings",
+        "n|rel|notification.mail_settings",
+        "n|type|notification.mail_settings",
+        "n|rel|notification.mail_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|notification",
+        "n|enum|notification.mail_provider",
+        "n|enum|notification.mail_status"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "tenants",
+        "self_signup_enabled"
+      ],
+      "writes": [
+        "s|col|tenant.tenants.self_signup_enabled",
+        "n|col|tenant.tenants.self_signup_enabled",
+        "e|col|tenant.tenants.self_signup_enabled"
+      ],
+      "reads": [
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "auth_tokens",
+        "identity_auth_tokens_user_purpose_idx"
+      ],
+      "writes": [
+        "s|idx|identity.identity_auth_tokens_user_purpose_idx",
+        "n|idx|identity.identity_auth_tokens_user_purpose_idx",
+        "e|idx|identity.identity_auth_tokens_user_purpose_idx",
+        "n|rel|identity.identity_auth_tokens_user_purpose_idx"
+      ],
+      "reads": [
+        "n|tbl|identity.auth_tokens",
+        "n|sch|identity",
+        "n|col|identity.auth_tokens.user_id",
+        "n|col|identity.auth_tokens.purpose",
+        "n|col|identity.auth_tokens.used_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "notification",
+        "mail_settings",
+        "notification_mail_settings_tenant_unique"
+      ],
+      "writes": [
+        "s|idx|notification.notification_mail_settings_tenant_unique",
+        "n|idx|notification.notification_mail_settings_tenant_unique",
+        "e|idx|notification.notification_mail_settings_tenant_unique",
+        "n|rel|notification.notification_mail_settings_tenant_unique"
+      ],
+      "reads": [
+        "n|tbl|notification.mail_settings",
+        "n|sch|notification",
+        "n|col|notification.mail_settings.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "auth_tokens"
+      ],
+      "writes": [
+        "s|fk|identity.auth_tokens.auth_tokens_user_id_users_id_fkey",
+        "n|fk|identity.auth_tokens.auth_tokens_user_id_users_id_fkey",
+        "e|fk|identity.auth_tokens.auth_tokens_user_id_users_id_fkey",
+        "n|con|identity.auth_tokens.auth_tokens_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.auth_tokens",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.auth_tokens.user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "notification",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "auth_tokens",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "name": "mail_settings",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "auth_token_purpose",
+        "values": [
+          "email_verification",
+          "password_reset"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "name": "mail_provider",
+        "values": [
+          "smtp"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "name": "mail_status",
+        "values": [
+          "active",
+          "disabled"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "purpose",
+        "type": "auth_token_purpose",
+        "typeSchema": "identity",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "token_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "used_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "provider",
+        "type": "mail_provider",
+        "typeSchema": "notification",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'smtp'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "status",
+        "type": "mail_status",
+        "typeSchema": "notification",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "host",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "port",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "secure",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "username",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "password_ciphertext",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "password_key_version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "from_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "from_email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "reply_to",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "tenants",
+        "name": "self_signup_enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "identity_auth_tokens_user_purpose_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "purpose",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "used_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "notification_mail_settings_tenant_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "auth_tokens_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "auth_tokens_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "mail_settings_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "auth_tokens_token_hash_key",
+        "nameExplicit": false,
+        "columns": [
+          "token_hash"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

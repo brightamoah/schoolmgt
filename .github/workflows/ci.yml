@@ -1,0 +1,132 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, typecheck, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The pnpm version comes from "packageManager" in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Check generated locales
+        run: pnpm i18n:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      # Runtime secrets are validated when a Worker starts, never required at build time.
+      - name: Build
+        run: pnpm build
+
+      - name: Validate Worker bundles
+        run: |
+          for dir in services/gateway services/identity services/tenant services/notification services/translation apps/portal; do
+            echo "::group::$dir"
+            (cd "$dir" && pnpm exec wrangler deploy --dry-run --outdir .wrangler-dry)
+            echo "::endgroup::"
+          done
+
+  database:
+    name: Migrations and row-level security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: athena_migrator
+          POSTGRES_PASSWORD: athena_migrator
+          POSTGRES_DB: athena
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U athena_migrator -d athena"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      MIGRATOR_URL: postgres://athena_migrator:athena_migrator@localhost:5432/athena
+      APP_URL: postgres://athena_app:athena_app@localhost:5432/athena
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply migrations
+        run: pnpm db:migrate
+        env:
+          DATABASE_URL: ${{ env.MIGRATOR_URL }}
+
+      - name: Create the runtime role (no superuser, no BYPASSRLS)
+        run: |
+          psql "$MIGRATOR_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          create role athena_app login password 'athena_app' nosuperuser nobypassrls;
+          grant usage on schema tenant, identity, notification to athena_app;
+          grant select, insert, update, delete on all tables in schema tenant, identity, notification to athena_app;
+          SQL
+
+      - name: Seed
+        run: pnpm db:seed
+        env:
+          DATABASE_URL: ${{ env.MIGRATOR_URL }}
+
+      - name: Doctor (runtime role must be subject to RLS)
+        run: pnpm db:doctor
+        env:
+          DATABASE_URL: ${{ env.APP_URL }}
+          ENVIRONMENT: ci
+
+      - name: Tenant isolation smoke test
+        run: |
+          rows=$(psql "$APP_URL" -tA -c "select count(*) from identity.memberships")
+          if [ "$rows" != "0" ]; then
+            echo "RLS leak: memberships visible without tenant context ($rows rows)"; exit 1
+          fi
+          echo "RLS hides tenant rows without app.tenant_id"

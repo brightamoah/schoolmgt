@@ -1,58 +1,174 @@
 # Identity & Access
 
-> **Status:** Accepted · **Owner:** Security & Identity · **Version:** 2.0
+> **Status:** Accepted · **Owner:** Security & Identity · **Version:** 3.0
 >
-> Authentication answers *who*. Authorization answers *what, where and on whose behalf*. Athena keeps
-> them separate: a managed OIDC provider authenticates, `identity-service` owns sessions and
-> profiles, and `authorization-service` makes every access decision.
+> Authentication answers _who_. Authorization answers _what, where and on whose behalf_. Athena
+> **owns authentication**: `identity-service` stores credentials, memberships and session records;
+> the Nuxt BFF uses `nuxt-auth-utils` for an encrypted, host-only session cookie; and
+> `authorization-service` makes every access decision. No managed CIAM provider is required.
 
-## 1. Identity provider
+## 1. Identity model
 
-| Actor | Provider | Notes |
-|---|---|---|
-| Parents, learners, staff | Managed OIDC IdP (Clerk/Auth0/Entra External ID) | OIDC + SAML federation, MFA, SCIM; abstracted behind `identity-service` |
-| Enterprise schools | Tenant SAML/OIDC federation | Just-in-time provisioning or SCIM; domain verification required |
-| Platform operators | Cloudflare Access + MFA | Separate from customer identity; break-glass audited |
-| Services | Platform-issued service JWT | Short-lived, audience-scoped |
-| Partners | OAuth2 client credentials / mTLS | Scoped API access |
+| Actor                    | Mechanism                                     | Notes                                                             |
+| ------------------------ | --------------------------------------------- | ----------------------------------------------------------------- |
+| Parents, learners, staff | Self-hosted credentials in `identity-service` | PBKDF2-HMAC-SHA256, per-password salt; tenant membership required |
+| Enterprise schools       | Optional SAML/OIDC federation + SCIM          | Adapter, not the default; tenant domain verification              |
+| Platform operators       | Cloudflare Access + MFA                       | Separate from customer identity; break-glass audited              |
+| Services                 | Shared internal token (phase 1, [ADR-0013](../adr/0013-internal-service-authentication.md)) | Binding-only reachability; signed per-caller tokens in phase 2    |
+| Partners                 | OAuth2 client credentials / mTLS              | Scoped API access                                                 |
 
-**Why buy identity:** credential storage, MFA, federation, breach response and compliance are
-security-critical commodities. Building them is a deliberate exception requiring a threat model and
-pen test.
+**Why own identity:** product decision to avoid CIAM vendor lock-in and per-MAU cost. The trade-off
+is explicit: Athena owns password security, MFA, reset, lockout, breach response and pen testing.
+These are release gates, not later hardening.
 
 ## 2. Authentication flows
 
-### 2.1 Browser (BFF)
+### 2.1 Browser (self-hosted + Nuxt BFF)
 
 ```mermaid
 sequenceDiagram
   participant B as Browser
   participant A as Nuxt BFF
-  participant I as OIDC IdP
-  participant S as identity-service
+  participant T as tenant-service
+  participant I as identity-service
+  participant P as Postgres
 
-  B->>A: GET /auth/login?tenant=...
-  A->>A: generate state, nonce, PKCE verifier
-  A->>I: /authorize (code, PKCE, scope)
-  I->>B: login + MFA
-  I->>A: /auth/callback?code&state
-  A->>A: verify state, exchange code (server-side)
-  A->>I: /userinfo + ID token validation
-  A->>S: create session (user, tenant, assurance)
-  S-->>A: opaque session id
-  A-->>B: Set-Cookie HttpOnly Secure SameSite=Lax
+  B->>A: POST /api/auth/login (host = akoma.example.com)
+  A->>T: resolve host → tenant
+  T-->>A: tenant { id, slug, name }
+  A->>I: login(email, password, tenant_id)
+  I->>P: load user + membership
+  I->>I: verify PBKDF2 password hash
+  I->>P: insert identity.sessions row
+  I-->>A: user, session_id, expires_at
+  A->>A: setUserSession (nuxt-auth-utils)
+  A-->>B: Set-Cookie: host-only, HttpOnly, SameSite=Lax
 ```
 
 Rules:
 
-- Authorization Code + PKCE; no implicit flow.
-- State + nonce verified; redirect URI exact match.
-- ID token signature, issuer, audience, expiry and nonce verified.
-- Tokens stay server-side; the browser gets only an opaque session cookie.
-- Session fixation prevented: new session ID after login and privilege change.
-- Login errors are uniform (no account enumeration).
+- Password hashes use PBKDF2-HMAC-SHA256 with a 16-byte per-password salt and **100,000
+  iterations** — the maximum Cloudflare Workers WebCrypto accepts. The iteration count is stored in
+  the hash, so it can be raised later. Legacy hashes with a higher count (e.g. 210,000) verify only
+  where the runtime allows it (Node) and are rehashed at 100,000 on the next successful login.
+  Argon2id (WASM) is under evaluation as the long-term replacement.
+- Logins for unknown emails run a dummy PBKDF2 verification so response time does not reveal
+  whether an account exists.
+- Login requires, in order: a tenant in an open status (`trial`, `active`, `past_due`) resolved
+  from the request host, a correct password, a **verified email** (`403 EMAIL_NOT_VERIFIED` is
+  returned only after the password is correct), an active user, and an active membership in that
+  tenant.
+- Errors are otherwise uniform (“Invalid email or password”); no account enumeration.
+- The cookie `athena-session` is `HttpOnly`, `Secure`, `SameSite=Lax`, **host-only** (no `Domain`
+  attribute) and has `maxAge` 8 h, equal to the identity session TTL. `nuxt-auth-utils` 0.6 seals it
+  with a key derived from Nuxt's `appSecret` (**`NUXT_APP_SECRET`**, 32+ characters, validated at
+  server start by `server/plugins/00.validateEnv.ts`). `NUXT_SESSION_PASSWORD` is not used.
+- The cookie carries `sessionId`, `user` and tenant context; `identity.sessions` is the revocation
+  authority and the portal re-validates it on every request (§3).
+- Login uses `replaceUserSession`, so a new sealed session replaces any previous one (no fixation).
+- Rate limiting is implemented in the portal (`enforceRateLimit`) for login, signup, forgot
+  password, resend verification, reset password, verify email, change password and the admin mail
+  test. Each request is limited **per client IP and per subject** (email or user ID) within the
+  tenant using the Workers Rate Limiting binding `AUTH_RATE_LIMITER` (10 requests / 60 s per key).
+  Limits are approximate and per Cloudflare location. An in-memory fallback exists only in
+  development; a missing binding outside development fails closed with `503`.
+- `identity-service` additionally throttles forgot-password, resend-verification and
+  complete-signup mail to **3 per user and purpose per 15 minutes**.
+- Not yet implemented: account lockout/exponential backoff beyond rate limits, Turnstile, MFA and
+  audit events for auth actions. These are release gates for GA (see §4 and the roadmap).
 
-### 2.2 API clients
+### 2.1.1 Implemented account lifecycle
+
+| Flow                | Portal route                         | Identity route                               | Notes                                                                       |
+| ------------------- | ------------------------------------ | -------------------------------------------- | --------------------------------------------------------------------------- |
+| Signup              | `POST /api/auth/signup`              | `POST /internal/v1/auth/signup`              | Gated by `tenant.self_signup_enabled`; uniform response (see below)         |
+| Verify email        | `POST /api/auth/verify-email`        | `POST /internal/v1/auth/verify-email`        | Single-use token, 24-hour TTL; activates the user and membership            |
+| Resend verification | `POST /api/auth/resend-verification` | `POST /internal/v1/auth/resend-verification` | Always returns success; no account enumeration                              |
+| Forgot password     | `POST /api/auth/forgot-password`     | `POST /internal/v1/auth/forgot-password`     | Always returns success; 1-hour token; active members only                   |
+| Reset password      | `POST /api/auth/reset-password`      | `POST /internal/v1/auth/reset-password`      | Revokes every session; sends a security notice                              |
+| Change password     | `POST /api/auth/change-password`     | `POST /internal/v1/auth/change-password`     | Requires the current password; revokes other sessions                       |
+
+Tokens are 256-bit random values. Only a SHA-256 hash is stored in `identity.auth_tokens`; the raw
+token exists only in the emailed link. Tokens are single-use, purpose-scoped (`email_verification`,
+`password_reset`) and tenant-scoped, and issuing a new token invalidates the previous one. A token
+is consumed atomically (`update … set used_at = now() where used_at is null and expires_at > now()
+returning …`), and every multi-step auth write (consume token, update user/membership, revoke
+sessions) runs in one `withTenant` transaction, so concurrent replays cannot both succeed.
+
+**Signup is uniform.** `POST /internal/v1/auth/signup` returns the same response in every case (no
+`409`, no enumeration):
+
+| Case                           | What happens                                                                                                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| New email                      | Creates an invited user + invited membership and sends a verification email.                                                                                                                                  |
+| Existing **verified** account  | Nothing is created; an `account_exists` email with sign-in and reset links is sent to the address.                                                                                                            |
+| Existing **unverified** account | The submitted password is **discarded**; a `complete_signup` email with a 1-hour set-password (`password_reset`) link is sent. Completing it verifies the email and activates the user and membership. |
+
+Discarding the password for unverified accounts prevents **account pre-hijacking**: an attacker who
+registers someone else's address first cannot keep a password the real owner never chose.
+
+**Cross-tenant credential consequence.** `identity.users` is a global table: one account (email +
+password) has memberships in many tenants, so changing or resetting the password in one school
+changes it for every school the user belongs to, and revokes the user's sessions in every tenant
+(see RLS user context in [multi-tenancy](../01-architecture/multi-tenancy.md)). Signup in a second
+tenant for an existing verified email does not create a new password.
+
+> **Open decision — self-selected roles.** Self-signup currently lets the user choose `learner` or
+> `guardian`. This conflicts with §8.1 ("no self-claim") and with consent requirements for minors.
+> Until the product decision is made, the self-selected role grants no access to learner records
+> (`guardian_of` still requires institution approval), and `tenant.self_signup_enabled` should stay
+> off for production tenants. Options: (a) self-signup creates a role-less member that an admin
+> assigns; (b) guardian-only self-signup, learners invited by the institution; (c) keep as is with
+> age/consent capture. Owner: Product + Security.
+
+### 2.1.2 Outbound email and SMTP selection
+
+All auth mail goes through `notification-service`, never directly from a route:
+
+```text
+identity-service --service binding--> notification-service --> tenant SMTP or application SMTP
+```
+
+| Stage                                                                | Sender                                      |
+| -------------------------------------------------------------------- | ------------------------------------------- |
+| Signup, verification, password reset before a school configures mail | Application default SMTP                    |
+| Any mail after the school saves active SMTP settings                 | That school's SMTP server and From identity |
+
+Tenant SMTP settings are restricted:
+
+- The host must be a public DNS name; IP literals and `.localhost`, `.local` and `.internal` names
+  are rejected. The port must be **465** (implicit TLS) or **587** (STARTTLS); the TLS mode is
+  derived from the port and cannot be turned off. The application default SMTP follows the same
+  rules.
+- The password is encrypted with **AES-256-GCM**. The key is derived with HKDF-SHA256 from the master
+  secret (`salt = "athena:secret-encryption:v2"`, `info = "athena:aes-256-gcm:key-v<n>"`), the IV is
+  96 bits and random, and the additional authenticated data is
+  `notification.mail_settings:<tenant_id>`, so a ciphertext copied to another tenant's row fails to
+  decrypt. Stored format: `v2.<keyVersion>.<iv>.<ciphertext>`; the `password_key_version` column
+  mirrors the key version. Legacy `v1` ciphertexts decrypt with key version 1.
+- Key rotation: set `NITRO_MAIL_ENCRYPTION_KEY` to the new master and
+  `NITRO_MAIL_ENCRYPTION_KEY_VERSION` to its version, and list old keys in
+  `NITRO_MAIL_ENCRYPTION_PREVIOUS_KEYS` (`"<version>:<key>,…"`) until every row is re-encrypted.
+- The API never returns the password. Tenant administrators see only the sender identity of the
+  platform default SMTP, never its host or username.
+
+Institution administrators manage the configuration at **Admin → Institution email settings**,
+including a test send (rate-limited). Delivery uses `worker-mailer` over Cloudflare sockets; in
+local Node development the message is logged instead.
+
+Mail is currently sent **synchronously** during the auth request (15 s timeout, best effort): a
+delivery failure does not roll back the account change. Moving delivery to a queue is planned.
+
+Not yet implemented (open risks): DNS-resolution checks that block SMTP hosts resolving to private
+or link-local ranges, and SPF/DKIM verification that a tenant's From domain is one the tenant
+controls.
+
+Links in emails are built from the **resolved tenant host** (`getTenantAppUrl`, `https` in
+production), never from the request `Host` or `X-Forwarded-Host` headers. `identity-service`
+(`requireTenantOrigin`) checks that the `app_url` host is a verified domain of that tenant and
+requires `https` outside development, so reset and verification links cannot be poisoned.
+
+## 2.2 API clients
 
 - OAuth2 client credentials for server-to-server; scoped access tokens (≤ 15 min).
 - API keys for simple integrations: hashed at rest, prefix shown once, scopes, expiry, last-used,
@@ -62,8 +178,23 @@ Rules:
 
 ### 2.3 Service-to-service
 
+Decided in [ADR-0013](../adr/0013-internal-service-authentication.md).
+
+**Phase 1 (implemented):**
+
+- Internal service Workers are reachable only through service bindings (`workers_dev: false`,
+  `preview_urls: false`); only `gateway` and the portal are public.
+- Every `/internal/**` route requires `x-athena-internal-token`, compared in constant time against
+  `NITRO_INTERNAL_SERVICE_TOKEN` (portal: `NUXT_INTERNAL_SERVICE_TOKEN`, ≥ 32 characters, one value
+  per environment). The path is decoded, lower-cased and de-duplicated before the check.
+- The token is a shared secret: it identifies "an Athena service in this environment", not a
+  specific caller. Rotation uses a dual-token window (tooling not yet implemented).
+- OpenAPI/Swagger are served only in `nitro dev`, never in production.
+
+**Phase 2 (target):** per-caller, audience-scoped signed tokens:
+
 ```text
-Authorization: Bearer <service-jwt>
+Authorization: Bearer <service-token>
 {
   "iss": "https://auth.athena.internal",
   "aud": "student-service",
@@ -78,23 +209,24 @@ Authorization: Bearer <service-jwt>
 
 - Signed with a platform key; public keys in JWKS (Secrets Store/KV).
 - Verified by every service: signature, audience, expiry, tenant, scope.
-- A service JWT is **identity, not permission**; the callee still authorizes.
+- A service token (phase 1 or 2) is **identity, not permission**; the callee still authorizes.
 - Gateway strips inbound internal headers; only the gateway/BFF can mint user context.
 
 ## 3. Sessions
 
-| Property | Value |
-|---|---|
-| Cookie | `__Host-athena_session`, `HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/` |
-| Session ID | 256-bit random, opaque; never a JWT |
-| Authority | `identity-service` Postgres |
-| Cache | KV snapshot, TTL ≤ 60 s |
-| Revocation | DO per user/tenant; version bump; immediate cutoff |
-| Idle timeout | 30 min (admin 15 min) |
-| Absolute lifetime | 12 h (admin 8 h) |
-| Rotation | On login, privilege change, step-up, tenant switch |
-| Concurrent sessions | Configurable per tenant; list/revoke devices |
-| CSRF | Double-submit token + origin check for state-changing requests |
+| Property            | Value                                                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Cookie              | `athena-session` (sealed by `nuxt-auth-utils` with a key derived from `NUXT_APP_SECRET`), `HttpOnly`, `Secure`, `SameSite=Lax`, **host-only** (no `Domain`), `maxAge` 8 h |
+| Session ID          | UUIDv7 stored in `identity.sessions`; never a JWT                                                                                                            |
+| Authority           | `identity-service` Postgres (`identity.sessions`)                                                                                                            |
+| Re-validation       | Portal middleware `01.session.ts` on every page/API request: tenant match, expiry, then identity `GET /internal/v1/auth/session/:id?tenant_id=`              |
+| Cache               | Validation result cached 30 s per isolate; KV/DO snapshot later                                                                                              |
+| Revocation          | `revoked_at` in Postgres; BFF clears the cookie; DO invalidation later                                                                                       |
+| Idle timeout        | 30 min (admin 15 min) — planned; current absolute lifetime 8 h                                                                                               |
+| Absolute lifetime   | 8 h (admin 8 h)                                                                                                                                              |
+| Rotation            | New session ID on login; rotation on privilege change planned                                                                                                |
+| Concurrent sessions | One per host/domain by default; device list planned                                                                                                          |
+| CSRF                | `SameSite=Lax` + origin check for state-changing requests; double-submit token later                                                                         |
 
 Revocation flow:
 
@@ -111,18 +243,22 @@ sequenceDiagram
   Note over K: next request revalidates with identity-service
 ```
 
-- A revoked session is rejected within 60 s even if KV is stale.
+- Current implementation: the identity session check requires an unexpired, unrevoked session, an
+  active user and an active membership, and returns the **live role**. The portal clears the cookie
+  when the check fails and applies role changes to the session; admin checks use the refreshed role.
+  Because results are cached for 30 s per isolate, revocation, suspension and role changes take
+  effect within **≤ 30 s**. Immediate DO/KV invalidation is the next hardening step.
 - Password/MFA change, role escalation and suspected compromise revoke all sessions.
-- "Remember me" is not offered for admin; parent/learner may opt into a longer refresh window with
+- "Remember me" is not offered for admin; parent/learner may opt into a longer window later with
   re-authentication for sensitive actions.
 
 ## 4. MFA and assurance
 
-| Level | Meaning | Required for |
-|---|---|---|
-| **AAL1** | Single factor (password/passkey without UV) | Low-risk read-only |
-| **AAL2** | Two factors (password + TOTP/passkey) | All staff, finance, admin |
-| **AAL3** | Phishing-resistant (passkey/security key) | Privileged admin, break-glass, high-value approvals |
+| Level    | Meaning                                     | Required for                                        |
+| -------- | ------------------------------------------- | --------------------------------------------------- |
+| **AAL1** | Single factor (password/passkey without UV) | Low-risk read-only                                  |
+| **AAL2** | Two factors (password + TOTP/passkey)       | All staff, finance, admin                           |
+| **AAL3** | Phishing-resistant (passkey/security key)   | Privileged admin, break-glass, high-value approvals |
 
 - Passkeys/WebAuthn preferred; TOTP fallback; recovery codes single-use.
 - SMS OTP is discouraged and disabled by default; allowed only with risk acceptance.
@@ -145,63 +281,63 @@ flowchart TB
   D -->|deny| N[403 / 404]
 ```
 
-| Lens | Answers | Example |
-|---|---|---|
-| RBAC | What can this role generally do? | `teacher` has `assessment:mark` |
-| ABAC | Which records? | Only sections in the teacher's institution and assigned sections |
-| ReBAC | On whose behalf / relationship? | `guardian_of` the learner; `teacher_of` the section |
-| Policy | Are there explicit denies/conditions? | Cannot approve own refund; cannot export restricted data |
+| Lens   | Answers                               | Example                                                          |
+| ------ | ------------------------------------- | ---------------------------------------------------------------- |
+| RBAC   | What can this role generally do?      | `teacher` has `assessment:mark`                                  |
+| ABAC   | Which records?                        | Only sections in the teacher's institution and assigned sections |
+| ReBAC  | On whose behalf / relationship?       | `guardian_of` the learner; `teacher_of` the section              |
+| Policy | Are there explicit denies/conditions? | Cannot approve own refund; cannot export restricted data         |
 
 ### 5.2 Permission catalog (excerpt)
 
-| Resource:action | Sensitive | Typical roles |
-|---|---|---|
-| `student:read` | — | teacher, registrar, admin, guardian (own), learner (own) |
-| `student:write` | ✅ | registrar, admin |
-| `student:export` | ✅ | registrar, admin (step-up) |
-| `enrolment:create` | ✅ | registrar, admin |
-| `attendance:record` | — | teacher, assistant |
-| `assessment:mark` | ✅ | teacher (assigned) |
-| `assessment:publish` | ✅ | head of department, exam officer |
-| `transcript:issue` | ✅ | registrar (step-up) |
-| `invoice:read` | — | finance, guardian (own) |
-| `invoice:issue` | ✅ | billing officer |
-| `invoice:void` | ✅ | finance manager |
-| `payment:refund` | ✅ | finance manager (dual approval) |
-| `role:assign` | ✅ | tenant admin, institution admin (scoped) |
-| `report:export` | ✅ | admin, auditor (scoped) |
-| `health:read` | ✅ | nurse, safeguarding lead |
-| `safeguarding:read` | ✅ | designated safeguarding lead |
-| `audit:read` | ✅ | auditor, tenant admin |
-| `tenant:admin` | ✅ | tenant admin |
+| Resource:action      | Sensitive | Typical roles                                            |
+| -------------------- | --------- | -------------------------------------------------------- |
+| `student:read`       | —         | teacher, registrar, admin, guardian (own), learner (own) |
+| `student:write`      | ✅        | registrar, admin                                         |
+| `student:export`     | ✅        | registrar, admin (step-up)                               |
+| `enrolment:create`   | ✅        | registrar, admin                                         |
+| `attendance:record`  | —         | teacher, assistant                                       |
+| `assessment:mark`    | ✅        | teacher (assigned)                                       |
+| `assessment:publish` | ✅        | head of department, exam officer                         |
+| `transcript:issue`   | ✅        | registrar (step-up)                                      |
+| `invoice:read`       | —         | finance, guardian (own)                                  |
+| `invoice:issue`      | ✅        | billing officer                                          |
+| `invoice:void`       | ✅        | finance manager                                          |
+| `payment:refund`     | ✅        | finance manager (dual approval)                          |
+| `role:assign`        | ✅        | tenant admin, institution admin (scoped)                 |
+| `report:export`      | ✅        | admin, auditor (scoped)                                  |
+| `health:read`        | ✅        | nurse, safeguarding lead                                 |
+| `safeguarding:read`  | ✅        | designated safeguarding lead                             |
+| `audit:read`         | ✅        | auditor, tenant admin                                    |
+| `tenant:admin`       | ✅        | tenant admin                                             |
 
 The catalog is code (reviewed); roles are data (tenant-configurable within allowed bundles).
 
 ### 5.3 Role examples
 
-| Role | Scope | Notes |
-|---|---|---|
-| `platform_admin` | platform | Not a tenant role; break-glass only |
-| `tenant_admin` | tenant | Manages tenant settings, roles, billing; no health/safeguarding by default |
-| `institution_admin` | institution | Manages one school/campus |
-| `principal` | institution | Academic oversight, approvals |
-| `registrar` | institution | Admissions, records, transcripts |
-| `admissions_officer` | institution | Applications, offers |
-| `teacher` | section | Attendance, marks, resources for assigned sections |
-| `teaching_assistant` | section | Limited marks/attendance |
-| `finance_officer` | institution | Invoices, payments, reports |
-| `bursar` | institution | Finance manager approvals |
-| `hr_officer` | institution | Staff records, leave |
-| `payroll_officer` | institution | Payroll preparation (not approval) |
-| `librarian` | campus | Library operations |
-| `transport_manager` | institution | Routes, vehicles, drivers |
-| `hostel_warden` | hostel | Allocations, roll-call |
-| `nurse` | institution | Health records |
-| `counselor` | institution | Support plans (restricted) |
-| `guardian` | student | Own children only, verified |
-| `learner` | self | Own record, age-appropriate |
-| `auditor` | tenant | Read-only evidence, time-bound |
-| `integration` | tenant | Scoped API/service account |
+| Role                 | Scope       | Notes                                                                      |
+| -------------------- | ----------- | -------------------------------------------------------------------------- |
+| `platform_admin`     | platform    | Not a tenant role; break-glass only                                        |
+| `tenant_admin`       | tenant      | Manages tenant settings, roles, billing; no health/safeguarding by default |
+| `institution_admin`  | institution | Manages one school/campus                                                  |
+| `principal`          | institution | Academic oversight, approvals                                              |
+| `registrar`          | institution | Admissions, records, transcripts                                           |
+| `admissions_officer` | institution | Applications, offers                                                       |
+| `teacher`            | section     | Attendance, marks, resources for assigned sections                         |
+| `teaching_assistant` | section     | Limited marks/attendance                                                   |
+| `finance_officer`    | institution | Invoices, payments, reports                                                |
+| `bursar`             | institution | Finance manager approvals                                                  |
+| `hr_officer`         | institution | Staff records, leave                                                       |
+| `payroll_officer`    | institution | Payroll preparation (not approval)                                         |
+| `librarian`          | campus      | Library operations                                                         |
+| `transport_manager`  | institution | Routes, vehicles, drivers                                                  |
+| `hostel_warden`      | hostel      | Allocations, roll-call                                                     |
+| `nurse`              | institution | Health records                                                             |
+| `counselor`          | institution | Support plans (restricted)                                                 |
+| `guardian`           | student     | Own children only, verified                                                |
+| `learner`            | self        | Own record, age-appropriate                                                |
+| `auditor`            | tenant      | Read-only evidence, time-bound                                             |
+| `integration`        | tenant      | Scoped API/service account                                                 |
 
 ### 5.4 Cedar policy example
 
@@ -305,14 +441,14 @@ No self-claim by guessing a student number. No directory search that reveals lea
 
 ## 9. SCIM and enterprise federation
 
-| Feature | Behaviour |
-|---|---|
-| SCIM 2.0 Users | Create/update/deactivate; idempotent; mapped to tenant |
-| SCIM Groups | Map to roles/teams; least privilege |
-| SAML/OIDC | Domain verification; signed assertions; JIT provisioning optional |
-| Deprovisioning | Immediate session revocation + role removal; audit |
-| Attribute mapping | Explicit, validated; no silent overwrite of authoritative fields |
-| Break-glass | Local tenant admin account retained for IdP outage, MFA-protected |
+| Feature           | Behaviour                                                         |
+| ----------------- | ----------------------------------------------------------------- |
+| SCIM 2.0 Users    | Create/update/deactivate; idempotent; mapped to tenant            |
+| SCIM Groups       | Map to roles/teams; least privilege                               |
+| SAML/OIDC         | Domain verification; signed assertions; JIT provisioning optional |
+| Deprovisioning    | Immediate session revocation + role removal; audit                |
+| Attribute mapping | Explicit, validated; no silent overwrite of authoritative fields  |
+| Break-glass       | Local tenant admin account retained for IdP outage, MFA-protected |
 
 ## 10. Break-glass and support access
 
@@ -325,36 +461,36 @@ No self-claim by guessing a student number. No directory search that reveals lea
 
 ## 11. Testing matrix
 
-| Test | Expected |
-|---|---|
-| No token | 401 |
-| Expired token | 401 |
-| Wrong audience/service | 401 |
-| Valid token, missing permission | 403 |
-| Valid permission, wrong tenant | 404 |
-| Valid permission, wrong section (teacher) | 403 |
-| Guardian accesses non-linked child | 404 |
-| Learner accesses another learner | 404 |
-| Revoked session | 401 within 60 s |
-| Step-up required, AAL1 | 403 with `step_up_required` |
-| Role change | Cache invalidated; new decision |
-| Cross-tenant ID in body | Ignored/rejected |
-| Export without scope | 403 + audit |
-| Break-glass expired | 401 |
+| Test                                      | Expected                        |
+| ----------------------------------------- | ------------------------------- |
+| No token                                  | 401                             |
+| Expired token                             | 401                             |
+| Wrong audience/service                    | 401                             |
+| Valid token, missing permission           | 403                             |
+| Valid permission, wrong tenant            | 404                             |
+| Valid permission, wrong section (teacher) | 403                             |
+| Guardian accesses non-linked child        | 404                             |
+| Learner accesses another learner          | 404                             |
+| Revoked session                           | 401 within 30 s                 |
+| Step-up required, AAL1                    | 403 with `step_up_required`     |
+| Role change                               | Cache invalidated; new decision |
+| Cross-tenant ID in body                   | Ignored/rejected                |
+| Export without scope                      | 403 + audit                     |
+| Break-glass expired                       | 401                             |
 
 Every service runs these for its routes; the security team samples quarterly.
 
 ## 12. Anti-patterns
 
-| Anti-pattern | Why |
-|---|---|
-| JWT in `localStorage` | XSS steals long-lived credentials |
-| Authorization in the UI only | Trivially bypassed |
-| `tenant_id` from request body | Cross-tenant access |
-| Role checks scattered in code | Inconsistent, unauditable |
-| Shared service secret | No attribution, blast radius |
-| Permanent support access | Insider risk |
-| Trusting internal network | Zero trust; a compromised Worker is inside |
-| SMS-only MFA for admins | SIM swap |
-| Password reset that reveals accounts | Enumeration |
-| Caching authorization decisions without invalidation | Stale access after revocation |
+| Anti-pattern                                         | Why                                        |
+| ---------------------------------------------------- | ------------------------------------------ |
+| JWT in `localStorage`                                | XSS steals long-lived credentials          |
+| Authorization in the UI only                         | Trivially bypassed                         |
+| `tenant_id` from request body                        | Cross-tenant access                        |
+| Role checks scattered in code                        | Inconsistent, unauditable                  |
+| Shared service secret without rotation, per-environment separation or binding-only reachability | No attribution, blast radius |
+| Permanent support access                             | Insider risk                               |
+| Trusting internal network                            | Zero trust; a compromised Worker is inside |
+| SMS-only MFA for admins                              | SIM swap                                   |
+| Password reset that reveals accounts                 | Enumeration                                |
+| Caching authorization decisions without invalidation | Stale access after revocation              |

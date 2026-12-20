@@ -35,12 +35,12 @@ regular platform training.
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| Wrangler only | Account resources become manual/drifting; weak audit. |
-| Terraform only | Worker code/bindings deployment is awkward and slower. |
-| Manual console | Not reproducible, unauditable, unsafe. |
-| Argo CD/Kubernetes GitOps | No Kubernetes in this architecture. |
+| Option                    | Why rejected                                           |
+| ------------------------- | ------------------------------------------------------ |
+| Wrangler only             | Account resources become manual/drifting; weak audit.  |
+| Terraform only            | Worker code/bindings deployment is awkward and slower. |
+| Manual console            | Not reproducible, unauditable, unsafe.                 |
+| Argo CD/Kubernetes GitOps | No Kubernetes in this architecture.                    |
 
 ## References
 

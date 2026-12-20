@@ -1,0 +1,17 @@
+name: notification-service
+bounded_context: notification
+tier: 2
+owner: platform-team
+data:
+  schema: notification
+  classification: confidential
+  retention: per_data_catalog
+api:
+  public: false
+  version: v1
+slo:
+  availability: 99.9
+  latency_p95_ms: 500
+dependencies:
+  sync: [tenant-service]
+  async: [audit-service]

@@ -45,12 +45,12 @@ encourages worse escapes (`@ts-ignore`, `unknown` casts).
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| Plain `strict` only | Allows `any`/assertions that defeat safety. |
-| Absolute zero `as` | Impractical; encourages hidden escapes; no real safety gain. |
-| Runtime-only validation | No compile-time safety; slower feedback. |
-| Flow/other type system | Ecosystem/tooling mismatch. |
+| Option                  | Why rejected                                                 |
+| ----------------------- | ------------------------------------------------------------ |
+| Plain `strict` only     | Allows `any`/assertions that defeat safety.                  |
+| Absolute zero `as`      | Impractical; encourages hidden escapes; no real safety gain. |
+| Runtime-only validation | No compile-time safety; slower feedback.                     |
+| Flow/other type system  | Ecosystem/tooling mismatch.                                  |
 
 ## References
 

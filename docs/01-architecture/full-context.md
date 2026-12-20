@@ -107,7 +107,7 @@ flowchart TB
 
   subgraph External["6 · External services"]
     direction LR
-    IDP[Managed OIDC IdP]
+    IDP[Enterprise SSO (optional)]
     PSP[Payment providers]
     MSG[Email · SMS · push]
     GOV[Government EMIS / statutory]
@@ -129,7 +129,7 @@ flowchart TB
   DEVICE & ONPREM -->|Tunnel / Spectrum| WAF
   OPS --> ACCESS
 
-  Apps -->|service binding + signed internal JWT| Services
+  Apps -->|service binding + internal token| Services
   Services <--> DO
   Services <--> KV
   Services --> Q
@@ -143,21 +143,21 @@ flowchart TB
   R2 -->|event notification| Q
   Services --> AE
   Services -->|via integration-service| External
-  PORTAL & ADMIN -->|OIDC| IDP
+  PORTAL & ADMIN -->|optional SSO| IDP
   Services --> Observe
 ```
 
 ## 2. How to read it
 
-| Layer | What it owns | Trust boundary | Deep dive |
-|---|---|---|---|
-| **1 Actors** | Humans, devices and organisations | Untrusted | [Personas](../00-product/vision-and-scope.md) |
-| **2 Edge** | TLS, WAF, DDoS, bot control, API protection, routing | Internet → verified request | [Security architecture](../04-security/security-architecture.md) |
-| **3 Services** | Bounded-context business rules and data ownership | Signed internal context | [Service catalog](service-catalog.md) |
-| **4 Runtime** | Async delivery, durable processes, coordination, cache | At-least-once / per-key | [Integration & events](integration-and-events.md) |
-| **5 Data** | Transactional truth, objects, analytics, backups | Tenant + service scoped | [Data architecture](../03-data/data-architecture.md) |
-| **6 External** | Identity, money, messaging, government, productivity, AI | Contract + DPA | [Extensibility](extensibility.md) |
-| **7 Observe** | Traces, logs, metrics, audit, alerts | Read-only / restricted | [Observability & DR](../07-devops/observability-sre-dr.md) |
+| Layer          | What it owns                                                              | Trust boundary              | Deep dive                                                        |
+| -------------- | ------------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------- |
+| **1 Actors**   | Humans, devices and organisations                                         | Untrusted                   | [Personas](../00-product/vision-and-scope.md)                    |
+| **2 Edge**     | TLS, WAF, DDoS, bot control, API protection, routing                      | Internet → verified request | [Security architecture](../04-security/security-architecture.md) |
+| **3 Services** | Bounded-context business rules and data ownership                         | Signed internal context     | [Service catalog](service-catalog.md)                            |
+| **4 Runtime**  | Async delivery, durable processes, coordination, cache                    | At-least-once / per-key     | [Integration & events](integration-and-events.md)                |
+| **5 Data**     | Transactional truth, objects, analytics, backups                          | Tenant + service scoped     | [Data architecture](../03-data/data-architecture.md)             |
+| **6 External** | Enterprise SSO (optional), money, messaging, government, productivity, AI | Contract + DPA              | [Extensibility](extensibility.md)                                |
+| **7 Observe**  | Traces, logs, metrics, audit, alerts                                      | Read-only / restricted      | [Observability & DR](../07-devops/observability-sre-dr.md)       |
 
 ### The lifecycle in one pass
 
@@ -188,12 +188,12 @@ flowchart TB
 
 ## 4. Non-negotiable boundaries
 
-| Boundary | Rule |
-|---|---|
-| Browser → platform | No access tokens in JavaScript; opaque session cookie at the BFF |
-| Gateway → service | Tenant and principal come from verified context, never request body/header |
-| Service → database | Explicit `tenant_id` + RLS; runtime role has no `BYPASSRLS` |
-| Service → service | Signed service JWT; callee re-authorizes; no shared database |
-| Service → external | Via `integration-service`; least-privilege credentials; egress allowlist |
-| Operator → platform | Cloudflare Access + MFA + break-glass; every action audited |
-| Anywhere → audit | Append-only, hash-chained, WORM archive; never used as the only copy of business data |
+| Boundary            | Rule                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| Browser → platform  | No access tokens in JavaScript; opaque session cookie at the BFF                      |
+| Gateway → service   | Tenant and principal come from verified context, never request body/header            |
+| Service → database  | Explicit `tenant_id` + RLS; runtime role has no `BYPASSRLS`                           |
+| Service → service   | Binding-only reachability + shared internal token now, signed per-caller tokens in phase 2 ([ADR-0013](../adr/0013-internal-service-authentication.md)); callee re-authorizes |
+| Service → external  | Via `integration-service`; least-privilege credentials; egress allowlist              |
+| Operator → platform | Cloudflare Access + MFA + break-glass; every action audited                           |
+| Anywhere → audit    | Append-only, hash-chained, WORM archive; never used as the only copy of business data |

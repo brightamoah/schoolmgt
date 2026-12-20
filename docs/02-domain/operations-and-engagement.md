@@ -10,14 +10,14 @@
 
 ### 1.1 Model
 
-| Entity | Purpose |
-|---|---|
-| `attendance_session` | A register for a section/period/day, with opener and deadline |
-| `attendance_record` | One learner's status in one session |
-| `absence_request` | Guardian/staff request with evidence and approval |
-| `attendance_correction` | Additive correction with reason and actor |
-| `attendance_policy` | Thresholds, escalation, authorised codes |
-| `staff_clock_event` | Staff attendance from manual/kiosk/biometric |
+| Entity                  | Purpose                                                       |
+| ----------------------- | ------------------------------------------------------------- |
+| `attendance_session`    | A register for a section/period/day, with opener and deadline |
+| `attendance_record`     | One learner's status in one session                           |
+| `absence_request`       | Guardian/staff request with evidence and approval             |
+| `attendance_correction` | Additive correction with reason and actor                     |
+| `attendance_policy`     | Thresholds, escalation, authorised codes                      |
+| `staff_clock_event`     | Staff attendance from manual/kiosk/biometric                  |
 
 ### 1.2 Status codes
 
@@ -27,17 +27,17 @@ Codes are tenant-configurable in label and colour but map to a fixed semantic se
 
 ### 1.3 Rules
 
-| Rule | Detail |
-|---|---|
-| One record per learner per session | Unique constraint; batch upsert idempotent |
-| Session scope | Section/period/day; no cross-institution mixing |
-| Offline capture | PWA queues with client idempotency keys; sync exactly once |
-| Corrections are additive | Original preserved; correction record + audit |
-| Threshold alerts | Fire once per learner/threshold/term; configurable escalation |
-| Late minutes | Optional; used for policy, not punishment automation |
-| Biometric data | Device returns a token/match, not raw biometrics; consent + alternatives required |
-| Staff attendance | Separate from learner attendance; privacy controls |
-| Reporting | Daily, term, cohort, chronic absence; export audited |
+| Rule                               | Detail                                                                            |
+| ---------------------------------- | --------------------------------------------------------------------------------- |
+| One record per learner per session | Unique constraint; batch upsert idempotent                                        |
+| Session scope                      | Section/period/day; no cross-institution mixing                                   |
+| Offline capture                    | PWA queues with client idempotency keys; sync exactly once                        |
+| Corrections are additive           | Original preserved; correction record + audit                                     |
+| Threshold alerts                   | Fire once per learner/threshold/term; configurable escalation                     |
+| Late minutes                       | Optional; used for policy, not punishment automation                              |
+| Biometric data                     | Device returns a token/match, not raw biometrics; consent + alternatives required |
+| Staff attendance                   | Separate from learner attendance; privacy controls                                |
+| Reporting                          | Daily, term, cohort, chronic absence; export audited                              |
 
 ```mermaid
 sequenceDiagram
@@ -63,13 +63,13 @@ sequenceDiagram
 
 ## 2. Scheduling & timetabling
 
-| Entity | Purpose |
-|---|---|
-| `period` | Named time slot (e.g. P1 08:00–08:45) |
-| `timetable` | Versioned schedule for a term/cohort |
-| `timetable_entry` | Section + period + room + teacher |
-| `constraint` | Hard/soft rules (availability, room type, max load) |
-| `exam_session` | Exam schedule with rooms/invigilators |
+| Entity            | Purpose                                             |
+| ----------------- | --------------------------------------------------- |
+| `period`          | Named time slot (e.g. P1 08:00–08:45)               |
+| `timetable`       | Versioned schedule for a term/cohort                |
+| `timetable_entry` | Section + period + room + teacher                   |
+| `constraint`      | Hard/soft rules (availability, room type, max load) |
+| `exam_session`    | Exam schedule with rooms/invigilators               |
 
 Rules:
 
@@ -82,13 +82,13 @@ Rules:
 
 ## 3. Library
 
-| Entity | Purpose |
-|---|---|
-| `title` | Bibliographic record (ISBN, author, subjects) |
-| `copy` | Physical copy with barcode and condition |
-| `loan` | Copy ↔ borrower with due date and return |
-| `reservation` | Queue for a title |
-| `fine` | Overdue/lost/damage charge |
+| Entity        | Purpose                                       |
+| ------------- | --------------------------------------------- |
+| `title`       | Bibliographic record (ISBN, author, subjects) |
+| `copy`        | Physical copy with barcode and condition      |
+| `loan`        | Copy ↔ borrower with due date and return      |
+| `reservation` | Queue for a title                             |
+| `fine`        | Overdue/lost/damage charge                    |
 
 Rules:
 
@@ -102,15 +102,15 @@ Rules:
 
 ## 4. Transport
 
-| Entity | Purpose |
-|---|---|
-| `route` | Named route with stops and schedule |
-| `stop` | Pickup/drop-off point with geo coordinates |
-| `vehicle` | Bus/van with capacity, insurance, inspection |
-| `driver` | Licensed driver with background checks |
-| `assignment` | Learner ↔ route/stop/period |
-| `trip` | Actual run with start/end, positions, boarding |
-| `incident` | Delay, accident, behaviour, safeguarding |
+| Entity       | Purpose                                        |
+| ------------ | ---------------------------------------------- |
+| `route`      | Named route with stops and schedule            |
+| `stop`       | Pickup/drop-off point with geo coordinates     |
+| `vehicle`    | Bus/van with capacity, insurance, inspection   |
+| `driver`     | Licensed driver with background checks         |
+| `assignment` | Learner ↔ route/stop/period                    |
+| `trip`       | Actual run with start/end, positions, boarding |
+| `incident`   | Delay, accident, behaviour, safeguarding       |
 
 Rules:
 
@@ -124,15 +124,15 @@ Rules:
 
 ## 5. Hostel / boarding
 
-| Entity | Purpose |
-|---|---|
-| `hostel` | Building with warden and rules |
-| `room` | Room with capacity and attributes |
-| `bed` | Individual bed |
+| Entity       | Purpose                            |
+| ------------ | ---------------------------------- |
+| `hostel`     | Building with warden and rules     |
+| `room`       | Room with capacity and attributes  |
+| `bed`        | Individual bed                     |
 | `allocation` | Learner ↔ bed with effective dates |
-| `roll_call` | Presence check at a time |
-| `exeat` | Authorised leave with return time |
-| `visitor` | Authorised visitor record |
+| `roll_call`  | Presence check at a time           |
+| `exeat`      | Authorised leave with return time  |
+| `visitor`    | Authorised visitor record          |
 
 Rules:
 
@@ -146,14 +146,14 @@ Rules:
 
 ## 6. Inventory & assets
 
-| Entity | Purpose |
-|---|---|
-| `item` | Stock item or asset type |
-| `stock_level` | Quantity by location |
-| `movement` | Receipt, issue, transfer, adjustment |
-| `asset` | Individually tracked asset with tag |
-| `maintenance` | Schedule and history |
-| `supplier` | Vendor (shared with procurement) |
+| Entity        | Purpose                              |
+| ------------- | ------------------------------------ |
+| `item`        | Stock item or asset type             |
+| `stock_level` | Quantity by location                 |
+| `movement`    | Receipt, issue, transfer, adjustment |
+| `asset`       | Individually tracked asset with tag  |
+| `maintenance` | Schedule and history                 |
+| `supplier`    | Vendor (shared with procurement)     |
 
 Rules:
 
@@ -166,14 +166,14 @@ Rules:
 
 ## 7. Health & wellbeing
 
-| Entity | Purpose |
-|---|---|
-| `visit` | Clinic visit with symptoms, observation, outcome |
-| `medication` | Prescribed medication and consent |
-| `administration` | Dose given, time, witness |
-| `immunisation` | Record and due dates |
-| `allergy` | Allergy/condition alert |
-| `consent` | Medical consent and emergency contacts |
+| Entity           | Purpose                                          |
+| ---------------- | ------------------------------------------------ |
+| `visit`          | Clinic visit with symptoms, observation, outcome |
+| `medication`     | Prescribed medication and consent                |
+| `administration` | Dose given, time, witness                        |
+| `immunisation`   | Record and due dates                             |
+| `allergy`        | Allergy/condition alert                          |
+| `consent`        | Medical consent and emergency contacts           |
 
 Rules:
 
@@ -188,15 +188,15 @@ Rules:
 
 ## 8. Learning (LMS)
 
-| Entity | Purpose |
-|---|---|
-| `module` | Ordered content within a course |
-| `resource` | File/link/video with visibility rules |
-| `assignment` | Task with rubric, deadline, submission type |
-| `submission` | Learner response with timestamp and versions |
-| `quiz` / `attempt` | Auto-scored assessment |
-| `rubric` / `criterion` | Criteria and levels |
-| `discussion` | Moderated course discussion |
+| Entity                 | Purpose                                      |
+| ---------------------- | -------------------------------------------- |
+| `module`               | Ordered content within a course              |
+| `resource`             | File/link/video with visibility rules        |
+| `assignment`           | Task with rubric, deadline, submission type  |
+| `submission`           | Learner response with timestamp and versions |
+| `quiz` / `attempt`     | Auto-scored assessment                       |
+| `rubric` / `criterion` | Criteria and levels                          |
+| `discussion`           | Moderated course discussion                  |
 
 Rules:
 
@@ -211,14 +211,14 @@ Rules:
 
 ## 9. Communication
 
-| Entity | Purpose |
-|---|---|
-| `announcement` | One-to-many message to a resolved audience |
-| `conversation` | Threaded two-way messaging |
-| `message` | Individual message with attachments |
-| `template` | Versioned, localized content |
-| `preference` | Channel/language/quiet hours |
-| `broadcast` | Large send with progress and delivery stats |
+| Entity         | Purpose                                     |
+| -------------- | ------------------------------------------- |
+| `announcement` | One-to-many message to a resolved audience  |
+| `conversation` | Threaded two-way messaging                  |
+| `message`      | Individual message with attachments         |
+| `template`     | Versioned, localized content                |
+| `preference`   | Channel/language/quiet hours                |
+| `broadcast`    | Large send with progress and delivery stats |
 
 Rules:
 
@@ -257,13 +257,13 @@ Rules:
 
 ### 10.4 Higher education: research, grants & accreditation
 
-| Area | Capability | Controls |
-|---|---|---|
-| Research | Projects, investigators, ethics approvals, outputs, supervision | Ethics expiry, conflict-of-interest, restricted data |
-| Grants | Funder, budget, milestones, spend, reporting, overhead | Segregation of duties, ledger link, audit |
-| Publications | Authors, DOI, department, citations | Consent, embargo, repository policy |
-| Accreditation | Standards, evidence, self-study, visits, actions | Versioned evidence, access for reviewers |
-| Partnerships | Dual awards, articulation, placements | Agreement dates, credit mapping |
+| Area          | Capability                                                      | Controls                                             |
+| ------------- | --------------------------------------------------------------- | ---------------------------------------------------- |
+| Research      | Projects, investigators, ethics approvals, outputs, supervision | Ethics expiry, conflict-of-interest, restricted data |
+| Grants        | Funder, budget, milestones, spend, reporting, overhead          | Segregation of duties, ledger link, audit            |
+| Publications  | Authors, DOI, department, citations                             | Consent, embargo, repository policy                  |
+| Accreditation | Standards, evidence, self-study, visits, actions                | Versioned evidence, access for reviewers             |
+| Partnerships  | Dual awards, articulation, placements                           | Agreement dates, credit mapping                      |
 
 Rules:
 
@@ -274,12 +274,12 @@ Rules:
 
 ### 10.5 Cafeteria, uniforms and facilities
 
-| Area | Capability | Controls |
-|---|---|---|
-| Cafeteria | Meal plans, dietary/allergy flags, account top-up, spend | Allergen alerts, consent, reconciliation |
-| Uniform shop | Catalogue, sizes, orders, stock, payments | Inventory link, refunds via finance |
-| Facilities | Buildings, rooms, maintenance, bookings, safety checks | Safety-critical maintenance blocks use |
-| Visitors | Sign-in/out, safeguarding checks, badges | ID verification, audit, retention |
+| Area         | Capability                                               | Controls                                 |
+| ------------ | -------------------------------------------------------- | ---------------------------------------- |
+| Cafeteria    | Meal plans, dietary/allergy flags, account top-up, spend | Allergen alerts, consent, reconciliation |
+| Uniform shop | Catalogue, sizes, orders, stock, payments                | Inventory link, refunds via finance      |
+| Facilities   | Buildings, rooms, maintenance, bookings, safety checks   | Safety-critical maintenance blocks use   |
+| Visitors     | Sign-in/out, safeguarding checks, badges                 | ID verification, audit, retention        |
 
 These use `inventory-service`, `billing-service`, `payments-service` and `document-service`; no separate
 ledger. Allergy data is restricted and encrypted. Meal account balances are liabilities, not revenue,
@@ -293,32 +293,32 @@ services; they do not introduce a second ledger or identity model.
 
 ## 11. Cross-cutting rules
 
-| Concern | Rule |
-|---|---|
-| Consent | Captured per purpose, versioned, withdrawable; minors require guardian where required |
-| Safeguarding | Restricted access, need-to-know, escalation path, immutable records |
-| Retention | Per record class; legal hold overrides deletion |
-| Offline | Attendance, roll-call, pickup and emergency contacts are offline-capable |
-| Accessibility | WCAG 2.2 AA for all staff/learner/guardian surfaces |
-| Localization | Dates, names, addresses, templates and report comments |
-| Audit | Every state change, especially health, safeguarding, finance and grades |
-| Export | Authorized, row-filtered, watermarked, audited |
-| Device data | Biometrics/GPS minimized, consented, retained briefly |
+| Concern       | Rule                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------- |
+| Consent       | Captured per purpose, versioned, withdrawable; minors require guardian where required |
+| Safeguarding  | Restricted access, need-to-know, escalation path, immutable records                   |
+| Retention     | Per record class; legal hold overrides deletion                                       |
+| Offline       | Attendance, roll-call, pickup and emergency contacts are offline-capable              |
+| Accessibility | WCAG 2.2 AA for all staff/learner/guardian surfaces                                   |
+| Localization  | Dates, names, addresses, templates and report comments                                |
+| Audit         | Every state change, especially health, safeguarding, finance and grades               |
+| Export        | Authorized, row-filtered, watermarked, audited                                        |
+| Device data   | Biometrics/GPS minimized, consented, retained briefly                                 |
 
 ## 12. Events (summary)
 
-| Event | Producer | Consumers |
-|---|---|---|
-| `attendance.recorded.v1` | attendance | reporting, notification |
-| `attendance.absence.threshold_reached.v1` | attendance | notification, engagement |
-| `scheduling.timetable.published.v1` | scheduling | notification, attendance, student |
-| `library.loan.overdue.v1` | library | notification, billing |
-| `transport.trip.started.v1` / `.ended.v1` | transport | notification, reporting |
-| `hostel.roll_call.missing.v1` | hostel | notification, safeguarding |
-| `health.medication.administered.v1` | health | audit, notification (guardian, per consent) |
-| `lms.submission.received.v1` | lms | assessment, notification |
-| `communication.broadcast.sent.v1` | communication | reporting, audit |
-| `engagement.incident.recorded.v1` | engagement | notification, safeguarding |
+| Event                                     | Producer      | Consumers                                   |
+| ----------------------------------------- | ------------- | ------------------------------------------- |
+| `attendance.recorded.v1`                  | attendance    | reporting, notification                     |
+| `attendance.absence.threshold_reached.v1` | attendance    | notification, engagement                    |
+| `scheduling.timetable.published.v1`       | scheduling    | notification, attendance, student           |
+| `library.loan.overdue.v1`                 | library       | notification, billing                       |
+| `transport.trip.started.v1` / `.ended.v1` | transport     | notification, reporting                     |
+| `hostel.roll_call.missing.v1`             | hostel        | notification, safeguarding                  |
+| `health.medication.administered.v1`       | health        | audit, notification (guardian, per consent) |
+| `lms.submission.received.v1`              | lms           | assessment, notification                    |
+| `communication.broadcast.sent.v1`         | communication | reporting, audit                            |
+| `engagement.incident.recorded.v1`         | engagement    | notification, safeguarding                  |
 
 All events are tenant-scoped, idempotent and minimize PII. See
 [Integration & events](../01-architecture/integration-and-events.md).

@@ -1,0 +1,208 @@
+import type { MailTemplate } from "@athena/contracts";
+
+type RenderedMail = {
+  subject: string;
+  text: string;
+  html: string;
+};
+
+type TemplateData = Record<string, string>;
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function value(data: TemplateData, key: string, fallback: string): string {
+  const candidate = data[key]?.trim();
+  return candidate && candidate.length > 0
+    ? candidate
+    : fallback;
+}
+
+function layout(options: {
+  tenantName: string;
+  heading: string;
+  body: string;
+  actionLabel?: string;
+  actionUrl?: string;
+  footnote: string;
+}): string {
+  const tenant = escapeHtml(options.tenantName);
+  const action
+    = options.actionUrl && options.actionLabel
+      ? `<p style="margin:28px 0"><a href="${escapeHtml(options.actionUrl)}" style="background:#1f6feb;color:#ffffff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block">${escapeHtml(options.actionLabel)}</a></p>
+         <p style="font-size:13px;color:#57606a;margin:0 0 8px">If the button does not work, copy this link into your browser:</p>
+         <p style="font-size:13px;word-break:break-all;margin:0"><a href="${escapeHtml(options.actionUrl)}" style="color:#1f6feb">${escapeHtml(options.actionUrl)}</a></p>`
+      : "";
+
+  return `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:0;background:#f6f8fa;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2328">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #d8dee4;border-radius:8px">
+            <tr>
+              <td style="padding:28px 32px">
+                <p style="font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:#57606a;margin:0 0 20px">${tenant}</p>
+                <h1 style="font-size:22px;line-height:1.3;margin:0 0 16px">${escapeHtml(options.heading)}</h1>
+                <div style="font-size:15px;line-height:1.6">${options.body}</div>
+                ${action}
+                <p style="font-size:13px;line-height:1.6;color:#57606a;margin:24px 0 0;border-top:1px solid #d8dee4;padding-top:16px">${options.footnote}</p>
+              </td>
+            </tr>
+          </table>
+          <p style="font-size:12px;color:#8b949e;margin:16px 0 0">Sent by Athena for ${tenant}.</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+}
+
+export function renderMail(template: MailTemplate, data: TemplateData): RenderedMail {
+  const tenantName = value(data, "tenant_name", "Athena");
+  const recipient = value(data, "name", "there");
+  const actionUrl = value(data, "action_url", "");
+  const expiresIn = value(data, "expires_in", "24 hours");
+  const resetUrl = value(data, "reset_url", "");
+
+  switch (template) {
+    case "verify_email":
+      return {
+        subject: `Verify your email for ${tenantName}`,
+        text: [
+          `Hello ${recipient},`,
+          "",
+          `Confirm your email address to finish setting up your ${tenantName} account.`,
+          "",
+          actionUrl,
+          "",
+          `This link expires in ${expiresIn}. If you did not create an account, you can ignore this email.`,
+        ].join("\n"),
+        html: layout({
+          tenantName,
+          heading: "Verify your email address",
+          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+                 <p style="margin:0">Confirm your email address to finish setting up your ${escapeHtml(tenantName)} account.</p>`,
+          actionLabel: "Verify email",
+          actionUrl,
+          footnote: `This link expires in ${escapeHtml(expiresIn)}. If you did not create an account, you can ignore this email.`,
+        }),
+      };
+
+    case "complete_signup":
+      return {
+        subject: `Finish setting up your ${tenantName} account`,
+        text: [
+          `Hello ${recipient},`,
+          "",
+          `Someone asked to create a ${tenantName} account with this email address, which already has an account waiting for verification.`,
+          "Use the link below to choose your password and finish setting up the account.",
+          "",
+          actionUrl,
+          "",
+          `This link expires in ${expiresIn}. If you did not ask for this, you can ignore this email; nothing will change.`,
+        ].join("\n"),
+        html: layout({
+          tenantName,
+          heading: "Finish setting up your account",
+          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+                 <p style="margin:0">Someone asked to create a ${escapeHtml(tenantName)} account with this email address. Choose your password to finish setting it up.</p>`,
+          actionLabel: "Choose password",
+          actionUrl,
+          footnote: `This link expires in ${escapeHtml(expiresIn)}. If you did not ask for this, you can ignore this email; nothing will change.`,
+        }),
+      };
+
+    case "account_exists":
+      return {
+        subject: `You already have a ${tenantName} account`,
+        text: [
+          `Hello ${recipient},`,
+          "",
+          `Someone tried to create a ${tenantName} account with this email address, but you already have one.`,
+          "",
+          `Sign in: ${actionUrl}`,
+          `Forgot your password? ${resetUrl}`,
+          "",
+          "If this was not you, you can ignore this email; your account has not changed.",
+        ].join("\n"),
+        html: layout({
+          tenantName,
+          heading: "You already have an account",
+          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+                 <p style="margin:0 0 12px">Someone tried to create a ${escapeHtml(tenantName)} account with this email address, but you already have one.</p>
+                 <p style="margin:0">Forgot your password? <a href="${escapeHtml(resetUrl)}" style="color:#1f6feb">Reset it here</a>.</p>`,
+          actionLabel: "Sign in",
+          actionUrl,
+          footnote: "If this was not you, you can ignore this email; your account has not changed.",
+        }),
+      };
+
+    case "reset_password":
+      return {
+        subject: `Reset your ${tenantName} password`,
+        text: [
+          `Hello ${recipient},`,
+          "",
+          `Use the link below to choose a new password for your ${tenantName} account.`,
+          "",
+          actionUrl,
+          "",
+          `This link expires in ${expiresIn}. If you did not request a password reset, you can ignore this email; your password will not change.`,
+        ].join("\n"),
+        html: layout({
+          tenantName,
+          heading: "Reset your password",
+          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+                 <p style="margin:0">Use the button below to choose a new password for your ${escapeHtml(tenantName)} account.</p>`,
+          actionLabel: "Reset password",
+          actionUrl,
+          footnote: `This link expires in ${escapeHtml(expiresIn)}. If you did not request a password reset, you can ignore this email; your password will not change.`,
+        }),
+      };
+
+    case "password_changed":
+      return {
+        subject: `Your ${tenantName} password was changed`,
+        text: [
+          `Hello ${recipient},`,
+          "",
+          `The password for your ${tenantName} account was just changed, and every other active session was signed out.`,
+          "",
+          "If you made this change, no further action is needed. If you did not, reset your password immediately and contact your institution administrator.",
+        ].join("\n"),
+        html: layout({
+          tenantName,
+          heading: "Your password was changed",
+          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+                 <p style="margin:0 0 12px">The password for your ${escapeHtml(tenantName)} account was just changed, and every other active session was signed out.</p>
+                 <p style="margin:0">If you made this change, no further action is needed. If you did not, reset your password immediately and contact your institution administrator.</p>`,
+          footnote: "This is an automated security notification.",
+        }),
+      };
+
+    case "mail_test":
+      return {
+        subject: `SMTP test for ${tenantName}`,
+        text: [
+          `This is a test message for ${tenantName}.`,
+          "",
+          "If you received it, the SMTP settings are working and Athena will use this server for this institution’s mail.",
+        ].join("\n"),
+        html: layout({
+          tenantName,
+          heading: "SMTP test successful",
+          body: `<p style="margin:0 0 12px">This is a test message for ${escapeHtml(tenantName)}.</p>
+                 <p style="margin:0">If you received it, the SMTP settings are working and Athena will use this server for this institution’s mail.</p>`,
+          footnote: "You can change or disable these settings in the institution admin portal.",
+        }),
+      };
+  }
+}

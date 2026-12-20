@@ -37,11 +37,11 @@ extraction playbook, architecture review at each gate.
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| Build all services upfront | Too much surface; delays MVP; operational overload. |
+| Option                     | Why rejected                                          |
+| -------------------------- | ----------------------------------------------------- |
+| Build all services upfront | Too much surface; delays MVP; operational overload.   |
 | Permanent modular monolith | Contradicts requirement; scaling/blast-radius limits. |
-| One service per developer | Org-driven boundaries; nano-services; high overhead. |
+| One service per developer  | Org-driven boundaries; nano-services; high overhead.  |
 
 ## References
 

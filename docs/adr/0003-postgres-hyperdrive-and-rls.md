@@ -10,14 +10,16 @@ Objects, but no managed PostgreSQL. Hyperdrive provides pooling/acceleration to 
 
 ## Decision
 
-- **PostgreSQL 17** is the transactional source of truth, one **schema per service** (dedicated
+- **PostgreSQL 18** is the transactional source of truth, one **schema per service** (dedicated
   clusters for Tier-1 services when needed).
 - Workers connect through **Hyperdrive**; no raw database credentials in Workers.
 - **Tenant isolation:** `tenant_id` on every row, **explicit predicate in every query**, RLS enabled
   and forced, runtime role without `BYPASSRLS`.
 - Tenant context is set with `SET LOCAL app.tenant_id` **inside the transaction**.
-- **Hyperdrive query caching is disabled for tenant-scoped statements**, or the tenant is part of an
-  explicit cache key.
+- **Hyperdrive configs used by tenant-scoped services set caching disabled.** Hyperdrive has no
+  per-statement cache toggle, and its cache key is the SQL text, not the session's tenant context.
+- The runtime role is `NOSUPERUSER NOBYPASSRLS`; missing tenant context returns zero rows. (Amended
+  2026-12-20 to match the implementation; see [multi-tenancy §3.3](../01-architecture/multi-tenancy.md).)
 - Migrations run in CI with the migrator role using expand/contract; never from a Worker request.
 - **No D1 for core data** (see ADR-0010).
 - Read replicas serve reporting/search; read-your-writes goes to the primary.
@@ -35,12 +37,12 @@ cross-tenant test suite, load tests, restore drills.
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| Cloudflare D1 | SQLite limits, cross-DB joins, write throughput, reporting, no mature multi-service transactions. |
-| DynamoDB/Firestore | Weak relational invariants for ledger/grading; complex reporting. |
-| CockroachDB | Strong but higher cost/ops; not needed at launch. |
-| Neon-only without Hyperdrive | Bypasses Cloudflare pooling/acceleration; more connection management. |
+| Option                       | Why rejected                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- |
+| Cloudflare D1                | SQLite limits, cross-DB joins, write throughput, reporting, no mature multi-service transactions. |
+| DynamoDB/Firestore           | Weak relational invariants for ledger/grading; complex reporting.                                 |
+| CockroachDB                  | Strong but higher cost/ops; not needed at launch.                                                 |
+| Neon-only without Hyperdrive | Bypasses Cloudflare pooling/acceleration; more connection management.                             |
 
 ## References
 

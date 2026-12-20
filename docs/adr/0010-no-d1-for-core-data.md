@@ -30,11 +30,11 @@ Hyperdrive, replicas, caching, cells).
 
 ## Alternatives considered
 
-| Option | Why rejected |
-|---|---|
-| D1 for all data | SQLite limits, cross-DB joins, reporting, write throughput, transactions. |
-| D1 for tenant config + Postgres core | Dual source of truth/sync complexity; low benefit. |
-| D1 for audit | Append-only/high volume and 7-year retention; Postgres + R2 WORM better. |
+| Option                               | Why rejected                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| D1 for all data                      | SQLite limits, cross-DB joins, reporting, write throughput, transactions. |
+| D1 for tenant config + Postgres core | Dual source of truth/sync complexity; low benefit.                        |
+| D1 for audit                         | Append-only/high volume and 7-year retention; Postgres + R2 WORM better.  |
 
 ## References
 

@@ -1,24 +1,34 @@
-# Nuxt dev/build outputs
+# Build outputs
 .output
-.data
 .nuxt
 .nitro
+.data
 .cache
 dist
+coverage
+.turbo
+.wrangler
+.wrangler-dry
+.agents
+*.tsbuildinfo
 
-# Node dependencies
+# Dependencies
 node_modules
 
 # Logs
 logs
 *.log
 
-# Misc
-.DS_Store
-.fleet
-.idea
-
 # Local env files
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
+
+# Editors / OS
+.DS_Store
+.fleet
+.idea
+.vscode/*
+!.vscode/extensions.json
