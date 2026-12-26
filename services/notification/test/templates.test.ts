@@ -9,7 +9,7 @@ describe("invitation template", () => {
       inviter_name: "Kofi Boateng",
       action_url: "https://akoma.localhost/auth/accept-invite?token=abc",
       expires_in: "7 days",
-    });
+    }, "brand");
 
     expect(mail.subject).toContain("Akoma Learning Centre");
     expect(mail.text).toContain("Kofi Boateng invited you");
@@ -24,7 +24,7 @@ describe("invitation template", () => {
       name: "<script>",
       inviter_name: "\"Eve\" <b>",
       action_url: "https://akoma.localhost/x",
-    });
+    }, "brand");
 
     expect(mail.html).not.toContain("<script>");
     expect(mail.html).not.toContain("<b>");
@@ -32,7 +32,7 @@ describe("invitation template", () => {
   });
 
   it("falls back when no inviter is given", () => {
-    const mail = renderMail("invitation", { tenant_name: "Akoma", action_url: "https://akoma.localhost/x" });
+    const mail = renderMail("invitation", { tenant_name: "Akoma", action_url: "https://akoma.localhost/x" }, "brand");
     expect(mail.text).toContain("You have been invited to join Akoma");
   });
 });

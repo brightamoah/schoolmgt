@@ -1,4 +1,6 @@
-import type { MailTemplate } from "@athena/contracts";
+import type { MailTemplate, ThemePrimaryColor } from "@athena/contracts";
+import type { EmailColors } from "./emailColors";
+import { emailColors } from "./emailColors";
 
 type RenderedMail = {
   subject: string;
@@ -24,20 +26,22 @@ function value(data: TemplateData, key: string, fallback: string): string {
     : fallback;
 }
 
-function layout(options: {
+interface PageOptions {
   tenantName: string;
   heading: string;
   body: string;
   actionLabel?: string;
   actionUrl?: string;
   footnote: string;
-}): string {
+}
+
+function layout(options: PageOptions, colors: EmailColors): string {
   const tenant = escapeHtml(options.tenantName);
   const action
     = options.actionUrl && options.actionLabel
-      ? `<p style="margin:28px 0"><a href="${escapeHtml(options.actionUrl)}" style="background:#1f6feb;color:#ffffff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block">${escapeHtml(options.actionLabel)}</a></p>
+      ? `<p style="margin:28px 0"><a href="${escapeHtml(options.actionUrl)}" style="background:${colors.button};color:${colors.buttonText};padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block">${escapeHtml(options.actionLabel)}</a></p>
          <p style="font-size:13px;color:#57606a;margin:0 0 8px">If the button does not work, copy this link into your browser:</p>
-         <p style="font-size:13px;word-break:break-all;margin:0"><a href="${escapeHtml(options.actionUrl)}" style="color:#1f6feb">${escapeHtml(options.actionUrl)}</a></p>`
+         <p style="font-size:13px;word-break:break-all;margin:0"><a href="${escapeHtml(options.actionUrl)}" style="color:${colors.link}">${escapeHtml(options.actionUrl)}</a></p>`
       : "";
 
   return `<!doctype html>
@@ -65,7 +69,10 @@ function layout(options: {
 </html>`;
 }
 
-export function renderMail(template: MailTemplate, data: TemplateData): RenderedMail {
+/** `color` is the school's primary colour; `brand` is the application's own. */
+export function renderMail(template: MailTemplate, data: TemplateData, color: ThemePrimaryColor): RenderedMail {
+  const colors = emailColors[color];
+  const page = (options: PageOptions) => layout(options, colors);
   const tenantName = value(data, "tenant_name", "Athena");
   const recipient = value(data, "name", "there");
   const actionUrl = value(data, "action_url", "");
@@ -85,7 +92,7 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
           "",
           `This link expires in ${expiresIn}. If you did not create an account, you can ignore this email.`,
         ].join("\n"),
-        html: layout({
+        html: page({
           tenantName,
           heading: "Verify your email address",
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
@@ -109,7 +116,7 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
           "",
           `This link expires in ${expiresIn}. If you did not ask for this, you can ignore this email; nothing will change.`,
         ].join("\n"),
-        html: layout({
+        html: page({
           tenantName,
           heading: "Finish setting up your account",
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
@@ -133,12 +140,12 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
           "",
           "If this was not you, you can ignore this email; your account has not changed.",
         ].join("\n"),
-        html: layout({
+        html: page({
           tenantName,
           heading: "You already have an account",
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
                  <p style="margin:0 0 12px">Someone tried to create a ${escapeHtml(tenantName)} account with this email address, but you already have one.</p>
-                 <p style="margin:0">Forgot your password? <a href="${escapeHtml(resetUrl)}" style="color:#1f6feb">Reset it here</a>.</p>`,
+                 <p style="margin:0">Forgot your password? <a href="${escapeHtml(resetUrl)}" style="color:${colors.link}">Reset it here</a>.</p>`,
           actionLabel: "Sign in",
           actionUrl,
           footnote: "If this was not you, you can ignore this email; your account has not changed.",
@@ -157,7 +164,7 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
           "",
           `This link expires in ${expiresIn}. If you did not request a password reset, you can ignore this email; your password will not change.`,
         ].join("\n"),
-        html: layout({
+        html: page({
           tenantName,
           heading: "Reset your password",
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
@@ -178,7 +185,7 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
           "",
           "If you made this change, no further action is needed. If you did not, reset your password immediately and contact your institution administrator.",
         ].join("\n"),
-        html: layout({
+        html: page({
           tenantName,
           heading: "Your password was changed",
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
@@ -206,7 +213,7 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
           "",
           `This link expires in ${expiresIn}. If you were not expecting this invitation, you can ignore this email.`,
         ].join("\n"),
-        html: layout({
+        html: page({
           tenantName,
           heading: `Join ${tenantName}`,
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
@@ -229,7 +236,7 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
           "",
           actionUrl,
         ].join("\n"),
-        html: layout({
+        html: page({
           tenantName,
           heading: "We received your application",
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
@@ -259,7 +266,7 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
           "",
           actionUrl,
         ].join("\n"),
-        html: layout({
+        html: page({
           tenantName,
           heading: "News about your application",
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
@@ -282,7 +289,7 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
           "",
           "If you received it, the SMTP settings are working and Athena will use this server for this institution’s mail.",
         ].join("\n"),
-        html: layout({
+        html: page({
           tenantName,
           heading: "SMTP test successful",
           body: `<p style="margin:0 0 12px">This is a test message for ${escapeHtml(tenantName)}.</p>

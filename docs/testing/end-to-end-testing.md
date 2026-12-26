@@ -432,6 +432,7 @@ Page tools:
 |---|---|---|
 | 13.T12 | **Settings → Email** without your own mail server | No **Sender addresses** section |
 | 13.T13 | Save your own mail server, set an Admissions address, then send a test as **Admissions** | The email comes from that address |
+| 13.T14 | Choose another main colour in **Settings → Institution**, then ask for a password reset | The email's button and link use that colour |
 
 ## 14. Security between schools
 

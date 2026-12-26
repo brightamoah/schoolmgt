@@ -556,6 +556,8 @@ record) come from the service as `data.params` and are written in the reader's l
 - `utils/keyring.ts`: encryption keys and the tenant-bound AAD.
 - `utils/mailer.ts`: `worker-mailer` over Workers sockets; logs instead in Node dev.
 - `utils/templates.ts`: HTML and text for every `MailTemplate`.
+- `utils/emailColors.ts`: the school's primary colour as hex for buttons and links. A new colour in
+  `themePrimaryColorSchema` needs an entry here.
 
 ## 8. Environment variables
 

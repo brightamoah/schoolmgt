@@ -2,6 +2,7 @@ import { mailTestWithTenantRequestSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { readValidatedBody } from "nitro/h3";
+import { findTenantPrimaryColor } from "../../../../../queries/tenant/tenants";
 import { getDatabase } from "../../../../../utils/db";
 import { resolveMailConfig } from "../../../../../utils/mailConfig";
 import { sendSmtpMail } from "../../../../../utils/mailer";
@@ -22,11 +23,13 @@ defineRouteMeta({
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, mailTestWithTenantRequestSchema.parse);
   const db = getDatabase(event);
-  const resolved = await withTenant(db, input.tenant_id, tx =>
-    resolveMailConfig(tx, input.tenant_id, input.purpose));
+  const { resolved, color } = await withTenant(db, input.tenant_id, async tx => ({
+    resolved: await resolveMailConfig(tx, input.tenant_id, input.purpose),
+    color: await findTenantPrimaryColor(tx, input.tenant_id),
+  }));
   const rendered = renderMail("mail_test", {
     tenant_name: resolved.smtp.fromName,
-  });
+  }, color);
 
   try {
     const result = await sendSmtpMail(resolved.smtp, {
