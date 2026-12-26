@@ -17,6 +17,10 @@ on:
         description: A school's address in this environment, used to check the result
         required: true
         type: string
+    outputs:
+      verified:
+        description: '"true" when the site was checked after deploying, "false" when Cloudflare refused the check'
+        value: ${{ jobs.deploy.outputs.verified }}
     secrets:
       CLOUDFLARE_API_TOKEN:
         required: true
@@ -35,6 +39,8 @@ jobs:
     timeout-minutes: 40
     # Approval rules and secrets saved on this GitHub environment apply here.
     environment: ${{ inputs.environment }}
+    outputs:
+      verified: ${{ steps.site.outputs.verified }}
     # One deployment at a time per environment, and never stopped halfway.
     concurrency:
       group: deploy-${{ inputs.environment }}
@@ -114,18 +120,34 @@ jobs:
             echo "::endgroup::"
           done
 
+      # Bot protection on the domain can refuse GitHub's servers before the app sees the request. That says
+      # nothing about the app, so it is a warning; any other wrong answer fails the deployment.
       - name: Check the site
+        id: site
         run: |
+          blocked() {
+            [ "$1" = "403" ] && { grep -qi '^cf-mitigated:' headers.txt || grep -qiE 'challenge-platform|cf-chl|cf-error-details' body.txt; }
+          }
           check() {
             local status=""
             for _ in 1 2 3 4 5 6; do
-              status=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "${SITE_URL%/}$1" || true)
+              : > headers.txt; : > body.txt
+              status=$(curl -s -D headers.txt -o body.txt -m 20 -w '%{http_code}' "${SITE_URL%/}$1" || true)
               if [ "$status" = "$2" ]; then echo "OK    $1 -> $status"; return 0; fi
-              sleep 10
+              if blocked "$status"; then return 2; fi
+              sleep "${RETRY_SECONDS:-10}"
             done
             echo "::error::$1 answered $status, expected $2. Roll back if the site is broken (hosting guide, section 9)."
             return 1
           }
-          check /api/health 200
-          check /auth/login 200
-          check /api/dashboard 401
+          for expected in "/api/health 200" "/auth/login 200" "/api/dashboard 401"; do
+            result=0
+            check $expected || result=$?
+            if [ "$result" = "2" ]; then
+              echo "::warning::Deployed, but not checked: Cloudflare's bot protection refused GitHub. Open $SITE_URL and sign in to check it yourself."
+              echo "verified=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            [ "$result" = "0" ] || exit 1
+          done
+          echo "verified=true" >> "$GITHUB_OUTPUT"

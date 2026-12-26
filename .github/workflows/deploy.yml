@@ -45,7 +45,8 @@ jobs:
   production:
     name: Production
     needs: staging
-    # By hand: only from main. Automatically: only the commit that staging just accepted.
+    # By hand: only from main. Automatically: only the commit that staging just accepted, and only
+    # if the staging site could really be checked.
     if: >-
       !cancelled()
       && ((github.event_name == 'workflow_dispatch'
@@ -53,6 +54,7 @@ jobs:
       && github.ref == 'refs/heads/main')
       || (github.event_name == 'workflow_run'
       && needs.staging.result == 'success'
+      && needs.staging.outputs.verified == 'true'
       && vars.AUTO_DEPLOY_PRODUCTION == 'true'))
     uses: ./.github/workflows/deploy-environment.yml
     with:

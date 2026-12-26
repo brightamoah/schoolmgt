@@ -598,6 +598,10 @@ To pause automatic deployments, change the value to `false`.
 push to main → CI (lint, types, tests, build, database) → staging → site check → production → site check
 ```
 
+**Bot Fight Mode and the site check.** Cloudflare's Bot Fight Mode refuses GitHub's servers, and the free plan
+has no exception for one address. The deployment then succeeds with a warning instead of checking the site:
+open it and sign in yourself. Production never follows such a staging run by itself; start it with the button.
+
 A failure at any step stops everything after it. The Workers deploy one by one, so if one fails, the
 earlier ones are already new. That is safe while changes stay compatible (section 9); fix the cause and
 run it again.
@@ -731,6 +735,7 @@ curl -sI https://akoma.athena.example/auth/login
 | Deploy workflow: "… is empty for staging"    | A GitHub secret or variable from 8.1 is missing                |
 | Deploy workflow: Cloudflare authentication or permission error | The API token expired, or lacks a permission from 8.1 |
 | Deploy workflow never starts by itself       | CI failed, or `AUTO_DEPLOY_STAGING` is not `true` (8.3)        |
+| Deploy warns "Deployed, but not checked"     | Bot Fight Mode refused GitHub; check the site yourself (8.3)    |
 | No **Run workflow** button                   | `deploy.yml` is not on `main` yet                              |
 | Cloudflare build: missing entry point or name mismatch | **Root directory** is not the Worker's own folder (8.4) |
 | A variable set in the dashboard disappeared  | A deployment removed it; put it in `wrangler.jsonc` (7.6)      |
