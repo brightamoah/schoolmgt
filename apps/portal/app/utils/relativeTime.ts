@@ -19,17 +19,6 @@ export function formatRelativeTime(iso: string, locale: string, now: number = Da
   return format.format(0, "second");
 }
 
-export function formatDate(iso: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(iso));
-}
-
-/** A calendar date (`2026-09-01`) in the active locale, without shifting it through time zones. */
-export function formatDay(isoDate: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(
-    new Date(`${isoDate}T00:00:00Z`),
-  );
-}
-
 /** Today as `YYYY-MM-DD` in the browser's time zone. */
 export function todayIsoDate(): string {
   const now = new Date();

@@ -18,6 +18,7 @@ import type { SelectItem } from "@nuxt/ui";
 import {
   boardingTypeSchema,
   calendarStructureSchema,
+  catalogCodeSchema,
   educationSystemSchema,
   genderPolicySchema,
   groupTermSchema,
@@ -230,8 +231,6 @@ export function useSchoolForm() {
   };
 }
 
-const LEVEL_CODE = /^[A-Z0-9][A-Z0-9._-]{0,23}$/;
-
 /**
  * Problems in a level list before it is sent: blank names, invalid codes and codes used twice.
  * Returns the duplicated codes and whether everything else is filled in.
@@ -242,7 +241,7 @@ export function checkLevelDrafts(levels: Array<{ code: string; name: string }>) 
   let complete = true;
   for (const level of levels) {
     const code = level.code.trim().toUpperCase();
-    if (!level.name.trim() || !LEVEL_CODE.test(code)) complete = false;
+    if (!level.name.trim() || !catalogCodeSchema.safeParse(code).success) complete = false;
     if (seen.has(code)) duplicates.add(code);
     seen.add(code);
   }

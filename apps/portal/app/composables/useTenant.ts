@@ -8,7 +8,7 @@ export function useTenant() {
     getCachedData: getCachedFetchData,
   });
 
-  const tenant = computed<TenantContextResponse["data"] | null>(() => data.value?.data ?? null);
+  const tenant = computed<TenantContextResponse["data"]>(() => data.value?.data ?? null);
 
   const name = computed<string>(() => tenant.value?.name ?? "");
   const host = computed<string>(() => tenant.value?.host ?? "");

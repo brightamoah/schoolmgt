@@ -1,6 +1,6 @@
 import type { BatchField, BatchRow } from "../app/utils/batchRows";
 import { describe, expect, it } from "vitest";
-import { batchProblems, isBlankRow, pastedCells } from "../app/utils/batchRows";
+import { batchProblems, isBlankRow, pastedCells, suggestCode } from "../app/utils/batchRows";
 
 const fields: BatchField[] = [
   {
@@ -37,6 +37,27 @@ describe("adding several entries", () => {
         3: { code: "repeated" },
         4: { code: "required" },
       });
+  });
+
+  it("marks codes the server would refuse", () => {
+    expect(batchProblems([
+      row(1, "KG1 A", "KG 1 A"),
+      row(2, "KG1-A", "KG 1 A"),
+      row(3, "-A", "A"),
+    ], fields, []))
+      .toEqual({
+        1: { code: "invalid" },
+        3: { code: "invalid" },
+      });
+  });
+
+  it.each([
+    ["KG1 A", "KG1-A"],
+    [" jhs 2 / b ", "JHS-2-B"],
+    ["-A", "A"],
+    ["??", "KG1-A"],
+  ])("suggests a code for %s", (typed, code) => {
+    expect(suggestCode(typed)).toBe(code);
   });
 
   it("splits a pasted list or spreadsheet range, and leaves ordinary text alone", () => {

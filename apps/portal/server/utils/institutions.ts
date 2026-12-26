@@ -43,8 +43,13 @@ export async function requireInstitution(
   tenantId: string,
   institutionId: string,
 ): Promise<Institution> {
-  const institutions = await listTenantInstitutions(event, tenantId);
-  const institution = institutions.find(item => item.id === institutionId);
+  const find = async () => (await listTenantInstitutions(event, tenantId)).find(item => item.id === institutionId);
+  let institution = await find();
+  if (!institution) {
+    // A school that was just created is unknown to the other copies of the portal.
+    forgetInstitutions(tenantId);
+    institution = await find();
+  }
 
   if (!institution) {
     throw createError({

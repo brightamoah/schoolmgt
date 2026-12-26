@@ -46,6 +46,58 @@ export async function findTermEnrolment(
   return row ?? null;
 }
 
+/** Each learner's class during a term (the latest enrolment overlapping it), by learner id. */
+export async function findTermClasses(
+  db: DbClient,
+  tenantId: string,
+  learnerIds: string[],
+  term: { academicYearId: string; startsOn: string; endsOn: string },
+): Promise<Map<string, string>> {
+  if (learnerIds.length === 0) return new Map();
+  const rows = await db.query.enrolments.findMany({
+    where: {
+      tenantId,
+      learnerId: { in: learnerIds },
+      academicYearId: term.academicYearId,
+      enrolledOn: { lte: term.endsOn },
+      OR: [
+        {
+          leftOn: { isNull: true },
+        },
+        {
+          leftOn: { gt: term.startsOn },
+        },
+      ],
+    },
+    columns: { learnerId: true, classGroupId: true },
+    // The latest comes last, so it wins in the map.
+    orderBy: { enrolledOn: "asc" },
+  });
+  return new Map(rows.map(row => [row.learnerId, row.classGroupId]));
+}
+
+/** `findReportLearner` for a whole class. */
+export async function listReportLearners(db: DbClient, tenantId: string, learnerIds: string[]) {
+  if (learnerIds.length === 0) return [];
+  return db.query.learners.findMany({
+    where: {
+      tenantId,
+      id: { in: learnerIds },
+    },
+    columns: {
+      id: true,
+      institutionId: true,
+      admissionNumber: true,
+      firstName: true,
+      middleName: true,
+      lastName: true,
+      preferredName: true,
+      sex: true,
+    },
+    orderBy: { lastName: "asc", firstName: "asc", id: "asc" },
+  });
+}
+
 /** The latest enrolment of a learner, for picking a default term. */
 export async function findLatestLearnerEnrolment(db: DbClient, tenantId: string, learnerId: string) {
   const row = await db.query.enrolments.findFirst({

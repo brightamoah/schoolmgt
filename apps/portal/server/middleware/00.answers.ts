@@ -31,7 +31,7 @@ export default defineMiddleware(async (event, next) => {
         ...(typeof data === "object" && data !== null
           ? data
           : {}),
-        toast: failureToast(event, status, statusText, failureParams(data)),
+        toast: failureToast(event, status, statusText, data),
       },
       cause: error,
     });

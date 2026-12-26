@@ -102,7 +102,7 @@ function actionLabel(event: AuditEvent): string {
     : event.action;
 }
 function when(event: AuditEvent): string {
-  return new Intl.DateTimeFormat(locale.value, { dateStyle: "medium", timeStyle: "medium" }).format(new Date(event.created_at));
+  return formatDateTime(event.created_at, locale.value);
 }
 function who(event: AuditEvent): string {
   return event.actor_name || t("audit.noActor");

@@ -118,11 +118,9 @@ function actions(course: Course): DropdownMenuItem[][] {
       variant="naked"
       orientation="horizontal"
     >
-      <div
-        v-if="courses.length > 0"
-        class="flex flex-wrap gap-2 lg:ms-auto"
-      >
+      <div class="flex flex-wrap gap-2 lg:ms-auto">
         <UInput
+          v-if="courses.length > 0"
           v-model="search"
           icon="i-lucide-search"
           :placeholder="t('common.search')"
@@ -130,8 +128,10 @@ function actions(course: Course): DropdownMenuItem[][] {
           class="w-56"
         />
 
+        <SetupImportButton list="subjects" />
+
         <UButton
-          v-if="canManage"
+          v-if="canManage && courses.length > 0"
           :label="t('academics.subjects.add')"
           icon="i-lucide-plus"
           @click="openForm(null)"

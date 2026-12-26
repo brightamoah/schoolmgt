@@ -1349,8 +1349,8 @@
       "value": "Aperçu par rôle"
     },
     "home.preview.sampleInstitution": {
-      "sourceHash": "160b21a8b82c867d056862a231a93eae7c16309c7f2d5888d4d4336333706f46",
-      "value": "Centre d'apprentissage Akoma"
+      "sourceHash": "e2950e92bd0f435f20f0b84f86c20fbb2044a9363841b59d1144a64836f34316",
+      "value": "Ton école"
     },
     "home.preview.termLabel": {
       "sourceHash": "00540eeb65d39b3eb16c30c51536c1aadb69236298a3b29522efd571e866e731",
@@ -13011,6 +13011,1126 @@
     "toasts.done.learners_houses_post_many.description": {
       "sourceHash": "5337438b2334b6e4639f4fe2354aa0202fd043262d2a5a96713780cd59a1da34",
       "value": "Ils sont prêts à accueillir les apprenants."
+    },
+    "apiErrors.IMPORT_ROWS_BLOCKED": {
+      "sourceHash": "dab28b48a253995b9789e433bbae22cda71bc766820976dbc4ad47cce74cd788",
+      "value": "Certains de ces apprenants ne peuvent plus être ajoutés. La liste a été vérifiée une nouvelle fois."
+    },
+    "apiErrors.YEAR_NOT_FINISHED": {
+      "sourceHash": "47c0d03c56fd3406ffeffa773dd97bd19f2908401a7dceace8a31687539a4b97",
+      "value": "Les apprenants peuvent passer à l'étape suivante une fois que {date} est validé."
+    },
+    "apiErrors.LEARNERS_NOT_IN_CLASS": {
+      "sourceHash": "bbf68b7092117642cdc338bad40346bee7302ad3cd9815628244705bd455d8b8",
+      "value": "Certains de ces apprenants ont déjà quitté la classe. Actualisez la page et réessayez."
+    },
+    "apiErrors.YEAR_ORDER": {
+      "sourceHash": "5d2d71e69fde63e3f986b7b22f234d507d40ef003aeb81a76c84b602d5e4fdd9",
+      "value": "Les élèves ne peuvent passer qu'à l'année scolaire suivante."
+    },
+    "apiErrors.NO_CLASSES_TO_COPY": {
+      "sourceHash": "fe62076e76ca83ad5651fb365d695144064ae151ac13df6650023d6b674d11ef",
+      "value": "Toutes les classes de cette année-là existent déjà dans la nouvelle année."
+    },
+    "learners.tabs.all": {
+      "sourceHash": "df997d3de7ff952535c60f079d73140b70f381cf675af3b4933c35e421828ea2",
+      "value": "Tous les apprenants"
+    },
+    "learners.tabs.import": {
+      "sourceHash": "2cff9baabf56ca002610e113bc94deb6ededddfc3c130365b6e88ed5195bf774",
+      "value": "Importer"
+    },
+    "learners.tabs.yearMove": {
+      "sourceHash": "a21a5dc62ee1cde38ae0ed641c23228cc66f0bd0f4681cd66777dc64a7d9ca41",
+      "value": "L'année prochaine"
+    },
+    "learners.export.action": {
+      "sourceHash": "602bff1a21923465e0bd46583b7fc8cb82384c10ee75596c48519b32e0e79618",
+      "value": "Exporter cette liste"
+    },
+    "learners.export.fileName": {
+      "sourceHash": "dc2ae85746a8c6fd1a48814be4ca0de6f9c8e83f340e8b90efa9410916fd6fc6",
+      "value": "apprenants"
+    },
+    "learners.export.limitTitle": {
+      "sourceHash": "3b40fc023b21a96afc08876c2933963317054c572226a7fbab79167cde8a5131",
+      "value": "Tout le monde ne tient pas dans un seul fichier"
+    },
+    "learners.export.limitDescription": {
+      "sourceHash": "2736f5dbdc82c3b2d580967e5c89495a2670380b329565d424fa71a1768c20e4",
+      "value": "Le fichier contient les premiers apprenants {limit}, sur un total de {total}. Utilisez les filtres pour exporter les autres."
+    },
+    "learners.import.title": {
+      "sourceHash": "672a57ad78aa2856d79c6508f1b6a1675f7d511f1b34a21e1d638d746e3f302e",
+      "value": "Importer des apprenants"
+    },
+    "learners.import.description": {
+      "sourceHash": "a442c52f0f459e1281ba88bd84f215cf56bb6371fe237916c9b2014d9852b82d",
+      "value": "Ajoutez ou modifiez les données de nombreux élèves et de leurs tuteurs à partir d'un tableur."
+    },
+    "learners.import.action": {
+      "sourceHash": "d60ec926811c0d0c8b1b490babf4dadc054a0e0d5869cb646b0500345ec84a08",
+      "value": "Importer depuis une feuille de calcul"
+    },
+    "learners.import.intro": {
+      "sourceHash": "db300ab2398426d3e14f94c774d47920bc7a7b13bac7a5acb7eb6a41d5bdb738",
+      "value": "Ajoutez tous les élèves de votre établissement à partir d'une seule feuille de calcul, ou modifiez les informations de plusieurs élèves à la fois. Vous pouvez consulter chaque ligne avant d'enregistrer quoi que ce soit."
+    },
+    "learners.import.loadError": {
+      "sourceHash": "fdd35cc14f3a896b6001db3112ea83430985095aa431f1c91847f1120b238e2d",
+      "value": "Vos classes et vos maisons n'ont pas pu être chargées."
+    },
+    "learners.import.drop": {
+      "sourceHash": "53101cd88a42bd41a8ee846c42d3d00681d682316d728abf777d77280850d793",
+      "value": "Déposez votre feuille de calcul ici, ou cliquez pour la sélectionner"
+    },
+    "learners.import.dropHelp": {
+      "sourceHash": "66d9cc7433e6f4e72d189afb95e33fab4fbebb69c6ea11ae3b155328902a1812",
+      "value": "Excel (.xlsx) ou CSV, jusqu'à 2 000 apprenants et 5 Mo"
+    },
+    "learners.import.or": {
+      "sourceHash": "7175517a370b5cd2e664e3fd29c4ea9db5ce17058eb9772fe090a5485e49dad6",
+      "value": "ou"
+    },
+    "learners.import.paste": {
+      "sourceHash": "c6aad496048d1930762dbe75e0b510c969615d31e7c8327c8c6660f6a2d092be",
+      "value": "Coller des lignes depuis Excel ou Google Sheets"
+    },
+    "learners.import.pastePlaceholder": {
+      "sourceHash": "906113013b20c77a15fb6b3fda690035cfb0972df1eb98d3f194dddec65c94af",
+      "value": "Copiez les lignes avec leurs en-têtes, puis collez-les ici"
+    },
+    "learners.import.readPasted": {
+      "sourceHash": "3b74798c5499aa32cfd5be6fe257280228cb6717003e7249e733b5b3a9a5ba8f",
+      "value": "Lire les lignes collées"
+    },
+    "learners.import.pastedName": {
+      "sourceHash": "2a6f98e0580b7c83ffa462561b6c105fd988fbb7dd9e432877c47ce161192e5c",
+      "value": "Lignes collées"
+    },
+    "learners.import.template": {
+      "sourceHash": "649f7f04523cbc0debee9d33f930b41261cfdb70109c6f77a3771b84c50397a5",
+      "value": "Télécharger le modèle"
+    },
+    "learners.import.templateName": {
+      "sourceHash": "2df77f605c23f86eb501a59e370b5be58e32f8f4e19a4ad704065cf2e4150af3",
+      "value": "modèle-apprenant"
+    },
+    "learners.import.classColumn": {
+      "sourceHash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd",
+      "value": "Classe"
+    },
+    "learners.import.guardianColumn": {
+      "sourceHash": "68fd07f40f2168dcb5f9ee0b8065cf3dfaa17d8cbe96d21ad3b96b95fdaa1291",
+      "value": "Guardian {number} {field}"
+    },
+    "learners.import.guide.columns": {
+      "sourceHash": "d88aaccf6365badbdb7d6520fafe3c77966bd400127c3a9678e40adfc633e4dd",
+      "value": "Les titres en couleur sont obligatoires. Choisissez les classes, les maisons et les autres réponses prédéfinies dans les listes figurant dans les cellules."
+    },
+    "learners.import.guide.classes": {
+      "sourceHash": "55d0fc0c81ee2afe729d0e1bb14ab066c14dfe9f13e78e91223b51d100c6f616",
+      "value": "Vous pouvez également utiliser votre propre feuille de calcul, en veillant à ce que les en-têtes figurent dans la première ligne. Nommez les classes et les maisons comme elles sont indiquées ici."
+    },
+    "learners.import.guide.numbers": {
+      "sourceHash": "2f1cb7e3ac56acac0253084ca4de9ba242021258653ee787889c6e9fb107a5c3",
+      "value": "Les informations relatives à un élève dont le numéro d'inscription figure déjà dans la liste sont mises à jour. Les cellules vides n'ont aucune incidence, et le numéro lui-même ne change jamais."
+    },
+    "learners.import.guide.guardians": {
+      "sourceHash": "2c10518c1c1bb41bc6dd32d8434cc40cd199fa20f60f2c4689592bfc9c0b33fa",
+      "value": "Si vous attribuez le même nom et le même numéro de téléphone de tuteur à des frères et sœurs, ceux-ci partageront un seul contact."
+    },
+    "learners.import.problems.empty": {
+      "sourceHash": "5907f3d7a905b8953020ceb94e1122ee4c5176725cf579b990af6791e7457240",
+      "value": "Aucun apprenant n'a été trouvé. La première ligne doit contenir les en-têtes, avec un apprenant par ligne dans les lignes suivantes."
+    },
+    "learners.import.problems.tooMany": {
+      "sourceHash": "2ef4bff70167022c740f224559cb3a1a1393aaaf11fe31ba9459aee8cedee3a8",
+      "value": "Ce fichier contient {count} apprenants. Importez au maximum {limit} à la fois."
+    },
+    "learners.import.problems.tooLarge": {
+      "sourceHash": "b8e30fd4a817da7fd727b2a90895d578e6226ecb1f1c7a5c685d43e1d7ced116",
+      "value": "Ce fichier dépasse 5 Mo. Supprimez les images et les feuilles superflues, ou enregistrez-le au format CSV."
+    },
+    "learners.import.problems.unreadable": {
+      "sourceHash": "f20f744a899a20ecdcb651facf14a396982c82552b56b36a8bc698fafdd7765e",
+      "value": "Ce fichier n'a pas pu être lu. Enregistrez-le au format .xlsx ou .csv, puis réessayez."
+    },
+    "learners.import.another": {
+      "sourceHash": "26eac8f8c95b6a861b74e865b4582b2f735353368a0c0cca8888b1131755e957",
+      "value": "Choisissez un autre fichier"
+    },
+    "learners.import.year": {
+      "sourceHash": "ca578c03617c873e4bbd1569adaca122131a790aafa714a9f75f7d94dcce76d6",
+      "value": "Placer les apprenants dans {classes} de"
+    },
+    "learners.import.admissionDate": {
+      "sourceHash": "ad5111210cc88d254b750085e39951a48ea9fac87dffc818cd04b250c37f1c3d",
+      "value": "Date d'admission"
+    },
+    "learners.import.admissionDateHelp": {
+      "sourceHash": "82968cd2ea232318a268731de376c712dd6febae3b9a17e3886a2c6720682115",
+      "value": "Pour les lignes qui n'en contiennent aucune."
+    },
+    "learners.import.dateOrder.label": {
+      "sourceHash": "55568c3c88bec0b1c1cf806e3b7828948371d3a37ff198f920107b6be4bf4dc9",
+      "value": "Comment s'écrivent les dates"
+    },
+    "learners.import.dateOrder.day": {
+      "sourceHash": "90484f2f5a583e4ef92a6411dc8406e223bd6b07876d95ac00fd54cf1c95382f",
+      "value": "Premier jour, le 25/03/2015 par exemple"
+    },
+    "learners.import.dateOrder.month": {
+      "sourceHash": "6f167cf0a1c1103edc3a80e42f0a6532a8ce641260d8fc2b8d0bd240d2eac294",
+      "value": "Jour du mois, par exemple le 25/03/2015"
+    },
+    "learners.import.unmatched.title": {
+      "sourceHash": "50484c4eb8c1d2f86fe40938faaaead1ef4858e7abe37f9c4b5242950d255566",
+      "value": "Colonnes que nous n'avons pas reconnues"
+    },
+    "learners.import.unmatched.description": {
+      "sourceHash": "ba953b3e28f4f5413ca826c89950f50663601cc8721f76e952795bcfc3bec1af",
+      "value": "Choisissez ce qu'ils contiennent, ou ne les mettez pas."
+    },
+    "learners.import.ignoreColumn": {
+      "sourceHash": "6c6f2d1cfcb72fd8fa5d2befa71e9bfac0fa34cb172f4ba06a3547ec04977aa3",
+      "value": "Ne pas inclure"
+    },
+    "learners.import.missing": {
+      "sourceHash": "894affce244224cd2037484df297f53f86b70166d4d8c9e0337d8be5cba6c20f",
+      "value": "Il manque les colonnes suivantes : {columns}. Faites correspondre ces colonnes ci-dessus ou ajoutez-les à votre fichier."
+    },
+    "learners.import.stats.ready": {
+      "sourceHash": "59904c0169ac54395080d20382b9a5bd02ba37f92b3e8cc5e744ebfc2feca7dd",
+      "value": "Nouveaux apprenants"
+    },
+    "learners.import.stats.blocked": {
+      "sourceHash": "e80b7711712681f0a54c19ed8a50ccc4fdfcdc4ba345f4de1fcca10b92056bff",
+      "value": "À réparer"
+    },
+    "learners.import.columns.row": {
+      "sourceHash": "95110d74c4c009126c967cac38ab0454d73e337c4fdafc280c04f67e66e5fe95",
+      "value": "Ligne"
+    },
+    "learners.import.columns.result": {
+      "sourceHash": "6e7d50e84f4731ef74187cf8cfa2672184eed8866b0b0074a772f4a64e0f4ba2",
+      "value": "Résultat"
+    },
+    "learners.import.view.label": {
+      "sourceHash": "89cb05b7e01fe974b96483c11b2b98081ed5bbe7f7c2d77a25a42a71bf08a84b",
+      "value": "Nombre de lignes à afficher"
+    },
+    "learners.import.view.all": {
+      "sourceHash": "8e4d5816af156dedb499e19e8f098f94fb3266f4417053a22b2fab4e0598b956",
+      "value": "Toutes les lignes"
+    },
+    "learners.import.view.ready": {
+      "sourceHash": "59904c0169ac54395080d20382b9a5bd02ba37f92b3e8cc5e744ebfc2feca7dd",
+      "value": "Nouveaux apprenants"
+    },
+    "learners.import.view.blocked": {
+      "sourceHash": "e80b7711712681f0a54c19ed8a50ccc4fdfcdc4ba345f4de1fcca10b92056bff",
+      "value": "À réparer"
+    },
+    "learners.import.view.empty": {
+      "sourceHash": "ef42666973d7864819a887db616f3ebfa9a6b1b1c044fbf9490df40b9849c4a2",
+      "value": "Il n'y a pas de lignes ici."
+    },
+    "learners.import.state.ready": {
+      "sourceHash": "c96a7b1c6994aeb90ab5615abd5232d18548bef0b52fcb47b90725a2e3a81e94",
+      "value": "Nouvel apprenant"
+    },
+    "learners.import.state.added": {
+      "sourceHash": "6b02e0d363a4af1c95eef50364bb0202c8b250aa05a48a69e68fd7787b4b0632",
+      "value": "Ajouté"
+    },
+    "learners.import.issues.required": {
+      "sourceHash": "3f9c2cf73ee26f0ea9661a2d720629d199a870acffd3fe2ef101b01ed7fcf05d",
+      "value": "{column} est manquant."
+    },
+    "learners.import.issues.invalid": {
+      "sourceHash": "9504c14ba632ca08d3197019295d32bdd676c0703d95453dd444584e49ac507e",
+      "value": "{column} n'est pas valide."
+    },
+    "learners.import.issues.unknown": {
+      "sourceHash": "113438f8f0c77a2210aa30c0a08b9e13b8d54edcb030783ad74120bd649b8381",
+      "value": "{column} n'a pas été reconnu."
+    },
+    "learners.import.issues.birth_date": {
+      "sourceHash": "454bea00e84e41ac09beb2c275d89a5141291e381351be54a01198e45d76263a",
+      "value": "La date de naissance doit être antérieure à la date d'admission."
+    },
+    "learners.import.issues.admission_number_taken": {
+      "sourceHash": "cd1da7c3a3d18bc1e3453ccf5005d4538405798869d14f90c8ec80ae6aa18a36",
+      "value": "Un autre étudiant possède déjà ce numéro d'inscription."
+    },
+    "learners.import.issues.admission_number_repeated": {
+      "sourceHash": "a6306acd053dcd1207a8ecedd2771e83558b26bca0cb07af404357c14be698b8",
+      "value": "Ce numéro d'admission est utilisé deux fois dans le fichier."
+    },
+    "learners.import.issues.class_unavailable": {
+      "sourceHash": "b79bf5b0252289aa1768be95adbbbb1a7c59cb7f1543e8317c0c69c2db140e7b",
+      "value": "Ce cours n'accepte plus de nouveaux participants."
+    },
+    "learners.import.issues.class_full": {
+      "sourceHash": "0b81a00baa7cf4f795eefedfa8af8da7e46bc95dd274957dc312ca0e74718e4b",
+      "value": "Le cours est complet."
+    },
+    "learners.import.issues.house_unavailable": {
+      "sourceHash": "7150e54ff20398ad94d6a63af5535e2ccdc61ad115e692203201d35e6c897e0c",
+      "value": "Cette maison n'est plus disponible."
+    },
+    "learners.import.issues.possible_duplicate": {
+      "sourceHash": "cb55f2dfd0b81ba8027560f0abd7558b4bce9d1388353a5b143827442b1f4f90",
+      "value": "Une personne portant ce nom et cette date de naissance existe déjà, ici ou plus haut dans le fichier."
+    },
+    "learners.import.allowDuplicates": {
+      "sourceHash": "cae369eb85774dd5d852f456ac74aff0f7c612e511b010081857fcd3a27b639c",
+      "value": "Ajoutez également les doublons éventuels"
+    },
+    "learners.import.overrideCapacity": {
+      "sourceHash": "61a09a286cff24e6c45f470158dec3423563f6720fdbd023d636fda33c344174",
+      "value": "Vérifier le nombre d'élèves lorsque la classe est complète"
+    },
+    "learners.import.save": {
+      "sourceHash": "a4112b3556a1da99aa19d428d7b4dad9636b8ec4299da7933c8845c5bdd8b92e",
+      "value": "Enregistrer les apprenants | Enregistrer 1 apprenant | Enregistrer {count} apprenants"
+    },
+    "learners.import.confirm.title": {
+      "sourceHash": "fbc03d8caa0dd4bde56d69dfe5e3be24aa01779b69c2f2e88c8585c78d46f7b1",
+      "value": "Enregistrer les apprenants ? | Enregistrer 1 apprenant ? | Enregistrer {count} apprenants ?"
+    },
+    "learners.import.confirm.description": {
+      "sourceHash": "f2f66e4b112ca6a782af786051999c75f244b3a97b10064150aa32e00f5386a6",
+      "value": "Les lignes qui doivent être corrigées sont ignorées. Vous pouvez les télécharger par la suite, les corriger, puis les importer à nouveau."
+    },
+    "learners.import.saving": {
+      "sourceHash": "05c83a64138a17056964e55827b2afd55e0231d3c68d4b8b7dd8a3cb010db4ce",
+      "value": "{done} enregistré à partir de {total}"
+    },
+    "learners.import.savingHelp": {
+      "sourceHash": "d397e0171e640b1f5641850ae993418f5909f9ca8f68c54c3ef51fe89bff9ef3",
+      "value": "Laissez cette page ouverte jusqu'à ce que ce soit terminé."
+    },
+    "learners.import.checkError": {
+      "sourceHash": "5499f636ad51c39c95cddf1e0834a80f0f01bd6d87bae7d76e5af7432df54ad6",
+      "value": "Il n'a pas été possible de vérifier ces lignes."
+    },
+    "learners.import.downloadBlocked": {
+      "sourceHash": "64d2a3ac406e9b4e6a1db48f865715c43a820dfe34a78b165edc42774733667a",
+      "value": "Télécharger les lignes à corriger"
+    },
+    "learners.import.leftOutName": {
+      "sourceHash": "87c7fb0b031ea558f4fe186b7d9b4c5e5d52c46807ec94c1e86fa1a21aaf409a",
+      "value": "apprenants-à-réparer"
+    },
+    "learners.import.finished.title": {
+      "sourceHash": "fbe20aed96b9023180ead7dc68ad3e14ffabb39d83e1a92025ca52164067da84",
+      "value": "Ajout de {added}, mise à jour de {updated}"
+    },
+    "learners.import.finished.all": {
+      "sourceHash": "78325e83589e47d9e0fb82fb2ac2028ac74eeb655ce11bc1dd42337a2957202b",
+      "value": "Toutes les personnes figurant dans ce fichier font désormais partie de vos dossiers."
+    },
+    "learners.import.finished.leftOut": {
+      "sourceHash": "0c871198bcda241c5691b874853858badc5ac935d6df4aaef932bc37b254b5cf",
+      "value": "Rien n'a été oublié. | Il reste 1 ligne à corriger. | Il reste {count} lignes à corriger."
+    },
+    "learners.import.finished.open": {
+      "sourceHash": "e6e57c48e39ca79548b2d20a5daf2d5792086ca3ca965ea52226182ae13bff59",
+      "value": "Voir les apprenants"
+    },
+    "learners.yearMove.title": {
+      "sourceHash": "9a840a23838cfdf045bc1217a12b7920d53afa1c7d60e36b96e3401e46fad017",
+      "value": "Passer à l'année suivante"
+    },
+    "learners.yearMove.description": {
+      "sourceHash": "46e675b3d6f18d724269931eeb5953d49360f31e272d326899beb25b377a8bfd",
+      "value": "Promouvoir, faire redoubler ou faire passer dans la classe supérieure les élèves à la fin de l'année scolaire."
+    },
+    "learners.yearMove.loadError": {
+      "sourceHash": "9eb88b730dcf4ad7361c11e06f479a8cd8a01c959100f03c5f4880068bdaf871",
+      "value": "Les classes n'ont pas pu être chargées."
+    },
+    "learners.yearMove.from": {
+      "sourceHash": "218197693424e0154cefc0af31aed96c084b987e08136e91d5528ddbb5461e24",
+      "value": "De"
+    },
+    "learners.yearMove.to": {
+      "sourceHash": "f4b06ef6d3c81436f60a318c81c42f8f7e2d774d45a22f3b9b5f3b6980d28146",
+      "value": "À"
+    },
+    "learners.yearMove.goesTo": {
+      "sourceHash": "df4d7fdd537af51ee61b0d4d7acc15e7b64b233176a8675a953e9a262811b7c0",
+      "value": "Se déplace vers"
+    },
+    "learners.yearMove.learners": {
+      "sourceHash": "b8b5ae579b2449d9e621b1baf43476c4b7545447ef09e5669dc0192d6badae95",
+      "value": "Apprenants"
+    },
+    "learners.yearMove.different": {
+      "sourceHash": "e90b9447e9b318ab3a7742dd90c52728df5549a277a988b543f14c45209b9789",
+      "value": "Décidées une par une"
+    },
+    "learners.yearMove.graduating": {
+      "sourceHash": "3e0586473c609895072ae704d8c3acf6d0ef078af8f93aae2ac6860bca12cf5a",
+      "value": "Promotions qui obtiennent leur diplôme"
+    },
+    "learners.yearMove.undecided": {
+      "sourceHash": "7caf56e821be853391ea864b2e1adda70865ae5f3c586d3fec0cb1191294a7ba",
+      "value": "Cours pour lesquels aucun choix n'a encore été proposé"
+    },
+    "learners.yearMove.choices.none": {
+      "sourceHash": "aef4076f194a6de6f2051d79f6829396e53024529352ad3845b6c4b6a3f2a48c",
+      "value": "Choisissez une option"
+    },
+    "learners.yearMove.choices.class": {
+      "sourceHash": "15f13e863d6fc6b8e0ad18bc3867d788ddafc9605fe0eb4af146cd8c4b278c17",
+      "value": "Comme la classe : {choice}"
+    },
+    "learners.yearMove.choices.later": {
+      "sourceHash": "892c45a22edb0db9ba0cd725f06f38d7860c7867e1615ec6826f1f5bcbf057c8",
+      "value": "Je déciderai plus tard"
+    },
+    "learners.yearMove.choices.graduated": {
+      "sourceHash": "5405b25df55a9123dd39f340c1c4b09602820b25d367adc9b7904aa022166356",
+      "value": "Obtenir son diplôme et partir"
+    },
+    "learners.yearMove.choices.repeated": {
+      "sourceHash": "3bb40b8d19266e29c18c74ff3caf1a402aae9e900f0602344d930dfaeeed33b8",
+      "value": "Répéter dans {name}"
+    },
+    "learners.yearMove.choices.promoted": {
+      "sourceHash": "260e5fbb3c964615052f71bf45ccbc1553302d9c8249f56a8ad911ec21952122",
+      "value": "Aller à {name}"
+    },
+    "learners.yearMove.choiceFor": {
+      "sourceHash": "072d00a9b6ce3247b7a050637ec1df03130c74d2b83784fd86eb2025907a6819",
+      "value": "Où va {name}"
+    },
+    "learners.yearMove.review": {
+      "sourceHash": "ebb7a6da946f35cf7c6394a5035c8fde7f19dc80cabe8137c6dbd348f5b23c35",
+      "value": "Choisissez-les un par un"
+    },
+    "learners.yearMove.exceptions": {
+      "sourceHash": "447487683baf937a80cd4aa870aed2ee2233a07678aadbd4ebc325c076a156e2",
+      "value": "Aucun sélectionné | 1 a choisi autrement | {count} a choisi autrement"
+    },
+    "learners.yearMove.exceptionsHelp": {
+      "sourceHash": "169e7107162156b00181190a6495366e72e196f05579a2530c70326178079249",
+      "value": "Tout le monde suit le cours, sauf si vous choisissez autre chose pour eux."
+    },
+    "learners.yearMove.done": {
+      "sourceHash": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516",
+      "value": "C'est fait"
+    },
+    "learners.yearMove.move": {
+      "sourceHash": "6ecc3df6bffdd06c58cd4f6e276929e119c8f653c53f5a6a5a5e66dfa1c3fc93",
+      "value": "Déplacer"
+    },
+    "learners.yearMove.moveAll": {
+      "sourceHash": "fa7a29de930c7f9dc68e88189b60b3d0a592ed47314fdc02f4d178149faa8ec4",
+      "value": "Déplacer des classes | Déplacer 1 classe | Déplacer les classes {count}"
+    },
+    "learners.yearMove.toMove": {
+      "sourceHash": "9f99eaadaa5cfb8bf6648917d680ff69d7b30cc6a0ff00145b83a3c3bf32a5ef",
+      "value": "Personne à déplacer | 1 apprenant à déplacer | {count} apprenants à déplacer"
+    },
+    "learners.yearMove.moved.promoted": {
+      "sourceHash": "d750be35d8b3148f7463feee1d2c2186ea0953f15df6c6b247955e4ffa2b6d99",
+      "value": "{count}, promu"
+    },
+    "learners.yearMove.moved.repeated": {
+      "sourceHash": "7b9ff6490682fd4e3a5286945a7b874c8d0bc78daa14d68afa31f3d8cfc4b703",
+      "value": "{count} en boucle"
+    },
+    "learners.yearMove.moved.graduated": {
+      "sourceHash": "d4f6dbf64e295dca9cdbc360d0bff3edc6ebd1899fc35581621cdb1d212b29c5",
+      "value": "{count} a obtenu son diplôme"
+    },
+    "learners.yearMove.finished": {
+      "sourceHash": "f16fca5259e22db9cfd919e05b217594fd3c9b9d9048e0fb7afc307b547ec696",
+      "value": "{class} a été déplacé"
+    },
+    "learners.yearMove.progress": {
+      "sourceHash": "f0cda8b5de6b2f4bde655fb7be9a8d37a86a3cab195800d69e816bf3453774bb",
+      "value": "Déplacement de {done}, de la classe {total}"
+    },
+    "learners.yearMove.confirm.one": {
+      "sourceHash": "583272016de74e57d72fb55b73c369926bcb15b803cbae1a5a38868f3f690b4d",
+      "value": "Déplacer {name} ?"
+    },
+    "learners.yearMove.confirm.all": {
+      "sourceHash": "1e143db4ae50298d83622b677c3cf962879d20322b775dad1bba44fb71736469",
+      "value": "Déplacer des classes ? | Déplacer 1 classe ? | Déplacer les classes {count} ?"
+    },
+    "learners.yearMove.confirm.description": {
+      "sourceHash": "331bf282ff7de3e13e91f8eb69d44faf9b7dfda7863cb7bfbff2b348a99e51a1",
+      "value": "Les élèves intègrent leurs nouvelles classes à {year}. Leurs notes, leur assiduité et leurs frais de scolarité de l'année précédente restent inscrits dans leur dossier."
+    },
+    "learners.yearMove.wait.title": {
+      "sourceHash": "bcb71f89a256ae81c89746cfb022b702e1b36ddf8aa3b86f0ddf6a936ac605ed",
+      "value": "Les apprenants peuvent se déplacer après {date}"
+    },
+    "learners.yearMove.wait.description": {
+      "sourceHash": "54954bfb4d4c044c7fb320c85caaa282e3dcd40f720c77d75ba41996087b43aa",
+      "value": "C'est le dernier jour du dernier trimestre de l'année. D'ici là, ils restent inscrits sur leurs registres et leurs bulletins scolaires. Vous pouvez d'ores et déjà préparer vos choix ici."
+    },
+    "learners.yearMove.noYear.title": {
+      "sourceHash": "ad00c5f28790bb0cf8addf9dc6e4978d6949bc586a3cdb473211013fa3618d33",
+      "value": "Commencez par planifier l'année prochaine"
+    },
+    "learners.yearMove.noYear.description": {
+      "sourceHash": "43f8ef871109a99c5c172b24b83584ecaf525826bd3f85e91a41c2d5ee551998",
+      "value": "Les apprenants peuvent changer d'année scolaire dès lors qu'une année scolaire ultérieure figure dans le calendrier."
+    },
+    "learners.yearMove.noYear.action": {
+      "sourceHash": "70dee06c09148888cdc648e59118fd6e2eb6d16348141c2301c06ceff33bfdb7",
+      "value": "Ouvrir le calendrier"
+    },
+    "learners.yearMove.nobody.title": {
+      "sourceHash": "fe303fbbfbca36396687437ef4c8b65f7b926e12f8303a005359e60899e22ad2",
+      "value": "Personne n'a été affecté à {year}"
+    },
+    "learners.yearMove.nobody.description": {
+      "sourceHash": "1240c2d961894fa18e380ef09c14694c48e8919aab2568ed6830350d83378a8d",
+      "value": "Choisissez une autre année, ou répartissez d'abord les élèves dans les classes."
+    },
+    "learners.yearMove.noClasses.title": {
+      "sourceHash": "74c02b917d705426e69b614c6da828ab4fdabcf741ced123e04cec416b4a5c56",
+      "value": "{year} ne comporte encore aucune classe"
+    },
+    "learners.yearMove.noClasses.description": {
+      "sourceHash": "5da84e4b0c6151a0f3061e4a51bce1bd31d46080b613081b16cff3fa919d31f4",
+      "value": "Copiez les classes de cette année avec leurs noms, leurs effectifs et leurs salles. Les enseignants et les élèves ne sont pas copiés."
+    },
+    "learners.yearMove.noClasses.action": {
+      "sourceHash": "3279b74532d15bbe56f0f2101bb370829229462a69c4059fd14c51572fd8d8ac",
+      "value": "Copier les classes de {year}"
+    },
+    "assessment.printAll.title": {
+      "sourceHash": "b38c8f0de0add8f42eedd1aa9d084662b234b6dd764b1fbd9216b5d1b22deba7",
+      "value": "Bulletins scolaires"
+    },
+    "assessment.printAll.action": {
+      "sourceHash": "363d9cca840a0fcc6d98858ab8fcc18a65cfc299e0b9f53a79ffaa7f07e3b7c1",
+      "value": "Imprimer les bulletins scolaires"
+    },
+    "assessment.printAll.heading": {
+      "sourceHash": "330d151a8273b82d9541554c2b9b40d8d38bcb0968703bc666027b0f264b09b2",
+      "value": "Bulletins scolaires de {name}, {term}"
+    },
+    "assessment.printAll.count": {
+      "sourceHash": "262641dd91f636711c9a5563add85b048720c7a6558ecf56d8cb2474be50675d",
+      "value": "Pas de bulletins scolaires | 1 bulletin scolaire, sur une feuille séparée | {count} bulletins scolaires, chacun sur une feuille séparée"
+    },
+    "assessment.printAll.draft": {
+      "sourceHash": "2628f0dfc0b8a028af70f879fd90e93a5566c3575f72a95203b320997e4bf953",
+      "value": "Ces résultats n'ont pas encore été publiés ; ils sont donc susceptibles d'évoluer."
+    },
+    "assessment.printAll.empty.title": {
+      "sourceHash": "83560a0adba728424f1970899109882425d269884a4feaf32968162bbd234487",
+      "value": "Pas encore de bulletins scolaires"
+    },
+    "assessment.printAll.empty.description": {
+      "sourceHash": "a597313c07a5a64737ee3f196dbfae7ce705cd12ce28c624b1c4591bac7283c2",
+      "value": "Elles apparaissent dès que les notes ont été saisies pour ce cours et ce semestre."
+    },
+    "assessment.printAll.hidden.title": {
+      "sourceHash": "d29a19c1f105c3b7ba924f7364ff693cb26451a4337567b653cb1688d8b82638",
+      "value": "Résultats non encore publiés"
+    },
+    "assessment.printAll.hidden.description": {
+      "sourceHash": "c7175e29aa01c0e3d481991c5e7d0ee312416d44780f90387cb81d5d46322af7",
+      "value": "Les bulletins scolaires pourront être imprimés dès que les résultats de ce cours auront été publiés."
+    },
+    "audit.actions.academics_classes_copy_post": {
+      "sourceHash": "c160d17db66bef2cf04bff39d1b5f4d5674c74a8075406597ec930930f18b0be",
+      "value": "J'ai copié les classes dans une autre année scolaire"
+    },
+    "audit.actions.learners_export_get": {
+      "sourceHash": "755460ee8665ee2cbb6e8ec4d3e2b2eab07668ac963b8549c0abaf9cf4fe800e",
+      "value": "Apprenants exportés"
+    },
+    "audit.actions.learners_import_post": {
+      "sourceHash": "63d110b0f361b7d4a92f4486257dcbc4183df94cb74d3d21fcb24a28270bb5c3",
+      "value": "Apprenants étrangers"
+    },
+    "audit.actions.learners_year_move_post": {
+      "sourceHash": "bd83a05873fe98b2d88f209c07569ff11b8ef4cf9c482dac5747f05c8e5dec4f",
+      "value": "J'ai reporté un cours à l'année suivante"
+    },
+    "toasts.done.learners_year_move_post.title": {
+      "sourceHash": "e3cfd06eb2f02acadb10edf6916b105b125eecf8eaef5e3b88ccc97ce0e78416",
+      "value": "Changement de salle de cours"
+    },
+    "toasts.done.learners_year_move_post.description": {
+      "sourceHash": "da4627d1d92657863312172630c32f9472274adb1626a845e43a576db7ca9be2",
+      "value": "{name} : décisions enregistrées pour les apprenants {count}."
+    },
+    "toasts.done.academics_classes_copy_post_one.title": {
+      "sourceHash": "41984a6aa4b67953ffb358b0d5a24b725fa5c82d0fbd97752ff724150718be24",
+      "value": "Classe copiée"
+    },
+    "toasts.done.academics_classes_copy_post_one.description": {
+      "sourceHash": "e27bfac0cb1cff2baa27183bb991276d049dfcbf6a0c20a0b85db66d1d957372",
+      "value": "{name} existe désormais dans la nouvelle année."
+    },
+    "toasts.done.academics_classes_copy_post_many.title": {
+      "sourceHash": "bafd6c74a5cec1d01122376067275890202dffb9428fb73ce5ea742d2ba55ddf",
+      "value": "Classes {count} copiées"
+    },
+    "toasts.done.academics_classes_copy_post_many.description": {
+      "sourceHash": "59c68db7ab88da450bec852e1ce98a490bc89602254ecaaca676e2d01163af16",
+      "value": "Ajoutez leurs professeurs lorsque vous serez prêt."
+    },
+    "common.batch.invalid": {
+      "sourceHash": "56ed8dbbd40bce33883541b2d9600663c4ef3283a5d7058d55f28ebbd86d2afb",
+      "value": "Essayez {code} (sans espaces ni caractères spéciaux)"
+    },
+    "apiErrors.CATALOG_CODE_INVALID": {
+      "sourceHash": "82c371a4e1a4d67011dc3b6f0837cdd19536322bb18b331c88bd0986b705efea",
+      "value": "Un code ne peut contenir que des lettres, des chiffres, des points, des tirets et des traits de soulignement. Utilisez un tiret à la place d'un espace, par exemple KG1-A."
+    },
+    "learners.import.issues.guardian_unnamed": {
+      "sourceHash": "14a3194c626daa4eb945fffe6e825fbbb63b06cf36fc035b275c445f749c650d",
+      "value": "Le Gardien {number} n'a pas de nom. Donnez-lui-en un ou effacez ses autres informations."
+    },
+    "learners.import.stats.existing": {
+      "sourceHash": "c699aa00b26d36f6dae847bbc716720c946489fb5ed3307a88be0c1f0bc9ee1d",
+      "value": "Aucune modification"
+    },
+    "learners.import.view.existing": {
+      "sourceHash": "c699aa00b26d36f6dae847bbc716720c946489fb5ed3307a88be0c1f0bc9ee1d",
+      "value": "Aucune modification"
+    },
+    "learners.import.state.existing": {
+      "sourceHash": "5147592a438b61eb2c5c5a6f55fe737719dc5c4d8b4b63d05b2f96c0e6f2bd39",
+      "value": "On y est déjà, rien à changer"
+    },
+    "common.yes": {
+      "sourceHash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e",
+      "value": "Oui"
+    },
+    "common.no": {
+      "sourceHash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "value": "Non"
+    },
+    "nav.setup": {
+      "sourceHash": "d7b0a319f6baf5a007cc70c9e4b48cb9bf6323dfe79906e46ab6dec29fdb375c",
+      "value": "Configuration à partir d'Excel"
+    },
+    "learners.import.stats.update": {
+      "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
+      "value": "Sera mis à jour"
+    },
+    "learners.import.view.update": {
+      "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
+      "value": "Sera mis à jour"
+    },
+    "learners.import.state.update": {
+      "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
+      "value": "Sera mis à jour"
+    },
+    "learners.import.state.updated": {
+      "sourceHash": "3a5ecca188c0579c00ee24cf3cab21bd02c15a06f7a70cc8e0a8ff2381dcbbfd",
+      "value": "Mise à jour"
+    },
+    "learners.import.confirm.updates": {
+      "sourceHash": "843667282ed19cb01fa708156c8069388c23637f10b89f6494b7996e9099d077",
+      "value": "Les informations contenues dans le fichier remplacent celles enregistrées pour les apprenants déjà inscrits. Les cellules vides n'entraînent aucun changement. Les lignes nécessitant une correction sont ignorées."
+    },
+    "learners.import.finished.nothing": {
+      "sourceHash": "78aa4421bbb4811cd620ea2f50d0898619bc93bc2acbdf8cee4db2d3faed219d",
+      "value": "Rien à changer"
+    },
+    "learners.import.sheetDescription": {
+      "sourceHash": "e140c3f15b80c63b0985b30215569809cdd2a1657721072253d2c17559fb1bb6",
+      "value": "Un apprenant par ligne. Les en-têtes doivent être en couleur."
+    },
+    "learners.import.guardians": {
+      "sourceHash": "633c4afb66c20ceee9bf30ded4143909aeb932a18a8d56b9c9005f2d6db47ac0",
+      "value": "Les Gardiens"
+    },
+    "learners.import.help.admissionNumber": {
+      "sourceHash": "e014b70f898e451369a2a0fe8b463221c0316f1a84fe0fba6589ab6332ee6161",
+      "value": "Laissez ce champ vide pour qu'un nouvel élève puisse en créer un. Il identifie un élève déjà inscrit et ne change jamais."
+    },
+    "learners.import.help.guardian": {
+      "sourceHash": "94f0528926d9a2b28b8e98dc2e3b24747fe209dd48816335fae5cc03f47d18cd",
+      "value": "À remplir dès que vous aurez saisi des informations concernant ce tuteur."
+    },
+    "spreadsheet.dateHint": {
+      "sourceHash": "038e472923ed356d2932efbdc4256b6d5361c152943e76468098c298a3a0b9a2",
+      "value": "jj/mm/aaaa"
+    },
+    "spreadsheet.checks.invalid": {
+      "sourceHash": "06b2625c6242d4b9e0b575d03f563585958268a2be6e878f789713615901fce9",
+      "value": "Cochez cette case"
+    },
+    "spreadsheet.checks.list": {
+      "sourceHash": "9b11e095edc33eeae8dc5e7c598b9a667fa5cb51da3742138171a6d7e210318a",
+      "value": "Choisissez l'une des réponses proposées dans la liste."
+    },
+    "spreadsheet.checks.date": {
+      "sourceHash": "7118c968e085e8e6b292313329d8ed2f8208b0293bd7d34f40dbfcea50ecd562",
+      "value": "Écrivez la date au format jour/mois/année, par exemple 26/12/2026."
+    },
+    "spreadsheet.checks.number": {
+      "sourceHash": "d32cd4032b3d597829779d881883e479c5d349fcb044d5510a6183ba1e0a9f40",
+      "value": "Écrivez un nombre compris entre {min} et {max}."
+    },
+    "spreadsheet.checks.code": {
+      "sourceHash": "fab2b0709177839f8721e742f03d21f01c84d2234c4276b65c94236890cc554a",
+      "value": "Utilisez jusqu'à 24 lettres, chiffres, points, tirets ou traits de soulignement, sans espaces."
+    },
+    "spreadsheet.checks.long": {
+      "sourceHash": "a028ca332b4e608102bb50545a1d3aaf3dbfc78bac81eb06c06f2179cb310b8d",
+      "value": "Utilisez au maximum {max} caractères."
+    },
+    "setup.title": {
+      "sourceHash": "d7b0a319f6baf5a007cc70c9e4b48cb9bf6323dfe79906e46ab6dec29fdb375c",
+      "value": "Configuration à partir d'Excel"
+    },
+    "setup.description": {
+      "sourceHash": "15232bec2905c272faf3e59d63adf1ef91e3403df71a71bf7846b23fca30af01",
+      "value": "Remplissez un seul fichier Excel et ajoutez l'ensemble de votre établissement en une seule fois."
+    },
+    "setup.action": {
+      "sourceHash": "a08120408397e0656f989341487855a68af1220425611a1022c2b758d20ddc3f",
+      "value": "Importer depuis Excel"
+    },
+    "setup.checklist": {
+      "sourceHash": "6b29d2e65725fbaeb84524f5db2921b84f49ad0282e7e84aabd1827fe4feb578",
+      "value": "Tout faire depuis Excel"
+    },
+    "setup.intro": {
+      "sourceHash": "22b4ee40c6d1b5fc96056235a2a2be8812b365182703e016badcc2a45a044f9c",
+      "value": "Ajoutez votre établissement, votre calendrier, vos niveaux, vos matières, vos classes, votre personnel et vos élèves à partir d'un seul fichier Excel. Vous pouvez visualiser chaque ligne avant d'enregistrer quoi que ce soit."
+    },
+    "setup.introList": {
+      "sourceHash": "fd588f35770b354e4c1a4c6622378b55874c0c65c8e0c16143192f69fb787b79",
+      "value": "Ajouter ou modifier plusieurs entrées à la fois : {list}. Vous pouvez visualiser chaque ligne avant que les modifications ne soient enregistrées."
+    },
+    "setup.loadError": {
+      "sourceHash": "c687a7fdd7b1d59f1efc6583dff46569b5170ea921403cf0256328870b75ea74",
+      "value": "Les données de votre établissement n'ont pas pu être chargées."
+    },
+    "setup.download.title": {
+      "sourceHash": "32cb8ce0cf7bddd6b259d6babc664b7737a4bcee9efbe2397e85e2a33daab537",
+      "value": "1. Remplissez le modèle"
+    },
+    "setup.download.description": {
+      "sourceHash": "c04a0bd2704b680e8d67c0fab8eb18a3053afb5c5598ff9fe958209c7186ddc6",
+      "value": "Un dossier contenant une fiche pour chacun d'entre eux. Les informations dont dispose déjà votre établissement sont déjà renseignées."
+    },
+    "setup.download.action": {
+      "sourceHash": "649f7f04523cbc0debee9d33f930b41261cfdb70109c6f77a3771b84c50397a5",
+      "value": "Télécharger le modèle"
+    },
+    "setup.upload.title": {
+      "sourceHash": "bb26c30a8b5a703007df58debfe3eea5a8b969bceeaafd20d65d0b225e26d073",
+      "value": "2. Ramène-le"
+    },
+    "setup.upload.help": {
+      "sourceHash": "e53007080b07bff2a526c044de98a779e21c349bce5be02d1aa4f4b5ba16e830",
+      "value": "Le modèle rempli (.xlsx), d'une taille maximale de 5 Mo"
+    },
+    "setup.tips.download": {
+      "sourceHash": "446a72db4a0295ebe78bb5d11d43edd7fda51c5c56dfb207ab4949c99d9f7a54",
+      "value": "Les titres en couleur sont obligatoires. Les réponses manquantes s'affichent en rouge et les codes en double s'affichent en jaune au fur et à mesure que vous tapez."
+    },
+    "setup.tips.dropdowns": {
+      "sourceHash": "5504c2e34abb18b9ca4e5c3f4c11cdbceceb4449421bfc40a1e17ac02a93c3f1",
+      "value": "Les feuilles sont liées entre elles : un niveau que vous ajoutez dans la feuille « Niveaux » apparaît immédiatement dans la liste de la feuille « Classes »."
+    },
+    "setup.tips.existing": {
+      "sourceHash": "d8f0bd90b6eb9fd89b9aa207cf9a5ed87f31000ebee8eb8bbff96876f6f925a5",
+      "value": "Les entrées sont identifiées par leur code. Modifiez une ligne pour la mettre à jour. Les cellules vides n'entraînent aucun changement, et le fait de ne pas remplir une ligne ne supprime rien."
+    },
+    "setup.tips.own": {
+      "sourceHash": "029ab316e8cc56f050fdffa2b9ee6dcd6caebfc95bbae3edec1b987a046f6883",
+      "value": "Votre propre feuille de calcul fonctionne également, à condition que sa première ligne comporte les en-têtes du modèle."
+    },
+    "setup.tips.check": {
+      "sourceHash": "0c97a46e274cb9010a3a138f63f10fc9b4b0a7c78db9b579c505b86d1adfbe4a",
+      "value": "Vous pouvez réimporter ce même fichier autant de fois que vous le souhaitez. Seules les modifications ou les nouveautés sont enregistrées."
+    },
+    "setup.sheets.school.name": {
+      "sourceHash": "6cd2e331855da821ec18452ef337985a5dc2f2ee6eb0bc2b0c894768d5a95c32",
+      "value": "École"
+    },
+    "setup.sheets.school.about": {
+      "sourceHash": "29642624e10ed63867cb23844e63700b2138a1a970de792cc897ae004ff6dd6b",
+      "value": "Nom, type, calendrier scolaire et coordonnées de votre établissement."
+    },
+    "setup.sheets.campuses.name": {
+      "sourceHash": "d9576db41bf682738b57ee1d18b87add55aeda2d7c625fcb4c3ce8bed76acc14",
+      "value": "Campus"
+    },
+    "setup.sheets.campuses.about": {
+      "sourceHash": "af4eead589046d5e06c5f9179acf3a77702a6a244684d4cd404947a0f8a158e5",
+      "value": "Les lieux où se déroulent les cours dans votre établissement. Le premier d'un nouvel établissement est son campus principal."
+    },
+    "setup.sheets.years.name": {
+      "sourceHash": "e8a659b1cee1409a91835de328ccde6c1b03520903ddba6b9dab923d56bfc554",
+      "value": "Années universitaires"
+    },
+    "setup.sheets.years.about": {
+      "sourceHash": "f22cd091ee2ac4fb913df826165f84570e8dd04f58f4ba53397d916c1d18bd2d",
+      "value": "Les dates de chaque année scolaire, du premier au dernier jour."
+    },
+    "setup.sheets.terms.name": {
+      "sourceHash": "ede5489964834a514b61c7a4a8370be2452dd4a7d807180f14991ccc11ad2430",
+      "value": "Conditions générales"
+    },
+    "setup.sheets.terms.about": {
+      "sourceHash": "8d57bb281a06441c3992ca3dcd98156092fd4da774ea392b56fd1eb984a0ce83",
+      "value": "Les trimestres ou semestres de chaque année, séparés par des vacances."
+    },
+    "setup.sheets.levels.name": {
+      "sourceHash": "b14821319ef8b550471f105625a6fad3291012fc6e1d01210b025bf3fd613aa3",
+      "value": "Niveaux"
+    },
+    "setup.sheets.levels.about": {
+      "sourceHash": "7f74dd35a6e76d523c22b44608ce21964840fcfcdcf64aa0d0bc1775633975f7",
+      "value": "Du début à la fin, par exemple KG 1, Basic 1 et JHS 1."
+    },
+    "setup.sheets.programmes.name": {
+      "sourceHash": "7848722e77625dbba9b31923da41d5ef2f59786060bc92ef5b288e9785f9e087",
+      "value": "Programmes"
+    },
+    "setup.sheets.programmes.about": {
+      "sourceHash": "d2c3ece0fcc324de0bb4b15470ef274aaa554efc68035641b960fb46e5ff5e5b",
+      "value": "Filières telles que « Sciences générales ». La plupart des établissements d'enseignement primaire laissent ce champ vide."
+    },
+    "setup.sheets.subjects.name": {
+      "sourceHash": "1a7529ab14fd6195f5dd87d8e4beccb72c33d9fe45537877349cd639a8fb3bac",
+      "value": "Matières"
+    },
+    "setup.sheets.subjects.about": {
+      "sourceHash": "aed100af8e9b2027a1c3105fba79036256d3554a8a7aacb24722f59922ce740c",
+      "value": "Ce que l'on enseigne dans votre école."
+    },
+    "setup.sheets.houses.name": {
+      "sourceHash": "d9e258d9f52ec2dfb9c0a8a4153c635f2d09e8c95e8e0a7953e09111f9cd08f7",
+      "value": "Maisons"
+    },
+    "setup.sheets.houses.about": {
+      "sourceHash": "d0b83826d5902a04cf11f4ca03c71a2bc6ff974d590534ce86294e3b9551b89e",
+      "value": "Les internats ou les foyers d'accueil, si votre établissement en dispose."
+    },
+    "setup.sheets.classes.name": {
+      "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
+      "value": "Cours"
+    },
+    "setup.sheets.classes.about": {
+      "sourceHash": "4835d6c75cf4120c377b59a9145b453e1df0a737cadf4e04a9261c193408a104",
+      "value": "Les groupes auxquels appartiennent les apprenants au cours d'une année scolaire."
+    },
+    "setup.sheets.staff.name": {
+      "sourceHash": "da471d3147356a26e63d4591687950afae0f881978e9d1d3a0ada3b8d463795e",
+      "value": "Personnel à inviter"
+    },
+    "setup.sheets.staff.about": {
+      "sourceHash": "e11a09a2ed5527b551f193b00ab8ecff3829713734e501bf9679afde28f06235",
+      "value": "Les personnes qui reçoivent une invitation par e-mail. N'incluez pas celles qui possèdent déjà un compte."
+    },
+    "setup.columns.current": {
+      "sourceHash": "07e958351b972afdab0021393c6aa88f1de1ebe16866d66c9ec34b88073b378a",
+      "value": "Année en cours"
+    },
+    "setup.help.code": {
+      "sourceHash": "06fb1da5adb6657759b54f232147fcf7c563a8baf359acba73c1b39dfd223a69",
+      "value": "Court et sans espaces. Il identifie l'entrée ; ainsi, un nouveau code crée une nouvelle entrée."
+    },
+    "setup.help.currency": {
+      "sourceHash": "f9f4c1e7a49fa79cdd507478ee430e77311f60ca606b27371f297b3d7c8c2a1a",
+      "value": "Trois lettres, comme GHS"
+    },
+    "setup.help.timezone": {
+      "sourceHash": "239e9fc2674dd12fc841f48c6c401162772c0981214ac794774c84a48a60bde8",
+      "value": "par exemple : Afrique/Accra"
+    },
+    "setup.help.website": {
+      "sourceHash": "f2fe751b8dc8f4110bfb2799c9ba12696d6c8f9d7955b72c3eb2977eb1c1267c",
+      "value": "par exemple : https://school.edu.gh"
+    },
+    "setup.help.current": {
+      "sourceHash": "6b0be5c6ebf54b3ff46f268018dc33bb7380c45a97005a8c15b1fca90dfb1641",
+      "value": "Cochez « Oui » pour l'année en cours. Les années suivantes sont mises à jour sur la page « Calendrier »."
+    },
+    "setup.languages.en": {
+      "sourceHash": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "value": "Anglais"
+    },
+    "setup.languages.fr": {
+      "sourceHash": "7458199fe97a184002bfd3c42bae81371f0ae2229b5c0a257a9bae77e4f4eda8",
+      "value": "Français"
+    },
+    "setup.languages.es": {
+      "sourceHash": "3411059cb8e0660e29dd7a3737e65a28b08eb01524a8ebc3d4168932649f23e6",
+      "value": "Espagnol"
+    },
+    "setup.guide.name": {
+      "sourceHash": "2adc964c084749b1f2d8aef24030988b667dbda2e38a6a1699556c93e07c1cea",
+      "value": "Commencez par ici"
+    },
+    "setup.guide.title": {
+      "sourceHash": "fbc996d6cc5497280eb20f4c97032425c3636b238aa917b437982ae6e85b9c6c",
+      "value": "Configurer {school}"
+    },
+    "setup.guide.newSchool": {
+      "sourceHash": "9dda9facf9cab92633ce3fa334ab9006111be9157a8543d8ccd78965fd5a4846",
+      "value": "ton école"
+    },
+    "setup.guide.steps.order": {
+      "sourceHash": "aa9db3f3b71b55e3f65c0dff62c6af7d1e44b0cd45c11772fbda6d6dee582c51",
+      "value": "Remplissez les fiches de gauche à droite. Ne remplissez pas les rubriques que votre établissement n'utilise pas."
+    },
+    "setup.guide.steps.lists": {
+      "sourceHash": "af34b387472524e42a8791daa450c384ddcf8d549c1c4562c1c44d151dbf8f62",
+      "value": "Sélectionnez un élément dans la liste figurant dans une cellule, le cas échéant. Elle affiche ce que vous avez saisi dans les feuilles précédentes."
+    },
+    "setup.guide.steps.existing": {
+      "sourceHash": "0f1ec04b1e61d8d973ec0cbe2daae8cb732d7e8a3baf445c1146105590a98399",
+      "value": "Les lignes déjà présentes peuvent être modifiées. Elles sont identifiées par leur code, et le fait de ne pas inclure une ligne n'entraîne aucune suppression."
+    },
+    "setup.guide.steps.upload": {
+      "sourceHash": "bfcaec1397e24015b40195d9bffdbc966dced40d85c3678530ee041d409994a0",
+      "value": "Enregistrez le fichier, puis revenez sur la page d'où vous l'avez téléchargé. Rien n'est enregistré tant que vous ne l'avez pas vérifié."
+    },
+    "setup.guide.required": {
+      "sourceHash": "4850b174b713d88cfc63de107830d5388929020e78abc91fc19bba7a6821625f",
+      "value": "Obligatoire"
+    },
+    "setup.guide.optional": {
+      "sourceHash": "59be71333c960fd08e7e4fe9862206d9355f0a9884121a5b50ef8b36efdfe4cf",
+      "value": "Facultatif"
+    },
+    "setup.guide.missing": {
+      "sourceHash": "bb9dfdc0bd0c219519d7c9ac44f626a2916b387f382266057512f77e393e584c",
+      "value": "Les globules rouges attendent toujours une réponse."
+    },
+    "setup.guide.repeated": {
+      "sourceHash": "fa0c36199fb2ed8c865853aadadeb350d1d786fe25a3d8d8c2c8664f9dae95b1",
+      "value": "Les cellules en jaune utilisent deux fois le même code ou le même nom."
+    },
+    "setup.guide.sheet": {
+      "sourceHash": "54bf0ebbfb3e0e37f0176d95b0419f19c437e15cd2730ae68ab20e47dd553369",
+      "value": "Feuille"
+    },
+    "setup.guide.about": {
+      "sourceHash": "1ad944c4c5dd7731e2ad4bdbbfc3b0ddd2c83265365dfb48de8e6ea1ca45c3d2",
+      "value": "À quoi ça sert ?"
+    },
+    "setup.guide.filled": {
+      "sourceHash": "31bc67ebc3ed8dfd796b136b4192c6e6db6a453421372765cbd4223926af706e",
+      "value": "Lignes remplies"
+    },
+    "setup.fileName.all": {
+      "sourceHash": "5ea4594e0d1b90f21e430e7f015903acbbb7ef76653912cb7b1a80a8f107a784",
+      "value": "organisation scolaire"
+    },
+    "setup.fileName.list": {
+      "sourceHash": "5a79094856cb32e4482b7ce626618385e830a8c7f034a4553506ba718411b6bf",
+      "value": "{list}"
+    },
+    "setup.problems.empty": {
+      "sourceHash": "0ede865a7d6ad42e3b48bf7459bc76f7eb71f1c6bdbc31b82b68b92652adc49d",
+      "value": "Rien n'est renseigné, ou bien ce n'est pas le modèle de cette page."
+    },
+    "setup.problems.emptyList": {
+      "sourceHash": "6c195c58adcdf2b9af72c39347eeb477cc8138c1d5ec83f17a45b080ac30af5d",
+      "value": "Aucune ligne n'a été trouvée. Utilisez le modèle ou insérez ses en-têtes dans la première ligne."
+    },
+    "setup.problems.tooMany": {
+      "sourceHash": "b2a50db7aff966b3cb6c3c13e40635ab5bc1218dce20146fcc427474ce927088",
+      "value": "Une feuille peut comporter au maximum {limit} lignes, et la feuille des apprenants {learners}."
+    },
+    "setup.states.new": {
+      "sourceHash": "18fdd549b2ed367ac0c74cbec1214644728515b30edbcb78e7d322757a7c8359",
+      "value": "Nouveau"
+    },
+    "setup.states.changed": {
+      "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
+      "value": "Sera mis à jour"
+    },
+    "setup.states.same": {
+      "sourceHash": "c699aa00b26d36f6dae847bbc716720c946489fb5ed3307a88be0c1f0bc9ee1d",
+      "value": "Aucune modification"
+    },
+    "setup.states.blocked": {
+      "sourceHash": "e80b7711712681f0a54c19ed8a50ccc4fdfcdc4ba345f4de1fcca10b92056bff",
+      "value": "À réparer"
+    },
+    "setup.states.saved": {
+      "sourceHash": "b5c120b316c237a0deab3140267aebedba61947d3ae268d708a53d5be119e9fb",
+      "value": "Enregistré"
+    },
+    "setup.states.failed": {
+      "sourceHash": "22b3467c1ba90e482b4b2050fd7961d0df4dac18c2d638f3f5dd4a987ca3e8ad",
+      "value": "Non enregistré"
+    },
+    "setup.issues.required": {
+      "sourceHash": "3f9c2cf73ee26f0ea9661a2d720629d199a870acffd3fe2ef101b01ed7fcf05d",
+      "value": "{column} est manquant."
+    },
+    "setup.issues.invalid": {
+      "sourceHash": "9504c14ba632ca08d3197019295d32bdd676c0703d95453dd444584e49ac507e",
+      "value": "{column} n'est pas valide."
+    },
+    "setup.issues.code": {
+      "sourceHash": "22882e929929e79f7f12c6a8d5b009aef440b2f280e20da5cdbabc96d2511691",
+      "value": "Le code ne doit contenir que des lettres, des chiffres, des points, des tirets et des traits de soulignement, sans espaces."
+    },
+    "setup.issues.unknown": {
+      "sourceHash": "4f4ef1e294c7ffcd1cd5be1d82dc26802c05cdf436abe720ca9bb1285dcde164",
+      "value": "{column} n'a pas été reconnu. Choisissez-en un dans la liste."
+    },
+    "setup.issues.repeated": {
+      "sourceHash": "146a574aa05acf1773476ef23cd86a47e5eaa6f5f897c068bf1a203534949543",
+      "value": "{column} est utilisé deux fois dans cette feuille."
+    },
+    "setup.issues.order": {
+      "sourceHash": "0693c05a7007ed938e30a3208c9a40c585dab675d4f126f488d140b989a24721",
+      "value": "{column}, c'est avant le début."
+    },
+    "setup.issues.outside_year": {
+      "sourceHash": "ed573cb12f638b0620c1cd3c6223b95fd8247ae75091953f2ad8c8a3fe6a8385",
+      "value": "Ces dates ne font pas partie de l'année scolaire."
+    },
+    "setup.issues.overlap": {
+      "sourceHash": "f4fc164ec2d0846d3897a7baafb88011e10b14a66a1657448e6c6f6cdfe21bc1",
+      "value": "Ces dates chevauchent un autre trimestre."
+    },
+    "setup.issues.closed": {
+      "sourceHash": "8ccad025939301af36d0f7a63b4e0b094d41c93e154ead44a729624a5f59f3cc",
+      "value": "Cette année ou ce trimestre est clôturé(e) et ne peut plus être modifié(e)."
+    },
+    "setup.issues.current": {
+      "sourceHash": "828b424251941d1d2d06cff5cecfeeff3d3448acaa08074c301fea9f11ed08ef",
+      "value": "Une nouvelle année a commencé. Modifiez cette information sur la page « Calendrier », car cela marque la fin de l'année précédente."
+    },
+    "setup.issues.main_campus": {
+      "sourceHash": "949bc2f5967b9a7ba1152c0297eea7a73b0e6c14a02c4039f1f02d79a502632f",
+      "value": "Une école ne possède qu'un seul campus principal, et celui-ci est en activité."
+    },
+    "setup.issues.depends": {
+      "sourceHash": "c732db729a5751b58be80956a423199984b91f493a0db282a7ccd2044de04669",
+      "value": "{column} désigne une ligne qui doit être corrigée en premier."
+    },
+    "setup.issues.depends_row": {
+      "sourceHash": "b6bb4713e35f4a3ccdd5b9b78a85e7cb1f6ce7b1ead19c7af03b3c5da9f3bc64",
+      "value": "Un élément auquel cette ligne fait référence n'a pas été enregistré."
+    },
+    "setup.issues.year_change": {
+      "sourceHash": "b3c49c91e9f6acd1545e6b293778a673e346e634e4370765050d9362705e8fae",
+      "value": "Une clause qui ne figure pas dans la liste des conditions ne serait pas couverte par ces dates."
+    },
+    "setup.notes.other_role": {
+      "sourceHash": "42097d9b7aa4a5de0a15f55559b425a1de54a9c064b8e7bca4ac363b68f06813",
+      "value": "Cette personne fait déjà partie de votre équipe, mais occupe un autre poste. Modifiez cette information dans la rubrique « Personnel »."
+    },
+    "setup.schoolFirst.title": {
+      "sourceHash": "8b6de474e96408726f0b859fde137e4521db9fe51b0550263b35b4af8fdef36b",
+      "value": "La fiche scolaire passe en premier"
+    },
+    "setup.schoolFirst.description": {
+      "sourceHash": "1cdfa7008b1c94a2042fcbd041fdea2f568c3d79d744f90ca09613549e48f27c",
+      "value": "Remplissez les réponses demandées sur la fiche de l'école et rapportez le dossier."
+    },
+    "setup.onlyProblems": {
+      "sourceHash": "5c55f26fb7e2dbf0d32ef1c5b85ca8bd4ad4297be0e0548f38d69ad1290c0eca",
+      "value": "Afficher uniquement les lignes à corriger"
+    },
+    "setup.invite": {
+      "sourceHash": "1d3cc28e40a199e4170068b56b56210e0723baf26e6cae0e2e48cc60aff7ab0b",
+      "value": "Envoyer des invitations | Envoyer 1 invitation par e-mail | Envoyer {count} invitations par e-mail"
+    },
+    "setup.save": {
+      "sourceHash": "6c9d7dca34413c564c22539a7c52df2d95f2b9d7cdadcd66334bddbd0bf9bef8",
+      "value": "Tout enregistrer | Enregistrer 1 ligne | Enregistrer {count} lignes"
+    },
+    "setup.confirm.title": {
+      "sourceHash": "f1221f89c6ef93d889080bf1c53ddbc5111accd53f71ebd923cd2eef2ef5a02e",
+      "value": "Enregistrer ce fichier ?"
+    },
+    "setup.confirm.description": {
+      "sourceHash": "8273900c3c47c3072c204df87c7ff3c21305a71c12e223d995a45b704015d011",
+      "value": "Les nouvelles entrées sont ajoutées et celles qui ont été modifiées sont mises à jour. Aucune entrée n'est supprimée."
+    },
+    "setup.confirm.invitations": {
+      "sourceHash": "7d79cb15ad6ba6fd3c988dd9e4c4bda8b2c70e7b000c2cd54af347d8f6b2b14e",
+      "value": "E-mails d'invitation à envoyer"
+    },
+    "setup.confirm.leftOut": {
+      "sourceHash": "af19afe692b6a4bcf5eaa1201aee387ad19f091a0b853bff04d67ab5103f4018",
+      "value": "Omis, à corriger"
+    },
+    "setup.waiting": {
+      "sourceHash": "522328a054ccaf96b323b04050aef0b64523928cb61f0f8e380d43d421262554",
+      "value": "Les invitations sont envoyées par petites séries. Les suivantes arrivent dans la minute qui suit."
+    },
+    "setup.finished.title": {
+      "sourceHash": "ce8de699891ddac938e95c677a8b402214981f869f2e30a7b15d596d929b790c",
+      "value": "Aucune ligne enregistrée | 1 ligne enregistrée | {count} lignes enregistrées"
+    },
+    "setup.finished.all": {
+      "sourceHash": "e9700204989cc4d6b6e4ae315763c31299cdc01ae96cfcfa361630eb6c5b05e9",
+      "value": "Votre établissement est à jour en ce qui concerne ce dossier."
+    },
+    "setup.finished.leftOut": {
+      "sourceHash": "bf67a34bc85e4d67b237c105e2311a127dcc2b449ce15e743065f2461e5b2574",
+      "value": "Certaines lignes doivent encore être corrigées. Corrigez-les dans le fichier et renvoyez-le-nous."
+    },
+    "setup.finished.learners": {
+      "sourceHash": "2e1cb242d72f21a6264b1d47f034fe9d61863d21f122fd5dc636b75999cf26f4",
+      "value": "Aucun apprenant à ajouter. | Ensuite, vérifiez l'apprenant figurant dans ce fichier. | Ensuite, vérifiez les apprenants {count} figurant dans ce fichier."
+    },
+    "setup.finished.continue": {
+      "sourceHash": "9de5c6ad709e9d9b4b61b5cb16e26ee259073c60d7c2231bdfa90d851206fc9d",
+      "value": "Continuer avec les apprenants"
+    },
+    "setup.finished.open": {
+      "sourceHash": "c67d3265b3c1270a7cd7bb55c25e5fbb77ac336444251bf2c4460d1737aeffa9",
+      "value": "Voir {list}"
+    },
+    "learners.import.guide.title": {
+      "sourceHash": "9c870aa6e5e93270170d5a81277ad3e623afe8d4efd186d3e28f3d2b646d52e6",
+      "value": "Comment ça marche ?"
+    },
+    "learners.import.state.unchecked": {
+      "sourceHash": "881d23f6ba57497b40797690f315aa3fbc386dcd01d989609597ba82961c9c0e",
+      "value": "Pas encore vérifié"
+    },
+    "learners.import.checking": {
+      "sourceHash": "f0b6051d4b7d219b964f6f71f6c7428291fd415e3dda1f122a65cbd3581433ca",
+      "value": "Vérification de chaque ligne"
+    },
+    "auth.findSchool.title": {
+      "sourceHash": "7bd95415f694e0fd5870a6cecfffaaff96bad4ecb3c81de4335cce47231cab7f",
+      "value": "Trouvez votre établissement scolaire"
+    },
+    "auth.findSchool.description": {
+      "sourceHash": "cf088e89a90291e13de8fffb0a6bdfc8685e6feb16444cb1c8b38b7d5feb203d",
+      "value": "Chaque établissement dispose de sa propre adresse. Saisissez le nom abrégé de votre établissement pour vous y connecter."
+    },
+    "auth.findSchool.label": {
+      "sourceHash": "f8f48ee8414b2be931b7ceeafe173a64ae47cb90fbba9a744ed2850276f23355",
+      "value": "Nom abrégé de l'établissement"
+    },
+    "auth.findSchool.help": {
+      "sourceHash": "770ab729528af750ec8f0ec03a4374fae358f23a584bd1d37359a1c0b38e0af8",
+      "value": "La première partie de l'adresse de votre établissement. Elle figure dans le lien que votre établissement vous a envoyé."
+    },
+    "auth.findSchool.submit": {
+      "sourceHash": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
+      "value": "Continuer"
+    },
+    "auth.findSchool.invalid": {
+      "sourceHash": "3e2b3cef01ddcd669f2cd3b7276df6b311198ae1b8e84a23a88bc325f25450eb",
+      "value": "Saisissez le nom abrégé en utilisant uniquement des lettres, des chiffres et des tirets, ou collez l'adresse de votre établissement."
     }
   },
   "es": {
@@ -14363,8 +15483,8 @@
       "value": "Vista previa por función"
     },
     "home.preview.sampleInstitution": {
-      "sourceHash": "160b21a8b82c867d056862a231a93eae7c16309c7f2d5888d4d4336333706f46",
-      "value": "Centro de Aprendizaje Akoma"
+      "sourceHash": "e2950e92bd0f435f20f0b84f86c20fbb2044a9363841b59d1144a64836f34316",
+      "value": "Tu colegio"
     },
     "home.preview.termLabel": {
       "sourceHash": "00540eeb65d39b3eb16c30c51536c1aadb69236298a3b29522efd571e866e731",
@@ -26025,6 +27145,1126 @@
     "toasts.done.learners_houses_post_many.description": {
       "sourceHash": "5337438b2334b6e4639f4fe2354aa0202fd043262d2a5a96713780cd59a1da34",
       "value": "Están preparados para los alumnos."
+    },
+    "apiErrors.IMPORT_ROWS_BLOCKED": {
+      "sourceHash": "dab28b48a253995b9789e433bbae22cda71bc766820976dbc4ad47cce74cd788",
+      "value": "Algunos de estos alumnos ya no se pueden añadir. Se ha vuelto a comprobar la lista."
+    },
+    "apiErrors.YEAR_NOT_FINISHED": {
+      "sourceHash": "47c0d03c56fd3406ffeffa773dd97bd19f2908401a7dceace8a31687539a4b97",
+      "value": "Los alumnos pueden avanzar una vez que haya pasado {date}."
+    },
+    "apiErrors.LEARNERS_NOT_IN_CLASS": {
+      "sourceHash": "bbf68b7092117642cdc338bad40346bee7302ad3cd9815628244705bd455d8b8",
+      "value": "Algunos de estos alumnos ya han abandonado la clase. Actualiza la página e inténtalo de nuevo."
+    },
+    "apiErrors.YEAR_ORDER": {
+      "sourceHash": "5d2d71e69fde63e3f986b7b22f234d507d40ef003aeb81a76c84b602d5e4fdd9",
+      "value": "Los alumnos solo pueden pasar a un curso superior."
+    },
+    "apiErrors.NO_CLASSES_TO_COPY": {
+      "sourceHash": "fe62076e76ca83ad5651fb365d695144064ae151ac13df6650023d6b674d11ef",
+      "value": "Todas las clases de ese curso ya existen en el nuevo curso."
+    },
+    "learners.tabs.all": {
+      "sourceHash": "df997d3de7ff952535c60f079d73140b70f381cf675af3b4933c35e421828ea2",
+      "value": "Todos los alumnos"
+    },
+    "learners.tabs.import": {
+      "sourceHash": "2cff9baabf56ca002610e113bc94deb6ededddfc3c130365b6e88ed5195bf774",
+      "value": "Importar"
+    },
+    "learners.tabs.yearMove": {
+      "sourceHash": "a21a5dc62ee1cde38ae0ed641c23228cc66f0bd0f4681cd66777dc64a7d9ca41",
+      "value": "El año que viene"
+    },
+    "learners.export.action": {
+      "sourceHash": "602bff1a21923465e0bd46583b7fc8cb82384c10ee75596c48519b32e0e79618",
+      "value": "Exportar esta lista"
+    },
+    "learners.export.fileName": {
+      "sourceHash": "dc2ae85746a8c6fd1a48814be4ca0de6f9c8e83f340e8b90efa9410916fd6fc6",
+      "value": "estudiantes"
+    },
+    "learners.export.limitTitle": {
+      "sourceHash": "3b40fc023b21a96afc08876c2933963317054c572226a7fbab79167cde8a5131",
+      "value": "No todo el mundo cabe en un solo archivo"
+    },
+    "learners.export.limitDescription": {
+      "sourceHash": "2736f5dbdc82c3b2d580967e5c89495a2670380b329565d424fa71a1768c20e4",
+      "value": "El archivo contiene los primeros alumnos de {limit}, de un total de {total}. Utiliza los filtros para exportar el resto."
+    },
+    "learners.import.title": {
+      "sourceHash": "672a57ad78aa2856d79c6508f1b6a1675f7d511f1b34a21e1d638d746e3f302e",
+      "value": "Importar alumnos"
+    },
+    "learners.import.description": {
+      "sourceHash": "a442c52f0f459e1281ba88bd84f215cf56bb6371fe237916c9b2014d9852b82d",
+      "value": "Añade o actualiza los datos de muchos alumnos y sus tutores a partir de una hoja de cálculo."
+    },
+    "learners.import.action": {
+      "sourceHash": "d60ec926811c0d0c8b1b490babf4dadc054a0e0d5869cb646b0500345ec84a08",
+      "value": "Importar desde una hoja de cálculo"
+    },
+    "learners.import.intro": {
+      "sourceHash": "db300ab2398426d3e14f94c774d47920bc7a7b13bac7a5acb7eb6a41d5bdb738",
+      "value": "Añade a todo el centro educativo desde una hoja de cálculo o modifica los datos de varios alumnos a la vez. Podrás ver cada fila antes de guardar los cambios."
+    },
+    "learners.import.loadError": {
+      "sourceHash": "fdd35cc14f3a896b6001db3112ea83430985095aa431f1c91847f1120b238e2d",
+      "value": "No se han podido cargar tus clases y residencias."
+    },
+    "learners.import.drop": {
+      "sourceHash": "53101cd88a42bd41a8ee846c42d3d00681d682316d728abf777d77280850d793",
+      "value": "Suelta aquí tu hoja de cálculo o haz clic para seleccionarla"
+    },
+    "learners.import.dropHelp": {
+      "sourceHash": "66d9cc7433e6f4e72d189afb95e33fab4fbebb69c6ea11ae3b155328902a1812",
+      "value": "Excel (.xlsx) o CSV, hasta 2.000 alumnos y 5 MB"
+    },
+    "learners.import.or": {
+      "sourceHash": "7175517a370b5cd2e664e3fd29c4ea9db5ce17058eb9772fe090a5485e49dad6",
+      "value": "o"
+    },
+    "learners.import.paste": {
+      "sourceHash": "c6aad496048d1930762dbe75e0b510c969615d31e7c8327c8c6660f6a2d092be",
+      "value": "Pegar filas desde Excel o Google Sheets"
+    },
+    "learners.import.pastePlaceholder": {
+      "sourceHash": "906113013b20c77a15fb6b3fda690035cfb0972df1eb98d3f194dddec65c94af",
+      "value": "Copia las filas con sus encabezados y, a continuación, pégalas aquí"
+    },
+    "learners.import.readPasted": {
+      "sourceHash": "3b74798c5499aa32cfd5be6fe257280228cb6717003e7249e733b5b3a9a5ba8f",
+      "value": "Lee las filas pegadas"
+    },
+    "learners.import.pastedName": {
+      "sourceHash": "2a6f98e0580b7c83ffa462561b6c105fd988fbb7dd9e432877c47ce161192e5c",
+      "value": "Filas pegadas"
+    },
+    "learners.import.template": {
+      "sourceHash": "649f7f04523cbc0debee9d33f930b41261cfdb70109c6f77a3771b84c50397a5",
+      "value": "Descargar la plantilla"
+    },
+    "learners.import.templateName": {
+      "sourceHash": "2df77f605c23f86eb501a59e370b5be58e32f8f4e19a4ad704065cf2e4150af3",
+      "value": "plantilla-para-estudiantes"
+    },
+    "learners.import.classColumn": {
+      "sourceHash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd",
+      "value": "Clase"
+    },
+    "learners.import.guardianColumn": {
+      "sourceHash": "68fd07f40f2168dcb5f9ee0b8065cf3dfaa17d8cbe96d21ad3b96b95fdaa1291",
+      "value": "Guardian {number} {field}"
+    },
+    "learners.import.guide.columns": {
+      "sourceHash": "d88aaccf6365badbdb7d6520fafe3c77966bd400127c3a9678e40adfc633e4dd",
+      "value": "Es obligatorio utilizar títulos en color. Elige las clases, las casas y otras respuestas fijas de las listas que aparecen en las celdas."
+    },
+    "learners.import.guide.classes": {
+      "sourceHash": "55d0fc0c81ee2afe729d0e1bb14ab066c14dfe9f13e78e91223b51d100c6f616",
+      "value": "También puedes usar tu propia hoja de cálculo, con los encabezados en la primera fila. Nombra las clases y las casas tal y como se indican aquí."
+    },
+    "learners.import.guide.numbers": {
+      "sourceHash": "2f1cb7e3ac56acac0253084ca4de9ba242021258653ee787889c6e9fb107a5c3",
+      "value": "Se actualiza el dato de un alumno cuyo número de admisión ya figura aquí. Las celdas vacías no modifican nada, y el número en sí nunca cambia."
+    },
+    "learners.import.guide.guardians": {
+      "sourceHash": "2c10518c1c1bb41bc6dd32d8434cc40cd199fa20f60f2c4689592bfc9c0b33fa",
+      "value": "Si les das a los hermanos y hermanas el mismo nombre y número de teléfono de tutor, compartirán un único contacto."
+    },
+    "learners.import.problems.empty": {
+      "sourceHash": "5907f3d7a905b8953020ceb94e1122ee4c5176725cf579b990af6791e7457240",
+      "value": "No se han encontrado alumnos. La primera fila debe contener los encabezados, con un alumno en cada fila de las siguientes."
+    },
+    "learners.import.problems.tooMany": {
+      "sourceHash": "2ef4bff70167022c740f224559cb3a1a1393aaaf11fe31ba9459aee8cedee3a8",
+      "value": "Este archivo contiene {count} alumnos. Importa como máximo {limit} a la vez."
+    },
+    "learners.import.problems.tooLarge": {
+      "sourceHash": "b8e30fd4a817da7fd727b2a90895d578e6226ecb1f1c7a5c685d43e1d7ced116",
+      "value": "Este archivo supera los 5 MB. Elimina las imágenes y las hojas que sobren, o guárdalo en formato CSV."
+    },
+    "learners.import.problems.unreadable": {
+      "sourceHash": "f20f744a899a20ecdcb651facf14a396982c82552b56b36a8bc698fafdd7765e",
+      "value": "No se ha podido leer este archivo. Guárdalo con extensión .xlsx o .csv y vuelve a intentarlo."
+    },
+    "learners.import.another": {
+      "sourceHash": "26eac8f8c95b6a861b74e865b4582b2f735353368a0c0cca8888b1131755e957",
+      "value": "Elige otro archivo"
+    },
+    "learners.import.year": {
+      "sourceHash": "ca578c03617c873e4bbd1569adaca122131a790aafa714a9f75f7d94dcce76d6",
+      "value": "Asigna a los alumnos a {classes} de"
+    },
+    "learners.import.admissionDate": {
+      "sourceHash": "ad5111210cc88d254b750085e39951a48ea9fac87dffc818cd04b250c37f1c3d",
+      "value": "Fecha de admisión"
+    },
+    "learners.import.admissionDateHelp": {
+      "sourceHash": "82968cd2ea232318a268731de376c712dd6febae3b9a17e3886a2c6720682115",
+      "value": "Para las filas que no tienen ninguna."
+    },
+    "learners.import.dateOrder.label": {
+      "sourceHash": "55568c3c88bec0b1c1cf806e3b7828948371d3a37ff198f920107b6be4bf4dc9",
+      "value": "Cómo se escriben las fechas"
+    },
+    "learners.import.dateOrder.day": {
+      "sourceHash": "90484f2f5a583e4ef92a6411dc8406e223bd6b07876d95ac00fd54cf1c95382f",
+      "value": "Primer día, algo así como el 25/03/2015"
+    },
+    "learners.import.dateOrder.month": {
+      "sourceHash": "6f167cf0a1c1103edc3a80e42f0a6532a8ce641260d8fc2b8d0bd240d2eac294",
+      "value": "Primero del mes, por ejemplo, 25/03/2015"
+    },
+    "learners.import.unmatched.title": {
+      "sourceHash": "50484c4eb8c1d2f86fe40938faaaead1ef4858e7abe37f9c4b5242950d255566",
+      "value": "Columnas que no hemos reconocido"
+    },
+    "learners.import.unmatched.description": {
+      "sourceHash": "ba953b3e28f4f5413ca826c89950f50663601cc8721f76e952795bcfc3bec1af",
+      "value": "Elige qué poner dentro o déjalos fuera."
+    },
+    "learners.import.ignoreColumn": {
+      "sourceHash": "6c6f2d1cfcb72fd8fa5d2befa71e9bfac0fa34cb172f4ba06a3547ec04977aa3",
+      "value": "Omitir"
+    },
+    "learners.import.missing": {
+      "sourceHash": "894affce244224cd2037484df297f53f86b70166d4d8c9e0337d8be5cba6c20f",
+      "value": "Faltan estas columnas: {columns}. Haz que coincidan con las de arriba o añádelas a tu archivo."
+    },
+    "learners.import.stats.ready": {
+      "sourceHash": "59904c0169ac54395080d20382b9a5bd02ba37f92b3e8cc5e744ebfc2feca7dd",
+      "value": "Nuevos alumnos"
+    },
+    "learners.import.stats.blocked": {
+      "sourceHash": "e80b7711712681f0a54c19ed8a50ccc4fdfcdc4ba345f4de1fcca10b92056bff",
+      "value": "Hay que arreglarlo"
+    },
+    "learners.import.columns.row": {
+      "sourceHash": "95110d74c4c009126c967cac38ab0454d73e337c4fdafc280c04f67e66e5fe95",
+      "value": "Fila"
+    },
+    "learners.import.columns.result": {
+      "sourceHash": "6e7d50e84f4731ef74187cf8cfa2672184eed8866b0b0074a772f4a64e0f4ba2",
+      "value": "Resultado"
+    },
+    "learners.import.view.label": {
+      "sourceHash": "89cb05b7e01fe974b96483c11b2b98081ed5bbe7f7c2d77a25a42a71bf08a84b",
+      "value": "Número de filas que se van a mostrar"
+    },
+    "learners.import.view.all": {
+      "sourceHash": "8e4d5816af156dedb499e19e8f098f94fb3266f4417053a22b2fab4e0598b956",
+      "value": "Todas las filas"
+    },
+    "learners.import.view.ready": {
+      "sourceHash": "59904c0169ac54395080d20382b9a5bd02ba37f92b3e8cc5e744ebfc2feca7dd",
+      "value": "Nuevos alumnos"
+    },
+    "learners.import.view.blocked": {
+      "sourceHash": "e80b7711712681f0a54c19ed8a50ccc4fdfcdc4ba345f4de1fcca10b92056bff",
+      "value": "Hay que arreglarlo"
+    },
+    "learners.import.view.empty": {
+      "sourceHash": "ef42666973d7864819a887db616f3ebfa9a6b1b1c044fbf9490df40b9849c4a2",
+      "value": "Aquí no hay filas."
+    },
+    "learners.import.state.ready": {
+      "sourceHash": "c96a7b1c6994aeb90ab5615abd5232d18548bef0b52fcb47b90725a2e3a81e94",
+      "value": "Estudiante nuevo"
+    },
+    "learners.import.state.added": {
+      "sourceHash": "6b02e0d363a4af1c95eef50364bb0202c8b250aa05a48a69e68fd7787b4b0632",
+      "value": "Añadido"
+    },
+    "learners.import.issues.required": {
+      "sourceHash": "3f9c2cf73ee26f0ea9661a2d720629d199a870acffd3fe2ef101b01ed7fcf05d",
+      "value": "Falta {column}."
+    },
+    "learners.import.issues.invalid": {
+      "sourceHash": "9504c14ba632ca08d3197019295d32bdd676c0703d95453dd444584e49ac507e",
+      "value": "{column} no es válido."
+    },
+    "learners.import.issues.unknown": {
+      "sourceHash": "113438f8f0c77a2210aa30c0a08b9e13b8d54edcb030783ad74120bd649b8381",
+      "value": "No se ha reconocido {column}."
+    },
+    "learners.import.issues.birth_date": {
+      "sourceHash": "454bea00e84e41ac09beb2c275d89a5141291e381351be54a01198e45d76263a",
+      "value": "La fecha de nacimiento debe ser anterior a la fecha de admisión."
+    },
+    "learners.import.issues.admission_number_taken": {
+      "sourceHash": "cd1da7c3a3d18bc1e3453ccf5005d4538405798869d14f90c8ec80ae6aa18a36",
+      "value": "Otro alumno ya tiene este número de matrícula."
+    },
+    "learners.import.issues.admission_number_repeated": {
+      "sourceHash": "a6306acd053dcd1207a8ecedd2771e83558b26bca0cb07af404357c14be698b8",
+      "value": "Este número de admisión aparece dos veces en el archivo."
+    },
+    "learners.import.issues.class_unavailable": {
+      "sourceHash": "b79bf5b0252289aa1768be95adbbbb1a7c59cb7f1543e8317c0c69c2db140e7b",
+      "value": "Esta clase ya no admite alumnos."
+    },
+    "learners.import.issues.class_full": {
+      "sourceHash": "0b81a00baa7cf4f795eefedfa8af8da7e46bc95dd274957dc312ca0e74718e4b",
+      "value": "La clase está completa."
+    },
+    "learners.import.issues.house_unavailable": {
+      "sourceHash": "7150e54ff20398ad94d6a63af5535e2ccdc61ad115e692203201d35e6c897e0c",
+      "value": "Esta casa ya no está disponible."
+    },
+    "learners.import.issues.possible_duplicate": {
+      "sourceHash": "cb55f2dfd0b81ba8027560f0abd7558b4bce9d1388353a5b143827442b1f4f90",
+      "value": "Ya existe alguien con este nombre y esta fecha de nacimiento, aquí o más arriba en el archivo."
+    },
+    "learners.import.allowDuplicates": {
+      "sourceHash": "cae369eb85774dd5d852f456ac74aff0f7c612e511b010081857fcd3a27b639c",
+      "value": "Añade también los posibles duplicados"
+    },
+    "learners.import.overrideCapacity": {
+      "sourceHash": "61a09a286cff24e6c45f470158dec3423563f6720fdbd023d636fda33c344174",
+      "value": "Revisar el número de alumnos cuando una clase esté completa"
+    },
+    "learners.import.save": {
+      "sourceHash": "a4112b3556a1da99aa19d428d7b4dad9636b8ec4299da7933c8845c5bdd8b92e",
+      "value": "Guardar alumnos | Guardar 1 alumno | Guardar {count} alumnos"
+    },
+    "learners.import.confirm.title": {
+      "sourceHash": "fbc03d8caa0dd4bde56d69dfe5e3be24aa01779b69c2f2e88c8585c78d46f7b1",
+      "value": "¿Guardar alumnos? | ¿Guardar 1 alumno? | ¿Guardar {count} alumnos?"
+    },
+    "learners.import.confirm.description": {
+      "sourceHash": "f2f66e4b112ca6a782af786051999c75f244b3a97b10064150aa32e00f5386a6",
+      "value": "Las filas que hay que corregir se omiten. Puedes descargarlas más tarde, corregirlas e importarlas de nuevo."
+    },
+    "learners.import.saving": {
+      "sourceHash": "05c83a64138a17056964e55827b2afd55e0231d3c68d4b8b7dd8a3cb010db4ce",
+      "value": "Se ha guardado {done} de {total}"
+    },
+    "learners.import.savingHelp": {
+      "sourceHash": "d397e0171e640b1f5641850ae993418f5909f9ca8f68c54c3ef51fe89bff9ef3",
+      "value": "Deja esta página abierta hasta que haya terminado."
+    },
+    "learners.import.checkError": {
+      "sourceHash": "5499f636ad51c39c95cddf1e0834a80f0f01bd6d87bae7d76e5af7432df54ad6",
+      "value": "No se han podido comprobar las filas."
+    },
+    "learners.import.downloadBlocked": {
+      "sourceHash": "64d2a3ac406e9b4e6a1db48f865715c43a820dfe34a78b165edc42774733667a",
+      "value": "Descargar las filas que hay que corregir"
+    },
+    "learners.import.leftOutName": {
+      "sourceHash": "87c7fb0b031ea558f4fe186b7d9b4c5e5d52c46807ec94c1e86fa1a21aaf409a",
+      "value": "aprender a arreglar"
+    },
+    "learners.import.finished.title": {
+      "sourceHash": "fbe20aed96b9023180ead7dc68ad3e14ffabb39d83e1a92025ca52164067da84",
+      "value": "Se ha añadido {added}, se ha actualizado {updated}"
+    },
+    "learners.import.finished.all": {
+      "sourceHash": "78325e83589e47d9e0fb82fb2ac2028ac74eeb655ce11bc1dd42337a2957202b",
+      "value": "Todas las personas que figuran en el archivo ya están en tus registros."
+    },
+    "learners.import.finished.leftOut": {
+      "sourceHash": "0c871198bcda241c5691b874853858badc5ac935d6df4aaef932bc37b254b5cf",
+      "value": "No se ha omitido nada. | Queda una fila por corregir. | Quedan {count} filas por corregir."
+    },
+    "learners.import.finished.open": {
+      "sourceHash": "e6e57c48e39ca79548b2d20a5daf2d5792086ca3ca965ea52226182ae13bff59",
+      "value": "Ver alumnos"
+    },
+    "learners.yearMove.title": {
+      "sourceHash": "9a840a23838cfdf045bc1217a12b7920d53afa1c7d60e36b96e3401e46fad017",
+      "value": "Pasar al año siguiente"
+    },
+    "learners.yearMove.description": {
+      "sourceHash": "46e675b3d6f18d724269931eeb5953d49360f31e272d326899beb25b377a8bfd",
+      "value": "Promover, repetir o dar de alta a los alumnos al final del curso académico."
+    },
+    "learners.yearMove.loadError": {
+      "sourceHash": "9eb88b730dcf4ad7361c11e06f479a8cd8a01c959100f03c5f4880068bdaf871",
+      "value": "No se han podido cargar las clases."
+    },
+    "learners.yearMove.from": {
+      "sourceHash": "218197693424e0154cefc0af31aed96c084b987e08136e91d5528ddbb5461e24",
+      "value": "De"
+    },
+    "learners.yearMove.to": {
+      "sourceHash": "f4b06ef6d3c81436f60a318c81c42f8f7e2d774d45a22f3b9b5f3b6980d28146",
+      "value": "A"
+    },
+    "learners.yearMove.goesTo": {
+      "sourceHash": "df4d7fdd537af51ee61b0d4d7acc15e7b64b233176a8675a953e9a262811b7c0",
+      "value": "Se traslada a"
+    },
+    "learners.yearMove.learners": {
+      "sourceHash": "b8b5ae579b2449d9e621b1baf43476c4b7545447ef09e5669dc0192d6badae95",
+      "value": "Estudiantes"
+    },
+    "learners.yearMove.different": {
+      "sourceHash": "e90b9447e9b318ab3a7742dd90c52728df5549a277a988b543f14c45209b9789",
+      "value": "Se decidieron uno por uno"
+    },
+    "learners.yearMove.graduating": {
+      "sourceHash": "3e0586473c609895072ae704d8c3acf6d0ef078af8f93aae2ac6860bca12cf5a",
+      "value": "Promociones que se gradúan"
+    },
+    "learners.yearMove.undecided": {
+      "sourceHash": "7caf56e821be853391ea864b2e1adda70865ae5f3c586d3fec0cb1191294a7ba",
+      "value": "Clases para las que aún no hay opción"
+    },
+    "learners.yearMove.choices.none": {
+      "sourceHash": "aef4076f194a6de6f2051d79f6829396e53024529352ad3845b6c4b6a3f2a48c",
+      "value": "Elige una opción"
+    },
+    "learners.yearMove.choices.class": {
+      "sourceHash": "15f13e863d6fc6b8e0ad18bc3867d788ddafc9605fe0eb4af146cd8c4b278c17",
+      "value": "Me gusta la clase: {choice}"
+    },
+    "learners.yearMove.choices.later": {
+      "sourceHash": "892c45a22edb0db9ba0cd725f06f38d7860c7867e1615ec6826f1f5bcbf057c8",
+      "value": "Decídelo más tarde"
+    },
+    "learners.yearMove.choices.graduated": {
+      "sourceHash": "5405b25df55a9123dd39f340c1c4b09602820b25d367adc9b7904aa022166356",
+      "value": "Graduarse y marcharse"
+    },
+    "learners.yearMove.choices.repeated": {
+      "sourceHash": "3bb40b8d19266e29c18c74ff3caf1a402aae9e900f0602344d930dfaeeed33b8",
+      "value": "Repetir en {name}"
+    },
+    "learners.yearMove.choices.promoted": {
+      "sourceHash": "260e5fbb3c964615052f71bf45ccbc1553302d9c8249f56a8ad911ec21952122",
+      "value": "Ir a {name}"
+    },
+    "learners.yearMove.choiceFor": {
+      "sourceHash": "072d00a9b6ce3247b7a050637ec1df03130c74d2b83784fd86eb2025907a6819",
+      "value": "Dónde va {name}"
+    },
+    "learners.yearMove.review": {
+      "sourceHash": "ebb7a6da946f35cf7c6394a5035c8fde7f19dc80cabe8137c6dbd348f5b23c35",
+      "value": "Elige uno por uno"
+    },
+    "learners.yearMove.exceptions": {
+      "sourceHash": "447487683baf937a80cd4aa870aed2ee2233a07678aadbd4ebc325c076a156e2",
+      "value": "Ninguna seleccionada | 1 ha elegido otra opción | {count} ha elegido otra opción"
+    },
+    "learners.yearMove.exceptionsHelp": {
+      "sourceHash": "169e7107162156b00181190a6495366e72e196f05579a2530c70326178079249",
+      "value": "Todos siguen el programa de la clase, a menos que elijas otra cosa para ellos."
+    },
+    "learners.yearMove.done": {
+      "sourceHash": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516",
+      "value": "Hecho"
+    },
+    "learners.yearMove.move": {
+      "sourceHash": "6ecc3df6bffdd06c58cd4f6e276929e119c8f653c53f5a6a5a5e66dfa1c3fc93",
+      "value": "Mover"
+    },
+    "learners.yearMove.moveAll": {
+      "sourceHash": "fa7a29de930c7f9dc68e88189b60b3d0a592ed47314fdc02f4d178149faa8ec4",
+      "value": "Mover clases | Mover 1 clase | Mover clases {count}"
+    },
+    "learners.yearMove.toMove": {
+      "sourceHash": "9f99eaadaa5cfb8bf6648917d680ff69d7b30cc6a0ff00145b83a3c3bf32a5ef",
+      "value": "Nadie que mover | 1 alumno que mover | {count} alumnos que mover"
+    },
+    "learners.yearMove.moved.promoted": {
+      "sourceHash": "d750be35d8b3148f7463feee1d2c2186ea0953f15df6c6b247955e4ffa2b6d99",
+      "value": "{count}, ascendido"
+    },
+    "learners.yearMove.moved.repeated": {
+      "sourceHash": "7b9ff6490682fd4e3a5286945a7b874c8d0bc78daa14d68afa31f3d8cfc4b703",
+      "value": "{count} repetición"
+    },
+    "learners.yearMove.moved.graduated": {
+      "sourceHash": "d4f6dbf64e295dca9cdbc360d0bff3edc6ebd1899fc35581621cdb1d212b29c5",
+      "value": "{count} se graduó"
+    },
+    "learners.yearMove.finished": {
+      "sourceHash": "f16fca5259e22db9cfd919e05b217594fd3c9b9d9048e0fb7afc307b547ec696",
+      "value": "{class} se ha trasladado"
+    },
+    "learners.yearMove.progress": {
+      "sourceHash": "f0cda8b5de6b2f4bde655fb7be9a8d37a86a3cab195800d69e816bf3453774bb",
+      "value": "Se han trasladado {done} de las clases {total}"
+    },
+    "learners.yearMove.confirm.one": {
+      "sourceHash": "583272016de74e57d72fb55b73c369926bcb15b803cbae1a5a38868f3f690b4d",
+      "value": "¿Mover {name}?"
+    },
+    "learners.yearMove.confirm.all": {
+      "sourceHash": "1e143db4ae50298d83622b677c3cf962879d20322b775dad1bba44fb71736469",
+      "value": "¿Mover clases? | ¿Mover 1 clase? | ¿Mover las clases {count}?"
+    },
+    "learners.yearMove.confirm.description": {
+      "sourceHash": "331bf282ff7de3e13e91f8eb69d44faf9b7dfda7863cb7bfbff2b348a99e51a1",
+      "value": "Los alumnos se incorporan a sus nuevas clases en {year}. Sus notas, su asistencia y las cuotas del curso anterior se mantienen en sus expedientes."
+    },
+    "learners.yearMove.wait.title": {
+      "sourceHash": "bcb71f89a256ae81c89746cfb022b702e1b36ddf8aa3b86f0ddf6a936ac605ed",
+      "value": "Los alumnos pueden moverse después de {date}"
+    },
+    "learners.yearMove.wait.description": {
+      "sourceHash": "54954bfb4d4c044c7fb320c85caaa282e3dcd40f720c77d75ba41996087b43aa",
+      "value": "Ese es el último día del último trimestre del año. Hasta entonces, seguirán figurando en sus libros de matrícula y boletines de notas. Ya puedes preparar aquí tus opciones."
+    },
+    "learners.yearMove.noYear.title": {
+      "sourceHash": "ad00c5f28790bb0cf8addf9dc6e4978d6949bc586a3cdb473211013fa3618d33",
+      "value": "Planifica primero el año que viene"
+    },
+    "learners.yearMove.noYear.description": {
+      "sourceHash": "43f8ef871109a99c5c172b24b83584ecaf525826bd3f85e91a41c2d5ee551998",
+      "value": "Los alumnos pueden cambiar de curso una vez que haya un curso académico posterior en el calendario."
+    },
+    "learners.yearMove.noYear.action": {
+      "sourceHash": "70dee06c09148888cdc648e59118fd6e2eb6d16348141c2301c06ceff33bfdb7",
+      "value": "Abre el calendario"
+    },
+    "learners.yearMove.nobody.title": {
+      "sourceHash": "fe303fbbfbca36396687437ef4c8b65f7b926e12f8303a005359e60899e22ad2",
+      "value": "No se ha asignado a nadie a {year}"
+    },
+    "learners.yearMove.nobody.description": {
+      "sourceHash": "1240c2d961894fa18e380ef09c14694c48e8919aab2568ed6830350d83378a8d",
+      "value": "Elige otro año o asigna primero a los alumnos a las clases."
+    },
+    "learners.yearMove.noClasses.title": {
+      "sourceHash": "74c02b917d705426e69b614c6da828ab4fdabcf741ced123e04cec416b4a5c56",
+      "value": "{year} aún no tiene clases"
+    },
+    "learners.yearMove.noClasses.description": {
+      "sourceHash": "5da84e4b0c6151a0f3061e4a51bce1bd31d46080b613081b16cff3fa919d31f4",
+      "value": "Copia las clases de este año con sus nombres, número de alumnos y aulas. No se copian los profesores ni los alumnos."
+    },
+    "learners.yearMove.noClasses.action": {
+      "sourceHash": "3279b74532d15bbe56f0f2101bb370829229462a69c4059fd14c51572fd8d8ac",
+      "value": "Copia las clases de {year}"
+    },
+    "assessment.printAll.title": {
+      "sourceHash": "b38c8f0de0add8f42eedd1aa9d084662b234b6dd764b1fbd9216b5d1b22deba7",
+      "value": "Boletines de notas"
+    },
+    "assessment.printAll.action": {
+      "sourceHash": "363d9cca840a0fcc6d98858ab8fcc18a65cfc299e0b9f53a79ffaa7f07e3b7c1",
+      "value": "Imprimir boletines de notas"
+    },
+    "assessment.printAll.heading": {
+      "sourceHash": "330d151a8273b82d9541554c2b9b40d8d38bcb0968703bc666027b0f264b09b2",
+      "value": "Boletines de notas de {name}, {term}"
+    },
+    "assessment.printAll.count": {
+      "sourceHash": "262641dd91f636711c9a5563add85b048720c7a6558ecf56d8cb2474be50675d",
+      "value": "Sin boletines de notas | 1 boletín de notas, en una hoja aparte | {count} boletines de notas, cada uno en una hoja aparte"
+    },
+    "assessment.printAll.draft": {
+      "sourceHash": "2628f0dfc0b8a028af70f879fd90e93a5566c3575f72a95203b320997e4bf953",
+      "value": "Estos resultados aún no se han publicado, por lo que aún pueden sufrir cambios."
+    },
+    "assessment.printAll.empty.title": {
+      "sourceHash": "83560a0adba728424f1970899109882425d269884a4feaf32968162bbd234487",
+      "value": "Aún no hay boletines de notas"
+    },
+    "assessment.printAll.empty.description": {
+      "sourceHash": "a597313c07a5a64737ee3f196dbfae7ce705cd12ce28c624b1c4591bac7283c2",
+      "value": "Aparecen una vez que se han introducido las notas de esta asignatura y este semestre."
+    },
+    "assessment.printAll.hidden.title": {
+      "sourceHash": "d29a19c1f105c3b7ba924f7364ff693cb26451a4337567b653cb1688d8b82638",
+      "value": "Los resultados aún no se han publicado"
+    },
+    "assessment.printAll.hidden.description": {
+      "sourceHash": "c7175e29aa01c0e3d481991c5e7d0ee312416d44780f90387cb81d5d46322af7",
+      "value": "Las notas se podrán imprimir una vez que se publiquen los resultados de esta asignatura."
+    },
+    "audit.actions.academics_classes_copy_post": {
+      "sourceHash": "c160d17db66bef2cf04bff39d1b5f4d5674c74a8075406597ec930930f18b0be",
+      "value": "He copiado las clases a otro curso"
+    },
+    "audit.actions.learners_export_get": {
+      "sourceHash": "755460ee8665ee2cbb6e8ec4d3e2b2eab07668ac963b8549c0abaf9cf4fe800e",
+      "value": "Estudiantes exportados"
+    },
+    "audit.actions.learners_import_post": {
+      "sourceHash": "63d110b0f361b7d4a92f4486257dcbc4183df94cb74d3d21fcb24a28270bb5c3",
+      "value": "Estudiantes procedentes del extranjero"
+    },
+    "audit.actions.learners_year_move_post": {
+      "sourceHash": "bd83a05873fe98b2d88f209c07569ff11b8ef4cf9c482dac5747f05c8e5dec4f",
+      "value": "He pasado una clase al curso siguiente"
+    },
+    "toasts.done.learners_year_move_post.title": {
+      "sourceHash": "e3cfd06eb2f02acadb10edf6916b105b125eecf8eaef5e3b88ccc97ce0e78416",
+      "value": "Se ha cambiado la clase"
+    },
+    "toasts.done.learners_year_move_post.description": {
+      "sourceHash": "da4627d1d92657863312172630c32f9472274adb1626a845e43a576db7ca9be2",
+      "value": "{name}: decisiones guardadas para los alumnos de {count}."
+    },
+    "toasts.done.academics_classes_copy_post_one.title": {
+      "sourceHash": "41984a6aa4b67953ffb358b0d5a24b725fa5c82d0fbd97752ff724150718be24",
+      "value": "Clase copiada"
+    },
+    "toasts.done.academics_classes_copy_post_one.description": {
+      "sourceHash": "e27bfac0cb1cff2baa27183bb991276d049dfcbf6a0c20a0b85db66d1d957372",
+      "value": "{name} ya existe en este nuevo año."
+    },
+    "toasts.done.academics_classes_copy_post_many.title": {
+      "sourceHash": "bafd6c74a5cec1d01122376067275890202dffb9428fb73ce5ea742d2ba55ddf",
+      "value": "Se han copiado las clases {count}"
+    },
+    "toasts.done.academics_classes_copy_post_many.description": {
+      "sourceHash": "59c68db7ab88da450bec852e1ce98a490bc89602254ecaaca676e2d01163af16",
+      "value": "Añade a sus profesores cuando estés listo."
+    },
+    "common.batch.invalid": {
+      "sourceHash": "56ed8dbbd40bce33883541b2d9600663c4ef3283a5d7058d55f28ebbd86d2afb",
+      "value": "Prueba con {code} (sin espacios ni símbolos)"
+    },
+    "apiErrors.CATALOG_CODE_INVALID": {
+      "sourceHash": "82c371a4e1a4d67011dc3b6f0837cdd19536322bb18b331c88bd0986b705efea",
+      "value": "Un código solo puede contener letras, números, puntos, guiones y guiones bajos. Utiliza un guión en lugar de un espacio, como KG1-A."
+    },
+    "learners.import.issues.guardian_unnamed": {
+      "sourceHash": "14a3194c626daa4eb945fffe6e825fbbb63b06cf36fc035b275c445f749c650d",
+      "value": "El guardián {number} no tiene nombre. Añádele uno o borra el resto de sus datos."
+    },
+    "learners.import.stats.existing": {
+      "sourceHash": "c699aa00b26d36f6dae847bbc716720c946489fb5ed3307a88be0c1f0bc9ee1d",
+      "value": "Sin cambios"
+    },
+    "learners.import.view.existing": {
+      "sourceHash": "c699aa00b26d36f6dae847bbc716720c946489fb5ed3307a88be0c1f0bc9ee1d",
+      "value": "Sin cambios"
+    },
+    "learners.import.state.existing": {
+      "sourceHash": "5147592a438b61eb2c5c5a6f55fe737719dc5c4d8b4b63d05b2f96c0e6f2bd39",
+      "value": "Ya estoy aquí, no hay nada que cambiar"
+    },
+    "common.yes": {
+      "sourceHash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e",
+      "value": "Sí"
+    },
+    "common.no": {
+      "sourceHash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "value": "No"
+    },
+    "nav.setup": {
+      "sourceHash": "d7b0a319f6baf5a007cc70c9e4b48cb9bf6323dfe79906e46ab6dec29fdb375c",
+      "value": "Configuración desde Excel"
+    },
+    "learners.import.stats.update": {
+      "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
+      "value": "Se actualizará"
+    },
+    "learners.import.view.update": {
+      "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
+      "value": "Se actualizará"
+    },
+    "learners.import.state.update": {
+      "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
+      "value": "Se actualizará"
+    },
+    "learners.import.state.updated": {
+      "sourceHash": "3a5ecca188c0579c00ee24cf3cab21bd02c15a06f7a70cc8e0a8ff2381dcbbfd",
+      "value": "Actualizado"
+    },
+    "learners.import.confirm.updates": {
+      "sourceHash": "843667282ed19cb01fa708156c8069388c23637f10b89f6494b7996e9099d077",
+      "value": "Los datos del archivo sustituyen a los que figuran para los alumnos que ya están matriculados. Las celdas vacías no modifican nada. Las filas que hay que corregir se omiten."
+    },
+    "learners.import.finished.nothing": {
+      "sourceHash": "78aa4421bbb4811cd620ea2f50d0898619bc93bc2acbdf8cee4db2d3faed219d",
+      "value": "No hay nada que cambiar"
+    },
+    "learners.import.sheetDescription": {
+      "sourceHash": "e140c3f15b80c63b0985b30215569809cdd2a1657721072253d2c17559fb1bb6",
+      "value": "Un alumno por fila. Es obligatorio utilizar encabezados en color."
+    },
+    "learners.import.guardians": {
+      "sourceHash": "633c4afb66c20ceee9bf30ded4143909aeb932a18a8d56b9c9005f2d6db47ac0",
+      "value": "Guardianes"
+    },
+    "learners.import.help.admissionNumber": {
+      "sourceHash": "e014b70f898e451369a2a0fe8b463221c0316f1a84fe0fba6589ab6332ee6161",
+      "value": "Déjalo en blanco para que un nuevo alumno pueda crear uno. Identifica a un alumno que ya está aquí y nunca cambia."
+    },
+    "learners.import.help.guardian": {
+      "sourceHash": "94f0528926d9a2b28b8e98dc2e3b24747fe209dd48816335fae5cc03f47d18cd",
+      "value": "Es necesario una vez que rellenes cualquier dato sobre este tutor."
+    },
+    "spreadsheet.dateHint": {
+      "sourceHash": "038e472923ed356d2932efbdc4256b6d5361c152943e76468098c298a3a0b9a2",
+      "value": "dd/mm/aaaa"
+    },
+    "spreadsheet.checks.invalid": {
+      "sourceHash": "06b2625c6242d4b9e0b575d03f563585958268a2be6e878f789713615901fce9",
+      "value": "Mira esta celda"
+    },
+    "spreadsheet.checks.list": {
+      "sourceHash": "9b11e095edc33eeae8dc5e7c598b9a667fa5cb51da3742138171a6d7e210318a",
+      "value": "Elige una de las respuestas de la lista."
+    },
+    "spreadsheet.checks.date": {
+      "sourceHash": "7118c968e085e8e6b292313329d8ed2f8208b0293bd7d34f40dbfcea50ecd562",
+      "value": "Escribe la fecha en el formato día/mes/año, por ejemplo, 26/12/2026."
+    },
+    "spreadsheet.checks.number": {
+      "sourceHash": "d32cd4032b3d597829779d881883e479c5d349fcb044d5510a6183ba1e0a9f40",
+      "value": "Escribe un número comprendido entre {min} y {max}."
+    },
+    "spreadsheet.checks.code": {
+      "sourceHash": "fab2b0709177839f8721e742f03d21f01c84d2234c4276b65c94236890cc554a",
+      "value": "Utiliza hasta 24 letras, números, puntos, guiones o guiones bajos, sin espacios."
+    },
+    "spreadsheet.checks.long": {
+      "sourceHash": "a028ca332b4e608102bb50545a1d3aaf3dbfc78bac81eb06c06f2179cb310b8d",
+      "value": "Utiliza como máximo {max} caracteres."
+    },
+    "setup.title": {
+      "sourceHash": "d7b0a319f6baf5a007cc70c9e4b48cb9bf6323dfe79906e46ab6dec29fdb375c",
+      "value": "Configuración desde Excel"
+    },
+    "setup.description": {
+      "sourceHash": "15232bec2905c272faf3e59d63adf1ef91e3403df71a71bf7846b23fca30af01",
+      "value": "Rellena un archivo de Excel y añade a todo el colegio de una sola vez."
+    },
+    "setup.action": {
+      "sourceHash": "a08120408397e0656f989341487855a68af1220425611a1022c2b758d20ddc3f",
+      "value": "Importar desde Excel"
+    },
+    "setup.checklist": {
+      "sourceHash": "6b29d2e65725fbaeb84524f5db2921b84f49ad0282e7e84aabd1827fe4feb578",
+      "value": "Hazlo todo desde Excel"
+    },
+    "setup.intro": {
+      "sourceHash": "22b4ee40c6d1b5fc96056235a2a2be8812b365182703e016badcc2a45a044f9c",
+      "value": "Añade tu centro educativo, calendario, niveles, asignaturas, clases, personal y alumnos desde un único archivo de Excel. Podrás ver todas las filas antes de guardar nada."
+    },
+    "setup.introList": {
+      "sourceHash": "fd588f35770b354e4c1a4c6622378b55874c0c65c8e0c16143192f69fb787b79",
+      "value": "Añadir o modificar varias entradas a la vez: {list}. Podrás ver todas las filas antes de guardar los cambios."
+    },
+    "setup.loadError": {
+      "sourceHash": "c687a7fdd7b1d59f1efc6583dff46569b5170ea921403cf0256328870b75ea74",
+      "value": "No se han podido cargar los datos de tu centro educativo."
+    },
+    "setup.download.title": {
+      "sourceHash": "32cb8ce0cf7bddd6b259d6babc664b7737a4bcee9efbe2397e85e2a33daab537",
+      "value": "1. Rellena la plantilla"
+    },
+    "setup.download.description": {
+      "sourceHash": "c04a0bd2704b680e8d67c0fab8eb18a3053afb5c5598ff9fe958209c7186ddc6",
+      "value": "Un archivo con una hoja para cada uno de ellos. Lo que ya tiene tu colegio está rellenado."
+    },
+    "setup.download.action": {
+      "sourceHash": "649f7f04523cbc0debee9d33f930b41261cfdb70109c6f77a3771b84c50397a5",
+      "value": "Descargar la plantilla"
+    },
+    "setup.upload.title": {
+      "sourceHash": "bb26c30a8b5a703007df58debfe3eea5a8b969bceeaafd20d65d0b225e26d073",
+      "value": "2. Devuélvelo"
+    },
+    "setup.upload.help": {
+      "sourceHash": "e53007080b07bff2a526c044de98a779e21c349bce5be02d1aa4f4b5ba16e830",
+      "value": "La plantilla cumplimentada (.xlsx), de hasta 5 MB"
+    },
+    "setup.tips.download": {
+      "sourceHash": "446a72db4a0295ebe78bb5d11d43edd7fda51c5c56dfb207ab4949c99d9f7a54",
+      "value": "Es obligatorio utilizar encabezados en color. Las respuestas que falten se vuelven rojas y los códigos repetidos se vuelven amarillos mientras escribes."
+    },
+    "setup.tips.dropdowns": {
+      "sourceHash": "5504c2e34abb18b9ca4e5c3f4c11cdbceceb4449421bfc40a1e17ac02a93c3f1",
+      "value": "Las hojas están vinculadas entre sí: un nivel que añadas en la hoja «Niveles» aparece inmediatamente en la lista de la hoja «Clases»."
+    },
+    "setup.tips.existing": {
+      "sourceHash": "d8f0bd90b6eb9fd89b9aa207cf9a5ed87f31000ebee8eb8bbff96876f6f925a5",
+      "value": "Las entradas se identifican por su código. Modifica una fila para actualizarla. Las celdas vacías no modifican nada, y omitir una fila no elimina nada."
+    },
+    "setup.tips.own": {
+      "sourceHash": "029ab316e8cc56f050fdffa2b9ee6dcd6caebfc95bbae3edec1b987a046f6883",
+      "value": "Tu propia hoja de cálculo también sirve, siempre que la primera fila contenga los encabezados de la plantilla."
+    },
+    "setup.tips.check": {
+      "sourceHash": "0c97a46e274cb9010a3a138f63f10fc9b4b0a7c78db9b579c505b86d1adfbe4a",
+      "value": "Puedes volver a abrir el mismo archivo tantas veces como quieras. Solo se guardan las novedades o los cambios."
+    },
+    "setup.sheets.school.name": {
+      "sourceHash": "6cd2e331855da821ec18452ef337985a5dc2f2ee6eb0bc2b0c894768d5a95c32",
+      "value": "Colegio"
+    },
+    "setup.sheets.school.about": {
+      "sourceHash": "29642624e10ed63867cb23844e63700b2138a1a970de792cc897ae004ff6dd6b",
+      "value": "El nombre, el tipo, el calendario y los datos de contacto de tu centro educativo."
+    },
+    "setup.sheets.campuses.name": {
+      "sourceHash": "d9576db41bf682738b57ee1d18b87add55aeda2d7c625fcb4c3ce8bed76acc14",
+      "value": "Campus"
+    },
+    "setup.sheets.campuses.about": {
+      "sourceHash": "af4eead589046d5e06c5f9179acf3a77702a6a244684d4cd404947a0f8a158e5",
+      "value": "Los centros en los que imparte clases tu centro educativo. El primero de un nuevo centro educativo es su campus principal."
+    },
+    "setup.sheets.years.name": {
+      "sourceHash": "e8a659b1cee1409a91835de328ccde6c1b03520903ddba6b9dab923d56bfc554",
+      "value": "Cursos académicos"
+    },
+    "setup.sheets.years.about": {
+      "sourceHash": "f22cd091ee2ac4fb913df826165f84570e8dd04f58f4ba53397d916c1d18bd2d",
+      "value": "Las fechas de cada curso escolar, desde el primer día hasta el último."
+    },
+    "setup.sheets.terms.name": {
+      "sourceHash": "ede5489964834a514b61c7a4a8370be2452dd4a7d807180f14991ccc11ad2430",
+      "value": "Términos"
+    },
+    "setup.sheets.terms.about": {
+      "sourceHash": "8d57bb281a06441c3992ca3dcd98156092fd4da774ea392b56fd1eb984a0ce83",
+      "value": "Los trimestres o semestres de cada año, con unas vacaciones entre ellos."
+    },
+    "setup.sheets.levels.name": {
+      "sourceHash": "b14821319ef8b550471f105625a6fad3291012fc6e1d01210b025bf3fd613aa3",
+      "value": "Niveles"
+    },
+    "setup.sheets.levels.about": {
+      "sourceHash": "7f74dd35a6e76d523c22b44608ce21964840fcfcdcf64aa0d0bc1775633975f7",
+      "value": "Desde el primer hasta el último, como KG 1, Básico 1 y JHS 1."
+    },
+    "setup.sheets.programmes.name": {
+      "sourceHash": "7848722e77625dbba9b31923da41d5ef2f59786060bc92ef5b288e9785f9e087",
+      "value": "Programas"
+    },
+    "setup.sheets.programmes.about": {
+      "sourceHash": "d2c3ece0fcc324de0bb4b15470ef274aaa554efc68035641b960fb46e5ff5e5b",
+      "value": "Cursos como «Ciencias generales». La mayoría de los centros de educación primaria dejan este campo en blanco."
+    },
+    "setup.sheets.subjects.name": {
+      "sourceHash": "1a7529ab14fd6195f5dd87d8e4beccb72c33d9fe45537877349cd639a8fb3bac",
+      "value": "Temas"
+    },
+    "setup.sheets.subjects.about": {
+      "sourceHash": "aed100af8e9b2027a1c3105fba79036256d3554a8a7aacb24722f59922ce740c",
+      "value": "Lo que se enseña en tu colegio."
+    },
+    "setup.sheets.houses.name": {
+      "sourceHash": "d9e258d9f52ec2dfb9c0a8a4153c635f2d09e8c95e8e0a7953e09111f9cd08f7",
+      "value": "Casas"
+    },
+    "setup.sheets.houses.about": {
+      "sourceHash": "d0b83826d5902a04cf11f4ca03c71a2bc6ff974d590534ce86294e3b9551b89e",
+      "value": "Residencias deportivas o internados, si tu colegio dispone de ellos."
+    },
+    "setup.sheets.classes.name": {
+      "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
+      "value": "Clases"
+    },
+    "setup.sheets.classes.about": {
+      "sourceHash": "4835d6c75cf4120c377b59a9145b453e1df0a737cadf4e04a9261c193408a104",
+      "value": "Los grupos a los que pertenecen los alumnos durante un curso académico."
+    },
+    "setup.sheets.staff.name": {
+      "sourceHash": "da471d3147356a26e63d4591687950afae0f881978e9d1d3a0ada3b8d463795e",
+      "value": "Personal al que invitar"
+    },
+    "setup.sheets.staff.about": {
+      "sourceHash": "e11a09a2ed5527b551f193b00ab8ecff3829713734e501bf9679afde28f06235",
+      "value": "Las personas que reciben una invitación por correo electrónico. No incluyas a quienes ya tengan una cuenta."
+    },
+    "setup.columns.current": {
+      "sourceHash": "07e958351b972afdab0021393c6aa88f1de1ebe16866d66c9ec34b88073b378a",
+      "value": "Año en curso"
+    },
+    "setup.help.code": {
+      "sourceHash": "06fb1da5adb6657759b54f232147fcf7c563a8baf359acba73c1b39dfd223a69",
+      "value": "Corto y sin espacios. Identifica la entrada, por lo que cada nuevo código añade una nueva entrada."
+    },
+    "setup.help.currency": {
+      "sourceHash": "f9f4c1e7a49fa79cdd507478ee430e77311f60ca606b27371f297b3d7c8c2a1a",
+      "value": "Tres letras, como GHS"
+    },
+    "setup.help.timezone": {
+      "sourceHash": "239e9fc2674dd12fc841f48c6c401162772c0981214ac794774c84a48a60bde8",
+      "value": "p. ej., África/Accra"
+    },
+    "setup.help.website": {
+      "sourceHash": "f2fe751b8dc8f4110bfb2799c9ba12696d6c8f9d7955b72c3eb2977eb1c1267c",
+      "value": "Por ejemplo: https://school.edu.gh"
+    },
+    "setup.help.current": {
+      "sourceHash": "6b0be5c6ebf54b3ff46f268018dc33bb7380c45a97005a8c15b1fca90dfb1641",
+      "value": "Selecciona «Sí» para el año en curso. Los años posteriores se actualizan en la página «Calendario»."
+    },
+    "setup.languages.en": {
+      "sourceHash": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "value": "Inglés"
+    },
+    "setup.languages.fr": {
+      "sourceHash": "7458199fe97a184002bfd3c42bae81371f0ae2229b5c0a257a9bae77e4f4eda8",
+      "value": "Francés"
+    },
+    "setup.languages.es": {
+      "sourceHash": "3411059cb8e0660e29dd7a3737e65a28b08eb01524a8ebc3d4168932649f23e6",
+      "value": "Español"
+    },
+    "setup.guide.name": {
+      "sourceHash": "2adc964c084749b1f2d8aef24030988b667dbda2e38a6a1699556c93e07c1cea",
+      "value": "Empieza por aquí"
+    },
+    "setup.guide.title": {
+      "sourceHash": "fbc996d6cc5497280eb20f4c97032425c3636b238aa917b437982ae6e85b9c6c",
+      "value": "Configurar {school}"
+    },
+    "setup.guide.newSchool": {
+      "sourceHash": "9dda9facf9cab92633ce3fa334ab9006111be9157a8543d8ccd78965fd5a4846",
+      "value": "tu colegio"
+    },
+    "setup.guide.steps.order": {
+      "sourceHash": "aa9db3f3b71b55e3f65c0dff62c6af7d1e44b0cd45c11772fbda6d6dee582c51",
+      "value": "Rellena las hojas de izquierda a derecha. Omite lo que tu centro educativo no utilice."
+    },
+    "setup.guide.steps.lists": {
+      "sourceHash": "af34b387472524e42a8791daa450c384ddcf8d549c1c4562c1c44d151dbf8f62",
+      "value": "Selecciona una opción de la lista en la celda en la que aparezca. Muestra lo que has escrito en las hojas anteriores."
+    },
+    "setup.guide.steps.existing": {
+      "sourceHash": "0f1ec04b1e61d8d973ec0cbe2daae8cb732d7e8a3baf445c1146105590a98399",
+      "value": "Las filas que ya están aquí se pueden modificar. Se identifican por su código, y si se omite una fila, no se borra nada."
+    },
+    "setup.guide.steps.upload": {
+      "sourceHash": "bfcaec1397e24015b40195d9bffdbc966dced40d85c3678530ee041d409994a0",
+      "value": "Guarda el archivo y vuelve a la página desde la que lo descargaste. No se guarda nada hasta que lo hayas revisado."
+    },
+    "setup.guide.required": {
+      "sourceHash": "4850b174b713d88cfc63de107830d5388929020e78abc91fc19bba7a6821625f",
+      "value": "Obligatorio"
+    },
+    "setup.guide.optional": {
+      "sourceHash": "59be71333c960fd08e7e4fe9862206d9355f0a9884121a5b50ef8b36efdfe4cf",
+      "value": "Opcional"
+    },
+    "setup.guide.missing": {
+      "sourceHash": "bb9dfdc0bd0c219519d7c9ac44f626a2916b387f382266057512f77e393e584c",
+      "value": "Los glóbulos rojos siguen esperando una respuesta."
+    },
+    "setup.guide.repeated": {
+      "sourceHash": "fa0c36199fb2ed8c865853aadadeb350d1d786fe25a3d8d8c2c8664f9dae95b1",
+      "value": "Las celdas amarillas utilizan el mismo código o nombre dos veces."
+    },
+    "setup.guide.sheet": {
+      "sourceHash": "54bf0ebbfb3e0e37f0176d95b0419f19c437e15cd2730ae68ab20e47dd553369",
+      "value": "Hoja"
+    },
+    "setup.guide.about": {
+      "sourceHash": "1ad944c4c5dd7731e2ad4bdbbfc3b0ddd2c83265365dfb48de8e6ea1ca45c3d2",
+      "value": "Para qué sirve"
+    },
+    "setup.guide.filled": {
+      "sourceHash": "31bc67ebc3ed8dfd796b136b4192c6e6db6a453421372765cbd4223926af706e",
+      "value": "Filas rellenadas"
+    },
+    "setup.fileName.all": {
+      "sourceHash": "5ea4594e0d1b90f21e430e7f015903acbbb7ef76653912cb7b1a80a8f107a784",
+      "value": "configuración del colegio"
+    },
+    "setup.fileName.list": {
+      "sourceHash": "5a79094856cb32e4482b7ce626618385e830a8c7f034a4553506ba718411b6bf",
+      "value": "{list}"
+    },
+    "setup.problems.empty": {
+      "sourceHash": "0ede865a7d6ad42e3b48bf7459bc76f7eb71f1c6bdbc31b82b68b92652adc49d",
+      "value": "No hay nada rellenado, o bien esta no es la plantilla de esta página."
+    },
+    "setup.problems.emptyList": {
+      "sourceHash": "6c195c58adcdf2b9af72c39347eeb477cc8138c1d5ec83f17a45b080ac30af5d",
+      "value": "No se han encontrado filas. Utiliza la plantilla o introduce sus encabezados en la primera fila."
+    },
+    "setup.problems.tooMany": {
+      "sourceHash": "b2a50db7aff966b3cb6c3c13e40635ab5bc1218dce20146fcc427474ce927088",
+      "value": "Una hoja puede tener como máximo {limit} filas, y la hoja de los alumnos, {learners}."
+    },
+    "setup.states.new": {
+      "sourceHash": "18fdd549b2ed367ac0c74cbec1214644728515b30edbcb78e7d322757a7c8359",
+      "value": "Nuevo"
+    },
+    "setup.states.changed": {
+      "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
+      "value": "Se actualizará"
+    },
+    "setup.states.same": {
+      "sourceHash": "c699aa00b26d36f6dae847bbc716720c946489fb5ed3307a88be0c1f0bc9ee1d",
+      "value": "Sin cambios"
+    },
+    "setup.states.blocked": {
+      "sourceHash": "e80b7711712681f0a54c19ed8a50ccc4fdfcdc4ba345f4de1fcca10b92056bff",
+      "value": "Hay que arreglarlo"
+    },
+    "setup.states.saved": {
+      "sourceHash": "b5c120b316c237a0deab3140267aebedba61947d3ae268d708a53d5be119e9fb",
+      "value": "Guardado"
+    },
+    "setup.states.failed": {
+      "sourceHash": "22b3467c1ba90e482b4b2050fd7961d0df4dac18c2d638f3f5dd4a987ca3e8ad",
+      "value": "No guardado"
+    },
+    "setup.issues.required": {
+      "sourceHash": "3f9c2cf73ee26f0ea9661a2d720629d199a870acffd3fe2ef101b01ed7fcf05d",
+      "value": "Falta {column}."
+    },
+    "setup.issues.invalid": {
+      "sourceHash": "9504c14ba632ca08d3197019295d32bdd676c0703d95453dd444584e49ac507e",
+      "value": "{column} no es válido."
+    },
+    "setup.issues.code": {
+      "sourceHash": "22882e929929e79f7f12c6a8d5b009aef440b2f280e20da5cdbabc96d2511691",
+      "value": "El código solo puede contener letras, números, puntos, guiones y guiones bajos, sin espacios."
+    },
+    "setup.issues.unknown": {
+      "sourceHash": "4f4ef1e294c7ffcd1cd5be1d82dc26802c05cdf436abe720ca9bb1285dcde164",
+      "value": "No se ha reconocido {column}. Elige una opción de la lista."
+    },
+    "setup.issues.repeated": {
+      "sourceHash": "146a574aa05acf1773476ef23cd86a47e5eaa6f5f897c068bf1a203534949543",
+      "value": "{column} se utiliza dos veces en esta hoja."
+    },
+    "setup.issues.order": {
+      "sourceHash": "0693c05a7007ed938e30a3208c9a40c585dab675d4f126f488d140b989a24721",
+      "value": "{column} está antes del inicio."
+    },
+    "setup.issues.outside_year": {
+      "sourceHash": "ed573cb12f638b0620c1cd3c6223b95fd8247ae75091953f2ad8c8a3fe6a8385",
+      "value": "Estas fechas no corresponden al curso académico."
+    },
+    "setup.issues.overlap": {
+      "sourceHash": "f4fc164ec2d0846d3897a7baafb88011e10b14a66a1657448e6c6f6cdfe21bc1",
+      "value": "Estas fechas coinciden con otro trimestre."
+    },
+    "setup.issues.closed": {
+      "sourceHash": "8ccad025939301af36d0f7a63b4e0b094d41c93e154ead44a729624a5f59f3cc",
+      "value": "Este año o trimestre ya ha finalizado y ya no se puede modificar."
+    },
+    "setup.issues.current": {
+      "sourceHash": "828b424251941d1d2d06cff5cecfeeff3d3448acaa08074c301fea9f11ed08ef",
+      "value": "Ya estamos en otro año. Modifícalo en la página del calendario, ya que así se cierra el año anterior."
+    },
+    "setup.issues.main_campus": {
+      "sourceHash": "949bc2f5967b9a7ba1152c0297eea7a73b0e6c14a02c4039f1f02d79a502632f",
+      "value": "Una escuela tiene exactamente un campus principal, y está en funcionamiento."
+    },
+    "setup.issues.depends": {
+      "sourceHash": "c732db729a5751b58be80956a423199984b91f493a0db282a7ccd2044de04669",
+      "value": "{column} hace referencia a una fila que hay que corregir primero."
+    },
+    "setup.issues.depends_row": {
+      "sourceHash": "b6bb4713e35f4a3ccdd5b9b78a85e7cb1f6ce7b1ead19c7af03b3c5da9f3bc64",
+      "value": "No se ha guardado algo a lo que hace referencia esta fila."
+    },
+    "setup.issues.year_change": {
+      "sourceHash": "b3c49c91e9f6acd1545e6b293778a673e346e634e4370765050d9362705e8fae",
+      "value": "Cualquier condición que no figure en la hoja de condiciones quedaría fuera de este plazo."
+    },
+    "setup.notes.other_role": {
+      "sourceHash": "42097d9b7aa4a5de0a15f55559b425a1de54a9c064b8e7bca4ac363b68f06813",
+      "value": "Ya forma parte de tu plantilla en otro puesto. Cámbialo en la sección «Personal»."
+    },
+    "setup.schoolFirst.title": {
+      "sourceHash": "8b6de474e96408726f0b859fde137e4521db9fe51b0550263b35b4af8fdef36b",
+      "value": "Lo primero es la ficha del colegio"
+    },
+    "setup.schoolFirst.description": {
+      "sourceHash": "1cdfa7008b1c94a2042fcbd041fdea2f568c3d79d744f90ca09613549e48f27c",
+      "value": "Rellena las respuestas obligatorias en la hoja del colegio y devuelve el expediente."
+    },
+    "setup.onlyProblems": {
+      "sourceHash": "5c55f26fb7e2dbf0d32ef1c5b85ca8bd4ad4297be0e0548f38d69ad1290c0eca",
+      "value": "Mostrar solo las filas que hay que corregir"
+    },
+    "setup.invite": {
+      "sourceHash": "1d3cc28e40a199e4170068b56b56210e0723baf26e6cae0e2e48cc60aff7ab0b",
+      "value": "Enviar invitaciones | Enviar 1 invitación por correo electrónico | Enviar {count} invitaciones por correo electrónico"
+    },
+    "setup.save": {
+      "sourceHash": "6c9d7dca34413c564c22539a7c52df2d95f2b9d7cdadcd66334bddbd0bf9bef8",
+      "value": "Guardar todo | Guardar 1 fila | Guardar {count} filas"
+    },
+    "setup.confirm.title": {
+      "sourceHash": "f1221f89c6ef93d889080bf1c53ddbc5111accd53f71ebd923cd2eef2ef5a02e",
+      "value": "¿Quieres guardar este archivo?"
+    },
+    "setup.confirm.description": {
+      "sourceHash": "8273900c3c47c3072c204df87c7ff3c21305a71c12e223d995a45b704015d011",
+      "value": "Se añaden nuevas entradas y se actualizan las modificadas. No se elimina nada."
+    },
+    "setup.confirm.invitations": {
+      "sourceHash": "7d79cb15ad6ba6fd3c988dd9e4c4bda8b2c70e7b000c2cd54af347d8f6b2b14e",
+      "value": "Correos electrónicos de invitación que hay que enviar"
+    },
+    "setup.confirm.leftOut": {
+      "sourceHash": "af19afe692b6a4bcf5eaa1201aee387ad19f091a0b853bff04d67ab5103f4018",
+      "value": "Se ha omitido, hay que corregirlo"
+    },
+    "setup.waiting": {
+      "sourceHash": "522328a054ccaf96b323b04050aef0b64523928cb61f0f8e380d43d421262554",
+      "value": "Las invitaciones se envían de pocas en pocas. Las siguientes llegan en menos de un minuto."
+    },
+    "setup.finished.title": {
+      "sourceHash": "ce8de699891ddac938e95c677a8b402214981f869f2e30a7b15d596d929b790c",
+      "value": "No se ha guardado nada | Se ha guardado 1 fila | Se han guardado {count} filas"
+    },
+    "setup.finished.all": {
+      "sourceHash": "e9700204989cc4d6b6e4ae315763c31299cdc01ae96cfcfa361630eb6c5b05e9",
+      "value": "Tu colegio tiene esta información actualizada."
+    },
+    "setup.finished.leftOut": {
+      "sourceHash": "bf67a34bc85e4d67b237c105e2311a127dcc2b449ce15e743065f2461e5b2574",
+      "value": "Aún hay algunas filas que hay que corregir. Corrígelas en el archivo y devuélvelo."
+    },
+    "setup.finished.learners": {
+      "sourceHash": "2e1cb242d72f21a6264b1d47f034fe9d61863d21f122fd5dc636b75999cf26f4",
+      "value": "No hay alumnos que añadir. | A continuación, comprueba el alumno de este archivo. | A continuación, comprueba los alumnos {count} de este archivo."
+    },
+    "setup.finished.continue": {
+      "sourceHash": "9de5c6ad709e9d9b4b61b5cb16e26ee259073c60d7c2231bdfa90d851206fc9d",
+      "value": "Continuar con los alumnos"
+    },
+    "setup.finished.open": {
+      "sourceHash": "c67d3265b3c1270a7cd7bb55c25e5fbb77ac336444251bf2c4460d1737aeffa9",
+      "value": "Véase {list}"
+    },
+    "learners.import.guide.title": {
+      "sourceHash": "9c870aa6e5e93270170d5a81277ad3e623afe8d4efd186d3e28f3d2b646d52e6",
+      "value": "Cómo funciona"
+    },
+    "learners.import.state.unchecked": {
+      "sourceHash": "881d23f6ba57497b40797690f315aa3fbc386dcd01d989609597ba82961c9c0e",
+      "value": "Aún no se ha comprobado"
+    },
+    "learners.import.checking": {
+      "sourceHash": "f0b6051d4b7d219b964f6f71f6c7428291fd415e3dda1f122a65cbd3581433ca",
+      "value": "Comprobar cada fila"
+    },
+    "auth.findSchool.title": {
+      "sourceHash": "7bd95415f694e0fd5870a6cecfffaaff96bad4ecb3c81de4335cce47231cab7f",
+      "value": "Encuentra tu centro educativo"
+    },
+    "auth.findSchool.description": {
+      "sourceHash": "cf088e89a90291e13de8fffb0a6bdfc8685e6feb16444cb1c8b38b7d5feb203d",
+      "value": "Cada colegio tiene su propia dirección. Introduce el nombre abreviado de tu colegio para iniciar sesión allí."
+    },
+    "auth.findSchool.label": {
+      "sourceHash": "f8f48ee8414b2be931b7ceeafe173a64ae47cb90fbba9a744ed2850276f23355",
+      "value": "Nombre abreviado del centro educativo"
+    },
+    "auth.findSchool.help": {
+      "sourceHash": "770ab729528af750ec8f0ec03a4374fae358f23a584bd1d37359a1c0b38e0af8",
+      "value": "La primera parte de la dirección de tu centro educativo. La encontrarás en el enlace que te ha enviado tu centro."
+    },
+    "auth.findSchool.submit": {
+      "sourceHash": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
+      "value": "Continuar"
+    },
+    "auth.findSchool.invalid": {
+      "sourceHash": "3e2b3cef01ddcd669f2cd3b7276df6b311198ae1b8e84a23a88bc325f25450eb",
+      "value": "Introduce el nombre abreviado utilizando únicamente letras, números y guiones, o pega la dirección de tu centro educativo."
     }
   }
 }

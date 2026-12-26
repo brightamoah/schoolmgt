@@ -130,6 +130,10 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
    - `safeParse` returns `{ success, data | error }`. Use it when the caller must branch on the
      outcome, build a custom error shape, or inspect issues without throwing.
    - Never use `safeParse` and then ignore `success`.
+6. **Schemas are compiled.** `contracts/src/index.ts` starts with `import "zod/compile"`; keep it first. It
+   speeds up Node and the browser. Workers cannot compile while handling a request, so a schema that
+   checks a long list is wrapped in `compiled()` (`common.ts`), as its last step. Refinements and transforms
+   may run twice on wrong input, so they must not have side effects.
 
 ## Nuxt UI and Vue
 
@@ -220,6 +224,9 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     colours use `UColorPicker`; charts use `UChart` (`line`, `area`, `bar`, `donut`) with theme
     colours (`primary`, `success`, `warning`, `error`, `info`) or the default `--ui-chart-*`
     series colours. Never native `<input>`, `<button>`, `<select>` or `<textarea>`.
+    **Dates on screen are day first, `26/12/2026`**, always through `formatDay`, `formatDayShort`,
+    `formatDate` or `formatDateTime` (`shared/utils/dates.ts`). Exported files keep `2026-12-26`, which
+    every spreadsheet reads the same way.
 18. **Load a page's data in as few requests as possible.** A page that shows several sections
     (the dashboard is the model) gets one portal endpoint that fans out to the services in
     parallel, server-side, and each service answers with one transaction. Widgets read the shared

@@ -12,6 +12,12 @@ export default defineHandler(async (event) => {
   const session = await getUserSession(event);
   if (!session.user) return;
 
+  // Nobody is signed in on the system's own address.
+  if (event.context.systemAddress) {
+    await clearUserSession(event);
+    return;
+  }
+
   const tenant = await resolveTenant(event);
   const expired = !session.expiresAt || Date.parse(session.expiresAt) <= Date.now();
 

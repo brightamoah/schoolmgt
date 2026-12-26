@@ -338,11 +338,14 @@ Worker names, bindings and rate limits. Replace the placeholders:
 | `apps/portal` | `kayanest.app` addresses (temporary), when the system has its own domain | That domain, in `pattern`, `zone_name` and `NUXT_PUBLIC_I18N_BASE_URL` |
 
 - **Schools are never listed in these files.** The route covers every subdomain, and each school's address is a
-  row in `tenant.domains` (6.2, 7.8). Links use the address the visitor is on; `NUXT_PUBLIC_I18N_BASE_URL` is
-  one fallback for the whole system.
+  row in `tenant.domains` (6.2, 7.8). Links use the address the visitor is on.
+- **`NUXT_PUBLIC_I18N_BASE_URL` is the system's own address.** It shows Athena without a school, and "Sign in"
+  there asks for the school's short name. Do not give this address to a school in `tenant.domains`: the school
+  would take it over.
+- `NUXT_PUBLIC_SCHOOL_HOST_SUFFIX` in the portal must equal `NITRO_SCHOOL_HOST_SUFFIX` in identity.
 - Hyperdrive ids are not secrets, so they can be committed. Passwords never go in these files.
-- **Current addresses:** staging is `athena-staging.kayanest.app` and production `athena-prod.kayanest.app`. Each
-  is one school's address. More schools put their name in front: `akoma-athena-staging.kayanest.app`. The
+- **Current addresses:** staging is `athena-staging.kayanest.app` and production `athena-prod.kayanest.app`.
+  These are the system's own; schools put their name in front: `akoma-athena-staging.kayanest.app`. The
   routes match only these, because the domain has other sites. Never use `*.kayanest.app`.
 - With the system's own domain, staging schools use addresses ending in `-staging`, such as `akoma-staging.athena.example`. They
   stay one level deep, so the free certificate covers them. Use that address in 6.2 for staging.
@@ -552,8 +555,8 @@ before using it here.
 | Secrets | `CLOUDFLARE_ACCOUNT_ID` | The ID from step 2 |
 | Secrets | `STAGING_MIGRATION_DATABASE_URL` | Staging: the **owner** role's **direct** URL (6.1) |
 | Secrets | `PRODUCTION_MIGRATION_DATABASE_URL` | Production: the same kind of URL |
-| Variables | `STAGING_SITE_URL` | `https://akoma-staging.athena.example` |
-| Variables | `PRODUCTION_SITE_URL` | `https://akoma.athena.example` |
+| Variables | `STAGING_SITE_URL` | The system's own address for staging, now `https://athena-staging.kayanest.app` |
+| Variables | `PRODUCTION_SITE_URL` | The system's own address, such as `https://athena.example` |
 
 The app's own secrets (6.6) stay in Cloudflare. Never copy them to GitHub.
 

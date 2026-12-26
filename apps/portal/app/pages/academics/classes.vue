@@ -84,9 +84,10 @@ watch(selectedYearId, (value) => {
 }, { immediate: true });
 
 const classes = computed<ClassGroup[]>(() => data.value?.data ?? []);
+/** The year is chosen in the browser, so the server waits too instead of saying there are no classes. */
 const loading = computed<boolean>(() =>
   (yearStatus.value === "pending" && !yearData.value)
-  || (Boolean(selectedYearId.value) && status.value !== "success" && status.value !== "error" && !data.value),
+  || (years.value.length > 0 && status.value !== "success" && status.value !== "error" && !data.value),
 );
 
 const selectedYear = computed<AcademicYear | undefined>(() =>
@@ -251,6 +252,8 @@ function onSaved(academicYearId: string) {
           icon="i-lucide-calendar-range"
           class="w-56"
         />
+
+        <SetupImportButton list="classes" />
 
         <UButton
           v-if="canManage && !yearClosed && classes.length > 0"

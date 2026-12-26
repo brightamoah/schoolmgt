@@ -12,7 +12,11 @@ export function toCsv(rows: readonly (readonly string[])[]): string {
 
 /** Saves text as a file. The mark at the start makes Excel read accents correctly. */
 export function downloadText(content: string, fileName: string, type: string): void {
-  const url = URL.createObjectURL(new Blob([`\uFEFF${content}`], { type }));
+  downloadFile(new Blob([`\uFEFF${content}`], { type }), fileName);
+}
+
+export function downloadFile(file: Blob, fileName: string): void {
+  const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
   link.download = fileName;

@@ -279,7 +279,7 @@ const remarkRows = computed(() => [
 <style>
 /* Print only the report card: the dashboard chrome, tabs and buttons stay on screen. */
 @media print {
-  body:has(.report-card) * {
+  body:has(.report-card):not(:has(.report-sheets)) * {
     visibility: hidden;
   }
 
@@ -291,6 +291,18 @@ const remarkRows = computed(() => [
   .report-card {
     position: absolute;
     inset: 0 auto auto 0;
+  }
+
+  /* A whole class: each learner starts on a new sheet. */
+  .report-sheets .report-card {
+    position: static;
+  }
+
+  .report-sheets .report-card:not(:last-child) {
+    break-after: page;
+  }
+
+  .report-card {
     width: 100%;
     box-shadow: none;
     border: 0;

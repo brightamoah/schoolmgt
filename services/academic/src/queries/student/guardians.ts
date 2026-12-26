@@ -63,6 +63,47 @@ export async function findGuardiansByPhone(db: DbClient, tenantId: string, phone
   });
 }
 
+/** Guardians whose main phone is one of these (E.164). */
+export async function listGuardiansByPhones(db: DbClient, tenantId: string, phones: string[]) {
+  if (phones.length === 0) return [];
+  return db.query.guardians.findMany({
+    where: {
+      tenantId,
+      phone: { in: phones },
+    },
+    columns: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      phone: true,
+    },
+    orderBy: { createdAt: "asc" },
+  });
+}
+
+export async function insertGuardians(db: DbClient, tenantId: string, values: GuardianValues[]) {
+  if (values.length === 0) return [];
+  return db
+    .insert(guardians)
+    .values(values.map(value => ({
+      tenantId,
+      ...guardianColumns(value),
+    })))
+    .returning({
+      id: guardians.id,
+      firstName: guardians.firstName,
+      lastName: guardians.lastName,
+      phone: guardians.phone,
+    });
+}
+
+export async function insertLinks(
+  db: DbClient,
+  values: (LinkFlags & { tenantId: string; learnerId: string; guardianId: string })[],
+) {
+  if (values.length > 0) await db.insert(learnerGuardians).values(values);
+}
+
 export async function insertGuardian(db: DbClient, tenantId: string, values: GuardianValues) {
   const [row] = await db
     .insert(guardians)
@@ -82,6 +123,35 @@ export async function updateGuardian(db: DbClient, tenantId: string, id: string,
     .where(and(eq(guardians.tenantId, tenantId), eq(guardians.id, id)))
     .returning({ id: guardians.id });
   return row ?? null;
+}
+
+/** Changes only these details of a guardian. */
+export async function changeGuardian(
+  db: DbClient,
+  tenantId: string,
+  id: string,
+  values: Partial<ReturnType<typeof guardianColumns>>,
+) {
+  await db.update(guardians).set(values).where(and(eq(guardians.tenantId, tenantId), eq(guardians.id, id)));
+}
+
+export async function changeRelationship(
+  db: DbClient,
+  tenantId: string,
+  learnerId: string,
+  guardianId: string,
+  relationship: GuardianRelationship,
+) {
+  await db
+    .update(learnerGuardians)
+    .set({ relationship })
+    .where(
+      and(
+        eq(learnerGuardians.tenantId, tenantId),
+        eq(learnerGuardians.learnerId, learnerId),
+        eq(learnerGuardians.guardianId, guardianId),
+      ),
+    );
 }
 
 /** Removes a guardian nobody links to any more and who has no portal account. */

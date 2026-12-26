@@ -1,4 +1,5 @@
 import type { SelectMenuItem } from "@nuxt/ui";
+import { catalogCodeSchema } from "@athena/contracts";
 
 export type BatchValue = string | number | null;
 
@@ -25,7 +26,7 @@ export interface BatchRow {
   values: Record<string, BatchValue>;
 }
 
-export type BatchProblem = "required" | "repeated" | "taken";
+export type BatchProblem = "required" | "invalid" | "repeated" | "taken";
 
 export function textOf(value: BatchValue | undefined): string {
   return String(value ?? "").trim();
@@ -34,6 +35,11 @@ export function textOf(value: BatchValue | undefined): string {
 /** A row nobody typed in; it is left out when saving. Prefilled choices do not count. */
 export function isBlankRow(row: BatchRow, fields: BatchField[]): boolean {
   return fields.every(field => field.type === "select" || textOf(row.values[field.key]) === "");
+}
+
+/** The nearest code that is allowed: `KG1 A` → `KG1-A`. */
+export function suggestCode(value: BatchValue | undefined): string {
+  return textOf(value).toUpperCase().replace(/[^A-Z0-9._-]+/g, "-").replace(/^[._-]+|-+$/g, "") || "KG1-A";
 }
 
 /** Problems by row key and field key. Codes are compared in capitals, as they are stored. */
@@ -53,7 +59,8 @@ export function batchProblems(
     }
     const code = textOf(row.values["code"]).toUpperCase();
     if (code) {
-      if (used.has(code)) found["code"] = "taken";
+      if (!catalogCodeSchema.safeParse(code).success) found["code"] = "invalid";
+      else if (used.has(code)) found["code"] = "taken";
       else if (seen.has(code)) found["code"] = "repeated";
       seen.add(code);
     }

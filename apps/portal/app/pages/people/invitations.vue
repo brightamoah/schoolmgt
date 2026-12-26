@@ -90,12 +90,16 @@ function actions(invitation: Invitation): DropdownMenuItem[][] {
         size="sm"
       />
 
-      <UButton
-        v-if="canManage"
-        :label="t('people.invitations.invite')"
-        icon="i-lucide-user-plus"
-        @click="inviteOpen = true"
-      />
+      <div class="flex flex-wrap gap-2">
+        <SetupImportButton list="staff" />
+
+        <UButton
+          v-if="canManage"
+          :label="t('people.invitations.invite')"
+          icon="i-lucide-user-plus"
+          @click="inviteOpen = true"
+        />
+      </div>
     </div>
 
     <div v-auto-animate>

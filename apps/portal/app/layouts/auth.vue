@@ -4,6 +4,7 @@ const localePath = useLocalePath();
 const route = useRoute();
 const { title, description } = useAppPageMeta();
 const { name: tenantName, host: tenantHost } = useTenant();
+const url = useRequestURL();
 const { legalLinks } = usePortalNavigation();
 
 const loginPath = computed<string>(() => localePath("/auth/login"));
@@ -51,7 +52,7 @@ const highlights = computed(() => [
             </ULink>
 
             <span class="text-ink-muted text-xs truncate">
-              {{ tenantHost || "akoma.athena.edu" }}
+              {{ tenantHost || url.host }}
             </span>
           </div>
 

@@ -63,6 +63,7 @@ export const academicErrors = {
     conflict("YEAR_STARTED", "Only a year that has not started can be deleted.", { name }),
   periodStarted: (name: string) =>
     conflict("PERIOD_STARTED", "Only a period that has not started can be deleted.", { name }),
+  nothingToCopy: () => conflict("NO_CLASSES_TO_COPY", "Every class of that year already exists in the new year."),
   yearClosed: () => conflict("YEAR_CLOSED", "This academic year is closed and can no longer be changed."),
   invalidStatusChange: () =>
     conflict(
@@ -157,6 +158,13 @@ export const studentErrors = {
     unprocessable("DIFFERENT_YEAR", "A learner can only move to a class of the same academic year."),
   statusUnchanged: () => conflict("STATUS_UNCHANGED", "The learner already has this status."),
   invalidDate: () => unprocessable("INVALID_DATE", "The date must not be before the admission or enrolment date."),
+  importRowsBlocked: () =>
+    conflict("IMPORT_ROWS_BLOCKED", "Some of these learners can no longer be added. Check the list again."),
+  yearNotFinished: (date: string) =>
+    conflict("YEAR_NOT_FINISHED", "Learners can move once the last day of the year has passed.", { date }),
+  notInClass: () =>
+    conflict("LEARNERS_NOT_IN_CLASS", "Some of these learners already left the class. Reload the list and try again."),
+  yearOrder: () => unprocessable("YEAR_ORDER", "Learners can only move to a later academic year."),
   houseInUse: () => conflict("HOUSE_IN_USE", "Learners still belong to this house. Deactivate it instead."),
   classInUse: () => conflict("CLASS_IN_USE", "Learners are enrolled in this class. Archive it instead."),
 };

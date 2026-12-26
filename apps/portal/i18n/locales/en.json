@@ -78,9 +78,12 @@
       "addMany": "Add {count}",
       "remove": "Remove row {number}",
       "required": "Required",
+      "invalid": "Try {code} (no spaces or symbols)",
       "repeated": "Used twice here",
       "taken": "Already used"
-    }
+    },
+    "yes": "Yes",
+    "no": "No"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -120,7 +123,8 @@
     "schedule": "Schedule",
     "organisation": "Organogram",
     "audit": "Audit log",
-    "schools": "All schools"
+    "schools": "All schools",
+    "setup": "Set up from Excel"
   },
   "home": {
     "hero": {
@@ -239,7 +243,7 @@
     "preview": {
       "liveStatus": "Live portal",
       "switcherLabel": "Preview by role",
-      "sampleInstitution": "Akoma Learning Centre",
+      "sampleInstitution": "Your school",
       "termLabel": "Term 1",
       "roles": {
         "staff": "Staff",
@@ -501,6 +505,14 @@
       "useRecovery": "Use a recovery code",
       "back": "Back to sign in",
       "error": "That code could not be checked. Please try again."
+    },
+    "findSchool": {
+      "title": "Find your school",
+      "description": "Every school has its own address. Enter your school's short name to sign in there.",
+      "label": "School short name",
+      "help": "The first part of your school's address. It is in the link your school sent you.",
+      "submit": "Continue",
+      "invalid": "Enter the short name with letters, numbers and hyphens only, or paste your school's address."
     }
   },
   "account": {
@@ -1008,6 +1020,7 @@
     "backHome": "Back to home"
   },
   "apiErrors": {
+    "CATALOG_CODE_INVALID": "A code can only have letters, digits, dots, dashes and underscores. Use a dash instead of a space, like KG1-A.",
     "INVALID_CREDENTIALS": "Invalid email or password.",
     "EMAIL_NOT_VERIFIED": "Verify your email address before signing in. You can request a new link.",
     "ACCOUNT_UNAVAILABLE": "This account is not active. Contact your institution administrator.",
@@ -1176,7 +1189,12 @@
     "SCHOOL_CLOSED": "This school is not open, so nobody can join it.",
     "SCHOOL_HAS_ADMIN": "This school already has an administrator, who can invite others.",
     "CODES_TAKEN": "Already used: {codes}. Change these codes and save again.",
-    "MAIL_SERVER_NOT_SET": "Save your own mail server before choosing sender addresses."
+    "MAIL_SERVER_NOT_SET": "Save your own mail server before choosing sender addresses.",
+    "IMPORT_ROWS_BLOCKED": "Some of these learners can no longer be added. The list was checked again.",
+    "YEAR_NOT_FINISHED": "Learners can move once {date} has passed.",
+    "LEARNERS_NOT_IN_CLASS": "Some of these learners already left the class. Reload the page and try again.",
+    "YEAR_ORDER": "Learners can only move to a later academic year.",
+    "NO_CLASSES_TO_COPY": "Every class of that year already exists in the new year."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -2447,6 +2465,188 @@
       "change": "Change photo",
       "remove": "Remove",
       "unreadable": "This picture could not be read. Try another one."
+    },
+    "tabs": {
+      "all": "All learners",
+      "import": "Import",
+      "yearMove": "Next year"
+    },
+    "export": {
+      "action": "Export this list",
+      "fileName": "learners",
+      "limitTitle": "Not everyone fits in one file",
+      "limitDescription": "The file has the first {limit} of {total} learners. Use the filters to export the rest."
+    },
+    "import": {
+      "title": "Import learners",
+      "description": "Add or update many learners and their guardians from a spreadsheet.",
+      "action": "Import from a spreadsheet",
+      "intro": "Add your whole school from one spreadsheet, or change many learners at once. You see every row before anything is saved.",
+      "loadError": "Your classes and houses could not be loaded.",
+      "drop": "Drop your spreadsheet here, or click to choose it",
+      "dropHelp": "Excel (.xlsx) or CSV, up to 2,000 learners and 5 MB",
+      "or": "or",
+      "paste": "Paste rows from Excel or Google Sheets",
+      "pastePlaceholder": "Copy the rows with their headings, then paste them here",
+      "readPasted": "Read the pasted rows",
+      "pastedName": "Pasted rows",
+      "template": "Download the template",
+      "templateName": "learner-template",
+      "classColumn": "Class",
+      "guardianColumn": "Guardian {number} {field}",
+      "guide": {
+        "title": "How it works",
+        "columns": "Coloured headings are required. Choose classes, houses and other set answers from the lists in the cells.",
+        "classes": "Your own spreadsheet works too, with its headings in the first row. Name classes and houses the way they are named here.",
+        "numbers": "A learner with an admission number that is already here is updated. Empty cells change nothing, and the number itself never changes.",
+        "guardians": "Give brothers and sisters the same guardian name and phone number, and they share one contact."
+      },
+      "problems": {
+        "empty": "No learners were found. The first row must hold the headings, with one learner in each row below.",
+        "tooMany": "This file has {count} learners. Import at most {limit} at a time.",
+        "tooLarge": "This file is larger than 5 MB. Remove pictures and extra sheets, or save it as CSV.",
+        "unreadable": "This file could not be read. Save it as .xlsx or .csv and try again."
+      },
+      "another": "Choose another file",
+      "year": "Place learners in {classes} of",
+      "admissionDate": "Admission date",
+      "admissionDateHelp": "For rows that have none.",
+      "dateOrder": {
+        "label": "How dates are written",
+        "day": "Day first, like 25/03/2015",
+        "month": "Month first, like 03/25/2015"
+      },
+      "unmatched": {
+        "title": "Columns we did not recognise",
+        "description": "Choose what they hold, or leave them out."
+      },
+      "ignoreColumn": "Leave out",
+      "missing": "These columns are missing: {columns}. Match them above or add them to your file.",
+      "stats": {
+        "ready": "New learners",
+        "update": "Will be updated",
+        "existing": "No changes",
+        "blocked": "Need fixing"
+      },
+      "columns": {
+        "row": "Row",
+        "result": "Result"
+      },
+      "view": {
+        "label": "Rows to show",
+        "all": "All rows",
+        "ready": "New learners",
+        "update": "Will be updated",
+        "existing": "No changes",
+        "blocked": "Need fixing",
+        "empty": "No rows here."
+      },
+      "state": {
+        "ready": "New learner",
+        "update": "Will be updated",
+        "existing": "Already here, nothing to change",
+        "added": "Added",
+        "updated": "Updated",
+        "unchecked": "Not checked yet"
+      },
+      "issues": {
+        "required": "{column} is missing.",
+        "invalid": "{column} is not valid.",
+        "unknown": "{column} was not recognised.",
+        "birth_date": "The date of birth must be before the admission date.",
+        "guardian_unnamed": "Guardian {number} has no name. Add one, or clear their other details.",
+        "admission_number_taken": "A different learner already has this admission number.",
+        "admission_number_repeated": "This admission number is used twice in the file.",
+        "class_unavailable": "This class can no longer take learners.",
+        "class_full": "The class is full.",
+        "house_unavailable": "This house is no longer available.",
+        "possible_duplicate": "Someone with this name and date of birth already exists, here or higher up in the file."
+      },
+      "allowDuplicates": "Add possible duplicates too",
+      "overrideCapacity": "Go over the class size when a class is full",
+      "save": "Save learners | Save 1 learner | Save {count} learners",
+      "confirm": {
+        "title": "Save learners? | Save 1 learner? | Save {count} learners?",
+        "description": "Rows that need fixing are left out. You can download them afterwards, correct them and import them again.",
+        "updates": "Details in the file replace the ones stored for learners who are already here. Empty cells change nothing. Rows that need fixing are left out."
+      },
+      "saving": "Saved {done} of {total}",
+      "savingHelp": "Keep this page open until it is finished.",
+      "checkError": "The rows could not be checked.",
+      "downloadBlocked": "Download rows to fix",
+      "leftOutName": "learners-to-fix",
+      "finished": {
+        "title": "{added} added, {updated} updated",
+        "nothing": "Nothing to change",
+        "all": "Everyone in the file is now in your records.",
+        "leftOut": "Nothing was left out. | 1 row still needs fixing. | {count} rows still need fixing.",
+        "open": "See learners"
+      },
+      "sheetDescription": "One learner per row. Coloured headings are required.",
+      "guardians": "Guardians",
+      "help": {
+        "admissionNumber": "Leave it empty for a new learner to have one made. It identifies a learner who is already here and never changes.",
+        "guardian": "Needed once you fill in anything about this guardian."
+      },
+      "checking": "Checking every row"
+    },
+    "yearMove": {
+      "title": "Move to the next year",
+      "description": "Promote, repeat or graduate learners at the end of an academic year.",
+      "loadError": "The classes could not be loaded.",
+      "from": "From",
+      "to": "To",
+      "goesTo": "Moves to",
+      "learners": "Learners",
+      "different": "Decided one by one",
+      "graduating": "Classes that graduate",
+      "undecided": "Classes without a choice yet",
+      "choices": {
+        "none": "Choose an option",
+        "class": "Like the class: {choice}",
+        "later": "Decide later",
+        "graduated": "Graduate and leave",
+        "repeated": "Repeat in {name}",
+        "promoted": "Move to {name}"
+      },
+      "choiceFor": "Where {name} goes",
+      "review": "Choose one by one",
+      "exceptions": "None chosen | 1 decided differently | {count} decided differently",
+      "exceptionsHelp": "Everyone goes with the class unless you choose something else for them.",
+      "done": "Done",
+      "move": "Move",
+      "moveAll": "Move classes | Move 1 class | Move {count} classes",
+      "toMove": "Nobody to move | 1 learner to move | {count} learners to move",
+      "moved": {
+        "promoted": "{count} promoted",
+        "repeated": "{count} repeating",
+        "graduated": "{count} graduated"
+      },
+      "finished": "{class} moved",
+      "progress": "Moved {done} of {total} classes",
+      "confirm": {
+        "one": "Move {name}?",
+        "all": "Move classes? | Move 1 class? | Move {count} classes?",
+        "description": "Learners join their new classes in {year}. Their marks, attendance and fees of the old year stay on their records."
+      },
+      "wait": {
+        "title": "Learners can move after {date}",
+        "description": "That is the last day of the year's last term. Until then they stay on their registers and mark sheets. You can already prepare your choices here."
+      },
+      "noYear": {
+        "title": "Plan the next year first",
+        "description": "Learners can move once a later academic year exists in the calendar.",
+        "action": "Open the calendar"
+      },
+      "nobody": {
+        "title": "Nobody was placed in {year}",
+        "description": "Choose another year, or place learners in classes first."
+      },
+      "noClasses": {
+        "title": "{year} has no classes yet",
+        "description": "Copy this year's classes with their names, sizes and rooms. Teachers and learners are not copied.",
+        "action": "Copy the classes of {year}"
+      }
     }
   },
   "attendance": {
@@ -2929,6 +3129,21 @@
         "add": "Add component",
         "empty": "No components yet. Pick a preset or add one.",
         "total": "Total {total}%"
+      }
+    },
+    "printAll": {
+      "title": "Report cards",
+      "action": "Print report cards",
+      "heading": "Report cards of {name}, {term}",
+      "count": "No report cards | 1 report card, on its own sheet | {count} report cards, each on its own sheet",
+      "draft": "These results are not published yet, so they can still change.",
+      "empty": {
+        "title": "No report cards yet",
+        "description": "They appear once marks are entered for this class and term."
+      },
+      "hidden": {
+        "title": "Results not published yet",
+        "description": "The report cards can be printed once the results of this class are published."
       }
     }
   },
@@ -3780,7 +3995,11 @@
       "schedule_timetable_publish_post": "Published or hid a timetable",
       "platform_schools_post": "Created this school",
       "platform_schools_invite_post": "Invited the school's administrator",
-      "admin_mail_settings_senders_put": "Changed the sender addresses"
+      "admin_mail_settings_senders_put": "Changed the sender addresses",
+      "academics_classes_copy_post": "Copied classes to another year",
+      "learners_export_get": "Exported learners",
+      "learners_import_post": "Imported learners",
+      "learners_year_move_post": "Moved a class to the next year"
     },
     "exportLimitTitle": "The export is incomplete"
   },
@@ -4325,6 +4544,18 @@
       "learners_houses_post_many": {
         "title": "{count} houses added",
         "description": "They are ready for learners."
+      },
+      "learners_year_move_post": {
+        "title": "Class moved",
+        "description": "{name}: decisions saved for {count} learners."
+      },
+      "academics_classes_copy_post_one": {
+        "title": "Class copied",
+        "description": "{name} now exists in the new year."
+      },
+      "academics_classes_copy_post_many": {
+        "title": "{count} classes copied",
+        "description": "Add their teachers when you are ready."
       }
     },
     "failed": {
@@ -4614,6 +4845,175 @@
         "replaces": "Sending again replaces the earlier link. Correct the email here if it was wrong.",
         "send": "Send invitation"
       }
+    }
+  },
+  "spreadsheet": {
+    "dateHint": "dd/mm/yyyy",
+    "checks": {
+      "invalid": "Check this cell",
+      "list": "Choose one of the answers in the list.",
+      "date": "Write a date as day/month/year, such as 26/12/2026.",
+      "number": "Write a number from {min} to {max}.",
+      "code": "Use up to 24 letters, digits, dots, dashes or underscores, without spaces.",
+      "long": "Use at most {max} characters."
+    }
+  },
+  "setup": {
+    "title": "Set up from Excel",
+    "description": "Fill in one Excel file and add your whole school at once.",
+    "action": "Import from Excel",
+    "checklist": "Do it all from Excel",
+    "intro": "Add your school, calendar, levels, subjects, classes, staff and learners from one Excel file. You see every row before anything is saved.",
+    "introList": "Add or change many entries at once: {list}. You see every row before anything is saved.",
+    "loadError": "Your school's records could not be loaded.",
+    "download": {
+      "title": "1. Fill in the template",
+      "description": "One file with a sheet for each of these. What your school already has is filled in.",
+      "action": "Download the template"
+    },
+    "upload": {
+      "title": "2. Bring it back",
+      "help": "The filled-in template (.xlsx), up to 5 MB"
+    },
+    "tips": {
+      "download": "Coloured headings are required. Missing answers turn red and repeated codes turn yellow while you type.",
+      "dropdowns": "Sheets know each other: a level you add on the Levels sheet is at once in the list on the Classes sheet.",
+      "existing": "Entries are recognised by their code. Change a row to update it. Empty cells change nothing, and leaving a row out deletes nothing.",
+      "own": "Your own spreadsheet works too, if its first row has the headings of the template.",
+      "check": "You can bring the same file back as often as you like. Only what is new or different is saved."
+    },
+    "sheets": {
+      "school": {
+        "name": "School",
+        "about": "Your school's name, type, calendar and contact details."
+      },
+      "campuses": {
+        "name": "Campuses",
+        "about": "The places your school teaches. The first one of a new school is its main campus."
+      },
+      "years": {
+        "name": "Academic years",
+        "about": "The dates of each school year, from the first day to the last."
+      },
+      "terms": {
+        "name": "Terms",
+        "about": "The terms or semesters of each year, with a vacation between them."
+      },
+      "levels": {
+        "name": "Levels",
+        "about": "From first to last, such as KG 1, Basic 1 and JHS 1."
+      },
+      "programmes": {
+        "name": "Programmes",
+        "about": "Courses of study such as General Science. Most basic schools leave this empty."
+      },
+      "subjects": {
+        "name": "Subjects",
+        "about": "What your school teaches."
+      },
+      "houses": {
+        "name": "Houses",
+        "about": "Sports or boarding houses, if your school has them."
+      },
+      "classes": {
+        "name": "Classes",
+        "about": "The groups learners belong to in one academic year."
+      },
+      "staff": {
+        "name": "Staff to invite",
+        "about": "People who get an invitation by email. Leave out anyone who already has an account."
+      }
+    },
+    "columns": {
+      "current": "Current year"
+    },
+    "help": {
+      "code": "Short and without spaces. It identifies the entry, so a new code adds a new entry.",
+      "currency": "Three letters, such as GHS",
+      "timezone": "e.g. Africa/Accra",
+      "website": "e.g. https://school.edu.gh",
+      "current": "Say Yes for the year that is running now. Later years are made current on the Calendar page."
+    },
+    "languages": {
+      "en": "English",
+      "fr": "French",
+      "es": "Spanish"
+    },
+    "guide": {
+      "name": "Start here",
+      "title": "Set up {school}",
+      "newSchool": "your school",
+      "steps": {
+        "order": "Fill in the sheets from left to right. Skip what your school does not use.",
+        "lists": "Choose from the list in a cell where there is one. It shows what you typed on the earlier sheets.",
+        "existing": "Rows that are already here can be changed. Their code identifies them, and leaving a row out deletes nothing.",
+        "upload": "Save the file and bring it back to the page you downloaded it from. Nothing is saved before you have checked it."
+      },
+      "required": "Required",
+      "optional": "Optional",
+      "missing": "Red cells still need an answer.",
+      "repeated": "Yellow cells use the same code or name twice.",
+      "sheet": "Sheet",
+      "about": "What it is for",
+      "filled": "Rows filled in"
+    },
+    "fileName": {
+      "all": "school-setup",
+      "list": "{list}"
+    },
+    "problems": {
+      "empty": "Nothing is filled in, or this is not the template of this page.",
+      "emptyList": "No rows were found. Use the template, or put its headings in the first row.",
+      "tooMany": "A sheet can have at most {limit} rows, and the learners sheet {learners}."
+    },
+    "states": {
+      "new": "New",
+      "changed": "Will be updated",
+      "same": "No changes",
+      "blocked": "Need fixing",
+      "saved": "Saved",
+      "failed": "Not saved"
+    },
+    "issues": {
+      "required": "{column} is missing.",
+      "invalid": "{column} is not valid.",
+      "code": "The code may only have letters, digits, dots, dashes and underscores, without spaces.",
+      "unknown": "{column} was not recognised. Choose one from the list.",
+      "repeated": "{column} is used twice on this sheet.",
+      "order": "{column} is before the start.",
+      "outside_year": "These dates are outside the academic year.",
+      "overlap": "These dates overlap another term.",
+      "closed": "This year or term is closed and can no longer change.",
+      "current": "Another year is current. Change that on the Calendar page, because it closes the other year.",
+      "main_campus": "A school has exactly one main campus, and it is active.",
+      "depends": "{column} refers to a row that needs fixing first.",
+      "depends_row": "Something this row refers to was not saved.",
+      "year_change": "A term that is not on the Terms sheet would fall outside these dates."
+    },
+    "notes": {
+      "other_role": "Already on your staff with another role. Change it under People."
+    },
+    "schoolFirst": {
+      "title": "The School sheet comes first",
+      "description": "Fill in the required answers on the School sheet and bring the file back."
+    },
+    "onlyProblems": "Only show rows that need fixing",
+    "invite": "Send invitations | Send 1 invitation by email | Send {count} invitations by email",
+    "save": "Save everything | Save 1 row | Save {count} rows",
+    "confirm": {
+      "title": "Save this file?",
+      "description": "New entries are added and changed ones are updated. Nothing is deleted.",
+      "invitations": "Invitation emails to send",
+      "leftOut": "Left out, need fixing"
+    },
+    "waiting": "Invitations go out a few at a time. The next ones follow within a minute.",
+    "finished": {
+      "title": "Nothing saved | 1 row saved | {count} rows saved",
+      "all": "Your school is up to date with this file.",
+      "leftOut": "Some rows still need fixing. Correct them in the file and bring it back.",
+      "learners": "No learners to add. | Next, check the learner in this file. | Next, check the {count} learners in this file.",
+      "continue": "Continue with learners",
+      "open": "See {list}"
     }
   }
 }

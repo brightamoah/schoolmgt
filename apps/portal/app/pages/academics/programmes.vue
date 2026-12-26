@@ -112,13 +112,16 @@ function actions(programme: Programme): DropdownMenuItem[][] {
       variant="naked"
       orientation="horizontal"
     >
-      <UButton
-        v-if="canManage && programmes.length > 0"
-        :label="t('academics.programmes.add')"
-        icon="i-lucide-plus"
-        class="w-fit lg:ms-auto"
-        @click="openForm(null)"
-      />
+      <div class="flex flex-wrap gap-2 lg:ms-auto">
+        <SetupImportButton list="programmes" />
+
+        <UButton
+          v-if="canManage && programmes.length > 0"
+          :label="t('academics.programmes.add')"
+          icon="i-lucide-plus"
+          @click="openForm(null)"
+        />
+      </div>
     </UPageCard>
 
     <div v-auto-animate>

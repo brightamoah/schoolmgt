@@ -258,6 +258,22 @@ export const createClassGroupRequestSchema = z.object({
   ),
 });
 export const createClassGroupWithTenantRequestSchema = createClassGroupRequestSchema.extend(tenantScopeSchema.shape);
+/** Creates the classes of one year again in another, without their teachers or learners. */
+export const copyClassesRequestSchema = z
+  .object({
+    institution_id: uuidV7Schema,
+    from_year_id: uuidV7Schema,
+    to_year_id: uuidV7Schema,
+  })
+  .refine(value => value.from_year_id !== value.to_year_id, {
+    message: "Choose two different years.",
+    path: ["to_year_id"],
+  });
+export const copyClassesWithTenantRequestSchema = z.object({
+  ...institutionScopeSchema.shape,
+  from_year_id: uuidV7Schema,
+  to_year_id: uuidV7Schema,
+});
 export const updateClassGroupWithTenantRequestSchema = z.object({
   ...tenantScopeSchema.shape,
   ...classFields,

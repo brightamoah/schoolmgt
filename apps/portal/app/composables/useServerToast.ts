@@ -26,23 +26,29 @@ export function useServerToast() {
     if (result.success) show(result.data.toast);
   }
 
-  /** Shows the toast in a failed answer, or says that the server could not be reached. */
-  function showError(error: unknown) {
+  /** The toast in a failed answer, or one that says the server could not be reached. */
+  function describeError(error: unknown): ServerToast {
     const answer = (error as { data?: { data?: unknown } } | null)?.data;
     const result = withServerToastSchema.safeParse(answer?.data);
-    if (result.success) {
-      show(result.data.toast);
-      return;
-    }
+    if (result.success) return result.data.toast;
     const reason = answer
       ? "server"
       : "offline";
-    show({
+    return {
       kind: "failed",
       title: t(`toasts.failed.${reason}.title`),
       description: t(`toasts.failed.${reason}.description`),
-    });
+    };
   }
 
-  return { show, showResult, showError };
+  function showError(error: unknown) {
+    show(describeError(error));
+  }
+
+  return {
+    show,
+    showResult,
+    showError,
+    describeError,
+  };
 }

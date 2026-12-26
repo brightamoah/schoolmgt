@@ -78,9 +78,12 @@
       "addMany": "Ajouter {count}",
       "remove": "Supprimer la ligne {number}",
       "required": "Obligatoire",
+      "invalid": "Essayez {code} (sans espaces ni caractères spéciaux)",
       "repeated": "Utilisé deux fois ici",
       "taken": "Déjà utilisé"
-    }
+    },
+    "yes": "Oui",
+    "no": "Non"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -120,7 +123,8 @@
     "schedule": "Calendrier",
     "organisation": "Organigramme",
     "audit": "Journal d'audit",
-    "schools": "Toutes les écoles"
+    "schools": "Toutes les écoles",
+    "setup": "Configuration à partir d'Excel"
   },
   "home": {
     "hero": {
@@ -239,7 +243,7 @@
     "preview": {
       "liveStatus": "Portail en direct",
       "switcherLabel": "Aperçu par rôle",
-      "sampleInstitution": "Centre d'apprentissage Akoma",
+      "sampleInstitution": "Ton école",
       "termLabel": "1er trimestre",
       "roles": {
         "staff": "Personnel",
@@ -501,6 +505,14 @@
       "useRecovery": "Utiliser un code de récupération",
       "back": "Retour à la page de connexion",
       "error": "Ce code n'a pas pu être vérifié. Veuillez réessayer."
+    },
+    "findSchool": {
+      "title": "Trouvez votre établissement scolaire",
+      "description": "Chaque établissement dispose de sa propre adresse. Saisissez le nom abrégé de votre établissement pour vous y connecter.",
+      "label": "Nom abrégé de l'établissement",
+      "help": "La première partie de l'adresse de votre établissement. Elle figure dans le lien que votre établissement vous a envoyé.",
+      "submit": "Continuer",
+      "invalid": "Saisissez le nom abrégé en utilisant uniquement des lettres, des chiffres et des tirets, ou collez l'adresse de votre établissement."
     }
   },
   "account": {
@@ -1008,6 +1020,7 @@
     "backHome": "Retour à la page d'accueil"
   },
   "apiErrors": {
+    "CATALOG_CODE_INVALID": "Un code ne peut contenir que des lettres, des chiffres, des points, des tirets et des traits de soulignement. Utilisez un tiret à la place d'un espace, par exemple KG1-A.",
     "INVALID_CREDENTIALS": "Adresse e-mail ou mot de passe incorrect(e).",
     "EMAIL_NOT_VERIFIED": "Vérifiez votre adresse e-mail avant de vous connecter. Vous pouvez demander un nouveau lien.",
     "ACCOUNT_UNAVAILABLE": "Ce compte n'est pas actif. Veuillez contacter l'administrateur de votre établissement.",
@@ -1176,7 +1189,12 @@
     "SCHOOL_CLOSED": "Cette école n'est pas ouverte, donc personne ne peut s'y inscrire.",
     "SCHOOL_HAS_ADMIN": "Cette école dispose déjà d'un administrateur, qui peut inviter d'autres personnes.",
     "CODES_TAKEN": "Déjà utilisé : {codes}. Modifiez ces codes et enregistrez à nouveau.",
-    "MAIL_SERVER_NOT_SET": "Configurez d'abord votre propre serveur de messagerie avant de choisir les adresses d'expéditeur."
+    "MAIL_SERVER_NOT_SET": "Configurez d'abord votre propre serveur de messagerie avant de choisir les adresses d'expéditeur.",
+    "IMPORT_ROWS_BLOCKED": "Certains de ces apprenants ne peuvent plus être ajoutés. La liste a été vérifiée une nouvelle fois.",
+    "YEAR_NOT_FINISHED": "Les apprenants peuvent passer à l'étape suivante une fois que {date} est validé.",
+    "LEARNERS_NOT_IN_CLASS": "Certains de ces apprenants ont déjà quitté la classe. Actualisez la page et réessayez.",
+    "YEAR_ORDER": "Les élèves ne peuvent passer qu'à l'année scolaire suivante.",
+    "NO_CLASSES_TO_COPY": "Toutes les classes de cette année-là existent déjà dans la nouvelle année."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -2447,6 +2465,188 @@
       "change": "Changer de photo",
       "remove": "Supprimer",
       "unreadable": "Cette image n'a pas pu être lue. Essayez-en une autre."
+    },
+    "tabs": {
+      "all": "Tous les apprenants",
+      "import": "Importer",
+      "yearMove": "L'année prochaine"
+    },
+    "export": {
+      "action": "Exporter cette liste",
+      "fileName": "apprenants",
+      "limitTitle": "Tout le monde ne tient pas dans un seul fichier",
+      "limitDescription": "Le fichier contient les premiers apprenants {limit}, sur un total de {total}. Utilisez les filtres pour exporter les autres."
+    },
+    "import": {
+      "title": "Importer des apprenants",
+      "description": "Ajoutez ou modifiez les données de nombreux élèves et de leurs tuteurs à partir d'un tableur.",
+      "action": "Importer depuis une feuille de calcul",
+      "intro": "Ajoutez tous les élèves de votre établissement à partir d'une seule feuille de calcul, ou modifiez les informations de plusieurs élèves à la fois. Vous pouvez consulter chaque ligne avant d'enregistrer quoi que ce soit.",
+      "loadError": "Vos classes et vos maisons n'ont pas pu être chargées.",
+      "drop": "Déposez votre feuille de calcul ici, ou cliquez pour la sélectionner",
+      "dropHelp": "Excel (.xlsx) ou CSV, jusqu'à 2 000 apprenants et 5 Mo",
+      "or": "ou",
+      "paste": "Coller des lignes depuis Excel ou Google Sheets",
+      "pastePlaceholder": "Copiez les lignes avec leurs en-têtes, puis collez-les ici",
+      "readPasted": "Lire les lignes collées",
+      "pastedName": "Lignes collées",
+      "template": "Télécharger le modèle",
+      "templateName": "modèle-apprenant",
+      "classColumn": "Classe",
+      "guardianColumn": "Guardian {number} {field}",
+      "guide": {
+        "title": "Comment ça marche ?",
+        "columns": "Les titres en couleur sont obligatoires. Choisissez les classes, les maisons et les autres réponses prédéfinies dans les listes figurant dans les cellules.",
+        "classes": "Vous pouvez également utiliser votre propre feuille de calcul, en veillant à ce que les en-têtes figurent dans la première ligne. Nommez les classes et les maisons comme elles sont indiquées ici.",
+        "numbers": "Les informations relatives à un élève dont le numéro d'inscription figure déjà dans la liste sont mises à jour. Les cellules vides n'ont aucune incidence, et le numéro lui-même ne change jamais.",
+        "guardians": "Si vous attribuez le même nom et le même numéro de téléphone de tuteur à des frères et sœurs, ceux-ci partageront un seul contact."
+      },
+      "problems": {
+        "empty": "Aucun apprenant n'a été trouvé. La première ligne doit contenir les en-têtes, avec un apprenant par ligne dans les lignes suivantes.",
+        "tooMany": "Ce fichier contient {count} apprenants. Importez au maximum {limit} à la fois.",
+        "tooLarge": "Ce fichier dépasse 5 Mo. Supprimez les images et les feuilles superflues, ou enregistrez-le au format CSV.",
+        "unreadable": "Ce fichier n'a pas pu être lu. Enregistrez-le au format .xlsx ou .csv, puis réessayez."
+      },
+      "another": "Choisissez un autre fichier",
+      "year": "Placer les apprenants dans {classes} de",
+      "admissionDate": "Date d'admission",
+      "admissionDateHelp": "Pour les lignes qui n'en contiennent aucune.",
+      "dateOrder": {
+        "label": "Comment s'écrivent les dates",
+        "day": "Premier jour, le 25/03/2015 par exemple",
+        "month": "Jour du mois, par exemple le 25/03/2015"
+      },
+      "unmatched": {
+        "title": "Colonnes que nous n'avons pas reconnues",
+        "description": "Choisissez ce qu'ils contiennent, ou ne les mettez pas."
+      },
+      "ignoreColumn": "Ne pas inclure",
+      "missing": "Il manque les colonnes suivantes : {columns}. Faites correspondre ces colonnes ci-dessus ou ajoutez-les à votre fichier.",
+      "stats": {
+        "ready": "Nouveaux apprenants",
+        "update": "Sera mis à jour",
+        "existing": "Aucune modification",
+        "blocked": "À réparer"
+      },
+      "columns": {
+        "row": "Ligne",
+        "result": "Résultat"
+      },
+      "view": {
+        "label": "Nombre de lignes à afficher",
+        "all": "Toutes les lignes",
+        "ready": "Nouveaux apprenants",
+        "update": "Sera mis à jour",
+        "existing": "Aucune modification",
+        "blocked": "À réparer",
+        "empty": "Il n'y a pas de lignes ici."
+      },
+      "state": {
+        "ready": "Nouvel apprenant",
+        "update": "Sera mis à jour",
+        "existing": "On y est déjà, rien à changer",
+        "added": "Ajouté",
+        "updated": "Mise à jour",
+        "unchecked": "Pas encore vérifié"
+      },
+      "issues": {
+        "required": "{column} est manquant.",
+        "invalid": "{column} n'est pas valide.",
+        "unknown": "{column} n'a pas été reconnu.",
+        "birth_date": "La date de naissance doit être antérieure à la date d'admission.",
+        "guardian_unnamed": "Le Gardien {number} n'a pas de nom. Donnez-lui-en un ou effacez ses autres informations.",
+        "admission_number_taken": "Un autre étudiant possède déjà ce numéro d'inscription.",
+        "admission_number_repeated": "Ce numéro d'admission est utilisé deux fois dans le fichier.",
+        "class_unavailable": "Ce cours n'accepte plus de nouveaux participants.",
+        "class_full": "Le cours est complet.",
+        "house_unavailable": "Cette maison n'est plus disponible.",
+        "possible_duplicate": "Une personne portant ce nom et cette date de naissance existe déjà, ici ou plus haut dans le fichier."
+      },
+      "allowDuplicates": "Ajoutez également les doublons éventuels",
+      "overrideCapacity": "Vérifier le nombre d'élèves lorsque la classe est complète",
+      "save": "Enregistrer les apprenants | Enregistrer 1 apprenant | Enregistrer {count} apprenants",
+      "confirm": {
+        "title": "Enregistrer les apprenants ? | Enregistrer 1 apprenant ? | Enregistrer {count} apprenants ?",
+        "description": "Les lignes qui doivent être corrigées sont ignorées. Vous pouvez les télécharger par la suite, les corriger, puis les importer à nouveau.",
+        "updates": "Les informations contenues dans le fichier remplacent celles enregistrées pour les apprenants déjà inscrits. Les cellules vides n'entraînent aucun changement. Les lignes nécessitant une correction sont ignorées."
+      },
+      "saving": "{done} enregistré à partir de {total}",
+      "savingHelp": "Laissez cette page ouverte jusqu'à ce que ce soit terminé.",
+      "checkError": "Il n'a pas été possible de vérifier ces lignes.",
+      "downloadBlocked": "Télécharger les lignes à corriger",
+      "leftOutName": "apprenants-à-réparer",
+      "finished": {
+        "title": "Ajout de {added}, mise à jour de {updated}",
+        "nothing": "Rien à changer",
+        "all": "Toutes les personnes figurant dans ce fichier font désormais partie de vos dossiers.",
+        "leftOut": "Rien n'a été oublié. | Il reste 1 ligne à corriger. | Il reste {count} lignes à corriger.",
+        "open": "Voir les apprenants"
+      },
+      "sheetDescription": "Un apprenant par ligne. Les en-têtes doivent être en couleur.",
+      "guardians": "Les Gardiens",
+      "help": {
+        "admissionNumber": "Laissez ce champ vide pour qu'un nouvel élève puisse en créer un. Il identifie un élève déjà inscrit et ne change jamais.",
+        "guardian": "À remplir dès que vous aurez saisi des informations concernant ce tuteur."
+      },
+      "checking": "Vérification de chaque ligne"
+    },
+    "yearMove": {
+      "title": "Passer à l'année suivante",
+      "description": "Promouvoir, faire redoubler ou faire passer dans la classe supérieure les élèves à la fin de l'année scolaire.",
+      "loadError": "Les classes n'ont pas pu être chargées.",
+      "from": "De",
+      "to": "À",
+      "goesTo": "Se déplace vers",
+      "learners": "Apprenants",
+      "different": "Décidées une par une",
+      "graduating": "Promotions qui obtiennent leur diplôme",
+      "undecided": "Cours pour lesquels aucun choix n'a encore été proposé",
+      "choices": {
+        "none": "Choisissez une option",
+        "class": "Comme la classe : {choice}",
+        "later": "Je déciderai plus tard",
+        "graduated": "Obtenir son diplôme et partir",
+        "repeated": "Répéter dans {name}",
+        "promoted": "Aller à {name}"
+      },
+      "choiceFor": "Où va {name}",
+      "review": "Choisissez-les un par un",
+      "exceptions": "Aucun sélectionné | 1 a choisi autrement | {count} a choisi autrement",
+      "exceptionsHelp": "Tout le monde suit le cours, sauf si vous choisissez autre chose pour eux.",
+      "done": "C'est fait",
+      "move": "Déplacer",
+      "moveAll": "Déplacer des classes | Déplacer 1 classe | Déplacer les classes {count}",
+      "toMove": "Personne à déplacer | 1 apprenant à déplacer | {count} apprenants à déplacer",
+      "moved": {
+        "promoted": "{count}, promu",
+        "repeated": "{count} en boucle",
+        "graduated": "{count} a obtenu son diplôme"
+      },
+      "finished": "{class} a été déplacé",
+      "progress": "Déplacement de {done}, de la classe {total}",
+      "confirm": {
+        "one": "Déplacer {name} ?",
+        "all": "Déplacer des classes ? | Déplacer 1 classe ? | Déplacer les classes {count} ?",
+        "description": "Les élèves intègrent leurs nouvelles classes à {year}. Leurs notes, leur assiduité et leurs frais de scolarité de l'année précédente restent inscrits dans leur dossier."
+      },
+      "wait": {
+        "title": "Les apprenants peuvent se déplacer après {date}",
+        "description": "C'est le dernier jour du dernier trimestre de l'année. D'ici là, ils restent inscrits sur leurs registres et leurs bulletins scolaires. Vous pouvez d'ores et déjà préparer vos choix ici."
+      },
+      "noYear": {
+        "title": "Commencez par planifier l'année prochaine",
+        "description": "Les apprenants peuvent changer d'année scolaire dès lors qu'une année scolaire ultérieure figure dans le calendrier.",
+        "action": "Ouvrir le calendrier"
+      },
+      "nobody": {
+        "title": "Personne n'a été affecté à {year}",
+        "description": "Choisissez une autre année, ou répartissez d'abord les élèves dans les classes."
+      },
+      "noClasses": {
+        "title": "{year} ne comporte encore aucune classe",
+        "description": "Copiez les classes de cette année avec leurs noms, leurs effectifs et leurs salles. Les enseignants et les élèves ne sont pas copiés.",
+        "action": "Copier les classes de {year}"
+      }
     }
   },
   "attendance": {
@@ -2929,6 +3129,21 @@
         "add": "Ajouter un composant",
         "empty": "Il n'y a pas encore de composants. Choisissez un préréglage ou ajoutez-en un.",
         "total": "Total {total} %"
+      }
+    },
+    "printAll": {
+      "title": "Bulletins scolaires",
+      "action": "Imprimer les bulletins scolaires",
+      "heading": "Bulletins scolaires de {name}, {term}",
+      "count": "Pas de bulletins scolaires | 1 bulletin scolaire, sur une feuille séparée | {count} bulletins scolaires, chacun sur une feuille séparée",
+      "draft": "Ces résultats n'ont pas encore été publiés ; ils sont donc susceptibles d'évoluer.",
+      "empty": {
+        "title": "Pas encore de bulletins scolaires",
+        "description": "Elles apparaissent dès que les notes ont été saisies pour ce cours et ce semestre."
+      },
+      "hidden": {
+        "title": "Résultats non encore publiés",
+        "description": "Les bulletins scolaires pourront être imprimés dès que les résultats de ce cours auront été publiés."
       }
     }
   },
@@ -3780,7 +3995,11 @@
       "schedule_timetable_publish_post": "Publier ou masquer un horaire",
       "platform_schools_post": "A fondé cette école",
       "platform_schools_invite_post": "A invité le directeur de l'établissement",
-      "admin_mail_settings_senders_put": "Modification des adresses d'expéditeur"
+      "admin_mail_settings_senders_put": "Modification des adresses d'expéditeur",
+      "academics_classes_copy_post": "J'ai copié les classes dans une autre année scolaire",
+      "learners_export_get": "Apprenants exportés",
+      "learners_import_post": "Apprenants étrangers",
+      "learners_year_move_post": "J'ai reporté un cours à l'année suivante"
     },
     "exportLimitTitle": "L'exportation est incomplète"
   },
@@ -4325,6 +4544,18 @@
       "learners_houses_post_many": {
         "title": "{count} logements ajoutés",
         "description": "Ils sont prêts à accueillir les apprenants."
+      },
+      "learners_year_move_post": {
+        "title": "Changement de salle de cours",
+        "description": "{name} : décisions enregistrées pour les apprenants {count}."
+      },
+      "academics_classes_copy_post_one": {
+        "title": "Classe copiée",
+        "description": "{name} existe désormais dans la nouvelle année."
+      },
+      "academics_classes_copy_post_many": {
+        "title": "Classes {count} copiées",
+        "description": "Ajoutez leurs professeurs lorsque vous serez prêt."
       }
     },
     "failed": {
@@ -4614,6 +4845,175 @@
         "replaces": "L'envoi de ce message remplace le lien précédent. Veuillez corriger l'adresse e-mail ici si elle était erronée.",
         "send": "Envoyer une invitation"
       }
+    }
+  },
+  "spreadsheet": {
+    "dateHint": "jj/mm/aaaa",
+    "checks": {
+      "invalid": "Cochez cette case",
+      "list": "Choisissez l'une des réponses proposées dans la liste.",
+      "date": "Écrivez la date au format jour/mois/année, par exemple 26/12/2026.",
+      "number": "Écrivez un nombre compris entre {min} et {max}.",
+      "code": "Utilisez jusqu'à 24 lettres, chiffres, points, tirets ou traits de soulignement, sans espaces.",
+      "long": "Utilisez au maximum {max} caractères."
+    }
+  },
+  "setup": {
+    "title": "Configuration à partir d'Excel",
+    "description": "Remplissez un seul fichier Excel et ajoutez l'ensemble de votre établissement en une seule fois.",
+    "action": "Importer depuis Excel",
+    "checklist": "Tout faire depuis Excel",
+    "intro": "Ajoutez votre établissement, votre calendrier, vos niveaux, vos matières, vos classes, votre personnel et vos élèves à partir d'un seul fichier Excel. Vous pouvez visualiser chaque ligne avant d'enregistrer quoi que ce soit.",
+    "introList": "Ajouter ou modifier plusieurs entrées à la fois : {list}. Vous pouvez visualiser chaque ligne avant que les modifications ne soient enregistrées.",
+    "loadError": "Les données de votre établissement n'ont pas pu être chargées.",
+    "download": {
+      "title": "1. Remplissez le modèle",
+      "description": "Un dossier contenant une fiche pour chacun d'entre eux. Les informations dont dispose déjà votre établissement sont déjà renseignées.",
+      "action": "Télécharger le modèle"
+    },
+    "upload": {
+      "title": "2. Ramène-le",
+      "help": "Le modèle rempli (.xlsx), d'une taille maximale de 5 Mo"
+    },
+    "tips": {
+      "download": "Les titres en couleur sont obligatoires. Les réponses manquantes s'affichent en rouge et les codes en double s'affichent en jaune au fur et à mesure que vous tapez.",
+      "dropdowns": "Les feuilles sont liées entre elles : un niveau que vous ajoutez dans la feuille « Niveaux » apparaît immédiatement dans la liste de la feuille « Classes ».",
+      "existing": "Les entrées sont identifiées par leur code. Modifiez une ligne pour la mettre à jour. Les cellules vides n'entraînent aucun changement, et le fait de ne pas remplir une ligne ne supprime rien.",
+      "own": "Votre propre feuille de calcul fonctionne également, à condition que sa première ligne comporte les en-têtes du modèle.",
+      "check": "Vous pouvez réimporter ce même fichier autant de fois que vous le souhaitez. Seules les modifications ou les nouveautés sont enregistrées."
+    },
+    "sheets": {
+      "school": {
+        "name": "École",
+        "about": "Nom, type, calendrier scolaire et coordonnées de votre établissement."
+      },
+      "campuses": {
+        "name": "Campus",
+        "about": "Les lieux où se déroulent les cours dans votre établissement. Le premier d'un nouvel établissement est son campus principal."
+      },
+      "years": {
+        "name": "Années universitaires",
+        "about": "Les dates de chaque année scolaire, du premier au dernier jour."
+      },
+      "terms": {
+        "name": "Conditions générales",
+        "about": "Les trimestres ou semestres de chaque année, séparés par des vacances."
+      },
+      "levels": {
+        "name": "Niveaux",
+        "about": "Du début à la fin, par exemple KG 1, Basic 1 et JHS 1."
+      },
+      "programmes": {
+        "name": "Programmes",
+        "about": "Filières telles que « Sciences générales ». La plupart des établissements d'enseignement primaire laissent ce champ vide."
+      },
+      "subjects": {
+        "name": "Matières",
+        "about": "Ce que l'on enseigne dans votre école."
+      },
+      "houses": {
+        "name": "Maisons",
+        "about": "Les internats ou les foyers d'accueil, si votre établissement en dispose."
+      },
+      "classes": {
+        "name": "Cours",
+        "about": "Les groupes auxquels appartiennent les apprenants au cours d'une année scolaire."
+      },
+      "staff": {
+        "name": "Personnel à inviter",
+        "about": "Les personnes qui reçoivent une invitation par e-mail. N'incluez pas celles qui possèdent déjà un compte."
+      }
+    },
+    "columns": {
+      "current": "Année en cours"
+    },
+    "help": {
+      "code": "Court et sans espaces. Il identifie l'entrée ; ainsi, un nouveau code crée une nouvelle entrée.",
+      "currency": "Trois lettres, comme GHS",
+      "timezone": "par exemple : Afrique/Accra",
+      "website": "par exemple : https://school.edu.gh",
+      "current": "Cochez « Oui » pour l'année en cours. Les années suivantes sont mises à jour sur la page « Calendrier »."
+    },
+    "languages": {
+      "en": "Anglais",
+      "fr": "Français",
+      "es": "Espagnol"
+    },
+    "guide": {
+      "name": "Commencez par ici",
+      "title": "Configurer {school}",
+      "newSchool": "ton école",
+      "steps": {
+        "order": "Remplissez les fiches de gauche à droite. Ne remplissez pas les rubriques que votre établissement n'utilise pas.",
+        "lists": "Sélectionnez un élément dans la liste figurant dans une cellule, le cas échéant. Elle affiche ce que vous avez saisi dans les feuilles précédentes.",
+        "existing": "Les lignes déjà présentes peuvent être modifiées. Elles sont identifiées par leur code, et le fait de ne pas inclure une ligne n'entraîne aucune suppression.",
+        "upload": "Enregistrez le fichier, puis revenez sur la page d'où vous l'avez téléchargé. Rien n'est enregistré tant que vous ne l'avez pas vérifié."
+      },
+      "required": "Obligatoire",
+      "optional": "Facultatif",
+      "missing": "Les globules rouges attendent toujours une réponse.",
+      "repeated": "Les cellules en jaune utilisent deux fois le même code ou le même nom.",
+      "sheet": "Feuille",
+      "about": "À quoi ça sert ?",
+      "filled": "Lignes remplies"
+    },
+    "fileName": {
+      "all": "organisation scolaire",
+      "list": "{list}"
+    },
+    "problems": {
+      "empty": "Rien n'est renseigné, ou bien ce n'est pas le modèle de cette page.",
+      "emptyList": "Aucune ligne n'a été trouvée. Utilisez le modèle ou insérez ses en-têtes dans la première ligne.",
+      "tooMany": "Une feuille peut comporter au maximum {limit} lignes, et la feuille des apprenants {learners}."
+    },
+    "states": {
+      "new": "Nouveau",
+      "changed": "Sera mis à jour",
+      "same": "Aucune modification",
+      "blocked": "À réparer",
+      "saved": "Enregistré",
+      "failed": "Non enregistré"
+    },
+    "issues": {
+      "required": "{column} est manquant.",
+      "invalid": "{column} n'est pas valide.",
+      "code": "Le code ne doit contenir que des lettres, des chiffres, des points, des tirets et des traits de soulignement, sans espaces.",
+      "unknown": "{column} n'a pas été reconnu. Choisissez-en un dans la liste.",
+      "repeated": "{column} est utilisé deux fois dans cette feuille.",
+      "order": "{column}, c'est avant le début.",
+      "outside_year": "Ces dates ne font pas partie de l'année scolaire.",
+      "overlap": "Ces dates chevauchent un autre trimestre.",
+      "closed": "Cette année ou ce trimestre est clôturé(e) et ne peut plus être modifié(e).",
+      "current": "Une nouvelle année a commencé. Modifiez cette information sur la page « Calendrier », car cela marque la fin de l'année précédente.",
+      "main_campus": "Une école ne possède qu'un seul campus principal, et celui-ci est en activité.",
+      "depends": "{column} désigne une ligne qui doit être corrigée en premier.",
+      "depends_row": "Un élément auquel cette ligne fait référence n'a pas été enregistré.",
+      "year_change": "Une clause qui ne figure pas dans la liste des conditions ne serait pas couverte par ces dates."
+    },
+    "notes": {
+      "other_role": "Cette personne fait déjà partie de votre équipe, mais occupe un autre poste. Modifiez cette information dans la rubrique « Personnel »."
+    },
+    "schoolFirst": {
+      "title": "La fiche scolaire passe en premier",
+      "description": "Remplissez les réponses demandées sur la fiche de l'école et rapportez le dossier."
+    },
+    "onlyProblems": "Afficher uniquement les lignes à corriger",
+    "invite": "Envoyer des invitations | Envoyer 1 invitation par e-mail | Envoyer {count} invitations par e-mail",
+    "save": "Tout enregistrer | Enregistrer 1 ligne | Enregistrer {count} lignes",
+    "confirm": {
+      "title": "Enregistrer ce fichier ?",
+      "description": "Les nouvelles entrées sont ajoutées et celles qui ont été modifiées sont mises à jour. Aucune entrée n'est supprimée.",
+      "invitations": "E-mails d'invitation à envoyer",
+      "leftOut": "Omis, à corriger"
+    },
+    "waiting": "Les invitations sont envoyées par petites séries. Les suivantes arrivent dans la minute qui suit.",
+    "finished": {
+      "title": "Aucune ligne enregistrée | 1 ligne enregistrée | {count} lignes enregistrées",
+      "all": "Votre établissement est à jour en ce qui concerne ce dossier.",
+      "leftOut": "Certaines lignes doivent encore être corrigées. Corrigez-les dans le fichier et renvoyez-le-nous.",
+      "learners": "Aucun apprenant à ajouter. | Ensuite, vérifiez l'apprenant figurant dans ce fichier. | Ensuite, vérifiez les apprenants {count} figurant dans ce fichier.",
+      "continue": "Continuer avec les apprenants",
+      "open": "Voir {list}"
     }
   }
 }

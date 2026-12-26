@@ -1,5 +1,6 @@
 import type {
   ClassOutcome,
+  ClassReportCards,
   ClassResults,
   ComponentScore,
   ReportCard,
@@ -23,7 +24,9 @@ import {
   findLatestLearnerEnrolment,
   findNextPeriod,
   findReportLearner,
+  findTermClasses,
   findTermEnrolment,
+  listReportLearners,
   listYearPeriods,
 } from "../queries/assessment/reports";
 import {
@@ -31,12 +34,13 @@ import {
   findPublication,
   findReportRemarks,
   listPublishedPeriods,
+  listReportRemarks,
   listSubjectResults,
   reopenPublication,
   savePublication,
   upsertReportRemarks,
 } from "../queries/assessment/results";
-import { listClassLearnersInRange, listLearnerMarks } from "../queries/attendance/registers";
+import { listClassLearnersInRange, listLearnerMarks, listMarkStatuses } from "../queries/attendance/registers";
 
 import { lockClass } from "../queries/student/enrolments";
 import { assertCanRead, canWrite, loadClass, loadClassPeriod, teachesClass } from "./assessment";
@@ -412,6 +416,68 @@ function emptyRemarks(): ReportCard["remarks"] {
   };
 }
 
+function toReportLearner(learner: NonNullable<Awaited<ReturnType<typeof findReportLearner>>>): ReportCard["learner"] {
+  return {
+    id: learner.id,
+    admission_number: learner.admissionNumber,
+    first_name: learner.firstName,
+    middle_name: learner.middleName,
+    last_name: learner.lastName,
+    preferred_name: learner.preferredName,
+    sex: learner.sex,
+  };
+}
+
+function toReportRemarks(row: Awaited<ReturnType<typeof findReportRemarks>>): ReportCard["remarks"] {
+  return row
+    ? {
+        conduct: row.conduct,
+        interest: row.interest,
+        class_teacher_remark: row.classTeacherRemark,
+        head_teacher_remark: row.headTeacherRemark,
+        updated_at: row.updatedAt.toISOString(),
+      }
+    : emptyRemarks();
+}
+
+function toReportAttendance(statuses: Parameters<typeof summariseMarks>[0]): ReportCard["attendance"] {
+  const { attended, counted, rate } = summariseMarks(statuses);
+  return counted === 0
+    ? null
+    : { attended, counted, rate };
+}
+
+/** The part of a report card that comes from the class's results; blank when they may not be seen. */
+function resultsPart(computed: ClassComputation, learnerId: string, visible: boolean) {
+  const card = visible
+    ? assembleReportCard(computed.outcome, learnerId)
+    : null;
+  const courses = new Map(computed.courses.map(course => [course.id, course]));
+  return {
+    status: visible
+      ? computed.status
+      : "not_published" as const,
+    published_at: computed.publishedAt?.toISOString() ?? null,
+    show_positions: visible && computed.showPositions,
+    scheme: visible
+      ? computed.scheme
+      : null,
+    components: visible
+      ? computed.components
+      : [],
+    subjects: (card?.subjects ?? []).map(subject => ({
+      ...subject,
+      name: courses.get(subject.course_id)?.name ?? "",
+      code: courses.get(subject.course_id)?.code ?? "",
+    })),
+    total: card?.total ?? null,
+    average: card?.average ?? null,
+    position: card?.position ?? null,
+    class_size: card?.class_size ?? 0,
+    passed: card?.passed ?? 0,
+  };
+}
+
 export async function loadReportCard(
   db: DbClient,
   tenantId: string,
@@ -422,17 +488,8 @@ export async function loadReportCard(
   const learner = await findReportLearner(db, tenantId, learnerId);
   if (!learner || learner.institutionId !== query.institution_id) throw studentErrors.learnerNotFound();
 
-  const learnerView = {
-    id: learner.id,
-    admission_number: learner.admissionNumber,
-    first_name: learner.firstName,
-    middle_name: learner.middleName,
-    last_name: learner.lastName,
-    preferred_name: learner.preferredName,
-    sex: learner.sex,
-  };
   const empty: ReportCard = {
-    learner: learnerView,
+    learner: toReportLearner(learner),
     class: null,
     year: null,
     period: null,
@@ -495,14 +552,7 @@ export async function loadReportCard(
       : listLearnerMarks(db, tenantId, learnerId, period.startsOn, attendanceTo),
   ]);
   const publishedIds = new Set(published.map(item => item.academicPeriodId));
-  const attendance = summariseMarks(attendanceMarks.map(mark => mark.status));
-  const canSeeDraft = actor.canManage && !query.published_only;
-  const visible = computed.status === "published" || canSeeDraft;
-  const card = visible
-    ? assembleReportCard(computed.outcome, learnerId)
-    : null;
-  const courses = new Map(computed.courses.map(course => [course.id, course]));
-  const writer = canWrite(classGroup, actor);
+  const visible = computed.status === "published" || (actor.canManage && !query.published_only);
 
   return {
     ...base,
@@ -512,41 +562,71 @@ export async function loadReportCard(
       name: item.name,
       published: publishedIds.has(item.id),
     })),
-    status: visible
-      ? computed.status
-      : "not_published",
-    published_at: computed.publishedAt?.toISOString() ?? null,
-    show_positions: visible && computed.showPositions,
-    scheme: visible
-      ? computed.scheme
-      : null,
-    components: visible
-      ? computed.components
-      : [],
-    subjects: (card?.subjects ?? []).map(subject => ({
-      ...subject,
-      name: courses.get(subject.course_id)?.name ?? "",
-      code: courses.get(subject.course_id)?.code ?? "",
-    })),
-    total: card?.total ?? null,
-    average: card?.average ?? null,
-    position: card?.position ?? null,
-    class_size: card?.class_size ?? 0,
-    passed: card?.passed ?? 0,
-    attendance: attendance.counted === 0
-      ? null
-      : { attended: attendance.attended, counted: attendance.counted, rate: attendance.rate },
-    remarks: remarks
-      ? {
-          conduct: remarks.conduct,
-          interest: remarks.interest,
-          class_teacher_remark: remarks.classTeacherRemark,
-          head_teacher_remark: remarks.headTeacherRemark,
-          updated_at: remarks.updatedAt.toISOString(),
-        }
-      : emptyRemarks(),
-    can_edit_remarks: writer && !query.published_only,
+    ...resultsPart(computed, learnerId, visible),
+    attendance: toReportAttendance(attendanceMarks.map(mark => mark.status)),
+    remarks: toReportRemarks(remarks),
+    can_edit_remarks: canWrite(classGroup, actor) && !query.published_only,
     can_edit_head_remark: actor.canManage && !query.published_only,
+  };
+}
+
+/** Every report card of a class for one term, by surname, with the work shared between them. */
+export async function loadClassReportCards(
+  db: DbClient,
+  tenantId: string,
+  key: ClassKey & { today: string },
+  actor: AssessmentActorContext,
+): Promise<ClassReportCards> {
+  const classGroup = await loadClass(db, tenantId, key.institutionId, key.classGroupId);
+  assertCanRead(classGroup, actor);
+  const period = await loadClassPeriod(db, tenantId, classGroup, key.academicPeriodId);
+  const computed = await computeClass(db, tenantId, classGroup, period);
+  const visible = computed.status === "published" || actor.canManage;
+  const summary = {
+    class_name: classGroup.name,
+    period_name: period.name,
+    year_name: period.academicYear.name,
+    status: computed.status,
+    visible,
+  };
+  if (!visible) return { ...summary, cards: [] };
+
+  const graded = computed.outcome.learners
+    .filter(learner => learner.subjects.length > 0)
+    .map(learner => learner.learner_id);
+  // Someone who changed class during the term gets one report card, from the class they ended in.
+  const termClasses = await findTermClasses(db, tenantId, graded, period);
+  const ids = graded.filter(id => (termClasses.get(id) ?? classGroup.id) === classGroup.id);
+
+  const attendanceTo = key.today < period.endsOn
+    ? key.today
+    : period.endsOn;
+  const [learners, remarks, marks, nextPeriod] = await Promise.all([
+    listReportLearners(db, tenantId, ids),
+    listReportRemarks(db, tenantId, ids, period.id),
+    attendanceTo < period.startsOn
+      ? Promise.resolve([])
+      : listMarkStatuses(db, tenantId, ids, period.startsOn, attendanceTo),
+    findNextPeriod(db, tenantId, key.institutionId, period.endsOn),
+  ]);
+  const remarksByLearner = new Map(remarks.map(row => [row.learnerId, row]));
+  const marksByLearner = Map.groupBy(marks, mark => mark.learnerId);
+
+  return {
+    ...summary,
+    cards: learners.map(learner => ({
+      learner: toReportLearner(learner),
+      class: { id: classGroup.id, name: classGroup.name, level_name: classGroup.level?.name ?? null },
+      year: { id: period.academicYear.id, name: period.academicYear.name },
+      period: { id: period.id, name: period.name },
+      periods: [],
+      ...resultsPart(computed, learner.id, true),
+      attendance: toReportAttendance((marksByLearner.get(learner.id) ?? []).map(mark => mark.status)),
+      remarks: toReportRemarks(remarksByLearner.get(learner.id) ?? null),
+      next_term_begins: nextPeriod?.startsOn ?? null,
+      can_edit_remarks: false,
+      can_edit_head_remark: false,
+    })),
   };
 }
 

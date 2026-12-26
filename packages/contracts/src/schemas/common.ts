@@ -1,5 +1,14 @@
 import { z } from "zod";
 
+/**
+ * Compiles a schema now instead of on first use. Workers only allow that while they start, so use it
+ * for the few schemas that check long lists; each one adds a little to the start of every service.
+ * It must be the last step: `.extend()` or `.refine()` on the result is not compiled.
+ */
+export function compiled<T extends z.ZodType>(schema: T): T {
+  return z.compile(schema);
+}
+
 export const uuidV7Schema = z.uuid({ version: "v7" });
 export const idSchema = uuidV7Schema;
 
@@ -72,12 +81,15 @@ export function optionalTextSchema(max: number) {
     .transform(value => (value || null));
 }
 
+/** Also how the portal recognises this problem, to explain it in the reader's language. */
+export const CATALOG_CODE_RULE = "Use 1–24 letters, digits, dots, dashes or underscores.";
+
 /** Short, human-typed code such as `AKM-PRI`, `G4-GOLD` or `MATH101`. Stored upper-case. */
 export const catalogCodeSchema = z
   .string()
   .trim()
   .toUpperCase()
-  .pipe(z.string().regex(/^[A-Z0-9][A-Z0-9._-]{0,23}$/, "Use 1–24 letters, digits, dots, dashes or underscores."));
+  .pipe(z.string().regex(/^[A-Z0-9][A-Z0-9._-]{0,23}$/, CATALOG_CODE_RULE));
 
 export function paginatedSchema<T extends z.ZodType>(item: T) {
   return z.object({

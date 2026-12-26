@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { apiEnvelopeSchema, institutionScopeSchema, isoDateSchema, optionalTextSchema, uuidV7Schema } from "../common";
+import { apiEnvelopeSchema, compiled, institutionScopeSchema, isoDateSchema, optionalTextSchema, uuidV7Schema } from "../common";
 import { learnerSexSchema } from "../student/learners";
 import { assessmentActorSchema } from "./assessments";
 import { componentKindSchema, gradeBandSchema, resultStatusSchema } from "./grading";
@@ -212,6 +212,24 @@ export const reportCardSchema = z.object({
 export type ReportCard = z.infer<typeof reportCardSchema>;
 
 export const reportCardResponseSchema = apiEnvelopeSchema(reportCardSchema);
+
+/** Every report card of one class and term, ready to print. */
+export const classReportCardsWithTenantQuerySchema = classResultsWithTenantQuerySchema.extend({
+  today: isoDateSchema,
+});
+
+export const classReportCardsSchema = z.object({
+  class_name: z.string(),
+  period_name: z.string(),
+  year_name: z.string(),
+  status: resultStatusSchema,
+  /** False when these results are not published and the actor may not see drafts; `cards` is then empty. */
+  visible: z.boolean(),
+  cards: z.array(reportCardSchema),
+});
+export type ClassReportCards = z.infer<typeof classReportCardsSchema>;
+
+export const classReportCardsResponseSchema = compiled(apiEnvelopeSchema(classReportCardsSchema));
 
 /** Limits that keep a report card on one printed page. */
 export const REPORT_REMARK_LIMITS = {

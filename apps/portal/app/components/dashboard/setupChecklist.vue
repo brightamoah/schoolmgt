@@ -8,6 +8,7 @@ interface SetupStep {
 const { t } = useI18n();
 const localePath = useLocalePath();
 const terms = useAcademicTerms();
+const { can } = usePermissions();
 const { institutions, loading: institutionsLoading } = useCurrentInstitution();
 
 const { data: dashboard, loading: dashboardLoading } = useDashboard();
@@ -39,6 +40,17 @@ const complete = computed<boolean>(() => !loading.value && doneCount.value === s
       <h3 class="text-base font-semibold tracking-tight text-highlighted">
         {{ t("admin.dashboard.setup.title") }}
       </h3>
+
+      <UButton
+        v-if="can('settings.manage') || can('academics.manage')"
+        :label="t('setup.checklist')"
+        icon="i-lucide-file-spreadsheet"
+        color="neutral"
+        variant="outline"
+        size="sm"
+        :to="localePath('/setup')"
+        class="sm:ms-auto"
+      />
 
       <div class="flex w-40 flex-col gap-1.5">
         <span class="text-xs font-medium text-muted tabular-nums">

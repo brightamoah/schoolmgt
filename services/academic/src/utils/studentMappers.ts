@@ -6,6 +6,7 @@ import type {
   GuardianMatch,
   House,
   Learner,
+  LearnerExportItem,
   LearnerGuardian,
   LearnerListItem,
   RosterEntry,
@@ -194,6 +195,72 @@ export function toLearnerListItem(row: LearnerListRowLike, preferYearId?: string
           relationship: primary.relationship,
         }
       : null,
+  };
+}
+
+export type LearnerExportRow = Pick<
+  LearnerRow,
+  | "admissionNumber"
+  | "firstName"
+  | "middleName"
+  | "lastName"
+  | "preferredName"
+  | "dateOfBirth"
+  | "sex"
+  | "status"
+  | "admissionDate"
+  | "residency"
+  | "nationality"
+  | "nationalId"
+  | "religion"
+  | "homeLanguage"
+  | "previousSchool"
+  | "examIndexNumber"
+> & {
+  house: { name: string } | null;
+  enrolments: { academicYearId: string; academicYear: { status: string }; classGroup: { name: string } }[];
+  guardianLinks: (Pick<LearnerGuardianRow, "relationship"> & {
+    guardian: Pick<
+      GuardianRow,
+      "title" | "firstName" | "lastName" | "phone" | "altPhone" | "email" | "occupation" | "address"
+    >;
+  })[];
+};
+
+export function toLearnerExportItem(row: LearnerExportRow, preferYearId?: string): LearnerExportItem {
+  const enrolment = row.enrolments.find(item => item.academicYearId === preferYearId)
+    ?? row.enrolments.find(item => item.academicYear.status === "active")
+    ?? row.enrolments[0];
+  return {
+    admission_number: row.admissionNumber,
+    first_name: row.firstName,
+    middle_name: row.middleName,
+    last_name: row.lastName,
+    preferred_name: row.preferredName,
+    date_of_birth: row.dateOfBirth,
+    sex: row.sex,
+    status: row.status,
+    admission_date: row.admissionDate,
+    class_name: enrolment?.classGroup.name ?? null,
+    residency: row.residency,
+    house_name: row.house?.name ?? null,
+    nationality: row.nationality,
+    national_id: row.nationalId,
+    religion: row.religion,
+    home_language: row.homeLanguage,
+    previous_school: row.previousSchool,
+    exam_index_number: row.examIndexNumber,
+    guardians: row.guardianLinks.map(({ relationship, guardian }) => ({
+      relationship,
+      title: guardian.title,
+      first_name: guardian.firstName,
+      last_name: guardian.lastName,
+      phone: guardian.phone,
+      alt_phone: guardian.altPhone,
+      email: guardian.email,
+      occupation: guardian.occupation,
+      address: guardian.address,
+    })),
   };
 }
 

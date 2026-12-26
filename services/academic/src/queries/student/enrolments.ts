@@ -1,7 +1,7 @@
 import type { EnrolmentEndStatus } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { classGroups, educationLevels, enrolments } from "@athena/database";
-import { and, count, eq, sql } from "drizzle-orm";
+import { and, count, eq, inArray, sql } from "drizzle-orm";
 
 /**
  * Reads a class and locks its row until the transaction ends, so concurrent enrolments into the
@@ -15,6 +15,56 @@ export async function lockClass(db: DbClient, tenantId: string, id: string) {
     .where(and(eq(classGroups.tenantId, tenantId), eq(classGroups.id, id)))
     .for("update");
   return row ?? null;
+}
+
+/** The same lock for several classes at once, always in one order so that two imports cannot block each other. */
+export async function lockClasses(db: DbClient, tenantId: string, ids: string[]) {
+  if (ids.length === 0) return;
+  await db
+    .select({ id: classGroups.id })
+    .from(classGroups)
+    .where(and(eq(classGroups.tenantId, tenantId), inArray(classGroups.id, ids)))
+    .orderBy(classGroups.id)
+    .for("update");
+}
+
+/** Active classes with their academic year, for placing many learners at once. */
+export async function listClassesWithYear(db: DbClient, tenantId: string, institutionId: string, ids: string[]) {
+  if (ids.length === 0) return [];
+  return db.query.classGroups.findMany({
+    where: {
+      tenantId,
+      institutionId,
+      id: { in: ids },
+      status: "active",
+    },
+    columns: {
+      id: true,
+      academicYearId: true,
+      levelId: true,
+      programmeId: true,
+      capacity: true,
+    },
+    with: {
+      academicYear: {
+        columns: { status: true, startsOn: true },
+      },
+    },
+  });
+}
+
+/** Learners in each of these classes now; classes without any are left out. */
+export async function countActiveInClasses(db: DbClient, tenantId: string, ids: string[]): Promise<Map<string, number>> {
+  if (ids.length === 0) return new Map();
+  const rows = await db
+    .select({
+      id: enrolments.classGroupId,
+      learners: count(),
+    })
+    .from(enrolments)
+    .where(and(eq(enrolments.tenantId, tenantId), inArray(enrolments.classGroupId, ids), eq(enrolments.status, "active")))
+    .groupBy(enrolments.classGroupId);
+  return new Map(rows.map(row => [row.id, row.learners]));
 }
 
 export async function countActiveInClass(db: DbClient, tenantId: string, classGroupId: string) {
@@ -106,6 +156,59 @@ export async function closeActiveEnrolments(
     .where(
       and(eq(enrolments.tenantId, tenantId), eq(enrolments.learnerId, learnerId), eq(enrolments.status, "active")),
     );
+}
+
+/**
+ * Ends the active enrolments these learners have in one class. The leaving date never goes before
+ * an enrolment's start date. Returns who really was in the class.
+ */
+export async function closeClassEnrolments(
+  db: DbClient,
+  tenantId: string,
+  classGroupId: string,
+  learnerIds: string[],
+  values: { status: EnrolmentEndStatus; leftOn: string },
+) {
+  if (learnerIds.length === 0) return [];
+  return db
+    .update(enrolments)
+    .set({
+      status: values.status,
+      leftOn: sql`greatest(${values.leftOn}::date, ${enrolments.enrolledOn})`,
+    })
+    .where(
+      and(
+        eq(enrolments.tenantId, tenantId),
+        eq(enrolments.classGroupId, classGroupId),
+        inArray(enrolments.learnerId, learnerIds),
+        eq(enrolments.status, "active"),
+      ),
+    )
+    .returning({ learnerId: enrolments.learnerId });
+}
+
+/** Enrolments of a year per class and status, in one aggregate. */
+export async function countYearEnrolments(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+  academicYearId: string,
+) {
+  return db
+    .select({
+      classGroupId: enrolments.classGroupId,
+      status: enrolments.status,
+      count: count(),
+    })
+    .from(enrolments)
+    .where(
+      and(
+        eq(enrolments.tenantId, tenantId),
+        eq(enrolments.institutionId, institutionId),
+        eq(enrolments.academicYearId, academicYearId),
+      ),
+    )
+    .groupBy(enrolments.classGroupId, enrolments.status);
 }
 
 /** Active enrolments of a class with the learner's name, for the roster. */

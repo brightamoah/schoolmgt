@@ -313,6 +313,48 @@ with a retry. On the client, `pages/dashboard.vue` calls `provideDashboard()` an
 `components/dashboard/` reads the same result with `useDashboard()` — widgets never fetch, so the
 whole page renders in one step. Charts use Nuxt UI's `UChart` (`analyticsOverview.vue`).
 
+### Setting up a school from Excel
+
+`/setup` reads one workbook with the school, campuses, years, terms, levels, programmes, subjects, houses,
+classes, staff and learners. `/setup?list=levels` does the same for one list; the "Import from Excel" buttons
+(`<SetupImportButton list="…">`) open it.
+
+| Piece | Where |
+|---|---|
+| Sheets and rules | `app/utils/setupSheets.ts`: `setupSheets` (columns), `setupCells()` (what the school has), `planSetup()` (new, changed, same or needs fixing). Tested |
+| Writing `.xlsx` | `app/utils/workbookWriter.ts` (no package): required headings in the school's colour, dropdowns, red and yellow checks |
+| Finding a sheet in a file | `app/utils/sheetTable.ts`; the hidden row 5 holds `sheet.column`, so headings may be renamed or translated |
+| Saving | `app/composables/useSetupImport.ts`, through the same routes as the pages, so permissions and the audit log apply. Tested |
+| What the school has | `server/api/setup/index.get.ts`, one request |
+
+- **Order matters.** A sheet only refers to sheets before it in `setupKeys`, and a test checks this. Dropdowns read
+  the other sheet live: `list: { sheet: "levels", column: "name" }`.
+- **Codes identify entries** (a name for years and terms, an email for staff). Nothing is ever deleted.
+- **A new column** goes into `setupSheets` with its label in `en.json`; the file, the preview and saving follow.
+
+### Import, export and moving to the next year
+
+| Piece | Where |
+|---|---|
+| Contracts | `schemas/student/importing.ts` (limits, `blocksImport()`), `schemas/student/yearMove.ts` |
+| Service | `utils/learnerImport.ts`, `utils/yearMove.ts`; routes `student/learners/import/**`, `student/learners/export`, `student/year-move/**`, `academic/classes/copy` |
+| Reading files | `app/utils/workbook.ts` (`.xlsx` and CSV to rows, without a package), `app/utils/learnerSheet.ts` (rows to learners, tested) |
+| Portal | `pages/learners/import.vue`, `components/learners/importTable.vue` and `importReview.vue`, `pages/learners/year-move.vue`, `app/utils/yearMove.ts` |
+
+- **The file never leaves the browser.** The page reads it, checks each row with the contract
+  (`newLearnerSchema`) and sends learners, not files. The service checks everything again.
+- **Batches of 50, each all or nothing.** Rows with a typed admission number go first, so a generated number
+  never takes one the file still needs. After a failure the page checks again, so nothing is added twice.
+- **A file can be imported again.** A row with the admission number of the same person updates what differs:
+  details, guardians and class (`utils/learnerUpdateRules.ts`, tested). The number itself never changes, empty
+  cells change nothing, and a value the page filled in itself (`defaulted`) changes nothing either. The number of
+  someone else is a clash and is never overwritten.
+- **Previews do not lock.** `findImportIssues()` locks the classes only when it saves.
+- **Guardians are shared** when the phone number and the name are both the same.
+- **Export uses the import's columns**, so a file can be edited and read back. Health notes are left out.
+- **Learners move only after the last term has ended**; earlier they would vanish from registers and mark
+  sheets. Each class moves in one transaction.
+
 ## 6e. Assessment and report cards
 
 Lives in the `assessment` PostgreSQL schema, served by academic-service under
@@ -329,6 +371,7 @@ Lives in the `assessment` PostgreSQL schema, served by academic-service under
 
 Rules worth knowing:
 
+- **A class prints at once** on `/report-cards` (`loadClassReportCards`), with the same numbers as the single card.
 - **Totals**: components have weights that add up to 100. Absent and incomplete count as zero, exempt
   is left out; a component without marks scales the others up and the subject is shown as incomplete.
 - **Schemes** used by published results are never edited: an edit creates the next version.
@@ -451,6 +494,12 @@ routes `student/learners/[id]/photo`, and in the portal `server/utils/photos.ts`
 - Signing out loads the sign-in page afresh, so no data stays in memory for the next person.
 - `plugins/devSearchShortcut.client.ts` only runs in development, where Nuxt DevTools also uses Ctrl+K.
 
+### Dates
+
+Dates on screen are day first (`26/12/2026`) in every language, through `shared/utils/dates.ts`; the portal's
+toasts use the same functions. `UApp` gets the matching Nuxt UI language in `app.vue`, which also makes the
+date fields day first. Exported files keep `2026-12-26`.
+
 ### Confirmations and instant changes
 
 | What | Where |
@@ -527,6 +576,7 @@ record) come from the service as `data.params` and are written in the reader's l
 | Who may | `identity.platform_admins`. Its only policy allows reading, so the app cannot add anyone (hosting guide 6.2) |
 | Checks | identity: `requirePlatformAdmin` in `utils/platform.ts` (live session, listed, two-step sign-in on) |
 | Routes | identity: `routes/internal/v1/platform/schools`; portal: `server/api/platform/schools` |
+| The system's own address (no school) | `apps/portal/server/utils/systemAddress.ts`, `app/middleware/school.global.ts` (which pages work without a school), `pages/find-school.vue`; `athena.localhost:3000` in development |
 | Short names and addresses | `packages/contracts/src/schemas/platform/schools.ts`, plus `NITRO_SCHOOL_HOST_SUFFIX` in identity |
 | Screens | `pages/platform/schools.vue`, `components/platform`, middleware `platform` |
 
@@ -543,6 +593,20 @@ record) come from the service as `data.params` and are written in the reader's l
 - Secrets are encrypted with `NITRO_TWO_FACTOR_ENCRYPTION_KEY`. **Losing or changing the key locks out
   everyone who uses two-step sign-in** until an admin resets them. Without the key, nobody can turn it on
   and enrolled accounts are refused rather than let in with a password alone.
+
+## 6p. Compiled Zod schemas
+
+`packages/contracts/src/index.ts` starts with `import "zod/compile"`, so Zod turns each schema into fast code
+the first time it is used. Checking a list of 5,000 learners became several times faster in Node.
+
+| Where | What happens |
+|---|---|
+| Browser, `pnpm dev` | Every schema is compiled on first use |
+| Workers | Compiling while handling a request is not allowed: Zod notices and uses its ordinary parser |
+| Workers, schema wrapped in `compiled()` | Compiled while the Worker starts, so it is fast there too |
+
+Use `compiled()` (`schemas/common.ts`) only for schemas that check long lists: each one adds to the start of
+every Worker. A future content security policy without `unsafe-eval` also just means the ordinary parser.
 
 ## 7. Notification service
 

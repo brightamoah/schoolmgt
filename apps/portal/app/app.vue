@@ -1,7 +1,11 @@
 <script lang="ts" setup>
+import { en_gb, es, fr } from "@nuxt/ui/locale";
+
 useI18nSeo();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+/** Also decides the order in date fields: British English is day first. */
+const uiLocale = computed(() => ({ en: en_gb, fr, es })[locale.value]);
 const { title, description } = useAppPageMeta();
 const { tenant } = useTenant();
 const { initTheme, syncTenantTheme } = useSchoolTheme();
@@ -28,7 +32,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UApp>
+  <UApp :locale="uiLocale">
     <NuxtLoadingIndicator color="var(--ui-primary)" />
 
     <NuxtRouteAnnouncer />

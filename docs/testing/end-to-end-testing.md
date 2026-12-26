@@ -1,6 +1,6 @@
 # End-to-end testing guide
 
-> **Status:** Accepted · **Owner:** Engineering · **Updated:** 2026-12-24
+> **Status:** Accepted · **Owner:** Engineering · **Updated:** 2026-12-26
 >
 > A manual run through every built feature, in the order a real school would use them. Each step says
 > what to do and what you should see. Allow about two hours for the whole run.
@@ -189,6 +189,22 @@ Follow the dashboard checklist; it uses the same order as the menu.
 | 5.10 | Academics › Classes: add "JHS 1 A" with a capacity of 4 | Class listed for the current year |
 | 5.11 | Academics › Houses: add one house | Available on learner forms |
 
+### Set up from Excel
+
+Do this with a new test school, or save nothing: the preview already shows everything.
+
+| # | Do | Expect |
+|---|---|---|
+| 5.12 | School setup › Set up from Excel: download the template | One file: "Start here", a sheet for each list and Learners, filled with what the school has |
+| 5.13 | Add a level "Basic 9 Test" on Levels, then open the level list on Classes | The new level is in the list; a level that does not exist is refused by Excel |
+| 5.14 | Add a class of that level, a class with a space in its code, and rename one level. Choose the file | One new level, one updated, one new class; the code with a space needs fixing. Classes with the old level name are fine |
+| 5.15 | Save | A confirmation with the counts, progress, then "Saved" beside each row; the row that needs fixing is left out |
+| 5.16 | Choose the same file again | "No changes" for everything that was saved |
+| 5.17 | Add someone to "Staff to invite", switch the invitations off, and save | No email goes out |
+| 5.18 | With learners in the file, choose "Continue with learners" | The learner preview, with the new classes |
+| 5.19 | Academics › Subjects › Import from Excel, with your own spreadsheet that has the same headings | Only subjects, in the same preview |
+| 5.20 | As the teacher, open `/setup` | Sent back to the dashboard |
+
 ## 6. People and permissions
 
 | # | Do | Expect |
@@ -243,6 +259,25 @@ Sign in as the **registrar**.
 
 End the fifth learner's enrolment before continuing, so the class has four.
 
+### Import and export
+
+Use a class other than JHS 1 A, so section 9 still finds four learners there.
+
+| # | Do | Expect |
+|---|---|---|
+| 7.13 | Learners › Import: download the template and add six learners | An Excel file: required headings are coloured, class, house, sex and other set answers are dropdowns, a missing required cell turns red |
+| 7.14 | Give two of them the same guardian name and phone, one an unknown class, one no surname, and add a column "Shoe size". Choose the file | Preview: four ready, two need fixing with the reason. "Shoe size" is offered to match or leave out. Nothing is saved yet |
+| 7.14a | Give one learner a phone number for guardian 2 and no name | "Guardian 2 has no name. Add one, or clear their other details."; the class still shows |
+| 7.15 | Add the ready learners | Progress, then "4 learners added"; the two others can be downloaded with the reason |
+| 7.16 | Open the two with the same guardian | One shared guardian record |
+| 7.17 | Choose the same file again | Learners with an admission number in the file show "Already here, nothing to change". Those without one are possible duplicates, not added unless you allow it |
+| 7.17b | Export the learners, change a phone number and a class, empty a cell, and import the file | Two learners "Will be updated", with what changes. After saving, the empty cell changed nothing and the old class is in the learner's history |
+| 7.17a | Give another learner a number that is in use | "A different learner already has this admission number." |
+| 7.18 | Copy rows with their headings from Excel and paste them | Same preview |
+| 7.19 | Choose a PDF renamed to `.xlsx` | Refused with a clear message |
+| 7.20 | Learners › ⋯ › Export this list, with a filter on | An Excel file of the filtered learners with their guardians, without health notes; "Exported learners" in the audit log |
+| 7.21 | As the teacher, open `/learners/import` | Sent back to the dashboard |
+
 ## 8. Attendance
 
 Sign in as the **teacher**. Use a weekday that falls inside a term.
@@ -291,6 +326,24 @@ Class average: **59.5**. Positions show only if they are turned on in the settin
 | 9.5 | Reopen, change Kofi's exam to 80 with a reason, publish again | Kofi's total is 80 (A1) and the correction is in the history |
 | 9.6 | Edit the grading scheme after publishing | A new version is created; the published card keeps its old grades |
 | 9.7 | As the auditor (re-enable them), open Assessment | Can read, cannot change |
+
+| 9.8 | Results and reports › Print report cards | A new tab with every card of the class; the print preview has one learner per sheet |
+| 9.9 | Do the same as the teacher before the results are published | No button, and the page itself says the results are not published |
+
+## 9a. Moving to the next year
+
+Needs a year whose last term has ended, so use a school with last year's calendar. Do this last: it
+closes everyone's enrolment in the old year.
+
+| # | Do | Expect |
+|---|---|---|
+| 9a.1 | Learners › Next year while the last term is still running | It says from which date learners can move; the Move buttons are off |
+| 9a.2 | With the term over and a new year without classes, copy the classes | Same names, sizes and rooms; no teachers or learners |
+| 9a.3 | Look at the suggestions | Basic 1 Gold goes to Basic 2 Gold; the last level graduates |
+| 9a.4 | Choose one by one: let one learner repeat, leave one for later. Move the class | Counts of promoted and repeating; one learner is still to move |
+| 9a.5 | Move all classes with one new class too small | The others move; the full one says why and offers to go over the size |
+| 9a.6 | Open a promoted and a graduated learner | Old class closed on the last school day, new class from the first day; the graduate has left |
+| 9a.7 | Open last year's results | Unchanged |
 
 ## 10. Fees and payments
 
@@ -423,6 +476,7 @@ Page tools:
 |---|---|---|
 | 13.T8 | **Academics → Subjects → Add**, fill two rows, leave the third empty, select **Add 2** | "2 subjects added"; the empty row is ignored |
 | 13.T9 | Add a code that is already in the list | "Already used" under it before saving |
+| 13.T9a | Type a code with a space, such as `KG1 A` | "Try KG1-A (no spaces or symbols)" under it; nothing is sent until it is corrected |
 | 13.T10 | Copy two columns (code, name) from a spreadsheet and paste into the first code field | One row per line, both columns filled |
 | 13.T11 | Repeat with levels, classes, programmes and houses | The same form; classes share one year |
 
@@ -528,6 +582,6 @@ These cannot be tested locally. Run them on the hosted staging site first.
 
 ## 17. Not built yet, so not tested here
 
-Online payments, fee reminders, application documents and fees, CSV import, absence alerts, automatic
+Online payments, fee reminders, application documents and fees, importing marks, absence alerts, automatic
 timetables, substitutions, and making two-step sign-in compulsory for a role. The full list is in the
 [action checklist](../plans/delivery/action-checklist.md).

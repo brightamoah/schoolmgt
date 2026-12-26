@@ -353,6 +353,21 @@ export async function listClassLearnersInRange(
 }
 
 /** A learner's submitted marks in a range, newest first, with the register's day and class. */
+export async function listMarkStatuses(db: DbClient, tenantId: string, learnerIds: string[], from: string, to: string) {
+  if (learnerIds.length === 0) return [];
+  return db.query.attendanceRecords.findMany({
+    where: {
+      tenantId,
+      learnerId: { in: learnerIds },
+      register: {
+        status: "submitted",
+        date: { gte: from, lte: to },
+      },
+    },
+    columns: { learnerId: true, status: true },
+  });
+}
+
 export async function listLearnerMarks(db: DbClient, tenantId: string, learnerId: string, from: string, to: string) {
   const rows = await db.query.attendanceRecords.findMany({
     where: {

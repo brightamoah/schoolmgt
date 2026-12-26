@@ -147,13 +147,16 @@ function onSaved() {
       variant="naked"
       orientation="horizontal"
     >
-      <UButton
-        v-if="canManage && levels.length > 0"
-        :label="t('academics.levels.add')"
-        icon="i-lucide-plus"
-        class="w-fit lg:ms-auto"
-        @click="openForm(null)"
-      />
+      <div class="flex flex-wrap gap-2 lg:ms-auto">
+        <SetupImportButton list="levels" />
+
+        <UButton
+          v-if="canManage && levels.length > 0"
+          :label="t('academics.levels.add')"
+          icon="i-lucide-plus"
+          @click="openForm(null)"
+        />
+      </div>
     </UPageCard>
 
     <div v-auto-animate>

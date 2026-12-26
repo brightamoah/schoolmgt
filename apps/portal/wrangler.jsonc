@@ -54,7 +54,7 @@
   // kayanest.app is temporary and shared with other sites, so each route matches only its own address and names
   // ending in it (akoma-athena-staging.kayanest.app). Never use *.kayanest.app here: it would take over the rest.
   // TODO(production): move production to the system's own domain. Schools are never listed here: their addresses are
-  // rows in tenant.domains, and NUXT_PUBLIC_I18N_BASE_URL is only used when a request has no address.
+  // rows in tenant.domains, and NUXT_PUBLIC_I18N_BASE_URL is the system's own address, which shows Athena without a school.
   "env": {
     "staging": {
       "name": "athena-portal-staging",
@@ -69,7 +69,9 @@
       "vars": {
         "SERVICE_NAME": "portal",
         "ENVIRONMENT": "staging",
-        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-staging.kayanest.app"
+        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-staging.kayanest.app",
+        // Keep it the same as NITRO_SCHOOL_HOST_SUFFIX in services/identity/wrangler.jsonc.
+        "NUXT_PUBLIC_SCHOOL_HOST_SUFFIX": "-athena-staging.kayanest.app"
       },
       "services": [
         {
@@ -113,7 +115,9 @@
       "vars": {
         "SERVICE_NAME": "portal",
         "ENVIRONMENT": "production",
-        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-prod.kayanest.app"
+        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-prod.kayanest.app",
+        // Keep it the same as NITRO_SCHOOL_HOST_SUFFIX in services/identity/wrangler.jsonc.
+        "NUXT_PUBLIC_SCHOOL_HOST_SUFFIX": "-athena-prod.kayanest.app"
       },
       "services": [
         {

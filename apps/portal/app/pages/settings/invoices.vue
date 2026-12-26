@@ -18,6 +18,7 @@ const { data, status, error, refresh } = useFetch<{ data: InvoiceDesign }>("/api
   immediate: Boolean(institutionId.value),
   getCachedData: getCachedFetchData,
 });
+useWhenSchoolKnown(institutionId, [refresh]);
 
 const loading = computed<boolean>(() => schoolLoading.value || (status.value === "pending" && !data.value));
 </script>

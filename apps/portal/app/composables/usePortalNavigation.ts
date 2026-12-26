@@ -203,6 +203,25 @@ export function usePortalNavigation() {
     },
   ]);
 
+  /** Learners: the list, then the jobs that change many of them at once. */
+  const learnersLinks = computed<NavigationMenuItem[]>(() =>
+    [
+      {
+        key: "all",
+        icon: "i-lucide-users",
+        path: "/learners",
+      },
+      { key: "import", icon: "i-lucide-file-spreadsheet", path: "/learners/import" },
+      { key: "yearMove", icon: "i-lucide-arrow-up-right", path: "/learners/year-move" },
+    ].map(link => ({
+      label: t(`learners.tabs.${link.key}`),
+      icon: link.icon,
+      to: localePath(link.path),
+      active: link.key === "all"
+        ? isActive("/learners") && !isActive("/learners/import") && !isActive("/learners/year-move")
+        : isActive(link.path),
+    })));
+
   /** Fees tabs: what is owed first, then the records, then the fees they come from. */
   const feesLinks = computed<NavigationMenuItem[]>(() =>
     [
@@ -269,6 +288,17 @@ export function usePortalNavigation() {
    */
   const sidebarGroups = computed<{ key: string; label: string; items: NavigationMenuItem[] }[]>(() => {
     const setupGroup: NavigationMenuItem[] = [
+      ...(can("settings.manage") || can("academics.manage")
+        ? [
+            {
+              value: "setup",
+              label: t("nav.setup"),
+              icon: "i-lucide-file-spreadsheet",
+              to: localePath("/setup"),
+              active: isActive("/setup"),
+            },
+          ]
+        : []),
       ...(can("academics.view")
         ? [
             {
@@ -329,6 +359,9 @@ export function usePortalNavigation() {
               icon: "i-lucide-backpack",
               to: localePath("/learners"),
               active: isActive("/learners"),
+              ...(can("learners.manage")
+                ? { children: learnersLinks.value }
+                : {}),
             },
           ]
         : []),

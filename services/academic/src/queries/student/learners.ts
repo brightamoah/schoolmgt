@@ -281,6 +281,186 @@ export async function nextAdmissionSequence(
   return row.value;
 }
 
+/** Takes `amount` admission sequences at once and returns the last of them. */
+export async function reserveAdmissionSequences(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+  year: number,
+  amount: number,
+): Promise<number> {
+  const [row] = await db
+    .insert(admissionCounters)
+    .values({
+      tenantId,
+      institutionId,
+      year,
+      lastValue: amount,
+    })
+    .onConflictDoUpdate({
+      target: [admissionCounters.tenantId, admissionCounters.institutionId, admissionCounters.year],
+      set: { lastValue: sql`${admissionCounters.lastValue} + ${amount}` },
+    })
+    .returning({ value: admissionCounters.lastValue });
+  if (!row) throw new Error("Admission counter upsert returned no row.");
+  return row.value;
+}
+
+/** Which of these admission numbers are already used. */
+export async function takenAdmissionNumbers(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+  admissionNumbers: string[],
+): Promise<Set<string>> {
+  if (admissionNumbers.length === 0) return new Set();
+  const rows = await db.query.learners.findMany({
+    where: {
+      tenantId,
+      institutionId,
+      admissionNumber: { in: admissionNumbers },
+    },
+    columns: { admissionNumber: true },
+  });
+  return new Set(rows.map(row => row.admissionNumber));
+}
+
+/** Learners with these admission numbers, with everything a spreadsheet can change about them. */
+export async function listLearnersForUpdate(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+  admissionNumbers: string[],
+) {
+  if (admissionNumbers.length === 0) return [];
+  return db.query.learners.findMany({
+    where: {
+      tenantId,
+      institutionId,
+      admissionNumber: { in: admissionNumbers },
+    },
+    columns: { photoRef: false, specialNeeds: false },
+    with: {
+      guardianLinks: {
+        orderBy: { isPrimary: "desc", createdAt: "asc" },
+        columns: { relationship: true, isPrimary: true },
+        with: { guardian: true },
+      },
+      enrolments: {
+        columns: {
+          id: true,
+          academicYearId: true,
+          classGroupId: true,
+          programmeId: true,
+          status: true,
+          enrolledOn: true,
+        },
+      },
+    },
+  });
+}
+
+export type LearnerForUpdate = Awaited<ReturnType<typeof listLearnersForUpdate>>[number];
+
+/** Learners with one of these surnames (in small letters), for spotting people entered twice. */
+export async function listLearnersBySurname(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+  surnames: string[],
+) {
+  if (surnames.length === 0) return [];
+  return db.query.learners.findMany({
+    where: {
+      tenantId,
+      institutionId,
+      RAW: table => inArray(sql`lower(${table.lastName})`, surnames),
+    },
+    columns: { firstName: true, lastName: true, dateOfBirth: true },
+  });
+}
+
+export async function insertLearners(
+  db: DbClient,
+  values: (LearnerValues & { tenantId: string; institutionId: string })[],
+) {
+  return db.insert(learners).values(values).returning({ id: learners.id, admissionNumber: learners.admissionNumber });
+}
+
+/** Everything a school may take out about its learners. Health notes stay in. */
+export async function listLearnersForExport(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+  filters: LearnerFilters,
+  limit: number,
+) {
+  return db.query.learners.findMany({
+    where: {
+      RAW: table => listCondition(db, table, tenantId, institutionId, filters),
+    },
+    columns: {
+      medicalNotes: false,
+      specialNeeds: false,
+      photoRef: false,
+    },
+    orderBy: { lastName: "asc", firstName: "asc", id: "asc" },
+    limit,
+    with: {
+      house: {
+        columns: { name: true },
+      },
+      enrolments: {
+        where: { status: "active" },
+        orderBy: { enrolledOn: "desc" },
+        columns: { academicYearId: true },
+        with: {
+          academicYear: {
+            columns: { status: true },
+          },
+          classGroup: {
+            columns: { name: true },
+          },
+        },
+      },
+      guardianLinks: {
+        orderBy: { isPrimary: "desc", createdAt: "asc" },
+        columns: { relationship: true },
+        with: {
+          guardian: {
+            columns: {
+              title: true,
+              firstName: true,
+              lastName: true,
+              phone: true,
+              altPhone: true,
+              email: true,
+              occupation: true,
+              address: true,
+            },
+          },
+        },
+      },
+    },
+  });
+}
+
+/** Marks current learners as graduated; returns the ids that really changed. */
+export async function graduateLearners(db: DbClient, tenantId: string, ids: string[], leftOn: string) {
+  if (ids.length === 0) return [];
+  return db
+    .update(learners)
+    .set({ status: "graduated", statusReason: null, leftOn: sql`greatest(${leftOn}::date, ${learners.admissionDate})` })
+    .where(
+      and(
+        eq(learners.tenantId, tenantId),
+        inArray(learners.id, ids),
+        inArray(learners.status, ["active", "suspended"]),
+      ),
+    )
+    .returning({ id: learners.id });
+}
+
 export async function insertLearner(
   db: DbClient,
   values: LearnerValues & { tenantId: string; institutionId: string },
@@ -290,7 +470,7 @@ export async function insertLearner(
   return row;
 }
 
-export async function updateLearner(db: DbClient, tenantId: string, id: string, values: LearnerValues) {
+export async function updateLearner(db: DbClient, tenantId: string, id: string, values: Partial<LearnerValues>) {
   const [row] = await db
     .update(learners)
     .set(values)

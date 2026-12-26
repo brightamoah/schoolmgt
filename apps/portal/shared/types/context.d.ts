@@ -2,6 +2,8 @@ import type { ServerToastKind, TenantSummary } from "@athena/contracts";
 
 type PortalContext = {
   tenant?: TenantSummary;
+  /** The system's own address, which belongs to no school. */
+  systemAddress?: boolean;
   /** Who made the request, for the audit log. */
   auditActor?: { id: string; name: string };
   /** The request only previewed a change, so there is nothing to record. */

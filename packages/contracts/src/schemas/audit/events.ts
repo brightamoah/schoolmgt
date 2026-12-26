@@ -30,6 +30,7 @@ export type AuditArea = z.infer<typeof auditAreaSchema>;
  * `auditSkipped`, and when a label (`audit.actions.*`) is missing.
  */
 export const auditActionSchema = z.enum([
+  "academics_classes_copy_post",
   "academics_classes_delete",
   "academics_classes_post",
   "academics_classes_put",
@@ -116,17 +117,20 @@ export const auditActionSchema = z.enum([
   "learners_enrolments_end_post",
   "learners_enrolments_move_post",
   "learners_enrolments_post",
+  "learners_export_get",
   "learners_guardians_delete",
   "learners_guardians_post",
   "learners_guardians_put",
   "learners_houses_delete",
   "learners_houses_post",
   "learners_houses_put",
+  "learners_import_post",
   "learners_photo_delete",
   "learners_photo_put",
   "learners_post",
   "learners_put",
   "learners_status_post",
+  "learners_year_move_post",
   "organisation_positions_delete",
   "organisation_positions_move_post",
   "organisation_positions_post",
@@ -168,6 +172,8 @@ export const auditSkipped: Readonly<Record<string, string>> = {
   auth_signup_post: "No session yet; the first sign-in is recorded.",
   auth_two_factor_post: "Recorded by identity-service as a sign-in.",
   auth_verify_email_post: "No session yet.",
+  learners_import_check_post: "Only reads.",
+  learners_import_compare_post: "Only reads.",
   platform_schools_invite_post: "Recorded by identity-service in that school's own log.",
   platform_schools_post: "Recorded by identity-service in the new school's own log.",
 };

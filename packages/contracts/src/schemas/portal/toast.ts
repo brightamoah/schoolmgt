@@ -32,3 +32,10 @@ export const failureParamsSchema = z.object({
   }),
 });
 export type FailureParams = z.infer<typeof failureParamsSchema>["data"]["params"];
+
+/** What an error carries when the input itself was refused by a schema. */
+export const refusedInputSchema = z.object({
+  issues: z.array(z.object({
+    message: z.string(),
+  })),
+});

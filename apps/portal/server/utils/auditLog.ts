@@ -3,7 +3,7 @@ import type { RequestEvent } from "nuxt/server";
 import { auditActionKey, auditActionSchema, auditSkipped } from "@athena/contracts";
 
 /** Reads that still belong in the log, because they take data out of the system. */
-const RECORDED_READS = new Set(["audit_export_get", "fees_invoices_export_get"]);
+const RECORDED_READS = new Set(["audit_export_get", "fees_invoices_export_get", "learners_export_get"]);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 

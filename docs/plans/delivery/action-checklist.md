@@ -22,7 +22,7 @@
 | 0 — Discovery    | ✅     | Vision, personas, requirements, risks, cost, capability map                                                                 |
 | 1 — Architecture | ✅     | System architecture, service catalog, data model, security, ADRs                                                            |
 | 2 — Foundation   | 🟡     | Services, portal, Postgres + RLS, sign-in, two-step sign-in, audit log, tenant resolution and mail are built. Missing: a hosted environment, tenant provisioning |
-| 3 — Core MVP     | 🟡     | School setup, organogram, roles, learners, schedule, attendance, assessment, fees, admissions and family access are built. Missing: online payments, ledger, documents, imports |
+| 3 — Core MVP     | 🟡     | School setup, organogram, roles, learners, schedule, attendance, assessment, fees, admissions and family access are built. Learner import/export and moving to the next year too. Missing: online payments, ledger, documents |
 | 4 — Expansion    | 🟡     | Schedule built by hand; no generator, HR/payroll, LMS, library, transport, hostel, health, comms |
 | 5 — Hardening    | ⬜     | Pen test, load, DR, accessibility audit, SOC 2 readiness                                                                    |
 | 6 — Pilot & UAT  | ⬜     | Pilot institutions, migration, UAT, hypercare                                                                               |
@@ -117,7 +117,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Create rooms and resources                       | Operations        | ⬜     | No academic API              |
 | Configure grading schemes                        | Academic lead     | 🟡     | Settings › Assessment |
 | Configure calendar/holidays                      | Registrar         | ⬜     | No calendar API              |
-| Bulk import institution setup                    | Tenant admin      | ⬜     | No import tooling            |
+| Bulk import institution setup                    | Tenant admin      | ✅     | Set up from Excel (`/setup`) |
 | Roll over to a new academic year                 | Registrar         | ⬜     | No rollover workflow         |
 
 ## 3. Admissions
@@ -155,13 +155,13 @@ tooling, automated session/token invalidation after a PITR restore.
 | Create/manage a support plan/IEP       | SEN lead           | ⬜     | No student API          |
 | Change learner status                  | Registrar          | 🟡     | Active, suspended, graduated, transferred, withdrawn, deceased; leaving closes the active enrolment |
 | Enrol a learner in a section/term      | Registrar          | 🟡     | Class per academic year; one active enrolment per learner per year; closed years refused |
-| Bulk enrol a cohort                    | Registrar          | 🟡     | Class roster › Enrol learners (up to 200, all or nothing); no CSV import yet |
+| Bulk enrol a cohort                    | Registrar          | ✅     | Class roster › Enrol learners; learner import places people in classes; Learners › Next year moves whole classes |
 | Enforce section capacity               | Registrar          | 🟡     | Class row locked (`FOR UPDATE`) during enrolment; `CLASS_FULL` unless overridden |
 | Transfer a learner between sections    | Registrar          | 🟡     | Move class within a year keeps history (`moved` + new row) |
 | Withdraw a learner                     | Registrar          | 🟡     | Status change or end enrolment (completed, promoted, repeated, transferred, withdrawn) |
 | Move a learner to alumni               | Registrar          | 🟡     | `graduated` status closes the enrolment as completed; no alumni portal |
 | Search learner records                 | Staff              | 🟡     | Name/admission-number search with level, class, status and house filters (Postgres ILIKE; no search service) |
-| Export learner records                 | Admin              | ⬜     | No export/audit         |
+| Export learner records                 | Admin              | ✅     | Learners › Export (CSV, filtered, in the audit log, without health notes) |
 
 ## 5. Scheduling and timetabling
 
@@ -210,7 +210,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Moderate marks                    | Moderator     | ⬜     | No moderation workflow      |
 | Approve results at exam board     | Exams officer | ⬜     | No exam board workflow      |
 | Publish results                   | Exams officer | 🟡     | Per class and term, by managers; frozen and marks locked until reopened |
-| Generate report cards             | Registrar     | 🟡     | Per learner and term, printable; no bulk or PDF export |
+| Generate report cards             | Registrar     | 🟡     | Per learner, or a whole class on one sheet each, printed or saved as PDF by the browser; no server-made PDF |
 | Issue transcripts                 | Registrar     | ⬜     | No transcript workflow      |
 | Verify a transcript               | Third party   | ⬜     | No verification endpoint    |
 | Reissue/amend a transcript        | Registrar     | ⬜     | No versioning               |
@@ -325,7 +325,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | View cross-institution analytics     | Group admin      | ⬜     | No reporting service                  |
 | Use the public REST API              | Integrator       | 🟡     | Gateway skeleton; no domain endpoints |
 | Subscribe to webhooks                | Integrator       | ⬜     | No integration service                |
-| Import/export CSV                    | Admin            | ⬜     | No import tooling                     |
+| Import/export CSV                    | Admin            | 🟡     | School setup, staff invitations, learners and guardians: import `.xlsx`/CSV, learners export `.xlsx`. Not yet: marks, applications |
 | OneRoster/Ed-Fi import               | Integrator       | ⬜     | No adapter                            |
 | Google Workspace / Microsoft 365 SSO | IT admin         | ⬜     | No integration                        |
 | Moodle/LTI integration               | Teacher          | ⬜     | No integration                        |
@@ -415,8 +415,6 @@ An action may be marked ✅ only when all of the following exist:
 
 1. Host a staging environment: Hyperdrive, `athena_app` as runtime role, real email.
 2. Let a school require two-step sign-in per role, and lockout after repeated password failures.
-3. A screen or command to create a tenant (today it is SQL in the hosting guide).
-4. CSV import for learners and guardians.
-5. Online payments (mobile money and card), then fee reminders and absence alerts.
-6. Timetable generator and substitutions.
-7. Automated browser tests for the journeys in the end-to-end testing guide.
+3. Online payments (mobile money and card), then fee reminders and absence alerts.
+4. Timetable generator and substitutions.
+5. Automated browser tests for the journeys in the end-to-end testing guide.

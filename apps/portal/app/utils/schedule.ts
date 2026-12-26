@@ -113,12 +113,6 @@ export function weekdayName(weekday: number, locale: string, style: "short" | "l
     .format(new Date(`${addDays("2024-01-01", weekday - 1)}T00:00:00Z`));
 }
 
-/** `24 Dec`: a date inside a week or month that is already on screen. */
-export function formatDayShort(isoDate: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" })
-    .format(new Date(`${isoDate}T00:00:00Z`));
-}
-
 /** The first day of the month `offset` months away. */
 export function monthStart(isoDate: string, offset = 0): string {
   const [year = 1970, month = 1] = isoDate.split("-").map(Number);

@@ -18,6 +18,7 @@ const { data, status, error, refresh } = useFetch<{ data: AttendanceSettings }>(
   immediate: Boolean(institutionId.value),
   getCachedData: getCachedFetchData,
 });
+useWhenSchoolKnown(institutionId, [refresh]);
 
 const loading = computed<boolean>(() => schoolLoading.value || (status.value === "pending" && !data.value));
 </script>

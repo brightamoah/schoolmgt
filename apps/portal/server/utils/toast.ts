@@ -1,6 +1,6 @@
 import type { FailureParams, ServerToast, ServerToastKind } from "@athena/contracts";
 import type { RequestEvent } from "nuxt/server";
-import { auditActionKey, failureParamsSchema } from "@athena/contracts";
+import { auditActionKey, CATALOG_CODE_RULE, failureParamsSchema, refusedInputSchema } from "@athena/contracts";
 import { getCookie, getRequestHeader } from "nuxt/server";
 import { apiErrors as enErrors, toasts as enToasts, recordUses as enUses } from "../../i18n/locales/en.json";
 import { apiErrors as esErrors, toasts as esToasts, recordUses as esUses } from "../../i18n/locales/es.json";
@@ -121,23 +121,22 @@ function failure(method: string, status: number, code: string | undefined): stri
 }
 
 /** The details a service sent with its error, kept in the error's `data`. */
-export function failureParams(data: unknown): FailureParams {
+function failureParams(data: unknown): FailureParams {
   const result = failureParamsSchema.safeParse({ data });
   return result.success
     ? result.data.data.params
     : {};
 }
 
-/** Dates in the reader's style, lists as "marks, fees and invoices". */
+/** Dates as `26/12/2026`, lists as "marks, fees and invoices". */
 function readable({ locale, uses }: Catalogue, params: FailureParams): Params {
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
   const list = new Intl.ListFormat(locale);
   return Object.fromEntries(Object.entries(params).map(([key, value]) => {
     if (typeof value === "string") {
       return [
         key,
         /^\d{4}-\d{2}-\d{2}$/.test(value)
-          ? date.format(new Date(`${value}T00:00:00Z`))
+          ? formatDay(value, locale)
           : value,
       ];
     }
@@ -150,13 +149,22 @@ function readable({ locale, uses }: Catalogue, params: FailureParams): Params {
   }));
 }
 
+/** The service's own code, or a clearer one for input that broke a rule people often meet. */
+function failureCode(data: unknown, code: string | undefined): string | undefined {
+  const refused = refusedInputSchema.safeParse(data);
+  return refused.success && refused.data.issues.some(issue => issue.message === CATALOG_CODE_RULE)
+    ? "CATALOG_CODE_INVALID"
+    : code;
+}
+
 /** The toast for a request that failed: what did not happen, then the actual reason. */
 export function failureToast(
   event: RequestEvent,
   status: number,
-  code: string | undefined,
-  params: FailureParams = {},
+  statusText: string | undefined,
+  data?: unknown,
 ): ServerToast {
+  const code = failureCode(data, statusText);
   const chosen = catalogue(event);
   const { failed, errors } = chosen;
   const reason = code && errors[code];
@@ -164,6 +172,6 @@ export function failureToast(
   return {
     kind: "failed",
     title: text.title,
-    description: (reason && fill(reason, readable(chosen, params))) || text.description,
+    description: (reason && fill(reason, readable(chosen, failureParams(data)))) || text.description,
   };
 }

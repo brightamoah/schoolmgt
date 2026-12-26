@@ -106,13 +106,16 @@ function actions(house: House): DropdownMenuItem[][] {
       variant="naked"
       orientation="horizontal"
     >
-      <UButton
-        v-if="canManage && houses.length > 0"
-        :label="t('learners.houses.add')"
-        icon="i-lucide-plus"
-        class="lg:ms-auto"
-        @click="openForm(null)"
-      />
+      <div class="flex flex-wrap gap-2 lg:ms-auto">
+        <SetupImportButton list="houses" />
+
+        <UButton
+          v-if="canManage && houses.length > 0"
+          :label="t('learners.houses.add')"
+          icon="i-lucide-plus"
+          @click="openForm(null)"
+        />
+      </div>
     </UPageCard>
 
     <div v-auto-animate>

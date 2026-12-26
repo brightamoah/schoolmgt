@@ -2,6 +2,8 @@ import type { TenantContextResponse } from "@athena/contracts";
 import { defineHandler } from "nuxt/server";
 
 export default defineHandler(async (event): Promise<TenantContextResponse> => {
+  if (event.context.systemAddress) return { data: null };
+
   // `logo_ref` stays on the server; browsers only get a signed link.
   const { logo_ref: _, ...tenant } = await resolveTenant(event);
 

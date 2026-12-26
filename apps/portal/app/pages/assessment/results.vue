@@ -174,6 +174,11 @@ function reportLink(learnerId: string) {
   });
 }
 
+const printLink = computed(() => localePath({
+  path: "/report-cards",
+  query: { school: institution.id, class: classId.value, term: periodId.value },
+}));
+
 async function publish() {
   const current = results.value;
   if (!current) return;
@@ -235,11 +240,21 @@ async function reopen() {
       </div>
 
       <div
-        v-if="results?.can_publish"
-        class="flex gap-2"
+        v-if="results"
+        class="flex flex-wrap gap-2"
       >
         <UButton
-          v-if="results.status === 'draft'"
+          v-if="graded.length > 0 && (results.status === 'published' || can('assessment.manage'))"
+          :label="t('assessment.printAll.action')"
+          :to="printLink"
+          target="_blank"
+          icon="i-lucide-printer"
+          color="neutral"
+          variant="outline"
+        />
+
+        <UButton
+          v-if="results.can_publish && results.status === 'draft'"
           :label="t('assessment.results.publish')"
           icon="i-lucide-send"
           :loading="acting"
@@ -247,7 +262,7 @@ async function reopen() {
           @click="publish"
         />
 
-        <template v-else>
+        <template v-else-if="results.can_publish">
           <UButton
             :label="t('assessment.results.republish')"
             icon="i-lucide-refresh-cw"

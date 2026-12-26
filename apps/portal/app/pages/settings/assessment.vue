@@ -22,7 +22,7 @@ const { data, status, error, refresh } = useFetch<{ data: AssessmentSetup }>("/a
   immediate: Boolean(institutionId.value),
   getCachedData: getCachedFetchData,
 });
-const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
+const { data: levelData, refresh: loadLevels } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   method: "GET",
   key: () => `academic-levels-${institutionId.value}`,
   query: { institution_id: institutionId },
@@ -30,6 +30,8 @@ const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics
   immediate: Boolean(institutionId.value),
   getCachedData: getCachedFetchData,
 });
+
+useWhenSchoolKnown(institutionId, [refresh, loadLevels]);
 
 const setup = computed<AssessmentSetup | null>(() => data.value?.data ?? null);
 const levels = computed<EducationLevel[]>(() =>

@@ -20,6 +20,7 @@ interface PreviewRow {
 
 const { t } = useI18n();
 const { name: tenantName, host: tenantHost } = useTenant();
+const url = useRequestURL();
 
 const activeRole = ref<PreviewRole>("staff");
 
@@ -153,7 +154,7 @@ const rows = computed<PreviewRow[]>(() =>
   })),
 );
 
-const displayHost = computed<string>(() => tenantHost.value || "akoma.athena.edu");
+const displayHost = computed<string>(() => tenantHost.value || url.host);
 const displayInstitution = computed<string>(() => tenantName.value || t("home.preview.sampleInstitution"));
 </script>
 

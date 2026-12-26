@@ -2,6 +2,7 @@ import type { enrolmentEndStatusSchema } from "./enrolments";
 import { z } from "zod";
 import {
   apiEnvelopeSchema,
+  compiled,
   institutionScopeSchema,
   isoDateSchema,
   optionalTextSchema,
@@ -103,7 +104,7 @@ export const learnerListItemSchema = z.object({
 
 export type LearnerListItem = z.infer<typeof learnerListItemSchema>;
 
-export const learnerListResponseSchema = paginatedSchema(learnerListItemSchema);
+export const learnerListResponseSchema = compiled(paginatedSchema(learnerListItemSchema));
 export type LearnerListResponse = z.infer<typeof learnerListResponseSchema>;
 
 /** Health details: only sent to people with `learners.manage`. */
@@ -203,6 +204,15 @@ export const createLearnerRequestSchema = z
 
 export type CreateLearnerInput = z.input<typeof createLearnerRequestSchema>;
 
+/** A learner's details on their own, by the same rules as the form (spreadsheet import). */
+export const newLearnerSchema = z
+  .object(createFields)
+  .refine(birthBeforeAdmission, birthIssue)
+  .refine(onePrimary, primaryIssue);
+
+export type NewLearnerInput = z.input<typeof newLearnerSchema>;
+export type NewLearner = z.output<typeof newLearnerSchema>;
+
 /** The portal adds the tenant and the school code (for generated admission numbers). */
 export const createLearnerWithTenantRequestSchema = z
   .object({
@@ -241,7 +251,7 @@ export const changeLearnerStatusWithTenantRequestSchema = z.object({
   ...statusFields,
 });
 
-const listFilters = {
+export const learnerListFilters = {
   institution_id: uuidV7Schema,
   search: z.string().trim().max(80).optional().transform(value => value || undefined),
   status: learnerStatusSchema.optional(),
@@ -254,11 +264,11 @@ const listFilters = {
 };
 
 /** Browser query string for the learner list. */
-export const learnerListRequestQuerySchema = paginationQuerySchema.extend(listFilters);
+export const learnerListRequestQuerySchema = paginationQuerySchema.extend(learnerListFilters);
 export type LearnerListQuery = z.input<typeof learnerListRequestQuerySchema>;
 export const learnerListQuerySchema = paginationQuerySchema.extend({
   ...tenantScopeSchema.shape,
-  ...listFilters,
+  ...learnerListFilters,
 });
 
 /** `include_health` is set by the portal from the caller's permissions, never by the browser. */

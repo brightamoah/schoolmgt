@@ -124,6 +124,17 @@ export async function findLatestPublishedForLearner(db: DbClient, tenantId: stri
     .sort((a, b) => (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0))[0] ?? null;
 }
 
+export async function listReportRemarks(db: DbClient, tenantId: string, learnerIds: string[], academicPeriodId: string) {
+  if (learnerIds.length === 0) return [];
+  return db.query.reportRemarks.findMany({
+    where: {
+      tenantId,
+      academicPeriodId,
+      learnerId: { in: learnerIds },
+    },
+  });
+}
+
 export async function findReportRemarks(db: DbClient, tenantId: string, learnerId: string, academicPeriodId: string) {
   const row = await db.query.reportRemarks.findFirst({
     where: { tenantId, learnerId, academicPeriodId },

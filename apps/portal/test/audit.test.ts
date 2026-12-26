@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { auditActionKey, auditActionSchema, auditSkipped } from "@athena/contracts";
 import { describe, expect, it } from "vitest";
@@ -22,6 +22,13 @@ const changingRoutes = (readdirSync(API, { recursive: true }) as string[])
     ];
   });
 
+describe("routes", () => {
+  it("has a handler in every file", () => {
+    const files = (readdirSync(API, { recursive: true }) as string[]).filter(file => file.endsWith(".ts"));
+    expect(files.filter(file => !readFileSync(join(API, file), "utf8").includes("export default"))).toEqual([]);
+  });
+});
+
 describe("audit coverage", () => {
   it("finds the routes", () => {
     expect(changingRoutes.length).toBeGreaterThan(80);
@@ -37,6 +44,7 @@ describe("audit coverage", () => {
     const elsewhere = new Set([
       "audit_export_get",
       "fees_invoices_export_get",
+      "learners_export_get",
       "auth_login_failed",
       "auth_second_step_failed",
     ]);
@@ -60,6 +68,8 @@ describe("toasts", () => {
     "auth_reset_password_post",
     "auth_second_step_failed",
     "fees_invoices_export_get",
+    "learners_export_get",
+    "learners_import_post",
   ]);
   const messages = Object.keys(en.toasts.done);
 

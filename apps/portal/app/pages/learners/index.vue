@@ -7,12 +7,13 @@ import type {
   House,
   HouseListResponse,
   Learner,
+  LearnerExportResponse,
   LearnerListItem,
   LearnerListResponse,
   LearnerStatus,
 } from "@athena/contracts";
-import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
-import { learnerStatusSchema } from "@athena/contracts";
+import type { DropdownMenuItem, SelectMenuItem, TableColumn } from "@nuxt/ui";
+import { LEARNER_EXPORT_LIMIT, learnerStatusSchema } from "@athena/contracts";
 
 definePageMeta({
   layout: "dashboard",
@@ -74,7 +75,7 @@ watch(levelFilter, () => {
   classFilter.value = ALL;
 });
 
-const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
+const { data: yearData, refresh: loadYears } = useFetch<AcademicYearListResponse>("/api/academics/years", {
   method: "GET",
   key: () => `academic-years-${institutionId.value}`,
   query: { institution_id: institutionId },
@@ -82,7 +83,7 @@ const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/ye
   getCachedData: getCachedFetchData,
   immediate: Boolean(institutionId.value),
 });
-const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
+const { data: levelData, refresh: loadLevels } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   method: "GET",
   key: () => `academic-levels-${institutionId.value}`,
   query: { institution_id: institutionId },
@@ -90,7 +91,7 @@ const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics
   getCachedData: getCachedFetchData,
   immediate: Boolean(institutionId.value),
 });
-const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
+const { data: classData, refresh: loadClasses } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   method: "GET",
   key: () => `academic-classes-${institutionId.value}-all`,
   query: { institution_id: institutionId },
@@ -98,7 +99,7 @@ const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/cla
   getCachedData: getCachedFetchData,
   immediate: Boolean(institutionId.value),
 });
-const { data: houseData } = useFetch<HouseListResponse>("/api/learners/houses", {
+const { data: houseData, refresh: loadHouses } = useFetch<HouseListResponse>("/api/learners/houses", {
   method: "GET",
   key: () => `learner-houses-${institutionId.value}`,
   query: { institution_id: institutionId },
@@ -134,27 +135,38 @@ const filtered = computed<boolean>(() =>
   || houseFilter.value !== ALL
   || statusFilter.value !== "active");
 
+const listFilters = computed(() => ({
+  search: debouncedSearch.value.trim() || undefined,
+  status: filterValue(statusFilter.value),
+  level_id: filterValue(levelFilter.value),
+  class_group_id: filterValue(classFilter.value),
+  house_id: filterValue(houseFilter.value),
+  academic_year_id: levelFilter.value !== ALL || classFilter.value !== ALL
+    ? currentYear.value?.id
+    : undefined,
+}));
+
 const { data, status, error, refresh } = useFetch<LearnerListResponse>("/api/learners", {
   method: "GET",
   key: () => `learners-${institutionId.value}-${statusFilter.value}-${levelFilter.value}-${classFilter.value}-${houseFilter.value}-${debouncedSearch.value.trim()}-${page.value}`,
-  query: {
-    institution_id: institutionId,
-    search: computed(() => debouncedSearch.value.trim() || undefined),
-    status: computed(() => filterValue(statusFilter.value)),
-    level_id: computed(() => filterValue(levelFilter.value)),
-    class_group_id: computed(() => filterValue(classFilter.value)),
-    house_id: computed(() => filterValue(houseFilter.value)),
-    academic_year_id: computed(() =>
-      levelFilter.value !== ALL || classFilter.value !== ALL
-        ? currentYear.value?.id
-        : undefined),
-    page,
+  query: computed(() => ({
+    institution_id: institutionId.value,
+    ...listFilters.value,
+    page: page.value,
     page_size: PAGE_SIZE,
-  },
+  })),
   lazy: true,
   getCachedData: getCachedFetchData,
   immediate: Boolean(institutionId.value),
 });
+
+useWhenSchoolKnown(institutionId, [
+  loadYears,
+  loadLevels,
+  loadClasses,
+  loadHouses,
+  refresh,
+]);
 
 const learners = computed<LearnerListItem[]>(() => data.value?.data ?? []);
 const total = computed<number>(() => data.value?.meta.total ?? 0);
@@ -224,6 +236,81 @@ function clearFilters() {
   classFilter.value = ALL;
   houseFilter.value = ALL;
 }
+
+const { run, pending: exporting } = useApiAction();
+const { show } = useServerToast();
+const { choiceLabel, learnerTemplate, download } = useLearnerSheet();
+
+/** Everyone the filters find, in the columns an import reads. */
+async function exportList() {
+  const result = await run(() => $fetch<LearnerExportResponse>("/api/learners/export", {
+    query: { institution_id: institutionId.value, ...listFilters.value },
+  }));
+  if (!result) return;
+
+  const placed = result.data.flatMap(learner => learner.class_name ?? []);
+  const housed = result.data.flatMap(learner => learner.house_name ?? []);
+  const sheet = learnerTemplate({
+    classes: {
+      values: [
+        ...new Set([
+          ...yearClasses.value.map(item => item.name),
+          ...placed,
+        ]),
+      ],
+    },
+    houses: {
+      values: [
+        ...new Set([
+          ...houses.value.map(house => house.name),
+          ...housed,
+        ]),
+      ],
+    },
+    rows: result.data.map(learner => ({
+      ...exportCells(learner, choiceLabel),
+      status: t(`learners.statuses.${learner.status}`),
+    })),
+    extra: [
+      {
+        key: "status",
+        label: t("common.status"),
+      },
+    ],
+  });
+  // Health notes are not exported, so their column would always be empty.
+  await download({
+    ...sheet,
+    columns: sheet.columns.filter(column => column.key !== "medical_notes"),
+  }, t("learners.export.fileName"));
+
+  if (result.meta.total > LEARNER_EXPORT_LIMIT) {
+    show({
+      kind: "warning",
+      title: t("learners.export.limitTitle"),
+      description: t("learners.export.limitDescription", { limit: LEARNER_EXPORT_LIMIT, total: result.meta.total }),
+    });
+  }
+}
+
+const listActions = computed<DropdownMenuItem[]>(() => [
+  {
+    label: t("learners.import.action"),
+    icon: "i-lucide-file-spreadsheet",
+    to: localePath("/learners/import"),
+  },
+  {
+    label: t("learners.export.action"),
+    icon: "i-lucide-download",
+    disabled: total.value === 0,
+    onSelect: () => void exportList(),
+  },
+  {
+    label: t("learners.tabs.yearMove"),
+    icon: "i-lucide-arrow-up-right",
+    to: localePath("/learners/year-move"),
+  },
+]);
 
 function placement(learner: LearnerListItem): string {
   const enrolment = learner.current_enrolment;
@@ -301,6 +388,20 @@ function onSaved(learner: Learner) {
       <div class="ms-auto flex flex-wrap items-center gap-3">
         <AcademicsSchoolSwitcher />
 
+        <UDropdownMenu
+          v-if="canManage && current"
+          :items="listActions"
+          :content="{ align: 'end' }"
+        >
+          <UButton
+            icon="i-lucide-ellipsis"
+            color="neutral"
+            variant="outline"
+            :loading="exporting"
+            :aria-label="t('common.more')"
+          />
+        </UDropdownMenu>
+
         <UButton
           v-if="canManage && current"
           :label="t('learners.add')"
@@ -343,7 +444,12 @@ function onSaved(learner: Learner) {
         variant="naked"
         :title="t('learners.empty.title')"
         :description="t('learners.empty.description')"
-        :actions="canManage ? [{ label: t('learners.add'), icon: 'i-lucide-user-plus', onClick: () => { formOpen = true; } }] : []"
+        :actions="canManage
+          ? [
+            { label: t('learners.add'), icon: 'i-lucide-user-plus', onClick: () => { formOpen = true; } },
+            { label: t('learners.import.action'), icon: 'i-lucide-file-spreadsheet', color: 'neutral', variant: 'outline', to: localePath('/learners/import') },
+          ]
+          : []"
         class="surface py-16"
       />
 

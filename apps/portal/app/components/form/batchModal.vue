@@ -65,7 +65,9 @@ const columns = computed<string>(() =>
 function problem(row: BatchRow, field: BatchField): string | undefined {
   const found = problems.value[row.key]?.[field.key];
   if (!found || (found === "required" && !checked.value)) return undefined;
-  return t(`common.batch.${found}`);
+  return t(`common.batch.${found}`, {
+    code: suggestCode(row.values["code"]),
+  });
 }
 
 async function focusRow(index: number) {

@@ -16,7 +16,6 @@ const attendance = computed(() => school.value?.attendance ?? null);
 const learners = computed(() => school.value?.learners ?? null);
 const people = computed(() => dashboard.value?.people ?? null);
 
-const shortDate = computed(() => new Intl.DateTimeFormat(locale.value, { day: "numeric", month: "short", timeZone: "UTC" }));
 const percent = (value: number) => `${Math.round(value * 10) / 10}%`;
 
 /** Attendance rate per school day, oldest first. */
@@ -24,7 +23,7 @@ const trend = computed(() =>
   (attendance.value?.trend ?? [])
     .filter(point => point.rate !== null)
     .map(point => ({
-      day: shortDate.value.format(new Date(`${point.date}T00:00:00Z`)),
+      day: formatDayShort(point.date, locale.value),
       rate: point.rate ?? 0,
     })));
 
