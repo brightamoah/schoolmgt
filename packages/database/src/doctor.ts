@@ -64,7 +64,7 @@ try {
       "WARNING: this role bypasses row-level security, so tenant isolation is NOT enforced.",
     );
     console.log(
-      "Run the services as a NOSUPERUSER NOBYPASSRLS role (see docs/03-data/drizzle-and-migrations.md).",
+      "Run the services as a NOSUPERUSER NOBYPASSRLS role (see docs/architecture/data/drizzle-and-migrations.md).",
     );
     if (process.env["ENVIRONMENT"] && process.env["ENVIRONMENT"] !== "dev") process.exitCode = 4;
   }

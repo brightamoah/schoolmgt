@@ -1,0 +1,65 @@
+# Deploys the five Workers and their database migrations.
+#   By hand:       Actions > Deploy > Run workflow, then choose staging or production.
+#   Automatically: after CI passes on main, once the repository variables AUTO_DEPLOY_STAGING and
+#                  AUTO_DEPLOY_PRODUCTION are "true". Production only follows a successful staging.
+# Guide: docs/guides/hosting-services.md, section 8.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Where to deploy
+        required: true
+        type: choice
+        default: staging
+        options: [staging, production]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  staging:
+    name: Staging
+    # A pull request can also come from a branch called main, so only pushes count.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.environment == 'staging')
+      || (github.event_name == 'workflow_run'
+      && github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'push'
+      && vars.AUTO_DEPLOY_STAGING == 'true')
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: staging
+      ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      site-url: ${{ vars.STAGING_SITE_URL }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      MIGRATION_DATABASE_URL: ${{ secrets.STAGING_MIGRATION_DATABASE_URL }}
+
+  production:
+    name: Production
+    needs: staging
+    # By hand: only from main. Automatically: only the commit that staging just accepted.
+    if: >-
+      !cancelled()
+      && ((github.event_name == 'workflow_dispatch'
+      && inputs.environment == 'production'
+      && github.ref == 'refs/heads/main')
+      || (github.event_name == 'workflow_run'
+      && needs.staging.result == 'success'
+      && vars.AUTO_DEPLOY_PRODUCTION == 'true'))
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: production
+      ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      site-url: ${{ vars.PRODUCTION_SITE_URL }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      MIGRATION_DATABASE_URL: ${{ secrets.PRODUCTION_MIGRATION_DATABASE_URL }}

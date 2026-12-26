@@ -1,7 +1,8 @@
 import { mailSettingsResponseSchema } from "@athena/contracts";
+import { defineHandler } from "nuxt/server";
 
-export default defineEventHandler(async (event) => {
-  const session = await requireTenantAdmin(event);
+export default defineHandler(async (event) => {
+  const session = await requirePermission(event, "settings.manage");
 
   return callService(
     event,

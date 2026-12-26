@@ -1,8 +1,9 @@
 import type { MailTemplate } from "@athena/contracts";
-import type { H3Event } from "h3";
+import type { H3Event } from "nitro/h3";
 import { sendMailRequestSchema } from "@athena/contracts";
 import { INTERNAL_TOKEN_HEADER } from "@athena/platform";
-import { useRuntimeConfig } from "nitropack/runtime";
+import { useRuntimeConfig } from "nitro/runtime-config";
+import { getBindings } from "./bindings";
 
 type ServiceBinding = {
   fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
@@ -22,16 +23,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function getBinding(event: H3Event): ServiceBinding | undefined {
   if (import.meta.dev) return undefined;
 
-  const context: unknown = event.context;
-  if (!isRecord(context)) return undefined;
-
-  const cloudflare = context["cloudflare"];
-  if (!isRecord(cloudflare)) return undefined;
-
-  const env = cloudflare["env"];
-  if (!isRecord(env)) return undefined;
-
-  const binding = env["NOTIFICATION"];
+  const binding = getBindings(event).NOTIFICATION;
   return isRecord(binding) && typeof binding["fetch"] === "function"
     ? (binding as ServiceBinding)
     : undefined;
@@ -54,7 +46,7 @@ export async function sendTenantMail(event: H3Event, input: NotifyInput): Promis
   });
 
   const binding = getBinding(event);
-  const config = useRuntimeConfig(event);
+  const config = useRuntimeConfig();
   const baseUrl = binding
     ? "https://notification.internal"
     : String(config["notificationServiceUrl"] ?? "");

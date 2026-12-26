@@ -1,6 +1,6 @@
 import { INTERNAL_TOKEN_HEADER, isValidInternalToken } from "@athena/platform";
-import { createError, defineEventHandler, getRequestHeader } from "h3";
-import { useRuntimeConfig } from "nitropack/runtime";
+import { defineMiddleware, HTTPError } from "nitro";
+import { useRuntimeConfig } from "nitro/runtime-config";
 
 function normalisedPath(path: string): string {
   let decoded = path;
@@ -17,18 +17,18 @@ function normalisedPath(path: string): string {
  * Every /internal/** route is service-to-service only. Callers must present the shared internal
  * token; requests from browsers or the public internet are rejected before any handler runs.
  */
-export default defineEventHandler((event) => {
-  if (!normalisedPath(event.path).startsWith("/internal")) return;
+export default defineMiddleware((event) => {
+  if (!normalisedPath(event.url.pathname).startsWith("/internal")) return;
 
-  const expected = useRuntimeConfig(event)["internalServiceToken"];
-  const presented = getRequestHeader(event, INTERNAL_TOKEN_HEADER);
+  const expected = useRuntimeConfig()["internalServiceToken"];
+  const presented = event.req.headers.get(INTERNAL_TOKEN_HEADER);
 
   if (!isValidInternalToken(presented, typeof expected === "string"
     ? expected
     : undefined)) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: "INTERNAL_AUTH_REQUIRED",
+    throw new HTTPError({
+      status: 401,
+      statusText: "INTERNAL_AUTH_REQUIRED",
       message: "This endpoint is only available to Athena services.",
     });
   }

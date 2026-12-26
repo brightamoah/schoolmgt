@@ -16,5 +16,35 @@
   },
   "assets": {
     "directory": ".output/public"
+  },
+  // Hosted environments: deploy with --env staging or --env production. Bindings and vars are not
+  // inherited, so they are repeated. See docs/guides/hosting-services.md, section 6.5.
+  "env": {
+    "staging": {
+      "name": "athena-notification-staging",
+      "vars": {
+        "SERVICE_NAME": "notification",
+        "ENVIRONMENT": "staging"
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "dfd7f109da8a45efab1203b43c653143"
+        }
+      ]
+    },
+    "production": {
+      "name": "athena-notification-production",
+      "vars": {
+        "SERVICE_NAME": "notification",
+        "ENVIRONMENT": "production"
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "REPLACE_WITH_PRODUCTION_HYPERDRIVE_ID"
+        }
+      ]
+    }
   }
 }

@@ -1,24 +1,21 @@
-import type { H3Event } from "h3";
+import type { H3Event } from "nitro/h3";
+import type { RequestEvent } from "nuxt/server";
 
 /** Paths that never need tenant or session context. */
 export function isPublicAssetPath(path: string): boolean {
   return path.startsWith("/_nuxt")
     || path.startsWith("/__nuxt")
+    || path.startsWith("/__devtools")
     || path.startsWith("/_ipx")
     || path.startsWith("/api/health")
     || path.startsWith("/api/debug")
-    || /\.[a-z0-9]+$/i.test(path.split("?")[0] ?? "");
+    || /\.[a-z0-9]+$/i.test(path);
 }
 
 /** Cloudflare bindings for this request, when running on Workers. */
-export function getCloudflareEnv(event: H3Event): Record<string, unknown> | undefined {
-  const context: unknown = event.context;
-  if (!context || typeof context !== "object" || !("cloudflare" in context)) return undefined;
-
-  const cloudflare: unknown = context.cloudflare;
-  if (!cloudflare || typeof cloudflare !== "object" || !("env" in cloudflare)) return undefined;
-
-  const env: unknown = cloudflare.env;
+export function getCloudflareEnv(event: RequestEvent): Record<string, unknown> | undefined {
+  const { runtime } = event.req as H3Event["req"];
+  const env: unknown = runtime?.cloudflare?.env;
   return env && typeof env === "object"
     ? (env as Record<string, unknown>)
     : undefined;

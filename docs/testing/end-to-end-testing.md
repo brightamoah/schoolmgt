@@ -1,0 +1,532 @@
+# End-to-end testing guide
+
+> **Status:** Accepted · **Owner:** Engineering · **Updated:** 2026-12-24
+>
+> A manual run through every built feature, in the order a real school would use them. Each step says
+> what to do and what you should see. Allow about two hours for the whole run.
+
+There is no automated browser suite yet. The unit tests cover the rules (grading, attendance,
+permissions, colours); this guide covers everything between the database and the screen.
+
+Commands are for **Bash** (Git Bash on Windows), from the repository root. They do not work in
+PowerShell. Keep the single quotes around connection strings, and put no spaces around `=`. A value set
+with `export` lasts until you close that terminal.
+
+## 1. Prepare a safe test database
+
+Do not test on a database you care about: these steps create people, marks and a second school.
+
+1. In Neon, create a **branch** of the database (Branches → New branch) and name it `e2e`. You can
+   delete it afterwards.
+2. Apply all migrations with the **owner** role and the **direct** URL (no `-pooler` in the host).
+   Replace `neondb` if your database has another name:
+
+   ```bash
+   export DATABASE_URL='postgres://OWNER:PASSWORD@DIRECT_HOST/neondb?sslmode=require'
+   ```
+
+   ```bash
+   pnpm db:migrate
+   ```
+
+3. Seed the demo school. The seed refuses remote databases unless you allow it:
+
+   ```bash
+   ATHENA_ALLOW_SEED=1 pnpm db:seed
+   ```
+
+4. Make sure the runtime role can use every schema. Run this in the Neon SQL editor **on the `e2e`
+   branch** (create the role first if the branch does not have it):
+
+   ```sql
+   -- create role athena_app login password '<strong password>' nosuperuser nobypassrls;
+   grant usage on schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
+   grant select, insert, update, delete on all tables in schema
+     tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
+   grant usage on schema audit to athena_app;
+   grant select, insert on all tables in schema audit to athena_app;
+   ```
+
+5. Prove that schools are isolated, using the **runtime** role:
+
+   ```bash
+   export DATABASE_URL='postgres://athena_app:PASSWORD@HOST/neondb?sslmode=require'
+   ```
+
+   ```bash
+   pnpm db:rls-check
+   ```
+
+   **Expect:** every line says `PASS`, ending with "Tenant isolation works for this role." Then clear the
+   variable so later commands do not use it by accident:
+
+   ```bash
+   unset DATABASE_URL
+   ```
+
+6. In the `.env` of `services/tenant`, `services/identity`, `services/academic` and
+   `services/notification`, set `NITRO_DATABASE_URL` to the **`athena_app`** URL.
+
+7. In `services/identity/.env`, set `NITRO_TWO_FACTOR_ENCRYPTION_KEY` to a value from the command below.
+   Keep it: accounts with two-step sign-in cannot sign in if it changes.
+
+   ```bash
+   openssl rand -base64 32
+   ```
+
+> If the services connect as `neondb_owner`, everything appears to work but row-level security is
+> bypassed, so the isolation tests in section 14 prove nothing.
+
+## 2. Automated checks
+
+```bash
+pnpm lint
+```
+
+```bash
+pnpm typecheck
+```
+
+```bash
+pnpm test
+```
+
+```bash
+pnpm i18n:check
+```
+
+On a PC with little free memory, run one package at a time:
+
+```bash
+pnpm exec turbo run typecheck --concurrency=1
+```
+
+**Expect:** all four finish without errors.
+
+## 3. Start the system
+
+```bash
+pnpm dev
+```
+
+In a second terminal, check each service:
+
+```bash
+for p in {3001..3008}; do curl -s -m 20 -o /dev/null -w "$p %{http_code}\n" "http://localhost:$p/health"; done
+```
+
+**Expect:** 200 from ports 3001–3008; `000` means that service is not running. Port 3000 is the portal: open
+<http://akoma.localhost:3000> instead.
+
+**Emails are not sent in local development.** The notification service prints each message in the
+`pnpm dev` terminal. Search the output for `dev log transport`; the `text` field contains the link to
+open. Real delivery is tested after hosting (section 16).
+
+### Test accounts
+
+Use one browser profile (or private window) per person so the sessions do not mix.
+
+| Person | Role | Created in |
+|---|---|---|
+| `admin@akoma.localhost` | Tenant administrator | Seed. Password `ChangeMe123!`, or `ATHENA_SEED_ADMIN_PASSWORD` if you set it |
+| `registrar@akoma.localhost` | Registrar | Section 6 |
+| `teacher@akoma.localhost` | Teacher | Section 6 |
+| `auditor@akoma.localhost` | Auditor | Section 6 |
+
+## 4. Sign-in and account security
+
+| # | Do | Expect |
+|---|---|---|
+| 4.1 | Open `/dashboard` signed out | Sent to the sign-in page |
+| 4.2 | Sign in with a wrong password | One general error that does not say whether the email exists |
+| 4.3 | Try 11 sign-ins within one minute | "Too many attempts. Wait a minute and try again." |
+| 4.4 | Wait a minute, sign in as the admin | Dashboard opens |
+| 4.5 | Sign out, use **Forgot password**, open the link from the terminal, set a new password | You can sign in with the new password only |
+| 4.6 | Open the same reset link again | Refused: a link works once |
+| 4.7 | Sign up as a new person, open the verification link | Account works after verification, and shows no admin menus |
+| 4.8 | Sign in on two browsers, then Settings › Security › sign out other devices | The other browser is signed out on its next page load |
+
+Two-step sign-in (you need an authenticator app on your phone):
+
+| # | Do | Expect |
+|---|---|---|
+| 4.T1 | Settings › Security › Two-step sign-in › **Turn on**; scan the picture and enter the code | Ten recovery codes show once; save them |
+| 4.T2 | Sign out and sign in | After the password, a code is asked for |
+| 4.T3 | Enter a wrong code five times | You have to start again with the password |
+| 4.T4 | Sign in with a recovery code, then try the same one again | Works once only |
+| 4.T5 | As an admin, People › a member who uses it › **Reset two-step sign-in** | They sign in with the password alone |
+
+Signed-in people and guest pages:
+
+| # | Do this | Expect |
+|---|---|---|
+| 4.G1 | While signed in, open `/auth/login`, `/auth/signup` and `/auth/forgot-password` | The dashboard (the Family page for a guardian) |
+| 4.G2 | Sign in, then press the browser's Back button | You do not return to the sign-in page |
+| 4.G3 | Sign out, then press Back | The sign-in page; no school data shows |
+
+## 5. Set up the school
+
+Follow the dashboard checklist; it uses the same order as the menu.
+
+| # | Do | Expect |
+|---|---|---|
+| 5.1 | Settings › Institution: change the name and time zone (`Africa/Accra`); save | The new name appears in the sidebar |
+| 5.1a | Upload a logo (it saves at once) | It appears in the sidebar, and on the sign-in page in a private window |
+| 5.1b | In a private window open `http://akoma.localhost:3000/api/branding/logo` | Not found: the address alone shows nothing |
+| 5.1c | Rename a `.txt` or `.svg` file to `.png` and upload it | Refused |
+| 5.2 | Under "Your school colour", type `#002147` | "Closest match: Blue", and the portal previews blue |
+| 5.3 | Save, then open the sign-in page in a private window | It uses the school's colour |
+| 5.4 | Settings › Schools › add a school. Choose a basic school with the Ghanaian system | The wizard proposes levels such as Creche, Nursery, KG, Primary and JHS |
+| 5.4a | Academics › Levels: drag a level by its grip; then focus a grip and press the up or down arrow | The order changes at once and is still there after reloading |
+| 5.5 | In the Wording step, rename a level; create the school | Your wording is used across the portal |
+| 5.6 | Add a second school (senior high) | A school switcher appears; each school has its own levels and years |
+| 5.7 | Academics › Calendar: create the year with three terms, a 3-week break and make it current | The form suggests dates for each term; the list shows the vacation between terms |
+| 5.7a | Edit a term so it starts the Monday after the one before | You are asked whether to plan them without a break |
+| 5.7b | Shorten the last term so it ends before the year does | The year card says the dates differ and offers **Use the term dates** |
+| 5.8 | Try to add a term that overlaps another, or falls outside the year | Refused, naming the other term or the year and its dates |
+| 5.8a | Delete a term that has lessons on the timetable | Refused: "It is still used by lessons on the timetable" |
+| 5.9 | Academics › Subjects: add Mathematics and English | Both listed |
+| 5.10 | Academics › Classes: add "JHS 1 A" with a capacity of 4 | Class listed for the current year |
+| 5.11 | Academics › Houses: add one house | Available on learner forms |
+
+## 6. People and permissions
+
+| # | Do | Expect |
+|---|---|---|
+| 6.1 | People › Invitations: invite the registrar, teacher and auditor | Three pending invitations and three emails in the terminal |
+| 6.2 | Open each link in its own browser and set a password | Each person reaches a dashboard with only their menus |
+| 6.3 | Open a used link again | Refused |
+| 6.4 | Invite someone, revoke it, then open the link | Refused |
+| 6.5 | As admin, try to change your own role | Not possible |
+| 6.6 | Academics › Classes: assign the teacher to JHS 1 A | Teacher shown on the class |
+| 6.7 | As the teacher, type `/settings/institution` in the address bar | Blocked |
+| 6.8 | As the auditor, open Learners and Attendance | Can view; no add, edit or save buttons |
+| 6.9 | Disable the auditor, then reload the auditor's browser | Access ends |
+
+### Your own roles
+
+| # | Do | Expect |
+|---|---|---|
+| 6.10 | People › Roles: create "Fees desk" with permission to see fees and record payments | Seeing learners is switched on with it, because fees need it |
+| 6.11 | Give "Fees desk" to the teacher, then reload the teacher's browser within a minute | Fees appears in the menu; the teacher can still take registers |
+| 6.12 | Take "Record payments" out of the role | The teacher sees fees but no **Record payment** button |
+| 6.13 | Change the default Teacher role, then use **Restore defaults** | The role is marked **Changed**, then returns to normal |
+| 6.14 | Give the registrar permission to manage roles, then as the registrar try to give out access the registrar does not have | Refused |
+| 6.15 | As the registrar, try to change the administrator | Refused |
+| 6.16 | Delete "Fees desk" | The teacher loses Fees and keeps everything else |
+
+### Subject teachers
+
+| # | Do | Expect |
+|---|---|---|
+| 6.17 | Academics › Classes: make a second teacher the Mathematics teacher of JHS 1 A | Shown as a subject teacher |
+| 6.18 | As that teacher, open Assessment | Can enter Mathematics marks for JHS 1 A only |
+
+## 7. Learners, guardians and enrolment
+
+Sign in as the **registrar**.
+
+| # | Do | Expect |
+|---|---|---|
+| 7.1 | Add four learners: Ama, Kofi, Esi, Yaw | Each gets a profile and an admission number |
+| 7.2 | Add a guardian to Ama with phone `024 123 4567` | Accepted and stored as `+233241234567` |
+| 7.3 | Add the same phone to Kofi | The existing guardian is offered, so siblings share one record |
+| 7.4 | Enter an invalid phone | Refused with an example of a valid one |
+| 7.5 | Enrol all four in JHS 1 A | Roster shows 4 |
+| 7.6 | Add and enrol a fifth learner | Warned that the class is full; needs an explicit override |
+| 7.7 | Try to enrol Ama in a second class in the same year | Refused; you can move her instead |
+| 7.8 | Add a health note to Ama, then open her profile as the teacher | The teacher does not see the health note |
+| 7.9 | As the registrar, add a photo with the camera button on Ama's profile | It is cropped to a square and shows on the profile, the learners list and the class roster |
+| 7.10 | Copy the photo's address and open it in a private window | Refused: the address alone gives nothing away |
+| 7.11 | Choose a PDF or an SVG as the photo | Refused with a clear message |
+| 7.12 | Replace the photo, then remove it | The new one appears at once; after removing, the initials return |
+
+End the fifth learner's enrolment before continuing, so the class has four.
+
+## 8. Attendance
+
+Sign in as the **teacher**. Use a weekday that falls inside a term.
+
+| # | Do | Expect |
+|---|---|---|
+| 8.1 | Attendance › Registers | Only JHS 1 A is listed |
+| 8.2 | Mark Ama present, Kofi late, Esi absent; save as a draft | Register shows as a draft |
+| 8.3 | Mark Yaw sick; submit | Register submitted. 2 of 4 attended: **50%** |
+| 8.4 | Open tomorrow's register | Locked: "This day has not come yet" |
+| 8.5 | Change Esi to excused and save | Change history shows the old and new mark |
+| 8.6 | Open the register in two tabs, save in one, then the other | The second save is refused and asks you to reload |
+| 8.7 | As admin: Attendance › Reports for JHS 1 A | Matches the register; CSV export downloads |
+| 8.8 | Open Esi's profile › Attendance | Shows her absence |
+
+## 9. Assessment and report cards
+
+### Set the rules (admin)
+
+1. Settings › Assessment: add the **WASSCE (A1–F9)** preset and make it the school default.
+2. Set two components: **Class score 30%** and **Exam 70%**.
+   Try 30% and 60% first: it is refused because the weights must add up to 100.
+
+### Enter marks (teacher)
+
+Create two Mathematics assessments for JHS 1 A in the current term: a class test marked out of 30
+(Class score) and an exam marked out of 100 (Exam). Enter and publish these marks:
+
+| Learner | Class test /30 | Exam /100 | Expected total | Expected grade | Position |
+|---|---|---|---|---|---|
+| Ama | 27 | 90 | 90 | A1 | 1 |
+| Kofi | 24 | 70 | 73 | B2 | 2 |
+| Yaw | 18 | Exempt | 60 (shown as incomplete) | C4 | 3 |
+| Esi | 15 | Absent | 15 | F9 | 4 |
+
+Class average: **59.5**. Positions show only if they are turned on in the settings.
+
+### Check the results
+
+| # | Do | Expect |
+|---|---|---|
+| 9.1 | Enter 31 out of 30 | Refused |
+| 9.2 | Assessment › Results and reports, as admin | Totals, grades and average match the table |
+| 9.3 | Publish the results | Status "Published"; the teacher's mark sheets become read-only |
+| 9.4 | Open Ama's report card and print it | Fits one A4 page, with the grading key |
+| 9.5 | Reopen, change Kofi's exam to 80 with a reason, publish again | Kofi's total is 80 (A1) and the correction is in the history |
+| 9.6 | Edit the grading scheme after publishing | A new version is created; the published card keeps its old grades |
+| 9.7 | As the auditor (re-enable them), open Assessment | Can read, cannot change |
+
+## 10. Fees and payments
+
+Sign in as the **administrator** (or a bursar).
+
+| # | Do | Expect |
+|---|---|---|
+| 10.1 | Fees › Fee setup: create Term 1 fees with Tuition 500 for everyone and Boarding 300 for boarders | Saved; nothing is billed yet |
+| 10.2 | Choose **Issue invoices** | You see how many learners and the total before you confirm |
+| 10.3 | Issue again | Nobody is invoiced twice |
+| 10.4 | Record a payment of 200 in cash for Ama | Invoice is **Part paid**; a numbered receipt opens and prints on its own |
+| 10.5 | Record 400 more | Invoice is **Paid**; the extra 100 stays as credit (day learner) |
+| 10.6 | Give Kofi a discount of 50 with a reason | Balance drops by 50 |
+| 10.7 | Reverse Ama's second payment | It stays on record as **Reversed**; the invoice is owed again |
+| 10.8 | Cancel an invoice | It stays on record as **Cancelled** and is no longer owed |
+| 10.9 | Open the Dashboard | Received and owed amounts match Fees › Overview |
+| 10.10 | Fees › Invoices: choose **Export** | A new tab shows every invoice the filter finds in the default design, without cancelled ones |
+| 10.11 | Choose **Print or save as PDF**, then "Save as PDF" | One invoice per page, white paper even in dark mode |
+| 10.12 | Settings › Invoices: try the three layouts, a colour, payment details and a signature line | The preview follows every change |
+| 10.13 | Save, then export one invoice from a learner's account | It uses the new design; the file name starts with the invoice number |
+| 10.14 | Choose **Use the default design** and save | Exports look like step 10.10 again |
+| 10.15 | Print a receipt and a report card in dark mode | Dark text on white paper |
+
+## 11. Admissions
+
+| # | Do | Expect |
+|---|---|---|
+| 11.1 | Admissions › Intakes: create an intake for JHS 1 with 1 place, status **Open**, dates around today | Marked **Taking applications** |
+| 11.2 | In a private window open `/admissions/apply` and send an application with your email | A reference and a private link; the email is printed in the terminal |
+| 11.3 | Send the same child again | Refused: already applied |
+| 11.4 | Send a second child | Accepted |
+| 11.5 | As staff, offer the first child a place with an answer-by date and a message | The family's private page shows the offer and the message, never the internal note |
+| 11.6 | Offer the second child a place | Refused because the level is full, unless you choose to go over |
+| 11.7 | On the private page, accept the offer | Status becomes **Accepted** |
+| 11.8 | As staff, choose **Enrol as learner** and pick JHS 1 A | A learner with an admission number, guardian and class |
+| 11.9 | Open `/admissions/track` without the part after `#`, or change one letter of it | No application is shown |
+| 11.10 | Close the intake | The public form says applications are closed |
+
+## 12. Family access
+
+| # | Do | Expect |
+|---|---|---|
+| 12.1 | On Ama's profile › Guardians choose **Give portal access** | An invitation is sent to the guardian |
+| 12.2 | Accept it in a private window and sign in | Lands on **Family**, with no staff menus |
+| 12.3 | Look at Results before and after publishing a term (section 9) | Nothing at first, not even remarks; then the report card |
+| 12.4 | Look at Attendance and Fees | Same totals as staff see, without staff notes. Fees show only to the primary contact and fee payers |
+| 12.5 | Put another learner's id from a staff address in `/api/family/learners/<id>` | Not found |
+| 12.5a | Export an invoice from the Fees tab as the primary contact | The invoice opens in the school's design |
+| 12.5b | Look at the page as a guardian who is not the primary contact or a fee payer | The learner's photo shows; there are no fees and nothing to export |
+| 12.6 | Give Kofi himself access from the learner menu | He sees his own results and attendance, no fees |
+| 12.7 | Give access to a guardian whose email belongs to a teacher | Linked at once; the teacher gets a **Family** menu item |
+| 12.8 | Choose **Remove portal access** | The family page is empty on the next load |
+
+## 12a. Schedule
+
+| # | Do | Expect |
+|---|---|---|
+| 12a.1 | Schedule › School day: choose **Start with a common day**, adjust and save | Periods and breaks in time order |
+| 12a.2 | Make two periods overlap | An error under the period; you cannot save |
+| 12a.3 | Timetables: pick a term and class, click a cell and add a subject, teacher and room | The lesson shows in the grid |
+| 12a.4 | Give the same teacher (then the same room) a lesson in another class at that time | Refused, naming the clash |
+| 12a.5 | Look at Schedule as that teacher before and after you **publish** | Nothing at first, then the lessons |
+| 12a.6 | Activities: add one for staff only, one for families, and one that repeats weekly | Each shows on the right days |
+| 12a.7 | Open Family › Schedule as a guardian | Only the child's class and family activities, not the staff one |
+| 12a.8 | Compare a subject in Week, Timetables and Family › Schedule | The same colour everywhere |
+| 12a.9 | Open Week during school hours | Today is highlighted and the current period is marked **Now** |
+| 12a.10 | Add, change and delete an activity | Each toast has a title and a short description; the delete button is red, its toast is not |
+| 12a.10a | Activities: **Add public holidays**, check the dates and add them | They show in green with a palm tree; adding them again adds nothing |
+| 12a.10b | Open Week for a week with a holiday, and one during a vacation | Holiday, weekend and vacation days are marked, with an icon and no lessons |
+| 12a.11 | Switch to French and save something | The toast is in French |
+
+## 12a-2. Confirmations and instant changes
+
+| # | Do | Expect |
+|---|---|---|
+| 12a-2.1 | Edit a subject and save | A dialog asks first; **Cancel** keeps the form open with your changes |
+| 12a-2.2 | Delete a subject no class uses | A red dialog with **Cancel** selected; the row disappears at once |
+| 12a-2.3 | Delete a subject a class uses | The row comes back and a toast says why |
+| 12a-2.4 | Record a payment | The dialog shows the amount and method before anything is saved |
+| 12a-2.5 | Change marks, then open another page | A dialog asks whether to leave without saving |
+| 12a-2.6 | Settings › Assessment | Each scheme is a card with a 0–100 scale; choosing it opens every grade in a side panel |
+| 12a-2.7 | Open a list with more than 10 entries, such as Subjects | "Showing 1–10 of …" with page buttons; clicking a column title sorts |
+| 12a-2.8 | Stop one service and open a page that uses it | A calm message says what could not be loaded, with **Try again** |
+
+## 12b. Organogram
+
+| # | Do | Expect |
+|---|---|---|
+| 12b.1 | Organogram: **Use a starter structure**, or add a first position | It shows in the **Directory** view |
+| 12b.2 | Add positions that report to it and choose who holds them | Folders open and close; empty positions say "Vacant" |
+| 12b.3 | Switch to **Tree**, zoom, and drag a position onto another | It moves with everyone below it |
+| 12b.4 | Drag a manager onto someone below them | Refused |
+| 12b.5 | Look as a teacher | You can read it but not change it |
+
+## 12c. Audit log
+
+| # | Do | Expect |
+|---|---|---|
+| 12c.1 | Change a role, a mark and a payment, then open Audit log | Each has who, what and when |
+| 12c.2 | Filter by person, area and dates; export | The file matches the filter; the export is recorded too |
+| 12c.3 | Open `/audit` as a teacher | Refused |
+| 12c.4 | On the test branch as the owner, run `delete from audit.events;` | Refused by the database |
+
+## 13. Dashboard, languages and devices
+
+| # | Do | Expect |
+|---|---|---|
+| 13.1 | Open the dashboard with the browser's Network tab filtered on `/api/` | One `/api/dashboard` request; all sections appear together |
+| 13.2 | Compare the charts with sections 7–8 | 4 learners by level, today's attendance by class |
+| 13.3 | Stop only the academic service, then reload | Its sections show an error; the rest of the page still works |
+| 13.4 | Switch to French and Spanish | Menus, forms and errors are translated |
+| 13.5 | Try dark mode and a phone-sized window | Nothing overlaps; the menu becomes a drawer |
+| 13.6 | Use only the keyboard on the sign-in page and register | Every control is reachable and shows focus |
+
+Page tools:
+
+| # | Do this | Expect |
+|---|---|---|
+| 13.T1 | Press the refresh button in the header | The data reloads and the button counts down from 2:00 |
+| 13.T2 | Hard refresh (Ctrl+Shift+R) during the countdown | The countdown continues |
+| 13.T3 | Open another page | Its refresh button is active: the wait is per page |
+| 13.T4 | Change your name in Settings without saving, then refresh with the button | You are asked first; Cancel keeps what you typed |
+| 13.T5 | Press Ctrl+K (or `/`), type `invo`, press Enter | The Invoices page opens |
+| 13.T6 | Press G, then L | The Learners page opens |
+| 13.T7 | Scroll the sidebar menu down and back up | The logo gets shorter but keeps its full width, then returns to full size |
+
+### Adding several entries
+
+| # | Do | Expect |
+|---|---|---|
+| 13.T8 | **Academics → Subjects → Add**, fill two rows, leave the third empty, select **Add 2** | "2 subjects added"; the empty row is ignored |
+| 13.T9 | Add a code that is already in the list | "Already used" under it before saving |
+| 13.T10 | Copy two columns (code, name) from a spreadsheet and paste into the first code field | One row per line, both columns filled |
+| 13.T11 | Repeat with levels, classes, programmes and houses | The same form; classes share one year |
+
+### Sender addresses
+
+| # | Do | Expect |
+|---|---|---|
+| 13.T12 | **Settings → Email** without your own mail server | No **Sender addresses** section |
+| 13.T13 | Save your own mail server, set an Admissions address, then send a test as **Admissions** | The email comes from that address |
+
+## 14. Security between schools
+
+Create a second school account on the **test branch**, as the owner role, in the Neon SQL editor:
+
+```sql
+do $$
+declare
+  v_tenant uuid := uuidv7();
+  v_user uuid := uuidv7();
+begin
+  perform set_config('app.tenant_id', v_tenant::text, true);
+  insert into tenant.tenants (id, slug, name, status, timezone)
+    values (v_tenant, 'adom', 'Adom International School', 'active', 'Africa/Accra');
+  insert into tenant.domains (tenant_id, host, is_primary, verified_at)
+    values (v_tenant, 'adom.localhost', true, now());
+  insert into identity.users (id, email, password_hash, name, status, email_verified_at)
+    values (v_user, 'admin@adom.localhost', '!', 'Adom Administrator', 'active', now());
+  insert into identity.memberships (tenant_id, user_id, role, status)
+    values (v_tenant, v_user, 'tenant_admin', 'active');
+end $$;
+```
+
+`'!'` is not a valid password hash, so nobody can sign in until the admin uses **Forgot password** at
+<http://adom.localhost:3000/auth/forgot-password>.
+
+| # | Do | Expect |
+|---|---|---|
+| 14.1 | Sign in at `adom.localhost:3000` | Empty school; no Akoma data anywhere |
+| 14.2 | Use Akoma's admin account at `adom.localhost:3000` | Sign-in refused |
+| 14.3 | While signed in to Adom, open `/learners/<id>` with an id copied from Akoma | Not found |
+| 14.4 | Call a service without the internal token (below) | `401` |
+| 14.5 | Call the portal API signed out (below) | `401` |
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:3008/internal/v1/dashboard"
+```
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" "http://akoma.localhost:3000/api/dashboard"
+```
+
+### Creating schools
+
+Make the demo administrator a system owner on the **test branch**, as the owner role, in the Neon SQL editor:
+
+```sql
+insert into identity.platform_admins (user_id)
+select id from identity.users where email = 'admin@akoma.localhost'
+on conflict (user_id) do nothing;
+```
+
+| # | Do | Expect |
+|---|---|---|
+| 14.6 | Sign in as another Akoma account | No **System** group in the menu; `/platform/schools` returns to the dashboard |
+| 14.7 | Sign in as the demo administrator without two-step sign-in and open **System → All schools** | You are asked to turn on two-step sign-in first |
+| 14.8 | Turn it on in **Settings → Security**, then open the page again | Every school is listed |
+| 14.9 | **Create school**: type "Ridge School" | The short name fills in as `ridge-school`, with the address below it |
+| 14.10 | Change the short name to `www`, then to `akoma` and send | Refused as reserved; then "Another school already uses the short name akoma" |
+| 14.11 | Create it with your own email as administrator | "School created"; an email arrives with a link to `ridge-school.localhost:3000` |
+| 14.12 | Open the school in the list, correct the email and send again | The first link no longer works |
+| 14.13 | Accept the new link and sign in | An empty school, and no **System** group |
+| 14.14 | Open the school in the list again | It has an administrator, and the invitation form is gone |
+
+## 15. When something fails
+
+| Symptom | Likely cause |
+|---|---|
+| `relation "assessment…" does not exist` or a 502 on Assessment | The latest migrations are not applied to the database the services use |
+| Every signed-in page fails and the identity log says `platform_admins` does not exist | Run `pnpm db:migrate` as the owner role |
+| `permission denied for schema …` | Grants in 1.4 are missing |
+| 500 "NITRO_INTERNAL_SERVICE_TOKEN is required" | A `.env` is missing the token, or the service was not restarted |
+| `401 INTERNAL_AUTH_REQUIRED` | The portal's and services' tokens differ |
+| A teacher sees no classes | The teacher is not assigned to a class (6.6) |
+| Two-step sign-in cannot be turned on | `NITRO_TWO_FACTOR_ENCRYPTION_KEY` is missing in `services/identity/.env` (1.7) |
+| "No institution is available at this address" | The host has no row in `tenant.domains` |
+
+Record each failure with the step number, the account used, the page address, and the error lines from
+the `pnpm dev` terminal.
+
+## 16. After hosting: production-only checks
+
+These cannot be tested locally. Run them on the hosted staging site first.
+
+| # | Do | Expect |
+|---|---|---|
+| 16.1 | Settings › Email: send a test message | Arrives in a real inbox, not in spam |
+| 16.2 | Forgot password and an invitation | Emails arrive; links start with `https://` and the school's own address |
+| 16.3 | Repeat 4.3 | Still limited: the Cloudflare rate limiter is working |
+| 16.4 | Check the session cookie in the browser | `Secure`, `HttpOnly`, and no `Domain` value |
+| 16.5 | Repeat section 14 with two real hostnames | Same results |
+| 16.6 | Run `pnpm db:rls-check` with the production runtime role | All `PASS` |
+
+## 17. Not built yet, so not tested here
+
+Online payments, fee reminders, application documents and fees, CSV import, absence alerts, automatic
+timetables, substitutions, and making two-step sign-in compulsory for a role. The full list is in the
+[action checklist](../plans/delivery/action-checklist.md).

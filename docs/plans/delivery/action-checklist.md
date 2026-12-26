@@ -1,0 +1,422 @@
+# Master Action Checklist
+
+> **Status:** Living · **Owner:** Product & Engineering · **Updated:** 2026-12-23
+>
+> Every action the platform must support, grouped by module. **Status is implementation status**, not
+> whether the action is specified — every action below has a written requirement or design in
+> [`docs/`](../../README.md). Update this file in the same PR that changes an action's status.
+
+## Status legend
+
+| Symbol | Meaning                                                                              |
+| ------ | ------------------------------------------------------------------------------------ |
+| ✅     | **Done** — implemented and verified by code, test, build or runtime check            |
+| 🟡     | **Partial** — scaffold, static prototype or declared contract; not usable end-to-end |
+| ⬜     | **Not started** — no implementation yet                                              |
+| 🔒     | **Blocked** — needs a decision, credential or external dependency                    |
+
+## Current position
+
+| Phase            | Status | Evidence / gap                                                                                                              |
+| ---------------- | ------ | --------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Discovery    | ✅     | Vision, personas, requirements, risks, cost, capability map                                                                 |
+| 1 — Architecture | ✅     | System architecture, service catalog, data model, security, ADRs                                                            |
+| 2 — Foundation   | 🟡     | Services, portal, Postgres + RLS, sign-in, two-step sign-in, audit log, tenant resolution and mail are built. Missing: a hosted environment, tenant provisioning |
+| 3 — Core MVP     | 🟡     | School setup, organogram, roles, learners, schedule, attendance, assessment, fees, admissions and family access are built. Missing: online payments, ledger, documents, imports |
+| 4 — Expansion    | 🟡     | Schedule built by hand; no generator, HR/payroll, LMS, library, transport, hostel, health, comms |
+| 5 — Hardening    | ⬜     | Pen test, load, DR, accessibility audit, SOC 2 readiness                                                                    |
+| 6 — Pilot & UAT  | ⬜     | Pilot institutions, migration, UAT, hypercare                                                                               |
+| 7 — GA & operate | ⬜     | Wave rollout, SLOs, support scale, cost optimisation                                                                        |
+
+### What is actually running today
+
+| Capability                      | Status | Evidence                                                                 |
+| ------------------------------- | ------ | ------------------------------------------------------------------------ |
+| Monorepo + Turborepo            | ✅     | `apps/*`, `services/*`, `packages/*`; `pnpm typecheck/test/build` in CI                        |
+| Nuxt portal                     | 🟡     | Auth pages, admin mail settings, i18n en/fr/es; security headers; localised API errors         |
+| Seven service Workers + portal  | 🟡     | gateway, tenant, identity, notification, translation (+ authorization, audit skeletons)       |
+| Shared packages                 | ✅     | `contracts`, `platform`, `domain-kit`, `database`; tests under `test/`                         |
+| Generated OpenAPI + Swagger UI  | ✅     | `nitro dev` only; never served in production (`openAPI.production: false`)                     |
+| Drizzle v1 RC + migration + MCP | ✅     | Schema by entity, migrations, `db:doctor`, `withTenant`, guarded seed                          |
+| Self-hosted auth flows          | 🟡     | Signup/verify/resend/login/logout/forgot/reset/change, optional two-step sign-in, audited; no account lockout |
+| Tenant resolution by host       | 🟡     | Verified domains of open tenants; 60 s cache; not yet on Hyperdrive                            |
+| Domain-scoped sessions          | 🟡     | Host-only cookie, 8 h, re-validated every request (30 s cache), live role                      |
+| Internal service auth           | 🟡     | Phase 1 shared token + binding-only reachability; phase 2 signed tokens pending (ADR-0013)    |
+| Auth rate limiting              | 🟡     | `AUTH_RATE_LIMITER` per IP + subject; no Turnstile/lockout                                     |
+| UUIDv7                          | ✅     | DB default `uuidv7()`; Zod `uuidV7Schema`                                                       |
+| Nuxt auto-imports               | ✅     | `imports.autoImport = true`                                                                     |
+| CI                              | ✅     | i18n check, lint, typecheck, test, build, Wrangler dry-run, Postgres 18 RLS job                |
+| PostgreSQL / Hyperdrive / RLS   | 🟡     | RLS migration + doctor + CI; Hyperdrive not configured; dev DB migration pending              |
+| Authorization PDP / Cedar       | ⬜     | Roles and permissions are tenant data; no policy engine                                                    |
+| Tenant provisioning             | 🟡     | System owners create schools on a screen; no suspension or removal screen yet |
+| Audit outbox / Queue            | 🟡     | Append-only `audit.events`, written after each change (best effort); no outbox, queue or hash chain |
+| Terraform / preview envs        | ⬜     | Not created                                                                                     |
+| Observability / SLOs / DR       | ⬜     | Not created                                                                                     |
+| E2E / load / security tests     | ⬜     | Not created                                                                                     |
+
+**Not yet implemented (security-relevant):** compulsory two-step sign-in per role, Turnstile/CAPTCHA,
+account lockout/backoff beyond rate limits, Hyperdrive binding config, SPF/DKIM checks for tenant
+From domains, DNS-rebinding/private-IP checks for SMTP hosts, Argon2id, internal token rotation
+tooling, automated session/token invalidation after a PITR restore.
+
+**Databases:** each one needs `pnpm db:migrate` before it runs this code; the newest migrations are
+`learner_photo_invoice_design` and `schedule_organogram_audit_two_factor`. Until then sign-in fails.
+
+**Current phase:** Phase 3 — Core MVP features, with the open Phase 2 items in
+[Phase 2 status](phase-2-status.md).
+
+---
+
+## 1. Public site, access and identity
+
+| Action                                    | Persona            | Status | Notes                                                                         |
+| ----------------------------------------- | ------------------ | ------ | ----------------------------------------------------------------------------- |
+| View public institution/programme pages   | Visitor            | 🟡     | Static Nuxt prototype; no tenant-aware content                                |
+| Start an application from the public site | Prospective family | 🟡     | `/admissions/apply`; no documents or application fee |
+| Sign up / accept an invitation            | New user           | 🟡     | Self-signup with uniform response + verification; invitation acceptance built; role self-selection pending decision |
+| Log in with email/password                | All                | 🟡     | Implemented (verified email, open tenant, active membership, rate-limited, audited); optional second step |
+| Log out                                   | All                | 🟡     | Clears `nuxt-auth-utils` cookie and revokes the session row                   |
+| Resolve tenant from the request host      | Platform           | 🟡     | Verified domains of open tenants; 60 s cache; Hyperdrive pending              |
+| Log in with school SSO (SAML/OIDC)        | Staff/learner      | ⬜     | Optional enterprise federation; self-hosted login is primary                  |
+| Enrol MFA (passkey/TOTP)                  | All                | 🟡     | Authenticator app and recovery codes; no passkeys                             |
+| Reset password / recover account          | All                | 🟡     | Forgot/reset/change implemented; revokes sessions in all tenants; audited     |
+| Switch tenant/institution                 | Multi-tenant user  | ⬜     | No session/tenant context                                                     |
+| Update own profile                        | All                | 🟡     | Settings › Profile: name |
+| Invite user / resend invite / revoke      | Admin              | 🟡     | Identity + People pages |
+| Assign/remove roles and scopes            | Admin              | 🟡     | Default roles can be changed, own roles created, several per person; no per-school scopes yet |
+| Delegate administration to a head teacher | Tenant admin       | 🟡     | Own role with chosen permissions; applies to every school of the tenant |
+| Provision/deprovision users via SCIM      | IT admin           | ⬜     | Optional enterprise SCIM; not implemented                                     |
+| Create/rotate/revoke API keys             | Integrator         | ⬜     | No API keys                                                                   |
+| Use Drizzle v1 RC + MCP                   | Engineer           | ✅     | `@athena/database`, generated migration, `opencode.json` MCP                  |
+| Apply migration + seed local Postgres     | Engineer           | 🟡     | Works (CI Postgres 18); latest migration not yet applied to Neon dev DB       |
+| Break-glass support access                | Platform operator  | ⬜     | No flow                                                                       |
+| Revoke sessions/devices                   | Admin/user         | 🟡     | Logout + password change/reset revoke; no device list/admin UI                |
+| View/export audit trail                   | Auditor/admin      | ✅     | Audit log page: filters and CSV export                                        |
+| Health check                              | Platform           | ✅     | `/health` on all services; gateway `/api/v1/health`                           |
+| View generated API docs                   | Developer          | ✅     | `/openapi.json` and `/docs` under `nitro dev` only                            |
+
+## 2. Tenant and institution setup
+
+| Action                                           | Persona           | Status | Notes                        |
+| ------------------------------------------------ | ----------------- | ------ | ---------------------------- |
+| Create a tenant (provision)                      | Platform operator | ✅     | School, address and administrator invitation in one step |
+| Configure plan, entitlements and region          | Platform operator | ⬜     | No tenant API                |
+| Create an institution (school/college/campus)    | Tenant admin      | 🟡     | Built (setup foundation) |
+| Create a campus and address                      | Tenant admin      | 🟡     | Built (setup foundation) |
+| Configure timezone, currency, locale             | Tenant admin      | 🟡     | Per school |
+| Brand the portal (logo/colours/domain)           | Tenant admin      | 🟡     | School colours, and a logo in private R2 storage |
+| Map a custom domain + TLS                        | Tenant admin      | ⬜     | No Cloudflare for SaaS setup |
+| Configure institution type (creche → university) | Tenant admin      | 🟡     | Type drives calendar, levels and wording |
+| Configure academic year and terms                | Registrar         | 🟡     | Terms/semesters/trimesters/quarters/blocks/intakes/year-round |
+| Configure levels/age bands                       | Registrar         | 🟡     | Templates per school type |
+| Create programmes                                | Registrar         | 🟡     | Built (setup foundation) |
+| Create courses/subjects with credits             | Registrar         | 🟡     | Built (setup foundation) |
+| Version a curriculum/framework                   | Academic lead     | ⬜     | No curriculum API            |
+| Create sections/classes with capacity            | Registrar         | 🟡     | Built (setup foundation) |
+| Assign teachers to sections                      | Registrar         | 🟡     | Class teachers and subject teachers |
+| Create rooms and resources                       | Operations        | ⬜     | No academic API              |
+| Configure grading schemes                        | Academic lead     | 🟡     | Settings › Assessment |
+| Configure calendar/holidays                      | Registrar         | ⬜     | No calendar API              |
+| Bulk import institution setup                    | Tenant admin      | ⬜     | No import tooling            |
+| Roll over to a new academic year                 | Registrar         | ⬜     | No rollover workflow         |
+
+## 3. Admissions
+
+| Action                                     | Persona            | Status | Notes                   |
+| ------------------------------------------ | ------------------ | ------ | ----------------------- |
+| Open/close an intake                       | Admissions officer | 🟡     | Dates, levels and places per intake |
+| Publish an application form                | Admissions officer | ⬜     | No form builder         |
+| Save an application draft                  | Applicant          | ⬜     | No public apply flow    |
+| Upload application documents               | Applicant          | ⬜     | No document service API |
+| Pay an application fee                     | Applicant          | ⬜     | No payments             |
+| Submit an application                      | Applicant          | 🟡     | Public form, or added by staff; duplicate child refused per intake |
+| Track application status                   | Applicant          | 🟡     | Private link by email |
+| Review/score an application                | Admissions officer | 🟡     | Review status, internal notes, history; no scoring |
+| Detect duplicate applicants                | Admissions officer | 🟡     | Same name and birth date in an intake; existing guardians found by phone |
+| Waitlist an applicant                      | Admissions officer | 🟡     | Status only; no automatic promotion |
+| Issue an offer                             | Admissions officer | 🟡     | Answer-by date, message, places checked |
+| Accept an offer / pay deposit              | Applicant          | 🟡     | Accept online; no deposit |
+| Decline or let an offer expire             | Applicant/system   | 🟡     | Declined online; an expired offer cannot be accepted |
+| Convert an accepted applicant to a learner | Registrar          | 🟡     | Learner, guardian and class in one transaction |
+| Bulk import/export applications            | Admissions officer | ⬜     | No import tooling       |
+
+## 4. Student records, guardians and enrolment
+
+| Action                                 | Persona            | Status | Notes                   |
+| -------------------------------------- | ------------------ | ------ | ----------------------- |
+| Create a learner record                | Registrar          | 🟡     | Learners page + `POST student/learners` (guardians and first class in one transaction) |
+| Edit learner profile                   | Registrar          | 🟡     | Profile page with Overview / Guardians / Enrolment history; health notes only for `learners.manage` |
+| Generate/assign a student number       | Registrar          | 🟡     | `<school code>/<year>/<0001>` from an atomic per-school, per-year counter, or typed by the school |
+| Link a guardian to a learner           | Registrar          | 🟡     | New or existing guardian (found by phone, shared by siblings); relationship, primary, emergency, fee payer, pick-up, lives with |
+| Verify guardian relationship           | Registrar          | ⬜     | No verification flow    |
+| Invite guardian to the portal          | Registrar          | 🟡     | From the learner profile; learners can have accounts too |
+| Manage authorised pick-up persons      | Guardian/registrar | ⬜     | No student API          |
+| Record consent (medical, media, trips) | Guardian           | ⬜     | No consent API          |
+| Create/manage a support plan/IEP       | SEN lead           | ⬜     | No student API          |
+| Change learner status                  | Registrar          | 🟡     | Active, suspended, graduated, transferred, withdrawn, deceased; leaving closes the active enrolment |
+| Enrol a learner in a section/term      | Registrar          | 🟡     | Class per academic year; one active enrolment per learner per year; closed years refused |
+| Bulk enrol a cohort                    | Registrar          | 🟡     | Class roster › Enrol learners (up to 200, all or nothing); no CSV import yet |
+| Enforce section capacity               | Registrar          | 🟡     | Class row locked (`FOR UPDATE`) during enrolment; `CLASS_FULL` unless overridden |
+| Transfer a learner between sections    | Registrar          | 🟡     | Move class within a year keeps history (`moved` + new row) |
+| Withdraw a learner                     | Registrar          | 🟡     | Status change or end enrolment (completed, promoted, repeated, transferred, withdrawn) |
+| Move a learner to alumni               | Registrar          | 🟡     | `graduated` status closes the enrolment as completed; no alumni portal |
+| Search learner records                 | Staff              | 🟡     | Name/admission-number search with level, class, status and house filters (Postgres ILIKE; no search service) |
+| Export learner records                 | Admin              | ⬜     | No export/audit         |
+
+## 5. Scheduling and timetabling
+
+| Action                               | Persona          | Status | Notes                   |
+| ------------------------------------ | ---------------- | ------ | ----------------------- |
+| Define periods/day structure         | Registrar        | ✅     | Schedule › School day |
+| Generate a timetable                 | Scheduler        | ⬜     | No generator            |
+| Manually edit and validate timetable | Scheduler        | ✅     | Schedule › Timetables |
+| Detect teacher/room/learner clashes  | Scheduler        | ✅     | Teacher and room, across schools; one lesson per class and period |
+| Publish a timetable                  | Scheduler        | ✅     | Per term, for the whole school; hidden until published |
+| View timetable by learner            | Learner/guardian | ✅     | Family › Schedule |
+| View timetable by teacher            | Teacher          | ✅     | Schedule › Week |
+| View timetable by room               | Operations       | ✅     | Schedule › Week |
+| Record a substitution                | Scheduler        | ⬜     | No scheduling API       |
+| Schedule exams and rooms             | Exams officer    | ⬜     | No exam scheduling      |
+| Assign invigilators                  | Exams officer    | ⬜     | No exam scheduling      |
+
+## 6. Attendance
+
+| Action                            | Persona           | Status | Notes                    |
+| --------------------------------- | ----------------- | ------ | ------------------------ |
+| Open a register (daily/period)    | Teacher           | 🟡     | Daily, or morning + afternoon per school; class teachers only |
+| Mark attendance online            | Teacher           | 🟡     | Present/late/absent/excused/sick/suspended/remote/not expected, reasons, minutes late; drafts, submit, version check |
+| Mark attendance offline           | Teacher           | ⬜     | No PWA/offline queue     |
+| Sync offline records exactly once | Teacher           | ⬜     | No idempotent sync       |
+| Correct an attendance record      | Teacher/registrar | 🟡     | Teachers within the edit window, managers any day; reason required; additive `attendance.corrections` |
+| Submit an absence request         | Guardian          | ⬜     | No portal/API            |
+| Approve/reject an absence         | Registrar         | ⬜     | No workflow              |
+| Configure absence thresholds      | Admin             | 🟡     | Settings › Attendance: registers per day, edit window, weekends, low-attendance %; no escalation yet |
+| Send absence alerts to guardians  | System            | ⬜     | No notification pipeline |
+| Record staff clock-in/out         | Staff             | ⬜     | No staff attendance      |
+| View attendance summaries         | Staff/guardian    | 🟡     | Staff reports and the family page |
+| Export attendance reports         | Admin             | 🟡     | Class report CSV (client-side); export not audited yet |
+
+## 7. Assessment, report cards and transcripts
+
+| Action                            | Persona       | Status | Notes                       |
+| --------------------------------- | ------------- | ------ | --------------------------- |
+| Configure a grading scheme        | Academic lead | 🟡     | Presets (WASSCE, BECE, standards-based, letters, GPA) or own bands; versioned |
+| Configure GPA/competency rules    | Academic lead | 🟡     | GPA preset with grade points; no competency model |
+| Create an assessment              | Teacher       | 🟡     | Per class, subject and term; class teachers, subject teachers and managers |
+| Enter marks individually          | Teacher       | 🟡     | Mark sheet with flags, drafts, version check, reasoned corrections |
+| Bulk import marks                 | Teacher       | ⬜     | No import tooling           |
+| Score with a rubric               | Teacher       | ⬜     | No rubric support           |
+| Submit marks for moderation       | Teacher       | ⬜     | No moderation workflow      |
+| Moderate marks                    | Moderator     | ⬜     | No moderation workflow      |
+| Approve results at exam board     | Exams officer | ⬜     | No exam board workflow      |
+| Publish results                   | Exams officer | 🟡     | Per class and term, by managers; frozen and marks locked until reopened |
+| Generate report cards             | Registrar     | 🟡     | Per learner and term, printable; no bulk or PDF export |
+| Issue transcripts                 | Registrar     | ⬜     | No transcript workflow      |
+| Verify a transcript               | Third party   | ⬜     | No verification endpoint    |
+| Reissue/amend a transcript        | Registrar     | ⬜     | No versioning               |
+| Compute GPA/CGPA                  | System        | ⬜     | No grading engine           |
+| Decide progression/standing       | Exam board    | ⬜     | No progression rules        |
+| Record competency evidence (TVET) | Assessor      | ⬜     | No competency model         |
+| Handle a result appeal            | Registrar     | ⬜     | No appeal workflow          |
+
+## 8. Finance — billing, payments, ledger and payroll
+
+| Action                            | Persona          | Status | Notes                   |
+| --------------------------------- | ---------------- | ------ | ----------------------- |
+| Configure a fee schedule          | Finance admin    | 🟡     | Per term or year, by level |
+| Add fee items and instalments     | Finance admin    | 🟡     | Fee lines for everyone, day learners or boarders; no instalments |
+| Assign fees to a learner/cohort   | Finance admin    | 🟡     | Bulk issue with preview; one-off invoice per learner |
+| Configure discounts/scholarships  | Finance admin    | 🟡     | Discount per invoice with a reason; no scholarship rules |
+| Issue an invoice                  | Billing officer  | 🟡     | Numbered per school; never issued twice for the same fees |
+| View/print an invoice             | Guardian/learner | ✅     | Exports in the school's own design, for staff and families; PDF through the browser |
+| Issue a credit note               | Finance manager  | ⬜     | No billing API          |
+| Send a statement/dunning reminder | Finance          | ⬜     | No billing/notification |
+| Pay by card                       | Guardian         | ⬜     | No PSP integration      |
+| Pay by bank transfer              | Guardian         | ⬜     | No reconciliation       |
+| Pay by mobile money               | Guardian         | ⬜     | No PSP integration      |
+| Record a cash/cheque receipt      | Cashier          | 🟡     | Cash, mobile money, bank, card, cheque; printable receipt |
+| Receive and verify a PSP webhook  | System           | ⬜     | No payments service     |
+| Allocate a payment to an invoice  | System/finance   | 🟡     | Oldest first, credit kept |
+| Handle an unmatched payment       | Finance          | ⬜     | No reconciliation queue |
+| Refund a payment                  | Finance manager  | ⬜     | No refund workflow      |
+| Reconcile daily settlement        | Finance          | ⬜     | No reconciliation       |
+| Configure chart of accounts       | Accountant       | ⬜     | No ledger               |
+| Post a journal                    | Accountant       | ⬜     | No ledger               |
+| View trial balance/statements     | Finance manager  | ⬜     | No ledger reporting     |
+| Configure and track budgets       | Finance manager  | ⬜     | No budget module        |
+| Raise a purchase order            | Procurement      | ⬜     | No procurement          |
+| Receive goods and match invoice   | Procurement      | ⬜     | No procurement          |
+| Run payroll                       | Payroll officer  | ⬜     | No payroll              |
+| Approve/lock payroll              | Payroll manager  | ⬜     | No payroll              |
+| Generate payslips                 | Payroll          | ⬜     | No payroll              |
+| Generate statutory/bank files     | Payroll          | ⬜     | No payroll              |
+
+## 9. HR
+
+| Action                                 | Persona       | Status | Notes            |
+| -------------------------------------- | ------------- | ------ | ---------------- |
+| Create a staff record                  | HR officer    | ⬜     | No HR API        |
+| Manage contracts and effective dates   | HR officer    | ⬜     | No HR API        |
+| Record qualifications/certifications   | HR officer    | ⬜     | No HR API        |
+| Request/approve leave                  | Staff/manager | ⬜     | No HR API        |
+| Track leave balances                   | HR            | ⬜     | No HR API        |
+| Manage recruitment pipeline            | HR            | ⬜     | No recruitment   |
+| Record appraisals                      | Manager       | ⬜     | No appraisal     |
+| Staff self-service (payslips, profile) | Staff         | ⬜     | No portal        |
+| Alert on expiring certifications       | HR            | ⬜     | No notifications |
+
+## 10. Operations
+
+| Action                             | Persona           | Status | Notes                     |
+| ---------------------------------- | ----------------- | ------ | ------------------------- |
+| Catalogue a library title/copy     | Librarian         | ⬜     | No library API            |
+| Issue/return a book                | Librarian         | ⬜     | No library API            |
+| Reserve a title                    | Learner           | ⬜     | No library API            |
+| Charge/waive a library fine        | Librarian         | ⬜     | No library/billing link   |
+| Create a transport route/stop      | Transport manager | ⬜     | No transport API          |
+| Assign a learner to a route        | Transport manager | ⬜     | No transport API          |
+| Start/end a trip                   | Driver            | ⬜     | No transport API          |
+| View live trip status              | Guardian          | ⬜     | No realtime/transport API |
+| Record a transport incident        | Transport manager | ⬜     | No transport API          |
+| Allocate a hostel bed              | Warden            | ⬜     | No hostel API             |
+| Take hostel roll-call              | Warden            | ⬜     | No hostel API             |
+| Approve an exeat                   | Warden/guardian   | ⬜     | No hostel API             |
+| Log a visitor                      | Warden            | ⬜     | No visitor log            |
+| Record stock receipt/issue         | Storekeeper       | ⬜     | No inventory API          |
+| Track an asset/custodian           | Operations        | ⬜     | No inventory API          |
+| Schedule maintenance               | Operations        | ⬜     | No inventory API          |
+| Record a clinic visit              | Nurse             | ⬜     | No health API             |
+| Administer medication              | Nurse             | ⬜     | No health API             |
+| Record immunisation                | Nurse             | ⬜     | No health API             |
+| Flag an allergy                    | Nurse             | ⬜     | No health API             |
+| Configure meal plans/allergy flags | Cafeteria         | ⬜     | Post-GA                   |
+| Book a facility                    | Operations        | ⬜     | Post-GA                   |
+
+## 11. Learning, communication and engagement
+
+| Action                            | Persona          | Status | Notes                |
+| --------------------------------- | ---------------- | ------ | -------------------- |
+| Publish course resources          | Teacher          | ⬜     | No LMS API           |
+| Create an assignment              | Teacher          | ⬜     | No LMS API           |
+| Submit an assignment              | Learner          | ⬜     | No LMS API           |
+| Grade with a rubric               | Teacher          | ⬜     | No LMS API           |
+| Take a quiz                       | Learner          | ⬜     | No LMS API           |
+| Post in a moderated discussion    | Learner/teacher  | ⬜     | No LMS API           |
+| Send an announcement              | Admin/teacher    | ⬜     | No communication API |
+| Message a teacher/guardian        | Guardian/teacher | ⬜     | No messaging         |
+| Set notification preferences      | All              | ⬜     | No notification API  |
+| Send an emergency broadcast       | Authorised staff | ⬜     | No notification API  |
+| Record a behaviour/merit incident | Teacher          | ⬜     | No engagement API    |
+| Apply a sanction/reward           | Pastoral lead    | ⬜     | No engagement API    |
+| Manage a club/activity            | Activities lead  | ⬜     | No engagement API    |
+| Manage alumni directory           | Alumni office    | ⬜     | Post-GA              |
+| Run a fundraising campaign        | Advancement      | ⬜     | Post-GA              |
+| Manage research/grants            | Research office  | ⬜     | Post-GA              |
+| Manage accreditation evidence     | Quality lead     | ⬜     | Post-GA              |
+
+## 12. Reporting, API and integrations
+
+| Action                               | Persona          | Status | Notes                                 |
+| ------------------------------------ | ---------------- | ------ | ------------------------------------- |
+| View role-scoped dashboards          | Admin/leadership | ⬜     | No reporting service                  |
+| Run an ad-hoc report                 | Admin            | ⬜     | No reporting service                  |
+| Export CSV/XLSX/PDF                  | Admin            | ⬜     | No export pipeline                    |
+| Schedule a report                    | Admin            | ⬜     | No scheduler                          |
+| View cross-institution analytics     | Group admin      | ⬜     | No reporting service                  |
+| Use the public REST API              | Integrator       | 🟡     | Gateway skeleton; no domain endpoints |
+| Subscribe to webhooks                | Integrator       | ⬜     | No integration service                |
+| Import/export CSV                    | Admin            | ⬜     | No import tooling                     |
+| OneRoster/Ed-Fi import               | Integrator       | ⬜     | No adapter                            |
+| Google Workspace / Microsoft 365 SSO | IT admin         | ⬜     | No integration                        |
+| Moodle/LTI integration               | Teacher          | ⬜     | No integration                        |
+| Accounting export                    | Finance          | ⬜     | No integration                        |
+| Government EMIS export               | Admin            | ⬜     | No integration                        |
+| Biometric/turnstile device feed      | Operations       | ⬜     | No device integration                 |
+| Email/SMS delivery                   | System           | 🟡     | Email only, synchronous; tenant SMTP  |
+| AI assistant/copilot                 | Staff            | ⬜     | Post-GA                               |
+
+## 13. Security, privacy and compliance
+
+| Action                             | Persona    | Status | Notes                                       |
+| ---------------------------------- | ---------- | ------ | ------------------------------------------- |
+| Enforce MFA for privileged roles   | Security   | 🟡     | Anyone can turn it on; a role cannot require it yet |
+| Full-strength password hashing     | Security   | 🟡     | **Before production:** Workers Paid plan, then switch 10,000 rounds to 100,000 in `password.ts` |
+| Enforce tenant isolation in depth  | Security   | 🟡     | RLS on identity/notification tables; doctor + CI check; dev DB bypasses (owner role) |
+| Pass cross-tenant test suite       | Security   | 🟡     | CI RLS smoke test only; no two-tenant suite |
+| Encrypt restricted fields          | Security   | ⬜     | No field encryption                         |
+| Rotate secrets/keys                | Security   | 🟡     | Mail key versions supported; internal token rotation tooling missing |
+| Record tamper-evident audit events | Security   | 🟡     | Append-only by trigger and grants; no hash chain |
+| Export audit evidence              | Auditor    | ✅     | CSV export from the Audit log page          |
+| Handle a data-subject request      | DPO        | ⬜     | No DSAR workflow                            |
+| Manage consent/withdrawal          | Guardian   | ⬜     | No consent API                              |
+| Enforce retention/legal hold       | Compliance | ⬜     | No retention jobs                           |
+| Run a DPIA                         | Compliance | 🟡     | Process defined; no completed DPIA          |
+| Pass a penetration test            | Security   | ⬜     | Not scheduled                               |
+| Run vulnerability management       | Security   | 🟡     | CI scans planned; not wired                 |
+| Handle a security incident         | Security   | 🟡     | Runbooks planned; no drills                 |
+| Restore from backup                | SRE        | ⬜     | Runbook includes session/token invalidation; not automated or drilled |
+
+## 14. Engineering, delivery and operations
+
+| Action                                   | Persona    | Status | Notes                        |
+| ---------------------------------------- | ---------- | ------ | ---------------------------- |
+| Run the monorepo locally                 | Engineer   | ✅     | `pnpm install`, `pnpm dev`   |
+| Typecheck all projects                   | Engineer   | ✅     | `pnpm typecheck` (CI)        |
+| Run unit tests                           | Engineer   | ✅     | `pnpm test` (CI)             |
+| Run integration tests (Postgres/Workers) | Engineer   | 🟡     | CI Postgres 18 job: migrate, seed, doctor, RLS smoke |
+| Run contract tests                       | Engineer   | ⬜     | No contract tests            |
+| Run E2E tests                            | QA         | ⬜     | No Playwright suite          |
+| Run accessibility tests                  | QA         | ⬜     | No axe suite                 |
+| Run load/performance tests               | SRE        | ⬜     | No k6 suite                  |
+| Run security scans (SAST/DAST/SCA)       | Security   | 🟡     | CI scaffold; scans not wired |
+| Build Cloudflare Workers                 | Engineer   | ✅     | All services + portal (CI)   |
+| Validate Worker bundles                  | Engineer   | ✅     | Dry-run: gateway, identity, tenant, academic, notification, translation, portal |
+| Deploy staging/production from CI         | Engineer   | 🟡     | `deploy.yml`: button or automatic after CI, with migrations and a site check; not yet run on GitHub |
+| Deploy to preview per PR                 | Engineer   | ⬜     | No preview pipeline          |
+| Manage infrastructure with Terraform     | Platform   | ⬜     | No Terraform yet             |
+| Serve generated OpenAPI + Swagger UI     | Developer  | ✅     | Dev only; 404 in production  |
+| Emit traces/metrics/logs                 | SRE        | ⬜     | No observability             |
+| Define SLOs/alerts                       | SRE        | ⬜     | No dashboards                |
+| Test DR/failover                         | SRE        | ⬜     | No DR drill                  |
+| Migrate legacy data                      | Delivery   | ⬜     | No migration tooling         |
+| Train users                              | CS         | ⬜     | No training materials        |
+| Run UAT                                  | QA/CS      | ⬜     | No UAT scripts               |
+| Run a pilot                              | CS         | ⬜     | No pilot cohort              |
+| Launch GA                                | Leadership | ⬜     | Not ready                    |
+
+## 15. Cross-level coverage
+
+| Level                | Distinct actions                                                          | Status |
+| -------------------- | ------------------------------------------------------------------------- | ------ |
+| Early years / creche | Daily diary, naps/meals, ratios, observations, pickup authorisation       | ⬜     |
+| Primary              | Class teacher, continuous assessment, guardian communication              | ⬜     |
+| Secondary            | Subject teachers, options/streams, terminal exams, transcripts, boarding  | ⬜     |
+| TVET                 | Competency-based assessment, workshop hours, trade certification          | ⬜     |
+| College / university | Programme registration, credits, GPA/CGPA, academic standing, transcripts | ⬜     |
+| Training provider    | Rolling intakes, cohorts, corporate billing, certificates                 | ⬜     |
+| Multi-academy group  | Cross-institution reporting, shared services, delegated admin             | ⬜     |
+
+## 16. Definition of done for ticking an action
+
+An action may be marked ✅ only when all of the following exist:
+
+- [ ] API/route implemented with Zod validation.
+- [ ] Authorization + tenant isolation tests.
+- [ ] Database migration (if stateful) and rollback path.
+- [ ] Unit + integration tests.
+- [ ] OpenAPI metadata and Swagger UI entry.
+- [ ] Audit event for sensitive actions.
+- [ ] Failure behaviour (timeout/retry/DLQ) documented.
+- [ ] UI flow (if user-facing) with accessibility checks.
+- [ ] Docs and runbook updated.
+- [ ] Verified in a preview/staging environment.
+
+## 17. Next items to tick
+
+1. Host a staging environment: Hyperdrive, `athena_app` as runtime role, real email.
+2. Let a school require two-step sign-in per role, and lockout after repeated password failures.
+3. A screen or command to create a tenant (today it is SQL in the hosting guide).
+4. CSV import for learners and guardians.
+5. Online payments (mobile money and card), then fee reminders and absence alerts.
+6. Timetable generator and substitutions.
+7. Automated browser tests for the journeys in the end-to-end testing guide.

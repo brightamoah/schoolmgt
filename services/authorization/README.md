@@ -9,4 +9,4 @@ database access, authorization and tests arrive in the next increments.
 pnpm --filter @athena/authorization-service dev
 ```
 
-See the [service catalog](../../docs/01-architecture/service-catalog.md).
+See the [service catalog](../../docs/architecture/system/service-catalog.md).

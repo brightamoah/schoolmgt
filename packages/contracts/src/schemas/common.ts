@@ -40,3 +40,57 @@ export function apiEnvelopeSchema<T extends z.ZodType>(data: T) {
       .optional(),
   });
 }
+
+/** Identifies the tenant on internal service calls. The portal takes it from the resolved host. */
+export const tenantScopeSchema = z.object({
+  tenant_id: uuidV7Schema,
+});
+
+export type TenantScope = z.infer<typeof tenantScopeSchema>;
+
+/** Tenant plus institution, for academic configuration that belongs to one institution. */
+export const institutionScopeSchema = tenantScopeSchema.extend({
+  institution_id: uuidV7Schema,
+});
+
+export type InstitutionScope = z.infer<typeof institutionScopeSchema>;
+
+export const idParamsSchema = z.object({
+  id: uuidV7Schema,
+});
+
+/**
+ * Optional free text: trimmed, and blank becomes `null` so "clear this field" works the same from
+ * an empty input and from an explicit `null`.
+ */
+export function optionalTextSchema(max: number) {
+  return z
+    .string()
+    .trim()
+    .max(max)
+    .nullish()
+    .transform(value => (value || null));
+}
+
+/** Short, human-typed code such as `AKM-PRI`, `G4-GOLD` or `MATH101`. Stored upper-case. */
+export const catalogCodeSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .pipe(z.string().regex(/^[A-Z0-9][A-Z0-9._-]{0,23}$/, "Use 1–24 letters, digits, dots, dashes or underscores."));
+
+export function paginatedSchema<T extends z.ZodType>(item: T) {
+  return z.object({
+    data: z.array(item),
+    meta: z.object({
+      total: z.number().int().nonnegative(),
+      page: z.number().int().positive(),
+      page_size: z.number().int().positive(),
+    }),
+  });
+}
+
+export const paginationQuerySchema = z.object({
+  page: z.coerce.number().int().positive().max(10_000).default(1),
+  page_size: z.coerce.number().int().positive().max(100).default(25),
+});

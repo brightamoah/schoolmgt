@@ -1,0 +1,711 @@
+<script lang="ts" setup>
+import type {
+  AbsenceReason,
+  AttendanceStatus,
+  ClassRegister,
+  Institution,
+  RegisterLearner,
+  RegisterSession,
+} from "@athena/contracts";
+import type { SelectMenuItem } from "@nuxt/ui";
+import { absenceReasonSchema, REASON_STATUSES, registerSessionSchema } from "@athena/contracts";
+
+const { institution } = defineProps<{
+  institution: Institution;
+}>();
+
+definePageMeta({
+  pageHeading: false,
+});
+
+type MarkDraft = {
+  status: AttendanceStatus;
+  reason: AbsenceReason | null;
+  minutes_late: number | null;
+  note: string;
+};
+
+const { t, locale } = useI18n();
+const confirm = useConfirm();
+const localePath = useLocalePath();
+const route = useRoute();
+const router = useRouter();
+const { showResult } = useServerToast();
+const terms = useAcademicTerms();
+
+function queryString(key: string): string | undefined {
+  const value = route.query[key];
+  return typeof value === "string" && value
+    ? value
+    : undefined;
+}
+
+const classId = computed<string | undefined>(() => queryString("class"));
+const date = computed<string | undefined>(() => {
+  const value = queryString("date");
+  return value && /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? value
+    : undefined;
+});
+const session = computed<RegisterSession>(() => {
+  const parsed = registerSessionSchema.safeParse(queryString("session"));
+  return parsed.success
+    ? parsed.data
+    : "daily";
+});
+
+const { data, status: fetchStatus, error, refresh } = useFetch<{ data: ClassRegister }>("/api/attendance/register", {
+  method: "GET",
+  key: () => `attendance-register-${classId.value}-${date.value ?? "today"}-${session.value}`,
+  query: {
+    institution_id: institution.id,
+    class_group_id: classId,
+    date,
+    session,
+  },
+  lazy: true,
+  immediate: Boolean(classId.value),
+  getCachedData: getCachedFetchData,
+});
+
+const register = ref<ClassRegister | null>(null);
+const marks = ref<Record<string, MarkDraft>>({});
+const saved = ref<Record<string, AttendanceStatus>>({});
+const search = ref<string>("");
+const saving = ref<boolean>(false);
+const errorMessage = ref<string>("");
+const conflict = ref<boolean>(false);
+const correctionOpen = ref<boolean>(false);
+const correctionReason = ref<string>("");
+const pendingSubmit = ref<boolean>(false);
+/** The marks as last loaded or saved, to tell whether anything changed. */
+const snapshot = ref<string>("{}");
+
+function load(value: ClassRegister) {
+  register.value = value;
+  const next: Record<string, MarkDraft> = {};
+  const stored: Record<string, AttendanceStatus> = {};
+  for (const learner of value.learners) {
+    if (!learner.mark) continue;
+    next[learner.learner_id] = {
+      status: learner.mark.status,
+      reason: learner.mark.reason,
+      minutes_late: learner.mark.minutes_late,
+      note: learner.mark.note ?? "",
+    };
+    stored[learner.learner_id] = learner.mark.status;
+  }
+  marks.value = next;
+  saved.value = stored;
+  snapshot.value = JSON.stringify(next);
+}
+
+watch(() => data.value?.data, (value) => {
+  if (value) load(value);
+}, { immediate: true });
+
+const loading = computed<boolean>(() => fetchStatus.value === "pending" && !register.value);
+const editable = computed<boolean>(() => Boolean(register.value?.editable));
+const submitted = computed<boolean>(() => register.value?.status === "submitted");
+const dirty = computed<boolean>(() => JSON.stringify(marks.value) !== snapshot.value);
+
+const learners = computed<RegisterLearner[]>(() => register.value?.learners ?? []);
+
+const visibleLearners = computed<RegisterLearner[]>(() => {
+  const needle = search.value.trim().toLowerCase();
+  if (!needle) return learners.value;
+  return learners.value.filter(learner =>
+    `${learnerFullName(learner)} ${learner.preferred_name ?? ""} ${learner.admission_number}`.toLowerCase().includes(needle));
+});
+
+const counts = computed(() => {
+  const result: Record<AttendanceStatus | "unmarked", number> = {
+    present: 0,
+    late: 0,
+    absent: 0,
+    excused: 0,
+    sick: 0,
+    suspended: 0,
+    remote: 0,
+    not_expected: 0,
+    unmarked: 0,
+  };
+  for (const learner of learners.value) {
+    const mark = marks.value[learner.learner_id];
+    result[mark?.status ?? "unmarked"]++;
+  }
+  return result;
+});
+
+const summaryChips = computed(() =>
+  ([
+    "present",
+    "late",
+    "absent",
+    "excused",
+    "sick",
+    "suspended",
+    "remote",
+    "not_expected",
+  ] as const)
+    .filter(value => counts.value[value] > 0 || value === "present" || value === "absent")
+    .map(value => ({
+      key: value,
+      label: t(`attendance.statuses.${value}`),
+      count: counts.value[value],
+      ...attendanceStatusUi[value],
+    })));
+
+const reasonItems = computed<SelectMenuItem[]>(() =>
+  absenceReasonSchema.options.map(value => ({
+    label: t(`attendance.reasons.${value}`),
+    value,
+  })));
+
+function setStatus(learnerId: string, status: AttendanceStatus) {
+  const current = marks.value[learnerId];
+  marks.value = {
+    ...marks.value,
+    [learnerId]: {
+      status,
+      reason: REASON_STATUSES.includes(status)
+        ? current?.reason ?? null
+        : null,
+      minutes_late: status === "late"
+        ? current?.minutes_late ?? null
+        : null,
+      note: current?.note ?? "",
+    },
+  };
+}
+
+function updateMark(learnerId: string, patch: Partial<MarkDraft>) {
+  const current = marks.value[learnerId];
+  if (!current) return;
+  marks.value = {
+    ...marks.value,
+    [learnerId]: {
+      ...current,
+      ...patch,
+    },
+  };
+}
+
+/** Marks everyone still without a mark as present; one tap for a full class. */
+function markRestPresent() {
+  const next = { ...marks.value };
+  for (const learner of learners.value) {
+    if (!next[learner.learner_id]) {
+      next[learner.learner_id] = {
+        status: "present",
+        reason: null,
+        minutes_late: null,
+        note: "",
+      };
+    }
+  }
+  marks.value = next;
+}
+
+/** Submitted marks whose status changed: these need a reason and are kept as corrections. */
+const changedStatuses = computed<number>(() =>
+  Object.entries(saved.value).filter(([learnerId, status]) => marks.value[learnerId]?.status !== status).length);
+
+const sessionLinks = computed(() =>
+  (register.value?.sessions ?? []).map(value => ({
+    label: t(`attendance.sessions.${value}`),
+    value,
+  })));
+
+function goToSession(value: string | number) {
+  void router.replace({
+    query: {
+      ...route.query,
+      session: String(value),
+    },
+  });
+}
+
+const backLink = computed(() =>
+  localePath({
+    path: "/attendance",
+    query: { date: register.value?.date ?? date.value },
+  }));
+
+const lockedMessage = computed<string>(() => {
+  const reason = register.value?.locked_reason;
+  return reason
+    ? t(`attendance.register.locked.${reason}`)
+    : "";
+});
+
+const stateLabel = computed<{ label: string; color: "neutral" | "warning" | "success" }>(() => {
+  if (!register.value?.status) {
+    return {
+      label: t("attendance.state.notStarted"),
+      color: "neutral",
+    };
+  }
+  if (register.value.status === "draft") {
+    return {
+      label: t("attendance.state.draftShort"),
+      color: "warning",
+    };
+  }
+  return {
+    label: t("attendance.state.submitted"),
+    color: "success",
+  };
+});
+
+async function requestSave(submit: boolean) {
+  errorMessage.value = "";
+  if (submitted.value && changedStatuses.value > 0) {
+    pendingSubmit.value = submit;
+    correctionReason.value = "";
+    correctionOpen.value = true;
+    return;
+  }
+  if (submit) {
+    const confirmed = await confirm({
+      icon: "i-lucide-clipboard-check",
+      title: t("confirm.register.title"),
+      description: t("confirm.register.description"),
+      details: summaryChips.value.map(chip => ({
+        label: chip.label,
+        value: String(chip.count),
+      })),
+      confirmLabel: t("confirm.register.action"),
+    });
+    if (!confirmed) return;
+  }
+  void save(submit, null);
+}
+
+async function save(submit: boolean, reason: string | null) {
+  if (!register.value) return;
+  saving.value = true;
+  errorMessage.value = "";
+  conflict.value = false;
+  try {
+    const result = await $fetch<{ data: ClassRegister }>("/api/attendance/register", {
+      method: "PUT",
+      body: {
+        institution_id: institution.id,
+        class_group_id: register.value.class_group_id,
+        date: register.value.date,
+        session: register.value.session,
+        version: register.value.version,
+        submit,
+        correction_reason: reason,
+        marks: Object.entries(marks.value).map(([learnerId, mark]) => ({
+          learner_id: learnerId,
+          status: mark.status,
+          reason: mark.reason,
+          minutes_late: mark.minutes_late,
+          note: mark.note,
+        })),
+      },
+    });
+    load(result.data);
+    correctionOpen.value = false;
+    showResult(result);
+    if (result.data.status === "submitted" && submit) {
+      await refreshNuxtData(`attendance-day-${institution.id}-${result.data.date}`);
+    }
+  }
+  catch (failure) {
+    const code = (failure as { data?: { statusText?: string } }).data?.statusText;
+    conflict.value = code === "REGISTER_CHANGED";
+    errorMessage.value = messageFromError(failure, t("attendance.register.saveError"));
+    correctionOpen.value = false;
+  }
+  finally {
+    saving.value = false;
+  }
+}
+
+async function reload() {
+  conflict.value = false;
+  errorMessage.value = "";
+  await refresh();
+}
+
+function confirmCorrection() {
+  const reason = correctionReason.value.trim();
+  if (!reason) return;
+  void save(pendingSubmit.value, reason);
+}
+
+/** Leaving with unsaved marks loses them; ask first. */
+useUnsavedChanges(() => dirty.value && editable.value && !saving.value);
+onBeforeRouteLeave(async () => {
+  if (!dirty.value || !editable.value || saving.value) return true;
+  return confirm({
+    type: "warning",
+    title: t("confirm.leave.title"),
+    description: t("attendance.register.leaveWarning"),
+    confirmLabel: t("confirm.leave.action"),
+  });
+});
+</script>
+
+<template>
+  <div class="space-y-6">
+    <UButton
+      :label="t('attendance.register.back')"
+      :to="backLink"
+      icon="i-lucide-arrow-left"
+      color="neutral"
+      variant="ghost"
+      class="-ms-2.5"
+    />
+
+    <div v-auto-animate>
+      <UEmpty
+        v-if="!classId"
+        key="no-class"
+        variant="naked"
+        :title="t('attendance.register.noClass')"
+        class="surface py-16"
+      />
+
+      <SettingsSkeleton
+        v-else-if="loading"
+        key="loading"
+        :rows="6"
+      />
+
+      <AppLoadError
+        v-else-if="error && !register"
+        key="error"
+        :title="t('attendance.loadError')"
+        :error="error"
+        @retry="refresh()"
+      />
+
+      <div
+        v-else-if="register"
+        key="register"
+        class="space-y-6"
+      >
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-1">
+            <h1 class="flex flex-wrap items-center gap-3 type-app-title text-highlighted">
+              {{ register.class_name }}
+              <UBadge
+                :label="stateLabel.label"
+                :color="stateLabel.color"
+                variant="subtle"
+              />
+            </h1>
+
+            <p class="text-sm text-muted">
+              <template v-if="register.level_name">
+                {{ register.level_name }} ·
+              </template>
+              {{ formatDay(register.date, locale) }}
+              · {{ register.period?.name ?? register.year.name }}
+            </p>
+          </div>
+
+          <UTabs
+            v-if="sessionLinks.length > 1"
+            :items="sessionLinks"
+            :model-value="register.session"
+            :content="false"
+            size="sm"
+            class="w-auto"
+            @update:model-value="goToSession"
+          />
+        </div>
+
+        <UAlert
+          v-if="!register.editable"
+          color="neutral"
+          variant="subtle"
+          icon="i-lucide-lock"
+          :title="lockedMessage"
+        />
+
+        <div
+          v-auto-animate
+          class="space-y-3"
+        >
+          <UAlert
+            v-if="errorMessage"
+            key="save-error"
+            color="error"
+            variant="subtle"
+            icon="i-lucide-circle-alert"
+            :title="errorMessage"
+            :actions="conflict
+              ? [{ label: t('attendance.register.reload'), color: 'error', variant: 'outline', onClick: () => reload() }]
+              : []"
+          />
+        </div>
+
+        <UEmpty
+          v-if="learners.length === 0"
+          variant="naked"
+          :title="t('attendance.register.empty.title', { class: terms.class.toLowerCase() })"
+          :description="t('attendance.register.empty.description')"
+          class="surface py-16"
+        />
+
+        <template v-else>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <UInput
+              v-model="search"
+              icon="i-lucide-search"
+              :placeholder="t('attendance.register.search')"
+              :aria-label="t('attendance.register.search')"
+              class="w-full sm:w-64"
+            />
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <span
+                v-for="chip in summaryChips"
+                :key="chip.key"
+                class="flex items-center gap-1.5 text-muted"
+              >
+                <UIcon
+                  :name="chip.icon"
+                  class="size-4"
+                  :class="[chip.text]"
+                />
+                {{ chip.label }}
+                <span class="font-semibold text-highlighted tabular-nums">{{ chip.count }}</span>
+              </span>
+
+              <span
+                v-if="counts.unmarked > 0"
+                class="flex items-center gap-1.5 text-muted"
+              >
+                <UIcon
+                  name="i-lucide-circle-dashed"
+                  class="size-4 text-dimmed"
+                />
+                {{ t("attendance.register.unmarked") }}
+                <span class="font-semibold text-highlighted tabular-nums">{{ counts.unmarked }}</span>
+              </span>
+            </div>
+          </div>
+
+          <ul class="surface divide-y divide-default overflow-hidden rounded-xl">
+            <li
+              v-for="learner in visibleLearners"
+              :key="learner.learner_id"
+              v-auto-animate
+              class="space-y-3 px-4 py-3 sm:px-5"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="truncate font-medium text-highlighted">
+                    {{ learnerDisplayName(learner) }}
+                  </p>
+
+                  <p class="flex flex-wrap items-center gap-2 text-sm text-muted">
+                    {{ learner.admission_number }}
+                    <UBadge
+                      v-if="learner.learner_status !== 'active'"
+                      :label="t(`learners.statuses.${learner.learner_status}`)"
+                      :color="learnerStatusColor[learner.learner_status]"
+                      variant="subtle"
+                      size="sm"
+                    />
+                  </p>
+                </div>
+
+                <AttendanceMarkButtons
+                  :status="marks[learner.learner_id]?.status ?? null"
+                  :disabled="!editable"
+                  :name="learnerDisplayName(learner)"
+                  @change="setStatus(learner.learner_id, $event)"
+                />
+              </div>
+
+              <div
+                v-if="marks[learner.learner_id] && (REASON_STATUSES.includes(marks[learner.learner_id]!.status) || marks[learner.learner_id]!.note)"
+                class="grid gap-3 sm:grid-cols-[12rem_8rem_1fr]"
+              >
+                <USelectMenu
+                  v-if="REASON_STATUSES.includes(marks[learner.learner_id]!.status)"
+                  :model-value="marks[learner.learner_id]!.reason ?? undefined"
+                  :items="reasonItems"
+                  value-key="value"
+                  :placeholder="t('attendance.register.reason')"
+                  :aria-label="t('attendance.register.reason')"
+                  :disabled="!editable"
+                  size="sm"
+                  @update:model-value="updateMark(learner.learner_id, { reason: ($event as AbsenceReason | undefined) ?? null })"
+                />
+
+                <UInputNumber
+                  v-if="marks[learner.learner_id]!.status === 'late'"
+                  :model-value="marks[learner.learner_id]!.minutes_late ?? undefined"
+                  :min="0"
+                  :max="600"
+                  :placeholder="t('attendance.register.minutes')"
+                  :aria-label="t('attendance.register.minutes')"
+                  :disabled="!editable"
+                  size="sm"
+                  @update:model-value="updateMark(learner.learner_id, { minutes_late: $event ?? null })"
+                />
+
+                <UInput
+                  :model-value="marks[learner.learner_id]!.note"
+                  :placeholder="t('attendance.register.note')"
+                  :aria-label="t('attendance.register.note')"
+                  :maxlength="300"
+                  :disabled="!editable"
+                  size="sm"
+                  :class="marks[learner.learner_id]!.status === 'late' ? '' : 'sm:col-span-2'"
+                  @update:model-value="updateMark(learner.learner_id, { note: String($event ?? '') })"
+                />
+              </div>
+            </li>
+          </ul>
+
+          <p
+            v-if="visibleLearners.length === 0"
+            class="text-center text-sm text-muted"
+          >
+            {{ t("attendance.register.noMatch") }}
+          </p>
+
+          <div
+            v-if="editable"
+            class="surface sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-default px-4 py-3"
+          >
+            <p class="text-sm text-muted">
+              {{ t("attendance.register.progress", { marked: learners.length - counts.unmarked, total: learners.length }) }}
+              <span
+                v-if="dirty"
+                class="ms-2 font-medium text-warning"
+              >{{ t("attendance.register.unsaved") }}</span>
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <UButton
+                v-if="counts.unmarked > 0"
+                :label="counts.unmarked === learners.length
+                  ? t('attendance.register.allPresent')
+                  : t('attendance.register.restPresent')"
+                icon="i-lucide-check-check"
+                color="neutral"
+                variant="outline"
+                @click="markRestPresent"
+              />
+
+              <UButton
+                v-if="!submitted"
+                :label="t('attendance.register.saveDraft')"
+                color="neutral"
+                variant="outline"
+                :loading="saving && !pendingSubmit"
+                :disabled="saving || !dirty"
+                @click="pendingSubmit = false; requestSave(false)"
+              />
+
+              <UButton
+                v-if="!submitted"
+                :label="t('attendance.register.submit')"
+                icon="i-lucide-send"
+                :loading="saving && pendingSubmit"
+                :disabled="saving || counts.unmarked > 0"
+                @click="pendingSubmit = true; requestSave(true)"
+              />
+
+              <UButton
+                v-else
+                :label="t('attendance.register.saveChanges')"
+                icon="i-lucide-save"
+                :loading="saving"
+                :disabled="saving || !dirty"
+                @click="requestSave(false)"
+              />
+            </div>
+          </div>
+
+          <UCollapsible
+            v-if="register.corrections.length > 0"
+            class="space-y-3"
+          >
+            <UButton
+              :label="t('attendance.register.history', { count: register.corrections.length })"
+              icon="i-lucide-history"
+              trailing-icon="i-lucide-chevron-down"
+              color="neutral"
+              variant="ghost"
+            />
+
+            <template #content>
+              <ul class="surface divide-y divide-default rounded-xl text-sm">
+                <li
+                  v-for="(correction, index) in register.corrections"
+                  :key="index"
+                  class="space-y-1 px-4 py-3"
+                >
+                  <p class="text-highlighted">
+                    {{ learnerDisplayName(learners.find(item => item.learner_id === correction.learner_id) ?? { first_name: '—', last_name: '' }) }}:
+                    {{ t(`attendance.statuses.${correction.from_status}`) }} → {{ t(`attendance.statuses.${correction.to_status}`) }}
+                  </p>
+
+                  <p class="text-muted">
+                    {{ correction.reason }} · {{ formatRelativeTime(correction.corrected_at, locale) }}
+                  </p>
+                </li>
+              </ul>
+            </template>
+          </UCollapsible>
+        </template>
+      </div>
+    </div>
+
+    <UModal
+      v-model:open="correctionOpen"
+      :title="t('attendance.register.correction.title')"
+      :description="t('attendance.register.correction.description', { count: changedStatuses }, changedStatuses)"
+    >
+      <template #body>
+        <UForm
+          :state="{ correctionReason }"
+          class="space-y-4"
+          @submit="confirmCorrection"
+        >
+          <UFormField
+            :label="t('attendance.register.correction.reason')"
+            name="correctionReason"
+            required
+          >
+            <UTextarea
+              v-model="correctionReason"
+              :placeholder="t('placeholders.correctionReason')"
+              :rows="3"
+              :maxlength="300"
+              autofocus
+              class="w-full"
+            />
+          </UFormField>
+
+          <div class="flex justify-end gap-2">
+            <UButton
+              :label="t('common.cancel')"
+              color="neutral"
+              variant="ghost"
+              @click="correctionOpen = false"
+            />
+
+            <UButton
+              type="submit"
+              :label="t('attendance.register.correction.confirm')"
+              :loading="saving"
+              :disabled="!correctionReason.trim()"
+            />
+          </div>
+        </UForm>
+      </template>
+    </UModal>
+  </div>
+</template>

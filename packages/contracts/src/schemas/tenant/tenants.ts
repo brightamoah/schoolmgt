@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { apiEnvelopeSchema, appLocaleSchema, uuidV7Schema } from "../common";
+import { logoRefSchema } from "./logo";
 
 /** Mirrors the `tenant.tenant_status` PostgreSQL enum. */
 export const tenantStatusSchema = z.enum([
@@ -20,12 +21,51 @@ export function isTenantOpen(status: TenantStatus): boolean {
   return (openTenantStatuses as readonly TenantStatus[]).includes(status);
 }
 
+/** Mirrors the `tenant.theme_primary_color` PostgreSQL enum (Athena `brand` + Nuxt UI palette). */
+export const themePrimaryColorSchema = z.enum([
+  "brand",
+  "emerald",
+  "green",
+  "teal",
+  "cyan",
+  "sky",
+  "blue",
+  "indigo",
+  "violet",
+  "purple",
+  "fuchsia",
+  "pink",
+  "rose",
+  "red",
+  "orange",
+  "amber",
+  "yellow",
+  "lime",
+]);
+
+export type ThemePrimaryColor = z.infer<typeof themePrimaryColorSchema>;
+
+/** Mirrors the `tenant.theme_neutral_color` PostgreSQL enum (Nuxt UI neutral scales). */
+export const themeNeutralColorSchema = z.enum([
+  "zinc",
+  "slate",
+  "stone",
+  "gray",
+  "neutral",
+]);
+
+export type ThemeNeutralColor = z.infer<typeof themeNeutralColorSchema>;
+
 export const tenantSummarySchema = z.object({
   id: uuidV7Schema,
   slug: z.string().min(1),
   name: z.string().min(1),
   host: z.string().min(1),
   self_signup_enabled: z.boolean().default(false),
+  primary_color: themePrimaryColorSchema.default("brand"),
+  neutral_color: themeNeutralColorSchema.default("zinc"),
+  /** Internal: the portal turns this into a signed link and never sends it to the browser. */
+  logo_ref: logoRefSchema.nullable().default(null),
 });
 
 export type TenantSummary = z.infer<typeof tenantSummarySchema>;

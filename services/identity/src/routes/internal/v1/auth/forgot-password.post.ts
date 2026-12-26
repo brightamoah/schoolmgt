@@ -1,7 +1,7 @@
 import { forgotPasswordWithTenantRequestSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
-import { defineEventHandler, readValidatedBody } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta } from "nitro";
+import { readValidatedBody } from "nitro/h3";
 import { findActiveMembership } from "../../../../queries/identity/memberships";
 import { findUserByEmail } from "../../../../queries/identity/users";
 import { issueAuthToken, isTokenIssueThrottled, RESET_TTL_MS } from "../../../../utils/authTokens";
@@ -23,7 +23,7 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, forgotPasswordWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const tenant = await requireOpenTenant(db, input.tenant_id);

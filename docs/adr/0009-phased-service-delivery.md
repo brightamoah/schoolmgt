@@ -45,6 +45,6 @@ extraction playbook, architecture review at each gate.
 
 ## References
 
-- [Service catalog](../01-architecture/service-catalog.md)
-- [SDLC plan](../06-sdlc/sdlc-plan.md)
+- [Service catalog](../architecture/system/service-catalog.md)
+- [SDLC plan](../plans/delivery/sdlc-plan.md)
 - [ADR-0001](0001-microservices-in-a-monorepo.md)

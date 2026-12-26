@@ -1,0 +1,951 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "37ce911e-bf80-47fb-a524-273b03349a3d",
+  "prevIds": [
+    "573bb22f-aff2-4bda-b3b9-77c79b8f3ab1"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "permission"
+      ],
+      "writes": [
+        "s|enum|identity.permission",
+        "n|enum|identity.permission",
+        "e|enum|identity.permission",
+        "n|type|identity.permission"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "membership_role"
+      ],
+      "writes": [
+        "s|enum|identity.membership_role"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "identity",
+        "role_assignments"
+      ],
+      "writes": [
+        "s|tbl|identity.role_assignments",
+        "n|tbl|identity.role_assignments",
+        "e|tbl|identity.role_assignments",
+        "n|rel|identity.role_assignments",
+        "n|type|identity.role_assignments",
+        "n|rel|identity.role_assignments_pkey"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "identity",
+        "roles"
+      ],
+      "writes": [
+        "s|tbl|identity.roles",
+        "n|tbl|identity.roles",
+        "e|tbl|identity.roles",
+        "n|rel|identity.roles",
+        "n|type|identity.roles",
+        "n|rel|identity.roles_pkey"
+      ],
+      "reads": [
+        "n|sch|identity",
+        "n|enum|identity.membership_role",
+        "n|enum|identity.permission"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "role_assignments",
+        "identity_role_assignments_unique"
+      ],
+      "writes": [
+        "s|idx|identity.identity_role_assignments_unique",
+        "n|idx|identity.identity_role_assignments_unique",
+        "e|idx|identity.identity_role_assignments_unique",
+        "n|rel|identity.identity_role_assignments_unique"
+      ],
+      "reads": [
+        "n|tbl|identity.role_assignments",
+        "n|sch|identity",
+        "n|col|identity.role_assignments.tenant_id",
+        "n|col|identity.role_assignments.user_id",
+        "n|col|identity.role_assignments.role_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "role_assignments",
+        "identity_role_assignments_role_idx"
+      ],
+      "writes": [
+        "s|idx|identity.identity_role_assignments_role_idx",
+        "n|idx|identity.identity_role_assignments_role_idx",
+        "e|idx|identity.identity_role_assignments_role_idx",
+        "n|rel|identity.identity_role_assignments_role_idx"
+      ],
+      "reads": [
+        "n|tbl|identity.role_assignments",
+        "n|sch|identity",
+        "n|col|identity.role_assignments.tenant_id",
+        "n|col|identity.role_assignments.role_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "roles",
+        "identity_roles_tenant_id_unique"
+      ],
+      "writes": [
+        "s|idx|identity.identity_roles_tenant_id_unique",
+        "n|idx|identity.identity_roles_tenant_id_unique",
+        "e|idx|identity.identity_roles_tenant_id_unique",
+        "n|rel|identity.identity_roles_tenant_id_unique"
+      ],
+      "reads": [
+        "n|tbl|identity.roles",
+        "n|sch|identity",
+        "n|col|identity.roles.tenant_id",
+        "n|col|identity.roles.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "roles",
+        "identity_roles_name_unique"
+      ],
+      "writes": [
+        "s|idx|identity.identity_roles_name_unique",
+        "n|idx|identity.identity_roles_name_unique",
+        "e|idx|identity.identity_roles_name_unique",
+        "n|rel|identity.identity_roles_name_unique"
+      ],
+      "reads": [
+        "n|tbl|identity.roles",
+        "n|sch|identity",
+        "n|col|identity.roles.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "roles",
+        "identity_roles_system_role_unique"
+      ],
+      "writes": [
+        "s|idx|identity.identity_roles_system_role_unique",
+        "n|idx|identity.identity_roles_system_role_unique",
+        "e|idx|identity.identity_roles_system_role_unique",
+        "n|rel|identity.identity_roles_system_role_unique"
+      ],
+      "reads": [
+        "n|tbl|identity.roles",
+        "n|sch|identity",
+        "n|col|identity.roles.tenant_id",
+        "n|col|identity.roles.system_role"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "role_assignments"
+      ],
+      "writes": [
+        "s|fk|identity.role_assignments.role_assignments_assigned_by_user_id_users_id_fkey",
+        "n|fk|identity.role_assignments.role_assignments_assigned_by_user_id_users_id_fkey",
+        "e|fk|identity.role_assignments.role_assignments_assigned_by_user_id_users_id_fkey",
+        "n|con|identity.role_assignments.role_assignments_assigned_by_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.role_assignments",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.role_assignments.assigned_by_user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "role_assignments"
+      ],
+      "writes": [
+        "s|fk|identity.role_assignments.role_assignments_membership_fkey",
+        "n|fk|identity.role_assignments.role_assignments_membership_fkey",
+        "e|fk|identity.role_assignments.role_assignments_membership_fkey",
+        "n|con|identity.role_assignments.role_assignments_membership_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.role_assignments",
+        "n|sch|identity",
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "n|col|identity.role_assignments.tenant_id",
+        "n|col|identity.role_assignments.user_id",
+        "n|col|identity.memberships.tenant_id",
+        "n|col|identity.memberships.user_id",
+        "e|uniqueness|identity.memberships.tenant_id.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "role_assignments"
+      ],
+      "writes": [
+        "s|fk|identity.role_assignments.role_assignments_role_fkey",
+        "n|fk|identity.role_assignments.role_assignments_role_fkey",
+        "e|fk|identity.role_assignments.role_assignments_role_fkey",
+        "n|con|identity.role_assignments.role_assignments_role_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.role_assignments",
+        "n|sch|identity",
+        "n|tbl|identity.roles",
+        "n|sch|identity",
+        "n|col|identity.role_assignments.tenant_id",
+        "n|col|identity.role_assignments.role_id",
+        "n|col|identity.roles.tenant_id",
+        "n|col|identity.roles.id",
+        "e|uniqueness|identity.roles.id.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "roles"
+      ],
+      "writes": [
+        "s|fk|identity.roles.roles_updated_by_user_id_users_id_fkey",
+        "n|fk|identity.roles.roles_updated_by_user_id_users_id_fkey",
+        "e|fk|identity.roles.roles_updated_by_user_id_users_id_fkey",
+        "n|con|identity.roles.roles_updated_by_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.roles",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.roles.updated_by_user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "role_assignments"
+      ],
+      "writes": [
+        "s|pol|identity.role_assignments.tenant_isolation",
+        "n|pol|identity.role_assignments.tenant_isolation",
+        "e|pol|identity.role_assignments.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.role_assignments",
+        "n|sch|identity",
+        "e|rls|identity.role_assignments"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "roles"
+      ],
+      "writes": [
+        "s|pol|identity.roles.tenant_isolation",
+        "n|pol|identity.roles.tenant_isolation",
+        "e|pol|identity.roles.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.roles",
+        "n|sch|identity",
+        "e|rls|identity.roles"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "role_assignments",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "roles",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "permission",
+        "values": [
+          "settings.manage",
+          "people.view",
+          "people.manage",
+          "roles.manage",
+          "academics.view",
+          "academics.manage",
+          "learners.view",
+          "learners.manage",
+          "attendance.take",
+          "attendance.view",
+          "attendance.manage",
+          "assessment.enter",
+          "assessment.view",
+          "assessment.manage",
+          "admissions.view",
+          "admissions.manage",
+          "finance.view",
+          "finance.collect",
+          "finance.manage"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "role_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "assigned_by_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "system_role",
+        "type": "membership_role",
+        "typeSchema": "identity",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "permissions",
+        "type": "permission",
+        "typeSchema": "identity",
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "updated_by_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "identity_role_assignments_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "role_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "identity_role_assignments_role_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "role_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "identity_roles_tenant_id_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "identity_roles_name_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lower(\"name\")",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "identity_roles_system_role_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "system_role",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "role_assignments_assigned_by_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "assigned_by_user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "role_assignments_membership_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "tenant_id",
+          "user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "memberships",
+        "columnsTo": [
+          "tenant_id",
+          "user_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "role_assignments_role_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "tenant_id",
+          "role_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "roles",
+        "columnsTo": [
+          "tenant_id",
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "roles_updated_by_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "updated_by_user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "role_assignments_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "roles_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "identity_roles_kind_check",
+        "value": "(\"system_role\" is null) <> (\"name\" is null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"identity\".\"role_assignments\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"identity\".\"role_assignments\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "roles",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"identity\".\"roles\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"identity\".\"roles\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"identity\",\"membership_role\"]",
+      "set": {
+        "values": [
+          "tenant_admin",
+          "institution_admin",
+          "principal",
+          "registrar",
+          "admissions_officer",
+          "teacher",
+          "teaching_assistant",
+          "finance_officer",
+          "bursar",
+          "hr_officer",
+          "payroll_officer",
+          "librarian",
+          "transport_manager",
+          "hostel_warden",
+          "nurse",
+          "counselor",
+          "guardian",
+          "learner",
+          "auditor",
+          "integration",
+          "staff"
+        ]
+      }
+    }
+  ]
+}

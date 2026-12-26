@@ -1,0 +1,194 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "a2f841b9-8f6b-488b-8455-6df1e7163453",
+  "prevIds": [
+    "1ec739af-2dc2-49bc-8f30-68e326212993"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "identity",
+        "platform_admins"
+      ],
+      "writes": [
+        "s|tbl|identity.platform_admins",
+        "n|tbl|identity.platform_admins",
+        "e|tbl|identity.platform_admins",
+        "n|rel|identity.platform_admins",
+        "n|type|identity.platform_admins",
+        "n|rel|identity.platform_admins_pkey",
+        "n|rel|identity.platform_admins_user_id_key"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "platform_admins"
+      ],
+      "writes": [
+        "s|fk|identity.platform_admins.platform_admins_user_id_users_id_fkey",
+        "n|fk|identity.platform_admins.platform_admins_user_id_users_id_fkey",
+        "e|fk|identity.platform_admins.platform_admins_user_id_users_id_fkey",
+        "n|con|identity.platform_admins.platform_admins_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.platform_admins",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.platform_admins.user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "platform_admins"
+      ],
+      "writes": [
+        "s|pol|identity.platform_admins.read_only",
+        "n|pol|identity.platform_admins.read_only",
+        "e|pol|identity.platform_admins.read_only"
+      ],
+      "reads": [
+        "n|tbl|identity.platform_admins",
+        "n|sch|identity",
+        "e|rls|identity.platform_admins"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "platform_admins",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "platform_admins",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "platform_admins",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "platform_admins",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "platform_admins",
+        "name": "platform_admins_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "platform_admins",
+        "name": "platform_admins_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "platform_admins",
+        "name": "platform_admins_user_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "platform_admins",
+        "name": "read_only",
+        "as": "PERMISSIVE",
+        "for": "SELECT",
+        "roles": [
+          "public"
+        ],
+        "using": "true",
+        "withCheck": null,
+        "entityType": "policies"
+      }
+    }
+  ]
+}

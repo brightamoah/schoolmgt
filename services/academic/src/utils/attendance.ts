@@ -1,0 +1,513 @@
+import type {
+  AttendanceActor,
+  AttendanceDay,
+  AttendanceSettings,
+  AttendanceStatus,
+  ClassRegister,
+  ClassReport,
+  LearnerAttendance,
+  RegisterSession,
+  RegisterSummary,
+} from "@athena/contracts";
+import type { DbClient } from "@athena/database";
+import type { AttendanceSettingsValues } from "../queries/attendance/settings";
+import {
+  addDays,
+  DEFAULT_ATTENDANCE_SETTINGS,
+  isWeekend,
+  registerDateProblem,
+  sessionsFor,
+  summariseMarks,
+} from "@athena/contracts";
+import { findYearForDate, findYearWithPeriodOn } from "../queries/attendance/calendar";
+import {
+  advanceRegister,
+  countClassMarks,
+  countSubmittedRegisters,
+  findLatestEnrolment,
+  findRegister,
+  findRegisterClass,
+  insertCorrections,
+  insertRegister,
+  listClassLearnersInRange,
+  listLearnerMarks,
+  listRegisterClasses,
+  listRegistersOn,
+  listRosterOn,
+  upsertMarks,
+} from "../queries/attendance/registers";
+import { findAttendanceSettings } from "../queries/attendance/settings";
+import { findLearner } from "../queries/student/learners";
+import { normaliseMark, statusChanges, unmarkedLearners } from "./attendanceRules";
+import { academicErrors, attendanceErrors, studentErrors } from "./errors";
+
+type Actor = {
+  userId: string;
+  scope: AttendanceActor["actor_scope"];
+  canManage: boolean;
+};
+
+export function actorFrom(input: AttendanceActor): Actor {
+  return { userId: input.actor_user_id, scope: input.actor_scope, canManage: input.actor_can_manage };
+}
+
+export async function loadAttendanceSettings(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+): Promise<AttendanceSettings> {
+  const row = await findAttendanceSettings(db, tenantId, institutionId);
+  if (!row) return { institution_id: institutionId, ...DEFAULT_ATTENDANCE_SETTINGS };
+  return {
+    institution_id: institutionId,
+    registers_per_day: row.registersPerDay,
+    edit_window_days: row.editWindowDays,
+    weekend_registers: row.weekendRegisters,
+    low_attendance_percent: row.lowAttendancePercent,
+  };
+}
+
+export function settingsValues(input: Omit<AttendanceSettings, "institution_id">): AttendanceSettingsValues {
+  return {
+    registersPerDay: input.registers_per_day,
+    editWindowDays: input.edit_window_days,
+    weekendRegisters: input.weekend_registers,
+    lowAttendancePercent: input.low_attendance_percent,
+  };
+}
+
+function isSchoolDay(date: string, settings: AttendanceSettings): boolean {
+  return settings.weekend_registers || !isWeekend(date);
+}
+
+type ClassContext = {
+  classGroup: NonNullable<Awaited<ReturnType<typeof findRegisterClass>>>;
+  settings: AttendanceSettings;
+  year: NonNullable<Awaited<ReturnType<typeof findYearWithPeriodOn>>>;
+};
+
+/** Loads a class for attendance work and checks the actor may use it. */
+async function loadClassContext(
+  db: DbClient,
+  tenantId: string,
+  key: { institutionId: string; classGroupId: string; date: string },
+  actor: Actor,
+): Promise<ClassContext> {
+  const { date } = key;
+  const classGroup = await findRegisterClass(db, tenantId, key.classGroupId);
+  if (!classGroup || classGroup.institutionId !== key.institutionId) throw academicErrors.classNotFound();
+  if (actor.scope === "assigned" && !classGroup.teachers.some(teacher => teacher.userId === actor.userId)) {
+    throw attendanceErrors.notClassTeacher();
+  }
+
+  const year = await findYearWithPeriodOn(db, tenantId, classGroup.academicYearId, date);
+  if (!year) throw academicErrors.yearNotFound();
+  if (date < year.startsOn || date > year.endsOn) throw attendanceErrors.dateOutsideYear();
+
+  const settings = await loadAttendanceSettings(db, tenantId, classGroup.institutionId);
+  return { classGroup, settings, year };
+}
+
+type LockedReason = NonNullable<ClassRegister["locked_reason"]>;
+
+function lockedReason(context: ClassContext, date: string, today: string, actor: Actor): LockedReason | null {
+  if (context.year.status === "closed") return "year_closed";
+  if (context.classGroup.status === "archived") return "class_archived";
+  if (!isSchoolDay(date, context.settings)) return "not_school_day";
+  return registerDateProblem(date, today, context.settings.edit_window_days, actor.canManage);
+}
+
+const lockedErrors: Record<LockedReason, () => Error> = {
+  year_closed: academicErrors.yearClosed,
+  class_archived: attendanceErrors.classArchived,
+  not_school_day: attendanceErrors.notSchoolDay,
+  future: attendanceErrors.futureDate,
+  outside_window: attendanceErrors.windowPassed,
+};
+
+type RegisterKey = { institutionId: string; classGroupId: string; date: string; session: RegisterSession };
+
+/** Builds the register screen: the class roster that day with each learner's mark. */
+export async function loadClassRegister(
+  db: DbClient,
+  tenantId: string,
+  key: RegisterKey,
+  actor: Actor,
+  today: string,
+): Promise<ClassRegister> {
+  const context = await loadClassContext(db, tenantId, key, actor);
+  return buildRegister(db, tenantId, context, key, actor, today);
+}
+
+async function buildRegister(
+  db: DbClient,
+  tenantId: string,
+  context: ClassContext,
+  key: RegisterKey,
+  actor: Actor,
+  today: string,
+): Promise<ClassRegister> {
+  const sessions = sessionsFor(context.settings.registers_per_day);
+  const [roster, register] = await Promise.all([
+    listRosterOn(db, tenantId, [key.classGroupId], key.date),
+    findRegister(db, tenantId, key.classGroupId, key.date, key.session),
+  ]);
+  if (!register && !sessions.includes(key.session)) throw attendanceErrors.invalidSession();
+
+  const marks = new Map((register?.records ?? []).map(record => [record.learnerId, record]));
+  const period = context.year.periods[0] ?? null;
+  const locked = lockedReason(context, key.date, today, actor);
+
+  return {
+    class_group_id: context.classGroup.id,
+    institution_id: context.classGroup.institutionId,
+    class_name: context.classGroup.name,
+    level_name: context.classGroup.level?.name ?? null,
+    date: key.date,
+    session: key.session,
+    sessions,
+    year: { id: context.year.id, name: context.year.name, status: context.year.status },
+    period: period
+      ? { id: period.id, name: period.name }
+      : null,
+    register_id: register?.id ?? null,
+    status: register?.status ?? null,
+    version: register?.version ?? 0,
+    taken_by: register?.takenBy ?? null,
+    submitted_by: register?.submittedBy ?? null,
+    submitted_at: register?.submittedAt?.toISOString() ?? null,
+    updated_at: register?.updatedAt.toISOString() ?? null,
+    editable: locked === null,
+    locked_reason: locked,
+    learners: roster.map(({ learner }) => {
+      const mark = marks.get(learner.id);
+      return {
+        learner_id: learner.id,
+        admission_number: learner.admissionNumber,
+        first_name: learner.firstName,
+        middle_name: learner.middleName,
+        last_name: learner.lastName,
+        preferred_name: learner.preferredName,
+        sex: learner.sex,
+        learner_status: learner.status,
+        mark: mark
+          ? {
+              status: mark.status,
+              reason: mark.reason,
+              minutes_late: mark.minutesLate,
+              note: mark.note,
+            }
+          : null,
+      };
+    }),
+    corrections: (register?.records ?? [])
+      .flatMap(record => record.corrections.map(correction => ({
+        learner_id: record.learnerId,
+        from_status: correction.fromStatus,
+        to_status: correction.toStatus,
+        reason: correction.reason,
+        corrected_by: correction.correctedBy,
+        corrected_at: correction.correctedAt.toISOString(),
+      })))
+      .sort((a, b) => b.corrected_at.localeCompare(a.corrected_at)),
+  };
+}
+
+export type SaveRegisterCommand = RegisterKey & {
+  version: number;
+  submit: boolean;
+  correctionReason: string | null;
+  marks: Parameters<typeof normaliseMark>[0][];
+};
+
+/**
+ * Saves marks for one register in the caller's transaction. Refuses stale versions, learners who
+ * are not in the class that day, incomplete submissions and unexplained changes to submitted
+ * registers; every change to a submitted mark is kept as a correction.
+ */
+export async function saveClassRegister(
+  db: DbClient,
+  tenantId: string,
+  command: SaveRegisterCommand,
+  actor: Actor,
+  today: string,
+): Promise<ClassRegister> {
+  const context = await loadClassContext(db, tenantId, command, actor);
+  const locked = lockedReason(context, command.date, today, actor);
+  if (locked) throw lockedErrors[locked]();
+
+  const sessions = sessionsFor(context.settings.registers_per_day);
+  const existing = await findRegister(db, tenantId, command.classGroupId, command.date, command.session);
+  if (!existing && !sessions.includes(command.session)) throw attendanceErrors.invalidSession();
+
+  const roster = await listRosterOn(db, tenantId, [command.classGroupId], command.date);
+  const rosterIds = roster.map(row => row.learnerId);
+  const onRoster = new Set(rosterIds);
+  if (command.marks.some(mark => !onRoster.has(mark.learner_id))) throw attendanceErrors.learnerNotInClass();
+
+  const marks = command.marks.map(normaliseMark);
+  const stored = new Map((existing?.records ?? []).map(record => [record.learnerId, record.status as AttendanceStatus]));
+  const wasSubmitted = existing?.status === "submitted";
+
+  const changes = wasSubmitted
+    ? statusChanges(stored, marks)
+    : [];
+  if (changes.length > 0 && !command.correctionReason) throw attendanceErrors.correctionReasonRequired();
+
+  if (wasSubmitted || command.submit) {
+    const missing = unmarkedLearners(rosterIds, stored, command.marks);
+    if (missing.length > 0) throw attendanceErrors.registerIncomplete(missing.length);
+  }
+
+  const submitting = command.submit && !wasSubmitted;
+  const submitValues = submitting
+    ? {
+        status: "submitted" as const,
+        submittedBy: actor.userId,
+        submittedAt: new Date(),
+      }
+    : {};
+
+  let registerId: string;
+  if (existing) {
+    const advanced = await advanceRegister(db, tenantId, existing.id, command.version, submitValues);
+    if (!advanced) throw attendanceErrors.registerChanged();
+    registerId = existing.id;
+  }
+  else {
+    if (command.version !== 0) throw attendanceErrors.registerChanged();
+    const created = await insertRegister(db, {
+      tenantId,
+      institutionId: context.classGroup.institutionId,
+      classGroupId: command.classGroupId,
+      academicYearId: context.year.id,
+      academicPeriodId: context.year.periods[0]?.id ?? null,
+      date: command.date,
+      session: command.session,
+      takenBy: actor.userId,
+    });
+    if (!created) throw attendanceErrors.registerChanged();
+    registerId = created.id;
+    if (submitting) await advanceRegister(db, tenantId, registerId, created.version, submitValues);
+  }
+
+  const saved = await upsertMarks(db, tenantId, registerId, actor.userId, marks);
+  const recordIds = new Map(saved.map(row => [row.learnerId, row.id]));
+  await insertCorrections(
+    db,
+    changes.map(change => ({
+      tenantId,
+      recordId: recordIds.get(change.learnerId)!,
+      fromStatus: change.from,
+      toStatus: change.to,
+      reason: command.correctionReason!,
+      correctedBy: actor.userId,
+    })),
+  );
+
+  return buildRegister(db, tenantId, context, command, actor, today);
+}
+
+/** Every class's registers for one day, for the attendance home page. */
+export async function loadAttendanceDay(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+  date: string,
+  actor: Actor,
+  today: string,
+): Promise<AttendanceDay> {
+  const settings = await loadAttendanceSettings(db, tenantId, institutionId);
+  const sessions = sessionsFor(settings.registers_per_day);
+  const schoolDay = isSchoolDay(date, settings);
+  const year = await findYearForDate(db, tenantId, institutionId, date);
+
+  if (!year) {
+    return {
+      date,
+      today,
+      sessions,
+      school_day: schoolDay,
+      editable: false,
+      year: null,
+      period: null,
+      classes: [],
+    };
+  }
+
+  const allClasses = await listRegisterClasses(db, tenantId, year.id);
+  const classes = allClasses.filter(item =>
+    actor.scope === "all" || item.teachers.some(teacher => teacher.userId === actor.userId));
+  const classIds = classes.map(item => item.id);
+
+  const [roster, registers] = await Promise.all([
+    listRosterOn(db, tenantId, classIds, date),
+    listRegistersOn(db, tenantId, classIds, date),
+  ]);
+
+  const expected = new Map<string, number>();
+  for (const row of roster) expected.set(row.classGroupId, (expected.get(row.classGroupId) ?? 0) + 1);
+
+  const period = year.periods[0] ?? null;
+  const editable = schoolDay
+    && year.status !== "closed"
+    && registerDateProblem(date, today, settings.edit_window_days, actor.canManage) === null;
+
+  return {
+    date,
+    today,
+    sessions,
+    school_day: schoolDay,
+    editable,
+    year: { id: year.id, name: year.name, status: year.status },
+    period: period
+      ? { id: period.id, name: period.name }
+      : null,
+    classes: classes.map((item) => {
+      const own = registers.filter(register => register.classGroupId === item.id);
+      const shown = [
+        ...new Set<RegisterSession>([
+          ...sessions,
+          ...own.map(register => register.session),
+        ]),
+      ];
+      return {
+        class_group_id: item.id,
+        name: item.name,
+        code: item.code,
+        level_name: item.level?.name ?? null,
+        is_my_class: item.teachers.some(teacher => teacher.userId === actor.userId),
+        registers: shown.map((session): RegisterSummary => {
+          const register = own.find(candidate => candidate.session === session);
+          const totals = summariseMarks((register?.records ?? []).map(record => record.status));
+          return {
+            session,
+            register_id: register?.id ?? null,
+            status: register?.status ?? null,
+            expected: expected.get(item.id) ?? 0,
+            marked: register?.records.length ?? 0,
+            attended: totals.attended,
+            late: totals.counts.late,
+            absent: totals.unauthorised,
+            authorised: totals.authorised,
+            submitted_at: register?.submittedAt?.toISOString() ?? null,
+          };
+        }),
+      };
+    }),
+  };
+}
+
+/** Attendance per learner of one class over a date range (submitted registers only). */
+export async function loadClassReport(
+  db: DbClient,
+  tenantId: string,
+  key: { institutionId: string; classGroupId: string },
+  range: { from: string; to: string },
+  actor: Actor,
+): Promise<ClassReport> {
+  const { classGroupId } = key;
+  const classGroup = await findRegisterClass(db, tenantId, classGroupId);
+  if (!classGroup || classGroup.institutionId !== key.institutionId) throw academicErrors.classNotFound();
+  if (actor.scope === "assigned" && !classGroup.teachers.some(teacher => teacher.userId === actor.userId)) {
+    throw attendanceErrors.notClassTeacher();
+  }
+
+  const [settings, learners, marks, registers] = await Promise.all([
+    loadAttendanceSettings(db, tenantId, classGroup.institutionId),
+    listClassLearnersInRange(db, tenantId, classGroupId, range.from, range.to),
+    countClassMarks(db, tenantId, classGroupId, range.from, range.to),
+    countSubmittedRegisters(db, tenantId, classGroupId, range.from, range.to),
+  ]);
+
+  const statusesByLearner = new Map<string, AttendanceStatus[]>();
+  for (const row of marks) {
+    const list = statusesByLearner.get(row.learnerId) ?? [];
+    for (let index = 0; index < row.marks; index++) list.push(row.status);
+    statusesByLearner.set(row.learnerId, list);
+  }
+
+  const learnerRows = learners.map((learner) => {
+    const totals = summariseMarks(statusesByLearner.get(learner.id) ?? []);
+    return {
+      learner_id: learner.id,
+      admission_number: learner.admissionNumber,
+      first_name: learner.firstName,
+      last_name: learner.lastName,
+      preferred_name: learner.preferredName,
+      sex: learner.sex,
+      totals,
+      low: totals.rate !== null && totals.rate <= settings.low_attendance_percent,
+    };
+  });
+
+  return {
+    class_group_id: classGroup.id,
+    class_name: classGroup.name,
+    from: range.from,
+    to: range.to,
+    registers,
+    low_attendance_percent: settings.low_attendance_percent,
+    totals: summariseMarks(marks.flatMap(row => Array.from<AttendanceStatus>({ length: row.marks }).fill(row.status))),
+    learners: learnerRows,
+  };
+}
+
+/**
+ * A learner's attendance over a range. Without one, the term (or else the year) of the learner's
+ * latest enrolment up to today; without any enrolment, the last 30 days.
+ */
+export async function loadLearnerAttendance(
+  db: DbClient,
+  tenantId: string,
+  learnerId: string,
+  query: { institution_id: string; from?: string | undefined; to?: string | undefined; today: string },
+): Promise<LearnerAttendance> {
+  const learner = await findLearner(db, tenantId, learnerId);
+  if (!learner || learner.institutionId !== query.institution_id) throw studentErrors.learnerNotFound();
+
+  let from = query.from;
+  let to = query.to;
+  let period: LearnerAttendance["period"] = null;
+
+  if (!from || !to) {
+    const enrolment = await findLatestEnrolment(db, tenantId, learnerId);
+    const year = enrolment
+      ? await findYearWithPeriodOn(db, tenantId, enrolment.academicYearId, query.today)
+      : null;
+    const term = year?.periods[0] ?? null;
+    if (term) period = { id: term.id, name: term.name };
+
+    const defaultFrom = term?.startsOn ?? year?.startsOn ?? addDays(query.today, -30);
+    const defaultTo = year
+      ? (query.today < year.endsOn
+          ? query.today
+          : year.endsOn)
+      : query.today;
+    from ??= defaultFrom;
+    to ??= defaultTo < from
+      ? from
+      : defaultTo;
+  }
+
+  const marks = await listLearnerMarks(db, tenantId, learnerId, from, to);
+  return {
+    learner_id: learnerId,
+    from,
+    to,
+    period,
+    totals: summariseMarks(marks.map(mark => mark.status)),
+    recent: marks
+      .filter(mark => mark.status !== "present")
+      .slice(0, 20)
+      .map(mark => ({
+        date: mark.register.date,
+        session: mark.register.session,
+        class_name: mark.register.classGroup.name,
+        status: mark.status,
+        reason: mark.reason,
+        minutes_late: mark.minutesLate,
+        note: mark.note,
+      })),
+  };
+}

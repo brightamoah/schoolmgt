@@ -1,0 +1,197 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "f9ad150a-aecc-482b-8d21-9148a444fcc9",
+  "prevIds": [
+    "fb57c0ea-529f-4a78-a842-b301b776d465"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "family_subject"
+      ],
+      "writes": [
+        "s|enum|identity.family_subject",
+        "n|enum|identity.family_subject",
+        "e|enum|identity.family_subject",
+        "n|type|identity.family_subject"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "invitations",
+        "subject_type"
+      ],
+      "writes": [
+        "s|col|identity.invitations.subject_type",
+        "n|col|identity.invitations.subject_type",
+        "e|col|identity.invitations.subject_type"
+      ],
+      "reads": [
+        "n|tbl|identity.invitations",
+        "n|sch|identity",
+        "n|enum|identity.family_subject"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "invitations",
+        "subject_id"
+      ],
+      "writes": [
+        "s|col|identity.invitations.subject_id",
+        "n|col|identity.invitations.subject_id",
+        "e|col|identity.invitations.subject_id"
+      ],
+      "reads": [
+        "n|tbl|identity.invitations",
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "student",
+        "learners",
+        "user_id"
+      ],
+      "writes": [
+        "s|col|student.learners.user_id",
+        "n|col|student.learners.user_id",
+        "e|col|student.learners.user_id"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "learners",
+        "student_learners_user_unique"
+      ],
+      "writes": [
+        "s|idx|student.student_learners_user_unique",
+        "n|idx|student.student_learners_user_unique",
+        "e|idx|student.student_learners_user_unique",
+        "n|rel|student.student_learners_user_unique"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|student.learners.tenant_id",
+        "n|col|student.learners.user_id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "family_subject",
+        "values": [
+          "guardian",
+          "learner"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "subject_type",
+        "type": "family_subject",
+        "typeSchema": "identity",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "subject_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "student_learners_user_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"user_id\" is not null",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

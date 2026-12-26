@@ -50,6 +50,6 @@ vectors, invalidation events, session authority in Postgres, pen test.
 
 ## References
 
-- [Identity & access](../04-security/identity-and-access.md)
-- [Security architecture](../04-security/security-architecture.md)
+- [Identity & access](../architecture/security/identity-and-access.md)
+- [Security architecture](../architecture/security/security-architecture.md)
 - [ADR-0003](0003-postgres-hyperdrive-and-rls.md)

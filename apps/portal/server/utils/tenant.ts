@@ -1,12 +1,13 @@
 import type { TenantSummary } from "@athena/contracts";
-import type { H3Event } from "h3";
+import type { RequestEvent } from "nuxt/server";
 import { tenantSummaryEnvelopeSchema } from "@athena/contracts";
+import { getRequestHeader } from "nuxt/server";
 
 const TENANT_CACHE_TTL_MS = 60_000;
 const TENANT_CACHE_MAX_ENTRIES = 500;
 const tenantCache = new Map<string, { tenant: TenantSummary; expiresAt: number }>();
 
-function requestHost(event: H3Event): string {
+function requestHost(event: RequestEvent): string {
   return (getRequestHeader(event, "host") ?? "").trim().toLowerCase();
 }
 
@@ -14,7 +15,7 @@ function requestHost(event: H3Event): string {
  * Resolves the tenant from the Host header (cached per isolate for 60 s, so a suspension or domain
  * removal takes effect within a minute).
  */
-export async function resolveTenant(event: H3Event): Promise<TenantSummary> {
+export async function resolveTenant(event: RequestEvent): Promise<TenantSummary> {
   if (event.context.tenant) return event.context.tenant;
 
   const host = requestHost(event);
@@ -44,4 +45,11 @@ export async function resolveTenant(event: H3Event): Promise<TenantSummary> {
 
   event.context.tenant = payload.data;
   return payload.data;
+}
+
+/** Drops cached lookups for a tenant after its settings change, so this isolate sees them at once. */
+export function forgetTenant(tenantId: string): void {
+  for (const [host, entry] of tenantCache) {
+    if (entry.tenant.id === tenantId) tenantCache.delete(host);
+  }
 }

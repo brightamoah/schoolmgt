@@ -1,4 +1,6 @@
-export default defineEventHandler(async (event) => {
+import { defineHandler } from "nuxt/server";
+
+export default defineHandler(async (event) => {
   const session = await getUserSession(event);
 
   if (session.sessionId && session.tenant) {

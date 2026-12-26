@@ -1,6 +1,5 @@
 import { serviceMetadata } from "@athena/platform";
-import { defineEventHandler } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta } from "nitro";
 
 defineRouteMeta({
   openAPI: {
@@ -14,4 +13,4 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(() => serviceMetadata("authorization", "0.1.0"));
+export default defineHandler(() => serviceMetadata("authorization", "0.1.0"));

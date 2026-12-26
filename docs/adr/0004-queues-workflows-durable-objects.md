@@ -46,6 +46,6 @@ monitoring of queue age and DO request rates.
 
 ## References
 
-- [Integration & events](../01-architecture/integration-and-events.md)
-- [Cloudflare review](../01-architecture/cloudflare-platform-review.md)
+- [Integration & events](../architecture/system/integration-and-events.md)
+- [Cloudflare review](../architecture/system/cloudflare-platform-review.md)
 - [ADR-0003](0003-postgres-hyperdrive-and-rls.md)

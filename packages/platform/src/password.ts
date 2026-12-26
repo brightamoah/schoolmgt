@@ -3,11 +3,18 @@ import { timingSafeEqual } from "./internal";
 const ALGORITHM = "PBKDF2";
 const HASH = "SHA-256";
 /**
- * Cloudflare Workers' WebCrypto rejects PBKDF2 iteration counts above 100,000, so this is the
- * strongest setting that runs on every target runtime. The count is stored in each hash, so it can
- * be raised later (or the algorithm swapped) and old hashes upgraded on the next successful login.
+ * How much work one password guess costs. Keep exactly one of the two lines active.
+ *
+ * The Workers Free plan allows 10 ms of CPU per request. One hash takes about 3 ms at 10,000 rounds and
+ * about 32 ms at 100,000, which is also the most Cloudflare Workers accept.
+ *
+ * TODO(production): on the Workers Paid plan, before real people's passwords are stored, comment out the
+ * Free line, uncomment the Paid line and redeploy identity. 10,000 rounds make a stolen password hash ten
+ * times cheaper to crack. The count is stored in each hash, so existing passwords keep working and are
+ * upgraded at the next sign-in.
  */
-const ITERATIONS = 100_000;
+const ITERATIONS = 10_000; // Workers Free plan (testing only)
+// const ITERATIONS = 100_000; // Workers Paid plan (production)
 /**
  * Upper bound accepted when verifying stored hashes. Older hashes (210,000 iterations) still verify
  * where the runtime allows it (Node) and are rehashed to ITERATIONS on that login; Workers reject

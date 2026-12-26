@@ -4,9 +4,12 @@ import {
   emailSchema,
   healthResponseSchema,
   idSchema,
+  logoRefSchema,
   mailSettingsInputSchema,
   moneySchema,
   tenantContextSchema,
+  themeNeutralColorSchema,
+  themePrimaryColorSchema,
 } from "../src/index";
 
 const UUID_V7 = "0192f4c1-7a2e-7c3b-9f10-2d6a8e4b1c55";
@@ -59,5 +62,32 @@ describe("input normalisation", () => {
     expect(() => mailSettingsInputSchema.parse({ ...base, host: "127.0.0.1", port: 587 })).toThrow();
     expect(() => mailSettingsInputSchema.parse({ ...base, host: "db.internal", port: 587 })).toThrow();
     expect(() => mailSettingsInputSchema.parse({ ...base, host: "smtp.akoma.org", port: 25 })).toThrow();
+  });
+
+  it("accepts Athena and Nuxt UI theme colors and rejects arbitrary values", () => {
+    expect(themePrimaryColorSchema.parse("brand")).toBe("brand");
+    expect(themePrimaryColorSchema.parse("emerald")).toBe("emerald");
+    expect(themePrimaryColorSchema.parse("indigo")).toBe("indigo");
+    expect(() => themePrimaryColorSchema.parse("#059669")).toThrow();
+    expect(() => themePrimaryColorSchema.parse("neon-pink")).toThrow();
+
+    expect(themeNeutralColorSchema.parse("zinc")).toBe("zinc");
+    expect(themeNeutralColorSchema.parse("slate")).toBe("slate");
+    expect(themeNeutralColorSchema.parse("stone")).toBe("stone");
+    expect(() => themeNeutralColorSchema.parse("warm-gray")).toThrow();
+  });
+
+  it("stores a logo only as a reference into the private bucket", () => {
+    const ref = "r2://files/tenants/01a1cd40-2916-72f2-8da1-09568b5eeeaa/branding/01a1cd40-2916-72f2-8da1-09568b5eeeab.webp";
+    expect(logoRefSchema.parse(ref)).toBe(ref);
+    for (const bad of [
+      "data:image/png;base64,iVBORw0KGgo=",
+      "https://cdn.akoma.edu/logo.png",
+      "javascript:alert(1)",
+      ref.replace("branding", "branding/.."),
+      ref.replace(".webp", ".svg"),
+    ]) {
+      expect(() => logoRefSchema.parse(bad)).toThrow();
+    }
   });
 });

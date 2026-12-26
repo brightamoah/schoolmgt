@@ -1,0 +1,759 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "370928c2-647b-4609-8f44-7d42ef1b6f85",
+  "prevIds": [
+    "013748ba-440e-4955-9d98-b81a5683f44e"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "boarding_type"
+      ],
+      "writes": [
+        "s|enum|tenant.boarding_type",
+        "n|enum|tenant.boarding_type",
+        "e|enum|tenant.boarding_type",
+        "n|type|tenant.boarding_type"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "education_stage"
+      ],
+      "writes": [
+        "s|enum|tenant.education_stage",
+        "n|enum|tenant.education_stage",
+        "e|enum|tenant.education_stage",
+        "n|type|tenant.education_stage"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "education_system"
+      ],
+      "writes": [
+        "s|enum|tenant.education_system",
+        "n|enum|tenant.education_system",
+        "e|enum|tenant.education_system",
+        "n|type|tenant.education_system"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "gender_policy"
+      ],
+      "writes": [
+        "s|enum|tenant.gender_policy",
+        "n|enum|tenant.gender_policy",
+        "e|enum|tenant.gender_policy",
+        "n|type|tenant.gender_policy"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "group_term"
+      ],
+      "writes": [
+        "s|enum|tenant.group_term",
+        "n|enum|tenant.group_term",
+        "e|enum|tenant.group_term",
+        "n|type|tenant.group_term"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "level_term"
+      ],
+      "writes": [
+        "s|enum|tenant.level_term",
+        "n|enum|tenant.level_term",
+        "e|enum|tenant.level_term",
+        "n|type|tenant.level_term"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "ownership_type"
+      ],
+      "writes": [
+        "s|enum|tenant.ownership_type",
+        "n|enum|tenant.ownership_type",
+        "e|enum|tenant.ownership_type",
+        "n|type|tenant.ownership_type"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "subject_term"
+      ],
+      "writes": [
+        "s|enum|tenant.subject_term",
+        "n|enum|tenant.subject_term",
+        "e|enum|tenant.subject_term",
+        "n|type|tenant.subject_term"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "institution_type"
+      ],
+      "writes": [
+        "s|enum|tenant.institution_type"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "academic",
+        "education_levels",
+        "stage"
+      ],
+      "writes": [
+        "s|col|academic.education_levels.stage",
+        "n|col|academic.education_levels.stage",
+        "e|col|academic.education_levels.stage"
+      ],
+      "reads": [
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|enum|tenant.education_stage"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "academic",
+        "education_levels",
+        "external_exam"
+      ],
+      "writes": [
+        "s|col|academic.education_levels.external_exam",
+        "n|col|academic.education_levels.external_exam",
+        "e|col|academic.education_levels.external_exam"
+      ],
+      "reads": [
+        "n|tbl|academic.education_levels",
+        "n|sch|academic"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "campuses",
+        "district"
+      ],
+      "writes": [
+        "s|col|tenant.campuses.district",
+        "n|col|tenant.campuses.district",
+        "e|col|tenant.campuses.district"
+      ],
+      "reads": [
+        "n|tbl|tenant.campuses",
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "education_system"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.education_system",
+        "n|col|tenant.institutions.education_system",
+        "e|col|tenant.institutions.education_system"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|enum|tenant.education_system"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "stages"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.stages",
+        "n|col|tenant.institutions.stages",
+        "e|col|tenant.institutions.stages"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|enum|tenant.education_stage"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "level_term"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.level_term",
+        "n|col|tenant.institutions.level_term",
+        "e|col|tenant.institutions.level_term"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|enum|tenant.level_term"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "group_term"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.group_term",
+        "n|col|tenant.institutions.group_term",
+        "e|col|tenant.institutions.group_term"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|enum|tenant.group_term"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "subject_term"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.subject_term",
+        "n|col|tenant.institutions.subject_term",
+        "e|col|tenant.institutions.subject_term"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|enum|tenant.subject_term"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "ownership"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.ownership",
+        "n|col|tenant.institutions.ownership",
+        "e|col|tenant.institutions.ownership"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|enum|tenant.ownership_type"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "gender_policy"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.gender_policy",
+        "n|col|tenant.institutions.gender_policy",
+        "e|col|tenant.institutions.gender_policy"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|enum|tenant.gender_policy"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "boarding"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.boarding",
+        "n|col|tenant.institutions.boarding",
+        "e|col|tenant.institutions.boarding"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|enum|tenant.boarding_type"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "registration_number"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.registration_number",
+        "n|col|tenant.institutions.registration_number",
+        "e|col|tenant.institutions.registration_number"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "district"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.district",
+        "n|col|tenant.institutions.district",
+        "e|col|tenant.institutions.district"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "boarding_type",
+        "values": [
+          "day",
+          "boarding",
+          "day_and_boarding"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "education_stage",
+        "values": [
+          "creche",
+          "nursery",
+          "kindergarten",
+          "primary",
+          "lower_secondary",
+          "upper_secondary",
+          "sixth_form",
+          "tertiary",
+          "vocational"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "education_system",
+        "values": [
+          "ghana",
+          "nigeria",
+          "british",
+          "american",
+          "ib",
+          "francophone",
+          "custom"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "gender_policy",
+        "values": [
+          "mixed",
+          "boys",
+          "girls"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "group_term",
+        "values": [
+          "class",
+          "stream",
+          "section",
+          "arm",
+          "form",
+          "homeroom",
+          "group",
+          "cohort",
+          "room"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "level_term",
+        "values": [
+          "class",
+          "grade",
+          "form",
+          "year",
+          "level",
+          "stage",
+          "age_group"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "ownership_type",
+        "values": [
+          "public",
+          "private",
+          "mission",
+          "community",
+          "international"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "subject_term",
+        "values": [
+          "subject",
+          "course",
+          "learning_area",
+          "unit",
+          "module"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "stage",
+        "type": "education_stage",
+        "typeSchema": "tenant",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "external_exam",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "district",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "education_system",
+        "type": "education_system",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'custom'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "stages",
+        "type": "education_stage",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 1,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "level_term",
+        "type": "level_term",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'grade'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "group_term",
+        "type": "group_term",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'class'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "subject_term",
+        "type": "subject_term",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'subject'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "ownership",
+        "type": "ownership_type",
+        "typeSchema": "tenant",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "gender_policy",
+        "type": "gender_policy",
+        "typeSchema": "tenant",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "boarding",
+        "type": "boarding_type",
+        "typeSchema": "tenant",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "registration_number",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "district",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"tenant\",\"institution_type\"]",
+      "set": {
+        "values": [
+          "early_years",
+          "basic",
+          "primary",
+          "secondary",
+          "combined",
+          "tvet",
+          "college",
+          "university",
+          "training"
+        ]
+      }
+    }
+  ]
+}

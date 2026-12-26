@@ -1,3 +1,4 @@
+import { pbkdf2Sync, randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { decryptSecret, encryptSecret } from "../src/crypto";
 import { isProblemError, notFound, ProblemError } from "../src/errors";
@@ -45,6 +46,17 @@ describe("password hashing", () => {
 });
 
 describe("password parameters", () => {
+  it.each([10_000, 100_000])("accepts a password saved with %i rounds, so the count can be switched", async (rounds) => {
+    const salt = randomBytes(16);
+    const key = pbkdf2Sync("ChangeMe123!", salt, rounds, 32, "sha256");
+    const stored = `pbkdf2-sha256$${rounds}$${salt.toString("base64")}$${key.toString("base64")}`;
+    const current = Number((await hashPassword("ChangeMe123!")).split("$")[1]);
+
+    expect(await verifyPassword(stored, "ChangeMe123!")).toBe(true);
+    expect(await verifyPassword(stored, "WrongPassword123!")).toBe(false);
+    expect(passwordNeedsRehash(stored)).toBe(rounds !== current);
+  });
+
   it("stays within the Workers PBKDF2 limit", async () => {
     const hash = await hashPassword("ChangeMe123!");
     expect(Number(hash.split("$")[1])).toBeLessThanOrEqual(100_000);

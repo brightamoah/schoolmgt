@@ -1,0 +1,70 @@
+import type { SelectMenuItem } from "@nuxt/ui";
+
+export type BatchValue = string | number | null;
+
+/** One column of `<FormBatchModal>`. */
+export interface BatchField {
+  key: string;
+  label: string;
+  type?: "text" | "number" | "select";
+  placeholder?: string;
+  required?: boolean;
+  maxlength?: number;
+  /** Column width on wide screens, as a CSS grid track. */
+  width?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  items?: SelectMenuItem[];
+  /** What a new row starts with; a select needs one. */
+  initial?: BatchValue;
+}
+
+export interface BatchRow {
+  key: number;
+  values: Record<string, BatchValue>;
+}
+
+export type BatchProblem = "required" | "repeated" | "taken";
+
+export function textOf(value: BatchValue | undefined): string {
+  return String(value ?? "").trim();
+}
+
+/** A row nobody typed in; it is left out when saving. Prefilled choices do not count. */
+export function isBlankRow(row: BatchRow, fields: BatchField[]): boolean {
+  return fields.every(field => field.type === "select" || textOf(row.values[field.key]) === "");
+}
+
+/** Problems by row key and field key. Codes are compared in capitals, as they are stored. */
+export function batchProblems(
+  rows: BatchRow[],
+  fields: BatchField[],
+  taken: string[],
+): Record<number, Record<string, BatchProblem>> {
+  const used = new Set(taken.map(code => code.toUpperCase()));
+  const seen = new Set<string>();
+  const problems: Record<number, Record<string, BatchProblem>> = {};
+
+  for (const row of rows) {
+    const found: Record<string, BatchProblem> = {};
+    for (const field of fields) {
+      if (field.required && textOf(row.values[field.key]) === "") found[field.key] = "required";
+    }
+    const code = textOf(row.values["code"]).toUpperCase();
+    if (code) {
+      if (used.has(code)) found["code"] = "taken";
+      else if (seen.has(code)) found["code"] = "repeated";
+      seen.add(code);
+    }
+    if (Object.keys(found).length > 0) problems[row.key] = found;
+  }
+  return problems;
+}
+
+/** Splits text copied from a spreadsheet or a list into rows of cells; null for ordinary text. */
+export function pastedCells(text: string): string[][] | null {
+  const lines = text.split(/\r?\n/).filter(line => line.trim() !== "");
+  if (lines.length < 2 && !text.includes("\t")) return null;
+  return lines.map(line => line.split("\t").map(cell => cell.trim()));
+}

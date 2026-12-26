@@ -1,7 +1,7 @@
 import { logoutRequestSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
-import { defineEventHandler, readValidatedBody } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta } from "nitro";
+import { readValidatedBody } from "nitro/h3";
 import { revokeSession } from "../../../../queries/identity/sessions";
 import { getDatabase } from "../../../../utils/db";
 
@@ -16,7 +16,7 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, logoutRequestSchema.parse);
   const db = getDatabase(event);
 

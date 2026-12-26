@@ -8,6 +8,11 @@ export const mailProviderEnum = notificationSchema.enum("mail_provider", ["smtp"
 
 export const mailStatusEnum = notificationSchema.enum("mail_status", ["active", "disabled"]);
 
+/** Keys are `mailPurposeSchema` in contracts, which checks the value before it is saved. */
+export type MailSenderOverrides = Partial<
+  Record<"account" | "invitation" | "admissions", { from_email: string | null; reply_to: string | null }>
+>;
+
 export const mailSettings = notificationSchema.table(
   "mail_settings",
   t => ({
@@ -24,6 +29,8 @@ export const mailSettings = notificationSchema.table(
     fromName: t.text().notNull(),
     fromEmail: t.text().notNull(),
     replyTo: t.text(),
+    // Sender addresses per purpose; a missing purpose or address uses the main one above.
+    senders: t.jsonb().$type<MailSenderOverrides>().notNull().default({}),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: t
       .timestamp({ withTimezone: true })

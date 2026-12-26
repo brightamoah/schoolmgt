@@ -1,6 +1,6 @@
 import type { DbClient } from "@athena/database";
 import { isTenantOpen } from "@athena/contracts";
-import { createError } from "h3";
+import { HTTPError } from "nitro";
 import { findTenantById, isTenantDomain } from "../queries/tenant/tenants";
 
 /** Loads the tenant and rejects tenants that are suspended, offboarding or deleted. */
@@ -8,9 +8,9 @@ export async function requireOpenTenant(db: DbClient, tenantId: string) {
   const tenant = await findTenantById(db, tenantId);
 
   if (!tenant || !isTenantOpen(tenant.status)) {
-    throw createError({
-      statusCode: 404,
-      statusMessage: "TENANT_NOT_FOUND",
+    throw new HTTPError({
+      status: 404,
+      statusText: "TENANT_NOT_FOUND",
       message: "This institution is not available.",
     });
   }
@@ -31,9 +31,9 @@ export async function requireTenantOrigin(
   const secure = url.protocol === "https:" || import.meta.dev;
 
   if (!secure || !(await isTenantDomain(db, tenantId, url.hostname.toLowerCase()))) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "APP_URL_INVALID",
+    throw new HTTPError({
+      status: 400,
+      statusText: "APP_URL_INVALID",
       message: "The link host does not belong to this institution.",
     });
   }

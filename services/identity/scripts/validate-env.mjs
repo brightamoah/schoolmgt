@@ -24,6 +24,13 @@ const parsed = z
       .string()
       .min(32, "NITRO_INTERNAL_SERVICE_TOKEN must be at least 32 characters (openssl rand -base64 32)"),
     NITRO_DATABASE_URL: z.string().url("NITRO_DATABASE_URL must be a valid Postgres URL"),
+    NITRO_TWO_FACTOR_ENCRYPTION_KEY: z
+      .string()
+      .refine(
+        value => value === "" || value.length >= 32,
+        "NITRO_TWO_FACTOR_ENCRYPTION_KEY must be at least 32 characters (openssl rand -base64 32)",
+      )
+      .optional(),
     NITRO_NOTIFICATION_SERVICE_URL: z
       .string()
       .url("NITRO_NOTIFICATION_SERVICE_URL must be a valid URL"),
@@ -36,6 +43,10 @@ if (!parsed.success) {
     console.error(`  - ${issue.path.join(".")}: ${issue.message}`);
   }
   process.exit(1);
+}
+
+if (!parsed.data.NITRO_TWO_FACTOR_ENCRYPTION_KEY) {
+  console.warn("NITRO_TWO_FACTOR_ENCRYPTION_KEY is not set: two-step sign-in cannot be turned on.");
 }
 
 console.log("Service environment validated.");

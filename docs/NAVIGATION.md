@@ -7,11 +7,11 @@
 
 ## 1. The whole picture first
 
-- **[Full context diagram](01-architecture/full-context.md)** — actors, edge, services, data,
+- **[Full context diagram](architecture/system/full-context.md)** — actors, edge, services, data,
   external systems and controls in one view.
-- **[System architecture](01-architecture/system-architecture.md)** — C4 views, runtime flows,
+- **[System architecture](architecture/system/system-architecture.md)** — C4 views, runtime flows,
   failure modes and capacity.
-- **[Service catalog](01-architecture/service-catalog.md)** — who owns what, and how services depend
+- **[Service catalog](architecture/system/service-catalog.md)** — who owns what, and how services depend
   on each other.
 
 ## 2. Documentation map
@@ -80,134 +80,152 @@ flowchart TB
 
 | Role                            | Read in this order                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Executive / sponsor**         | [Vision & scope](00-product/vision-and-scope.md) → [Roadmap, risks & cost](09-roadmap/roadmap-risks-cost.md) → [SDLC gates](06-sdlc/sdlc-plan.md#2-timeline) → [Threat model & compliance](04-security/threat-model-privacy-compliance.md#10-compliance-matrix)                                                                                                                                                                 |
-| **Product / business analyst**  | [Vision & scope](00-product/vision-and-scope.md) → [Requirements](00-product/requirements.md) → [Glossary](00-product/glossary.md) → [Domain model](02-domain/domain-model.md) → [Academics](02-domain/academics-and-assessment.md) → [Finance](02-domain/finance.md) → [Operations](02-domain/operations-and-engagement.md)                                                                                                    |
-| **New engineer**                | [Full context](01-architecture/full-context.md) → [System architecture](01-architecture/system-architecture.md) → [Monorepo & tooling](01-architecture/monorepo-and-tooling.md) → [DB conventions](03-data/database-conventions.md) → [Service catalog](01-architecture/service-catalog.md) → [API & events](05-api/api-and-event-contracts.md) → [Test strategy](08-quality/test-strategy.md)                                  |
-| **Backend service owner**       | [Service catalog](01-architecture/service-catalog.md) → [Domain model](02-domain/domain-model.md) → your schema ([core](03-data/schema-core.md), [finance](03-data/schema-finance-assessment.md), [operations](03-data/schema-operations.md)) → [Integration & events](01-architecture/integration-and-events.md) → [Multi-tenancy](01-architecture/multi-tenancy.md) → [Identity & access](04-security/identity-and-access.md) |
-| **Frontend engineer**           | [Frontend architecture](01-architecture/frontend-architecture.md) → [API & events](05-api/api-and-event-contracts.md) → [Identity & access](04-security/identity-and-access.md) → [Test strategy](08-quality/test-strategy.md) → [Accessibility gates](08-quality/test-strategy.md#9-accessibility-testing)                                                                                                                     |
-| **Security / AppSec**           | [Security architecture](04-security/security-architecture.md) → [Identity & access](04-security/identity-and-access.md) → [Threat model & compliance](04-security/threat-model-privacy-compliance.md) → [Multi-tenancy](01-architecture/multi-tenancy.md) → [API contracts](05-api/api-and-event-contracts.md) → [CI/CD controls](07-devops/cicd-environments-infrastructure.md)                                                |
-| **SRE / platform**              | [CI/CD & infrastructure](07-devops/cicd-environments-infrastructure.md) → [Observability, SRE & DR](07-devops/observability-sre-dr.md) → [System architecture](01-architecture/system-architecture.md) → [Multi-tenancy](01-architecture/multi-tenancy.md) → [Test strategy](08-quality/test-strategy.md)                                                                                                                       |
-| **Data / analytics**            | [Data architecture](03-data/data-architecture.md) → [DB conventions](03-data/database-conventions.md) → [Core schema](03-data/schema-core.md) → [Finance & assessment schema](03-data/schema-finance-assessment.md) → [Operations schema](03-data/schema-operations.md) → [Domain model](02-domain/domain-model.md)                                                                                                             |
-| **Compliance / auditor**        | [Threat model, privacy & compliance](04-security/threat-model-privacy-compliance.md) → [Security architecture](04-security/security-architecture.md) → [Audit requirements](00-product/requirements.md#216-audit-aud) → [Data retention](03-data/data-architecture.md#6-data-lifecycle)                                                                                                                                         |
-| **Integrator / partner**        | [API & event contracts](05-api/api-and-event-contracts.md) → [Extensibility](01-architecture/extensibility.md) → [Service catalog](01-architecture/service-catalog.md) → [Security](04-security/security-architecture.md)                                                                                                                                                                                                       |
-| **Customer success / training** | [Vision & scope](00-product/vision-and-scope.md) → [Requirements](00-product/requirements.md) → [SDLC pilot & UAT](06-sdlc/sdlc-plan.md#phase-6-pilot-uat) → [Roadmap](09-roadmap/roadmap-risks-cost.md) → [Operations](02-domain/operations-and-engagement.md)                                                                                                                                                                 |
+| **Executive / sponsor**         | [Vision & scope](plans/product/vision-and-scope.md) → [Roadmap, risks & cost](plans/roadmap/roadmap-risks-cost.md) → [SDLC gates](plans/delivery/sdlc-plan.md#2-timeline) → [Threat model & compliance](architecture/security/threat-model-privacy-compliance.md#10-compliance-matrix)                                                                                                                                                                 |
+| **Product / business analyst**  | [Vision & scope](plans/product/vision-and-scope.md) → [Requirements](plans/product/requirements.md) → [Glossary](plans/product/glossary.md) → [Domain model](architecture/domain/domain-model.md) → [Academics](architecture/domain/academics-and-assessment.md) → [Finance](architecture/domain/finance.md) → [Operations](architecture/domain/operations-and-engagement.md)                                                                                                    |
+| **New engineer**                | [Full context](architecture/system/full-context.md) → [System architecture](architecture/system/system-architecture.md) → [Monorepo & tooling](architecture/system/monorepo-and-tooling.md) → [DB conventions](architecture/data/database-conventions.md) → [Service catalog](architecture/system/service-catalog.md) → [API & events](architecture/api/api-and-event-contracts.md) → [Test strategy](testing/test-strategy.md)                                  |
+| **Backend service owner**       | [Service catalog](architecture/system/service-catalog.md) → [Domain model](architecture/domain/domain-model.md) → your schema ([core](architecture/data/schema-core.md), [finance](architecture/data/schema-finance-assessment.md), [operations](architecture/data/schema-operations.md)) → [Integration & events](architecture/system/integration-and-events.md) → [Multi-tenancy](architecture/system/multi-tenancy.md) → [Identity & access](architecture/security/identity-and-access.md) |
+| **Frontend engineer**           | [Frontend architecture](architecture/system/frontend-architecture.md) → [API & events](architecture/api/api-and-event-contracts.md) → [Identity & access](architecture/security/identity-and-access.md) → [Test strategy](testing/test-strategy.md) → [Accessibility gates](testing/test-strategy.md#9-accessibility-testing)                                                                                                                     |
+| **Security / AppSec**           | [Security architecture](architecture/security/security-architecture.md) → [Identity & access](architecture/security/identity-and-access.md) → [Threat model & compliance](architecture/security/threat-model-privacy-compliance.md) → [Multi-tenancy](architecture/system/multi-tenancy.md) → [API contracts](architecture/api/api-and-event-contracts.md) → [CI/CD controls](operations/cicd-environments-infrastructure.md)                                                |
+| **SRE / platform**              | [CI/CD & infrastructure](operations/cicd-environments-infrastructure.md) → [Observability, SRE & DR](operations/observability-sre-dr.md) → [System architecture](architecture/system/system-architecture.md) → [Multi-tenancy](architecture/system/multi-tenancy.md) → [Test strategy](testing/test-strategy.md)                                                                                                                       |
+| **Data / analytics**            | [Data architecture](architecture/data/data-architecture.md) → [DB conventions](architecture/data/database-conventions.md) → [Core schema](architecture/data/schema-core.md) → [Finance & assessment schema](architecture/data/schema-finance-assessment.md) → [Operations schema](architecture/data/schema-operations.md) → [Domain model](architecture/domain/domain-model.md)                                                                                                             |
+| **Compliance / auditor**        | [Threat model, privacy & compliance](architecture/security/threat-model-privacy-compliance.md) → [Security architecture](architecture/security/security-architecture.md) → [Audit requirements](plans/product/requirements.md#216-audit-aud) → [Data retention](architecture/data/data-architecture.md#6-data-lifecycle)                                                                                                                                         |
+| **Integrator / partner**        | [API & event contracts](architecture/api/api-and-event-contracts.md) → [Extensibility](architecture/system/extensibility.md) → [Service catalog](architecture/system/service-catalog.md) → [Security](architecture/security/security-architecture.md)                                                                                                                                                                                                       |
+| **Customer success / training** | [Vision & scope](plans/product/vision-and-scope.md) → [Requirements](plans/product/requirements.md) → [SDLC pilot & UAT](plans/delivery/sdlc-plan.md#9-phase-6--pilot--uat) → [Roadmap](plans/roadmap/roadmap-risks-cost.md) → [Operations](architecture/domain/operations-and-engagement.md)                                                                                                                                                                 |
 
 ### By SDLC phase
 
 | Phase              | Primary reading                                                                                                                                                                                                                                                                         |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **0 Discovery**    | [Vision](00-product/vision-and-scope.md), [Roadmap & risks](09-roadmap/roadmap-risks-cost.md), [Compliance matrix](04-security/threat-model-privacy-compliance.md#10-compliance-matrix)                                                                                                 |
-| **1 Architecture** | [Full context](01-architecture/full-context.md), [System architecture](01-architecture/system-architecture.md), [Service catalog](01-architecture/service-catalog.md), [Data architecture](03-data/data-architecture.md), [Security architecture](04-security/security-architecture.md) |
-| **2 Foundation**   | [Monorepo](01-architecture/monorepo-and-tooling.md), [Multi-tenancy](01-architecture/multi-tenancy.md), [Identity](04-security/identity-and-access.md), [CI/CD](07-devops/cicd-environments-infrastructure.md), [Observability](07-devops/observability-sre-dr.md)                      |
-| **3 Core MVP**     | [Domain model](02-domain/domain-model.md), [Academics](02-domain/academics-and-assessment.md), [Finance](02-domain/finance.md), [Core schema](03-data/schema-core.md), [Finance schema](03-data/schema-finance-assessment.md), [API](05-api/api-and-event-contracts.md)                 |
-| **4 Expansion**    | [Operations & engagement](02-domain/operations-and-engagement.md), [Operations schema](03-data/schema-operations.md), [Extensibility](01-architecture/extensibility.md), [Frontend](01-architecture/frontend-architecture.md)                                                           |
-| **5 Hardening**    | [Security architecture](04-security/security-architecture.md), [Threat model](04-security/threat-model-privacy-compliance.md), [Test strategy](08-quality/test-strategy.md), [Observability & DR](07-devops/observability-sre-dr.md)                                                    |
-| **6 Pilot & UAT**  | [SDLC phase 6](06-sdlc/sdlc-plan.md#phase-6-pilot-uat), [Test strategy UAT](08-quality/test-strategy.md#14-uat), [Data migration](06-sdlc/sdlc-plan.md#15-data-migration-strategy)                                                                                                      |
-| **7 GA & operate** | [Observability & DR](07-devops/observability-sre-dr.md), [Roadmap](09-roadmap/roadmap-risks-cost.md), [Security](04-security/security-architecture.md), [Compliance](04-security/threat-model-privacy-compliance.md)                                                                    |
+| **0 Discovery**    | [Vision](plans/product/vision-and-scope.md), [Roadmap & risks](plans/roadmap/roadmap-risks-cost.md), [Compliance matrix](architecture/security/threat-model-privacy-compliance.md#10-compliance-matrix)                                                                                                 |
+| **1 Architecture** | [Full context](architecture/system/full-context.md), [System architecture](architecture/system/system-architecture.md), [Service catalog](architecture/system/service-catalog.md), [Data architecture](architecture/data/data-architecture.md), [Security architecture](architecture/security/security-architecture.md) |
+| **2 Foundation**   | [Monorepo](architecture/system/monorepo-and-tooling.md), [Multi-tenancy](architecture/system/multi-tenancy.md), [Identity](architecture/security/identity-and-access.md), [CI/CD](operations/cicd-environments-infrastructure.md), [Observability](operations/observability-sre-dr.md)                      |
+| **3 Core MVP**     | [Domain model](architecture/domain/domain-model.md), [Academics](architecture/domain/academics-and-assessment.md), [Finance](architecture/domain/finance.md), [Core schema](architecture/data/schema-core.md), [Finance schema](architecture/data/schema-finance-assessment.md), [API](architecture/api/api-and-event-contracts.md)                 |
+| **4 Expansion**    | [Operations & engagement](architecture/domain/operations-and-engagement.md), [Operations schema](architecture/data/schema-operations.md), [Extensibility](architecture/system/extensibility.md), [Frontend](architecture/system/frontend-architecture.md)                                                           |
+| **5 Hardening**    | [Security architecture](architecture/security/security-architecture.md), [Threat model](architecture/security/threat-model-privacy-compliance.md), [Test strategy](testing/test-strategy.md), [Observability & DR](operations/observability-sre-dr.md)                                                    |
+| **6 Pilot & UAT**  | [SDLC phase 6](plans/delivery/sdlc-plan.md#9-phase-6--pilot--uat), [Test strategy UAT](testing/test-strategy.md#14-uat), [Data migration](plans/delivery/sdlc-plan.md#15-data-migration-strategy)                                                                                                      |
+| **7 GA & operate** | [Observability & DR](operations/observability-sre-dr.md), [Roadmap](plans/roadmap/roadmap-risks-cost.md), [Security](architecture/security/security-architecture.md), [Compliance](architecture/security/threat-model-privacy-compliance.md)                                                                    |
 
 ## 4. Fast lookup — “I need to know…”
 
 | Question                                      | Document                                                                                                                      |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| What are we building, and for whom?           | [Vision & scope](00-product/vision-and-scope.md)                                                                              |
-| What is actually implemented?                 | [Master action checklist](06-sdlc/action-checklist.md)                                                                        |
-| What must the system do?                      | [Requirements](00-product/requirements.md)                                                                                    |
-| What does this term mean?                     | [Glossary](00-product/glossary.md)                                                                                            |
-| How does everything fit together?             | [Full context](01-architecture/full-context.md)                                                                               |
-| Which service owns this capability?           | [Service catalog](01-architecture/service-catalog.md)                                                                         |
-| How do services talk to each other?           | [Integration & events](01-architecture/integration-and-events.md)                                                             |
-| What are the tables and constraints?          | [Core](03-data/schema-core.md) · [Finance](03-data/schema-finance-assessment.md) · [Operations](03-data/schema-operations.md) |
-| How is tenant data isolated?                  | [Multi-tenancy](01-architecture/multi-tenancy.md)                                                                             |
-| How do hostnames map to tenants and sessions? | [Domain-scoped sessions](01-architecture/multi-tenancy.md#41-domain-scoped-sessions-implemented-pattern)                      |
-| How does Drizzle / migration generation work? | [Drizzle & migrations](03-data/drizzle-and-migrations.md)                                                                     |
-| How do users log in and get permissions?      | [Identity & access](04-security/identity-and-access.md)                                                                       |
-| How is the platform secured?                  | [Security architecture](04-security/security-architecture.md)                                                                 |
-| What are the threats and privacy rules?       | [Threat model & compliance](04-security/threat-model-privacy-compliance.md)                                                   |
-| How do we test it?                            | [Test strategy](08-quality/test-strategy.md)                                                                                  |
-| How do we deploy and roll back?               | [CI/CD & infrastructure](07-devops/cicd-environments-infrastructure.md)                                                       |
-| How do we host and migrate the services?      | [Hosting & deployment](07-devops/hosting-services.md)                                                                         |
-| How do we monitor and recover?                | [Observability, SRE & DR](07-devops/observability-sre-dr.md)                                                                  |
-| When do we ship, and what gates?              | [SDLC plan](06-sdlc/sdlc-plan.md)                                                                                             |
-| What does it cost and what can go wrong?      | [Roadmap, risks & cost](09-roadmap/roadmap-risks-cost.md)                                                                     |
+| What are we building, and for whom?           | [Vision & scope](plans/product/vision-and-scope.md)                                                                              |
+| What is actually implemented?                 | [Master action checklist](plans/delivery/action-checklist.md)                                                                        |
+| What must the system do?                      | [Requirements](plans/product/requirements.md)                                                                                    |
+| What does this term mean?                     | [Glossary](plans/product/glossary.md)                                                                                            |
+| How does everything fit together?             | [Full context](architecture/system/full-context.md)                                                                               |
+| Which service owns this capability?           | [Service catalog](architecture/system/service-catalog.md)                                                                         |
+| How do services talk to each other?           | [Integration & events](architecture/system/integration-and-events.md)                                                             |
+| What are the tables and constraints?          | [Core](architecture/data/schema-core.md) · [Finance](architecture/data/schema-finance-assessment.md) · [Operations](architecture/data/schema-operations.md) |
+| How is tenant data isolated?                  | [Multi-tenancy](architecture/system/multi-tenancy.md)                                                                             |
+| How do hostnames map to tenants and sessions? | [Domain-scoped sessions](architecture/system/multi-tenancy.md#41-domain-scoped-sessions-implemented-pattern)                      |
+| How does Drizzle / migration generation work? | [Drizzle & migrations](architecture/data/drizzle-and-migrations.md)                                                                     |
+| How do users log in and get permissions?      | [Identity & access](architecture/security/identity-and-access.md)                                                                       |
+| How is the platform secured?                  | [Security architecture](architecture/security/security-architecture.md)                                                                 |
+| What are the threats and privacy rules?       | [Threat model & compliance](architecture/security/threat-model-privacy-compliance.md)                                                   |
+| How do we test it?                            | [Test strategy](testing/test-strategy.md)                                                                                  |
+| How do I test everything by hand?             | [End-to-end testing guide](testing/end-to-end-testing.md) |
+| How do we deploy and roll back?               | [CI/CD & infrastructure](operations/cicd-environments-infrastructure.md)                                                       |
+| How do we host and migrate the services?      | [Hosting & deployment](guides/hosting-services.md)                                                                         |
+| How do we monitor and recover?                | [Observability, SRE & DR](operations/observability-sre-dr.md)                                                                  |
+| When do we ship, and what gates?              | [SDLC plan](plans/delivery/sdlc-plan.md)                                                                                             |
+| What does it cost and what can go wrong?      | [Roadmap, risks & cost](plans/roadmap/roadmap-risks-cost.md)                                                                     |
 | Why was this decision made?                   | [ADR index](adr/README.md)                                                                                                    |
-| Where is X in the code?                       | [Code navigation guide](CODE-GUIDE.md)                                                                                        |
+| Where is X in the code?                       | [Code navigation guide](guides/code-guide.md)                                                                                        |
 | How do services authenticate to each other?   | [ADR-0013](adr/0013-internal-service-authentication.md)                                                                       |
-| How do partners extend it?                    | [Extensibility](01-architecture/extensibility.md)                                                                             |
-| How do I call the API / subscribe to events?  | [API & event contracts](05-api/api-and-event-contracts.md)                                                                    |
-| How do I see a service's live API contract?   | [Service API explorer](05-api/service-api-index.md), `/docs` or `pnpm apis`                                                   |
-| How does the frontend work?                   | [Frontend architecture](01-architecture/frontend-architecture.md)                                                             |
+| How do partners extend it?                    | [Extensibility](architecture/system/extensibility.md)                                                                             |
+| How do I call the API / subscribe to events?  | [API & event contracts](architecture/api/api-and-event-contracts.md)                                                                    |
+| How do I see a service's live API contract?   | [Service API explorer](architecture/api/service-api-index.md), `/docs` or `pnpm apis`                                                   |
+| How does the frontend work?                   | [Frontend architecture](architecture/system/frontend-architecture.md)                                                             |
 
 ## 5. Complete document index
 
-### Product (`00-product`)
+### Product plans (`plans/product`)
 
 | Document                                         | Purpose                                                                        |
 | ------------------------------------------------ | ------------------------------------------------------------------------------ |
-| [Vision & scope](00-product/vision-and-scope.md) | Problem, vision, personas, institution types, capability map, success measures |
-| [Requirements](00-product/requirements.md)       | Functional and non-functional requirements with IDs and acceptance criteria    |
-| [Glossary](00-product/glossary.md)               | Ubiquitous language for domain and platform terms                              |
+| [Vision & scope](plans/product/vision-and-scope.md) | Problem, vision, personas, institution types, capability map, success measures |
+| [Requirements](plans/product/requirements.md)       | Functional and non-functional requirements with IDs and acceptance criteria    |
+| [Glossary](plans/product/glossary.md)               | Ubiquitous language for domain and platform terms                              |
 
-### Architecture (`01-architecture`)
+### System architecture (`architecture/system`)
 
 | Document                                                           | Purpose                                                                 |
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| [Full context](01-architecture/full-context.md)                    | One-page context map of actors, edge, services, data, external systems  |
-| [Cloudflare review](01-architecture/cloudflare-platform-review.md) | Review of the supplied plan, corrections, Cloudflare responsibility map |
-| [System architecture](01-architecture/system-architecture.md)      | Principles, C4 views, flows, failure modes, capacity, cells             |
-| [Service catalog](01-architecture/service-catalog.md)              | Bounded contexts, ownership, APIs, events, SLOs, phases                 |
-| [Monorepo & tooling](01-architecture/monorepo-and-tooling.md)      | Repo layout, strict TS, layering, boundaries, build, generators         |
-| [Integration & events](01-architecture/integration-and-events.md)  | Service calls, outbox/inbox, Queues, Workflows, DO, webhooks            |
-| [Multi-tenancy](01-architecture/multi-tenancy.md)                  | Isolation modes, RLS, Hyperdrive, provisioning, residency, quotas       |
-| [Extensibility](01-architecture/extensibility.md)                  | Config, custom fields, workflows, webhooks, Workers for Platforms       |
-| [Frontend architecture](01-architecture/frontend-architecture.md)  | Nuxt apps, BFF, session, design system, a11y, offline                   |
+| [Full context](architecture/system/full-context.md)                    | One-page context map of actors, edge, services, data, external systems  |
+| [Cloudflare review](architecture/system/cloudflare-platform-review.md) | Review of the supplied plan, corrections, Cloudflare responsibility map |
+| [System architecture](architecture/system/system-architecture.md)      | Principles, C4 views, flows, failure modes, capacity, cells             |
+| [Service catalog](architecture/system/service-catalog.md)              | Bounded contexts, ownership, APIs, events, SLOs, phases                 |
+| [Monorepo & tooling](architecture/system/monorepo-and-tooling.md)      | Repo layout, strict TS, layering, boundaries, build, generators         |
+| [Integration & events](architecture/system/integration-and-events.md)  | Service calls, outbox/inbox, Queues, Workflows, DO, webhooks            |
+| [Multi-tenancy](architecture/system/multi-tenancy.md)                  | Isolation modes, RLS, Hyperdrive, provisioning, residency, quotas       |
+| [Extensibility](architecture/system/extensibility.md)                  | Config, custom fields, workflows, webhooks, Workers for Platforms       |
+| [Frontend architecture](architecture/system/frontend-architecture.md)  | Nuxt apps, BFF, session, design system, a11y, offline                   |
 
-### Domain (`02-domain`)
+### Domain (`architecture/domain`)
 
 | Document                                                          | Purpose                                                                          |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| [Domain model](02-domain/domain-model.md)                         | Contexts, aggregates, invariants, ERDs, lifecycles                               |
-| [Academics & assessment](02-domain/academics-and-assessment.md)   | Academic structures, grading, GPA, transcripts, progression                      |
-| [Finance](02-domain/finance.md)                                   | Billing, payments, ledger, reconciliation, payroll, procurement                  |
-| [Operations & engagement](02-domain/operations-and-engagement.md) | Attendance, timetable, library, transport, hostel, inventory, health, LMS, comms |
+| [Domain model](architecture/domain/domain-model.md)                         | Contexts, aggregates, invariants, ERDs, lifecycles                               |
+| [Academics & assessment](architecture/domain/academics-and-assessment.md)   | Academic structures, grading, GPA, transcripts, progression                      |
+| [Finance](architecture/domain/finance.md)                                   | Billing, payments, ledger, reconciliation, payroll, procurement                  |
+| [Operations & engagement](architecture/domain/operations-and-engagement.md) | Attendance, timetable, library, transport, hostel, inventory, health, LMS, comms |
 
-### Data (`03-data`)
+### Data (`architecture/data`)
 
 | Document                                                            | Purpose                                                                                |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [Data architecture](03-data/data-architecture.md)                   | Stores, ownership, cells, classification, retention, DR, analytics                     |
-| [Drizzle & migrations](03-data/drizzle-and-migrations.md)           | Drizzle v1 RC, schema, migrations, Drizzle Kit MCP, seed                               |
-| [DB conventions](03-data/database-conventions.md)                   | Naming, keys, types, RLS, indexes, migrations, query rules                             |
-| [Core schema](03-data/schema-core.md)                               | DDL: tenancy, identity, authorization, academic, admissions, student                   |
-| [Finance & assessment schema](03-data/schema-finance-assessment.md) | DDL: billing, payments, ledger, assessment, report cards, transcripts                  |
-| [Operations schema](03-data/schema-operations.md)                   | DDL: attendance, scheduling, library, transport, hostel, inventory, health, LMS, comms |
+| [Data architecture](architecture/data/data-architecture.md)                   | Stores, ownership, cells, classification, retention, DR, analytics                     |
+| [Drizzle & migrations](architecture/data/drizzle-and-migrations.md)           | Drizzle v1 RC, schema, migrations, Drizzle Kit MCP, seed                               |
+| [DB conventions](architecture/data/database-conventions.md)                   | Naming, keys, types, RLS, indexes, migrations, query rules                             |
+| [Core schema](architecture/data/schema-core.md)                               | DDL: tenancy, identity, authorization, academic, admissions, student                   |
+| [Finance & assessment schema](architecture/data/schema-finance-assessment.md) | DDL: billing, payments, ledger, assessment, report cards, transcripts                  |
+| [Operations schema](architecture/data/schema-operations.md)                   | DDL: attendance, scheduling, library, transport, hostel, inventory, health, LMS, comms |
 
-### Security (`04-security`)
+### Security (`architecture/security`)
 
 | Document                                                                             | Purpose                                                          |
 | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [Security architecture](04-security/security-architecture.md)                        | Edge, app, service, data, supply chain, audit, incident response |
-| Identity & access                                                                    | [Identity & access](04-security/identity-and-access.md)          | Self-hosted auth, sessions, optional SSO, RBAC/ABAC/ReBAC, break-glass |
-| [Threat model, privacy & compliance](04-security/threat-model-privacy-compliance.md) | STRIDE, attack trees, top risks, privacy, compliance matrix      |
+| [Security architecture](architecture/security/security-architecture.md)                        | Edge, app, service, data, supply chain, audit, incident response |
+| Identity & access                                                                    | [Identity & access](architecture/security/identity-and-access.md)          | Self-hosted auth, sessions, optional SSO, RBAC/ABAC/ReBAC, break-glass |
+| [Threat model, privacy & compliance](architecture/security/threat-model-privacy-compliance.md) | STRIDE, attack trees, top risks, privacy, compliance matrix      |
 
-### API (`05-api`)
+### API (`architecture/api`)
 
 | Document                                                   | Purpose                                                           |
 | ---------------------------------------------------------- | ----------------------------------------------------------------- |
-| [API & event contracts](05-api/api-and-event-contracts.md) | REST standards, errors, pagination, idempotency, webhooks, events |
-| [Service API explorer](05-api/service-api-index.md)        | Generated OpenAPI + Swagger UI at `/docs` for each service        |
+| [API & event contracts](architecture/api/api-and-event-contracts.md) | REST standards, errors, pagination, idempotency, webhooks, events |
+| [Service API explorer](architecture/api/service-api-index.md)        | Generated OpenAPI + Swagger UI at `/docs` for each service        |
 
-### Delivery (`06-sdlc` … `09-roadmap`)
+### Delivery plans (`plans/delivery`, `plans/roadmap`)
 
-| Document                                                                              | Purpose                                                                  |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| [SDLC plan](06-sdlc/sdlc-plan.md)                                                     | Phases, gates, RACI, quality gates, data migration, launch checklist     |
-| [Phase 2 status](06-sdlc/phase-2-status.md)                                           | Current foundation checklist, evidence and next increments               |
-| [Master action checklist](06-sdlc/action-checklist.md)                                | Every app action, by module and persona, with current status             |
-| [CI/CD, environments & infrastructure](07-devops/cicd-environments-infrastructure.md) | Environments, Terraform/Wrangler, pipeline, rollback, cost               |
-| [Hosting & deployment](07-devops/hosting-services.md)                                 | Local run, DB migration, deploy order, service bindings, troubleshooting |
-| [Observability, SRE & DR](07-devops/observability-sre-dr.md)                          | SLIs/SLOs, telemetry, alerting, on-call, backup, failover                |
-| [Test strategy](08-quality/test-strategy.md)                                          | Pyramid, Workers tests, contracts, E2E, a11y, load, security, UAT        |
-| [Roadmap, risks & cost](09-roadmap/roadmap-risks-cost.md)                             | Waves, milestones, risk register, cost model, KPIs                       |
+| Document | Purpose |
+| --- | --- |
+| [SDLC plan](plans/delivery/sdlc-plan.md)                                                     | Phases, gates, RACI, quality gates, data migration, launch checklist     |
+| [Phase 2 status](plans/delivery/phase-2-status.md)                                           | Current foundation checklist, evidence and next increments               |
+| [Master action checklist](plans/delivery/action-checklist.md)                                | Every app action, by module and persona, with current status             |
+| [Roadmap, risks & cost](plans/roadmap/roadmap-risks-cost.md)                             | Waves, milestones, risk register, cost model, KPIs                       |
+
+### Guides (`guides`)
+
+| Document | Purpose |
+| --- | --- |
+| [Code navigation guide](guides/code-guide.md) | Where each feature lives in the code, and its rules |
+| [Hosting & deployment](guides/hosting-services.md)                                 | Local run, DB migration, deploy order, service bindings, troubleshooting |
+
+### Testing (`testing`)
+
+| Document | Purpose |
+| --- | --- |
+| [Test strategy](testing/test-strategy.md)                                          | Pyramid, Workers tests, contracts, E2E, a11y, load, security, UAT        |
+| [End-to-end testing guide](testing/end-to-end-testing.md) | Manual run through every feature, with expected results |
+
+### Operations (`operations`)
+
+| Document | Purpose |
+| --- | --- |
+| [CI/CD, environments & infrastructure](operations/cicd-environments-infrastructure.md) | Environments, Terraform/Wrangler, pipeline, rollback, cost               |
+| [Observability, SRE & DR](operations/observability-sre-dr.md)                          | SLIs/SLOs, telemetry, alerting, on-call, backup, failover                |
 
 ### Decisions (`adr`)
 

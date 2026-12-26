@@ -1,0 +1,2668 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "fb57c0ea-529f-4a78-a842-b301b776d465",
+  "prevIds": [
+    "437d5507-0aea-4e17-bcc1-9b9e3f78ca73"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "admissions"
+      ],
+      "writes": [
+        "s|sch|admissions",
+        "n|sch|admissions",
+        "e|sch|admissions"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "admissions",
+        "application_source"
+      ],
+      "writes": [
+        "s|enum|admissions.application_source",
+        "n|enum|admissions.application_source",
+        "e|enum|admissions.application_source",
+        "n|type|admissions.application_source"
+      ],
+      "reads": [
+        "n|sch|admissions"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "admissions",
+        "application_status"
+      ],
+      "writes": [
+        "s|enum|admissions.application_status",
+        "n|enum|admissions.application_status",
+        "e|enum|admissions.application_status",
+        "n|type|admissions.application_status"
+      ],
+      "reads": [
+        "n|sch|admissions"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "admissions",
+        "intake_status"
+      ],
+      "writes": [
+        "s|enum|admissions.intake_status",
+        "n|enum|admissions.intake_status",
+        "e|enum|admissions.intake_status",
+        "n|type|admissions.intake_status"
+      ],
+      "reads": [
+        "n|sch|admissions"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "application_counters"
+      ],
+      "writes": [
+        "s|tbl|admissions.application_counters",
+        "n|tbl|admissions.application_counters",
+        "e|tbl|admissions.application_counters",
+        "n|rel|admissions.application_counters",
+        "n|type|admissions.application_counters",
+        "n|rel|admissions.application_counters_pkey"
+      ],
+      "reads": [
+        "n|sch|admissions"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "application_events"
+      ],
+      "writes": [
+        "s|tbl|admissions.application_events",
+        "n|tbl|admissions.application_events",
+        "e|tbl|admissions.application_events",
+        "n|rel|admissions.application_events",
+        "n|type|admissions.application_events",
+        "n|rel|admissions.application_events_pkey"
+      ],
+      "reads": [
+        "n|sch|admissions",
+        "n|enum|admissions.application_status",
+        "n|enum|admissions.application_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "application_tokens"
+      ],
+      "writes": [
+        "s|tbl|admissions.application_tokens",
+        "n|tbl|admissions.application_tokens",
+        "e|tbl|admissions.application_tokens",
+        "n|rel|admissions.application_tokens",
+        "n|type|admissions.application_tokens",
+        "n|rel|admissions.application_tokens_pkey"
+      ],
+      "reads": [
+        "n|sch|admissions"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "applications"
+      ],
+      "writes": [
+        "s|tbl|admissions.applications",
+        "n|tbl|admissions.applications",
+        "e|tbl|admissions.applications",
+        "n|rel|admissions.applications",
+        "n|type|admissions.applications",
+        "n|rel|admissions.applications_pkey"
+      ],
+      "reads": [
+        "n|sch|admissions",
+        "n|enum|admissions.application_source",
+        "n|enum|admissions.application_status",
+        "n|enum|student.learner_sex",
+        "n|enum|student.residency",
+        "n|enum|student.guardian_relationship"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "intake_levels"
+      ],
+      "writes": [
+        "s|tbl|admissions.intake_levels",
+        "n|tbl|admissions.intake_levels",
+        "e|tbl|admissions.intake_levels",
+        "n|rel|admissions.intake_levels",
+        "n|type|admissions.intake_levels",
+        "n|rel|admissions.intake_levels_pkey"
+      ],
+      "reads": [
+        "n|sch|admissions"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "intakes"
+      ],
+      "writes": [
+        "s|tbl|admissions.intakes",
+        "n|tbl|admissions.intakes",
+        "e|tbl|admissions.intakes",
+        "n|rel|admissions.intakes",
+        "n|type|admissions.intakes",
+        "n|rel|admissions.intakes_pkey"
+      ],
+      "reads": [
+        "n|sch|admissions",
+        "n|enum|admissions.intake_status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "application_counters",
+        "admissions_application_counters_unique"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_application_counters_unique",
+        "n|idx|admissions.admissions_application_counters_unique",
+        "e|idx|admissions.admissions_application_counters_unique",
+        "n|rel|admissions.admissions_application_counters_unique"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_counters",
+        "n|sch|admissions",
+        "n|col|admissions.application_counters.tenant_id",
+        "n|col|admissions.application_counters.institution_id",
+        "n|col|admissions.application_counters.year"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "application_events",
+        "admissions_application_events_idx"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_application_events_idx",
+        "n|idx|admissions.admissions_application_events_idx",
+        "e|idx|admissions.admissions_application_events_idx",
+        "n|rel|admissions.admissions_application_events_idx"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_events",
+        "n|sch|admissions",
+        "n|col|admissions.application_events.tenant_id",
+        "n|col|admissions.application_events.application_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "application_tokens",
+        "admissions_application_tokens_hash_unique"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_application_tokens_hash_unique",
+        "n|idx|admissions.admissions_application_tokens_hash_unique",
+        "e|idx|admissions.admissions_application_tokens_hash_unique",
+        "n|rel|admissions.admissions_application_tokens_hash_unique"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_tokens",
+        "n|sch|admissions",
+        "n|col|admissions.application_tokens.token_hash"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "application_tokens",
+        "admissions_application_tokens_application_idx"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_application_tokens_application_idx",
+        "n|idx|admissions.admissions_application_tokens_application_idx",
+        "e|idx|admissions.admissions_application_tokens_application_idx",
+        "n|rel|admissions.admissions_application_tokens_application_idx"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_tokens",
+        "n|sch|admissions",
+        "n|col|admissions.application_tokens.tenant_id",
+        "n|col|admissions.application_tokens.application_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "applications",
+        "admissions_applications_reference_unique"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_applications_reference_unique",
+        "n|idx|admissions.admissions_applications_reference_unique",
+        "e|idx|admissions.admissions_applications_reference_unique",
+        "n|rel|admissions.admissions_applications_reference_unique"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|col|admissions.applications.tenant_id",
+        "n|col|admissions.applications.institution_id",
+        "n|col|admissions.applications.reference"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "applications",
+        "admissions_applications_child_unique"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_applications_child_unique",
+        "n|idx|admissions.admissions_applications_child_unique",
+        "e|idx|admissions.admissions_applications_child_unique",
+        "n|rel|admissions.admissions_applications_child_unique"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|col|admissions.applications.tenant_id",
+        "n|col|admissions.applications.intake_id",
+        "n|col|admissions.applications.date_of_birth"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "applications",
+        "admissions_applications_learner_unique"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_applications_learner_unique",
+        "n|idx|admissions.admissions_applications_learner_unique",
+        "e|idx|admissions.admissions_applications_learner_unique",
+        "n|rel|admissions.admissions_applications_learner_unique"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|col|admissions.applications.tenant_id",
+        "n|col|admissions.applications.learner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "applications",
+        "admissions_applications_intake_idx"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_applications_intake_idx",
+        "n|idx|admissions.admissions_applications_intake_idx",
+        "e|idx|admissions.admissions_applications_intake_idx",
+        "n|rel|admissions.admissions_applications_intake_idx"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|col|admissions.applications.tenant_id",
+        "n|col|admissions.applications.intake_id",
+        "n|col|admissions.applications.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "applications",
+        "admissions_applications_institution_idx"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_applications_institution_idx",
+        "n|idx|admissions.admissions_applications_institution_idx",
+        "e|idx|admissions.admissions_applications_institution_idx",
+        "n|rel|admissions.admissions_applications_institution_idx"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|col|admissions.applications.tenant_id",
+        "n|col|admissions.applications.institution_id",
+        "n|col|admissions.applications.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "intake_levels",
+        "admissions_intake_levels_unique"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_intake_levels_unique",
+        "n|idx|admissions.admissions_intake_levels_unique",
+        "e|idx|admissions.admissions_intake_levels_unique",
+        "n|rel|admissions.admissions_intake_levels_unique"
+      ],
+      "reads": [
+        "n|tbl|admissions.intake_levels",
+        "n|sch|admissions",
+        "n|col|admissions.intake_levels.tenant_id",
+        "n|col|admissions.intake_levels.intake_id",
+        "n|col|admissions.intake_levels.level_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "intakes",
+        "admissions_intakes_name_unique"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_intakes_name_unique",
+        "n|idx|admissions.admissions_intakes_name_unique",
+        "e|idx|admissions.admissions_intakes_name_unique",
+        "n|rel|admissions.admissions_intakes_name_unique"
+      ],
+      "reads": [
+        "n|tbl|admissions.intakes",
+        "n|sch|admissions",
+        "n|col|admissions.intakes.tenant_id",
+        "n|col|admissions.intakes.institution_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "admissions",
+        "intakes",
+        "admissions_intakes_status_idx"
+      ],
+      "writes": [
+        "s|idx|admissions.admissions_intakes_status_idx",
+        "n|idx|admissions.admissions_intakes_status_idx",
+        "e|idx|admissions.admissions_intakes_status_idx",
+        "n|rel|admissions.admissions_intakes_status_idx"
+      ],
+      "reads": [
+        "n|tbl|admissions.intakes",
+        "n|sch|admissions",
+        "n|col|admissions.intakes.tenant_id",
+        "n|col|admissions.intakes.status"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "application_events"
+      ],
+      "writes": [
+        "s|fk|admissions.application_events.application_events_application_id_applications_id_fkey",
+        "n|fk|admissions.application_events.application_events_application_id_applications_id_fkey",
+        "e|fk|admissions.application_events.application_events_application_id_applications_id_fkey",
+        "n|con|admissions.application_events.application_events_application_id_applications_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_events",
+        "n|sch|admissions",
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|col|admissions.application_events.application_id",
+        "n|col|admissions.applications.id",
+        "e|uniqueness|admissions.applications.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "application_tokens"
+      ],
+      "writes": [
+        "s|fk|admissions.application_tokens.application_tokens_application_id_applications_id_fkey",
+        "n|fk|admissions.application_tokens.application_tokens_application_id_applications_id_fkey",
+        "e|fk|admissions.application_tokens.application_tokens_application_id_applications_id_fkey",
+        "n|con|admissions.application_tokens.application_tokens_application_id_applications_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_tokens",
+        "n|sch|admissions",
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|col|admissions.application_tokens.application_id",
+        "n|col|admissions.applications.id",
+        "e|uniqueness|admissions.applications.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "applications"
+      ],
+      "writes": [
+        "s|fk|admissions.applications.applications_intake_id_intakes_id_fkey",
+        "n|fk|admissions.applications.applications_intake_id_intakes_id_fkey",
+        "e|fk|admissions.applications.applications_intake_id_intakes_id_fkey",
+        "n|con|admissions.applications.applications_intake_id_intakes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|tbl|admissions.intakes",
+        "n|sch|admissions",
+        "n|col|admissions.applications.intake_id",
+        "n|col|admissions.intakes.id",
+        "e|uniqueness|admissions.intakes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "applications"
+      ],
+      "writes": [
+        "s|fk|admissions.applications.applications_level_id_education_levels_id_fkey",
+        "n|fk|admissions.applications.applications_level_id_education_levels_id_fkey",
+        "e|fk|admissions.applications.applications_level_id_education_levels_id_fkey",
+        "n|con|admissions.applications.applications_level_id_education_levels_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|col|admissions.applications.level_id",
+        "n|col|academic.education_levels.id",
+        "e|uniqueness|academic.education_levels.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "applications"
+      ],
+      "writes": [
+        "s|fk|admissions.applications.applications_learner_id_learners_id_fkey",
+        "n|fk|admissions.applications.applications_learner_id_learners_id_fkey",
+        "e|fk|admissions.applications.applications_learner_id_learners_id_fkey",
+        "n|con|admissions.applications.applications_learner_id_learners_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|admissions.applications.learner_id",
+        "n|col|student.learners.id",
+        "e|uniqueness|student.learners.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "intake_levels"
+      ],
+      "writes": [
+        "s|fk|admissions.intake_levels.intake_levels_intake_id_intakes_id_fkey",
+        "n|fk|admissions.intake_levels.intake_levels_intake_id_intakes_id_fkey",
+        "e|fk|admissions.intake_levels.intake_levels_intake_id_intakes_id_fkey",
+        "n|con|admissions.intake_levels.intake_levels_intake_id_intakes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|admissions.intake_levels",
+        "n|sch|admissions",
+        "n|tbl|admissions.intakes",
+        "n|sch|admissions",
+        "n|col|admissions.intake_levels.intake_id",
+        "n|col|admissions.intakes.id",
+        "e|uniqueness|admissions.intakes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "intake_levels"
+      ],
+      "writes": [
+        "s|fk|admissions.intake_levels.intake_levels_level_id_education_levels_id_fkey",
+        "n|fk|admissions.intake_levels.intake_levels_level_id_education_levels_id_fkey",
+        "e|fk|admissions.intake_levels.intake_levels_level_id_education_levels_id_fkey",
+        "n|con|admissions.intake_levels.intake_levels_level_id_education_levels_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|admissions.intake_levels",
+        "n|sch|admissions",
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|col|admissions.intake_levels.level_id",
+        "n|col|academic.education_levels.id",
+        "e|uniqueness|academic.education_levels.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "intakes"
+      ],
+      "writes": [
+        "s|fk|admissions.intakes.intakes_academic_year_id_academic_years_id_fkey",
+        "n|fk|admissions.intakes.intakes_academic_year_id_academic_years_id_fkey",
+        "e|fk|admissions.intakes.intakes_academic_year_id_academic_years_id_fkey",
+        "n|con|admissions.intakes.intakes_academic_year_id_academic_years_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|admissions.intakes",
+        "n|sch|admissions",
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "n|col|admissions.intakes.academic_year_id",
+        "n|col|academic.academic_years.id",
+        "e|uniqueness|academic.academic_years.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "application_counters"
+      ],
+      "writes": [
+        "s|pol|admissions.application_counters.tenant_isolation",
+        "n|pol|admissions.application_counters.tenant_isolation",
+        "e|pol|admissions.application_counters.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_counters",
+        "n|sch|admissions",
+        "e|rls|admissions.application_counters"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "application_events"
+      ],
+      "writes": [
+        "s|pol|admissions.application_events.tenant_isolation",
+        "n|pol|admissions.application_events.tenant_isolation",
+        "e|pol|admissions.application_events.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_events",
+        "n|sch|admissions",
+        "e|rls|admissions.application_events"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "application_tokens"
+      ],
+      "writes": [
+        "s|pol|admissions.application_tokens.tenant_isolation",
+        "n|pol|admissions.application_tokens.tenant_isolation",
+        "e|pol|admissions.application_tokens.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_tokens",
+        "n|sch|admissions",
+        "e|rls|admissions.application_tokens"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "applications"
+      ],
+      "writes": [
+        "s|pol|admissions.applications.tenant_isolation",
+        "n|pol|admissions.applications.tenant_isolation",
+        "e|pol|admissions.applications.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "e|rls|admissions.applications"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "intake_levels"
+      ],
+      "writes": [
+        "s|pol|admissions.intake_levels.tenant_isolation",
+        "n|pol|admissions.intake_levels.tenant_isolation",
+        "e|pol|admissions.intake_levels.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|admissions.intake_levels",
+        "n|sch|admissions",
+        "e|rls|admissions.intake_levels"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "intakes"
+      ],
+      "writes": [
+        "s|pol|admissions.intakes.tenant_isolation",
+        "n|pol|admissions.intakes.tenant_isolation",
+        "e|pol|admissions.intakes.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|admissions.intakes",
+        "n|sch|admissions",
+        "e|rls|admissions.intakes"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "admissions",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "name": "application_counters",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "name": "application_events",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "name": "application_tokens",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "name": "applications",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "name": "intake_levels",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "name": "intakes",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "name": "application_source",
+        "values": [
+          "online",
+          "staff"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "name": "application_status",
+        "values": [
+          "submitted",
+          "under_review",
+          "waitlisted",
+          "offered",
+          "accepted",
+          "declined",
+          "rejected",
+          "withdrawn",
+          "enrolled"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "name": "intake_status",
+        "values": [
+          "draft",
+          "open",
+          "closed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_counters",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_counters",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_counters",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_counters",
+        "name": "year",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_counters",
+        "name": "last_value",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "application_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "from_status",
+        "type": "application_status",
+        "typeSchema": "admissions",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "to_status",
+        "type": "application_status",
+        "typeSchema": "admissions",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "actor_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "application_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "token_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "intake_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "level_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "reference",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "source",
+        "type": "application_source",
+        "typeSchema": "admissions",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "status",
+        "type": "application_status",
+        "typeSchema": "admissions",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'submitted'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "first_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "middle_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "last_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "date_of_birth",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "sex",
+        "type": "learner_sex",
+        "typeSchema": "student",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "nationality",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "residency",
+        "type": "residency",
+        "typeSchema": "student",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'day'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "previous_school",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "guardian_first_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "guardian_last_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "guardian_relationship",
+        "type": "guardian_relationship",
+        "typeSchema": "student",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "guardian_phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "guardian_email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "guardian_occupation",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "guardian_address",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "message",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "offer_expires_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "decision_note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "learner_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "intake_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "level_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "seats",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "academic_year_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "status",
+        "type": "intake_status",
+        "typeSchema": "admissions",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'draft'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "opens_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "closes_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "instructions",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_counters",
+        "name": "admissions_application_counters_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "year",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "admissions_application_events_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "application_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "admissions_application_tokens_hash_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "token_hash",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "admissions_application_tokens_application_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "application_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "admissions_applications_reference_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "reference",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "admissions_applications_child_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "intake_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lower(\"first_name\")",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lower(\"last_name\")",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "date_of_birth",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" not in ('declined', 'rejected', 'withdrawn')",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "admissions_applications_learner_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "admissions_applications_intake_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "intake_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "admissions_applications_institution_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "admissions_intake_levels_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "intake_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "level_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "admissions_intakes_name_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lower(\"name\")",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "admissions_intakes_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "application_events_application_id_applications_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "application_id"
+        ],
+        "schemaTo": "admissions",
+        "tableTo": "applications",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "application_tokens_application_id_applications_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "application_id"
+        ],
+        "schemaTo": "admissions",
+        "tableTo": "applications",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "applications_intake_id_intakes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "intake_id"
+        ],
+        "schemaTo": "admissions",
+        "tableTo": "intakes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "applications_level_id_education_levels_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "level_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "education_levels",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "applications_learner_id_learners_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "learner_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "learners",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "intake_levels_intake_id_intakes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "intake_id"
+        ],
+        "schemaTo": "admissions",
+        "tableTo": "intakes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "intake_levels_level_id_education_levels_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "level_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "education_levels",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "intakes_academic_year_id_academic_years_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_year_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_years",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_counters",
+        "name": "application_counters_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "application_events_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "application_tokens_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "applications_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "intake_levels_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "intakes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "admissions_applications_enrolled_check",
+        "value": "(\"status\" = 'enrolled') = (\"learner_id\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "admissions_intake_levels_seats_check",
+        "value": "\"seats\" is null or \"seats\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "admissions_intakes_dates_check",
+        "value": "\"closes_on\" >= \"opens_on\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_counters",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"admissions\".\"application_counters\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"admissions\".\"application_counters\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_events",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"admissions\".\"application_events\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"admissions\".\"application_events\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_tokens",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"admissions\".\"application_tokens\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"admissions\".\"application_tokens\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"admissions\".\"applications\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"admissions\".\"applications\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intake_levels",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"admissions\".\"intake_levels\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"admissions\".\"intake_levels\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"admissions\".\"intakes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"admissions\".\"intakes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

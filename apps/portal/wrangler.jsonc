@@ -22,6 +22,10 @@
       "service": "athena-identity-dev"
     },
     {
+      "binding": "ACADEMIC",
+      "service": "athena-academic-dev"
+    },
+    {
       "binding": "NOTIFICATION",
       "service": "athena-notification-dev"
     },
@@ -44,5 +48,101 @@
   "vars": {
     "SERVICE_NAME": "portal",
     "ENVIRONMENT": "dev"
+  },
+  // Hosted environments: deploy with --env staging or --env production. Bindings and vars are not
+  // inherited, so they are repeated. See docs/guides/hosting-services.md, section 6.5.
+  // kayanest.app is temporary and shared with other sites, so each route matches only its own address and names
+  // ending in it (akoma-athena-staging.kayanest.app). Never use *.kayanest.app here: it would take over the rest.
+  // TODO(production): move production to the system's own domain. Schools are never listed here: their addresses are
+  // rows in tenant.domains, and NUXT_PUBLIC_I18N_BASE_URL is only used when a request has no address.
+  "env": {
+    "staging": {
+      "name": "athena-portal-staging",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [
+        {
+          "pattern": "*athena-staging.kayanest.app/*",
+          "zone_name": "kayanest.app"
+        }
+      ],
+      "vars": {
+        "SERVICE_NAME": "portal",
+        "ENVIRONMENT": "staging",
+        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-staging.kayanest.app"
+      },
+      "services": [
+        {
+          "binding": "TENANT",
+          "service": "athena-tenant-staging"
+        },
+        {
+          "binding": "IDENTITY",
+          "service": "athena-identity-staging"
+        },
+        {
+          "binding": "ACADEMIC",
+          "service": "athena-academic-staging"
+        },
+        {
+          "binding": "NOTIFICATION",
+          "service": "athena-notification-staging"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "1003",
+          "simple": {
+            "limit": 10,
+            "period": 60
+          }
+        }
+      ]
+    },
+    "production": {
+      "name": "athena-portal-production",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [
+        {
+          "pattern": "*athena-prod.kayanest.app/*",
+          "zone_name": "kayanest.app"
+        }
+      ],
+      "vars": {
+        "SERVICE_NAME": "portal",
+        "ENVIRONMENT": "production",
+        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-prod.kayanest.app"
+      },
+      "services": [
+        {
+          "binding": "TENANT",
+          "service": "athena-tenant-production"
+        },
+        {
+          "binding": "IDENTITY",
+          "service": "athena-identity-production"
+        },
+        {
+          "binding": "ACADEMIC",
+          "service": "athena-academic-production"
+        },
+        {
+          "binding": "NOTIFICATION",
+          "service": "athena-notification-production"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "1002",
+          "simple": {
+            "limit": 10,
+            "period": 60
+          }
+        }
+      ]
+    }
   }
 }

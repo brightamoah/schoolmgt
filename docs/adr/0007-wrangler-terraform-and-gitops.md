@@ -44,5 +44,5 @@ regular platform training.
 
 ## References
 
-- [CI/CD, environments & infrastructure](../07-devops/cicd-environments-infrastructure.md)
+- [CI/CD, environments & infrastructure](../operations/cicd-environments-infrastructure.md)
 - [ADR-0002](0002-cloudflare-workers-and-nitro.md)

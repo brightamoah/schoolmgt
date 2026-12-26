@@ -1,14 +1,23 @@
-import type { NitroConfig } from "nitropack/types";
+import { defineConfig } from "nitro";
 
-const config: NitroConfig = {
-  preset: "cloudflare-module",
-  srcDir: "src",
-  compatibilityDate: "2026-01-01",
+export default defineConfig({
+  preset: "cloudflare_module",
+  serverDir: "./src",
+  compatibilityDate: "latest",
+  // Deploy with wrangler.jsonc and --env. The config Nitro would generate cannot hold environments.
+  cloudflare: { deployConfig: false },
+  // `pnpm dev` runs in Node, so requests share one database connection. Deployed, it runs on Workers.
+  devServer: { runner: "node-worker" },
   runtimeConfig: {
     // Shared secret required on every /internal/** request (NITRO_INTERNAL_SERVICE_TOKEN).
     internalServiceToken: "",
     databaseUrl: "",
+    // Encrypts authenticator-app secrets (NITRO_TWO_FACTOR_ENCRYPTION_KEY, 32+ characters).
+    twoFactorEncryptionKey: "",
     notificationServiceUrl: "",
+    // What follows a school's short name in its address, such as `.athena.example`
+    // (NITRO_SCHOOL_HOST_SUFFIX). `.localhost` in development.
+    schoolHostSuffix: "",
   },
   experimental: {
     openAPI: true,
@@ -28,6 +37,4 @@ const config: NitroConfig = {
       scalar: false,
     },
   },
-};
-
-export default config;
+});

@@ -32,6 +32,7 @@ export const membershipRoleEnum = identitySchema.enum("membership_role", [
   "learner",
   "auditor",
   "integration",
+  "staff",
 ]);
 
 export const membershipStatusEnum = identitySchema.enum("membership_status", [

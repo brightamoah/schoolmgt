@@ -1,0 +1,29 @@
+import type { ServerToastKind, TenantSummary } from "@athena/contracts";
+
+type PortalContext = {
+  tenant?: TenantSummary;
+  /** Who made the request, for the audit log. */
+  auditActor?: { id: string; name: string };
+  /** The request only previewed a change, so there is nothing to record. */
+  auditSkip?: boolean;
+  /** What the audit log shows for a route that changed several entries at once. */
+  auditLabel?: string;
+  /** See `setToast`. */
+  toast?: {
+    variant: string | null;
+    params?: Record<string, string | number | null | undefined>;
+    kind?: ServerToastKind;
+  };
+};
+
+/** Routes and utilities (`nuxt/server`). */
+declare module "nuxt/schema" {
+  interface RequestEventContext extends PortalContext {}
+}
+
+/** Middleware that wraps other handlers (`nitro`). */
+declare module "nitro/h3" {
+  interface H3EventContext extends PortalContext {}
+}
+
+export {};

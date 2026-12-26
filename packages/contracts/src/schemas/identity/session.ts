@@ -1,12 +1,15 @@
 import { z } from "zod";
 import { apiEnvelopeSchema, uuidV7Schema } from "../common";
 import { membershipRoleSchema } from "./membership";
+import { permissionSchema } from "./permissions";
 
 export const identityUserSchema = z.object({
   id: uuidV7Schema,
   email: z.email(),
   name: z.string().min(1),
   role: membershipRoleSchema,
+  /** Effective permissions: the built-in role as the tenant changed it, plus custom roles. */
+  permissions: z.array(permissionSchema),
   tenant_id: uuidV7Schema,
 });
 
@@ -34,6 +37,9 @@ export const sessionCheckSchema = z.object({
   tenant_id: uuidV7Schema,
   user_id: uuidV7Schema,
   role: membershipRoleSchema,
+  permissions: z.array(permissionSchema),
+  /** Runs the whole system and may create schools. */
+  is_platform_admin: z.boolean().default(false),
   expires_at: z.iso.datetime(),
 });
 

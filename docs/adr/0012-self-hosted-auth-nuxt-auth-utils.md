@@ -75,6 +75,6 @@ next; external pen test.
 
 ## References
 
-- [Identity & access](../04-security/identity-and-access.md)
-- [Multi-tenancy](../01-architecture/multi-tenancy.md)
-- [Drizzle & migrations](../03-data/drizzle-and-migrations.md)
+- [Identity & access](../architecture/security/identity-and-access.md)
+- [Multi-tenancy](../architecture/system/multi-tenancy.md)
+- [Drizzle & migrations](../architecture/data/drizzle-and-migrations.md)

@@ -13,5 +13,5 @@ slo:
   availability: 99.9
   latency_p95_ms: 800
 dependencies:
-  sync: [azure-translator]
+  sync: [deepl]
   async: []

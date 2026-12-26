@@ -1,7 +1,7 @@
 import { mailTestWithTenantRequestSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
-import { createError, defineEventHandler, readValidatedBody } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
+import { readValidatedBody } from "nitro/h3";
 import { getDatabase } from "../../../../../utils/db";
 import { resolveMailConfig } from "../../../../../utils/mailConfig";
 import { sendSmtpMail } from "../../../../../utils/mailer";
@@ -19,11 +19,11 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, mailTestWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const resolved = await withTenant(db, input.tenant_id, tx =>
-    resolveMailConfig(event, tx, input.tenant_id));
+    resolveMailConfig(tx, input.tenant_id, input.purpose));
   const rendered = renderMail("mail_test", {
     tenant_name: resolved.smtp.fromName,
   });
@@ -53,9 +53,9 @@ export default defineEventHandler(async (event) => {
         : String(error),
     });
 
-    throw createError({
-      statusCode: 502,
-      statusMessage: "MAIL_DELIVERY_FAILED",
+    throw new HTTPError({
+      status: 502,
+      statusText: "MAIL_DELIVERY_FAILED",
       message: "The SMTP server rejected the test message. Check the host, port and credentials.",
     });
   }

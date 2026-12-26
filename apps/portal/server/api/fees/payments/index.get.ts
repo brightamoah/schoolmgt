@@ -1,0 +1,18 @@
+import { paymentListQuerySchema, paymentListResponseSchema } from "@athena/contracts";
+import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+export default defineHandler(async (event) => {
+  const query = await getValidatedQuery(event, paymentListQuerySchema.parse);
+  const { tenantId } = await requireBilling(event, "finance.view", query.institution_id);
+
+  return billingRequest(
+    event,
+    tenantId,
+    {
+      method: "GET",
+      path: "payments",
+      query,
+    },
+    payload => paymentListResponseSchema.parse(payload),
+  );
+});

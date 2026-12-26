@@ -3,6 +3,16 @@ useI18nSeo();
 
 const { t } = useI18n();
 const { title, description } = useAppPageMeta();
+const { tenant } = useTenant();
+const { initTheme, syncTenantTheme } = useSchoolTheme();
+
+initTheme();
+
+watch(tenant, (value) => {
+  if (value) {
+    syncTenantTheme(value.primary_color, value.neutral_color);
+  }
+}, { immediate: true });
 
 useHead({
   titleTemplate: (pageTitle?: string) =>

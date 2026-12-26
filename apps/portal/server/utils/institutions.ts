@@ -1,0 +1,58 @@
+import type { Institution } from "@athena/contracts";
+import type { RequestEvent } from "nuxt/server";
+import { institutionListResponseSchema } from "@athena/contracts";
+import { createError } from "nuxt/server";
+
+const INSTITUTION_CACHE_TTL_MS = 60_000;
+const INSTITUTION_CACHE_MAX_ENTRIES = 1_000;
+const institutionCache = new Map<string, { institutions: Institution[]; expiresAt: number }>();
+
+/** Drop the cached list after a create or update so the next request sees the change. */
+export function forgetInstitutions(tenantId: string): void {
+  institutionCache.delete(tenantId);
+}
+
+/** Every institution of the tenant (with campuses), cached briefly per isolate. */
+export async function listTenantInstitutions(event: RequestEvent, tenantId: string): Promise<Institution[]> {
+  const cached = institutionCache.get(tenantId);
+  if (cached && cached.expiresAt > Date.now()) return cached.institutions;
+
+  const query = new URLSearchParams({ tenant_id: tenantId });
+  const payload = await callService(
+    event,
+    "TENANT",
+    `/internal/v1/institutions?${query}`,
+    { method: "GET" },
+    input => institutionListResponseSchema.parse(input),
+  );
+
+  if (institutionCache.size >= INSTITUTION_CACHE_MAX_ENTRIES) institutionCache.clear();
+  institutionCache.set(tenantId, {
+    institutions: payload.data,
+    expiresAt: Date.now() + INSTITUTION_CACHE_TTL_MS,
+  });
+  return payload.data;
+}
+
+/**
+ * Institution ids arrive from the browser: confirm the institution belongs to the signed-in
+ * tenant before any academic call uses it.
+ */
+export async function requireInstitution(
+  event: RequestEvent,
+  tenantId: string,
+  institutionId: string,
+): Promise<Institution> {
+  const institutions = await listTenantInstitutions(event, tenantId);
+  const institution = institutions.find(item => item.id === institutionId);
+
+  if (!institution) {
+    throw createError({
+      status: 404,
+      statusText: "INSTITUTION_NOT_FOUND",
+      message: "That school could not be found.",
+    });
+  }
+
+  return institution;
+}

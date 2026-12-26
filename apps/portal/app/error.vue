@@ -20,8 +20,15 @@ const localePath = useLocalePath();
           :error="error"
           :clear="{ label: t('error.backHome'), color: 'primary', size: 'lg' }"
           :redirect="localePath('/')"
-          :ui="{ statusCode: 'font-mono font-semibold' }"
-        />
+          :ui="{ statusCode: 'animate-rise font-semibold tracking-tight text-primary', statusMessage: 'animate-rise [--delay:1]', message: 'animate-rise [--delay:2]', links: 'animate-rise [--delay:3]' }"
+        >
+          <template #leading>
+            <DoodleEditorialScene
+              variant="compass"
+              class="mx-auto mb-2 w-60 text-muted"
+            />
+          </template>
+        </UError>
       </UMain>
 
       <AppFooter />

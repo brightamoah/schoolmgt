@@ -1,0 +1,4562 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "013748ba-440e-4955-9d98-b81a5683f44e",
+  "prevIds": [
+    "c7a715f4-216e-4e9b-8dc2-4389b55c9430"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "academic"
+      ],
+      "writes": [
+        "s|sch|academic",
+        "n|sch|academic",
+        "e|sch|academic"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "academic",
+        "period_kind"
+      ],
+      "writes": [
+        "s|enum|academic.period_kind",
+        "n|enum|academic.period_kind",
+        "e|enum|academic.period_kind",
+        "n|type|academic.period_kind"
+      ],
+      "reads": [
+        "n|sch|academic"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "academic",
+        "period_status"
+      ],
+      "writes": [
+        "s|enum|academic.period_status",
+        "n|enum|academic.period_status",
+        "e|enum|academic.period_status",
+        "n|type|academic.period_status"
+      ],
+      "reads": [
+        "n|sch|academic"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "academic",
+        "catalog_status"
+      ],
+      "writes": [
+        "s|enum|academic.catalog_status",
+        "n|enum|academic.catalog_status",
+        "e|enum|academic.catalog_status",
+        "n|type|academic.catalog_status"
+      ],
+      "reads": [
+        "n|sch|academic"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "academic",
+        "class_status"
+      ],
+      "writes": [
+        "s|enum|academic.class_status",
+        "n|enum|academic.class_status",
+        "e|enum|academic.class_status",
+        "n|type|academic.class_status"
+      ],
+      "reads": [
+        "n|sch|academic"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "academic",
+        "class_teacher_role"
+      ],
+      "writes": [
+        "s|enum|academic.class_teacher_role",
+        "n|enum|academic.class_teacher_role",
+        "e|enum|academic.class_teacher_role",
+        "n|type|academic.class_teacher_role"
+      ],
+      "reads": [
+        "n|sch|academic"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "calendar_structure"
+      ],
+      "writes": [
+        "s|enum|tenant.calendar_structure",
+        "n|enum|tenant.calendar_structure",
+        "e|enum|tenant.calendar_structure",
+        "n|type|tenant.calendar_structure"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "campus_status"
+      ],
+      "writes": [
+        "s|enum|tenant.campus_status",
+        "n|enum|tenant.campus_status",
+        "e|enum|tenant.campus_status",
+        "n|type|tenant.campus_status"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "institution_status"
+      ],
+      "writes": [
+        "s|enum|tenant.institution_status",
+        "n|enum|tenant.institution_status",
+        "e|enum|tenant.institution_status",
+        "n|type|tenant.institution_status"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "institution_type"
+      ],
+      "writes": [
+        "s|enum|tenant.institution_type",
+        "n|enum|tenant.institution_type",
+        "e|enum|tenant.institution_type",
+        "n|type|tenant.institution_type"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "academic",
+        "academic_periods"
+      ],
+      "writes": [
+        "s|tbl|academic.academic_periods",
+        "n|tbl|academic.academic_periods",
+        "e|tbl|academic.academic_periods",
+        "n|rel|academic.academic_periods",
+        "n|type|academic.academic_periods",
+        "n|rel|academic.academic_periods_pkey"
+      ],
+      "reads": [
+        "n|sch|academic",
+        "n|enum|academic.period_kind",
+        "n|enum|academic.period_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "academic",
+        "academic_years"
+      ],
+      "writes": [
+        "s|tbl|academic.academic_years",
+        "n|tbl|academic.academic_years",
+        "e|tbl|academic.academic_years",
+        "n|rel|academic.academic_years",
+        "n|type|academic.academic_years",
+        "n|rel|academic.academic_years_pkey"
+      ],
+      "reads": [
+        "n|sch|academic",
+        "n|enum|academic.period_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "academic",
+        "class_groups"
+      ],
+      "writes": [
+        "s|tbl|academic.class_groups",
+        "n|tbl|academic.class_groups",
+        "e|tbl|academic.class_groups",
+        "n|rel|academic.class_groups",
+        "n|type|academic.class_groups",
+        "n|rel|academic.class_groups_pkey"
+      ],
+      "reads": [
+        "n|sch|academic",
+        "n|enum|academic.class_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "academic",
+        "class_teachers"
+      ],
+      "writes": [
+        "s|tbl|academic.class_teachers",
+        "n|tbl|academic.class_teachers",
+        "e|tbl|academic.class_teachers",
+        "n|rel|academic.class_teachers",
+        "n|type|academic.class_teachers",
+        "n|rel|academic.class_teachers_pkey"
+      ],
+      "reads": [
+        "n|sch|academic",
+        "n|enum|academic.class_teacher_role"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "academic",
+        "courses"
+      ],
+      "writes": [
+        "s|tbl|academic.courses",
+        "n|tbl|academic.courses",
+        "e|tbl|academic.courses",
+        "n|rel|academic.courses",
+        "n|type|academic.courses",
+        "n|rel|academic.courses_pkey"
+      ],
+      "reads": [
+        "n|sch|academic",
+        "n|enum|academic.catalog_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "academic",
+        "education_levels"
+      ],
+      "writes": [
+        "s|tbl|academic.education_levels",
+        "n|tbl|academic.education_levels",
+        "e|tbl|academic.education_levels",
+        "n|rel|academic.education_levels",
+        "n|type|academic.education_levels",
+        "n|rel|academic.education_levels_pkey"
+      ],
+      "reads": [
+        "n|sch|academic"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "academic",
+        "programmes"
+      ],
+      "writes": [
+        "s|tbl|academic.programmes",
+        "n|tbl|academic.programmes",
+        "e|tbl|academic.programmes",
+        "n|rel|academic.programmes",
+        "n|type|academic.programmes",
+        "n|rel|academic.programmes_pkey"
+      ],
+      "reads": [
+        "n|sch|academic",
+        "n|enum|academic.catalog_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "identity",
+        "invitations"
+      ],
+      "writes": [
+        "s|tbl|identity.invitations",
+        "n|tbl|identity.invitations",
+        "e|tbl|identity.invitations",
+        "n|rel|identity.invitations",
+        "n|type|identity.invitations",
+        "n|rel|identity.invitations_pkey",
+        "n|rel|identity.invitations_token_hash_key"
+      ],
+      "reads": [
+        "n|sch|identity",
+        "n|enum|identity.membership_role"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "tenant",
+        "campuses"
+      ],
+      "writes": [
+        "s|tbl|tenant.campuses",
+        "n|tbl|tenant.campuses",
+        "e|tbl|tenant.campuses",
+        "n|rel|tenant.campuses",
+        "n|type|tenant.campuses",
+        "n|rel|tenant.campuses_pkey"
+      ],
+      "reads": [
+        "n|sch|tenant",
+        "n|enum|tenant.campus_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "tenant",
+        "institutions"
+      ],
+      "writes": [
+        "s|tbl|tenant.institutions",
+        "n|tbl|tenant.institutions",
+        "e|tbl|tenant.institutions",
+        "n|rel|tenant.institutions",
+        "n|type|tenant.institutions",
+        "n|rel|tenant.institutions_pkey"
+      ],
+      "reads": [
+        "n|sch|tenant",
+        "n|enum|tenant.institution_type",
+        "n|enum|tenant.calendar_structure",
+        "n|enum|tenant.institution_status",
+        "n|enum|tenant.locale"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "academic_periods",
+        "academic_periods_year_sequence_unique"
+      ],
+      "writes": [
+        "s|idx|academic.academic_periods_year_sequence_unique",
+        "n|idx|academic.academic_periods_year_sequence_unique",
+        "e|idx|academic.academic_periods_year_sequence_unique",
+        "n|rel|academic.academic_periods_year_sequence_unique"
+      ],
+      "reads": [
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|col|academic.academic_periods.tenant_id",
+        "n|col|academic.academic_periods.academic_year_id",
+        "n|col|academic.academic_periods.sequence"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "academic_periods",
+        "academic_periods_year_idx"
+      ],
+      "writes": [
+        "s|idx|academic.academic_periods_year_idx",
+        "n|idx|academic.academic_periods_year_idx",
+        "e|idx|academic.academic_periods_year_idx",
+        "n|rel|academic.academic_periods_year_idx"
+      ],
+      "reads": [
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|col|academic.academic_periods.academic_year_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "academic_years",
+        "academic_years_institution_name_unique"
+      ],
+      "writes": [
+        "s|idx|academic.academic_years_institution_name_unique",
+        "n|idx|academic.academic_years_institution_name_unique",
+        "e|idx|academic.academic_years_institution_name_unique",
+        "n|rel|academic.academic_years_institution_name_unique"
+      ],
+      "reads": [
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "n|col|academic.academic_years.tenant_id",
+        "n|col|academic.academic_years.institution_id",
+        "n|col|academic.academic_years.name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "academic_years",
+        "academic_years_one_active"
+      ],
+      "writes": [
+        "s|idx|academic.academic_years_one_active",
+        "n|idx|academic.academic_years_one_active",
+        "e|idx|academic.academic_years_one_active",
+        "n|rel|academic.academic_years_one_active"
+      ],
+      "reads": [
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "n|col|academic.academic_years.tenant_id",
+        "n|col|academic.academic_years.institution_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "class_groups",
+        "academic_class_groups_year_code_unique"
+      ],
+      "writes": [
+        "s|idx|academic.academic_class_groups_year_code_unique",
+        "n|idx|academic.academic_class_groups_year_code_unique",
+        "e|idx|academic.academic_class_groups_year_code_unique",
+        "n|rel|academic.academic_class_groups_year_code_unique"
+      ],
+      "reads": [
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|col|academic.class_groups.tenant_id",
+        "n|col|academic.class_groups.academic_year_id",
+        "n|col|academic.class_groups.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "class_groups",
+        "academic_class_groups_institution_idx"
+      ],
+      "writes": [
+        "s|idx|academic.academic_class_groups_institution_idx",
+        "n|idx|academic.academic_class_groups_institution_idx",
+        "e|idx|academic.academic_class_groups_institution_idx",
+        "n|rel|academic.academic_class_groups_institution_idx"
+      ],
+      "reads": [
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|col|academic.class_groups.institution_id",
+        "n|col|academic.class_groups.academic_year_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "class_teachers",
+        "academic_class_teachers_unique"
+      ],
+      "writes": [
+        "s|idx|academic.academic_class_teachers_unique",
+        "n|idx|academic.academic_class_teachers_unique",
+        "e|idx|academic.academic_class_teachers_unique",
+        "n|rel|academic.academic_class_teachers_unique"
+      ],
+      "reads": [
+        "n|tbl|academic.class_teachers",
+        "n|sch|academic",
+        "n|col|academic.class_teachers.tenant_id",
+        "n|col|academic.class_teachers.class_group_id",
+        "n|col|academic.class_teachers.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "class_teachers",
+        "academic_class_teachers_user_idx"
+      ],
+      "writes": [
+        "s|idx|academic.academic_class_teachers_user_idx",
+        "n|idx|academic.academic_class_teachers_user_idx",
+        "e|idx|academic.academic_class_teachers_user_idx",
+        "n|rel|academic.academic_class_teachers_user_idx"
+      ],
+      "reads": [
+        "n|tbl|academic.class_teachers",
+        "n|sch|academic",
+        "n|col|academic.class_teachers.tenant_id",
+        "n|col|academic.class_teachers.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "courses",
+        "academic_courses_institution_code_unique"
+      ],
+      "writes": [
+        "s|idx|academic.academic_courses_institution_code_unique",
+        "n|idx|academic.academic_courses_institution_code_unique",
+        "e|idx|academic.academic_courses_institution_code_unique",
+        "n|rel|academic.academic_courses_institution_code_unique"
+      ],
+      "reads": [
+        "n|tbl|academic.courses",
+        "n|sch|academic",
+        "n|col|academic.courses.tenant_id",
+        "n|col|academic.courses.institution_id",
+        "n|col|academic.courses.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "education_levels",
+        "academic_levels_institution_code_unique"
+      ],
+      "writes": [
+        "s|idx|academic.academic_levels_institution_code_unique",
+        "n|idx|academic.academic_levels_institution_code_unique",
+        "e|idx|academic.academic_levels_institution_code_unique",
+        "n|rel|academic.academic_levels_institution_code_unique"
+      ],
+      "reads": [
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|col|academic.education_levels.tenant_id",
+        "n|col|academic.education_levels.institution_id",
+        "n|col|academic.education_levels.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "education_levels",
+        "academic_levels_institution_sequence_idx"
+      ],
+      "writes": [
+        "s|idx|academic.academic_levels_institution_sequence_idx",
+        "n|idx|academic.academic_levels_institution_sequence_idx",
+        "e|idx|academic.academic_levels_institution_sequence_idx",
+        "n|rel|academic.academic_levels_institution_sequence_idx"
+      ],
+      "reads": [
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|col|academic.education_levels.institution_id",
+        "n|col|academic.education_levels.sequence"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "programmes",
+        "academic_programmes_institution_code_unique"
+      ],
+      "writes": [
+        "s|idx|academic.academic_programmes_institution_code_unique",
+        "n|idx|academic.academic_programmes_institution_code_unique",
+        "e|idx|academic.academic_programmes_institution_code_unique",
+        "n|rel|academic.academic_programmes_institution_code_unique"
+      ],
+      "reads": [
+        "n|tbl|academic.programmes",
+        "n|sch|academic",
+        "n|col|academic.programmes.tenant_id",
+        "n|col|academic.programmes.institution_id",
+        "n|col|academic.programmes.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "invitations",
+        "identity_invitations_open_unique"
+      ],
+      "writes": [
+        "s|idx|identity.identity_invitations_open_unique",
+        "n|idx|identity.identity_invitations_open_unique",
+        "e|idx|identity.identity_invitations_open_unique",
+        "n|rel|identity.identity_invitations_open_unique"
+      ],
+      "reads": [
+        "n|tbl|identity.invitations",
+        "n|sch|identity",
+        "n|col|identity.invitations.tenant_id",
+        "n|col|identity.invitations.email"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "invitations",
+        "identity_invitations_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|identity.identity_invitations_tenant_idx",
+        "n|idx|identity.identity_invitations_tenant_idx",
+        "e|idx|identity.identity_invitations_tenant_idx",
+        "n|rel|identity.identity_invitations_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|identity.invitations",
+        "n|sch|identity",
+        "n|col|identity.invitations.tenant_id",
+        "n|col|identity.invitations.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "tenant",
+        "campuses",
+        "tenant_campuses_institution_code_unique"
+      ],
+      "writes": [
+        "s|idx|tenant.tenant_campuses_institution_code_unique",
+        "n|idx|tenant.tenant_campuses_institution_code_unique",
+        "e|idx|tenant.tenant_campuses_institution_code_unique",
+        "n|rel|tenant.tenant_campuses_institution_code_unique"
+      ],
+      "reads": [
+        "n|tbl|tenant.campuses",
+        "n|sch|tenant",
+        "n|col|tenant.campuses.tenant_id",
+        "n|col|tenant.campuses.institution_id",
+        "n|col|tenant.campuses.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "tenant",
+        "campuses",
+        "tenant_campuses_main_unique"
+      ],
+      "writes": [
+        "s|idx|tenant.tenant_campuses_main_unique",
+        "n|idx|tenant.tenant_campuses_main_unique",
+        "e|idx|tenant.tenant_campuses_main_unique",
+        "n|rel|tenant.tenant_campuses_main_unique"
+      ],
+      "reads": [
+        "n|tbl|tenant.campuses",
+        "n|sch|tenant",
+        "n|col|tenant.campuses.institution_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "tenant",
+        "institutions",
+        "tenant_institutions_tenant_code_unique"
+      ],
+      "writes": [
+        "s|idx|tenant.tenant_institutions_tenant_code_unique",
+        "n|idx|tenant.tenant_institutions_tenant_code_unique",
+        "e|idx|tenant.tenant_institutions_tenant_code_unique",
+        "n|rel|tenant.tenant_institutions_tenant_code_unique"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|col|tenant.institutions.tenant_id",
+        "n|col|tenant.institutions.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "tenant",
+        "institutions",
+        "tenant_institutions_tenant_status_idx"
+      ],
+      "writes": [
+        "s|idx|tenant.tenant_institutions_tenant_status_idx",
+        "n|idx|tenant.tenant_institutions_tenant_status_idx",
+        "e|idx|tenant.tenant_institutions_tenant_status_idx",
+        "n|rel|tenant.tenant_institutions_tenant_status_idx"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|col|tenant.institutions.tenant_id",
+        "n|col|tenant.institutions.status"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "academic",
+        "academic_periods"
+      ],
+      "writes": [
+        "s|fk|academic.academic_periods.academic_periods_academic_year_id_academic_years_id_fkey",
+        "n|fk|academic.academic_periods.academic_periods_academic_year_id_academic_years_id_fkey",
+        "e|fk|academic.academic_periods.academic_periods_academic_year_id_academic_years_id_fkey",
+        "n|con|academic.academic_periods.academic_periods_academic_year_id_academic_years_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "n|col|academic.academic_periods.academic_year_id",
+        "n|col|academic.academic_years.id",
+        "e|uniqueness|academic.academic_years.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "academic",
+        "class_groups"
+      ],
+      "writes": [
+        "s|fk|academic.class_groups.class_groups_academic_year_id_academic_years_id_fkey",
+        "n|fk|academic.class_groups.class_groups_academic_year_id_academic_years_id_fkey",
+        "e|fk|academic.class_groups.class_groups_academic_year_id_academic_years_id_fkey",
+        "n|con|academic.class_groups.class_groups_academic_year_id_academic_years_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "n|col|academic.class_groups.academic_year_id",
+        "n|col|academic.academic_years.id",
+        "e|uniqueness|academic.academic_years.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "academic",
+        "class_groups"
+      ],
+      "writes": [
+        "s|fk|academic.class_groups.class_groups_level_id_education_levels_id_fkey",
+        "n|fk|academic.class_groups.class_groups_level_id_education_levels_id_fkey",
+        "e|fk|academic.class_groups.class_groups_level_id_education_levels_id_fkey",
+        "n|con|academic.class_groups.class_groups_level_id_education_levels_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|col|academic.class_groups.level_id",
+        "n|col|academic.education_levels.id",
+        "e|uniqueness|academic.education_levels.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "academic",
+        "class_groups"
+      ],
+      "writes": [
+        "s|fk|academic.class_groups.class_groups_programme_id_programmes_id_fkey",
+        "n|fk|academic.class_groups.class_groups_programme_id_programmes_id_fkey",
+        "e|fk|academic.class_groups.class_groups_programme_id_programmes_id_fkey",
+        "n|con|academic.class_groups.class_groups_programme_id_programmes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|tbl|academic.programmes",
+        "n|sch|academic",
+        "n|col|academic.class_groups.programme_id",
+        "n|col|academic.programmes.id",
+        "e|uniqueness|academic.programmes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "academic",
+        "class_teachers"
+      ],
+      "writes": [
+        "s|fk|academic.class_teachers.class_teachers_class_group_id_class_groups_id_fkey",
+        "n|fk|academic.class_teachers.class_teachers_class_group_id_class_groups_id_fkey",
+        "e|fk|academic.class_teachers.class_teachers_class_group_id_class_groups_id_fkey",
+        "n|con|academic.class_teachers.class_teachers_class_group_id_class_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|academic.class_teachers",
+        "n|sch|academic",
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|col|academic.class_teachers.class_group_id",
+        "n|col|academic.class_groups.id",
+        "e|uniqueness|academic.class_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "invitations"
+      ],
+      "writes": [
+        "s|fk|identity.invitations.invitations_invited_by_user_id_users_id_fkey",
+        "n|fk|identity.invitations.invitations_invited_by_user_id_users_id_fkey",
+        "e|fk|identity.invitations.invitations_invited_by_user_id_users_id_fkey",
+        "n|con|identity.invitations.invitations_invited_by_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.invitations",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.invitations.invited_by_user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "invitations"
+      ],
+      "writes": [
+        "s|fk|identity.invitations.invitations_accepted_by_user_id_users_id_fkey",
+        "n|fk|identity.invitations.invitations_accepted_by_user_id_users_id_fkey",
+        "e|fk|identity.invitations.invitations_accepted_by_user_id_users_id_fkey",
+        "n|con|identity.invitations.invitations_accepted_by_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.invitations",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.invitations.accepted_by_user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "tenant",
+        "campuses"
+      ],
+      "writes": [
+        "s|fk|tenant.campuses.campuses_institution_id_institutions_id_fkey",
+        "n|fk|tenant.campuses.campuses_institution_id_institutions_id_fkey",
+        "e|fk|tenant.campuses.campuses_institution_id_institutions_id_fkey",
+        "n|con|tenant.campuses.campuses_institution_id_institutions_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|tenant.campuses",
+        "n|sch|tenant",
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|col|tenant.campuses.institution_id",
+        "n|col|tenant.institutions.id",
+        "e|uniqueness|tenant.institutions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "tenant",
+        "institutions"
+      ],
+      "writes": [
+        "s|fk|tenant.institutions.institutions_tenant_id_tenants_id_fkey",
+        "n|fk|tenant.institutions.institutions_tenant_id_tenants_id_fkey",
+        "e|fk|tenant.institutions.institutions_tenant_id_tenants_id_fkey",
+        "n|con|tenant.institutions.institutions_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant",
+        "n|col|tenant.institutions.tenant_id",
+        "n|col|tenant.tenants.id",
+        "e|uniqueness|tenant.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "academic_periods"
+      ],
+      "writes": [
+        "s|pol|academic.academic_periods.tenant_isolation",
+        "n|pol|academic.academic_periods.tenant_isolation",
+        "e|pol|academic.academic_periods.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "e|rls|academic.academic_periods"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "academic_years"
+      ],
+      "writes": [
+        "s|pol|academic.academic_years.tenant_isolation",
+        "n|pol|academic.academic_years.tenant_isolation",
+        "e|pol|academic.academic_years.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "e|rls|academic.academic_years"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "class_groups"
+      ],
+      "writes": [
+        "s|pol|academic.class_groups.tenant_isolation",
+        "n|pol|academic.class_groups.tenant_isolation",
+        "e|pol|academic.class_groups.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "e|rls|academic.class_groups"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "class_teachers"
+      ],
+      "writes": [
+        "s|pol|academic.class_teachers.tenant_isolation",
+        "n|pol|academic.class_teachers.tenant_isolation",
+        "e|pol|academic.class_teachers.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|academic.class_teachers",
+        "n|sch|academic",
+        "e|rls|academic.class_teachers"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "courses"
+      ],
+      "writes": [
+        "s|pol|academic.courses.tenant_isolation",
+        "n|pol|academic.courses.tenant_isolation",
+        "e|pol|academic.courses.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|academic.courses",
+        "n|sch|academic",
+        "e|rls|academic.courses"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "education_levels"
+      ],
+      "writes": [
+        "s|pol|academic.education_levels.tenant_isolation",
+        "n|pol|academic.education_levels.tenant_isolation",
+        "e|pol|academic.education_levels.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "e|rls|academic.education_levels"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "programmes"
+      ],
+      "writes": [
+        "s|pol|academic.programmes.tenant_isolation",
+        "n|pol|academic.programmes.tenant_isolation",
+        "e|pol|academic.programmes.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|academic.programmes",
+        "n|sch|academic",
+        "e|rls|academic.programmes"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "invitations"
+      ],
+      "writes": [
+        "s|pol|identity.invitations.tenant_isolation",
+        "n|pol|identity.invitations.tenant_isolation",
+        "e|pol|identity.invitations.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.invitations",
+        "n|sch|identity",
+        "e|rls|identity.invitations"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "tenant",
+        "campuses"
+      ],
+      "writes": [
+        "s|pol|tenant.campuses.tenant_isolation",
+        "n|pol|tenant.campuses.tenant_isolation",
+        "e|pol|tenant.campuses.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|tenant.campuses",
+        "n|sch|tenant",
+        "e|rls|tenant.campuses"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "tenant",
+        "institutions"
+      ],
+      "writes": [
+        "s|pol|tenant.institutions.tenant_isolation",
+        "n|pol|tenant.institutions.tenant_isolation",
+        "e|pol|tenant.institutions.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "e|rls|tenant.institutions"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "academic",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "academic_periods",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "academic_years",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "class_groups",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "class_teachers",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "courses",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "education_levels",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "programmes",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "invitations",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "campuses",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "institutions",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "period_kind",
+        "values": [
+          "term",
+          "semester",
+          "trimester",
+          "quarter",
+          "block",
+          "intake",
+          "session"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "period_status",
+        "values": [
+          "planned",
+          "active",
+          "closed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "catalog_status",
+        "values": [
+          "draft",
+          "active",
+          "archived"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "class_status",
+        "values": [
+          "active",
+          "archived"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "class_teacher_role",
+        "values": [
+          "lead",
+          "co_teacher",
+          "assistant"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "calendar_structure",
+        "values": [
+          "terms",
+          "semesters",
+          "trimesters",
+          "quarters",
+          "blocks",
+          "rolling",
+          "year_round"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "campus_status",
+        "values": [
+          "active",
+          "inactive"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "institution_status",
+        "values": [
+          "active",
+          "inactive",
+          "closed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "institution_type",
+        "values": [
+          "early_years",
+          "primary",
+          "secondary",
+          "combined",
+          "tvet",
+          "college",
+          "university",
+          "training"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "academic_year_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "kind",
+        "type": "period_kind",
+        "typeSchema": "academic",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "sequence",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "starts_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "ends_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "status",
+        "type": "period_status",
+        "typeSchema": "academic",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'planned'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "starts_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "ends_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "status",
+        "type": "period_status",
+        "typeSchema": "academic",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'planned'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "academic_year_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "level_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "programme_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "campus_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "capacity",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "room",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "status",
+        "type": "class_status",
+        "typeSchema": "academic",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "class_group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "role",
+        "type": "class_teacher_role",
+        "typeSchema": "academic",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'lead'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "department",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "credits",
+        "type": "numeric(6,2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "status",
+        "type": "catalog_status",
+        "typeSchema": "academic",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "sequence",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "age_from",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "age_to",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "is_active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "award",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "duration_periods",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "credits_required",
+        "type": "numeric(7,2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "status",
+        "type": "catalog_status",
+        "typeSchema": "academic",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "role",
+        "type": "membership_role",
+        "typeSchema": "identity",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "invited_by_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "token_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "accepted_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "accepted_by_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "revoked_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "last_sent_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "is_main",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "status",
+        "type": "campus_status",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "timezone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "address_line1",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "address_line2",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "city",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "region",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "postal_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "country_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "type",
+        "type": "institution_type",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "calendar_structure",
+        "type": "calendar_structure",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "status",
+        "type": "institution_status",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "timezone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "locale",
+        "type": "locale",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'en'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "website",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "address_line1",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "address_line2",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "city",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "region",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "postal_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "country_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "academic_periods_year_sequence_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_year_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sequence",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "academic_periods_year_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "academic_year_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "academic_years_institution_name_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "academic_years_one_active",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'active'",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "academic_class_groups_year_code_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_year_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "academic_class_groups_institution_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_year_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "academic_class_teachers_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "class_group_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "academic_class_teachers_user_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "academic_courses_institution_code_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "academic_levels_institution_code_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "academic_levels_institution_sequence_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sequence",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "academic_programmes_institution_code_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "identity_invitations_open_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "email",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"accepted_at\" is null and \"revoked_at\" is null",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "identity_invitations_tenant_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "tenant_campuses_institution_code_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "tenant_campuses_main_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"is_main\"",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "tenant_institutions_tenant_code_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "tenant_institutions_tenant_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "academic_periods_academic_year_id_academic_years_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_year_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_years",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "class_groups_academic_year_id_academic_years_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_year_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_years",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "class_groups_level_id_education_levels_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "level_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "education_levels",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "class_groups_programme_id_programmes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "programme_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "programmes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "class_teachers_class_group_id_class_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "class_group_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "class_groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "invitations_invited_by_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "invited_by_user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "invitations_accepted_by_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "accepted_by_user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "campuses_institution_id_institutions_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "institution_id"
+        ],
+        "schemaTo": "tenant",
+        "tableTo": "institutions",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "institutions_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "tenant",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "academic_periods_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "academic_years_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "class_groups_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "class_teachers_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "courses_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "education_levels_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "programmes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "invitations_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "campuses_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "institutions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "invitations_token_hash_key",
+        "nameExplicit": false,
+        "columns": [
+          "token_hash"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "academic_periods_dates_check",
+        "value": "\"ends_on\" >= \"starts_on\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "academic_periods_sequence_check",
+        "value": "\"sequence\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "academic_years_dates_check",
+        "value": "\"ends_on\" > \"starts_on\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "academic_class_groups_capacity_check",
+        "value": "\"capacity\" is null or \"capacity\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "academic_courses_credits_check",
+        "value": "\"credits\" is null or \"credits\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "academic_levels_age_check",
+        "value": "\"age_from\" is null or \"age_to\" is null or \"age_to\" >= \"age_from\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "academic_programmes_duration_check",
+        "value": "\"duration_periods\" is null or \"duration_periods\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "tenant_campuses_country_check",
+        "value": "\"country_code\" is null or \"country_code\" ~ '^[A-Z]{2}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "tenant_institutions_currency_check",
+        "value": "\"currency\" ~ '^[A-Z]{3}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "tenant_institutions_country_check",
+        "value": "\"country_code\" is null or \"country_code\" ~ '^[A-Z]{2}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_periods",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"academic\".\"academic_periods\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"academic\".\"academic_periods\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"academic\".\"academic_years\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"academic\".\"academic_years\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"academic\".\"class_groups\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"academic\".\"class_groups\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_teachers",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"academic\".\"class_teachers\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"academic\".\"class_teachers\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"academic\".\"courses\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"academic\".\"courses\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"academic\".\"education_levels\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"academic\".\"education_levels\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"academic\".\"programmes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"academic\".\"programmes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"identity\".\"invitations\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"identity\".\"invitations\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"tenant\".\"campuses\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"tenant\".\"campuses\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"tenant\".\"institutions\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"tenant\".\"institutions\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

@@ -1,6 +1,8 @@
-export default defineEventHandler(async (event) => {
+import { createError, defineHandler, getRequestHeader } from "nuxt/server";
+
+export default defineHandler(async (event) => {
   if (!import.meta.dev) {
-    throw createError({ statusCode: 404, statusMessage: "Not Found" });
+    throw createError({ status: 404, statusText: "Not Found" });
   }
 
   const host = getRequestHeader(event, "host") ?? "";

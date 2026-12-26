@@ -1,7 +1,553 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-@theme {
+@theme static {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand scale: a calm pine green, used as the Nuxt UI `primary` colour (app.config.ts). */
+  --color-brand-50: oklch(0.973 0.014 160);
+  --color-brand-100: oklch(0.938 0.03 160);
+  --color-brand-200: oklch(0.874 0.058 160);
+  --color-brand-300: oklch(0.782 0.083 160);
+  --color-brand-400: oklch(0.668 0.092 160);
+  --color-brand-500: oklch(0.565 0.09 161);
+  --color-brand-600: oklch(0.48 0.08 162);
+  --color-brand-700: oklch(0.41 0.068 163);
+  --color-brand-800: oklch(0.35 0.056 164);
+  --color-brand-900: oklch(0.3 0.045 165);
+  --color-brand-950: oklch(0.21 0.032 166);
+
+  /* "Ink": the near-black used for feature panels in both colour modes. */
+  --color-ink: oklch(0.2 0.012 160);
+  --color-ink-soft: oklch(0.26 0.014 160);
+
+  /* Layered shadows: a hairline plus a soft drop, never coloured. */
+  --shadow-surface: 0 1px 2px 0 rgb(28 25 23 / 0.05), 0 2px 8px -2px rgb(28 25 23 / 0.06);
+  --shadow-raised: 0 1px 2px 0 rgb(28 25 23 / 0.06), 0 12px 32px -12px rgb(28 25 23 / 0.18);
+  --shadow-button: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 1px 2px 0 rgb(28 25 23 / 0.14);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.45s var(--ease-out-quart) both;
+  --animate-fade: fade 0.35s ease-out both;
+  --animate-pop: pop 0.3s var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes doodle-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@layer theme {
+  :root {
+    --ui-radius: 0.375rem;
+  }
+}
+
+:root {
+  --ui-container: 90rem;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+
+  /*
+   * Ink tokens: light-on-dark content inside `.panel-ink`. Nuxt UI's semantic tokens flip with the
+   * colour mode, but ink panels stay dark in both modes, so they get their own semantic scale.
+   */
+  --ink-text-highlighted: oklch(0.985 0.002 0);
+  --ink-text-toned: oklch(0.923 0.004 0);
+  --ink-text: oklch(0.869 0.006 0);
+  --ink-text-muted: oklch(0.72 0.008 0);
+  --ink-text-dimmed: oklch(0.57 0.008 0);
+  --ink-accent: var(--ui-color-primary-300, var(--ui-primary));
+  --ink-border: rgb(255 255 255 / 0.1);
+  --ink-border-accented: rgb(255 255 255 / 0.16);
+  --ink-bg-elevated: rgb(255 255 255 / 0.05);
+  --ink-bg-accented: rgb(255 255 255 / 0.1);
+}
+
+/*
+ * Schedule tones: Nuxt UI has too few distinct colours for a week of subjects (`info` and
+ * `secondary` are the same blue, and `error` would make a lesson look like a problem). The set is
+ * checked for colour blindness, and a name always stands beside the colour.
+ */
+:root {
+  --tone-blue: #257de0;
+  --tone-orange: #f47230;
+  --tone-aqua: #00b894;
+  --tone-yellow: #f2a600;
+  --tone-magenta: #ee7fac;
+  --tone-green: #008a17;
+  --tone-violet: #6a4ce2;
+  --tone-red: #ec4647;
+  --tone-tint: 16%;
+  /* Grades: darker than `success` and `error`, so the letters on them can be read. */
+  --grade-pass: #15803d;
+  --grade-fail: #b91c1c;
+}
+
+.dark {
+  --tone-blue: #338ced;
+  --tone-orange: #e76624;
+  --tone-aqua: #00a888;
+  --tone-yellow: #d28e05;
+  --tone-magenta: #e24d8b;
+  --tone-green: #0aac23;
+  --tone-violet: #9887ef;
+  --tone-red: #eb6263;
+  --tone-tint: 28%;
+  --grade-pass: #4ade80;
+  --grade-fail: #f87171;
+}
+
+@utility bg-grade-pass {
+  background-color: var(--grade-pass);
+  print-color-adjust: exact;
+}
+
+@utility bg-grade-fail {
+  background-color: var(--grade-fail);
+  print-color-adjust: exact;
+}
+
+/* A coloured block; `--tone` says which colour (see `scheduleTones` in utils/schedule.ts). */
+@utility bg-tone {
+  background-color: color-mix(in oklab, var(--tone) var(--tone-tint), var(--ui-bg));
+  print-color-adjust: exact;
+}
+
+@utility bg-tone-solid {
+  background-color: var(--tone);
+  print-color-adjust: exact;
+}
+
+@utility hover-tone {
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: color-mix(in oklab, var(--tone) calc(var(--tone-tint) + 10%), var(--ui-bg));
+  }
+}
+
+/* For icons. */
+@utility text-tone {
+  color: var(--tone);
+}
+
+/* For words: the same colour, dark or light enough to read. */
+@utility text-tone-strong {
+  color: color-mix(in oklab, var(--tone) 50%, var(--ui-text-highlighted));
+}
+
+@utility outline-tone {
+  outline: 2px solid var(--tone);
+  outline-offset: -2px;
+}
+
+@utility text-ink-highlighted {
+  color: var(--ink-text-highlighted);
+}
+
+@utility text-ink-toned {
+  color: var(--ink-text-toned);
+}
+
+@utility text-ink-default {
+  color: var(--ink-text);
+}
+
+@utility text-ink-muted {
+  color: var(--ink-text-muted);
+}
+
+@utility text-ink-dimmed {
+  color: var(--ink-text-dimmed);
+}
+
+@utility text-ink-accent {
+  color: var(--ink-accent);
+}
+
+@utility bg-ink-accent {
+  background-color: var(--ink-accent);
+}
+
+@utility bg-ink-elevated {
+  background-color: var(--ink-bg-elevated);
+}
+
+@utility bg-ink-accented {
+  background-color: var(--ink-bg-accented);
+}
+
+@utility border-ink-default {
+  border-color: var(--ink-border);
+}
+
+@utility border-ink-accented {
+  border-color: var(--ink-border-accented);
+}
+
+@utility divide-ink-default {
+  & > :not(:last-child) {
+    border-color: var(--ink-border);
+  }
+}
+
+@utility ring-ink-accented {
+  --tw-ring-color: var(--ink-border-accented);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Elevated card: white surface, hairline border and a soft layered shadow. */
+  .surface {
+    background-color: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-surface);
+  }
+
+  .dark .surface {
+    background-color: color-mix(in oklab, var(--ui-bg-elevated) 60%, var(--ui-bg));
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.05);
+  }
+
+  /* Dark feature panel used on public and auth pages in both colour modes. */
+  .panel-ink {
+    background-color: color-mix(
+      in oklab,
+      var(--ui-color-primary-950, var(--color-ink)) 22%,
+      var(--ui-color-neutral-950, var(--color-ink))
+    );
+    border: 1px solid rgb(255 255 255 / 0.08);
+    color: var(--ink-text);
+  }
+
+  /* Interactive surfaces: lift slightly, deepen shadow and tint the border. */
+  .hover-lift {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s var(--ease-out-quart);
+  }
+
+  .hover-lift:hover {
+    border-color: color-mix(in oklab, var(--ui-primary) 30%, var(--ui-border));
+    box-shadow: var(--shadow-raised);
+    transform: translateY(-2px);
+  }
+
+  /* Semantic display & typographic hierarchy (Inter + JetBrains Mono). */
+  .type-display {
+    font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+
+  .type-page-title {
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+
+  /* Title of a signed-in page: one per page, above everything else. */
+  .type-app-title {
+    font-size: clamp(1.625rem, 2.2vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+
+  .type-section {
+    font-size: clamp(1.625rem, 2.6vw, 2.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+
+  .type-card-title {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  .type-eyebrow {
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .type-lead {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+}
+
+/* Stagger: `class="animate-rise" style="--delay: 2"` delays by 2 steps. */
+.animate-rise,
+.animate-fade,
+.animate-pop {
+  animation-delay: calc(var(--delay, 0) * 60ms);
+}
+
+/* Scroll-reveal directive (`v-reveal`). */
+[data-reveal] {
+  transition:
+    opacity 0.42s var(--ease-out-expo),
+    transform 0.48s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+}
+
+[data-reveal="hidden"][data-reveal-direction="up"] {
+  transform: translate3d(0, 14px, 0);
+}
+
+[data-reveal="hidden"][data-reveal-direction="down"] {
+  transform: translate3d(0, -14px, 0);
+}
+
+[data-reveal="hidden"][data-reveal-direction="left"] {
+  transform: translate3d(16px, 0, 0);
+}
+
+[data-reveal="hidden"][data-reveal-direction="right"] {
+  transform: translate3d(-16px, 0, 0);
+}
+
+[data-reveal="hidden"][data-reveal-direction="scale"] {
+  transform: scale(0.97);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hand-drawn SVG ink stroke animations (uses `pathLength="1"`). */
+.doodle-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.doodle-draw .doodle-stroke {
+  stroke-dashoffset: 1;
+  animation: doodle-draw 0.7s var(--ease-out-expo) forwards;
+  animation-delay: var(--stroke-delay, 120ms);
+}
+
+[data-reveal="hidden"] .doodle-stroke {
+  stroke-dashoffset: 1;
+  animation: none;
+}
+
+[data-reveal="visible"] .doodle-stroke {
+  animation: doodle-draw 0.7s var(--ease-out-expo) forwards;
+  animation-delay: var(--stroke-delay, 140ms);
+}
+
+/* Route transitions (nuxt.config.ts → app.pageTransition / layoutTransition). */
+.page-enter-active,
+.layout-enter-active {
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.28s var(--ease-out-quart);
+}
+
+.page-leave-active,
+.layout-leave-active {
+  transition: opacity 0.12s ease-in;
+}
+
+.page-enter-from,
+.layout-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.page-leave-to,
+.layout-leave-to {
+  opacity: 0;
+}
+
+/* Snappy swap between Login and Signup tabs so the form switcher stays steady. */
+.auth-swap-enter-active {
+  transition:
+    opacity 0.2s var(--ease-out-expo),
+    transform 0.22s var(--ease-out-expo);
+}
+
+.auth-swap-leave-active {
+  transition: opacity 0.1s ease-in;
+}
+
+.auth-swap-enter-from {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+.auth-swap-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal="hidden"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .doodle-stroke {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}
+
+/* Scrollbar */
+* {
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+  scrollbar-width: 6px;
+  scrollbar-color: transparent;
+}
+
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: rgba(128, 128, 128, 0.5);
+  border-radius: 3px;
+}
+
+/* Drag and drop (components/form/sortableList.vue): the entry's new place, and the copy under the pointer. */
+.sortable-placeholder {
+  opacity: 0.35;
+}
+
+.sortable-dragged {
+  height: auto !important;
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg-elevated);
+  opacity: 0.95 !important;
+  cursor: grabbing;
+}
+
+.sortable-placeholder [data-drag-hide],
+.sortable-dragged [data-drag-hide] {
+  display: none;
+}
+
+/* Invoices on paper (components/fees/sheetFrame.vue): full size, one per page, colours kept. */
+@media print {
+  .sheet-frame {
+    width: auto !important;
+    zoom: 1 !important;
+  }
+
+  .sheet-frame > .sheet {
+    margin: 0 !important;
+    padding: 0;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+  }
+
+  .sheet-frame > .sheet:not(:last-child) {
+    break-after: page;
+  }
+}
+
+/* Paper is white: in dark mode, receipts and report cards still print with dark text. */
+@media print {
+  html,
+  body {
+    color-scheme: light !important;
+    background: #fff !important;
+  }
+
+  .dark :is(.print-sheet, .report-card) {
+    --ui-text-highlighted: var(--ui-color-neutral-900);
+    --ui-text: var(--ui-color-neutral-700);
+    --ui-text-toned: var(--ui-color-neutral-600);
+    --ui-text-muted: var(--ui-color-neutral-500);
+    --ui-text-dimmed: var(--ui-color-neutral-400);
+    --ui-bg: #fff;
+    --ui-border: var(--ui-color-neutral-200);
+  }
 }

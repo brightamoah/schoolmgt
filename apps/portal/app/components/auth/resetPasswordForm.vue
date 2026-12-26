@@ -9,6 +9,7 @@ interface ResetState {
 }
 
 const { t } = useI18n();
+const localePath = useLocalePath();
 
 const state = reactive<ResetState>({
   password: "",
@@ -18,6 +19,10 @@ const state = reactive<ResetState>({
 const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
 const submitted = ref<boolean>(false);
+
+const mismatch = computed<boolean>(
+  () => state.confirmation.length > 0 && state.password !== state.confirmation,
+);
 
 async function submit() {
   errorMessage.value = "";
@@ -55,27 +60,31 @@ async function submit() {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div
+    v-auto-animate
+    class="space-y-6"
+  >
     <UAlert
       v-if="errorMessage"
       color="error"
       variant="subtle"
+      icon="i-lucide-circle-alert"
       :title="errorMessage"
     />
 
-    <template v-if="submitted">
-      <UAlert
-        color="success"
-        variant="subtle"
-        :title="t('auth.reset.success')"
-      />
-
+    <AuthResult
+      v-if="submitted"
+      icon="i-lucide-shield-check"
+      color="success"
+      :title="t('auth.reset.successTitle')"
+      :description="t('auth.reset.success')"
+    >
       <UButton
         :label="t('auth.reset.signInAgain')"
-        to="/auth/login"
+        :to="localePath('/auth/login')"
         trailing-icon="i-lucide-arrow-right"
       />
-    </template>
+    </AuthResult>
 
     <template v-else>
       <UForm
@@ -86,35 +95,31 @@ async function submit() {
         <UFormField
           :label="t('common.newPassword')"
           name="password"
-          :help="t('auth.reset.passwordHint')"
           required
         >
-          <UInput
+          <FormPasswordInput
             v-model="state.password"
-            icon="i-lucide-lock"
-            leading
-            type="password"
+            :placeholder="t('placeholders.newPassword')"
             autocomplete="new-password"
-            class="w-full"
-            required
-            minlength="12"
+            :minlength="12"
+            size="lg"
           />
         </UFormField>
+
+        <FormPasswordStrength :password="state.password" />
 
         <UFormField
           :label="t('common.confirmPassword')"
           name="confirmation"
+          :error="mismatch ? t('auth.reset.mismatch') : undefined"
           required
         >
-          <UInput
+          <FormPasswordInput
             v-model="state.confirmation"
-            icon="i-lucide-lock"
-            leading
-            type="password"
+            :placeholder="t('placeholders.repeatPassword')"
             autocomplete="new-password"
-            class="w-full"
-            required
-            minlength="12"
+            :minlength="12"
+            size="lg"
           />
         </UFormField>
 
@@ -122,14 +127,18 @@ async function submit() {
           type="submit"
           :label="pending ? t('auth.reset.submitting') : t('auth.reset.submit')"
           :loading="pending"
+          :disabled="mismatch"
+          size="lg"
           block
         />
       </UForm>
 
       <UButton
         :label="t('common.requestNewLink')"
-        to="/auth/forgot-password"
-        variant="ghost"
+        :to="localePath('/auth/forgot-password')"
+        icon="i-lucide-rotate-ccw"
+        color="neutral"
+        variant="link"
         class="px-0"
       />
     </template>

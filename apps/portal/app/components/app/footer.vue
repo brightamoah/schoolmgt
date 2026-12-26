@@ -1,86 +1,94 @@
 <script lang="ts" setup>
 const { t } = useI18n();
 const localePath = useLocalePath();
-const { name: tenantName } = useTenant();
-const { footerColumns } = usePortalNavigation();
+const { name: tenantName, host: tenantHost } = useTenant();
+const { footerColumns, policyLinks } = usePortalNavigation();
 
 const year = new Date().getFullYear();
+
+const siteName = computed<string>(() => tenantName.value || t("app.name"));
 </script>
 
 <template>
-  <footer class="border-t border-default bg-default">
-    <UContainer class="py-12 sm:py-16">
-      <div class="grid grid-cols-2 gap-8 lg:grid-cols-5">
-        <div class="col-span-2 space-y-4">
-          <ULink
-            :to="localePath('/')"
-            class="inline-flex items-center gap-2.5 font-semibold text-highlighted"
-          >
-            <AppLogo class="h-5 w-auto shrink-0" />
-
-            <span class="text-base tracking-tight">
-              {{ t("app.name") }}
-            </span>
-          </ULink>
-
-          <p class="max-w-xs text-sm leading-relaxed text-muted">
-            {{ t("app.tagline") }}
-          </p>
-
-          <p
-            v-if="tenantName"
-            class="text-xs font-mono text-dimmed"
-          >
-            {{ tenantName }}
-          </p>
-        </div>
-
-        <div
-          v-for="column in footerColumns"
-          :key="column.key"
-          class="space-y-3"
+  <UFooter
+    :ui="{
+      root: 'border-t border-default',
+      top: 'border-b border-default py-12 lg:py-16',
+      container: 'gap-y-4 py-6 lg:py-6',
+      left: 'mt-0 text-xs text-muted',
+      right: 'flex-wrap gap-x-1',
+    }"
+  >
+    <template #top>
+      <UContainer>
+        <UFooterColumns
+          :columns="footerColumns"
+          :ui="{
+            root: 'xl:gap-16',
+            left: 'mb-12',
+            center: 'grid grid-flow-row grid-cols-2 gap-8 sm:grid-cols-3 xl:col-span-2',
+            label: 'text-sm font-semibold text-highlighted',
+            list: 'mt-4 space-y-3',
+            link: 'hover:text-highlighted',
+          }"
         >
-          <h3 class="text-xs font-mono uppercase tracking-wider text-highlighted">
-            {{ column.title }}
-          </h3>
-
-          <ul class="space-y-2.5">
-            <li
-              v-for="link in column.links"
-              :key="link.to"
-            >
+          <template #left>
+            <div class="max-w-xs space-y-4">
               <ULink
-                :to="link.to"
-                class="text-sm text-muted transition-colors hover:text-highlighted"
+                :to="localePath('/')"
+                :aria-label="siteName"
+                class="inline-block max-w-full overflow-hidden rounded-lg"
               >
-                {{ link.label }}
+                <AppLogo class="block h-16 sm:h-20 w-auto max-w-full rounded-lg" />
               </ULink>
-            </li>
-          </ul>
-        </div>
-      </div>
 
-      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-default pt-6">
-        <p class="text-xs text-muted">
-          © {{ year }} {{ tenantName || t("app.name") }}
-          <span
-            v-if="tenantName"
-            class="text-dimmed"
-          >
-            · {{ t("footer.poweredBy") }}
-          </span>
-        </p>
+              <p class="text-sm leading-relaxed text-muted">
+                {{ t("app.tagline") }}
+              </p>
 
-        <div class="flex items-center gap-2">
-          <AppLocaleSwitcher />
+              <p
+                v-if="tenantHost"
+                class="text-xs text-dimmed"
+              >
+                {{ tenantHost }}
+              </p>
+            </div>
+          </template>
+        </UFooterColumns>
+      </UContainer>
+    </template>
 
-          <UColorModeButton
-            color="neutral"
-            variant="ghost"
-            size="sm"
-          />
-        </div>
-      </div>
-    </UContainer>
-  </footer>
+    <template #left>
+      <p>
+        © {{ year }} {{ siteName }}
+        <span v-if="tenantName">
+          · {{ t("footer.poweredBy") }}
+        </span>
+      </p>
+    </template>
+
+    <template #right>
+      <ULink
+        v-for="link in policyLinks"
+        :key="String(link.to)"
+        :to="link.to"
+        class="px-2 text-xs text-muted transition-colors hover:text-highlighted"
+      >
+        {{ link.label }}
+      </ULink>
+
+      <USeparator
+        orientation="vertical"
+        class="mx-1.5 h-4"
+      />
+
+      <AppLocaleSwitcher />
+
+      <UColorModeButton
+        color="neutral"
+        variant="ghost"
+        size="sm"
+      />
+    </template>
+  </UFooter>
 </template>

@@ -26,6 +26,7 @@ const envSchema = z.object({
     .string()
     .min(32, "NUXT_INTERNAL_SERVICE_TOKEN must match NITRO_INTERNAL_SERVICE_TOKEN in the services"),
   NUXT_TENANT_SERVICE_URL: z.url("NUXT_TENANT_SERVICE_URL must be a valid URL"),
+  NUXT_ACADEMIC_SERVICE_URL: z.url("NUXT_ACADEMIC_SERVICE_URL must be a valid URL"),
   NUXT_IDENTITY_SERVICE_URL: z.url("NUXT_IDENTITY_SERVICE_URL must be a valid URL"),
   NUXT_NOTIFICATION_SERVICE_URL: z
     .url("NUXT_NOTIFICATION_SERVICE_URL must be a valid URL"),

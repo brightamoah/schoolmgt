@@ -30,4 +30,4 @@ for (const row of rows) {
 console.log("");
 console.log("Run all services:  pnpm dev");
 console.log("Run one service:   pnpm --filter @athena/<service>-service dev");
-console.log("Docs:              docs/05-api/service-api-index.md");
+console.log("Docs:              docs/architecture/api/service-api-index.md");

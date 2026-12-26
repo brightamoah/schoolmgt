@@ -1,8 +1,8 @@
 import { changePasswordWithTenantRequestSchema } from "@athena/contracts";
 import { setUserContext, withTenant } from "@athena/database";
 import { hashPassword, verifyPassword } from "@athena/platform";
-import { createError, defineEventHandler, readValidatedBody } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
+import { readValidatedBody } from "nitro/h3";
 import { findActiveSession, revokeOtherUserSessions } from "../../../../queries/identity/sessions";
 import { invalidateAuthTokens } from "../../../../queries/identity/tokens";
 import { updatePasswordHash } from "../../../../queries/identity/users";
@@ -24,7 +24,7 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, changePasswordWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const tenant = await requireOpenTenant(db, input.tenant_id);
@@ -38,7 +38,8 @@ export default defineEventHandler(async (event) => {
     if (!(await verifyPassword(user.passwordHash, input.current_password))) {
       return { error: "current" as const };
     }
-    if (await verifyPassword(user.passwordHash, input.new_password)) {
+    // The current password was just checked, so comparing the two saves hashing a third time.
+    if (input.new_password === input.current_password) {
       return { error: "unchanged" as const };
     }
 
@@ -51,11 +52,11 @@ export default defineEventHandler(async (event) => {
 
   if ("error" in result) {
     const errors = {
-      session: { statusCode: 401, statusMessage: "SESSION_INVALID", message: "Your session has expired. Sign in again." },
-      current: { statusCode: 400, statusMessage: "CURRENT_PASSWORD_INVALID", message: "The current password is incorrect." },
-      unchanged: { statusCode: 400, statusMessage: "PASSWORD_UNCHANGED", message: "Choose a password you have not used before." },
+      session: { status: 401, statusText: "SESSION_INVALID", message: "Your session has expired. Sign in again." },
+      current: { status: 400, statusText: "CURRENT_PASSWORD_INVALID", message: "The current password is incorrect." },
+      unchanged: { status: 400, statusText: "PASSWORD_UNCHANGED", message: "Choose a password you have not used before." },
     } as const;
-    throw createError(errors[result.error]);
+    throw new HTTPError(errors[result.error]);
   }
 
   await sendAuthMail(event, {

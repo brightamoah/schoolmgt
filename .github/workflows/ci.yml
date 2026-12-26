@@ -53,7 +53,7 @@ jobs:
 
       - name: Validate Worker bundles
         run: |
-          for dir in services/gateway services/identity services/tenant services/notification services/translation apps/portal; do
+          for dir in services/gateway services/identity services/tenant services/academic services/notification services/translation apps/portal; do
             echo "::group::$dir"
             (cd "$dir" && pnpm exec wrangler deploy --dry-run --outdir .wrangler-dry)
             echo "::endgroup::"
@@ -108,8 +108,10 @@ jobs:
         run: |
           psql "$MIGRATOR_URL" -v ON_ERROR_STOP=1 <<'SQL'
           create role athena_app login password 'athena_app' nosuperuser nobypassrls;
-          grant usage on schema tenant, identity, notification to athena_app;
-          grant select, insert, update, delete on all tables in schema tenant, identity, notification to athena_app;
+          grant usage on schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
+          grant select, insert, update, delete on all tables in schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
+          grant usage on schema audit to athena_app;
+          grant select, insert on all tables in schema audit to athena_app;
           SQL
 
       - name: Seed

@@ -1,0 +1,172 @@
+import type { GuardianRelationship, GuardianValues } from "@athena/contracts";
+import type { DbClient } from "@athena/database";
+import { guardians, learnerGuardians } from "@athena/database";
+import { and, eq, ne } from "drizzle-orm";
+
+export type LinkFlags = {
+  relationship: GuardianRelationship;
+  isPrimary: boolean;
+  isEmergencyContact: boolean;
+  isFeePayer: boolean;
+  canPickUp: boolean;
+  livesWith: boolean;
+};
+
+function guardianColumns(values: GuardianValues) {
+  return {
+    title: values.title,
+    firstName: values.first_name,
+    lastName: values.last_name,
+    phone: values.phone,
+    altPhone: values.alt_phone,
+    email: values.email,
+    occupation: values.occupation,
+    address: values.address,
+    preferredLanguage: values.preferred_language,
+  };
+}
+
+export async function findGuardian(db: DbClient, tenantId: string, id: string) {
+  const row = await db.query.guardians.findFirst({
+    where: { tenantId, id },
+  });
+  return row ?? null;
+}
+
+/** Guardians whose main or second phone is `phone` (E.164), with the learners they look after. */
+export async function findGuardiansByPhone(db: DbClient, tenantId: string, phone: string) {
+  return db.query.guardians.findMany({
+    where: {
+      tenantId,
+      OR: [
+        { phone },
+        { altPhone: phone },
+      ],
+    },
+    orderBy: { lastName: "asc", firstName: "asc" },
+    limit: 10,
+    with: {
+      learnerLinks: {
+        columns: {},
+        with: {
+          learner: {
+            columns: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              admissionNumber: true,
+            },
+          },
+        },
+      },
+    },
+  });
+}
+
+export async function insertGuardian(db: DbClient, tenantId: string, values: GuardianValues) {
+  const [row] = await db
+    .insert(guardians)
+    .values({
+      tenantId,
+      ...guardianColumns(values),
+    })
+    .returning({ id: guardians.id });
+  if (!row) throw new Error("Guardian insert returned no row.");
+  return row;
+}
+
+export async function updateGuardian(db: DbClient, tenantId: string, id: string, values: GuardianValues) {
+  const [row] = await db
+    .update(guardians)
+    .set(guardianColumns(values))
+    .where(and(eq(guardians.tenantId, tenantId), eq(guardians.id, id)))
+    .returning({ id: guardians.id });
+  return row ?? null;
+}
+
+/** Removes a guardian nobody links to any more and who has no portal account. */
+export async function deleteGuardianIfUnused(db: DbClient, tenantId: string, id: string) {
+  const links = await db.$count(
+    learnerGuardians,
+    and(eq(learnerGuardians.tenantId, tenantId), eq(learnerGuardians.guardianId, id)),
+  );
+  if (links > 0) return;
+  const guardian = await findGuardian(db, tenantId, id);
+  if (!guardian || guardian.userId) return;
+  await db.delete(guardians).where(and(eq(guardians.tenantId, tenantId), eq(guardians.id, id)));
+}
+
+export async function findLink(db: DbClient, tenantId: string, learnerId: string, guardianId: string) {
+  const row = await db.query.learnerGuardians.findFirst({
+    where: { tenantId, learnerId, guardianId },
+  });
+  return row ?? null;
+}
+
+export async function countLinks(db: DbClient, tenantId: string, learnerId: string) {
+  return db.$count(
+    learnerGuardians,
+    and(eq(learnerGuardians.tenantId, tenantId), eq(learnerGuardians.learnerId, learnerId)),
+  );
+}
+
+/** Drops the primary flag from the learner's guardians except `keepGuardianId` (one primary per learner). */
+export async function clearPrimary(db: DbClient, tenantId: string, learnerId: string, keepGuardianId?: string) {
+  await db
+    .update(learnerGuardians)
+    .set({ isPrimary: false })
+    .where(
+      and(
+        eq(learnerGuardians.tenantId, tenantId),
+        eq(learnerGuardians.learnerId, learnerId),
+        keepGuardianId
+          ? ne(learnerGuardians.guardianId, keepGuardianId)
+          : undefined,
+        eq(learnerGuardians.isPrimary, true),
+      ),
+    );
+}
+
+export async function insertLink(
+  db: DbClient,
+  values: LinkFlags & { tenantId: string; learnerId: string; guardianId: string },
+) {
+  const [row] = await db.insert(learnerGuardians).values(values).returning({ id: learnerGuardians.id });
+  if (!row) throw new Error("Guardian link insert returned no row.");
+  return row;
+}
+
+export async function updateLink(
+  db: DbClient,
+  tenantId: string,
+  learnerId: string,
+  guardianId: string,
+  values: LinkFlags,
+) {
+  const [row] = await db
+    .update(learnerGuardians)
+    .set(values)
+    .where(
+      and(
+        eq(learnerGuardians.tenantId, tenantId),
+        eq(learnerGuardians.learnerId, learnerId),
+        eq(learnerGuardians.guardianId, guardianId),
+      ),
+    )
+    .returning({ id: learnerGuardians.id });
+  return row ?? null;
+}
+
+export async function deleteLink(db: DbClient, tenantId: string, learnerId: string, guardianId: string) {
+  const [row] = await db
+    .delete(learnerGuardians)
+    .where(
+      and(
+        eq(learnerGuardians.tenantId, tenantId),
+        eq(learnerGuardians.learnerId, learnerId),
+        eq(learnerGuardians.guardianId, guardianId),
+      ),
+    )
+    .returning({ id: learnerGuardians.id });
+  return row ?? null;
+}

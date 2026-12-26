@@ -13,95 +13,57 @@ independently deployable **Cloudflare Workers** in one pnpm/Turborepo monorepo.
 > **Architecture baseline:** Cloudflare edge compute and data services, PostgreSQL via Hyperdrive,
 > Nuxt 4 frontends, Nitro service Workers, Drizzle ORM, strict TypeScript.
 > The supplied single-app implementation plan has been reviewed, corrected and folded into
-> [Cloudflare platform review](01-architecture/cloudflare-platform-review.md).
+> [Cloudflare platform review](architecture/system/cloudflare-platform-review.md).
 
 ---
 
 ## 1. How to use this documentation
 
 > **New here?** Use the **[navigation map](NAVIGATION.md)** — it gives reading paths by role, SDLC
-> phase and question. For the one-page big picture, see the **[full context diagram](01-architecture/full-context.md)**.
-> To find where something lives in the code, use the **[code navigation guide](CODE-GUIDE.md)**.
+> phase and question. For the one-page big picture, see the **[full context diagram](architecture/system/full-context.md)**.
+> To find where something lives in the code, use the **[code navigation guide](guides/code-guide.md)**.
 
 | If you are…                | Start here                                                                         | Then read                                                                                                                         |
 | -------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Executive / sponsor        | [Vision & scope](00-product/vision-and-scope.md)                                   | [Roadmap, risks & cost](09-roadmap/roadmap-risks-cost.md)                                                                         |
-| Product / business analyst | [Vision & scope](00-product/vision-and-scope.md)                                   | [Requirements](00-product/requirements.md), [Glossary](00-product/glossary.md)                                                    |
-| New engineer               | [System architecture](01-architecture/system-architecture.md)                      | [Monorepo & tooling](01-architecture/monorepo-and-tooling.md), [Database conventions](03-data/database-conventions.md)            |
-| Service owner              | [Service catalog](01-architecture/service-catalog.md)                              | [Domain model](02-domain/domain-model.md), your bounded context                                                                   |
-| Security / compliance      | [Security architecture](04-security/security-architecture.md)                      | [Identity & access](04-security/identity-and-access.md), [Threat model & privacy](04-security/threat-model-privacy-compliance.md) |
-| Platform / SRE             | [Cloudflare CI/CD & infrastructure](07-devops/cicd-environments-infrastructure.md) | [Observability, SRE & DR](07-devops/observability-sre-dr.md)                                                                      |
-| QA                         | [Test strategy](08-quality/test-strategy.md)                                       | [Requirements](00-product/requirements.md), [API contracts](05-api/api-and-event-contracts.md)                                    |
-| Integrator                 | [API & event contracts](05-api/api-and-event-contracts.md)                         | [Extensibility](01-architecture/extensibility.md)                                                                                 |
+| Executive / sponsor        | [Vision & scope](plans/product/vision-and-scope.md)                                   | [Roadmap, risks & cost](plans/roadmap/roadmap-risks-cost.md)                                                                         |
+| Product / business analyst | [Vision & scope](plans/product/vision-and-scope.md)                                   | [Requirements](plans/product/requirements.md), [Glossary](plans/product/glossary.md)                                                    |
+| New engineer               | [System architecture](architecture/system/system-architecture.md)                      | [Monorepo & tooling](architecture/system/monorepo-and-tooling.md), [Database conventions](architecture/data/database-conventions.md)            |
+| Service owner              | [Service catalog](architecture/system/service-catalog.md)                              | [Domain model](architecture/domain/domain-model.md), your bounded context                                                                   |
+| Security / compliance      | [Security architecture](architecture/security/security-architecture.md)                      | [Identity & access](architecture/security/identity-and-access.md), [Threat model & privacy](architecture/security/threat-model-privacy-compliance.md) |
+| Platform / SRE             | [Cloudflare CI/CD & infrastructure](operations/cicd-environments-infrastructure.md) | [Observability, SRE & DR](operations/observability-sre-dr.md)                                                                      |
+| QA                         | [Test strategy](testing/test-strategy.md)                                       | [Requirements](plans/product/requirements.md), [API contracts](architecture/api/api-and-event-contracts.md)                                    |
+| Integrator                 | [API & event contracts](architecture/api/api-and-event-contracts.md)                         | [Extensibility](architecture/system/extensibility.md)                                                                                 |
 
 ### Document map
 
 ```
 docs/
-├── README.md                                  ← you are here
-├── NAVIGATION.md                              map by role, phase and question
-├── CODE-GUIDE.md                              code navigation guide: where things live in the repo
-├── 00-product/
-│   ├── vision-and-scope.md                    vision, personas, capability map
-│   ├── requirements.md                        functional + non-functional requirements
-│   └── glossary.md                            ubiquitous language
-├── 01-architecture/
-│   ├── full-context.md                        one-page context: actors, edge, services, data
-│   ├── cloudflare-platform-review.md          review of the supplied plan + service responsibility map
-│   ├── system-architecture.md                 principles, C4 views, request/event flows, failure modes
-│   ├── service-catalog.md                     Workers, bounded contexts, ownership, bindings, SLOs
-│   ├── monorepo-and-tooling.md                repo layout, strict TS, layering, boundaries, build
-│   ├── integration-and-events.md              Queues, Workflows, DO, outbox, sagas, contracts
-│   ├── multi-tenancy.md                       RLS, Hyperdrive, cells, residency, provisioning, quotas
-│   ├── extensibility.md                       Workers for Platforms, plugins, webhooks, marketplace
-│   └── frontend-architecture.md               Nuxt apps, BFF, design system, a11y, i18n, offline
-├── 02-domain/
-│   ├── domain-model.md                        contexts, aggregates, invariants, ERDs
-│   ├── academics-and-assessment.md            structures across levels, grading, transcripts
-│   ├── finance.md                             billing, payments, ledger, payroll, procurement
-│   └── operations-and-engagement.md           attendance, timetable, library, transport, hostel, LMS, comms
-├── 03-data/
-│   ├── data-architecture.md                   stores, ownership, CDC, analytics, retention, DR
-│   ├── database-conventions.md                naming, keys, RLS, audit, migrations, performance
-│   ├── drizzle-and-migrations.md              Drizzle v1 RC, migrations, Drizzle Kit MCP
-│   ├── schema-core.md                         DDL: tenancy, identity, academic, student, admissions
-│   ├── schema-finance-assessment.md           DDL: billing, payments, ledger, assessment
-│   └── schema-operations.md                   DDL: attendance, scheduling, library, transport, hostel, inventory, health, LMS, comms, engagement, reporting
-├── 04-security/
-│   ├── security-architecture.md               edge security, crypto, secrets, supply chain, audit
-│   ├── identity-and-access.md                 self-hosted auth, sessions, optional SAML/OIDC, RBAC/ABAC/ReBAC
-│   └── threat-model-privacy-compliance.md     STRIDE, attack trees, privacy, compliance matrix
-├── 05-api/
-│   ├── api-and-event-contracts.md             REST standards, errors, pagination, versioning, events
-│   └── service-api-index.md                   generated OpenAPI + Swagger UI per service
-├── 06-sdlc/
-│   ├── sdlc-plan.md                           phases, gates, deliverables, RACI, DoD
-│   ├── phase-2-status.md                      current walking-skeleton checklist and next increments
-│   └── action-checklist.md                    every app action with implementation status
-├── 07-devops/
-│   ├── cicd-environments-infrastructure.md    environments, Wrangler/Terraform, previews, rollback
-│   ├── hosting-services.md                    local + Cloudflare deployment, DB migration, troubleshooting
-│   └── observability-sre-dr.md                SLIs/SLOs, Tail Workers, Logpush, on-call, backup, DR
-├── 08-quality/
-│   └── test-strategy.md                       Workers tests, contracts, load, security, UAT
-├── 09-roadmap/
-│   └── roadmap-risks-cost.md                  delivery waves, risk register, cost model, KPIs
-└── adr/
-    ├── README.md                              ADR process + index
-    ├── 0001-microservices-in-a-monorepo.md
-    ├── 0002-cloudflare-workers-and-nitro.md
-    ├── 0003-postgres-hyperdrive-and-rls.md
-    ├── 0004-queues-workflows-durable-objects.md
-    ├── 0005-managed-identity-and-cedar.md
-    ├── 0006-nuxt-bff-frontend.md
-    ├── 0007-wrangler-terraform-and-gitops.md
-    ├── 0008-rest-openapi-and-event-contracts.md
-    ├── 0009-phased-service-delivery.md
-    ├── 0010-no-d1-for-core-data.md
-    ├── 0011-strict-typescript-policy.md
-    ├── 0012-self-hosted-auth-nuxt-auth-utils.md
-    └── 0013-internal-service-authentication.md
+├── README.md                     ← you are here
+├── NAVIGATION.md                 map by role, phase and question
+├── plans/                        WHAT we intend to build, and how far we are
+│   ├── product/                  vision and scope, requirements, glossary
+│   ├── delivery/                 SDLC plan, action checklist (every action + status), phase 2 status
+│   └── roadmap/                  delivery waves, risks, cost, KPIs
+├── architecture/                 HOW the system is designed
+│   ├── system/                   context, services, tenancy, events, frontend, tooling, extensibility
+│   ├── domain/                   domain model, academics, finance, operations
+│   ├── data/                     stores, conventions, Drizzle and migrations, schema reference
+│   ├── security/                 security architecture, identity and access, threat model and privacy
+│   └── api/                      API and event contracts, service API explorer
+├── adr/                          WHY: decision records 0001–0013
+├── guides/                       step-by-step instructions for people doing the work
+│   ├── code-guide.md             where things live in the code
+│   └── hosting-services.md       run locally, deploy, update, troubleshoot
+├── testing/                      how we check it
+│   ├── test-strategy.md          levels of tests, gates
+│   └── end-to-end-testing.md     manual run through every feature
+└── operations/                   running it in production
+    ├── cicd-environments-infrastructure.md
+    └── observability-sre-dr.md
 ```
+
+**One kind of content per folder.** Plans say what will be built and never contain instructions;
+guides and testing never contain plans or status. Only `plans/delivery/` records what is done.
 
 ---
 
@@ -204,7 +166,7 @@ flowchart LR
 | Data      | No database wiring yet                                                   | PostgreSQL per service schema, Hyperdrive, R2, KV, DO                 |
 | Auth      | Self-hosted login/logout/tenant resolution implemented; no MFA/reset yet | Self-hosted auth + optional enterprise SSO, Cedar/ReBAC authorization |
 | Messaging | No Queues/Workflows/DO wiring yet                                        | Cloudflare Queues + Workflows + DO                                    |
-| Delivery  | Turborepo + Wrangler dry-run + GitHub Actions CI                         | Terraform, environments, previews, GitOps promotion                   |
+| Delivery  | Turborepo + Wrangler dry-run + GitHub Actions CI and deploy workflow     | Terraform, environments, previews, GitOps promotion                   |
 | Tenancy   | Service skeleton; no provisioning yet                                    | Shared-schema RLS by default; dedicated cells for enterprise          |
 
 The Nuxt prototype now lives in `apps/portal`. The five service Workers expose health, security
@@ -226,7 +188,7 @@ forced onto it:
 Everything else — CDN, WAF, DDoS, bot management, Turnstile, Workers, DO, KV, R2, Queues, Workflows,
 Hyperdrive, Analytics Engine, Logpush, Images, Stream, AI Gateway, Vectorize, Waiting Room, API
 Shield, Access, Tunnel, Load Balancing, DNS — is Cloudflare-native. See the responsibility map in
-[Cloudflare platform review](01-architecture/cloudflare-platform-review.md).
+[Cloudflare platform review](architecture/system/cloudflare-platform-review.md).
 
 ---
 
@@ -236,7 +198,7 @@ Shield, Access, Tunnel, Load Balancing, DNS — is Cloudflare-native. See the re
 | ----------------- | -------------------------------------------------------------------------------------------------------------- |
 | Edge runtime      | Cloudflare Workers (paid), compatibility date pinned per service                                               |
 | Service framework | Nitro (Cloudflare module preset) + Zod + OpenAPI 3.1                                                           |
-| Frontend          | Nuxt 4, Vue 3, Nuxt UI, Tailwind, Pinia, Vue I18n                                                              |
+| Frontend          | Nuxt 4.7 with Nuxt 5 behaviour, Nitro v3, Vue 3, Nuxt UI, Tailwind, Pinia, Vue I18n                                                              |
 | Database          | PostgreSQL 18 via Hyperdrive, Drizzle ORM, Drizzle Kit migrations                                              |
 | Data services     | R2 (objects), KV (cache/config), Durable Objects (coordination), Queues (async), Workflows (durable)           |
 | Analytics         | Analytics Engine + Logpush → R2/SIEM; Postgres read models                                                     |

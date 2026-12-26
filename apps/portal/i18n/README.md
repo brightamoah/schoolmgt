@@ -26,12 +26,10 @@ translation cache for everything else.
 pnpm --filter @athena/translation-service dev
 ```
 
-The service uses Azure Translator. Configure it in `services/translation/.env`:
+The service uses DeepL. Configure it in `services/translation/.env`:
 
 ```bash
-NITRO_AZURE_TRANSLATOR_KEY=...
-NITRO_AZURE_TRANSLATOR_REGION=westeurope
-NITRO_AZURE_TRANSLATOR_ENDPOINT=https://api.cognitive.microsofttranslator.com
+NITRO_DEEPL_API_KEY=...   # DeepL API Free keys end in ":fx"
 ```
 
 The portal points at it with:
@@ -40,7 +38,7 @@ The portal points at it with:
 NUXT_TRANSLATION_SERVICE_URL=http://localhost:3007
 ```
 
-See [the translation service README](../../../services/translation/README.md) for Azure setup.
+See [the translation service README](../../../services/translation/README.md) for DeepL setup.
 
 ## Regenerating locale files
 
@@ -48,7 +46,7 @@ Deleting `fr.json` and `es.json` and running `pnpm i18n:sync` regenerates them *
 translation service** as long as `translation-cache.json` still matches `en.json`.
 
 If you also delete `translation-cache.json`, there is nothing left to generate from, so the
-translation service and Azure Translator are required. Removing only the cache while keeping the
+translation service and a DeepL key are required. Removing only the cache while keeping the
 generated locale files rebuilds the cache from those files.
 
 ## CI and builds

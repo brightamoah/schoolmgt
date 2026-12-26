@@ -1,7 +1,7 @@
 # Athena Engineering Rules
 
 These rules are mandatory for all code in this repository. They are also reflected in
-`docs/03-data/drizzle-and-migrations.md` and `docs/01-architecture/monorepo-and-tooling.md`.
+`docs/architecture/data/drizzle-and-migrations.md` and `docs/architecture/system/monorepo-and-tooling.md`.
 
 ## Drizzle schema
 
@@ -67,12 +67,40 @@ These rules are mandatory for all code in this repository. They are also reflect
    `X-Forwarded-Host` headers. The identity service verifies the link host belongs to the tenant.
 4. Auth endpoints in the portal go through `enforceRateLimit`.
 
+## Files
+
+1. Files live in a **private** R2 bucket, never in PostgreSQL, a cookie or a JSON response. The database
+   stores an `r2://files/…` reference, and that reference never reaches the browser.
+2. Buckets never get a public address. Serve files through a portal route that checks access first.
+3. Object keys start with `tenants/<tenant id>/`, and the owning service checks that prefix on every read.
+4. Trust the file's bytes, not its name or declared type. Refuse SVG and enforce a size limit before
+   reading the body. (Binary bodies are the one exception to `readValidatedBody`.)
+
 ## Runtime environment
 
-1. Application runtime code uses `useRuntimeConfig(event)`, not `process.env`.
+1. Application runtime code uses `useRuntimeConfig()` (no event), not `process.env`.
 2. `process.env` is allowed only in CLI/build tooling: Drizzle Kit config, seed/doctor scripts,
    pre-start validation scripts.
 3. Required environment values must fail build or start when missing.
+
+## Server framework: Nitro v3, h3 v2 and Nuxt 5 behaviour
+
+1. **Import explicitly.** Services: `defineHandler`, `defineMiddleware`, `definePlugin`, `HTTPError` and
+   `defineRouteMeta` from `nitro`, request helpers from `nitro/h3`, `useRuntimeConfig` from
+   `nitro/runtime-config`. Portal server code: everything from `nuxt/server`, and
+   `getValidatedRouterParams` from `nitro/h3`. Never import from `nitropack` or `h3`.
+2. **Errors have `status` and `statusText`**, never `statusCode` / `statusMessage`: `statusText` is the
+   `UPPER_SNAKE` code, `message` the plain sentence, `data.params` the facts.
+3. Use the web request: `event.req.method`, `event.url.pathname`, `event.res.status`, `event.res.headers`.
+   Cloudflare bindings come from `getBindings(event)` (services) or `getCloudflareEnv(event)` (portal).
+4. Code that runs before or after every route is middleware, `(event, next)`, run in file name order.
+5. Keep `"nitro": "latest"` and `compatibilityDate: "latest"`; `pnpm-lock.yaml` fixes the exact version.
+6. **Never pass `cache` to `useFetch` / `$fetch`.** Cloudflare Workers refuses `cache: "default"`, and it only
+   fails in production.
+7. **`pnpm dev` runs in Node** (`devServer.runner: "node-worker"`), so requests share one database pool;
+   deployed code runs on Workers, where **nothing opened by one request may be reused by another**. Get the
+   database from `getDatabase(event)` only. A service with an R2 bucket adds `src/dev/bindings.ts`,
+   which uses `@athena/platform/dev`. Never load Wrangler in the service itself: it blocks every request.
 
 ## Seed data
 
@@ -91,7 +119,7 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
    Re-export everything from `schemas/index.ts` and `contracts/src/index.ts`.
 3. Internal service request variants belong beside their public schema, for example
    `signupWithTenantRequestSchema`. Routes import the variant; they do not call `.extend()`.
-4. **Validate every request input with H3's validated readers.** Never call `readBody`,
+4. **Validate every request input with H3's validated readers** (imports: "Server framework" below). Never call `readBody`,
    `getQuery` or `getRouterParam` and parse by hand:
    - Body: `await readValidatedBody(event, schema.parse)` — always, for every route with a body.
    - Query string: `await getValidatedQuery(event, schema.parse)`.
@@ -105,12 +133,20 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 
 ## Nuxt UI and Vue
 
-1. **Always use Nuxt UI components** (`UButton`, `UForm`, `UFormField`, `UInput`, `UAlert`,
-   `USkeleton`, `UContainer`, `USelect`, `USwitch`, `USeparator`, `UIcon`, `ULink`, …).
-   Create a custom component only when Nuxt UI has no equivalent.
+1. **Always use Nuxt UI components.** Reach for the Nuxt UI component first — form controls
+   (`UForm`, `UFormField`, `UInput`, `USelectMenu`, `URadioGroup`, `USwitch`), feedback (`UAlert`,
+   `UToast` via `useToast()`, `USkeleton`, `UProgress`), layout (`UDashboardGroup`,
+   `UDashboardSidebar`, `UDashboardPanel`, `UDashboardNavbar`, `UPageHero`, `UPageSection`,
+   `UPageGrid`, `UPageCard`, `UPageCTA`, `UMarquee`) and navigation (`UHeader`, `UNavigationMenu`,
+   `UDropdownMenu`, `ULink`). Write a custom component **only when Nuxt UI has nothing for the use
+   case**, and note why at the top of the file (for example `FormPasswordInput`, which adds a
+   visibility toggle to `UInput`).
+   **Use `USelectMenu`, never `USelect`,** for every dropdown, so people can search the options.
+   Bind the primitive value with `value-key="value"` on `{ label, value }` items, type item lists
+   as `SelectMenuItem[]`, and add `virtualize` for long lists such as time zones or currencies.
 2. **Pages are thin.** Set `pageTitle`, `pageDescription`, `pageWidth` and `middleware` with
-   `definePageMeta()`; the layout renders the page frame and heading. Do not wrap every page in a
-   custom `AppPage` component.
+   `definePageMeta()`; the layout renders the page frame, and the header bar shows the title. Never
+   repeat the page title in the page itself, and do not wrap pages in a custom `AppPage` component.
 3. **Respect Nuxt component auto-import names.** A file at
    `app/components/auth/loginForm.vue` is used as `<AuthLoginForm>`, not `<LoginForm>`. Keep components
    grouped by domain and use the generated namespaced name.
@@ -121,21 +157,162 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
    const { title, description } = defineProps<{ title: string; description?: string }>();
    ```
 6. **Emits** are type-based: `defineEmits<{ saved: [] }>()`.
-7. **Icons display their own colour.** Use `<UIcon class="size-5 text-primary" />`; never wrap an icon
-   in a coloured or bordered container.
+7. **Never put an icon on a background.** Icons show their own colour:
+   `<UIcon name="…" class="size-5 text-primary" />`. Never wrap an icon in a filled, tinted,
+   rounded or bordered box, circle or "icon chip", and do not use components that do so (for
+   example `UEmpty`'s `icon` avatar) — use `AuthResult` or a bare `UIcon` instead.
 8. **No unnecessary visual noise.** Avoid cards inside cards, deep tag nesting, stacked shadows and
    decorative containers. Prefer spacing, typography and a single border where separation is needed.
 9. **Type every ref**: `ref<string>("")`, `ref<boolean>(false)`, `computed<boolean>(...)`.
 10. **Do not block navigation on data.** Use `useFetch(..., { lazy: true })` for page data and render a
     `USkeleton` while loading. Use `<NuxtLoadingIndicator />` for route-level feedback.
     Cache slow host-to-tenant lookups instead of repeating them on every navigation.
+11. **Design for a modern, friendly product.** Use the brand tokens in `app/assets/css/main.css`
+    (`primary` = `brand`, Inter type, `--ui-radius`), generous spacing, clear hierarchy and
+    helpful empty, loading and success states. Signed-in pages use the `dashboard` layout
+    (`definePageMeta({ layout: "dashboard" })`); auth pages use `auth`; public pages use `default`.
+12. **Animate smoothly and sparingly.**
+    - Use `v-auto-animate` on any container whose children appear, disappear or reorder (alerts,
+      form states, lists, grids).
+    - Use `v-reveal` (`app/plugins/reveal.ts`) for SSR-safe scroll-triggered reveals on below-the-fold
+      sections and grids; stagger siblings with modest millisecond delays.
+    - Use the `animate-rise` / `animate-fade` / `animate-pop` utilities for above-the-fold entrance
+      motion, staggered with `style="--delay: n"`; use `surface hover-lift` for interactive cards.
+    - Route changes use the `page` / `layout` transitions configured in `nuxt.config.ts` (or a
+      dedicated scoped transition such as `auth-swap` for tab-like auth flows).
+    - Keep motion under ~450 ms (~700 ms max for SVG ink-stroke draws), never animate
+      layout-critical content in a loop, and respect `prefers-reduced-motion` (handled in `main.css`
+      and `reveal.ts`).
+13. **Toasts are written by the server, with a title and a short description.** Every changing route
+    answers with a `toast` (`server/middleware/00.answers.ts`), taken from `toasts.done.<audit action>` in
+    `en.json`; a route with several outcomes picks one with `setToast(event, variant)`. Show it with
+    `useApiAction().run()` or `useServerToast().showResult()`; never call `useToast()` in a page or
+    component. Only things that never reach the server (copying, device preferences) use `show()` with
+    their own title and description. Keep a form's errors next to it as a `UAlert`.
+    **Everything that deletes or removes uses `color="error"`**: buttons, menu items and
+    `useConfirm()` with `type: "delete"`. The toast after a successful delete is not red: red toasts
+    mean something failed.
+14. **Premium, not decorative.** No gradients, glow or grid backdrops, floating blobs, blur-in
+    animations, spotlight cards or italic accent text. Depth comes from the `surface` class
+    (hairline border + layered shadow), the inset dashboard panel and the `panel-ink` feature panels;
+    emphasis comes from weight, size and solid brand colour. Inter only; headings are `font-semibold
+    tracking-tight`.
+15. **All settings live under `/settings`.** `pages/settings.vue` renders route-based tabs
+    (`UNavigationMenu` with `highlight`, from `settingsLinks` in `usePortalNavigation`); each tab is
+    a child page in `pages/settings/`. Group related settings into a tab instead of adding a new
+    page, and guard admin-only tabs with `middleware: ["auth", "admin"]` as well as on the server.
+    Each section is a `UPageCard variant="naked"` header (title, description, action) above a
+    `UPageCard variant="subtle"` body.
+16. **Always use Nuxt UI semantic colour tokens.** Text: `text-default`, `text-muted`, `text-dimmed`,
+    `text-toned`, `text-highlighted`, `text-inverted`. Backgrounds: `bg-default`, `bg-muted`,
+    `bg-elevated`, `bg-accented`, `bg-inverted`. Borders and rings: `border-default`, `border-muted`,
+    `border-accented`, `divide-default`, `ring-default`. Colour aliases: `text-primary`, `bg-primary`,
+    `text-error`, `text-success`, `text-warning`, `text-info`, `text-neutral` (and their `bg-` /
+    `border-` / `ring-` forms). Never hard-code Tailwind palette classes such as `text-stone-200`,
+    `bg-neutral-900`, `text-white`, `border-gray-200` or `text-brand-600` in templates. Custom tokens
+    are allowed only where Nuxt UI has no equivalent (for example light-on-dark content inside the
+    `panel-ink` panels): define them once in `app/assets/css/main.css` as CSS variables plus
+    semantically named utilities (`text-ink-highlighted`, `text-ink-muted`, `border-ink-default`, …)
+    and use those.
+
+17. **Dates, colours and charts use Nuxt UI too.** Dates go through `<FormDatePicker>` (a thin
+    `UInputDate` + `UCalendar` adapter for ISO `YYYY-MM-DD` strings), never `<input type="date">`;
+    colours use `UColorPicker`; charts use `UChart` (`line`, `area`, `bar`, `donut`) with theme
+    colours (`primary`, `success`, `warning`, `error`, `info`) or the default `--ui-chart-*`
+    series colours. Never native `<input>`, `<button>`, `<select>` or `<textarea>`.
+18. **Load a page's data in as few requests as possible.** A page that shows several sections
+    (the dashboard is the model) gets one portal endpoint that fans out to the services in
+    parallel, server-side, and each service answers with one transaction. Widgets read the shared
+    result (`provideDashboard()` / `useDashboard()`) instead of fetching on their own, so the
+    page renders in one step. A failing service blanks only its own section.
+19. **Navigation follows setup and data flow:** Overview → School setup (Academics, People) →
+    Admissions and Learners → Teaching (Attendance, Assessment) → Finance (Fees) → Administration
+    (Settings). Add new modules to the group whose data they depend on. Guardians and learners see
+    only the Family page.
+
+20. **Lists people arrange use `<FormSortableList>`** with a `<FormDragHandle>` in every entry, so they
+    work with a mouse, touch and the arrow keys. Only add it where the order is saved. It animates its
+    own entries, so do not put `v-auto-animate` on it.
+21. **Page data must survive a refresh.** The header's refresh button reloads every `useFetch` of the
+    page. A form that resets when its data reloads calls `useUnsavedChanges(() => changed)`, so
+    people are asked before their typing is lost.
+22. **New pages go in `usePortalNavigation`.** The sidebar and the page search (Ctrl+K) both read it.
+    Pages only for signed-out people use `middleware: "guest"`.
+23. **Mark required fields, never optional ones.** Set `required` on the `UFormField`; it shows the red
+    asterisk. Do not add "optional" hints or labels.
+24. **Printed documents** (invoices) use the `document` layout and the `light` class, so paper stays white in
+    dark mode. Learner photos are shown with `<LearnersAvatar>`, never a bare `UAvatar`.
+25. **The schedule has its own colours.** `subjectTone()` and `activityCategoryUi` in
+    `app/utils/schedule.ts` set `--tone`; use it through `bg-tone`, `text-tone` (icons) and
+    `text-tone-strong` (words), always with the name beside the colour. Do not use tones elsewhere.
+26. **Important actions ask first.** Every edit calls `useConfirmSave()` before its request
+    (`if (item && !(await confirmSave(item.name))) return;`). Deleting, publishing, closing, payments and
+    anything hard to undo use `useConfirm()` with the matching `type` (`confirm`, `delete`, `warning`,
+    `info`, `success`), and `details` for facts worth checking such as an amount. Creating something new
+    needs no confirmation, and neither does a form that already asks for a reason. Never use
+    `window.confirm` or build another dialog.
+27. **Optimistic where it is safe.** Removing an entry, switching a status or moving something uses
+    `useOptimistic()`: it shows the change at once and undoes it if saving fails. Never for money, marks,
+    registers or enrolment, which wait for the server.
+28. **Every input has a short placeholder**: an example ("e.g. Basic 4 Gold") or a few words on what to
+    write, from `placeholders.*` in `en.json`. Select menus that can be empty say "Choose an option". A
+    placeholder never replaces the label.
+29. **One clear hierarchy per page.** The header bar holds the page's `h1` from `pageTitle`
+    (`pageDescription` is only for search engines and link previews); a page with its own `h1` (a
+    learner's name) sets `pageHeading: false`. Below it: section headings (`UPageCard variant="naked"`), card titles
+    (`type-card-title`), then group headings in forms (`text-base font-semibold`). One solid primary button
+    per section; supporting facts are `text-sm text-muted`.
+30. **Every table is `<AppDataTable>`** (a `UTable` with one look, sorting and pages), with typed
+    `TableColumn<T>[]` columns. Headers use `createSortableHeader(label, UButton, { size: "sm" })`, row menus
+    `createActionsColumn(label, row => items)`, simple cells `h()` and richer ones slots. When the server
+    sends one page at a time, pass `total`, `page-size` and `v-model:page`, and use plain text headers:
+    sorting would only sort the page on screen. A computed column needs `accessorFn` to be sortable.
+    Printed documents and the timetable grid are the only plain `<table>`s.
+31. **Data that fails to load shows `<AppLoadError :title :error @retry>`**, never a red alert.
+32. **Say why something was refused, in plain words.** A service answers with
+    `conflict(code, message, params)`; `apiErrors.<CODE>` in `en.json` uses the params (`{name}`,
+    `{start}`, `{uses}`). A delete that other records block answers `IN_USE` with what uses it
+    (`recordInUse()`, words in `recordUses`). Never let a foreign key error reach people as "something
+    went wrong".
+33. **In a `useFetch` query, wrap reactive values in `computed()`.** A plain getter inside `query` is sent
+    as `undefined`.
+34. **Keep overviews short.** Show a list item's key facts, and open the rest in a `USlideover` or `UModal`
+    (`AssessmentSchemeCard` is the model).
+35. **Terms have a vacation between them.** Plan them with `planPeriods()`; terms without a break need the
+    administrator's explicit choice (`usePeriodBreaks().confirmNoBreak`).
+36. **Lists people fill in are added many at a time.** Subjects, classes and similar use `<FormBatchModal>`: the
+    route takes `items` (`newItemsSchema`), saves all or none, names used codes with `assertCodesFree()` and
+    calls `announceCreated()`. Editing stays one at a time.
+
+## Hand-drawn illustrations and doodles
+
+1. **Location and naming.** All custom inline SVG illustrations and doodles live in
+   `apps/portal/app/components/doodle/` with `camelCase` filenames (auto-imported as
+   `<Doodle…>`, for example `<DoodleAuthScene>`, `<DoodleCampusSketch>`, `<DoodleEditorialScene>`,
+   `<DoodleUnderline>`, `<DoodleSpark>`). Include a 1-line comment at the top of `<script lang="ts" setup>`
+   noting why the custom component exists (Nuxt UI has no hand-drawn illustration library).
+2. **Organic ink-line style.** Use `fill="none"`, `stroke-linecap="round"`, `stroke-linejoin="round"`,
+   and slightly imperfect Bézier linework. Color strokes with `currentColor` for primary ink and
+   `var(--ui-primary)` (or `var(--ink-accent)` inside dark `.panel-ink` panels) for accents.
+   Never use gradients, drop-shadow/glow filters, blobs, or multi-colour cartoon fills.
+3. **Accessibility and pointer handling.** Every decorative doodle SVG must carry
+   `aria-hidden="true"`, `pointer-events-none`, and `select-none`. Keep SVG markup free of
+   interactive handlers or essential text (any meaning must also be communicated in translated HTML copy).
+4. **Ink-stroke animations.** Use `pathLength="1"` and `class="doodle-stroke"` on key drawn paths,
+   with staggered `--stroke-delay` values so illustrations sketch in smoothly inside `.doodle-draw` or
+   `v-reveal` containers. All stroke animations must resolve to visible static strokes under
+   `prefers-reduced-motion: reduce`.
+5. **Scale and restraint.** Size scene illustrations generously (`~180px–560px` wide) so they
+   genuinely balance editorial space on auth, onboarding, admissions, programmes, help, about,
+   legal, error, and dashboard pages — never as tiny cramped stickers. Never wrap a `<UIcon>` inside
+   a doodle, box, or tinted circle.
 
 ## i18n
 
 1. Supported locales are **English (`en`), French (`fr`) and Spanish (`es`)**.
 2. `apps/portal/i18n/locales/en.json` is the **only authored locale**.
    `fr.json` and `es.json` are generated by `pnpm i18n:sync`; never hand-edit them.
-3. Translation calls go through `translation-service` (Azure Translator), never directly from the
+3. Translation calls go through `translation-service` (DeepL), never directly from the
    portal or another worker. Start it before running `pnpm i18n:sync`.
 4. Add or change English keys, then run `pnpm i18n:sync` with `translation-service` running. Commit
    the generated locale files and `i18n/translation-cache.json`.
@@ -152,6 +329,27 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 2. Root config: `eslint.config.mjs`; Nuxt config: `apps/portal/eslint.config.mjs`.
 3. Run `pnpm lint` before handing work over. Use `pnpm lint:fix` for auto-fixable issues.
 4. Do not hand-format around ESLint; fix the source.
+
+## Documentation
+
+1. **One kind of content per folder in `docs/`:** `plans/` (what we will build and its status),
+   `architecture/` (how it is designed), `adr/` (why), `guides/` (how to do something), `testing/`
+   (how to check it), `operations/` (running production). Never mix plans with testing or guides.
+2. Only `docs/plans/delivery/` records progress. Update `action-checklist.md` when an action changes.
+3. A new feature updates the code guide and gets steps in `docs/testing/end-to-end-testing.md`.
+
+## Permissions
+
+1. Permissions live in `packages/contracts/src/schemas/identity/permissions.ts`. Roles are data that
+   each school can change, so **check permissions, never role names**.
+2. Every portal route calls `requirePermission`; pages set `permission` in `definePageMeta`.
+3. Families are the exception: their access is the link on the guardian or learner record, checked in
+   `services/academic/src/utils/family.ts`.
+4. **Every portal route that changes data is recorded in the audit log.** Add its key to
+   `auditActionSchema` (or, with a reason, to `auditSkipped`) in
+   `packages/contracts/src/schemas/audit/events.ts`, a label under `audit.actions` in `en.json`,
+   and its toast under `toasts.done`; `apps/portal/test/audit.test.ts` fails otherwise. Never put
+   passwords, codes or tokens in an event.
 
 ## Tests
 

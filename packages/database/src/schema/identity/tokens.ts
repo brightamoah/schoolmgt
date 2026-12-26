@@ -6,6 +6,8 @@ import { identitySchema, users } from "./users";
 export const authTokenPurposeEnum = identitySchema.enum("auth_token_purpose", [
   "email_verification",
   "password_reset",
+  /** Password accepted; waiting for the code of the authenticator app. */
+  "sign_in_challenge",
 ]);
 
 export const authTokens = identitySchema.table(
@@ -20,6 +22,8 @@ export const authTokens = identitySchema.table(
     purpose: authTokenPurposeEnum().notNull(),
     tokenHash: t.text().notNull().unique(),
     expiresAt: t.timestamp({ withTimezone: true }).notNull(),
+    /** Wrong codes entered against a sign-in challenge. */
+    attempts: t.integer().notNull().default(0),
     usedAt: t.timestamp({ withTimezone: true }),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
   }),

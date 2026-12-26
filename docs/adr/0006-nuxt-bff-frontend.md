@@ -43,6 +43,6 @@ preview environments, synthetic checks.
 
 ## References
 
-- [Frontend architecture](../01-architecture/frontend-architecture.md)
-- [Identity & access](../04-security/identity-and-access.md)
+- [Frontend architecture](../architecture/system/frontend-architecture.md)
+- [Identity & access](../architecture/security/identity-and-access.md)
 - [ADR-0005](0005-managed-identity-and-cedar.md)

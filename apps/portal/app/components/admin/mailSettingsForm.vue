@@ -22,6 +22,8 @@ interface MailSettingsState {
 }
 
 const { t } = useI18n();
+const confirmSave = useConfirmSave();
+const { showResult } = useServerToast();
 
 function toSmtpPort(port: number | null): SmtpPort {
   return port === 465
@@ -52,7 +54,6 @@ const state = reactive<MailSettingsState>({
 
 const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
-const saved = ref<boolean>(false);
 
 watch(
   () => initial,
@@ -67,13 +68,22 @@ watch(
   { deep: true },
 );
 
+useUnsavedChanges(() =>
+  state.password !== ""
+  || state.host !== (initial.host ?? "")
+  || state.port !== toSmtpPort(initial.port)
+  || state.username !== (initial.username ?? "")
+  || state.fromName !== initial.from_name
+  || state.fromEmail !== initial.from_email
+  || state.replyTo !== (initial.reply_to ?? ""));
+
 async function submit() {
+  if (!(await confirmSave())) return;
   pending.value = true;
   errorMessage.value = "";
-  saved.value = false;
 
   try {
-    await $fetch("/api/admin/mail-settings", {
+    const result = await $fetch("/api/admin/mail-settings", {
       method: "PUT",
       body: {
         host: state.host,
@@ -89,7 +99,7 @@ async function submit() {
     });
 
     state.password = "";
-    saved.value = true;
+    showResult(result);
     emit("saved");
   }
   catch (error) {
@@ -102,18 +112,15 @@ async function submit() {
 </script>
 
 <template>
-  <div class="space-y-6">
-    <UAlert
-      v-if="saved"
-      color="success"
-      variant="subtle"
-      :title="t('admin.mail.saveSuccess')"
-    />
-
+  <div
+    v-auto-animate
+    class="space-y-6"
+  >
     <UAlert
       v-if="errorMessage"
       color="error"
       variant="subtle"
+      icon="i-lucide-circle-alert"
       :title="errorMessage"
     />
 
@@ -131,7 +138,6 @@ async function submit() {
           <UInput
             v-model="state.host"
             icon="i-lucide-server"
-            leading
             type="text"
             class="w-full"
             placeholder="smtp.example.com"
@@ -144,9 +150,10 @@ async function submit() {
           name="port"
           required
         >
-          <USelect
+          <USelectMenu
             v-model="state.port"
             :items="portOptions"
+            value-key="value"
             class="w-full"
           />
         </UFormField>
@@ -159,8 +166,8 @@ async function submit() {
       >
         <UInput
           v-model="state.username"
+          :placeholder="t('placeholders.mailUsername')"
           icon="i-lucide-user"
-          leading
           type="text"
           autocomplete="off"
           class="w-full"
@@ -174,14 +181,10 @@ async function submit() {
         :help="t('admin.mail.passwordHint')"
         required
       >
-        <UInput
+        <FormPasswordInput
           v-model="state.password"
-          icon="i-lucide-lock"
-          leading
-          type="password"
+          :placeholder="t('placeholders.mailPassword')"
           autocomplete="new-password"
-          class="w-full"
-          required
         />
       </UFormField>
 
@@ -193,6 +196,7 @@ async function submit() {
         >
           <UInput
             v-model="state.fromName"
+            :placeholder="t('placeholders.senderName')"
             type="text"
             class="w-full"
             required
@@ -206,8 +210,8 @@ async function submit() {
         >
           <UInput
             v-model="state.fromEmail"
+            :placeholder="t('placeholders.senderEmail')"
             icon="i-lucide-mail"
-            leading
             type="email"
             class="w-full"
             required
@@ -218,22 +222,23 @@ async function submit() {
       <UFormField
         :label="t('admin.mail.replyTo')"
         name="replyTo"
-        :hint="t('common.optional')"
       >
         <UInput
           v-model="state.replyTo"
+          :placeholder="t('placeholders.replyTo')"
           icon="i-lucide-reply"
-          leading
           type="email"
           class="w-full"
         />
       </UFormField>
 
-      <UButton
-        type="submit"
-        :label="pending ? t('common.saving') : t('admin.mail.save')"
-        :loading="pending"
-      />
+      <div class="flex justify-end border-t border-default pt-5">
+        <UButton
+          type="submit"
+          :label="t('admin.mail.save')"
+          :loading="pending"
+        />
+      </div>
     </UForm>
   </div>
 </template>

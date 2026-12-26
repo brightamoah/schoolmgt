@@ -18,6 +18,11 @@ if (existsSync(".env")) {
   }
 }
 
+const optionalEmail = z.union([
+  z.literal(""),
+  z.string().email("must be a valid email"),
+]).optional();
+
 const parsed = z
   .object({
     NITRO_INTERNAL_SERVICE_TOKEN: z
@@ -38,6 +43,10 @@ const parsed = z
     NITRO_DEFAULT_MAIL_FROM_EMAIL: z
       .string()
       .email("NITRO_DEFAULT_MAIL_FROM_EMAIL must be a valid email"),
+    NITRO_DEFAULT_MAIL_FROM_ACCOUNT: optionalEmail,
+    NITRO_DEFAULT_MAIL_FROM_INVITATION: optionalEmail,
+    NITRO_DEFAULT_MAIL_FROM_ADMISSIONS: optionalEmail,
+    NITRO_DEFAULT_MAIL_REPLY_TO: optionalEmail,
   })
   .safeParse(process.env);
 

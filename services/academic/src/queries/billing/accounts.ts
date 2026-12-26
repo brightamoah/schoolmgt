@@ -1,0 +1,487 @@
+import type { InvoiceFilter, InvoiceListWithTenantQuery, PaymentListWithTenantQuery } from "@athena/contracts";
+import type { DbClient } from "@athena/database";
+import type { Allocation } from "../../utils/billingRules";
+import {
+  billingCounters,
+  enrolments,
+  invoiceLines,
+  invoices,
+  learners,
+  paymentAllocations,
+  payments,
+} from "@athena/database";
+import { and, count, countDistinct, eq, exists, gt, gte, ilike, inArray, lt, lte, or, sql, sum } from "drizzle-orm";
+
+const learnerSummary = {
+  columns: {
+    id: true,
+    firstName: true,
+    middleName: true,
+    lastName: true,
+    admissionNumber: true,
+  },
+  with: {
+    enrolments: {
+      where: { status: "active" },
+      columns: { id: true },
+      with: {
+        classGroup: {
+          columns: { name: true },
+        },
+      },
+      orderBy: { enrolledOn: "desc" },
+      limit: 1,
+    },
+  },
+} as const;
+
+const paymentWith = {
+  learner: learnerSummary,
+  allocations: {
+    columns: { amountMinor: true },
+    with: {
+      invoice: {
+        columns: { invoiceNumber: true, title: true },
+      },
+    },
+  },
+} as const;
+
+/**
+ * Locks learners' accounts for the rest of the transaction, in id order so two bulk jobs cannot
+ * deadlock. Every change to invoices, payments or allocations takes this lock first.
+ */
+export async function lockAccounts(db: DbClient, tenantId: string, learnerIds: string[]) {
+  if (learnerIds.length === 0) return [];
+  return db
+    .select({ id: learners.id, institutionId: learners.institutionId })
+    .from(learners)
+    .where(and(eq(learners.tenantId, tenantId), inArray(learners.id, learnerIds)))
+    .orderBy(learners.id)
+    .for("update");
+}
+
+/** Reserves `amount` consecutive numbers and returns the first. */
+export async function reserveNumbers(
+  db: DbClient,
+  input: { tenantId: string; institutionId: string; kind: "invoice" | "receipt"; year: number },
+  amount: number,
+) {
+  const [row] = await db
+    .insert(billingCounters)
+    .values({ ...input, lastValue: amount })
+    .onConflictDoUpdate({
+      target: [
+        billingCounters.tenantId,
+        billingCounters.institutionId,
+        billingCounters.kind,
+        billingCounters.year,
+      ],
+      set: { lastValue: sql`${billingCounters.lastValue} + ${amount}` },
+    })
+    .returning({ lastValue: billingCounters.lastValue });
+  return row!.lastValue - amount + 1;
+}
+
+/** Learners (of `learnerIds`) already billed from the fees. */
+export async function listBilledLearnerIds(db: DbClient, tenantId: string, feeStructureId: string) {
+  const rows = await db.query.invoices.findMany({
+    where: { tenantId, feeStructureId, status: "issued" },
+    columns: { learnerId: true },
+  });
+  return new Set(rows.map(row => row.learnerId));
+}
+
+type NewLine = typeof invoiceLines.$inferInsert;
+export type NewInvoice = { values: typeof invoices.$inferInsert; lines: Omit<NewLine, "invoiceId">[] };
+
+/**
+ * Inserts invoices with their lines and returns the ids in the same order. Works in batches, well
+ * below PostgreSQL's limit of 65,535 parameters per statement.
+ */
+export async function insertInvoices(db: DbClient, items: NewInvoice[]): Promise<string[]> {
+  const size = 1000;
+  const ids = new Map<string, string>();
+  for (let start = 0; start < items.length; start += size) {
+    const rows = await db
+      .insert(invoices)
+      .values(items.slice(start, start + size).map(item => item.values))
+      .returning({ id: invoices.id, number: invoices.invoiceNumber });
+    for (const row of rows) ids.set(row.number, row.id);
+  }
+  const lines = items.flatMap(item =>
+    item.lines.map(line => ({
+      ...line,
+      invoiceId: ids.get(item.values.invoiceNumber)!,
+    })));
+  for (let start = 0; start < lines.length; start += size) {
+    await db.insert(invoiceLines).values(lines.slice(start, start + size));
+  }
+  return items.map(item => ids.get(item.values.invoiceNumber)!);
+}
+
+export async function insertDiscount(db: DbClient, line: NewLine) {
+  await db.insert(invoiceLines).values(line);
+}
+
+export async function findInvoice(db: DbClient, tenantId: string, id: string) {
+  const row = await db.query.invoices.findFirst({
+    where: { tenantId, id },
+    with: {
+      learner: learnerSummary,
+      lines: {
+        orderBy: { id: "asc" },
+      },
+    },
+  });
+  return row ?? null;
+}
+
+export type InvoiceRow = NonNullable<Awaited<ReturnType<typeof findInvoice>>>;
+
+export async function listLearnerInvoices(db: DbClient, tenantId: string, learnerId: string) {
+  return db.query.invoices.findMany({
+    where: { tenantId, learnerId },
+    with: {
+      learner: learnerSummary,
+      lines: {
+        orderBy: { id: "asc" },
+      },
+    },
+    orderBy: { dueOn: "desc", id: "desc" },
+    limit: 500,
+  });
+}
+
+/** Paid and total move together so the row never breaks its own checks. */
+export async function setInvoiceAmounts(db: DbClient, tenantId: string, id: string, totalMinor: number, paidMinor: number) {
+  await db
+    .update(invoices)
+    .set({ totalMinor, paidMinor })
+    .where(and(eq(invoices.tenantId, tenantId), eq(invoices.id, id)));
+}
+
+export async function markInvoiceCancelled(db: DbClient, tenantId: string, id: string, userId: string, reason: string) {
+  await db
+    .update(invoices)
+    .set({
+      status: "cancelled",
+      paidMinor: 0,
+      cancelledAt: new Date(),
+      cancelledBy: userId,
+      cancelReason: reason,
+    })
+    .where(and(eq(invoices.tenantId, tenantId), eq(invoices.id, id), eq(invoices.status, "issued")));
+}
+
+/** What `planAllocations` needs for one learner and currency. */
+export async function loadLedger(db: DbClient, tenantId: string, learnerId: string, currency: string) {
+  const open = await db.query.invoices.findMany({
+    where: {
+      tenantId,
+      learnerId,
+      currency,
+      status: "issued",
+    },
+    columns: {
+      id: true,
+      totalMinor: true,
+      paidMinor: true,
+      dueOn: true,
+    },
+  });
+  const received = await db.query.payments.findMany({
+    where: { tenantId, learnerId, currency },
+    columns: {
+      id: true,
+      amountMinor: true,
+      receivedOn: true,
+      status: true,
+    },
+    with: {
+      allocations: {
+        columns: { paymentId: true, invoiceId: true, amountMinor: true },
+      },
+    },
+  });
+  return { invoices: open, payments: received };
+}
+
+export async function replaceAllocations(db: DbClient, tenantId: string, paymentIds: string[], plan: Allocation[]) {
+  if (paymentIds.length > 0) {
+    await db
+      .delete(paymentAllocations)
+      .where(and(eq(paymentAllocations.tenantId, tenantId), inArray(paymentAllocations.paymentId, paymentIds)));
+  }
+  if (plan.length > 0) await db.insert(paymentAllocations).values(plan.map(item => ({ ...item, tenantId })));
+}
+
+/** Learners (of `learnerIds`) with money received that no invoice uses yet. */
+export async function listLearnersWithCredit(db: DbClient, tenantId: string, learnerIds: string[]) {
+  if (learnerIds.length === 0) return [];
+  const used = db
+    .select({ total: sql<number>`coalesce(sum(${paymentAllocations.amountMinor}), 0)` })
+    .from(paymentAllocations)
+    .where(eq(paymentAllocations.paymentId, payments.id));
+  const rows = await db
+    .selectDistinct({ learnerId: payments.learnerId })
+    .from(payments)
+    .where(and(
+      eq(payments.tenantId, tenantId),
+      inArray(payments.learnerId, learnerIds),
+      eq(payments.status, "recorded"),
+      gt(payments.amountMinor, sql`(${used})`),
+    ));
+  return rows.map(row => row.learnerId);
+}
+
+export async function insertPayment(db: DbClient, values: typeof payments.$inferInsert) {
+  const [row] = await db
+    .insert(payments)
+    .values(values)
+    .onConflictDoNothing({
+      target: [payments.tenantId, payments.requestId],
+    })
+    .returning({ id: payments.id });
+  return row ?? null;
+}
+
+export async function findPaymentByRequest(db: DbClient, tenantId: string, requestId: string) {
+  const row = await db.query.payments.findFirst({
+    where: { tenantId, requestId },
+    with: paymentWith,
+  });
+  return row ?? null;
+}
+
+export async function findPayment(db: DbClient, tenantId: string, id: string) {
+  const row = await db.query.payments.findFirst({
+    where: { tenantId, id },
+    with: paymentWith,
+  });
+  return row ?? null;
+}
+
+export type PaymentRow = NonNullable<Awaited<ReturnType<typeof findPayment>>>;
+
+/** Returns false when someone else reversed it first. */
+export async function markPaymentReversed(db: DbClient, tenantId: string, id: string, userId: string, reason: string) {
+  const rows = await db
+    .update(payments)
+    .set({
+      status: "reversed",
+      reversedAt: new Date(),
+      reversedBy: userId,
+      reversalReason: reason,
+    })
+    .where(and(eq(payments.tenantId, tenantId), eq(payments.id, id), eq(payments.status, "recorded")))
+    .returning({ id: payments.id });
+  return rows.length > 0;
+}
+
+export async function listLearnerPayments(db: DbClient, tenantId: string, learnerId: string) {
+  return db.query.payments.findMany({
+    where: { tenantId, learnerId },
+    with: paymentWith,
+    orderBy: { receivedOn: "desc", id: "desc" },
+    limit: 500,
+  });
+}
+
+export async function findBilledLearner(db: DbClient, tenantId: string, learnerId: string) {
+  const row = await db.query.learners.findFirst({
+    where: { tenantId, id: learnerId },
+    columns: { ...learnerSummary.columns, institutionId: true },
+    with: learnerSummary.with,
+  });
+  return row ?? null;
+}
+
+function likePattern(search: string) {
+  return `%${search.replace(/[\\%_]/g, character => `\\${character}`)}%`;
+}
+
+function learnerMatches(search: string) {
+  const pattern = likePattern(search);
+  return or(
+    ilike(learners.admissionNumber, pattern),
+    ilike(sql`${learners.firstName} || ' ' || ${learners.lastName}`, pattern),
+    ilike(sql`${learners.lastName} || ' ' || ${learners.firstName}`, pattern),
+  );
+}
+
+function stateCondition(state: InvoiceFilter, today: string) {
+  switch (state) {
+    case "open":
+      return and(eq(invoices.status, "issued"), gt(invoices.balanceMinor, 0));
+    case "overdue":
+      return and(eq(invoices.status, "issued"), gt(invoices.balanceMinor, 0), lt(invoices.dueOn, today));
+    case "paid":
+      return and(eq(invoices.status, "issued"), eq(invoices.balanceMinor, 0));
+    case "cancelled":
+      return eq(invoices.status, "cancelled");
+    default:
+      return undefined;
+  }
+}
+
+/**
+ * One page of invoices. The page's ids come from the query builder, because the same condition
+ * also has to produce the total; the rows are then read with the relational API.
+ */
+export async function pageInvoices(
+  db: DbClient,
+  query: InvoiceListWithTenantQuery & {
+    invoice_id?: string | undefined;
+    learner_id?: string | undefined;
+    skip_cancelled?: boolean;
+  },
+) {
+  const where = and(
+    eq(invoices.tenantId, query.tenant_id),
+    eq(invoices.institutionId, query.institution_id),
+    stateCondition(query.state, query.today),
+    query.skip_cancelled
+      ? eq(invoices.status, "issued")
+      : undefined,
+    query.invoice_id
+      ? eq(invoices.id, query.invoice_id)
+      : undefined,
+    query.learner_id
+      ? eq(invoices.learnerId, query.learner_id)
+      : undefined,
+    query.search
+      ? or(learnerMatches(query.search), ilike(invoices.invoiceNumber, likePattern(query.search)))
+      : undefined,
+    query.class_group_id
+      ? exists(
+          db.select({ one: sql`1` }).from(enrolments).where(and(
+            eq(enrolments.learnerId, invoices.learnerId),
+            eq(enrolments.classGroupId, query.class_group_id),
+            eq(enrolments.status, "active"),
+          )),
+        )
+      : undefined,
+  );
+  const [total] = await db
+    .select({
+      count: count(),
+    })
+    .from(invoices)
+    .innerJoin(learners, eq(learners.id, invoices.learnerId))
+    .where(where);
+  const ids = await db
+    .select({ id: invoices.id })
+    .from(invoices)
+    .innerJoin(learners, eq(learners.id, invoices.learnerId))
+    .where(where)
+    .orderBy(sql`${invoices.id} desc`)
+    .limit(query.page_size)
+    .offset((query.page - 1) * query.page_size);
+  const rows = ids.length === 0
+    ? []
+    : await db.query.invoices.findMany({
+        where: {
+          tenantId: query.tenant_id,
+          id: {
+            in: ids.map(row => row.id),
+          },
+        },
+        with: {
+          learner: learnerSummary,
+          lines: {
+            orderBy: { id: "asc" },
+          },
+        },
+        orderBy: { id: "desc" },
+      });
+  return { rows, total: total?.count ?? 0 };
+}
+
+export async function pagePayments(db: DbClient, query: PaymentListWithTenantQuery) {
+  const pattern = query.search
+    ? likePattern(query.search)
+    : null;
+  const where = and(
+    eq(payments.tenantId, query.tenant_id),
+    eq(payments.institutionId, query.institution_id),
+    query.method
+      ? eq(payments.method, query.method)
+      : undefined,
+    query.from
+      ? gte(payments.receivedOn, query.from)
+      : undefined,
+    query.to
+      ? lte(payments.receivedOn, query.to)
+      : undefined,
+    query.search && pattern
+      ? or(learnerMatches(query.search), ilike(payments.receiptNumber, pattern), ilike(payments.reference, pattern))
+      : undefined,
+  );
+  const [total] = await db
+    .select({
+      count: count(),
+    })
+    .from(payments)
+    .innerJoin(learners, eq(learners.id, payments.learnerId))
+    .where(where);
+  const ids = await db
+    .select({ id: payments.id })
+    .from(payments)
+    .innerJoin(learners, eq(learners.id, payments.learnerId))
+    .where(where)
+    .orderBy(sql`${payments.receivedOn} desc, ${payments.id} desc`)
+    .limit(query.page_size)
+    .offset((query.page - 1) * query.page_size);
+  const rows = ids.length === 0
+    ? []
+    : await db.query.payments.findMany({
+        where: {
+          tenantId: query.tenant_id,
+          id: {
+            in: ids.map(row => row.id),
+          },
+        },
+        with: paymentWith,
+        orderBy: { receivedOn: "desc", id: "desc" },
+      });
+  return { rows, total: total?.count ?? 0 };
+}
+
+export async function summariseInvoices(db: DbClient, tenantId: string, institutionId: string, currency: string, today: string) {
+  const overdue = sql`${invoices.dueOn} < ${today}`;
+  const [row] = await db
+    .select({
+      billed: sum(invoices.totalMinor),
+      owed: sum(invoices.balanceMinor),
+      overdue: sql<string | null>`sum(${invoices.balanceMinor}) filter (where ${overdue})`,
+      learnersOwing: countDistinct(sql`case when ${invoices.balanceMinor} > 0 then ${invoices.learnerId} end`),
+    })
+    .from(invoices)
+    .where(and(
+      eq(invoices.tenantId, tenantId),
+      eq(invoices.institutionId, institutionId),
+      eq(invoices.currency, currency),
+      eq(invoices.status, "issued"),
+    ));
+  return row;
+}
+
+/** Money received per month and method. */
+export async function summarisePayments(db: DbClient, tenantId: string, institutionId: string, currency: string) {
+  const month = sql<string>`to_char(${payments.receivedOn}, 'YYYY-MM')`;
+  return db
+    .select({
+      month,
+      method: payments.method,
+      amount: sum(payments.amountMinor),
+    })
+    .from(payments)
+    .where(and(
+      eq(payments.tenantId, tenantId),
+      eq(payments.institutionId, institutionId),
+      eq(payments.currency, currency),
+      eq(payments.status, "recorded"),
+    ))
+    .groupBy(sql`1`, payments.method);
+}

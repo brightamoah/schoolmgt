@@ -1,0 +1,486 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "5f4efac4-07c0-4489-9a7d-99a3cd12b1f7",
+  "prevIds": [
+    "3ec9e663-59d8-426e-9791-3028c024b0fb"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "invoice_layout"
+      ],
+      "writes": [
+        "s|enum|billing.invoice_layout",
+        "n|enum|billing.invoice_layout",
+        "e|enum|billing.invoice_layout",
+        "n|type|billing.invoice_layout"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "paper_size"
+      ],
+      "writes": [
+        "s|enum|billing.paper_size",
+        "n|enum|billing.paper_size",
+        "e|enum|billing.paper_size",
+        "n|type|billing.paper_size"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoice_designs"
+      ],
+      "writes": [
+        "s|tbl|billing.invoice_designs",
+        "n|tbl|billing.invoice_designs",
+        "e|tbl|billing.invoice_designs",
+        "n|rel|billing.invoice_designs",
+        "n|type|billing.invoice_designs",
+        "n|rel|billing.invoice_designs_pkey"
+      ],
+      "reads": [
+        "n|sch|billing",
+        "n|enum|billing.invoice_layout",
+        "n|enum|billing.paper_size"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "student",
+        "learners",
+        "photo_ref"
+      ],
+      "writes": [
+        "s|col|student.learners.photo_ref",
+        "n|col|student.learners.photo_ref",
+        "e|col|student.learners.photo_ref"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "invoice_designs",
+        "billing_invoice_designs_institution_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_invoice_designs_institution_unique",
+        "n|idx|billing.billing_invoice_designs_institution_unique",
+        "e|idx|billing.billing_invoice_designs_institution_unique",
+        "n|rel|billing.billing_invoice_designs_institution_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_designs",
+        "n|sch|billing",
+        "n|col|billing.invoice_designs.tenant_id",
+        "n|col|billing.invoice_designs.institution_id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoice_designs"
+      ],
+      "writes": [
+        "s|pol|billing.invoice_designs.tenant_isolation",
+        "n|pol|billing.invoice_designs.tenant_isolation",
+        "e|pol|billing.invoice_designs.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_designs",
+        "n|sch|billing",
+        "e|rls|billing.invoice_designs"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "invoice_designs",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "invoice_layout",
+        "values": [
+          "classic",
+          "banner",
+          "centered"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "paper_size",
+        "values": [
+          "a4",
+          "a5",
+          "letter"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "layout",
+        "type": "invoice_layout",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'classic'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "paper_size",
+        "type": "paper_size",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'a4'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "accent_color",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "show_logo",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "show_contact",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "show_balance",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "heading",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "payment_instructions",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "footer_note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "signature_label",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "photo_ref",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "billing_invoice_designs_institution_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "invoice_designs_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "billing_invoice_designs_accent_check",
+        "value": "\"accent_color\" is null or \"accent_color\" ~ '^#[0-9a-f]{6}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"invoice_designs\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"invoice_designs\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

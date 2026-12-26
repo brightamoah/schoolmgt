@@ -46,6 +46,6 @@ catalog with SLOs, outbox/inbox, distributed tracing, phased rollout.
 
 ## References
 
-- [System architecture](../01-architecture/system-architecture.md)
-- [Service catalog](../01-architecture/service-catalog.md)
+- [System architecture](../architecture/system/system-architecture.md)
+- [Service catalog](../architecture/system/service-catalog.md)
 - [ADR-0009](0009-phased-service-delivery.md)

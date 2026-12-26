@@ -1,8 +1,14 @@
 import { changePasswordRequestSchema } from "@athena/contracts";
+import { defineHandler, readValidatedBody } from "nuxt/server";
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const session = await requireAuthenticatedSession(event);
-  const input = await readValidatedBody(event, changePasswordRequestSchema.parse);
+
+  const input = await readValidatedBody(
+    event,
+    changePasswordRequestSchema.parse,
+  );
+
   await enforceRateLimit(event, "change-password", session.user.id);
 
   const result = await callService(

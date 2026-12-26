@@ -1,6 +1,7 @@
 import { resetPasswordRequestSchema } from "@athena/contracts";
+import { defineHandler, readValidatedBody } from "nuxt/server";
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const tenant = await resolveTenant(event);
   const input = await readValidatedBody(event, resetPasswordRequestSchema.parse);
   await enforceRateLimit(event, "reset-password");

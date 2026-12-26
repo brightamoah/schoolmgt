@@ -1,5 +1,6 @@
-import type { DbClient } from "@athena/database";
+import type { DbClient, MailSenderOverrides } from "@athena/database";
 import { mailSettings } from "@athena/database";
+import { eq } from "drizzle-orm";
 
 type UpsertMailSettingsInput = {
   id: string;
@@ -46,5 +47,15 @@ export async function upsertMailSettings(db: DbClient, input: UpsertMailSettings
     })
     .returning();
 
+  return saved ?? null;
+}
+
+/** Null when the school has no mail server of its own. */
+export async function updateMailSenders(db: DbClient, tenantId: string, senders: MailSenderOverrides) {
+  const [saved] = await db
+    .update(mailSettings)
+    .set({ senders })
+    .where(eq(mailSettings.tenantId, tenantId))
+    .returning();
   return saved ?? null;
 }

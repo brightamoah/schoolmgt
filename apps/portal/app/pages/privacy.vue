@@ -2,7 +2,7 @@
 definePageMeta({
   pageTitle: "privacy.title",
   pageDescription: "privacy.description",
-  pageWidth: "lg",
+  pageWidth: "xl",
 });
 
 const SECTIONS = [

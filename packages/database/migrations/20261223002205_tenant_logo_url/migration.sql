@@ -1,0 +1,1 @@
+ALTER TABLE "tenant"."tenants" ADD COLUMN "logo_url" text;

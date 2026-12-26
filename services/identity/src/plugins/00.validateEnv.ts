@@ -1,6 +1,7 @@
-import { defineNitroPlugin, useRuntimeConfig } from "nitropack/runtime";
+import { definePlugin } from "nitro";
+import { useRuntimeConfig } from "nitro/runtime-config";
 
-export default defineNitroPlugin(() => {
+export default definePlugin(() => {
   const config = useRuntimeConfig();
   const internalServiceToken = config["internalServiceToken"];
 

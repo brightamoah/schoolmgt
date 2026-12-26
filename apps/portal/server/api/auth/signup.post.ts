@@ -1,6 +1,7 @@
 import { signupRequestSchema, signupResponseSchema } from "@athena/contracts";
+import { defineHandler, readValidatedBody } from "nuxt/server";
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const tenant = await resolveTenant(event);
   const input = await readValidatedBody(event, signupRequestSchema.parse);
   await enforceRateLimit(event, "signup", input.email);

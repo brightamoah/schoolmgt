@@ -41,6 +41,6 @@ Miniflare + `vitest-pool-workers`, documented exit paths, limit monitoring.
 
 ## References
 
-- [System architecture](../01-architecture/system-architecture.md)
-- [Cloudflare review](../01-architecture/cloudflare-platform-review.md)
+- [System architecture](../architecture/system/system-architecture.md)
+- [Cloudflare review](../architecture/system/cloudflare-platform-review.md)
 - [ADR-0003](0003-postgres-hyperdrive-and-rls.md)

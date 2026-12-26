@@ -22,5 +22,51 @@
       "binding": "NOTIFICATION",
       "service": "athena-notification-dev"
     }
-  ]
+  ],
+  // Hosted environments: deploy with --env staging or --env production. Bindings and vars are not
+  // inherited, so they are repeated. See docs/guides/hosting-services.md, section 6.5.
+  "env": {
+    "staging": {
+      "name": "athena-identity-staging",
+      "vars": {
+        "SERVICE_NAME": "identity",
+        "ENVIRONMENT": "staging",
+        // New schools get "<short name><suffix>". The portal's route and a DNS record must cover it.
+        "NITRO_SCHOOL_HOST_SUFFIX": "-athena-staging.kayanest.app"
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "dfd7f109da8a45efab1203b43c653143"
+        }
+      ],
+      "services": [
+        {
+          "binding": "NOTIFICATION",
+          "service": "athena-notification-staging"
+        }
+      ]
+    },
+    "production": {
+      "name": "athena-identity-production",
+      "vars": {
+        "SERVICE_NAME": "identity",
+        "ENVIRONMENT": "production",
+        // New schools get "<short name><suffix>". The portal's route and a DNS record must cover it.
+        "NITRO_SCHOOL_HOST_SUFFIX": "-athena-prod.kayanest.app"
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "REPLACE_WITH_PRODUCTION_HYPERDRIVE_ID"
+        }
+      ],
+      "services": [
+        {
+          "binding": "NOTIFICATION",
+          "service": "athena-notification-production"
+        }
+      ]
+    }
+  }
 }

@@ -1,0 +1,537 @@
+<script lang="ts" setup>
+import type {
+  AcademicYear,
+  AcademicYearListResponse,
+  ClassGroup,
+  ClassReport,
+  ClassReportLearner,
+  Institution,
+} from "@athena/contracts";
+import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
+import { addDays, localDate } from "@athena/contracts";
+import { UButton } from "#components";
+
+const { institution } = defineProps<{
+  institution: Institution;
+}>();
+
+type RangePreset = "term" | "year" | "last30" | "custom";
+
+const { t, locale } = useI18n();
+const terms = useAcademicTerms();
+const { can } = usePermissions();
+const { user } = useUserSession();
+
+const today = localDate(institution.timezone);
+const seesAll = computed<boolean>(() => can("attendance.manage") || can("attendance.view"));
+
+const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
+  method: "GET",
+  key: () => `academic-years-${institution.id}`,
+  query: { institution_id: institution.id },
+  lazy: true,
+  getCachedData: getCachedFetchData,
+});
+const { data: classData, status: classStatus } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
+  method: "GET",
+  key: () => `academic-classes-${institution.id}-all`,
+  query: { institution_id: institution.id },
+  lazy: true,
+  getCachedData: getCachedFetchData,
+});
+
+const years = computed<AcademicYear[]>(() => yearData.value?.data ?? []);
+const currentYear = computed<AcademicYear | undefined>(() =>
+  years.value.find(year => year.status === "active") ?? years.value[0]);
+const currentTerm = computed(() =>
+  currentYear.value?.periods.find(period => period.starts_on <= today && period.ends_on >= today));
+
+/** Teachers report on the classes they teach; leads and pastoral staff on every class. */
+const classes = computed<ClassGroup[]>(() =>
+  (classData.value?.data ?? []).filter(item =>
+    item.academic_year_id === currentYear.value?.id
+    && item.status === "active"
+    && (seesAll.value || item.teachers.some(teacher => teacher.user_id === user.value?.id))));
+
+const classItems = computed<SelectMenuItem[]>(() =>
+  classes.value.map(item => ({ label: item.name, value: item.id })));
+
+const classId = ref<string | undefined>(undefined);
+watch(classes, (list) => {
+  if (!classId.value || !list.some(item => item.id === classId.value)) classId.value = list[0]?.id;
+}, { immediate: true });
+
+const preset = ref<RangePreset>("term");
+const customFrom = ref<string>(addDays(today, -30));
+const customTo = ref<string>(today);
+
+const presetItems = computed<SelectMenuItem[]>(() => [
+  ...(currentTerm.value
+    ? [
+        { label: currentTerm.value.name, value: "term" },
+      ]
+    : []),
+  ...(currentYear.value
+    ? [
+        { label: currentYear.value.name, value: "year" },
+      ]
+    : []),
+  {
+    label: t("attendance.reports.last30"),
+    value: "last30",
+  },
+  {
+    label: t("attendance.reports.custom"),
+    value: "custom",
+  },
+]);
+
+watch(presetItems, (items) => {
+  if (!items.some(item => (item as { value: string }).value === preset.value)) {
+    preset.value = (items[0] as { value: RangePreset } | undefined)?.value ?? "last30";
+  }
+}, { immediate: true });
+
+function clamp(value: string): string {
+  return value > today
+    ? today
+    : value;
+}
+
+const range = computed<{ from: string; to: string }>(() => {
+  if (preset.value === "term" && currentTerm.value) {
+    return {
+      from: currentTerm.value.starts_on,
+      to: clamp(currentTerm.value.ends_on),
+    };
+  }
+  if (preset.value === "year" && currentYear.value) {
+    return {
+      from: currentYear.value.starts_on,
+      to: clamp(currentYear.value.ends_on),
+    };
+  }
+  if (preset.value === "custom") {
+    return customFrom.value <= customTo.value
+      ? { from: customFrom.value, to: customTo.value }
+      : { from: customTo.value, to: customFrom.value };
+  }
+  return {
+    from: addDays(today, -30),
+    to: today,
+  };
+});
+
+const { data, status, error, refresh } = useFetch<{ data: ClassReport }>("/api/attendance/reports/class", {
+  method: "GET",
+  key: () => `attendance-report-${classId.value}-${range.value.from}-${range.value.to}`,
+  query: {
+    institution_id: institution.id,
+    class_group_id: classId,
+    from: computed(() => range.value.from),
+    to: computed(() => range.value.to),
+  },
+  lazy: true,
+  immediate: false,
+  watch: false,
+  getCachedData: getCachedFetchData,
+});
+
+watch([classId, range], () => {
+  if (classId.value) void refresh();
+}, { immediate: true });
+
+const report = computed<ClassReport | null>(() => data.value?.data ?? null);
+const loading = computed<boolean>(() =>
+  classStatus.value === "pending" || (status.value === "pending" && !report.value));
+const lowCount = computed<number>(() => report.value?.learners.filter(learner => learner.low).length ?? 0);
+
+const mixChartData = computed(() => {
+  const current = report.value;
+  if (!current) return [];
+  return [
+    {
+      status: t("attendance.statuses.present"),
+      count: current.totals.counts.present + current.totals.counts.remote,
+    },
+    {
+      status: t("attendance.statuses.late"),
+      count: current.totals.counts.late,
+    },
+    {
+      status: t("attendance.reports.authorised"),
+      count: current.totals.authorised,
+    },
+    {
+      status: t("attendance.reports.unauthorised"),
+      count: current.totals.unauthorised,
+    },
+  ].filter(item => item.count > 0);
+});
+
+const learnerRateData = computed(() => {
+  const current = report.value;
+  if (!current) return [];
+  return [...current.learners]
+    .filter(learner => learner.totals.rate !== null)
+    .sort((a, b) => (a.totals.rate ?? 0) - (b.totals.rate ?? 0))
+    .slice(0, 12)
+    .map(learner => ({
+      learner: learnerDisplayName(learner).split(/\s+/)[0] || learner.admission_number,
+      rate: Math.round((learner.totals.rate ?? 0) * 10) / 10,
+    }));
+});
+
+function formatPercent(value: number): string {
+  return `${Math.round(value)}%`;
+}
+
+const columns = computed<TableColumn<ClassReportLearner>[]>(() => [
+  {
+    id: "learner",
+    accessorFn: learnerDisplayName,
+    header: createSortableHeader(t("attendance.reports.learner"), UButton, { size: "sm" }),
+  },
+  {
+    id: "present",
+    accessorFn: row => row.totals.counts.present + row.totals.counts.remote,
+    header: createSortableHeader(t("attendance.statuses.present"), UButton, { size: "sm" }),
+  },
+  {
+    id: "late",
+    accessorFn: row => row.totals.counts.late,
+    header: createSortableHeader(t("attendance.statuses.late"), UButton, { size: "sm" }),
+  },
+  {
+    id: "absent",
+    accessorFn: row => row.totals.unauthorised,
+    header: createSortableHeader(t("attendance.reports.unauthorised"), UButton, { size: "sm" }),
+  },
+  {
+    id: "authorised",
+    accessorFn: row => row.totals.authorised,
+    header: createSortableHeader(t("attendance.reports.authorised"), UButton, { size: "sm" }),
+  },
+  {
+    id: "rate",
+    accessorFn: row => row.totals.rate ?? -1,
+    header: createSortableHeader(t("attendance.reports.rate"), UButton, { size: "sm" }),
+  },
+]);
+
+function formatRate(rate: number | null): string {
+  return rate === null
+    ? "—"
+    : `${new Intl.NumberFormat(locale.value, { maximumFractionDigits: 1 }).format(rate)}%`;
+}
+
+/** Spreadsheet-safe CSV: quotes every cell and neutralises formula prefixes. */
+function csvCell(value: string | number): string {
+  const text = String(value);
+  const safe = /^[=+\-@]/.test(text)
+    ? `'${text}`
+    : text;
+  return `"${safe.replaceAll("\"", "\"\"")}"`;
+}
+
+function exportCsv() {
+  if (!report.value) return;
+  const header = [
+    t("learners.columns.admissionNumber"),
+    t("attendance.reports.learner"),
+    t("attendance.statuses.present"),
+    t("attendance.statuses.late"),
+    t("attendance.statuses.remote"),
+    t("attendance.reports.unauthorised"),
+    t("attendance.reports.authorised"),
+    t("attendance.reports.counted"),
+    t("attendance.reports.rate"),
+  ];
+  const rows = report.value.learners.map(learner => [
+    learner.admission_number,
+    learnerDisplayName(learner),
+    learner.totals.counts.present,
+    learner.totals.counts.late,
+    learner.totals.counts.remote,
+    learner.totals.unauthorised,
+    learner.totals.authorised,
+    learner.totals.counted,
+    learner.totals.rate ?? "",
+  ]);
+  const csv = [header, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
+  const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${report.value.class_name}-${report.value.from}-${report.value.to}.csv`.replaceAll(/[^\w.-]+/g, "-");
+  link.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+
+<template>
+  <div class="space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div class="flex flex-wrap items-end gap-3">
+        <UFormField :label="terms.class">
+          <USelectMenu
+            v-model="classId"
+            :items="classItems"
+            value-key="value"
+            :placeholder="t('attendance.reports.chooseClass', { class: terms.class.toLowerCase() })"
+            class="w-56"
+          />
+        </UFormField>
+
+        <UFormField :label="t('attendance.reports.period')">
+          <USelectMenu
+            v-model="preset"
+            :items="presetItems"
+            value-key="value"
+            class="w-48"
+          />
+        </UFormField>
+
+        <template v-if="preset === 'custom'">
+          <UFormField :label="t('attendance.reports.from')">
+            <div class="w-44">
+              <FormDatePicker
+                v-model="customFrom"
+                :max="today"
+              />
+            </div>
+          </UFormField>
+
+          <UFormField :label="t('attendance.reports.to')">
+            <div class="w-44">
+              <FormDatePicker
+                v-model="customTo"
+                :max="today"
+              />
+            </div>
+          </UFormField>
+        </template>
+      </div>
+
+      <UButton
+        v-if="report && report.learners.length > 0"
+        :label="t('attendance.reports.export')"
+        icon="i-lucide-download"
+        color="neutral"
+        variant="outline"
+        @click="exportCsv"
+      />
+    </div>
+
+    <div v-auto-animate>
+      <SettingsSkeleton
+        v-if="loading"
+        key="loading"
+        :rows="5"
+      />
+
+      <UEmpty
+        v-else-if="classes.length === 0"
+        key="no-classes"
+        variant="naked"
+        :title="seesAll
+          ? t('attendance.day.noClasses.title', { classes: terms.classes.toLowerCase() })
+          : t('attendance.day.notAssigned.title', { classes: terms.classes.toLowerCase() })"
+        class="surface py-16"
+      />
+
+      <AppLoadError
+        v-else-if="error"
+        key="error"
+        :title="t('attendance.loadError')"
+        :error="error"
+        @retry="refresh()"
+      />
+
+      <div
+        v-else-if="report"
+        key="report"
+        class="space-y-6"
+      >
+        <dl class="surface grid grid-cols-2 overflow-hidden rounded-xl lg:grid-cols-4 lg:divide-x lg:divide-default">
+          <div class="space-y-1 p-5">
+            <dt class="text-sm text-muted">
+              {{ t("attendance.reports.rate") }}
+            </dt>
+
+            <dd class="text-2xl font-semibold tracking-tight text-highlighted tabular-nums">
+              {{ formatRate(report.totals.rate) }}
+            </dd>
+          </div>
+
+          <div class="space-y-1 p-5">
+            <dt class="text-sm text-muted">
+              {{ t("attendance.reports.registers") }}
+            </dt>
+
+            <dd class="text-2xl font-semibold tracking-tight text-highlighted tabular-nums">
+              {{ report.registers }}
+            </dd>
+          </div>
+
+          <div class="space-y-1 p-5">
+            <dt class="text-sm text-muted">
+              {{ t("attendance.reports.absences") }}
+            </dt>
+
+            <dd class="text-2xl font-semibold tracking-tight text-highlighted tabular-nums">
+              {{ report.totals.unauthorised + report.totals.authorised }}
+            </dd>
+          </div>
+
+          <div class="space-y-1 p-5">
+            <dt class="flex items-center gap-2 text-sm text-muted">
+              <UIcon
+                name="i-lucide-triangle-alert"
+                class="size-4"
+                :class="[lowCount > 0 ? 'text-warning' : 'text-dimmed']"
+              />
+              {{ t("attendance.reports.low", { percent: report.low_attendance_percent }) }}
+            </dt>
+
+            <dd class="text-2xl font-semibold tracking-tight text-highlighted tabular-nums">
+              {{ lowCount }}
+            </dd>
+          </div>
+        </dl>
+
+        <UAlert
+          v-if="report.registers === 0"
+          color="neutral"
+          variant="subtle"
+          icon="i-lucide-info"
+          :title="t('attendance.reports.noRegisters')"
+        />
+
+        <div
+          v-else
+          class="grid gap-6 lg:grid-cols-12"
+        >
+          <section class="surface space-y-4 p-5 lg:col-span-5">
+            <header>
+              <h3 class="font-semibold tracking-tight text-highlighted">
+                {{ t("attendance.reports.charts.mixTitle") }}
+              </h3>
+            </header>
+
+            <UChart
+              v-if="mixChartData.length > 0"
+              type="donut"
+              :data="mixChartData"
+              index="status"
+              :categories="[{ key: 'count', label: t('attendance.reports.charts.marks') }]"
+              :colors="['primary', 'warning', 'info', 'error']"
+              :height="220"
+              :thickness="20"
+              :aria-label="t('attendance.reports.charts.mixTitle')"
+            >
+              <template #center>
+                <div class="text-center">
+                  <p class="text-2xl font-semibold tracking-tight tabular-nums text-highlighted">
+                    {{ formatRate(report.totals.rate) }}
+                  </p>
+
+                  <p class="text-xs text-muted">
+                    {{ t("attendance.reports.rate") }}
+                  </p>
+                </div>
+              </template>
+            </UChart>
+          </section>
+
+          <section class="surface space-y-4 p-5 lg:col-span-7">
+            <header class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-semibold tracking-tight text-highlighted">
+                {{ t("attendance.reports.charts.learnersTitle") }}
+              </h3>
+
+              <span class="text-xs text-dimmed">
+                {{ t("attendance.reports.charts.lowestFirst") }}
+              </span>
+            </header>
+
+            <UChart
+              v-if="learnerRateData.length > 0"
+              type="bar"
+              :data="learnerRateData"
+              index="learner"
+              :categories="[{ key: 'rate', label: t('attendance.reports.rate'), color: 'primary' }]"
+              :format="formatPercent"
+              :height="220"
+              :legend="false"
+              :aria-label="t('attendance.reports.charts.learnersTitle')"
+            />
+          </section>
+        </div>
+
+        <AppDataTable
+          :data="report.learners"
+          :columns="columns"
+        >
+          <template #learner-cell="{ row }">
+            <div>
+              <p class="font-medium text-highlighted">
+                {{ learnerDisplayName(row.original) }}
+              </p>
+
+              <p class="text-sm text-muted">
+                {{ row.original.admission_number }}
+              </p>
+            </div>
+          </template>
+
+          <template #present-cell="{ row }">
+            <span class="tabular-nums">{{ row.original.totals.counts.present + row.original.totals.counts.remote }}</span>
+          </template>
+
+          <template #late-cell="{ row }">
+            <span class="tabular-nums">{{ row.original.totals.counts.late }}</span>
+          </template>
+
+          <template #absent-cell="{ row }">
+            <span
+              class="tabular-nums"
+              :class="[row.original.totals.unauthorised > 0 ? 'font-medium text-error' : '']"
+            >
+              {{ row.original.totals.unauthorised }}
+            </span>
+          </template>
+
+          <template #authorised-cell="{ row }">
+            <span class="tabular-nums">{{ row.original.totals.authorised }}</span>
+          </template>
+
+          <template #rate-cell="{ row }">
+            <div class="flex min-w-36 items-center gap-3">
+              <UProgress
+                :model-value="row.original.totals.rate ?? 0"
+                :color="row.original.low ? 'warning' : 'success'"
+                size="sm"
+                class="w-20"
+              />
+
+              <span class="tabular-nums">{{ formatRate(row.original.totals.rate) }}</span>
+
+              <UBadge
+                v-if="row.original.low"
+                :label="t('attendance.reports.lowBadge')"
+                color="warning"
+                variant="subtle"
+                size="sm"
+              />
+            </div>
+          </template>
+        </AppDataTable>
+
+        <p class="text-sm text-muted">
+          {{ t("attendance.reports.footnote", { from: formatDay(report.from, locale), to: formatDay(report.to, locale) }) }}
+        </p>
+      </div>
+    </div>
+  </div>
+</template>

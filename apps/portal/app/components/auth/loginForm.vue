@@ -7,7 +7,8 @@ interface LoginState {
 const { t } = useI18n();
 const { fetch: refreshSession } = useUserSession();
 const localePath = useLocalePath();
-const { name: tenantName } = useTenant();
+const home = useHomePath();
+const { name: tenantName, host: tenantHost } = useTenant();
 
 const state = reactive<LoginState>({
   email: "",
@@ -16,13 +17,27 @@ const state = reactive<LoginState>({
 
 const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
+/** Set while a code is still needed to finish signing in. */
+const challenge = ref<string>("");
+
+async function finish() {
+  await refreshSession();
+  // Replaces the sign-in page, so the browser's back button does not return to it.
+  await navigateTo(home.value, { replace: true });
+}
+
+function startAgain(message = "") {
+  challenge.value = "";
+  state.password = "";
+  errorMessage.value = message;
+}
 
 async function submit() {
   pending.value = true;
   errorMessage.value = "";
 
   try {
-    await $fetch("/api/auth/login", {
+    const result = await $fetch<{ challenge?: string }>("/api/auth/login", {
       method: "POST",
       body: {
         email: state.email,
@@ -30,11 +45,20 @@ async function submit() {
       },
     });
 
-    await refreshSession();
-    await navigateTo(localePath("/admin/dashboard"));
+    if (result.challenge) {
+      challenge.value = result.challenge;
+      state.password = "";
+      return;
+    }
+    await finish();
   }
   catch (error) {
-    errorMessage.value = messageFromError(error, t("auth.login.error"));
+    // A server fault must not read as a wrong password.
+    const status = (error as { status?: number }).status ?? 0;
+    const fallback = status >= 400 && status < 500
+      ? "auth.login.error"
+      : "apiErrors.SERVICE_UNAVAILABLE";
+    errorMessage.value = messageFromError(error, t(fallback));
   }
   finally {
     pending.value = false;
@@ -43,29 +67,53 @@ async function submit() {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div
+    v-auto-animate
+    class="space-y-5"
+  >
     <div
-      v-if="tenantName"
-      class="flex items-center gap-2 rounded-lg border border-default bg-muted/20 px-3.5 py-2.5 text-xs text-muted"
+      v-if="tenantName || tenantHost"
+      class="flex items-center justify-between gap-3 border-b border-default pb-4 text-xs"
     >
-      <UIcon
-        name="i-lucide-building-2"
-        class="size-4 shrink-0 text-primary"
-      />
+      <span class="flex min-w-0 items-center gap-2 text-muted">
+        <UIcon
+          name="i-lucide-building-2"
+          class="size-4 shrink-0 text-primary"
+        />
 
-      <span class="font-medium text-highlighted truncate">{{ tenantName }}</span>
+        <span class="truncate font-medium text-highlighted">
+          {{ tenantName || t("auth.login.signingInTo") }}
+        </span>
+      </span>
+
+      <span
+        v-if="tenantHost"
+        class="shrink-0 text-dimmed"
+      >
+        {{ tenantHost }}
+      </span>
     </div>
 
     <UAlert
       v-if="errorMessage"
       color="error"
       variant="subtle"
+      icon="i-lucide-circle-alert"
       :title="errorMessage"
     />
 
+    <AuthSecondStep
+      v-if="challenge"
+      :challenge="challenge"
+      @done="finish"
+      @expired="startAgain"
+      @back="startAgain()"
+    />
+
     <UForm
+      v-else
       :state="state"
-      class="space-y-5"
+      class="space-y-4"
       @submit="submit"
     >
       <UFormField
@@ -76,9 +124,10 @@ async function submit() {
         <UInput
           v-model="state.email"
           icon="i-lucide-mail"
-          leading
           type="email"
           autocomplete="email"
+          :placeholder="t('form.emailPlaceholder')"
+          size="lg"
           class="w-full"
           required
         />
@@ -89,43 +138,55 @@ async function submit() {
         name="password"
         required
       >
-        <UInput
+        <template #hint>
+          <ULink
+            :to="localePath('/auth/forgot-password')"
+            class="text-xs font-medium text-primary transition-opacity hover:opacity-80"
+          >
+            {{ t("auth.login.forgot") }}
+          </ULink>
+        </template>
+
+        <FormPasswordInput
           v-model="state.password"
-          icon="i-lucide-lock"
-          leading
-          type="password"
+          :placeholder="t('placeholders.password')"
           autocomplete="current-password"
-          class="w-full"
-          required
+          size="lg"
         />
       </UFormField>
 
-      <UButton
-        type="submit"
-        :label="pending ? t('auth.login.submitting') : t('auth.login.submit')"
-        :loading="pending"
-        block
-        size="lg"
-      />
+      <div class="pt-2">
+        <UButton
+          type="submit"
+          :label="pending ? t('auth.login.submitting') : t('auth.login.submit')"
+          :loading="pending"
+          trailing-icon="i-lucide-arrow-right"
+          size="lg"
+          block
+        />
+      </div>
     </UForm>
 
-    <div class="flex flex-col gap-2.5 text-sm pt-2 border-t border-default">
-      <ULink
-        to="/auth/forgot-password"
-        class="text-primary hover:underline"
-      >
-        {{ t('auth.login.forgot') }}
-      </ULink>
-
-      <p class="text-muted">
-        {{ t('auth.login.noAccount') }}
+    <div
+      v-if="!challenge"
+      class="flex flex-wrap items-center justify-between gap-4 border-t border-default pt-4 text-xs text-muted"
+    >
+      <p>
+        {{ t("auth.login.noAccount") }}
         <ULink
-          to="/auth/signup"
-          class="text-primary font-medium hover:underline ml-1"
+          :to="localePath('/auth/signup')"
+          class="font-medium text-primary transition-opacity hover:opacity-80"
         >
-          {{ t('auth.login.createAccount') }}
+          {{ t("auth.login.createAccount") }}
         </ULink>
       </p>
+
+      <ULink
+        :to="localePath('/help')"
+        class="transition-colors hover:text-highlighted"
+      >
+        {{ t("auth.login.needHelp") }}
+      </ULink>
     </div>
   </div>
 </template>

@@ -26,3 +26,15 @@ export function tenantIsolationPolicy(tenantId: AnyPgColumn, userId?: AnyPgColum
     withCheck: predicate,
   });
 }
+
+/** For account-wide secrets with no tenant: visible only to their owner, after `setUserContext`. */
+export function userOwnedPolicy(userId: AnyPgColumn) {
+  const predicate = sql`${userId} = nullif(current_setting('app.user_id', true), '')::uuid`;
+
+  return pgPolicy("user_isolation", {
+    as: "permissive",
+    for: "all",
+    using: predicate,
+    withCheck: predicate,
+  });
+}

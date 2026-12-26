@@ -1,11 +1,13 @@
+import { defineHandler } from "nuxt/server";
+
 /**
  * Re-validates the sealed session cookie on every page and API request:
  * - the cookie must belong to this tenant (cookies are host-scoped, but a copied cookie is not);
  * - the identity session must be unexpired and unrevoked, and the user and membership active;
- * - the role is refreshed from identity so demotions take effect within the check cache window.
+ * - the role and permissions are refreshed from identity so changes take effect within the check cache window.
  */
-export default defineEventHandler(async (event) => {
-  if (isPublicAssetPath(event.path)) return;
+export default defineHandler(async (event) => {
+  if (isPublicAssetPath(event.url.pathname)) return;
 
   const session = await getUserSession(event);
   if (!session.user) return;
@@ -25,10 +27,20 @@ export default defineEventHandler(async (event) => {
     return;
   }
 
-  if (check.role !== session.user.role) {
+  // Kept for the audit log: signing out clears the session before the event is written.
+  event.context.auditActor = { id: session.user.id, name: session.user.name };
+
+  const permissionsChanged = check.permissions.join() !== (session.user.permissions ?? []).join();
+  const platformChanged = check.is_platform_admin !== Boolean(session.user.platformAdmin);
+  if (check.role !== session.user.role || permissionsChanged || platformChanged) {
     await replaceUserSession(event, {
       ...session,
-      user: { ...session.user, role: check.role },
+      user: {
+        ...session.user,
+        role: check.role,
+        permissions: check.permissions,
+        platformAdmin: check.is_platform_admin,
+      },
     });
   }
 });

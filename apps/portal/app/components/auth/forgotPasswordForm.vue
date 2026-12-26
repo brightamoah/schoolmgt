@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 const { t } = useI18n();
+const localePath = useLocalePath();
 
 const state = reactive<{ email: string }>({
   email: "",
@@ -31,29 +32,39 @@ async function submit() {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div
+    v-auto-animate
+    class="space-y-6"
+  >
     <UAlert
       v-if="errorMessage"
       color="error"
       variant="subtle"
+      icon="i-lucide-circle-alert"
       :title="errorMessage"
     />
 
-    <template v-if="submitted">
-      <UAlert
-        color="info"
-        variant="subtle"
-        :title="t('auth.forgot.success', { email: state.email })"
+    <AuthResult
+      v-if="submitted"
+      icon="i-lucide-mail-check"
+      :title="t('auth.forgot.sentTitle')"
+      :description="t('auth.forgot.success', { email: state.email })"
+    >
+      <UButton
+        :label="t('common.backToSignIn')"
+        :to="localePath('/auth/login')"
+        icon="i-lucide-arrow-left"
+        color="neutral"
+        variant="outline"
       />
 
       <UButton
-        :label="t('common.backToSignIn')"
-        to="/auth/login"
+        :label="t('auth.forgot.tryAgain')"
         color="neutral"
-        variant="outline"
-        trailing-icon="i-lucide-arrow-right"
+        variant="ghost"
+        @click="submitted = false"
       />
-    </template>
+    </AuthResult>
 
     <template v-else>
       <UForm
@@ -69,9 +80,10 @@ async function submit() {
           <UInput
             v-model="state.email"
             icon="i-lucide-mail"
-            leading
             type="email"
             autocomplete="email"
+            :placeholder="t('form.emailPlaceholder')"
+            size="lg"
             class="w-full"
             required
           />
@@ -81,15 +93,17 @@ async function submit() {
           type="submit"
           :label="pending ? t('auth.forgot.submitting') : t('auth.forgot.submit')"
           :loading="pending"
+          size="lg"
           block
         />
       </UForm>
 
       <UButton
         :label="t('common.backToSignIn')"
-        to="/auth/login"
-        variant="ghost"
-        trailing-icon="i-lucide-arrow-right"
+        :to="localePath('/auth/login')"
+        icon="i-lucide-arrow-left"
+        color="neutral"
+        variant="link"
         class="px-0"
       />
     </template>

@@ -1,4 +1,5 @@
-import type { H3Event } from "h3";
+import type { RequestEvent } from "nuxt/server";
+import { createError, getRequestHeader, getRequestIP } from "nuxt/server";
 
 type RateLimitBinding = {
   limit: (options: { key: string }) => Promise<{ success: boolean }>;
@@ -25,14 +26,14 @@ function devLimit(key: string): boolean {
   return bucket.count <= DEV_LIMIT;
 }
 
-function getBinding(event: H3Event): RateLimitBinding | undefined {
+function getBinding(event: RequestEvent): RateLimitBinding | undefined {
   const binding = getCloudflareEnv(event)?.["AUTH_RATE_LIMITER"];
   return binding && typeof binding === "object" && "limit" in binding
     ? (binding as RateLimitBinding)
     : undefined;
 }
 
-function clientIp(event: H3Event): string {
+function clientIp(event: RequestEvent): string {
   return getRequestHeader(event, "cf-connecting-ip")
     ?? getRequestIP(event, { xForwardedFor: false })
     ?? "unknown";
@@ -44,7 +45,7 @@ function clientIp(event: H3Event): string {
  * development only and a missing binding fails closed outside dev.
  */
 export async function enforceRateLimit(
-  event: H3Event,
+  event: RequestEvent,
   action: string,
   subject?: string,
 ): Promise<void> {
@@ -56,7 +57,7 @@ export async function enforceRateLimit(
 
   if (!binding && !import.meta.dev) {
     console.error("[portal] AUTH_RATE_LIMITER binding is missing; refusing auth requests.");
-    throw createError({ statusCode: 503, statusMessage: "SERVICE_UNAVAILABLE" });
+    throw createError({ status: 503, statusText: "SERVICE_UNAVAILABLE" });
   }
 
   for (const key of keys) {
@@ -65,10 +66,10 @@ export async function enforceRateLimit(
       : devLimit(key);
 
     if (!allowed) {
-      setResponseHeader(event, "retry-after", 60);
+      event.res.headers.set("retry-after", "60");
       throw createError({
-        statusCode: 429,
-        statusMessage: "RATE_LIMITED",
+        status: 429,
+        statusText: "RATE_LIMITED",
         message: "Too many attempts. Wait a minute and try again.",
       });
     }

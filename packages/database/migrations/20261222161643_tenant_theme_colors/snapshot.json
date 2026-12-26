@@ -1,0 +1,160 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "19a48493-5cc9-4ede-8745-4ea6b31332a7",
+  "prevIds": [
+    "8a5a9375-5d90-4781-9f48-8492df2fa2da"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "theme_neutral_color"
+      ],
+      "writes": [
+        "s|enum|tenant.theme_neutral_color",
+        "n|enum|tenant.theme_neutral_color",
+        "e|enum|tenant.theme_neutral_color",
+        "n|type|tenant.theme_neutral_color"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "theme_primary_color"
+      ],
+      "writes": [
+        "s|enum|tenant.theme_primary_color",
+        "n|enum|tenant.theme_primary_color",
+        "e|enum|tenant.theme_primary_color",
+        "n|type|tenant.theme_primary_color"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "tenants",
+        "primary_color"
+      ],
+      "writes": [
+        "s|col|tenant.tenants.primary_color",
+        "n|col|tenant.tenants.primary_color",
+        "e|col|tenant.tenants.primary_color"
+      ],
+      "reads": [
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant",
+        "n|enum|tenant.theme_primary_color"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "tenants",
+        "neutral_color"
+      ],
+      "writes": [
+        "s|col|tenant.tenants.neutral_color",
+        "n|col|tenant.tenants.neutral_color",
+        "e|col|tenant.tenants.neutral_color"
+      ],
+      "reads": [
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant",
+        "n|enum|tenant.theme_neutral_color"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "theme_neutral_color",
+        "values": [
+          "zinc",
+          "slate",
+          "stone",
+          "gray",
+          "neutral"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "theme_primary_color",
+        "values": [
+          "brand",
+          "emerald",
+          "green",
+          "teal",
+          "cyan",
+          "sky",
+          "blue",
+          "indigo",
+          "violet",
+          "purple",
+          "fuchsia",
+          "pink",
+          "rose",
+          "red",
+          "orange",
+          "amber",
+          "yellow",
+          "lime"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "tenants",
+        "name": "primary_color",
+        "type": "theme_primary_color",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'brand'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "tenants",
+        "name": "neutral_color",
+        "type": "theme_neutral_color",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'zinc'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

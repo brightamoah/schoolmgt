@@ -9,4 +9,4 @@ cookie and aggregate domain services; it must never contain SQL or business inva
 pnpm --filter @athena/portal dev
 ```
 
-See [frontend architecture](../../docs/01-architecture/frontend-architecture.md).
+See [frontend architecture](../../docs/architecture/system/frontend-architecture.md).

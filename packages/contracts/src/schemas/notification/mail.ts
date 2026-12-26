@@ -7,10 +7,53 @@ export const mailTemplateSchema = z.enum([
   "account_exists",
   "reset_password",
   "password_changed",
+  "invitation",
+  "application_received",
+  "application_update",
   "mail_test",
 ]);
 
 export type MailTemplate = z.infer<typeof mailTemplateSchema>;
+
+/** What an email is about. Each purpose can have its own sender address. */
+export const mailPurposeSchema = z.enum(["account", "invitation", "admissions"]);
+export type MailPurpose = z.infer<typeof mailPurposeSchema>;
+
+/** Which purpose each email belongs to. A new template must be given one here. */
+export const mailPurposeOf: Record<MailTemplate, MailPurpose> = {
+  verify_email: "account",
+  complete_signup: "account",
+  account_exists: "account",
+  reset_password: "account",
+  password_changed: "account",
+  mail_test: "account",
+  invitation: "invitation",
+  application_received: "admissions",
+  application_update: "admissions",
+};
+
+const optionalAddress = z.preprocess(
+  value => (value === "" || value === undefined
+    ? null
+    : value),
+  emailSchema.nullable(),
+);
+
+/** An empty address means: use the main one. */
+export const mailSenderSchema = z.object({
+  from_email: optionalAddress,
+  reply_to: optionalAddress,
+});
+export type MailSender = z.infer<typeof mailSenderSchema>;
+
+export const mailSendersSchema = z.object({
+  account: mailSenderSchema,
+  invitation: mailSenderSchema,
+  admissions: mailSenderSchema,
+});
+export type MailSenders = z.infer<typeof mailSendersSchema>;
+
+export const mailSendersWithTenantRequestSchema = mailSendersSchema.extend({ tenant_id: uuidV7Schema });
 
 export const mailTemplateDataSchema = z.record(z.string(), z.string().max(2048));
 
@@ -103,6 +146,8 @@ export const mailSettingsViewSchema = z.object({
   from_name: z.string(),
   from_email: z.string(),
   reply_to: z.string().nullable(),
+  /** The school's own sender per purpose; null while it uses the application's mail server. */
+  senders: mailSendersSchema.nullable(),
 });
 
 export type MailSettingsView = z.infer<typeof mailSettingsViewSchema>;
@@ -117,6 +162,8 @@ export const mailSettingsQuerySchema = z.object({
 
 export const mailTestRequestSchema = z.object({
   to: emailSchema,
+  /** Sends the test from this purpose's address. */
+  purpose: mailPurposeSchema.default("account"),
 });
 
 export const mailTestWithTenantRequestSchema = mailTestRequestSchema.extend({

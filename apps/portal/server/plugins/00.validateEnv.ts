@@ -1,4 +1,7 @@
-export default defineNitroPlugin(() => {
+import { definePlugin } from "nitro";
+import { useRuntimeConfig } from "nuxt/server";
+
+export default definePlugin(() => {
   const config = useRuntimeConfig();
 
   if (!config.appSecret || config.appSecret.length < 32) {

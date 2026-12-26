@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { snakeCase, uniqueIndex } from "drizzle-orm/pg-core";
+import { check, snakeCase, uniqueIndex } from "drizzle-orm/pg-core";
 
 export const tenantSchema = snakeCase.schema("tenant");
 
@@ -14,6 +14,35 @@ export const tenantStatusEnum = tenantSchema.enum("tenant_status", [
 
 export const localeEnum = tenantSchema.enum("locale", ["en", "fr", "es"]);
 
+export const themePrimaryColorEnum = tenantSchema.enum("theme_primary_color", [
+  "brand",
+  "emerald",
+  "green",
+  "teal",
+  "cyan",
+  "sky",
+  "blue",
+  "indigo",
+  "violet",
+  "purple",
+  "fuchsia",
+  "pink",
+  "rose",
+  "red",
+  "orange",
+  "amber",
+  "yellow",
+  "lime",
+]);
+
+export const themeNeutralColorEnum = tenantSchema.enum("theme_neutral_color", [
+  "zinc",
+  "slate",
+  "stone",
+  "gray",
+  "neutral",
+]);
+
 export const tenants = tenantSchema.table("tenants", t => ({
   id: t.uuid().primaryKey().default(sql`uuidv7()`),
   slug: t.text().notNull().unique(),
@@ -22,13 +51,19 @@ export const tenants = tenantSchema.table("tenants", t => ({
   selfSignupEnabled: t.boolean().notNull().default(false),
   defaultLocale: localeEnum().notNull().default("en"),
   timezone: t.text().notNull().default("UTC"),
+  primaryColor: themePrimaryColorEnum().notNull().default("brand"),
+  neutralColor: themeNeutralColorEnum().notNull().default("zinc"),
+  /** `r2://files/…` reference into the private bucket; never an address or the image itself. */
+  logoUrl: t.text(),
   createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
   updatedAt: t
     .timestamp({ withTimezone: true })
     .defaultNow()
     .$onUpdate(() => new Date())
     .notNull(),
-}));
+}), table => [
+  check("tenants_logo_ref_check", sql`${table.logoUrl} like 'r2://files/tenants/%'`),
+]);
 
 export const tenantDomains = tenantSchema.table(
   "domains",

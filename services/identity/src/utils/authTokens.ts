@@ -48,3 +48,31 @@ export async function isTokenIssueThrottled(
   const since = new Date(Date.now() - THROTTLE_WINDOW_MS);
   return (await countRecentAuthTokens(db, userId, purpose, since)) >= MAX_TOKENS_PER_WINDOW;
 }
+
+export const INVITATION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+export const INVITATION_EXPIRES_IN = "7 days";
+
+/** A fresh invitation token and the hash to store; only the hash is persisted. */
+export async function createInvitationToken(): Promise<{ token: string; tokenHash: string }> {
+  const token = createOpaqueToken();
+  return { token, tokenHash: await hashOpaqueToken(token) };
+}
+
+const CHALLENGE_TTL_MS = 5 * 60 * 1000;
+
+/**
+ * Proof that the password was right, good for a few tries at the second step. Older challenges stay
+ * open on purpose: their wrong codes keep counting towards the hourly limit.
+ */
+export async function issueSignInChallenge(db: DbClient, tenantId: string, userId: string): Promise<string> {
+  const token = createOpaqueToken();
+  await createAuthToken(db, {
+    id: uuidv7(),
+    tenantId,
+    userId,
+    purpose: "sign_in_challenge",
+    tokenHash: await hashOpaqueToken(token),
+    expiresAt: new Date(Date.now() + CHALLENGE_TTL_MS),
+  });
+  return token;
+}

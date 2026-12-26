@@ -1,8 +1,8 @@
 import { verifyEmailWithTenantRequestSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { hashOpaqueToken } from "@athena/platform";
-import { createError, defineEventHandler, readValidatedBody } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
+import { readValidatedBody } from "nitro/h3";
 import { activateMembership } from "../../../../queries/identity/memberships";
 import { consumeAuthToken, invalidateAuthTokens } from "../../../../queries/identity/tokens";
 import { activateInvitedUser, markEmailVerified } from "../../../../queries/identity/users";
@@ -20,7 +20,7 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, verifyEmailWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const tokenHash = await hashOpaqueToken(input.token);
@@ -41,9 +41,9 @@ export default defineEventHandler(async (event) => {
   });
 
   if (!verified) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "VERIFICATION_INVALID",
+    throw new HTTPError({
+      status: 400,
+      statusText: "VERIFICATION_INVALID",
       message: "This verification link is invalid or has expired.",
     });
   }

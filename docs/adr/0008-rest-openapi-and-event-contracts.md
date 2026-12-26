@@ -42,6 +42,6 @@ versioned events.
 
 ## References
 
-- [API & event contracts](../05-api/api-and-event-contracts.md)
-- [Integration & events](../01-architecture/integration-and-events.md)
+- [API & event contracts](../architecture/api/api-and-event-contracts.md)
+- [Integration & events](../architecture/system/integration-and-events.md)
 - [ADR-0004](0004-queues-workflows-durable-objects.md)

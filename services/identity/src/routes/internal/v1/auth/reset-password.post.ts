@@ -1,8 +1,8 @@
 import { resetPasswordWithTenantRequestSchema } from "@athena/contracts";
 import { setUserContext, withTenant } from "@athena/database";
 import { hashOpaqueToken, hashPassword } from "@athena/platform";
-import { createError, defineEventHandler, readValidatedBody } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
+import { readValidatedBody } from "nitro/h3";
 import { activateMembership } from "../../../../queries/identity/memberships";
 import { revokeAllUserSessions } from "../../../../queries/identity/sessions";
 import { consumeAuthToken, invalidateAuthTokens } from "../../../../queries/identity/tokens";
@@ -12,6 +12,7 @@ import {
   markEmailVerified,
   updatePasswordHash,
 } from "../../../../queries/identity/users";
+import { recordAudit } from "../../../../utils/audit";
 import { getDatabase } from "../../../../utils/db";
 import { sendAuthMail } from "../../../../utils/notify";
 import { requireOpenTenant } from "../../../../utils/tenantAccess";
@@ -31,7 +32,7 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, resetPasswordWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const tenant = await requireOpenTenant(db, input.tenant_id);
@@ -58,13 +59,14 @@ export default defineEventHandler(async (event) => {
     await activateMembership(tx, owner.id, tenant.id);
     await invalidateAuthTokens(tx, owner.id, "password_reset");
     await revokeAllUserSessions(tx, owner.id);
+    await recordAudit(event, tx, { tenantId: tenant.id, action: "auth_reset_password_post", actor: owner });
     return owner;
   });
 
   if (!user) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "RESET_INVALID",
+    throw new HTTPError({
+      status: 400,
+      statusText: "RESET_INVALID",
       message: "This password reset link is invalid or has expired.",
     });
   }

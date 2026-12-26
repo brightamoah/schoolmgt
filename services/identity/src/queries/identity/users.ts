@@ -71,3 +71,31 @@ export async function activateInvitedUser(db: DbClient, userId: string) {
 export async function updatePasswordHash(db: DbClient, userId: string, passwordHash: string) {
   await db.update(users).set({ passwordHash }).where(eq(users.id, userId));
 }
+
+export async function updateUserName(db: DbClient, userId: string, name: string) {
+  const [user] = await db
+    .update(users)
+    .set({ name })
+    .where(eq(users.id, userId))
+    .returning({ id: users.id, name: users.name });
+
+  return user ?? null;
+}
+
+/** An account created by accepting an invitation: the emailed token proved inbox ownership. */
+export async function createVerifiedUser(db: DbClient, input: CreateUserInput) {
+  const now = new Date();
+  const [user] = await db
+    .insert(users)
+    .values({
+      id: input.id,
+      email: input.email,
+      name: input.name,
+      passwordHash: input.passwordHash,
+      status: "active",
+      emailVerifiedAt: now,
+    })
+    .returning();
+
+  return user ?? null;
+}

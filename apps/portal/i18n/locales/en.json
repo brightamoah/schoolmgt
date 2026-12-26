@@ -19,9 +19,68 @@
     "saving": "Saving…",
     "sending": "Sending…",
     "verifying": "Verifying…",
-    "optional": "Optional",
     "required": "Required",
-    "requestNewLink": "Request a new link"
+    "requestNewLink": "Request a new link",
+    "appearance": "Appearance",
+    "retry": "Try again",
+    "colorMode": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "save": "Save changes",
+    "backToTop": "Back to top",
+    "cancel": "Cancel",
+    "create": "Create",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "confirm": "Confirm",
+    "actions": "Actions",
+    "status": "Status",
+    "none": "None",
+    "search": "Search",
+    "name": "Name",
+    "code": "Code",
+    "back": "Back",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "more": "More actions",
+    "previous": "Previous",
+    "next": "Next",
+    "pickDate": "Choose a date",
+    "clearDate": "Clear date",
+    "print": "Print",
+    "refresh": "Refresh this page",
+    "refreshIn": "You can refresh again in {time}",
+    "reorder": "Drag to change the order, or use the up and down arrow keys",
+    "unsaved": {
+      "title": "Refresh without saving?",
+      "description": "Your unsaved changes on this page will be replaced with the last saved version.",
+      "confirm": "Refresh anyway"
+    },
+    "table": {
+      "range": "Showing {from}–{to} of {total}",
+      "selected": "{count} of {total} selected",
+      "empty": "Nothing to show",
+      "sort": "Sort by {column}"
+    },
+    "loadFailed": {
+      "offline": "Check your internet connection, then try again.",
+      "forbidden": "Your account does not have access to this. Ask an administrator if you need it.",
+      "missing": "It may have been deleted or moved.",
+      "server": "This is a problem on our side. Wait a moment, then try again."
+    },
+    "batch": {
+      "help": "Add one per row and save them together. Press Enter for the next row, or paste a list or spreadsheet columns.",
+      "addRow": "Add row",
+      "addMany": "Add {count}",
+      "remove": "Remove row {number}",
+      "required": "Required",
+      "repeated": "Used twice here",
+      "taken": "Already used"
+    }
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -32,7 +91,36 @@
     "about": "About",
     "help": "Help",
     "account": "Account menu",
-    "getStarted": "Get started"
+    "getStarted": "Get started",
+    "publicSite": "Public site",
+    "sections": {
+      "overview": "Overview",
+      "settings": "Settings"
+    },
+    "groups": {
+      "overview": "Overview",
+      "administration": "Administration",
+      "setup": "School setup",
+      "learners": "Learners",
+      "teaching": "Teaching",
+      "finance": "Finance",
+      "platform": "System"
+    },
+    "settings": "Settings",
+    "academics": "Academics",
+    "people": "People",
+    "learners": "Learners",
+    "attendance": "Attendance",
+    "assessment": "Assessment",
+    "fees": "Fees",
+    "family": "Family",
+    "searchPages": "Find a page",
+    "searchPlaceholder": "Type the name of a page…",
+    "more": "More",
+    "schedule": "Schedule",
+    "organisation": "Organogram",
+    "audit": "Audit log",
+    "schools": "All schools"
   },
   "home": {
     "hero": {
@@ -41,7 +129,12 @@
       "titleAccent": "without the noise.",
       "lead": "Sign in to keep up with school life, manage your account and stay in touch with your institution, from the first day of nursery to graduation.",
       "dashboard": "Go to your dashboard",
-      "levelsLabel": "From creche to university"
+      "levelsLabel": "From creche to university",
+      "highlights": {
+        "selfHosted": "Self-hosted auth",
+        "multilingual": "3 languages",
+        "isolated": "Isolated per institution"
+      }
     },
     "bento": {
       "eyebrow": "Platform",
@@ -114,6 +207,152 @@
       "title": "Need a hand?",
       "description": "Answers to common questions about signing in, passwords and accounts.",
       "cta": "Visit the help centre"
+    },
+    "security": {
+      "eyebrow": "Security",
+      "title": "Secure by default",
+      "description": "Accounts, sessions and email stay under your institution's control, on its own web address."
+    },
+    "quickLinks": {
+      "title": "Start here",
+      "programmes": {
+        "title": "Programmes",
+        "description": "Stages of learning and what each one offers."
+      },
+      "admissions": {
+        "title": "Admissions",
+        "description": "How to apply and what to prepare."
+      },
+      "signIn": {
+        "title": "Sign in",
+        "description": "Learners, families and staff."
+      },
+      "settings": {
+        "title": "Your settings",
+        "description": "Profile, security and preferences."
+      },
+      "help": {
+        "title": "Help centre",
+        "description": "Answers about accounts and sign-in."
+      }
+    },
+    "preview": {
+      "liveStatus": "Live portal",
+      "switcherLabel": "Preview by role",
+      "sampleInstitution": "Akoma Learning Centre",
+      "termLabel": "Term 1",
+      "roles": {
+        "staff": "Staff",
+        "families": "Families",
+        "learners": "Learners"
+      },
+      "nav": {
+        "overview": "Overview",
+        "classes": "Classes",
+        "messages": "Messages",
+        "settings": "Settings"
+      },
+      "data": {
+        "staff": {
+          "metrics": {
+            "attendance": {
+              "label": "Today's attendance",
+              "meta": "+0.6% this week"
+            },
+            "activeClasses": {
+              "label": "Active classes",
+              "meta": "All staffed"
+            },
+            "openTasks": {
+              "label": "Reviews due",
+              "meta": "Before Friday"
+            }
+          },
+          "rows": {
+            "morningRoll": {
+              "title": "Grade 5 morning register",
+              "subtitle": "28 of 28 learners marked present",
+              "badge": "Recorded"
+            },
+            "termReports": {
+              "title": "Mid-term progress drafts",
+              "subtitle": "Mathematics and Integrated Science",
+              "badge": "In review"
+            },
+            "parentMeeting": {
+              "title": "Guardian check-in slot",
+              "subtitle": "Conference Room B",
+              "badge": "Scheduled"
+            }
+          }
+        },
+        "families": {
+          "metrics": {
+            "attendance": {
+              "label": "Weekly attendance",
+              "meta": "5 of 5 days"
+            },
+            "upcoming": {
+              "label": "Upcoming events",
+              "meta": "Next 7 days"
+            },
+            "unread": {
+              "label": "Unread updates",
+              "meta": "From homeroom"
+            }
+          },
+          "rows": {
+            "checkIn": {
+              "title": "Morning arrival confirmed",
+              "subtitle": "Main campus gate check-in",
+              "badge": "On time"
+            },
+            "weeklyNote": {
+              "title": "Note from Ms. Mensah",
+              "subtitle": "Reading list for next week",
+              "badge": "New"
+            },
+            "feeReceipt": {
+              "title": "Term 1 tuition receipt",
+              "subtitle": "Balance cleared and archived",
+              "badge": "Paid"
+            }
+          }
+        },
+        "learners": {
+          "metrics": {
+            "courses": {
+              "label": "Enrolled subjects",
+              "meta": "Current term"
+            },
+            "dueSoon": {
+              "label": "Due this week",
+              "meta": "Coursework"
+            },
+            "standing": {
+              "label": "Current standing",
+              "meta": "Top quartile"
+            }
+          },
+          "rows": {
+            "nextClass": {
+              "title": "Integrated Science",
+              "subtitle": "Laboratory 2 with Mr. Osei",
+              "badge": "Next up"
+            },
+            "assignment": {
+              "title": "History source essay",
+              "subtitle": "Draft ready for submission",
+              "badge": "Due today"
+            },
+            "labResult": {
+              "title": "Mathematics unit quiz",
+              "subtitle": "Feedback published by teacher",
+              "badge": "Graded"
+            }
+          }
+        }
+      }
     }
   },
   "about": {
@@ -142,9 +381,16 @@
     },
     "operatorTitle": "Who runs this portal",
     "operatorTenant": "This portal is run by {tenant} using Athena. For questions about your account, admissions or school matters, contact {tenant} directly.",
-    "operatorDefault": "Each portal is run by an institution using Athena. For questions about your account, contact your institution directly."
+    "operatorDefault": "Each portal is run by an institution using Athena. For questions about your account, contact your institution directly.",
+    "stats": {
+      "stages": "Education stages",
+      "languages": "Portal languages",
+      "selfHosted": "Self-hosted identity",
+      "isolation": "Tenant isolation"
+    }
   },
   "auth": {
+    "backToPortal": "Back to portal",
     "highlights": {
       "secure": "Secure, self-hosted accounts",
       "institution": "Your institution, your domain",
@@ -159,7 +405,9 @@
       "submit": "Sign in",
       "submitting": "Signing in…",
       "error": "Invalid email or password, or no access to this institution.",
-      "genericError": "Unable to sign in. Please try again."
+      "genericError": "Unable to sign in. Please try again.",
+      "signingInTo": "Signing in to",
+      "needHelp": "Need help signing in?"
     },
     "signup": {
       "title": "Create an account",
@@ -178,7 +426,10 @@
       "resent": "A new verification email has been sent.",
       "already": "Already have an account?",
       "error": "Could not create the account. Please try again.",
-      "unavailable": "This institution is not available right now. Check the address and try again."
+      "unavailable": "This institution is not available right now. Check the address and try again.",
+      "roleLearnerHint": "I study here",
+      "roleGuardianHint": "I look after a learner",
+      "disabledTitle": "Signup is closed"
     },
     "verify": {
       "title": "Email verification",
@@ -189,7 +440,9 @@
       "resendHint": "Enter your email to request a new verification link.",
       "resend": "Resend verification email",
       "resent": "If the account needs verification, a new link has been sent.",
-      "resendError": "Could not resend the verification email."
+      "resendError": "Could not resend the verification email.",
+      "successTitle": "Email verified",
+      "errorTitle": "Link not valid"
     },
     "forgot": {
       "title": "Forgot password",
@@ -197,7 +450,9 @@
       "submit": "Send reset link",
       "submitting": "Sending…",
       "success": "If an account exists for {email}, we sent a password reset link. It expires in one hour.",
-      "error": "Could not request a password reset. Please try again."
+      "error": "Could not request a password reset. Please try again.",
+      "sentTitle": "Check your inbox",
+      "tryAgain": "Use a different email"
     },
     "reset": {
       "title": "Choose a new password",
@@ -208,36 +463,294 @@
       "submitting": "Saving…",
       "success": "Your password has been changed and every other session was signed out.",
       "signInAgain": "Sign in with your new password",
-      "error": "This reset link is invalid or has expired. Request a new one."
+      "error": "This reset link is invalid or has expired. Request a new one.",
+      "successTitle": "Password changed"
+    },
+    "panel": {
+      "title": "Your school,",
+      "accent": "all in one place.",
+      "description": "Sign in to follow school life, manage your account and stay in touch with your institution."
+    },
+    "acceptInvite": {
+      "title": "Accept your invitation",
+      "description": "Join your institution on Athena.",
+      "heading": "Join {tenant}",
+      "role": "You've been invited as {role}.",
+      "checking": "Checking your invitation…",
+      "invalid": {
+        "title": "This invitation can't be used",
+        "description": "It may have expired, been revoked or already been used. Ask your administrator for a new one."
+      },
+      "existingAccount": "There is already an Athena account for {email}. Accept to add this institution to it, then sign in with your usual password.",
+      "setPassword": "Choose a password to finish setting up your account.",
+      "submit": "Accept invitation",
+      "accepted": {
+        "title": "You're in",
+        "description": "Your account is ready. Sign in with {email}."
+      },
+      "error": "The invitation could not be accepted."
+    },
+    "twoFactor": {
+      "code": "Code",
+      "appHelp": "Enter the six-digit code from your authenticator app.",
+      "codeHelp": "The six-digit code from your authenticator app, or a recovery code.",
+      "recoveryCode": "Recovery code",
+      "recoveryHelp": "One of the codes you saved when you turned on two-step sign-in. Each works once.",
+      "submit": "Verify and sign in",
+      "useApp": "Use the authenticator app",
+      "useRecovery": "Use a recovery code",
+      "back": "Back to sign in",
+      "error": "That code could not be checked. Please try again."
     }
   },
   "account": {
     "password": {
       "title": "Change password",
       "description": "Choose a strong password you have not used before.",
-      "success": "Your password was changed. Other sessions were signed out.",
       "error": "Could not change your password.",
-      "submit": "Change password"
+      "submit": "Change password",
+      "signOutNote": "Changing your password signs out your other sessions."
+    },
+    "twoFactor": {
+      "title": "Two-step sign-in",
+      "description": "Ask for a code from your phone as well as your password, so a stolen password is not enough.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "on": "Two-step sign-in is on",
+      "off": "Two-step sign-in is off",
+      "offHint": "You need an authenticator app, such as Google Authenticator or Microsoft Authenticator.",
+      "unavailable": "Two-step sign-in is not set up on this server yet. Ask the person who runs it.",
+      "codesLeft": "No recovery codes left | {count} recovery code left | {count} recovery codes left",
+      "newCodes": "New recovery codes",
+      "scan": "Scan this picture with your authenticator app, then enter the six-digit code it shows.",
+      "manual": "Can't scan it? Type this key into the app:",
+      "qrAlt": "QR code for your authenticator app",
+      "continue": "Continue",
+      "error": "Something went wrong. Please try again.",
+      "modes": {
+        "setup": "Turn on two-step sign-in",
+        "codes": "New recovery codes",
+        "disable": "Turn off two-step sign-in"
+      },
+      "codes": {
+        "title": "Save these recovery codes now",
+        "description": "They are shown only once. Each signs you in one time if you lose your phone.",
+        "copy": "Copy",
+        "copied": "Codes copied",
+        "copyFailed": "Codes not copied",
+        "download": "Download",
+        "kept": "I have saved these codes somewhere safe",
+        "done": "Done",
+        "copiedDescription": "Paste them somewhere safe, such as a password manager.",
+        "copyFailedDescription": "Your browser refused. Download them instead."
+      }
     }
   },
   "admin": {
     "dashboard": {
-      "title": "Admin dashboard",
+      "title": "Dashboard",
       "signedInAs": "Signed in as {name} ({role}) at {tenant}.",
       "loading": "Loading session…",
       "links": "Shortcuts",
-      "profileTitle": "Institutional Context",
+      "profileTitle": "Your workspace",
       "institutionLabel": "Institution",
-      "roleLabel": "Access Role",
-      "domainLabel": "Canonical Host",
-      "sessionLabel": "Session Security",
-      "sessionActive": "Domain-bound & active",
-      "mailLabel": "Email Service",
-      "mailTenant": "Custom SMTP Server",
-      "mailDefault": "System Default SMTP",
-      "mailDesc": "Configure institutional SMTP credentials, encryption, and outbound headers.",
-      "passwordDesc": "Update your credentials and invalidate any stale user sessions.",
-      "quickActions": "Management Tools"
+      "roleLabel": "Your role",
+      "domainLabel": "Web address",
+      "sessionLabel": "Session",
+      "sessionActive": "Secure and active",
+      "mailLabel": "Email delivery",
+      "mailTenant": "Your mail server",
+      "mailDefault": "Platform default",
+      "mailDesc": "Send verification, reset and school email from your own mail server.",
+      "passwordDesc": "Update your password and sign out of other devices.",
+      "quickActions": "Quick actions",
+      "helpTitle": "Help centre",
+      "helpDesc": "Answers about accounts, sign-in and this portal.",
+      "open": "Open",
+      "greeting": {
+        "morning": "Good morning, {name}",
+        "afternoon": "Good afternoon, {name}",
+        "evening": "Good evening, {name}"
+      },
+      "activeSessions": "Signed-in devices",
+      "verificationLabel": "Email verification",
+      "lastLoginLabel": "Last sign-in",
+      "devicesTitle": "Active devices",
+      "domainsTitle": "Verified web addresses",
+      "readinessTitle": "Workspace readiness",
+      "readinessComplete": "{done} of {total} ready",
+      "readiness": {
+        "emailVerified": "Email address verified",
+        "sessionActive": "Active device session",
+        "customMail": "Institution SMTP configured",
+        "verifiedDomain": "Verified custom web address",
+        "signupPolicy": "Self-service sign-up policy",
+        "done": "Ready",
+        "pending": "Pending",
+        "actionNeeded": "Action needed"
+      },
+      "signupOpen": "Open",
+      "signupClosed": "Invitation only",
+      "accountTitle": "Your account",
+      "institutionTitle": "Institution",
+      "manage": "Manage",
+      "actions": {
+        "takeAttendance": "Take attendance",
+        "invitePeople": "Invite people"
+      },
+      "kpis": {
+        "learnersEnrolled": "{count} enrolled",
+        "attendanceRate": "Rate",
+        "attendanceRegisters": "{submitted}/{total} registers · {away} away",
+        "nonSchoolDay": "Non-school day",
+        "academicMeta": "{levels} levels · {courses} subjects",
+        "peopleTitle": "People",
+        "pendingInvites": "{count} pending invite | {count} pending invites",
+        "allCaughtUp": "No pending invites"
+      },
+      "people": {
+        "title": "People and invitations",
+        "staff": "Staff",
+        "guardians": "Guardians",
+        "pending": "Pending",
+        "noPending": "No invitations waiting for acceptance.",
+        "invite": "Invite people",
+        "expires": "Expires {time}"
+      },
+      "schools": {
+        "title": "Schools",
+        "campuses": "{count} campus | {count} campuses",
+        "active": "Active",
+        "switchTo": "Switch"
+      },
+      "shortcuts": {
+        "attendance": {
+          "title": "Attendance",
+          "description": "Take today's registers and review absence trends."
+        },
+        "learners": {
+          "title": "Learners",
+          "description": "Browse learner records, placements and guardians."
+        },
+        "academics": {
+          "title": "Academics",
+          "description": "Manage years, levels, subjects and classes."
+        },
+        "people": {
+          "title": "People",
+          "description": "Invite staff, guardians and manage roles."
+        },
+        "security": {
+          "title": "Security",
+          "description": "Change your password and review signed-in devices."
+        },
+        "preferences": {
+          "title": "Preferences",
+          "description": "Language and appearance on this device."
+        },
+        "profile": {
+          "title": "Profile",
+          "description": "Update your name and review your account details."
+        },
+        "email": {
+          "title": "Institution email",
+          "description": "Send school email from your own mail server."
+        },
+        "help": {
+          "title": "Help centre",
+          "description": "Answers about accounts, sign-in and this portal."
+        }
+      },
+      "setup": {
+        "title": "Set up your school",
+        "description": "Finish these steps so staff can start using Athena.",
+        "progress": "{done} of {total} done",
+        "complete": "Setup complete",
+        "steps": {
+          "school": {
+            "title": "Add your school",
+            "description": "Name, type, address and currency."
+          },
+          "year": {
+            "title": "Create the academic year",
+            "description": "Dates, and terms or semesters."
+          },
+          "levels": {
+            "title": "Set your levels",
+            "description": "Grades, age groups or years of study."
+          },
+          "subjects": {
+            "title": "Add subjects or courses",
+            "description": "What is taught and assessed."
+          },
+          "classes": {
+            "title": "Create classes",
+            "description": "Groups of learners for the year."
+          },
+          "people": {
+            "title": "Invite your staff",
+            "description": "Teachers and office staff join by email."
+          },
+          "learners": {
+            "title": "Enrol your learners",
+            "description": "Add learners and place them into classes."
+          }
+        }
+      },
+      "sections": {
+        "operationsEyebrow": "Daily operations",
+        "operationsTitle": "School activity and readiness",
+        "shortcutsEyebrow": "Workflow"
+      },
+      "analytics": {
+        "eyebrow": "Analytics",
+        "title": "Live school insights",
+        "openReports": "Attendance reports",
+        "attendanceTitle": "Attendance by class today",
+        "attendanceDescription": "On-time, late, authorised and absent counts across active registers.",
+        "attendanceEmpty": "No attendance marks have been recorded for today yet.",
+        "structureTitle": "Academic structure",
+        "structureDescription": "Active levels, programmes, subjects, classes and learners in this school.",
+        "structureEmpty": "Add levels, subjects and classes to visualise your school structure.",
+        "mixAttendanceTitle": "Today's attendance mix",
+        "mixAttendanceDescription": "Distribution of marks across today's active registers.",
+        "mixCommunityTitle": "School community mix",
+        "mixCommunityDescription": "Active staff, guardian and learner accounts in the portal.",
+        "mixEmpty": "Insights will appear once learners, staff or attendance marks are recorded.",
+        "series": {
+          "onTime": "On time",
+          "unmarked": "Unmarked",
+          "total": "Total",
+          "learners": "Learners",
+          "people": "People",
+          "rate": "Attendance"
+        },
+        "trendTitle": "Attendance over the last two weeks",
+        "trendDescription": "Share of learners in school on each day with submitted registers.",
+        "trendAverage": "Average",
+        "trendEmptyTitle": "No attendance trend yet",
+        "trendEmpty": "The trend appears after registers have been submitted on two school days.",
+        "attendanceEmptyTitle": "No registers marked today",
+        "mixEmptyTitle": "No community data yet",
+        "levelsEmptyTitle": "No learners placed yet",
+        "sexEmptyTitle": "No learner data yet",
+        "levelsTitle": "Learners by level",
+        "levelsDescription": "Active enrolments in the current academic year.",
+        "sexTitle": "Learners by sex",
+        "sexDescription": "Current learners, as recorded on their profiles.",
+        "noLevel": "No level",
+        "notRecorded": "Not recorded",
+        "learnerAccounts": "Learner accounts"
+      },
+      "academicsTitle": "Academic year",
+      "noActiveYear": "No current year",
+      "currentPeriod": "Current period",
+      "counts": {
+        "levels": "Levels",
+        "courses": "Subjects",
+        "classes": "Classes"
+      },
+      "partialError": "Some dashboard sections could not be loaded. Try again in a moment."
     },
     "mail": {
       "title": "Institution email",
@@ -254,7 +767,6 @@
       "fromEmail": "From email",
       "replyTo": "Reply-to",
       "save": "Save SMTP settings",
-      "saveSuccess": "SMTP settings saved. This institution now sends its own mail with this server.",
       "saveError": "Could not save the SMTP settings.",
       "testTitle": "Send a test",
       "testDescription": "Test the effective configuration before relying on it for school mail.",
@@ -267,7 +779,29 @@
       "loadError": "Could not load the email settings.",
       "loading": "Loading email settings…",
       "portStartTls": "587 · STARTTLS",
-      "portTls": "465 · TLS"
+      "portTls": "465 · TLS",
+      "statusActive": "Active",
+      "statusDefault": "Default",
+      "serverTitle": "SMTP server",
+      "serverDescription": "The server your institution uses to send email.",
+      "sendersTitle": "Sender addresses",
+      "sendersDescription": "Send each kind of email from its own address. Empty fields use the main address above.",
+      "sendersSave": "Save sender addresses",
+      "testPurpose": "Send it as",
+      "purposes": {
+        "account": {
+          "title": "Sign-in and security",
+          "description": "Password resets, email verification and security notices. A no-reply address suits these."
+        },
+        "invitation": {
+          "title": "Invitations",
+          "description": "Invitations for staff, guardians and learners to join."
+        },
+        "admissions": {
+          "title": "Admissions",
+          "description": "Received applications, offers and decisions sent to families."
+        }
+      }
     }
   },
   "levels": {
@@ -389,14 +923,16 @@
     "poweredBy": "Powered by Athena",
     "privacy": "Privacy",
     "terms": "Terms",
+    "verifyEmail": "Verify email",
     "columns": {
-      "portal": "Portal",
-      "account": "Account",
-      "legal": "Legal"
+      "explore": "Explore",
+      "support": "Support",
+      "account": "Account"
     }
   },
   "legal": {
-    "updated": "Last updated {date}"
+    "updated": "Last updated {date}",
+    "contents": "On this page"
   },
   "privacy": {
     "title": "Privacy notice",
@@ -487,6 +1023,3597 @@
     "ADMIN_REQUIRED": "Only institution administrators can change these settings.",
     "RATE_LIMITED": "Too many attempts. Wait a minute and try again.",
     "MAIL_DELIVERY_FAILED": "The mail server rejected the message. Check the host, port and credentials.",
-    "SERVICE_UNAVAILABLE": "The service is temporarily unavailable. Please try again."
+    "SERVICE_UNAVAILABLE": "The service is temporarily unavailable. Please try again.",
+    "CURRENT_SESSION": "Use sign out to end the session on this device.",
+    "SESSION_NOT_FOUND": "That device is already signed out.",
+    "FORBIDDEN": "You do not have access to this.",
+    "INSTITUTION_NOT_FOUND": "That school could not be found.",
+    "CODE_TAKEN": "That code is already used. Choose another one.",
+    "LAST_ACTIVE_INSTITUTION": "Keep at least one school active.",
+    "MAIN_CAMPUS_INACTIVE": "The main campus must stay active.",
+    "MAIN_CAMPUS_REQUIRED": "Each school needs a main campus. Make another campus the main one first.",
+    "CAMPUS_NOT_FOUND": "That campus could not be found.",
+    "YEAR_NAME_TAKEN": "An academic year with that name already exists.",
+    "PERIODS_OUTSIDE_YEAR": "{names} would fall outside these dates. Change those dates first.",
+    "YEAR_CLOSED": "This academic year is closed and can no longer be changed.",
+    "INVALID_STATUS_CHANGE": "That status change isn't allowed.",
+    "PERIOD_OUTSIDE_YEAR": "The dates must lie inside {name}, which runs from {start} to {end}.",
+    "PERIOD_OVERLAP": "These dates overlap {name}, which runs from {start} to {end}. Change one of them first.",
+    "YEAR_NOT_ACTIVE": "Make the academic year current first.",
+    "YEAR_NOT_FOUND": "That academic year could not be found.",
+    "PERIOD_NOT_FOUND": "That period could not be found.",
+    "LEVEL_IN_USE": "Classes still use this. Hide it instead of deleting it.",
+    "INVALID_LEVEL_ORDER": "The list changed in the meantime. Reload and try again.",
+    "LEVELS_EXIST": "This school already has a list. Add entries one by one instead.",
+    "LEVEL_NOT_FOUND": "That entry could not be found.",
+    "PROGRAMME_IN_USE": "Classes still use this programme. Archive it instead.",
+    "PROGRAMME_NOT_FOUND": "That programme could not be found.",
+    "COURSE_NOT_FOUND": "That subject could not be found.",
+    "INVALID_REFERENCE": "Choose values that belong to this school.",
+    "CLASS_NOT_FOUND": "That class could not be found.",
+    "SELF_CHANGE": "You can't change your own role or access.",
+    "ROLE_NOT_ALLOWED": "You can't give or change that role because it allows more than you can do.",
+    "LAST_ADMIN": "Keep at least one active tenant administrator.",
+    "MEMBER_PENDING": "This person hasn't finished signing up yet.",
+    "MEMBER_NOT_FOUND": "That person could not be found.",
+    "ALREADY_MEMBER": "This person already has access to this institution.",
+    "INVITATION_EXISTS": "There is already a pending invitation for this email. Resend it instead.",
+    "INVITATION_CLOSED": "This invitation was already accepted or revoked.",
+    "RESEND_TOO_SOON": "The invitation was just sent. Wait a minute before sending it again.",
+    "INVITATION_INVALID": "This invitation can't be used. Ask your administrator for a new one.",
+    "PASSWORD_REQUIRED": "Choose a password to finish setting up your account.",
+    "APP_URL_INVALID": "This invitation link could not be built for your school address. Contact support.",
+    "INVITATION_NOT_FOUND": "That invitation no longer exists.",
+    "PERIOD_CLOSED": "This period is closed and can no longer be edited.",
+    "LEARNER_NOT_FOUND": "That learner could not be found.",
+    "GUARDIAN_NOT_FOUND": "That guardian could not be found.",
+    "ENROLMENT_NOT_FOUND": "That enrolment could not be found.",
+    "HOUSE_NOT_FOUND": "That house could not be found.",
+    "ADMISSION_NUMBER_TAKEN": "Another learner already has this admission number.",
+    "ADMISSION_NUMBER_UNAVAILABLE": "An admission number could not be generated. Type one in yourself.",
+    "GUARDIAN_ALREADY_LINKED": "This guardian is already linked to the learner.",
+    "ALREADY_ENROLLED": "This learner is already in a class for that academic year. Move them instead.",
+    "CLASS_FULL": "This class is full. Raise its capacity, choose another class or enrol anyway.",
+    "CLASS_ARCHIVED": "This class is archived and cannot take new learners.",
+    "LEARNER_NOT_ACTIVE": "Only current learners can be placed in a class. Re-admit the learner first.",
+    "ENROLMENT_CLOSED": "This enrolment has already ended.",
+    "SAME_CLASS": "The learner is already in this class.",
+    "DIFFERENT_YEAR": "Learners can only move to a class in the same academic year.",
+    "STATUS_UNCHANGED": "The learner already has this status.",
+    "INVALID_DATE": "That date is before the learner's admission or enrolment date.",
+    "HOUSE_IN_USE": "Learners still belong to this house. Deactivate it instead.",
+    "CLASS_IN_USE": "Learners have been enrolled in this class. Archive it instead of deleting it.",
+    "NOT_CLASS_TEACHER": "You can only take registers for the classes you are assigned to.",
+    "REGISTER_DATE_IN_FUTURE": "Registers cannot be taken for a day that has not come yet.",
+    "REGISTER_WINDOW_PASSED": "This register is too old for you to change. Ask someone who manages attendance to correct it.",
+    "NOT_A_SCHOOL_DAY": "This day is not a school day for this school.",
+    "DATE_OUTSIDE_YEAR": "The date is outside the class's academic year.",
+    "INVALID_SESSION": "This school does not take that register. Check the register settings.",
+    "REGISTER_CHANGED": "Someone else saved this register while you were working. Reload it to see their marks.",
+    "REGISTER_INCOMPLETE": "Mark every learner before submitting the register.",
+    "LEARNER_NOT_IN_CLASS": "A learner in this register is not in the class on that day. Reload the register.",
+    "CORRECTION_REASON_REQUIRED": "Give a reason for changing marks on a submitted register.",
+    "ASSESSMENT_NOT_FOUND": "The assessment was not found.",
+    "SCHEME_NOT_FOUND": "The grading scheme was not found.",
+    "COMPONENT_NOT_FOUND": "The assessment component was not found.",
+    "COMPONENT_NOT_FOR_CLASS": "This component is not part of the assessment structure for this class.",
+    "COMPONENT_IN_USE": "Assessments are filed under a component you removed. Move or delete them first.",
+    "NO_COMPONENTS": "Set up the assessment components and weights in Settings before creating assessments.",
+    "INVALID_BANDS": "The grade bands must cover 0–100 without gaps or overlaps.",
+    "SCHEME_RETIRED": "This grading scheme was replaced by a newer version. Reload and try again.",
+    "SCHEME_IN_USE": "Results were published with this grading scheme, so it cannot be deleted.",
+    "PERIOD_NOT_IN_CLASS_YEAR": "The term is not part of the class's academic year.",
+    "DATE_OUTSIDE_PERIOD": "The assessment date is outside the term.",
+    "MAX_BELOW_SCORES": "Some learners already scored more than this maximum. Raise it or correct those marks first.",
+    "ASSESSMENT_HAS_MARKS": "Marks have been entered for this assessment. Clear them before deleting it.",
+    "MARKS_CHANGED": "Someone else saved these marks while you were working. Reload and try again.",
+    "RESULTS_PUBLISHED": "The term results of this class are published. Reopen them before changing marks.",
+    "MARKS_INCOMPLETE": "Enter a score or flag for every learner before publishing.",
+    "INVALID_MARK": "A score is above the maximum, or a learner has both a score and a flag.",
+    "MARK_REMOVAL_NOT_ALLOWED": "Marks of a published assessment can be changed but not removed.",
+    "PUBLISH_FORBIDDEN": "Only people who manage assessment can publish or reopen results.",
+    "HEAD_REMARK_FORBIDDEN": "Only people who manage assessment can write the head teacher's remark.",
+    "LEARNER_NOT_IN_TERM": "The learner was not in a class during this term.",
+    "ROLE_EXCEEDS_ACCESS": "This role includes access you don't have, so you can't give, change or remove it.",
+    "ROLE_NOT_FOUND": "That role no longer exists.",
+    "ROLE_NAME_TAKEN": "Another role already has this name.",
+    "NOT_STAFF": "Only active staff can hold these roles.",
+    "FEES_NOT_FOUND": "Those fees could not be found.",
+    "FEES_INVOICED": "Invoices were already issued from these fees, so they can no longer be changed. Copy them instead.",
+    "FEES_NAME_TAKEN": "Fees with that name already exist this year.",
+    "INVOICE_NOT_FOUND": "That invoice could not be found.",
+    "INVOICE_CANCELLED": "That invoice was already cancelled.",
+    "DUE_DATE_PAST": "The due date can't be in the past.",
+    "DISCOUNT_TOO_LARGE": "The discount is more than the invoice.",
+    "PAYMENT_NOT_FOUND": "That payment could not be found.",
+    "PAYMENT_REVERSED": "That payment was already reversed.",
+    "PAYMENT_IN_FUTURE": "The payment date can't be in the future.",
+    "PAYMENT_REPEATED": "This form was already used for another payment. Close it and start again.",
+    "INTAKE_NOT_FOUND": "That intake could not be found.",
+    "INTAKE_NAME_TAKEN": "An intake with that name already exists.",
+    "INTAKE_IN_USE": "This intake already has applications, so that can't be changed.",
+    "INTAKE_CLOSED": "This intake is not taking applications.",
+    "LEVEL_HAS_APPLICATIONS": "A level that already has applications can't be removed.",
+    "APPLICATION_NOT_FOUND": "This application could not be found. Check that the link is complete.",
+    "ALREADY_APPLIED": "This child already has an application for this intake.",
+    "LEVEL_FULL": "Every place at this level has been offered.",
+    "OFFER_EXPIRED": "This offer has expired. Contact the school.",
+    "OFFER_DATE_PAST": "The answer date can't be in the past.",
+    "BIRTH_DATE_INVALID": "Check the date of birth.",
+    "ACCESS_ALREADY_LINKED": "This person or account is already linked. Reload the page to see the current state.",
+    "ACCOUNT_DISABLED": "This person's account is disabled. An administrator can enable it under People.",
+    "PHOTO_TOO_LARGE": "The photo is too large. Choose a smaller one.",
+    "PHOTO_TYPE_INVALID": "Choose a PNG, JPEG or WebP picture.",
+    "PHOTO_NOT_FOUND": "This learner has no photo.",
+    "SLOT_NOT_FOUND": "That period no longer exists. Reload the page.",
+    "SLOT_IN_USE": "Lessons still use a period you removed. Remove those lessons first.",
+    "TEACHER_BUSY": "This teacher already has a lesson at that time.",
+    "ROOM_BUSY": "That room is already used at that time.",
+    "TIMETABLE_EMPTY": "Add at least one lesson before publishing.",
+    "TIMETABLE_NOT_EMPTY": "This term already has lessons.",
+    "COPY_YEAR": "Copy between terms of the same academic year.",
+    "ACTIVITY_NOT_FOUND": "That activity no longer exists.",
+    "COURSE_IN_USE": "This subject is still used. Hide it instead of deleting it.",
+    "POSITION_NOT_FOUND": "That position no longer exists. Reload the page.",
+    "POSITION_CYCLE": "A position can't report to itself or to a position below it.",
+    "HOLDER_NOT_STAFF": "Only active staff can hold a position.",
+    "ORGANOGRAM_NOT_EMPTY": "The organogram already has positions.",
+    "CODE_INVALID": "That code is not right. Try the next code your app shows.",
+    "CHALLENGE_INVALID": "This sign-in has expired. Enter your password again.",
+    "TOO_MANY_CODES": "Too many wrong codes. Wait an hour and try again.",
+    "TWO_FACTOR_ON": "Two-step sign-in is already on.",
+    "TWO_FACTOR_OFF": "Two-step sign-in is not on for this account.",
+    "TWO_FACTOR_UNAVAILABLE": "Two-step sign-in is not set up on this server.",
+    "MEMBER_SHARED": "This account also belongs to another institution, so it can't be reset here.",
+    "IN_USE": "It is still used by {uses}. Remove those first, then try again.",
+    "YEAR_STARTED": "{name} is current or closed, so it is kept for your records. Only a planned year can be deleted.",
+    "PERIOD_STARTED": "{name} is current or closed, so it is kept for your records. Only a planned term can be deleted.",
+    "PLATFORM_TWO_FACTOR_REQUIRED": "Turn on two-step sign-in before you manage schools.",
+    "SCHOOL_SLUG_TAKEN": "Another school already uses the short name {slug}. Choose another one.",
+    "SCHOOL_ADDRESS_TAKEN": "Another school already uses {host}. Choose another short name.",
+    "SCHOOL_ADDRESS_NOT_SET": "The system has no address for new schools yet. Set NITRO_SCHOOL_HOST_SUFFIX.",
+    "SCHOOL_NOT_FOUND": "That school could not be found.",
+    "SCHOOL_CLOSED": "This school is not open, so nobody can join it.",
+    "SCHOOL_HAS_ADMIN": "This school already has an administrator, who can invite others.",
+    "CODES_TAKEN": "Already used: {codes}. Change these codes and save again.",
+    "MAIL_SERVER_NOT_SET": "Save your own mail server before choosing sender addresses."
+  },
+  "recordUses": {
+    "lessons": "lessons on the timetable",
+    "registers": "attendance registers",
+    "assessments": "assessments",
+    "results": "published results",
+    "remarks": "report card remarks",
+    "fees": "fees",
+    "invoices": "invoices",
+    "payments": "payments",
+    "classes": "classes",
+    "learners": "learners",
+    "intakes": "admission intakes",
+    "applications": "applications",
+    "years": "an academic year",
+    "other": "other records"
+  },
+  "roles": {
+    "tenant_admin": "Tenant administrator",
+    "institution_admin": "Institution administrator",
+    "principal": "Principal",
+    "registrar": "Registrar",
+    "admissions_officer": "Admissions officer",
+    "teacher": "Teacher",
+    "teaching_assistant": "Teaching assistant",
+    "finance_officer": "Finance officer",
+    "bursar": "Bursar",
+    "hr_officer": "HR officer",
+    "payroll_officer": "Payroll officer",
+    "librarian": "Librarian",
+    "transport_manager": "Transport manager",
+    "hostel_warden": "Hostel warden",
+    "nurse": "Nurse",
+    "counselor": "Counsellor",
+    "guardian": "Parent or guardian",
+    "learner": "Learner",
+    "auditor": "Auditor",
+    "integration": "Integration",
+    "staff": "Staff member"
+  },
+  "form": {
+    "emailPlaceholder": "you{'@'}school.edu",
+    "password": {
+      "show": "Show password",
+      "hide": "Hide password",
+      "rules": {
+        "length": "At least 12 characters",
+        "case": "Upper and lower case",
+        "number": "A number",
+        "symbol": "A symbol"
+      },
+      "strength": {
+        "empty": "—",
+        "weak": "Weak",
+        "fair": "Fair",
+        "strong": "Strong"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your profile, security and preferences.",
+    "tabs": {
+      "profile": "Profile",
+      "security": "Security",
+      "preferences": "Preferences",
+      "institution": "Institution",
+      "email": "Email",
+      "schools": "Schools",
+      "attendance": "Attendance",
+      "assessment": "Assessment",
+      "invoices": "Invoices"
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "How you appear to staff and other members of this institution.",
+      "nameHint": "Shown in menus, messages and records.",
+      "emailHint": "Used to sign in. Contact your institution to change it.",
+      "verified": "Email address verified",
+      "unverified": "Email address not verified yet",
+      "role": "Role",
+      "memberSince": "Member since",
+      "lastLogin": "Last sign-in",
+      "membershipTitle": "Membership",
+      "membershipDescription": "Your place in this institution. Administrators manage roles.",
+      "saveError": "Could not save your profile.",
+      "loadError": "Could not load your profile."
+    },
+    "sessions": {
+      "title": "Signed-in devices",
+      "description": "Devices signed in to your account at this institution. Sign out any you do not recognise.",
+      "revokeOthers": "Sign out other devices",
+      "revoke": "Sign out",
+      "current": "This device",
+      "lastActive": "Active {time}",
+      "signedIn": "Signed in {date}",
+      "unknownDevice": "Unknown device",
+      "loadError": "Could not load your signed-in devices."
+    },
+    "preferences": {
+      "languageTitle": "Language",
+      "languageDescription": "The language used for menus, pages and messages on this device.",
+      "languageSaved": "Language updated",
+      "appearanceTitle": "Appearance",
+      "appearanceDescription": "Choose how the portal looks on this device.",
+      "appearance": {
+        "light": "Bright background, dark text.",
+        "dark": "Easier on the eyes in low light.",
+        "system": "Follow your device setting."
+      },
+      "radius": {
+        "title": "Corner style",
+        "description": "Personalise button, input and card corner roundness on this device.",
+        "saved": "Corner style updated",
+        "options": {
+          "sharp": {
+            "label": "Sharp",
+            "description": "Crisp minimal edges."
+          },
+          "balanced": {
+            "label": "Balanced",
+            "description": "Athena's default feel."
+          },
+          "soft": {
+            "label": "Soft",
+            "description": "Gentle rounded corners."
+          },
+          "rounded": {
+            "label": "Rounded",
+            "description": "Friendly pill-like cards."
+          }
+        },
+        "savedDescription": "Buttons, fields and cards now use it on this device."
+      },
+      "schoolTheme": {
+        "title": "School theme colours",
+        "description": "Brand colours applied across the portal for everyone at this institution.",
+        "manage": "Customise colours",
+        "activeNote": "School colours are configured by institution administrators.",
+        "primary": "Primary",
+        "neutral": "Neutral"
+      },
+      "languageSavedDescription": "Menus, pages and messages now use it on this device."
+    },
+    "theme": {
+      "title": "School colours and theme",
+      "description": "Choose your school's primary brand colour and neutral surface tone using Nuxt UI colours. Changes apply to everyone at this institution.",
+      "reset": "Reset colours",
+      "primaryTitle": "Primary colour",
+      "primaryDescription": "Used for primary buttons, active navigation, progress bars, chart highlights and accents.",
+      "neutralTitle": "Neutral surface tone",
+      "neutralDescription": "Subtle undertone for backgrounds, borders, cards and body typography.",
+      "previewTitle": "Live preview",
+      "previewHint": "Click any swatch above to preview across the portal before saving.",
+      "previewPrimaryButton": "Primary action",
+      "previewSoftButton": "Secondary action",
+      "previewBadge": "Active term",
+      "colors": {
+        "brand": "Athena pine",
+        "emerald": "Emerald",
+        "green": "Green",
+        "teal": "Teal",
+        "cyan": "Cyan",
+        "sky": "Sky",
+        "blue": "Blue",
+        "indigo": "Indigo",
+        "violet": "Violet",
+        "purple": "Purple",
+        "fuchsia": "Fuchsia",
+        "pink": "Pink",
+        "rose": "Rose",
+        "red": "Red",
+        "orange": "Orange",
+        "amber": "Amber",
+        "yellow": "Yellow",
+        "lime": "Lime"
+      },
+      "neutrals": {
+        "zinc": "Zinc",
+        "slate": "Slate",
+        "stone": "Stone",
+        "gray": "Gray",
+        "neutral": "Neutral"
+      },
+      "schoolColour": "Your school colour",
+      "schoolColourHint": "Hex code, for example from your crest",
+      "openColourPicker": "Pick a colour",
+      "matched": "Closest match: {color}. You can still pick another below.",
+      "noHue": "This colour is a grey, so it has no matching accent. Pick one below."
+    },
+    "institution": {
+      "title": "Institution",
+      "description": "Details that apply to everyone at this institution.",
+      "logo": "School logo",
+      "logoHint": "PNG, JPEG or WebP up to 256 KB. Shown in the header, sidebar and sign-in pages.",
+      "logoUpload": "Upload logo",
+      "logoReplace": "Change logo",
+      "logoRemove": "Remove",
+      "logoInvalidType": "Choose a PNG, JPEG or WebP image.",
+      "logoTooLarge": "That image is too large. Choose one under 256 KB.",
+      "logoReadError": "Could not read that image. Try another file.",
+      "name": "Institution name",
+      "nameHint": "Shown on every page, in emails and on sign-in.",
+      "defaultLocale": "Default language",
+      "defaultLocaleHint": "Used for new visitors and outgoing email.",
+      "timezone": "Time zone",
+      "timezoneHint": "Used for dates, deadlines and timetables.",
+      "timezoneSearch": "Search time zones…",
+      "selfSignup": "Self-service sign-up",
+      "selfSignupHint": "Let learners and guardians create their own accounts. When off, accounts come from invitations only.",
+      "domainsTitle": "Web addresses",
+      "domainsDescription": "Where this institution's portal is available.",
+      "domainsNote": "To add or change a web address, contact platform support so the domain can be verified.",
+      "primary": "Primary",
+      "verified": "Verified",
+      "pending": "Pending verification",
+      "noDomains": "No web addresses yet.",
+      "detailsTitle": "Account details",
+      "slug": "Institution ID",
+      "status": "Status",
+      "created": "Created",
+      "statuses": {
+        "trial": "Trial",
+        "active": "Active",
+        "past_due": "Payment due",
+        "suspended": "Suspended",
+        "offboarding": "Offboarding",
+        "deleted": "Deleted"
+      },
+      "saveError": "Could not save the institution settings.",
+      "loadError": "Could not load the institution settings."
+    },
+    "schools": {
+      "title": "Schools and campuses",
+      "description": "Each school keeps its own calendar, levels and classes. Add another school if your institution runs more than one.",
+      "add": "Add school",
+      "edit": "Edit school",
+      "loadError": "Your schools could not be loaded.",
+      "empty": {
+        "title": "Add your first school",
+        "description": "Tell Athena what kind of school you run. It sets sensible defaults for levels, the school calendar and the words used across the portal."
+      },
+      "campuses": "Campuses",
+      "addCampus": "Add campus",
+      "editCampus": "Edit campus",
+      "main": "Main",
+      "details": "{type} · {calendar} · {currency}",
+      "sections": {
+        "identity": "School",
+        "calendar": "Calendar and money",
+        "contact": "Contact",
+        "address": "Address",
+        "system": "Education system",
+        "levels": "Levels",
+        "profile": "Profile",
+        "wording": "Wording"
+      },
+      "form": {
+        "name": "Name",
+        "code": "Code",
+        "codeHint": "Short code used in exports and records, for example AKM-PRI.",
+        "type": "Type of school",
+        "typeHint": "Sets the default levels, calendar and wording. You can change them later.",
+        "calendar": "School calendar",
+        "calendarHint": "How the academic year is divided.",
+        "timezone": "Time zone",
+        "currency": "Currency",
+        "currencyHint": "Fees and invoices use this currency.",
+        "locale": "Default language",
+        "email": "Email",
+        "phone": "Phone",
+        "website": "Website",
+        "addressLine1": "Street address",
+        "addressLine2": "Area or building",
+        "city": "City or town",
+        "region": "Region or state",
+        "postalCode": "Postal code",
+        "country": "Country code",
+        "countryHint": "Two letters, for example GH.",
+        "status": "Status",
+        "isMain": "Main campus",
+        "isMainHint": "The main campus is used when nothing else is chosen.",
+        "campusTimezone": "Time zone",
+        "campusTimezoneHint": "Leave empty to use the school's time zone.",
+        "system": "Education system",
+        "systemHint": "Suggests levels, exams and wording. Everything stays editable.",
+        "ownership": "Ownership",
+        "genderPolicy": "Learners",
+        "boarding": "Day or boarding",
+        "registration": "Registration number",
+        "registrationHint": "GES or NaSIA licence, EMIS code, or the number your regulator issues.",
+        "district": "District or municipality",
+        "levelTerm": "A level is called",
+        "groupTerm": "A teaching group is called",
+        "subjectTerm": "A subject is called",
+        "wordingHint": "Use the words your teachers and parents already use. Every screen follows them.",
+        "wordingExample": "For example: {level} 2 · {group} 2A · {subject}"
+      },
+      "types": {
+        "early_years": "Pre-school (creche, nursery, KG)",
+        "basic": "Basic school (creche to JHS)",
+        "primary": "Primary school",
+        "secondary": "Secondary or senior high school",
+        "combined": "Combined school (creche to SHS, K–12)",
+        "tvet": "Technical and vocational",
+        "college": "College",
+        "university": "University",
+        "training": "Training provider"
+      },
+      "calendars": {
+        "terms": "Terms",
+        "semesters": "Semesters",
+        "trimesters": "Trimesters",
+        "quarters": "Quarters",
+        "blocks": "Blocks or modules",
+        "rolling": "Rolling intakes",
+        "year_round": "Year-round"
+      },
+      "statuses": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "closed": "Closed"
+      },
+      "campusStatuses": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "systems": {
+        "ghana": {
+          "label": "Ghana (GES)",
+          "hint": "Creche, Nursery, KG, Primary or Basic 1–6, JHS and SHS, with BECE and WASSCE."
+        },
+        "nigeria": {
+          "label": "Nigeria",
+          "hint": "Nursery, Primary 1–6, JSS 1–3 and SSS 1–3, with Common Entrance, BECE, WASSCE and NECO."
+        },
+        "british": {
+          "label": "British or Cambridge",
+          "hint": "Nursery, Reception and Year 1–13, with Checkpoint, IGCSE and A Level."
+        },
+        "american": {
+          "label": "American",
+          "hint": "Pre-K, Kindergarten and Grade 1–12."
+        },
+        "ib": {
+          "label": "International Baccalaureate",
+          "hint": "Early Years, PYP, MYP and the Diploma Programme."
+        },
+        "francophone": {
+          "label": "Francophone",
+          "hint": "Maternelle, CP–CM2, 6e–3e and Seconde–Terminale, with CEPE, BEPC and the Baccalauréat."
+        },
+        "custom": {
+          "label": "Custom",
+          "hint": "Start empty and name every level yourself."
+        }
+      },
+      "stageNames": {
+        "generic": {
+          "creche": "Creche or daycare",
+          "nursery": "Nursery",
+          "kindergarten": "Kindergarten",
+          "primary": "Primary",
+          "lower_secondary": "Lower secondary",
+          "upper_secondary": "Upper secondary",
+          "sixth_form": "Sixth form or pre-university",
+          "tertiary": "Tertiary",
+          "vocational": "Technical and vocational"
+        },
+        "ghana": {
+          "creche": "Creche",
+          "nursery": "Nursery",
+          "kindergarten": "Kindergarten (KG)",
+          "primary": "Primary (Basic 1–6)",
+          "lower_secondary": "Junior High School (JHS)",
+          "upper_secondary": "Senior High School (SHS)",
+          "tertiary": "Tertiary",
+          "vocational": "TVET"
+        },
+        "nigeria": {
+          "lower_secondary": "Junior Secondary (JSS)",
+          "upper_secondary": "Senior Secondary (SSS)"
+        },
+        "british": {
+          "creche": "Pre-nursery",
+          "nursery": "Nursery (FS1)",
+          "kindergarten": "Reception (FS2)",
+          "primary": "Primary (Key Stages 1–2)",
+          "lower_secondary": "Key Stage 3",
+          "upper_secondary": "Key Stage 4 (IGCSE)",
+          "sixth_form": "Sixth form (A Level)"
+        },
+        "american": {
+          "creche": "Preschool",
+          "nursery": "Pre-K",
+          "primary": "Elementary school",
+          "lower_secondary": "Middle school",
+          "upper_secondary": "High school",
+          "tertiary": "College"
+        },
+        "ib": {
+          "nursery": "Early Years",
+          "primary": "Primary Years Programme",
+          "lower_secondary": "Middle Years (MYP 1–3)",
+          "upper_secondary": "Middle Years (MYP 4–5)",
+          "sixth_form": "Diploma Programme"
+        },
+        "francophone": {
+          "creche": "Crèche",
+          "kindergarten": "Maternelle",
+          "primary": "Élémentaire",
+          "lower_secondary": "Collège",
+          "upper_secondary": "Lycée",
+          "tertiary": "Université"
+        }
+      },
+      "ownerships": {
+        "public": "Public (government)",
+        "private": "Private",
+        "mission": "Mission or faith-based",
+        "community": "Community",
+        "international": "International"
+      },
+      "genderPolicies": {
+        "mixed": "Mixed",
+        "boys": "Boys only",
+        "girls": "Girls only"
+      },
+      "boardingTypes": {
+        "day": "Day",
+        "boarding": "Boarding",
+        "day_and_boarding": "Day and boarding"
+      },
+      "notSet": "Not set",
+      "wizard": {
+        "title": "Add a school",
+        "description": "Four short steps. Everything can be changed later.",
+        "back": "Back",
+        "next": "Continue",
+        "create": "Create school",
+        "cancel": "Cancel",
+        "steps": {
+          "school": {
+            "title": "School",
+            "description": "Name, type and system"
+          },
+          "levels": {
+            "title": "Levels",
+            "description": "Stages and their names"
+          },
+          "wording": {
+            "title": "Wording",
+            "description": "Words and calendar"
+          },
+          "details": {
+            "title": "Details",
+            "description": "Profile and contact"
+          }
+        },
+        "summary": "{levels} levels · {programmes} programmes"
+      },
+      "planner": {
+        "stages": "Stages this school runs",
+        "stagesHint": "Tick every stage the school teaches. Many basic schools run creche to JHS; most senior high schools stand alone.",
+        "naming": "Naming",
+        "name": "Name",
+        "code": "Code",
+        "exam": "Exam at the end",
+        "examPlaceholder": "None",
+        "addLevel": "Add level",
+        "removeLevel": "Remove level",
+        "empty": "Pick at least one stage, or add levels yourself.",
+        "customHint": "Add each level in teaching order. Names are exactly what teachers and parents will see.",
+        "count": "No levels | 1 level | {count} levels",
+        "duplicateCode": "Code {code} is used more than once.",
+        "later": "Set up levels later",
+        "laterHint": "You can add levels from Academics at any time.",
+        "programmes": "Programmes",
+        "programmesHint": "Senior high electives. Untick any the school does not offer."
+      }
+    },
+    "invoices": {
+      "title": "Invoice design",
+      "description": "How invoices of {school} look when they are printed or saved as PDF.",
+      "useDefault": "Use the default design",
+      "saved": "Invoice design saved",
+      "saveError": "The invoice design could not be saved.",
+      "loadError": "The invoice design could not be loaded.",
+      "layout": "Layout",
+      "layouts": {
+        "classic": {
+          "label": "Classic",
+          "description": "School on the left, title on the right"
+        },
+        "banner": {
+          "label": "Banner",
+          "description": "A band in your colour across the top"
+        },
+        "centered": {
+          "label": "Letterhead",
+          "description": "Logo and school name in the middle"
+        }
+      },
+      "paper": "Paper size",
+      "papers": {
+        "a4": "A4",
+        "a5": "A5 (half of A4)",
+        "letter": "US Letter"
+      },
+      "ownColour": "Use a different colour",
+      "ownColourHint": "Otherwise invoices follow your school colour.",
+      "show_logo": "Show the logo",
+      "show_contact": "Show address and contact details",
+      "show_balance": "Show what is paid and still owed",
+      "heading": "Title on the invoice",
+      "instructions": "How to pay",
+      "instructionsHint": "Bank account or mobile money number, and what to write as the reference.",
+      "footer": "Note at the bottom",
+      "signature": "Signature line",
+      "signatureHint": "Who signs, for example Bursar.",
+      "preview": "Preview with sample figures",
+      "sample": {
+        "title": "Term 1 fees",
+        "learner": "Ama Mensah",
+        "class": "Primary 4"
+      }
+    }
+  },
+  "academics": {
+    "title": "Academics",
+    "description": "Set up the school year, levels, programmes, subjects and classes.",
+    "tabs": {
+      "calendar": "Calendar",
+      "levels": "Levels",
+      "programmes": "Programmes",
+      "subjects": "Subjects and courses",
+      "classes": "Classes",
+      "houses": "Houses"
+    },
+    "school": "School",
+    "loadError": "This could not be loaded.",
+    "noSchool": {
+      "title": "Add a school first",
+      "description": "Academic setup belongs to a school. Add your school in Settings to start.",
+      "action": "Add a school"
+    },
+    "readOnly": "You can view this setup. Ask an administrator or registrar to change it.",
+    "periodKinds": {
+      "term": "Term",
+      "semester": "Semester",
+      "trimester": "Trimester",
+      "quarter": "Quarter",
+      "block": "Block",
+      "intake": "Intake",
+      "session": "Session"
+    },
+    "periodStatus": {
+      "planned": "Planned",
+      "active": "Current",
+      "closed": "Closed"
+    },
+    "catalogStatus": {
+      "draft": "Draft",
+      "active": "Active",
+      "archived": "Archived"
+    },
+    "years": {
+      "title": "Academic years",
+      "description": "The current year drives classes, attendance and reports. Only one year is current at a time.",
+      "add": "New academic year",
+      "edit": "Edit academic year",
+      "empty": {
+        "title": "No academic year yet",
+        "description": "Create the current school year. Athena can split it into terms or semesters for you."
+      },
+      "dates": "{start} – {end}",
+      "classCount": "Classes: {count}",
+      "activate": "Make current",
+      "close": "Close year",
+      "delete": "Delete year",
+      "activateConfirm": {
+        "title": "Make {name} the current year?",
+        "description": "Any other current year is closed. Closed years can no longer be edited."
+      },
+      "closeConfirm": {
+        "title": "Close {name}?",
+        "description": "Closed years and their periods can no longer be edited."
+      },
+      "deleteConfirm": {
+        "title": "Delete {name}?",
+        "description": "The year and its periods are removed. This can't be undone."
+      },
+      "form": {
+        "name": "Name",
+        "nameHint": "For example 2026/27.",
+        "startsOn": "Starts on",
+        "endsOn": "Ends on",
+        "split": "Split into",
+        "splitNone": "Don't split",
+        "count": "How many",
+        "breakWeeks": "Break between them",
+        "breakWeeksUnit": "No break | {count} week | {count} weeks",
+        "plan": "Dates",
+        "planHint": "Check these against your school calendar.",
+        "tooShort": "The year is too short for this many with these breaks. Shorten the breaks or extend the year.",
+        "planOrder": "{name} must end after it starts, inside the year and after the one before it.",
+        "starts": "{name} starts on",
+        "ends": "{name} ends on"
+      },
+      "outside": {
+        "description": "The year runs {year}, but its terms run {terms}. This is fine if the extra days are vacation. If not, match them.",
+        "action": "Use the term dates"
+      }
+    },
+    "periods": {
+      "title": "Periods",
+      "add": "Add period",
+      "edit": "Edit period",
+      "empty": "No periods yet.",
+      "activate": "Make current",
+      "close": "Close",
+      "deleteConfirm": {
+        "title": "Delete {name}?",
+        "description": "This can't be undone."
+      },
+      "form": {
+        "kind": "Type",
+        "name": "Name",
+        "startsOn": "Starts on",
+        "endsOn": "Ends on"
+      },
+      "break": "Break · {duration}",
+      "breakDays": "{count} day | {count} days",
+      "breakWeeks": "{count} week | {count} weeks",
+      "noBreak": "No break",
+      "noBreakConfirm": {
+        "title": "No vacation between {previous} and {next}?",
+        "description": "{next} starts right after {previous} ends. Most schools have a vacation in between.",
+        "action": "Yes, no break"
+      }
+    },
+    "levels": {
+      "description": "Listed from first to last. Classes and learners are grouped by these.",
+      "add": "Add",
+      "edit": "Edit",
+      "useTemplate": "Set up from a template",
+      "empty": {
+        "title": "Set up your {levels}",
+        "description": "Start from the usual list for your education system, or add your own one at a time."
+      },
+      "ages": "Ages {from}–{to}",
+      "agesFrom": "From age {from}",
+      "hidden": "Hidden",
+      "reordered": "Order saved",
+      "deleteConfirm": {
+        "title": "Delete {name}?",
+        "description": "This can't be undone."
+      },
+      "form": {
+        "code": "Code",
+        "codeHint": "Short code, for example KG1, B4 or SHS2.",
+        "name": "Name",
+        "ageFrom": "From age",
+        "ageTo": "To age",
+        "active": "In use",
+        "activeHint": "Hidden entries stay on old records but can't be chosen for new classes.",
+        "stage": "Stage",
+        "exam": "Exam at the end",
+        "examHint": "For example BECE, WASSCE, IGCSE or Baccalauréat."
+      },
+      "setUpTitle": "Set up {levels}",
+      "setUpDescription": "Pick the stages this school runs and how each one is named. You can rename, reorder or hide anything later.",
+      "setUpSave": "Create levels",
+      "exam": "{exam} at the end",
+      "noStage": "Other"
+    },
+    "programmes": {
+      "title": "Programmes",
+      "description": "Degrees, diplomas, tracks or streams. Optional for most schools.",
+      "add": "Add programme",
+      "edit": "Edit programme",
+      "empty": {
+        "title": "No programmes yet",
+        "description": "Add programmes if learners follow different courses of study, such as General Science or a BSc."
+      },
+      "duration": "{count} periods",
+      "deleteConfirm": {
+        "title": "Delete {name}?",
+        "description": "This can't be undone."
+      },
+      "columns": {
+        "award": "Award",
+        "duration": "Length",
+        "credits": "Credits"
+      },
+      "form": {
+        "code": "Code",
+        "name": "Name",
+        "description": "Description",
+        "award": "Award",
+        "awardHint": "For example BSc or Certificate II.",
+        "duration": "Length in periods",
+        "credits": "Credits required",
+        "status": "Status"
+      }
+    },
+    "subjects": {
+      "description": "What is taught and assessed.",
+      "add": "Add",
+      "edit": "Edit",
+      "empty": {
+        "title": "Nothing to teach yet",
+        "description": "Add the subjects or courses your school teaches."
+      },
+      "deleteConfirm": {
+        "title": "Delete {name}?",
+        "description": "This can't be undone."
+      },
+      "columns": {
+        "department": "Department",
+        "credits": "Credits"
+      },
+      "form": {
+        "code": "Code",
+        "codeHint": "For example MATH or CS101.",
+        "name": "Name",
+        "description": "Description",
+        "department": "Department",
+        "credits": "Credits",
+        "status": "Status"
+      }
+    },
+    "classes": {
+      "description": "Groups of learners for one academic year.",
+      "add": "Add",
+      "edit": "Edit",
+      "year": "Academic year",
+      "empty": {
+        "title": "Nothing here yet",
+        "description": "Create groups for the academic year, then assign teachers."
+      },
+      "needYear": {
+        "title": "Create an academic year first",
+        "description": "Classes belong to an academic year.",
+        "action": "Go to calendar"
+      },
+      "capacity": "Up to {count}",
+      "noTeacher": "No teacher yet",
+      "deleteConfirm": {
+        "title": "Delete {name}?",
+        "description": "This can't be undone."
+      },
+      "statuses": {
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "columns": {
+        "teachers": "Teachers",
+        "capacity": "Capacity",
+        "campus": "Campus",
+        "programme": "Programme"
+      },
+      "form": {
+        "year": "Academic year",
+        "code": "Code",
+        "codeHint": "For example G4-GOLD.",
+        "name": "Name",
+        "level": "Level",
+        "programme": "Programme",
+        "campus": "Campus",
+        "capacity": "Capacity",
+        "room": "Room",
+        "status": "Status"
+      },
+      "teachers": {
+        "manage": "Teachers",
+        "title": "Teachers for {name}",
+        "description": "The lead teacher is the main contact for the group.",
+        "add": "Add teacher",
+        "person": "Person",
+        "role": "Role",
+        "empty": "No teachers assigned yet.",
+        "noStaff": "There are no active staff yet. Invite staff from People.",
+        "roles": {
+          "lead": "Lead teacher",
+          "co_teacher": "Co-teacher",
+          "assistant": "Assistant"
+        },
+        "subjects": {
+          "title": "Subject teachers",
+          "description": "They enter marks for their own subjects only. Class teachers can enter every subject.",
+          "choose": "Choose subjects",
+          "add": "Add subject teacher"
+        }
+      },
+      "subjectTeachers": "{count} subject teacher | {count} subject teachers"
+    },
+    "vocab": {
+      "level": {
+        "class": {
+          "one": "Class",
+          "many": "Classes"
+        },
+        "grade": {
+          "one": "Grade",
+          "many": "Grades"
+        },
+        "form": {
+          "one": "Form",
+          "many": "Forms"
+        },
+        "year": {
+          "one": "Year",
+          "many": "Years"
+        },
+        "level": {
+          "one": "Level",
+          "many": "Levels"
+        },
+        "stage": {
+          "one": "Stage",
+          "many": "Stages"
+        },
+        "age_group": {
+          "one": "Age group",
+          "many": "Age groups"
+        }
+      },
+      "group": {
+        "class": {
+          "one": "Class",
+          "many": "Classes"
+        },
+        "stream": {
+          "one": "Stream",
+          "many": "Streams"
+        },
+        "section": {
+          "one": "Section",
+          "many": "Sections"
+        },
+        "arm": {
+          "one": "Arm",
+          "many": "Arms"
+        },
+        "form": {
+          "one": "Form group",
+          "many": "Form groups"
+        },
+        "homeroom": {
+          "one": "Homeroom",
+          "many": "Homerooms"
+        },
+        "group": {
+          "one": "Group",
+          "many": "Groups"
+        },
+        "cohort": {
+          "one": "Cohort",
+          "many": "Cohorts"
+        },
+        "room": {
+          "one": "Room",
+          "many": "Rooms"
+        }
+      },
+      "subject": {
+        "subject": {
+          "one": "Subject",
+          "many": "Subjects"
+        },
+        "course": {
+          "one": "Course",
+          "many": "Courses"
+        },
+        "learning_area": {
+          "one": "Learning area",
+          "many": "Learning areas"
+        },
+        "unit": {
+          "one": "Unit",
+          "many": "Units"
+        },
+        "module": {
+          "one": "Module",
+          "many": "Modules"
+        }
+      }
+    }
+  },
+  "people": {
+    "title": "People",
+    "description": "Invite staff, guardians and learners, and choose what each person can do.",
+    "tabs": {
+      "members": "Members",
+      "invitations": "Invitations",
+      "roles": "Roles"
+    },
+    "members": {
+      "search": "Search by name or email",
+      "groups": {
+        "all": "Everyone",
+        "staff": "Staff",
+        "guardians": "Guardians",
+        "learners": "Learners"
+      },
+      "columns": {
+        "name": "Name",
+        "role": "Role",
+        "status": "Status",
+        "lastLogin": "Last sign-in"
+      },
+      "never": "Never",
+      "you": "You",
+      "empty": {
+        "title": "No one found",
+        "description": "Try another search, or invite someone."
+      },
+      "statuses": {
+        "invited": "Pending",
+        "active": "Active",
+        "disabled": "Disabled"
+      },
+      "changeRole": "Change roles",
+      "disable": "Disable access",
+      "enable": "Restore access",
+      "disableConfirm": {
+        "title": "Disable access for {name}?",
+        "description": "They are signed out now and can't sign in until access is restored."
+      },
+      "roleForm": {
+        "title": "Change roles",
+        "description": "Choose what {name} can do.",
+        "role": "Main role",
+        "customRoles": "Extra roles",
+        "customRolesHint": "Access from these roles is added to the main role. Remove one to revoke it.",
+        "customRolesPlaceholder": "No extra roles"
+      },
+      "range": "{from}–{to} of {total}",
+      "loadError": "People could not be loaded.",
+      "resetTwoFactor": "Reset two-step sign-in",
+      "resetTwoFactorConfirm": {
+        "title": "Reset two-step sign-in for {name}?",
+        "description": "Only do this when you are sure it is really them asking. They are signed out and can sign in with their password alone until they set it up again."
+      }
+    },
+    "invitations": {
+      "invite": "Invite people",
+      "showClosed": "Show accepted and revoked",
+      "empty": {
+        "title": "No pending invitations",
+        "description": "Invite staff, guardians or learners by email."
+      },
+      "statuses": {
+        "pending": "Pending",
+        "expired": "Expired",
+        "accepted": "Accepted",
+        "revoked": "Revoked"
+      },
+      "invitedBy": "Invited by {name}",
+      "expires": "Expires {date}",
+      "sentAt": "Sent {date}",
+      "resend": "Resend",
+      "revoke": "Revoke",
+      "revokeConfirm": {
+        "title": "Revoke the invitation for {email}?",
+        "description": "The link in their email stops working."
+      },
+      "form": {
+        "title": "Invite someone",
+        "description": "They get an email with a link to join. Links expire after 7 days.",
+        "name": "Full name",
+        "email": "Email",
+        "role": "Role",
+        "roleHint": "You can change it later.",
+        "submit": "Send invitation"
+      },
+      "loadError": "Invitations could not be loaded."
+    },
+    "roles": {
+      "customTitle": "Your roles",
+      "customDescription": "Create roles that match how your institution works, then give them to staff.",
+      "builtInTitle": "Default roles",
+      "builtInDescription": "Ready-made roles. Change what they allow, or restore the defaults at any time.",
+      "create": "New role",
+      "change": "Change permissions",
+      "copy": "Copy to a new role",
+      "delete": "Delete role",
+      "restore": "Restore defaults",
+      "customised": "Changed",
+      "members": "{count} person | {count} people",
+      "everything": "Full access",
+      "nothing": "No staff access",
+      "loadError": "Roles could not be loaded.",
+      "empty": {
+        "title": "No roles of your own yet",
+        "description": "The default roles cover most schools. Create one when you need something different."
+      },
+      "deleteConfirm": {
+        "title": "Delete the role {role}?",
+        "description": "No one holds this role. | {count} person loses the access it gives. | {count} people lose the access it gives."
+      },
+      "restoreConfirm": {
+        "title": "Restore the defaults for {role}?",
+        "description": "Everyone with this role goes back to its default access."
+      },
+      "form": {
+        "createTitle": "New role",
+        "editTitle": "Edit role",
+        "builtInTitle": "Permissions for {role}",
+        "description": "Choose what people with this role can do.",
+        "builtInDescription": "The change applies to everyone who has this role.",
+        "name": "Name",
+        "namePlaceholder": "For example, Fees desk",
+        "about": "What it is for"
+      }
+    }
+  },
+  "learners": {
+    "title": "Learners",
+    "description": "Admit learners, keep family contacts up to date and place everyone in the right class.",
+    "add": "Add learner",
+    "edit": "Edit learner",
+    "search": "Search by name or admission number",
+    "range": "{from}–{to} of {total}",
+    "loadError": "Learners could not be loaded.",
+    "saveError": "Your changes could not be saved. Please try again.",
+    "notPlaced": "Not placed yet",
+    "columns": {
+      "name": "Learner",
+      "admissionNumber": "Admission no.",
+      "guardian": "Primary contact"
+    },
+    "filters": {
+      "any": "Any {name}",
+      "anyStatus": "Any status",
+      "anyHouse": "Any house",
+      "clear": "Clear filters"
+    },
+    "empty": {
+      "title": "No learners yet",
+      "description": "Add your first learner to start building class lists and family contacts.",
+      "filteredTitle": "No learners match",
+      "filteredDescription": "Try another name or admission number, or clear the filters."
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "graduated": "Graduated",
+      "transferred": "Transferred out",
+      "withdrawn": "Withdrawn",
+      "deceased": "Deceased"
+    },
+    "enrolmentStatuses": {
+      "active": "Current",
+      "completed": "Completed",
+      "promoted": "Promoted",
+      "repeated": "Repeated",
+      "moved": "Moved",
+      "transferred": "Transferred out",
+      "withdrawn": "Withdrawn"
+    },
+    "sex": {
+      "female": "Female",
+      "male": "Male"
+    },
+    "residency": {
+      "day": "Day",
+      "boarding": "Boarding"
+    },
+    "relationships": {
+      "mother": "Mother",
+      "father": "Father",
+      "guardian": "Guardian",
+      "grandparent": "Grandparent",
+      "sibling": "Sibling",
+      "aunt_uncle": "Aunt or uncle",
+      "sponsor": "Sponsor",
+      "other": "Other"
+    },
+    "form": {
+      "description": "Only a name and admission date are required. You can add the rest later.",
+      "sections": {
+        "personal": "Personal details",
+        "school": "School details",
+        "guardians": "Parents and guardians",
+        "health": "Health and support"
+      },
+      "firstName": "First name",
+      "middleName": "Other names",
+      "middleNameHelp": "Middle names, as written on the birth certificate.",
+      "lastName": "Surname",
+      "preferredName": "Preferred name",
+      "dateOfBirth": "Date of birth",
+      "sex": "Sex",
+      "notRecorded": "Not recorded",
+      "nationality": "Nationality",
+      "nationalId": "National ID",
+      "nationalIdHelp": "Ghana Card PIN, NIN, passport or another national number.",
+      "homeLanguage": "Home language",
+      "homeLanguageHint": "For example Twi, Ewe or Hausa",
+      "religion": "Religion",
+      "admissionNumber": "Admission number",
+      "admissionNumberHelp": "Leave blank to number it automatically, for example {example}.",
+      "admissionDate": "Admission date",
+      "placeLater": "Place later",
+      "placementHelp": "Optional. You can place the learner in a class later.",
+      "overrideCapacity": "Enrol even though the class is full",
+      "residency": "Day or boarding",
+      "house": "House",
+      "examIndex": "{exam} index number",
+      "examIndexGeneric": "Exam index number",
+      "previousSchool": "Previous school",
+      "guardiansHelp": "Add at least one person the school can call. A number already in your records links the existing guardian, so siblings share one contact.",
+      "healthHelp": "Only people who manage learners can see this.",
+      "medicalNotes": "Medical notes",
+      "medicalNotesHint": "Allergies, conditions, medication, doctor's contact",
+      "specialNeeds": "Special educational needs"
+    },
+    "guardian": {
+      "add": "Add guardian",
+      "edit": "Edit guardian",
+      "remove": "Remove",
+      "number": "Guardian {number}",
+      "sharedNote": "Contact details are shared with every learner this guardian looks after.",
+      "title": "Title",
+      "titleHint": "Mr, Mrs, Dr, Rev…",
+      "firstName": "First name",
+      "lastName": "Surname",
+      "phone": "Phone",
+      "phoneHint": "For example 024 123 4567",
+      "altPhone": "Other phone",
+      "email": "Email",
+      "occupation": "Occupation",
+      "address": "Address",
+      "preferredLanguage": "Preferred language",
+      "preferredLanguageHint": "For calls and messages",
+      "relationship": "Relationship",
+      "flags": {
+        "isPrimary": "Primary contact",
+        "isEmergencyContact": "Emergency contact",
+        "isFeePayer": "Pays fees",
+        "canPickUp": "Can pick up",
+        "livesWith": "Lives with the learner"
+      },
+      "match": {
+        "title": "Already in your records",
+        "description": "This number belongs to {name}. Link them instead of creating a second record?",
+        "parentOf": "This number belongs to {name}, who also looks after {learners}.",
+        "link": "Use this guardian",
+        "linked": "Linked to {name}",
+        "unlink": "Enter someone new"
+      },
+      "none": {
+        "title": "No guardians yet",
+        "description": "Add a parent or guardian so the school can reach the family."
+      },
+      "removeConfirm": {
+        "title": "Remove {name}?",
+        "description": "They will no longer be a contact for this learner. Their record stays if they look after other learners."
+      }
+    },
+    "profile": {
+      "title": "Learner",
+      "back": "All learners",
+      "loadError": "This learner could not be loaded.",
+      "notRecorded": "Not recorded",
+      "age": "{age} years",
+      "knownAs": "Known as {name}",
+      "leftOn": "Left on",
+      "restricted": "Visible to learner managers only",
+      "tabs": {
+        "overview": "Overview",
+        "guardians": "Guardians",
+        "enrolments": "Enrolment history",
+        "attendance": "Attendance",
+        "assessment": "Assessment"
+      }
+    },
+    "status": {
+      "title": "Change status",
+      "status": "New status",
+      "effectiveOn": "Effective date",
+      "leavingHelp": "The learner's current {class} placement ends on this date.",
+      "reason": "Reason",
+      "submit": "Change status"
+    },
+    "enrolment": {
+      "enrolTitle": "Place in a {class}",
+      "moveTitle": "Move to another {class}",
+      "endTitle": "End enrolment",
+      "chooseClass": "Choose a {class}",
+      "outcome": "Outcome",
+      "reason": "Reason",
+      "year": "Year",
+      "period": "Dates",
+      "ongoing": "now",
+      "date": {
+        "enrol": "Start date",
+        "move": "Move date",
+        "end": "End date"
+      },
+      "submit": {
+        "enrol": "Place learner",
+        "move": "Move learner",
+        "end": "End enrolment"
+      },
+      "none": {
+        "title": "Not placed in a {class} yet",
+        "description": "Placements appear here, including moves and past years."
+      }
+    },
+    "roster": {
+      "open": "Learners",
+      "title": "Learners in {name}",
+      "count": "No learners | 1 learner | {count} learners",
+      "countOf": "{count} of {capacity} places taken",
+      "yearClosed": "This academic year is closed, so its class lists are read-only.",
+      "enrol": "Enrol learners",
+      "enrolSelected": "Enrol learners | Enrol 1 learner | Enrol {count} learners",
+      "pickEmpty": "Every current learner already has a {class} this year.",
+      "empty": {
+        "title": "No learners in this class yet",
+        "description": "Enrol learners here or place them from their profiles."
+      }
+    },
+    "houses": {
+      "title": "Houses",
+      "description": "Sports and boarding houses learners belong to.",
+      "descriptionBoarding": "Boarding houses and halls of residence; learners can belong to one house.",
+      "add": "Add house",
+      "edit": "Edit house",
+      "active": "Active",
+      "inactive": "Inactive",
+      "columns": {
+        "learners": "Learners"
+      },
+      "form": {
+        "name": "Name",
+        "nameHint": "For example Aggrey House",
+        "active": "Active",
+        "activeHelp": "Inactive houses stay on learner records but cannot be chosen for new learners."
+      },
+      "empty": {
+        "title": "No houses yet",
+        "description": "Add houses if your school groups learners into sports or boarding houses."
+      },
+      "deleteConfirm": {
+        "title": "Delete {name}?",
+        "description": "Only houses without learners can be deleted."
+      }
+    },
+    "access": {
+      "action": "Give portal access",
+      "remove": "Remove portal access",
+      "title": "Portal access for {name}",
+      "description": {
+        "guardian": "They can see published results, attendance and, if they pay fees or are the primary contact, the fee account of every learner linked to them.",
+        "learner": "They can see their own published results and attendance. Fees are only shown to guardians."
+      },
+      "emailHint": "We send an invitation. Someone who already has an account here is linked at once.",
+      "error": "Portal access could not be changed. Try again.",
+      "removeTitle": "Remove portal access for {name}?",
+      "removeDescription": "They stop seeing school records straight away. You can give access again later."
+    },
+    "photo": {
+      "add": "Add photo",
+      "change": "Change photo",
+      "remove": "Remove",
+      "unreadable": "This picture could not be read. Try another one."
+    }
+  },
+  "attendance": {
+    "title": "Attendance",
+    "description": "Take class registers and follow up absences.",
+    "loadError": "Attendance could not be loaded.",
+    "tabs": {
+      "registers": "Registers",
+      "reports": "Reports"
+    },
+    "sessions": {
+      "daily": "Register",
+      "morning": "Morning",
+      "afternoon": "Afternoon"
+    },
+    "statuses": {
+      "present": "Present",
+      "late": "Late",
+      "absent": "Absent",
+      "excused": "Excused",
+      "sick": "Sick",
+      "suspended": "Suspended",
+      "remote": "Learning remotely",
+      "not_expected": "Not expected"
+    },
+    "reasons": {
+      "illness": "Illness",
+      "medical_appointment": "Medical appointment",
+      "family": "Family matter",
+      "bereavement": "Bereavement",
+      "religious": "Religious observance",
+      "transport": "Transport",
+      "weather": "Weather",
+      "school_activity": "School activity",
+      "unknown": "Unknown",
+      "other": "Other"
+    },
+    "state": {
+      "notStarted": "Not started",
+      "draft": "In progress · {marked} of {expected}",
+      "draftShort": "In progress",
+      "submitted": "Submitted",
+      "counts": "{attended} in · {absent} away"
+    },
+    "day": {
+      "registers": "Registers submitted",
+      "registersValue": "{submitted} of {total}",
+      "attended": "In school",
+      "away": "Away",
+      "register": "Register",
+      "previous": "Previous day",
+      "next": "Next day",
+      "date": "Date",
+      "today": "Today",
+      "mine": "Yours",
+      "view": "View",
+      "continue": "Continue",
+      "take": "Take register",
+      "notSchoolDay": "This is not a school day. Registers can still be viewed, but not taken.",
+      "noYear": {
+        "title": "No academic year covers this date",
+        "description": "Registers belong to an academic year. Add the year and its terms first.",
+        "action": "Open the calendar"
+      },
+      "noClasses": {
+        "title": "No {classes} this year",
+        "description": "Registers are taken per class. Set up the {classes} of the current year first.",
+        "action": "Set up {classes}"
+      },
+      "notAssigned": {
+        "title": "You have no {classes} yet",
+        "description": "Ask a school leader to assign you to a class. Its registers will appear here."
+      }
+    },
+    "register": {
+      "back": "All registers",
+      "noClass": "Choose a class from the registers list.",
+      "markFor": "Mark for {name}",
+      "more": "More marks",
+      "search": "Find a learner",
+      "unmarked": "Not marked",
+      "reason": "Reason",
+      "minutes": "Minutes late",
+      "note": "Note",
+      "noMatch": "No learner matches your search.",
+      "progress": "{marked} of {total} marked",
+      "unsaved": "Unsaved changes",
+      "allPresent": "Mark everyone present",
+      "restPresent": "Mark the rest present",
+      "saveDraft": "Save draft",
+      "submit": "Submit register",
+      "saveChanges": "Save changes",
+      "history": "Change history ({count})",
+      "reload": "Reload register",
+      "saveError": "The register could not be saved.",
+      "leaveWarning": "The marks you changed will be lost.",
+      "empty": {
+        "title": "No learners in this {class} on this day",
+        "description": "Enrol learners in the class to take its register."
+      },
+      "locked": {
+        "future": "This day has not come yet. Registers open on the day.",
+        "outside_window": "This register is too old for you to change. Ask someone who manages attendance to correct it.",
+        "year_closed": "This academic year is closed. Its registers can be viewed but not changed.",
+        "class_archived": "This class is archived. Its registers can be viewed but not changed.",
+        "not_school_day": "This is not a school day for this school."
+      },
+      "correction": {
+        "title": "Why are you changing this register?",
+        "description": "You changed one submitted mark. The old mark and your reason are kept. | You changed {count} submitted marks. The old marks and your reason are kept.",
+        "reason": "Reason for the change",
+        "confirm": "Save changes"
+      }
+    },
+    "reports": {
+      "last30": "Last 30 days",
+      "custom": "Choose dates",
+      "chooseClass": "Choose a {class}",
+      "period": "Period",
+      "from": "From",
+      "to": "To",
+      "export": "Export CSV",
+      "learner": "Learner",
+      "unauthorised": "Absent",
+      "authorised": "Authorised",
+      "counted": "Counted",
+      "rate": "Attendance",
+      "registers": "Registers",
+      "absences": "Absences",
+      "low": "At or below {percent}%",
+      "lowBadge": "Low",
+      "noRegisters": "No register has been submitted in this period yet.",
+      "footnote": "From submitted registers between {from} and {to}. Present includes learning remotely; authorised covers excused, sick and suspended.",
+      "charts": {
+        "mixEyebrow": "Summary",
+        "mixTitle": "Attendance distribution",
+        "marks": "Marks",
+        "learnersEyebrow": "By learner",
+        "learnersTitle": "Attendance rate per learner",
+        "lowestFirst": "Lowest first (up to 12)"
+      }
+    },
+    "settings": {
+      "title": "Registers",
+      "description": "How {school} takes attendance.",
+      "registersPerDay": "Registers each day",
+      "registersPerDayHint": "Many basic schools mark the register in the morning and again in the afternoon.",
+      "once": "Once a day",
+      "onceHint": "One register per class each school day.",
+      "twice": "Morning and afternoon",
+      "twiceHint": "Two registers per class each school day.",
+      "editWindow": "Days teachers can go back",
+      "editWindowHint": "How many past days a teacher can still take or correct a register. School leaders can always correct.",
+      "weekends": "Weekend registers",
+      "weekendsHint": "Take registers on Saturdays and Sundays, for weekend classes or boarding schools.",
+      "lowAttendance": "Low attendance (%)",
+      "lowAttendanceHint": "Learners at or below this attendance rate are flagged in reports.",
+      "saveError": "The register settings could not be saved."
+    },
+    "learner": {
+      "range": "{from} to {to}",
+      "counted": "No register counted yet | From one register | From {count} registers",
+      "attended": "In school",
+      "late": "Late",
+      "unauthorised": "Absent",
+      "authorised": "Authorised",
+      "recent": "Recent absences and lateness",
+      "noRegisters": "No submitted register includes this learner in this period yet.",
+      "noAbsences": "No absences or lateness in this period.",
+      "minutes": "{count} min"
+    },
+    "dashboard": {
+      "title": "Registers today",
+      "allDone": "All registers are in",
+      "outstanding": "No registers due | One register still to take | {count} registers still to take",
+      "nothingPending": "Your {classes} are all marked for today."
+    }
+  },
+  "assessment": {
+    "title": "Assessment",
+    "description": "Record class work, tests and exams, publish term results and print report cards.",
+    "loadError": "Assessment information could not be loaded.",
+    "tabs": {
+      "assessments": "Assessments",
+      "results": "Results and reports"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "flags": {
+      "absent": "Absent",
+      "exempt": "Exempt",
+      "incomplete": "Incomplete"
+    },
+    "kinds": {
+      "class_work": "Class work",
+      "homework": "Homework",
+      "project": "Project",
+      "test": "Class test",
+      "mid_term": "Mid-term",
+      "exam": "Examination",
+      "practical": "Practical",
+      "other": "Other"
+    },
+    "presets": {
+      "ghana_wassce": {
+        "label": "WASSCE (A1–F9)",
+        "description": "Senior high school grades used by WAEC."
+      },
+      "ghana_bece": {
+        "label": "BECE (1–9)",
+        "description": "Junior high school grades 1 (highest) to 9."
+      },
+      "ghana_standards": {
+        "label": "Standards-based (HP–E)",
+        "description": "Proficiency levels for KG and primary."
+      },
+      "letter": {
+        "label": "Letter grades (A–F)",
+        "description": "Simple letter grades in 10-point bands."
+      },
+      "gpa_4": {
+        "label": "GPA 4.0",
+        "description": "Grade points for tertiary and international schools."
+      },
+      "custom": {
+        "label": "Start from scratch"
+      }
+    },
+    "list": {
+      "term": "Term",
+      "allClasses": "All {classes}",
+      "allCourses": "All {courses}",
+      "create": "New assessment",
+      "marked": "{marked} of {total} marked",
+      "enterMarks": "Marks",
+      "openSheet": "Open mark sheet",
+      "deleteTitle": "Delete this assessment?",
+      "deleteDescription": "“{title}” will be removed. This cannot be undone.",
+      "stats": {
+        "total": "Assessments",
+        "published": "Published",
+        "progress": "Marks entered",
+        "average": "Average score"
+      },
+      "columns": {
+        "title": "Assessment",
+        "component": "Component",
+        "progress": "Progress",
+        "average": "Average"
+      },
+      "noTerm": {
+        "title": "No terms yet",
+        "description": "Assessments belong to a term. Add an academic year with its terms first.",
+        "action": "Set up the calendar"
+      },
+      "noStructure": {
+        "title": "Assessment structure not set",
+        "description": "Choose the components and weights (for example class score 30%, exam 70%) before teachers add work.",
+        "action": "Open assessment settings"
+      },
+      "empty": {
+        "title": "No assessments in this term",
+        "description": "Add a class exercise, test or exam to start entering marks.",
+        "readOnly": "Teachers have not added any work for this term yet."
+      }
+    },
+    "form": {
+      "createTitle": "New assessment",
+      "editTitle": "Edit assessment",
+      "description": "Work for {term}. Its marks count towards the component you choose.",
+      "componentOption": "{name} ({weight}%)",
+      "pickCourse": "Choose a {course}",
+      "title": "Title",
+      "titleHint": "For example “Class test 2” or “End of term examination”.",
+      "component": "Component",
+      "componentHint": "The part of the term score this work counts towards.",
+      "maxScore": "Marked out of",
+      "heldOn": "Date",
+      "noComponents": "This school has no assessment components yet. Ask an administrator to set them up in Settings."
+    },
+    "sheet": {
+      "back": "Back to assessments",
+      "component": "Component",
+      "maxScore": "Marked out of",
+      "progress": "{marked} of {total} learners marked",
+      "average": "Average",
+      "highest": "Highest",
+      "lowest": "Lowest",
+      "search": "Search learners",
+      "noMatch": "No learner matches your search.",
+      "noFlag": "No flag",
+      "comment": "Comment",
+      "scoreFor": "Score for {name}",
+      "flagFor": "Flag for {name}",
+      "unsaved": "Unsaved changes",
+      "saveDraft": "Save draft",
+      "publish": "Publish marks",
+      "saveChanges": "Save changes",
+      "savedToast": "Marks saved.",
+      "publishedToast": "Marks published.",
+      "saveError": "The marks could not be saved.",
+      "reload": "Reload",
+      "leaveWarning": "The marks you changed will be lost.",
+      "publishedHint": "These marks are published. Changes need a reason and are kept in the history.",
+      "history": "No corrections | 1 correction | {count} corrections",
+      "locked": {
+        "results_published": "The term results of this class are published, so marks are read-only. Someone who manages assessment can reopen them.",
+        "year_closed": "This academic year is closed, so marks are read-only.",
+        "class_archived": "This class is archived, so marks are read-only.",
+        "not_your_class": "You can view these marks but only the class's teachers can change them."
+      },
+      "empty": {
+        "title": "No learners in this {class}",
+        "description": "Enrol learners in the class to enter their marks."
+      },
+      "correction": {
+        "title": "Why are these marks changing?",
+        "description": "No marks change. | 1 published mark changes. The reason is kept with it. | {count} published marks change. The reason is kept with each.",
+        "reason": "Reason",
+        "confirm": "Save corrections"
+      }
+    },
+    "results": {
+      "publish": "Publish results",
+      "republish": "Publish again",
+      "reopen": "Reopen",
+      "publishTitle": "Publish these results?",
+      "publishDescription": "Report cards of {class} for {term} will show these results. You can reopen them later.",
+      "publishWithDrafts": "No assessments are still in draft. | 1 assessment is still in draft; its marks will be included as they are. | {count} assessments are still in draft; their marks will be included as they are.",
+      "reopenTitle": "Reopen these results?",
+      "reopenDescription": "Report cards stop showing this term until the results are published again, and marks can be changed.",
+      "publishedAt": "Published {when}",
+      "scheme": "Graded with {name}",
+      "noScheme": "No grading scheme: totals are shown without grades",
+      "draftAssessments": "No assessments in draft. | 1 assessment is still in draft. Its marks already count here. | {count} assessments are still in draft. Their marks already count here.",
+      "subjectSummary": "Subjects",
+      "subjectMeta": "{assessments} assessments · {graded} learners graded",
+      "learnerResults": "Learners",
+      "reportCard": "Report card",
+      "status": {
+        "draft": "Draft results",
+        "published": "Published"
+      },
+      "stats": {
+        "learners": "Learners graded",
+        "learnersValue": "{graded} of {total}",
+        "average": "Class average",
+        "best": "Best average"
+      },
+      "columns": {
+        "learner": "Learner",
+        "average": "Average",
+        "position": "Position"
+      },
+      "noClass": {
+        "title": "No {classes} to show",
+        "description": "Choose a term with classes, or ask to be assigned to a class."
+      },
+      "empty": {
+        "title": "No marks yet",
+        "description": "Results appear here once marks are entered for this class and term."
+      }
+    },
+    "report": {
+      "heading": "Terminal report",
+      "back": "Back to results",
+      "print": "Print",
+      "draft": "Draft — not yet published",
+      "learner": "Learner",
+      "admissionNumber": "Admission number",
+      "term": "Term",
+      "total": "Total",
+      "average": "Average",
+      "classAverage": "Class average",
+      "position": "Position",
+      "positionOf": "{position} of {total}",
+      "grade": "Grade",
+      "remark": "Remark",
+      "attendance": "Attendance",
+      "attendanceValue": "Present {attended} of {total}",
+      "conduct": "Conduct",
+      "interest": "Interest",
+      "classTeacherRemark": "Class teacher's remark",
+      "headTeacherRemark": "Head teacher's remark",
+      "nextTerm": "Next term begins",
+      "key": "Grading key · {scheme}",
+      "notPublishedShort": "not published",
+      "editRemarks": "Remarks",
+      "editRemarksHint": "What appears at the foot of the report card. Keep it short so the card fits one page.",
+      "unavailable": {
+        "not_published": {
+          "title": "Results not published yet",
+          "description": "This term's report card appears once the class's results are published."
+        },
+        "no_class": {
+          "title": "No report card for this term",
+          "description": "The learner was not in a class during this term."
+        }
+      }
+    },
+    "learner": {
+      "none": "No published report card yet.",
+      "openReport": "Open report card",
+      "passed": "Subjects passed",
+      "passedValue": "{passed} of {total}"
+    },
+    "settings": {
+      "schemes": {
+        "title": "Grading schemes",
+        "description": "How scores out of 100 become grades at {school}. Start from a Ghanaian or international preset and adjust.",
+        "add": "Add scheme",
+        "empty": "No grading scheme yet. Add one from a preset to grade results.",
+        "default": "School default",
+        "version": "Version {version}",
+        "inUse": "Used by published results",
+        "retired": "No earlier versions. | 1 earlier version is kept for published report cards. | {count} earlier versions are kept for published report cards.",
+        "createTitle": "New grading scheme",
+        "editTitle": "Edit grading scheme",
+        "formHint": "Each band turns a score range into a grade. Together the bands must cover 0 to 100.",
+        "lockedHint": "Results were published with this scheme. Saving creates a new version; published report cards keep the old one.",
+        "name": "Name",
+        "grade": "Grade",
+        "min": "From",
+        "max": "To",
+        "point": "Point",
+        "remark": "Remark",
+        "pass": "Pass",
+        "addBand": "Add band",
+        "sort": "Sort highest first",
+        "problemsTitle": "Check the bands",
+        "problems": {
+          "min_above_max": "A band starts above where it ends.",
+          "not_from_zero": "The lowest band must start at 0.",
+          "not_to_hundred": "The highest band must end at 100.",
+          "gap": "Some scores fall between two bands.",
+          "overlap": "Two bands overlap.",
+          "duplicate_grade": "Each grade can be used once.",
+          "empty_grade": "Every band needs a grade."
+        },
+        "deleteTitle": "Delete this grading scheme?",
+        "deleteDescription": "“{name}” will be removed, and levels using it will follow the school default.",
+        "score": "Score",
+        "fail": "Fail",
+        "preview": "How it looks",
+        "noPass": "No passing grade",
+        "passFrom": "Pass from {score}",
+        "gradeCount": "No grades | 1 grade | {count} grades",
+        "view": "View {name}"
+      },
+      "grading": {
+        "title": "Grading and positions",
+        "description": "The scheme each part of the school grades with, and whether positions are shown.",
+        "defaultScheme": "School grading scheme",
+        "defaultSchemeHint": "Used by every level that does not have its own.",
+        "noScheme": "No scheme",
+        "showPositions": "Show positions",
+        "showPositionsHint": "Rank learners in each subject and overall on results and report cards. GES guidance discourages ranking, so this is off by default.",
+        "levelSchemes": "Schemes for {levels}",
+        "levelSchemesHint": "For example standards-based grades for KG and primary, BECE grades for JHS.",
+        "noLevels": "Add {levels} in Academics to give them their own scheme.",
+        "followSchool": "School scheme"
+      },
+      "components": {
+        "title": "Components and weights",
+        "description": "The parts of each term score and how much each counts. Weights add up to 100.",
+        "school": "Whole school",
+        "levelOwn": "{level} (own weights)",
+        "followsSchool": "This level uses the school's components and weights.",
+        "customise": "Give this level its own weights",
+        "useSchool": "Use the school's weights instead",
+        "preset3070": "Class score 30 / Exam 70",
+        "preset5050": "50 / 50",
+        "classScore": "Class score",
+        "exam": "Examination",
+        "name": "Component name",
+        "kind": "Kind",
+        "weight": "Weight",
+        "add": "Add component",
+        "empty": "No components yet. Pick a preset or add one.",
+        "total": "Total {total}%"
+      }
+    }
+  },
+  "permissions": {
+    "areas": {
+      "settings": "Settings",
+      "people": "People",
+      "academics": "Academics",
+      "learners": "Learners",
+      "attendance": "Attendance",
+      "assessment": "Assessment",
+      "admissions": "Admissions",
+      "finance": "Fees",
+      "organisation": "Organogram",
+      "schedule": "Schedule",
+      "audit": "Audit log"
+    },
+    "items": {
+      "settings_manage": "Manage school settings",
+      "people_view": "See people and invitations",
+      "people_manage": "Invite people and change their access",
+      "roles_manage": "Create and edit roles",
+      "academics_view": "See years, subjects and classes",
+      "academics_manage": "Manage years, subjects and classes",
+      "learners_view": "See learners and guardians",
+      "learners_manage": "Manage learners, guardians and enrolment",
+      "attendance_take": "Take registers for their own classes",
+      "attendance_view": "See all registers and reports",
+      "attendance_manage": "Correct any register and set the rules",
+      "assessment_enter": "Enter marks for their own classes",
+      "assessment_view": "See all marks and results",
+      "assessment_manage": "Manage grading and publish results",
+      "admissions_view": "See applications",
+      "admissions_manage": "Open intakes and decide applications",
+      "finance_view": "See fees, invoices and payments",
+      "finance_collect": "Record payments",
+      "finance_manage": "Set fees, issue invoices and reverse payments",
+      "organisation_view": "See the organogram",
+      "organisation_manage": "Change positions and who holds them",
+      "schedule_manage": "Plan timetables and activities",
+      "audit_view": "See and export the audit log"
+    }
+  },
+  "fees": {
+    "title": "Fees",
+    "description": "Set fees, invoice learners and record what families pay.",
+    "loadError": "Fees could not be loaded.",
+    "saveError": "That could not be saved. Try again.",
+    "tabs": {
+      "overview": "Overview",
+      "structures": "Fee setup",
+      "invoices": "Invoices",
+      "payments": "Payments"
+    },
+    "learner": "Learner",
+    "pickLearner": "Choose a learner",
+    "searchLearner": "Search by name or number",
+    "amount": "Amount",
+    "total": "Total",
+    "balance": "Balance",
+    "due": "Due date",
+    "dueOn": "Due {date}",
+    "stillOwed": "{amount} to pay",
+    "reason": "Reason",
+    "reasonHint": "Kept on record and shown on the learner's account.",
+    "stats": {
+      "billed": "Invoiced",
+      "collected": "Received",
+      "owed": "Still owed",
+      "overdue": "Overdue",
+      "learnersOwing": "Nobody owes anything | {count} learner owes | {count} learners owe"
+    },
+    "overview": {
+      "open": "Open fees",
+      "byMonth": "Received per month",
+      "byMethod": "How families pay",
+      "overdue": "Overdue invoices",
+      "allOverdue": "See all overdue",
+      "empty": {
+        "title": "No fees yet",
+        "description": "Set the fees for a term, then issue invoices to every learner at once."
+      }
+    },
+    "categories": {
+      "tuition": "Tuition",
+      "admission": "Admission",
+      "boarding": "Boarding",
+      "feeding": "Feeding",
+      "transport": "Transport",
+      "examination": "Examination",
+      "books": "Books",
+      "uniform": "Uniform",
+      "association": "PTA dues",
+      "facilities": "Facilities",
+      "other": "Other"
+    },
+    "audiences": {
+      "all": "Everyone",
+      "day": "Day learners",
+      "boarding": "Boarders"
+    },
+    "methods": {
+      "cash": "Cash",
+      "mobile_money": "Mobile money",
+      "bank_transfer": "Bank transfer",
+      "bank_deposit": "Bank deposit",
+      "card": "Card",
+      "cheque": "Cheque",
+      "other": "Other"
+    },
+    "states": {
+      "unpaid": "Not paid",
+      "part_paid": "Part paid",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "cancelled": "Cancelled"
+    },
+    "lines": {
+      "title": "What is charged",
+      "category": "Type of fee",
+      "description": "Description",
+      "audience": "Who pays",
+      "add": "Add a line"
+    },
+    "structures": {
+      "create": "New fees",
+      "edit": "Edit fees",
+      "copy": "Copy to new fees",
+      "saved": "Fees saved",
+      "deleted": "Fees deleted",
+      "deleteTitle": "Delete these fees?",
+      "deleteDescription": "{name} will be removed. No invoices were issued from it.",
+      "formDescription": "What learners pay for a term or a whole year. Nothing is billed until you issue the invoices.",
+      "namePlaceholder": "Term 1 fees, primary",
+      "year": "Academic year",
+      "period": "Term",
+      "wholeYear": "Whole year",
+      "levels": "Who it applies to",
+      "levelsHint": "Leave empty for every level in the school.",
+      "allLevels": "Every level",
+      "issued": "No invoices issued yet | {count} invoice issued | {count} invoices issued",
+      "empty": {
+        "title": "No fees for this year",
+        "description": "Create fees for each term, and different ones for each level if they pay differently."
+      },
+      "noYear": {
+        "title": "Add an academic year first",
+        "description": "Fees belong to a term or year of the school calendar.",
+        "action": "Open the calendar"
+      }
+    },
+    "issue": {
+      "action": "Issue invoices",
+      "title": "Issue {count} invoice? | Issue {count} invoice? | Issue {count} invoices?",
+      "description": "{name}: {total} in total. Learners already invoiced ({billed}) are skipped. After this the fees can no longer be changed.",
+      "confirm": "Issue invoices",
+      "done": "No invoices issued | {count} invoice issued | {count} invoices issued",
+      "nobodyTitle": "Nobody to invoice",
+      "nobody": "Every enrolled learner these fees apply to is already invoiced ({billed})."
+    },
+    "invoice": {
+      "one": "Invoice",
+      "create": "New invoice",
+      "createDescription": "For one learner, such as a trip, a lost book or a late admission.",
+      "submit": "Issue invoice",
+      "saved": "Invoice issued",
+      "title": "Title",
+      "titlePlaceholder": "School trip",
+      "search": "Search learner or invoice number",
+      "empty": "No invoices match",
+      "filters": {
+        "all": "All invoices",
+        "open": "Not fully paid",
+        "overdue": "Overdue",
+        "paid": "Paid",
+        "cancelled": "Cancelled"
+      }
+    },
+    "payment": {
+      "record": "Record payment",
+      "submit": "Record payment",
+      "description": "The oldest unpaid invoice is settled first. Anything left over stays as credit.",
+      "saved": "Payment recorded",
+      "receivedOn": "Date received",
+      "method": "Paid by",
+      "anyMethod": "Any method",
+      "reference": "Reference",
+      "referenceHint": "Transaction or slip number",
+      "paidBy": "Name of payer",
+      "note": "Note",
+      "receipt": "Receipt",
+      "openReceipt": "Open receipt",
+      "reversed": "Reversed",
+      "search": "Search learner, receipt or reference",
+      "empty": "No payments yet",
+      "from": "From date",
+      "to": "To date"
+    },
+    "account": {
+      "back": "All invoices",
+      "billed": "Invoiced",
+      "paid": "Received",
+      "owed": "Still owed",
+      "credit": "Credit",
+      "noInvoices": "No invoices yet"
+    },
+    "receipt": {
+      "title": "Payment receipt",
+      "amount": "Amount received",
+      "owed": "Still owed today",
+      "print": "Print receipt",
+      "back": "Back to the account",
+      "reversed": "This payment was reversed"
+    },
+    "discount": {
+      "action": "Give a discount",
+      "title": "Give a discount",
+      "description": "Lowers this invoice, for example for a scholarship or a sibling.",
+      "confirm": "Apply discount",
+      "done": "Discount applied",
+      "tooLarge": "At most {amount}."
+    },
+    "cancel": {
+      "action": "Cancel invoice",
+      "title": "Cancel this invoice?",
+      "description": "It is kept on record. Money already paid on it goes to other invoices or stays as credit.",
+      "confirm": "Cancel invoice",
+      "done": "Invoice cancelled"
+    },
+    "reverse": {
+      "action": "Reverse payment",
+      "title": "Reverse this payment?",
+      "description": "Use this when a payment was recorded by mistake or did not clear. The invoices it settled are owed again.",
+      "confirm": "Reverse payment",
+      "done": "Payment reversed"
+    },
+    "document": {
+      "heading": "Invoice",
+      "number": "Invoice number",
+      "issued": "Issued",
+      "due": "Due",
+      "billTo": "Bill to",
+      "paid": "Already paid",
+      "balance": "Balance due",
+      "howToPay": "How to pay"
+    },
+    "export": {
+      "title": "Invoices",
+      "action": "Export",
+      "one": "Export invoice {number}",
+      "hint": "To keep a file, choose “Save as PDF” in the print window.",
+      "print": "Print or save as PDF",
+      "batches": "{total} invoices, in batches of {size}. Print each batch separately."
+    }
+  },
+  "applications": {
+    "title": "Admissions",
+    "description": "Open intakes, review applications and turn accepted ones into learners.",
+    "loadError": "Applications could not be loaded.",
+    "reference": "Reference",
+    "tabs": {
+      "applications": "Applications",
+      "intakes": "Intakes"
+    },
+    "statuses": {
+      "submitted": "New",
+      "under_review": "In review",
+      "waitlisted": "Waiting list",
+      "offered": "Offered",
+      "accepted": "Accepted",
+      "declined": "Declined by family",
+      "rejected": "Not offered",
+      "withdrawn": "Withdrawn",
+      "enrolled": "Enrolled"
+    },
+    "form": {
+      "sections": {
+        "place": "The place",
+        "child": "The child",
+        "guardian": "Parent or guardian"
+      },
+      "intake": "Intake",
+      "residency": "Day or boarding",
+      "day": "Day",
+      "boarding": "Boarding",
+      "relationship": "Relationship to the child",
+      "phone": "Phone",
+      "emailHint": "We send the private link and any decision here.",
+      "occupation": "Occupation",
+      "address": "Address",
+      "message": "Anything the school should know"
+    },
+    "list": {
+      "search": "Search name, reference or phone",
+      "allIntakes": "All intakes",
+      "allStatuses": "All statuses",
+      "child": "Child",
+      "guardian": "Guardian",
+      "received": "Received",
+      "empty": "No applications match",
+      "add": "Add application",
+      "addDescription": "For applications that arrive on paper or at the office.",
+      "save": "Add application"
+    },
+    "detail": {
+      "back": "All applications",
+      "history": "History",
+      "byFamily": "by the family",
+      "byStaff": "by staff",
+      "openLearner": "Open learner"
+    },
+    "decision": {
+      "expires": "Answer by",
+      "override": "Offer even if the level is full",
+      "overrideHint": "Goes over the number of places set in the intake.",
+      "message": "Message to the family",
+      "messageHint": "Shown on their private page and in the email.",
+      "note": "Internal note",
+      "noteHint": "Only staff can see it.",
+      "emailed": "The family is told by email at {email}.",
+      "notEmailed": "No email on file. Tell the family by phone: {phone}.",
+      "actions": {
+        "under_review": "Move to review",
+        "waitlisted": "Add to waiting list",
+        "offered": "Offer a place",
+        "accepted": "Mark as accepted",
+        "declined": "Mark as declined",
+        "rejected": "Don't offer a place",
+        "withdrawn": "Withdraw"
+      }
+    },
+    "enrol": {
+      "action": "Enrol as learner",
+      "title": "Enrol {name}",
+      "description": "Creates the learner and links the guardian. The admission number is generated.",
+      "date": "Admission date",
+      "noClass": "Choose a class later",
+      "override": "Enrol even if the class is full",
+      "guardian": "This phone number is already on file",
+      "guardianHint": "Choose the existing person when it is the same parent, so siblings share one record.",
+      "newGuardian": "Someone new: {name}"
+    },
+    "intakes": {
+      "create": "New intake",
+      "edit": "Edit intake",
+      "deleteTitle": "Delete this intake?",
+      "deleteDescription": "{name} has no applications and will be removed.",
+      "formDescription": "When families can apply, for which year and how many places there are.",
+      "namePlaceholder": "Main intake",
+      "year": "For academic year",
+      "opens": "Opens on",
+      "closes": "Closes on",
+      "levelsHint": "What families can apply for. Set the places for each one below.",
+      "noLimit": "No limit",
+      "seatsFor": "Places in {level}",
+      "instructions": "Instructions for families",
+      "instructionsHint": "Shown above the application form.",
+      "accepting": "Taking applications",
+      "outsideDates": "Outside its dates",
+      "taken": "{taken} offered",
+      "takenOf": "{taken} of {seats} offered",
+      "count": "No applications yet | {count} application | {count} applications",
+      "statuses": {
+        "draft": "Draft",
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "statusHints": {
+        "draft": "Only staff can see it.",
+        "open": "Families can apply between the dates.",
+        "closed": "No new online applications."
+      },
+      "empty": {
+        "title": "No intakes yet",
+        "description": "Open an intake to let families apply online."
+      }
+    },
+    "public": {
+      "title": "Apply for a place",
+      "description": "Fill in one form per child. It takes about five minutes.",
+      "apply": "Apply online",
+      "loadError": "The application form could not be loaded.",
+      "sendError": "The application could not be sent. Try again.",
+      "send": "Send application",
+      "closesOn": "Applications close on {date}",
+      "closed": {
+        "title": "Applications are closed",
+        "description": "No intake is open right now. Contact the school to ask about the next one."
+      },
+      "doneTitle": "Application sent",
+      "doneDescription": "Your reference is {reference}. Keep it for your records.",
+      "linkTitle": "Save your private link",
+      "linkDescription": "The next page is the only place to follow this application and answer an offer. Bookmark it now. If you gave an email address, we sent the link there too.",
+      "follow": "Open my application"
+    },
+    "track": {
+      "title": "Your application",
+      "description": "Follow the application and answer an offer.",
+      "noLink": "Open this page from your private link.",
+      "loadError": "The application could not be loaded.",
+      "replied": "Your answer was sent",
+      "expired": "The time to accept this offer has passed. Contact the school.",
+      "answerBy": "Answer by {date}",
+      "accepted": {
+        "action": "Accept the place",
+        "title": "Accept this place?",
+        "description": "The school will contact you to complete the enrolment."
+      },
+      "declined": {
+        "action": "Decline",
+        "title": "Decline this place?",
+        "description": "The place goes to another child. You can't undo this yourself."
+      },
+      "withdrawn": {
+        "action": "Withdraw application",
+        "title": "Withdraw this application?",
+        "description": "The school stops considering it. You can't undo this yourself."
+      },
+      "explain": {
+        "submitted": "The school has your application and will review it.",
+        "under_review": "The school is reviewing your application.",
+        "waitlisted": "Your child is on the waiting list. The school will contact you if a place opens.",
+        "offered": "The school is offering your child a place.",
+        "accepted": "You accepted the place. The school will complete the enrolment.",
+        "declined": "You declined the place.",
+        "rejected": "The school can't offer a place this time.",
+        "withdrawn": "This application was withdrawn.",
+        "enrolled": "Your child is enrolled. Welcome!"
+      }
+    }
+  },
+  "family": {
+    "title": "Family",
+    "description": "Results, attendance and fees, straight from the school.",
+    "choose": "Choose a learner",
+    "term": "Term",
+    "loadError": "This page could not be loaded.",
+    "tabs": {
+      "results": "Results",
+      "attendance": "Attendance",
+      "fees": "Fees",
+      "schedule": "Schedule"
+    },
+    "empty": {
+      "title": "No learner is linked to your account",
+      "description": "Ask the school office to link your account to your child's record."
+    },
+    "noResults": {
+      "title": "No results yet",
+      "description": "Results appear here once the school publishes them."
+    },
+    "noSchedule": {
+      "title": "Nothing planned this week",
+      "description": "Lessons appear here once the school publishes its timetable."
+    }
+  },
+  "schedule": {
+    "title": "Schedule",
+    "description": "Lessons and activities, week by week.",
+    "loadError": "The schedule could not be loaded.",
+    "tabs": {
+      "week": "Week",
+      "activities": "Activities",
+      "timetable": "Timetables",
+      "day": "School day"
+    },
+    "categories": {
+      "holiday": "Holiday",
+      "exam": "Exam",
+      "meeting": "Meeting",
+      "sports": "Sports",
+      "trip": "Trip",
+      "club": "Club",
+      "deadline": "Deadline",
+      "other": "Other"
+    },
+    "audiences": {
+      "everyone": "Staff and families",
+      "staff": "Staff only"
+    },
+    "week": {
+      "time": "Time",
+      "activities": "Activities",
+      "choose": "Choose whose week to show",
+      "teacher": "Teacher",
+      "room": "Room",
+      "previous": "Previous week",
+      "next": "Next week",
+      "thisWeek": "This week",
+      "noTerm": "This week is outside the terms of the school year, so there are no lessons.",
+      "draft": "The timetable for this term has not been published yet.",
+      "draftManager": "This term's timetable is a draft. Only people who plan the schedule see its lessons.",
+      "noDay": {
+        "title": "The school day is not set up",
+        "description": "Lessons appear here once the school has planned its timetable.",
+        "manager": "Set the school days, periods and breaks first. Then plan lessons for each class.",
+        "action": "Set up the school day"
+      },
+      "now": "Now"
+    },
+    "month": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "thisMonth": "This month",
+      "allCategories": "All categories",
+      "addOn": "Add an activity on {date}",
+      "moreItems": "{count} more",
+      "list": "This month's activities",
+      "empty": {
+        "title": "No activities this month",
+        "description": "Activities appear here once the school adds them.",
+        "manager": "Add holidays, exams, meetings, trips and more."
+      }
+    },
+    "activity": {
+      "add": "Add activity",
+      "edit": "Edit activity",
+      "title": "Title",
+      "category": "Category",
+      "for": "For",
+      "wholeSchool": "Whole school",
+      "startsOn": "Starts on",
+      "endsOn": "Ends on",
+      "allDay": "All day",
+      "startsAt": "Start time",
+      "endsAt": "End time",
+      "repeats": "Repeat every week",
+      "repeatUntil": "Repeat until",
+      "weeklyUntil": "Every week until {date}",
+      "location": "Place",
+      "description": "Notes",
+      "audience": "Who can see it",
+      "audienceHelp": "Families see only the activities of their child's class and of the whole school.",
+      "staffOnly": "Only staff can see this",
+      "endBeforeStart": "The end must be after the start.",
+      "repeatTooShort": "The repeat must run past the end date.",
+      "deleteConfirm": {
+        "title": "Delete {name}?",
+        "description": "It disappears from everyone's schedule.",
+        "repeating": "Every week it repeats is deleted too."
+      }
+    },
+    "timetable": {
+      "term": "Term",
+      "lessons": "No lessons | {count} lesson | {count} lessons",
+      "statusPublished": "Published",
+      "statusDraft": "Draft",
+      "publish": "Publish",
+      "hide": "Hide",
+      "hideConfirm": {
+        "title": "Hide this timetable?",
+        "description": "Teachers and families stop seeing its lessons until you publish it again."
+      },
+      "copy": "Copy from another term",
+      "copyFrom": "Copy {term}",
+      "addLesson": "Add a lesson",
+      "closed": "This term is closed, so its timetable can no longer change.",
+      "liveHint": "Teachers and families see your changes at once.",
+      "draftHint": "Choose a square to add a lesson. Nobody else sees the lessons until you publish.",
+      "noTerm": {
+        "title": "No terms yet",
+        "description": "A timetable belongs to a term. Add an academic year with its terms first.",
+        "action": "Set up the calendar"
+      },
+      "noClass": {
+        "title": "No classes in this year",
+        "description": "Add the classes of this academic year first, then plan their lessons."
+      }
+    },
+    "lesson": {
+      "subject": "Subject",
+      "chooseSubject": "Choose a subject",
+      "teacher": "Teacher",
+      "noTeacher": "No teacher yet",
+      "busyWith": "Teaching {class} at this time",
+      "room": "Room",
+      "roomUsed": "{class} uses this room at this time.",
+      "clear": "Remove lesson"
+    },
+    "day": {
+      "title": "School day",
+      "description": "The days the school teaches, and the periods and breaks of each day.",
+      "weekdays": "School days",
+      "kind": "Kind",
+      "kinds": {
+        "lesson": "Lesson",
+        "break": "Break",
+        "assembly": "Assembly"
+      },
+      "lessonName": "Period {number}",
+      "addSlot": "Add a period or break",
+      "removeSlot": "Remove {name}",
+      "useStarter": "Start with a common day",
+      "empty": {
+        "title": "No periods yet",
+        "description": "Start with eight 40-minute lessons and two breaks, then adjust the times."
+      },
+      "problems": {
+        "order": "The end must be after the start.",
+        "overlap": "This overlaps another period."
+      }
+    },
+    "closed": {
+      "weekend": "Weekend",
+      "break": "Vacation",
+      "holiday": "Holiday"
+    },
+    "holidays": {
+      "add": "Add public holidays",
+      "title": "Public holidays",
+      "description": "There are no lessons on these days. The government can move holidays, so check each date against the official announcement.",
+      "announced": "Set the date once it is announced.",
+      "action": "Add holidays | Add {count} holiday | Add {count} holidays",
+      "noYear": {
+        "title": "No current school year",
+        "description": "Make an academic year current first, so its holidays can be suggested."
+      },
+      "names": {
+        "newYear": "New Year's Day",
+        "constitution": "Constitution Day",
+        "independence": "Independence Day",
+        "goodFriday": "Good Friday",
+        "easterMonday": "Easter Monday",
+        "mayDay": "May Day",
+        "republic": "Republic Day",
+        "founders": "Founder's Day",
+        "farmers": "Farmers' Day",
+        "christmas": "Christmas Day",
+        "boxing": "Boxing Day",
+        "eidFitr": "Eid al-Fitr",
+        "shaqq": "Shaqq Day",
+        "eidAdha": "Eid al-Adha"
+      }
+    }
+  },
+  "organisation": {
+    "title": "Organogram",
+    "description": "Who does what, and who reports to whom.",
+    "loadError": "The organogram could not be loaded.",
+    "views": {
+      "directory": "Directory",
+      "chart": "Tree"
+    },
+    "search": "Search positions or people",
+    "vacant": "Vacant",
+    "noMatch": "No position or person matches your search",
+    "open": "Open {title}",
+    "expand": "Show who reports to {title}",
+    "collapse": "Hide who reports to {title}",
+    "expandAll": "Open all",
+    "collapseAll": "Close all",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit to width",
+    "dropTop": "Drop here to place it at the top",
+    "dragHint": "Drag a position onto another one to change who it reports to, or choose it and edit “Reports to”.",
+    "addBelow": "Add below",
+    "deleteConfirm": {
+      "title": "Delete {title}?",
+      "description": "The positions below it move up to its manager. Nobody loses their account or access."
+    },
+    "details": {
+      "heldBy": "Held by",
+      "reports": "Reports to this position"
+    },
+    "empty": {
+      "title": "No organogram yet",
+      "description": "It appears here once the school adds its positions.",
+      "manager": "Start with a usual school structure and rename it, or add positions one by one.",
+      "starter": "Use a starter structure"
+    },
+    "starter": {
+      "board": "Board of governors",
+      "head": "Head of school",
+      "deputyAcademic": "Deputy head (academic)",
+      "deputyAdministration": "Deputy head (administration)",
+      "departmentHead": "Head of department",
+      "teacher": "Teacher",
+      "bursar": "Bursar",
+      "secretary": "Secretary"
+    },
+    "form": {
+      "add": "Add position",
+      "edit": "Edit position",
+      "title": "Title",
+      "titlePlaceholder": "For example, Head of Science",
+      "reportsTo": "Reports to",
+      "top": "Nobody (top of the organogram)",
+      "holders": "Held by",
+      "holdersHelp": "Staff with an active account. A position does not change what they can do; roles do.",
+      "department": "Department",
+      "school": "School",
+      "allSchools": "All schools"
+    }
+  },
+  "audit": {
+    "title": "Audit log",
+    "description": "Who changed what, and when. Entries can't be edited or deleted.",
+    "loadError": "The audit log could not be loaded.",
+    "everyone": "Everyone",
+    "allAreas": "All areas",
+    "from": "From",
+    "to": "To",
+    "export": "Export",
+    "exportLimit": "The file holds the latest {count} entries. Choose a shorter period for the rest.",
+    "noActor": "Not signed in",
+    "noMatch": "Nothing matches these filters",
+    "empty": "Nothing recorded yet",
+    "clearFilters": "Clear filters",
+    "columns": {
+      "when": "When",
+      "who": "Who",
+      "what": "What",
+      "record": "Record",
+      "area": "Area",
+      "address": "IP address"
+    },
+    "areas": {
+      "account": "Account",
+      "settings": "Settings",
+      "people": "People",
+      "academics": "Academics",
+      "schedule": "Schedule",
+      "learners": "Learners",
+      "attendance": "Attendance",
+      "assessment": "Assessment",
+      "admissions": "Admissions",
+      "finance": "Fees"
+    },
+    "actions": {
+      "academics_classes_delete": "Deleted a class",
+      "academics_classes_post": "Created classes",
+      "academics_classes_put": "Changed a class",
+      "academics_classes_teachers_put": "Changed the subject teachers of a class",
+      "academics_courses_delete": "Deleted a subject",
+      "academics_courses_post": "Created subjects",
+      "academics_courses_put": "Changed a subject",
+      "academics_levels_delete": "Deleted a level",
+      "academics_levels_post": "Created levels",
+      "academics_levels_put": "Changed a level",
+      "academics_levels_reorder_post": "Reordered the levels",
+      "academics_levels_template_post": "Added levels from a template",
+      "academics_programmes_delete": "Deleted a programme",
+      "academics_programmes_post": "Created programmes",
+      "academics_programmes_put": "Changed a programme",
+      "academics_programmes_template_post": "Added programmes from a template",
+      "academics_years_delete": "Deleted an academic year",
+      "academics_years_periods_delete": "Deleted a term",
+      "academics_years_periods_post": "Created a term",
+      "academics_years_periods_put": "Changed a term",
+      "academics_years_periods_status_post": "Changed the status of a term",
+      "academics_years_post": "Created an academic year",
+      "academics_years_put": "Changed an academic year",
+      "academics_years_status_post": "Changed the status of an academic year",
+      "account_profile_put": "Changed their profile",
+      "account_sessions_delete": "Signed out a device",
+      "account_two_factor_confirm_post": "Turned on two-step sign-in",
+      "account_two_factor_disable_post": "Turned off two-step sign-in",
+      "account_two_factor_recovery_codes_post": "Created new recovery codes",
+      "admin_institution_put": "Changed the institution settings",
+      "admin_institutions_campuses_post": "Created a campus",
+      "admin_institutions_campuses_put": "Changed a campus",
+      "admin_institutions_post": "Created a school",
+      "admin_institutions_put": "Changed a school",
+      "admin_logo_delete": "Removed the logo",
+      "admin_logo_put": "Changed the logo",
+      "admin_mail_settings_put": "Changed the email settings",
+      "admin_mail_settings_test_post": "Sent a test email",
+      "admissions_applications_post": "Applied through the public site",
+      "admissions_respond_post": "Answered an offer",
+      "applications_decide_post": "Decided an application",
+      "applications_enrol_post": "Enrolled an applicant",
+      "applications_intakes_delete": "Deleted an intake",
+      "applications_intakes_post": "Created an intake",
+      "applications_intakes_put": "Changed an intake",
+      "applications_post": "Entered an application",
+      "assessment_assessments_delete": "Deleted an assessment",
+      "assessment_assessments_post": "Created an assessment",
+      "assessment_assessments_put": "Changed an assessment",
+      "assessment_assessments_sheet_put": "Saved marks",
+      "assessment_components_put": "Changed the parts of the final mark",
+      "assessment_level_schemes_put": "Changed which levels use a grading scheme",
+      "assessment_reports_remarks_put": "Changed report remarks",
+      "assessment_results_publish_post": "Published results",
+      "assessment_results_reopen_post": "Reopened results",
+      "assessment_schemes_delete": "Deleted a grading scheme",
+      "assessment_schemes_post": "Created a grading scheme",
+      "assessment_schemes_put": "Changed a grading scheme",
+      "assessment_settings_put": "Changed the assessment settings",
+      "attendance_register_put": "Saved a register",
+      "attendance_settings_put": "Changed the attendance settings",
+      "audit_export_get": "Exported the audit log",
+      "auth_change_password_post": "Changed their password",
+      "auth_login_failed": "Failed to sign in",
+      "auth_login_post": "Signed in",
+      "auth_logout_post": "Signed out",
+      "auth_reset_password_post": "Reset their password",
+      "auth_second_step_failed": "Entered a wrong sign-in code",
+      "fees_invoice_design_put": "Changed the invoice design",
+      "fees_invoices_cancel_post": "Cancelled an invoice",
+      "fees_invoices_discount_post": "Changed the discount of an invoice",
+      "fees_invoices_export_get": "Exported invoices",
+      "fees_invoices_post": "Created an invoice",
+      "fees_payments_post": "Recorded a payment",
+      "fees_payments_reverse_post": "Reversed a payment",
+      "fees_structures_delete": "Deleted a fee structure",
+      "fees_structures_issue_post": "Issued invoices for a fee structure",
+      "fees_structures_post": "Created a fee structure",
+      "fees_structures_put": "Changed a fee structure",
+      "learners_access_delete": "Removed portal access from a learner or guardian",
+      "learners_access_post": "Gave a learner or guardian portal access",
+      "learners_enrol_post": "Enrolled learners into a class",
+      "learners_enrolments_end_post": "Ended an enrolment",
+      "learners_enrolments_move_post": "Moved a learner to another class",
+      "learners_enrolments_post": "Enrolled a learner",
+      "learners_guardians_delete": "Removed a guardian",
+      "learners_guardians_post": "Added a guardian",
+      "learners_guardians_put": "Changed a guardian",
+      "learners_houses_delete": "Deleted a house",
+      "learners_houses_post": "Created houses",
+      "learners_houses_put": "Changed a house",
+      "learners_photo_delete": "Removed a learner's photo",
+      "learners_photo_put": "Changed a learner's photo",
+      "learners_post": "Created a learner",
+      "learners_put": "Changed a learner's record",
+      "learners_status_post": "Changed the status of a learner",
+      "organisation_positions_delete": "Deleted a position",
+      "organisation_positions_move_post": "Moved a position",
+      "organisation_positions_post": "Created a position",
+      "organisation_positions_put": "Changed a position",
+      "organisation_positions_starter_post": "Added the starter organogram",
+      "people_invitations_post": "Invited someone",
+      "people_invitations_resend_post": "Sent an invitation again",
+      "people_invitations_revoke_post": "Cancelled an invitation",
+      "people_members_put": "Changed someone's access",
+      "people_members_roles_put": "Changed someone's extra roles",
+      "people_members_two_factor_delete": "Reset someone's two-step sign-in",
+      "people_roles_built_in_put": "Changed a built-in role",
+      "people_roles_delete": "Deleted a role",
+      "people_roles_post": "Created a role",
+      "people_roles_put": "Changed a role",
+      "schedule_activities_delete": "Deleted an activity",
+      "schedule_activities_post": "Created an activity",
+      "schedule_activities_put": "Changed an activity",
+      "schedule_day_put": "Changed the school day",
+      "schedule_holidays_post": "Added public holidays",
+      "schedule_timetable_copy_post": "Copied a timetable",
+      "schedule_timetable_lesson_put": "Changed a lesson",
+      "schedule_timetable_publish_post": "Published or hid a timetable",
+      "platform_schools_post": "Created this school",
+      "platform_schools_invite_post": "Invited the school's administrator",
+      "admin_mail_settings_senders_put": "Changed the sender addresses"
+    },
+    "exportLimitTitle": "The export is incomplete"
+  },
+  "toasts": {
+    "done": {
+      "fallback": {
+        "title": "Saved",
+        "description": "Your change was saved."
+      },
+      "academics_classes_put": {
+        "title": "Class saved",
+        "description": "The changes to {name} are in place."
+      },
+      "academics_classes_delete": {
+        "title": "Class deleted",
+        "description": "It no longer appears in lists."
+      },
+      "academics_classes_teachers_put": {
+        "title": "Teachers saved",
+        "description": "{name} now shows its updated teachers."
+      },
+      "academics_courses_put": {
+        "title": "Subject saved",
+        "description": "The changes to {name} are in place."
+      },
+      "academics_courses_delete": {
+        "title": "Subject deleted",
+        "description": "It can no longer be chosen for classes."
+      },
+      "academics_levels_put": {
+        "title": "Level saved",
+        "description": "The changes to {name} are in place."
+      },
+      "academics_levels_delete": {
+        "title": "Level deleted",
+        "description": "It no longer appears in your levels."
+      },
+      "academics_levels_template_post": {
+        "title": "Levels added",
+        "description": "The standard list is ready. Rename or reorder it as you like."
+      },
+      "academics_programmes_put": {
+        "title": "Programme saved",
+        "description": "The changes to {name} are in place."
+      },
+      "academics_programmes_delete": {
+        "title": "Programme deleted",
+        "description": "It can no longer be chosen for classes."
+      },
+      "academics_programmes_template_post": {
+        "title": "Programmes added",
+        "description": "The standard programmes are ready to use."
+      },
+      "academics_years_post": {
+        "title": "Academic year added",
+        "description": "{name} is planned. Make it current when it starts."
+      },
+      "academics_years_put": {
+        "title": "Academic year saved",
+        "description": "The changes to {name} are in place."
+      },
+      "academics_years_delete": {
+        "title": "Academic year deleted",
+        "description": "The year and its terms were removed."
+      },
+      "academics_years_status_post_active": {
+        "title": "Academic year is current",
+        "description": "{name} is now the current year across the school."
+      },
+      "academics_years_status_post_closed": {
+        "title": "Academic year closed",
+        "description": "{name} can still be read, but not changed."
+      },
+      "academics_years_periods_post": {
+        "title": "Term added",
+        "description": "It now appears in {name}."
+      },
+      "academics_years_periods_put": {
+        "title": "Term saved",
+        "description": "The new details apply across the school."
+      },
+      "academics_years_periods_delete": {
+        "title": "Term deleted",
+        "description": "It was removed from the academic year."
+      },
+      "academics_years_periods_status_post_active": {
+        "title": "Term is current",
+        "description": "Registers, marks and fees now use this term."
+      },
+      "academics_years_periods_status_post_closed": {
+        "title": "Term closed",
+        "description": "It can still be read, but not changed."
+      },
+      "account_profile_put": {
+        "title": "Profile saved",
+        "description": "Your new details show across the portal."
+      },
+      "account_sessions_delete": {
+        "title": "Device signed out",
+        "description": "It needs your password to get back in."
+      },
+      "account_sessions_delete_others": {
+        "title": "Other devices signed out",
+        "description": "Sessions ended: {count}. Only this device is still signed in."
+      },
+      "account_two_factor_confirm_post": {
+        "title": "Two-step sign-in is on",
+        "description": "You will need a code from your phone each time you sign in."
+      },
+      "account_two_factor_disable_post": {
+        "title": "Two-step sign-in is off",
+        "description": "Your password alone is now enough to sign in."
+      },
+      "account_two_factor_recovery_codes_post": {
+        "title": "New recovery codes created",
+        "description": "Your old codes no longer work."
+      },
+      "admin_institution_put": {
+        "title": "Institution saved",
+        "description": "Everyone sees the changes the next time a page loads."
+      },
+      "admin_institutions_campuses_post": {
+        "title": "Campus added",
+        "description": "{name} can now be used by the school."
+      },
+      "admin_institutions_campuses_put": {
+        "title": "Campus saved",
+        "description": "The changes to {name} are in place."
+      },
+      "admin_institutions_post": {
+        "title": "School added",
+        "description": "{name} is ready. Next, set up its academic year."
+      },
+      "admin_institutions_post_without_levels": {
+        "title": "School added without levels",
+        "description": "The levels could not be added. Add them in Academics."
+      },
+      "admin_institutions_post_without_programmes": {
+        "title": "School added without programmes",
+        "description": "The programmes could not be added. Add them in Academics."
+      },
+      "admin_institutions_put": {
+        "title": "School saved",
+        "description": "The changes to {name} are in place."
+      },
+      "admin_logo_put": {
+        "title": "Logo saved",
+        "description": "It now shows in the portal and on documents."
+      },
+      "admin_logo_delete": {
+        "title": "Logo removed",
+        "description": "The school name is shown instead."
+      },
+      "admin_mail_settings_put": {
+        "title": "Email settings saved",
+        "description": "Emails are now sent through your own mail server."
+      },
+      "admin_mail_settings_test_post": {
+        "title": "Test email sent",
+        "description": "Check the inbox, and the spam folder too."
+      },
+      "admissions_respond_post": {
+        "title": "Answer sent",
+        "description": "The school can now see your decision."
+      },
+      "applications_post": {
+        "title": "Application added",
+        "description": "It is waiting for a decision."
+      },
+      "applications_decide_post": {
+        "title": "Application updated",
+        "description": "The family sees the decision on their tracking page."
+      },
+      "applications_enrol_post": {
+        "title": "Applicant enrolled",
+        "description": "They now have a learner record."
+      },
+      "applications_intakes_post": {
+        "title": "Intake added",
+        "description": "Families can apply while it is open."
+      },
+      "applications_intakes_put": {
+        "title": "Intake saved",
+        "description": "The application form uses the new details."
+      },
+      "applications_intakes_delete": {
+        "title": "Intake deleted",
+        "description": "Families can no longer apply to it."
+      },
+      "assessment_assessments_post": {
+        "title": "Assessment added",
+        "description": "You can now enter marks for it."
+      },
+      "assessment_assessments_put": {
+        "title": "Assessment saved",
+        "description": "The new details are in place."
+      },
+      "assessment_assessments_delete": {
+        "title": "Assessment deleted",
+        "description": "It no longer counts towards results."
+      },
+      "assessment_assessments_sheet_put": {
+        "title": "Marks saved",
+        "description": "Your entries are stored."
+      },
+      "assessment_assessments_sheet_put_published": {
+        "title": "Marks published",
+        "description": "They now count towards the term results."
+      },
+      "assessment_components_put": {
+        "title": "Components saved",
+        "description": "New results use these weights."
+      },
+      "assessment_level_schemes_put": {
+        "title": "Level scheme saved",
+        "description": "Results of this level use the scheme you chose."
+      },
+      "assessment_reports_remarks_put": {
+        "title": "Remarks saved",
+        "description": "They will appear on the report card."
+      },
+      "assessment_results_publish_post": {
+        "title": "Results published",
+        "description": "Families can now see the report cards."
+      },
+      "assessment_results_reopen_post": {
+        "title": "Results reopened",
+        "description": "Teachers can change marks. Families no longer see the results."
+      },
+      "assessment_schemes_post": {
+        "title": "Grading scheme added",
+        "description": "You can now use it for your levels."
+      },
+      "assessment_schemes_put": {
+        "title": "Grading scheme saved",
+        "description": "New results use the updated grades."
+      },
+      "assessment_schemes_delete": {
+        "title": "Grading scheme deleted",
+        "description": "It can no longer be chosen."
+      },
+      "assessment_settings_put": {
+        "title": "Grading settings saved",
+        "description": "They apply to every result from now on."
+      },
+      "attendance_register_put": {
+        "title": "Register saved",
+        "description": "You can come back and finish it later."
+      },
+      "attendance_register_put_submitted": {
+        "title": "Register submitted",
+        "description": "It now counts towards attendance figures."
+      },
+      "attendance_settings_put": {
+        "title": "Register settings saved",
+        "description": "They apply to the next registers."
+      },
+      "auth_change_password_post": {
+        "title": "Password changed",
+        "description": "Your other devices were signed out."
+      },
+      "fees_invoice_design_put": {
+        "title": "Invoice design saved",
+        "description": "Every invoice now uses this design."
+      },
+      "fees_invoices_post": {
+        "title": "Invoice issued",
+        "description": "It was added to the learner's balance."
+      },
+      "fees_invoices_cancel_post": {
+        "title": "Invoice cancelled",
+        "description": "It no longer counts towards the balance."
+      },
+      "fees_invoices_discount_post": {
+        "title": "Discount saved",
+        "description": "The balance was updated."
+      },
+      "fees_payments_post": {
+        "title": "Payment recorded",
+        "description": "The balance was updated and the receipt is ready."
+      },
+      "fees_payments_reverse_post": {
+        "title": "Payment reversed",
+        "description": "The amount is owed again."
+      },
+      "fees_structures_post": {
+        "title": "Fees added",
+        "description": "Issue the invoices when you are ready."
+      },
+      "fees_structures_put": {
+        "title": "Fees saved",
+        "description": "The new amounts will be used for invoices."
+      },
+      "fees_structures_delete": {
+        "title": "Fees deleted",
+        "description": "No more invoices can be issued from them."
+      },
+      "fees_structures_issue_post": {
+        "title": "Invoices issued",
+        "description": "New invoices: {count}."
+      },
+      "learners_post": {
+        "title": "Learner added",
+        "description": "{name} was added as {number}."
+      },
+      "learners_put": {
+        "title": "Learner saved",
+        "description": "The record of {name} is up to date."
+      },
+      "learners_access_post_invited": {
+        "title": "Invitation sent",
+        "description": "{name} gets an email to set up portal access."
+      },
+      "learners_access_post_linked": {
+        "title": "Portal access given",
+        "description": "{name} can use their existing account."
+      },
+      "learners_access_delete": {
+        "title": "Portal access removed",
+        "description": "They no longer see this learner's information."
+      },
+      "learners_enrol_post": {
+        "title": "Learners enrolled",
+        "description": "Added to the class: {count}."
+      },
+      "learners_enrolments_post": {
+        "title": "Learner enrolled",
+        "description": "{name} is now on the class list."
+      },
+      "learners_enrolments_move_post": {
+        "title": "Learner moved",
+        "description": "{name} is now on the new class list."
+      },
+      "learners_enrolments_end_post": {
+        "title": "Enrolment ended",
+        "description": "{name} is no longer on the class list."
+      },
+      "learners_guardians_post": {
+        "title": "Guardian added",
+        "description": "They are now linked to {name}."
+      },
+      "learners_guardians_put": {
+        "title": "Guardian saved",
+        "description": "The contact details are up to date."
+      },
+      "learners_guardians_delete": {
+        "title": "Guardian removed",
+        "description": "They are no longer linked to this learner."
+      },
+      "learners_houses_put": {
+        "title": "House saved",
+        "description": "The changes to {name} are in place."
+      },
+      "learners_houses_delete": {
+        "title": "House deleted",
+        "description": "It can no longer be chosen."
+      },
+      "learners_photo_put": {
+        "title": "Photo saved",
+        "description": "It now shows on the learner's record."
+      },
+      "learners_photo_delete": {
+        "title": "Photo removed",
+        "description": "The learner's initials are shown instead."
+      },
+      "learners_status_post": {
+        "title": "Status updated",
+        "description": "The new status of {name} is recorded."
+      },
+      "organisation_positions_post": {
+        "title": "Position added",
+        "description": "It now shows in the organogram."
+      },
+      "organisation_positions_put": {
+        "title": "Position saved",
+        "description": "The organogram is up to date."
+      },
+      "organisation_positions_move_post": {
+        "title": "Position moved",
+        "description": "Everyone below it moved too."
+      },
+      "organisation_positions_delete": {
+        "title": "Position deleted",
+        "description": "It was removed from the organogram."
+      },
+      "organisation_positions_starter_post": {
+        "title": "Starter structure added",
+        "description": "Rename the positions and choose who holds them."
+      },
+      "people_invitations_post": {
+        "title": "Invitation sent",
+        "description": "{name} gets an email with a link to join."
+      },
+      "people_invitations_resend_post": {
+        "title": "Invitation sent again",
+        "description": "The earlier link no longer works."
+      },
+      "people_invitations_revoke_post": {
+        "title": "Invitation cancelled",
+        "description": "The link in the email no longer works."
+      },
+      "people_members_put": {
+        "title": "Role saved",
+        "description": "The new access of {name} applies right away."
+      },
+      "people_members_put_active": {
+        "title": "Access restored",
+        "description": "{name} can sign in again."
+      },
+      "people_members_put_disabled": {
+        "title": "Access disabled",
+        "description": "{name} was signed out and cannot sign in."
+      },
+      "people_members_roles_put": {
+        "title": "Roles saved",
+        "description": "The new access applies right away."
+      },
+      "people_members_two_factor_delete": {
+        "title": "Two-step sign-in reset",
+        "description": "They can sign in with their password and set it up again."
+      },
+      "people_roles_post": {
+        "title": "Role added",
+        "description": "You can now give {name} to people."
+      },
+      "people_roles_put": {
+        "title": "Role saved",
+        "description": "Everyone with this role gets the new access right away."
+      },
+      "people_roles_built_in_put": {
+        "title": "Role saved",
+        "description": "Everyone with this role gets the new access right away."
+      },
+      "people_roles_built_in_put_restored": {
+        "title": "Defaults restored",
+        "description": "The role has its original access again."
+      },
+      "people_roles_delete": {
+        "title": "Role deleted",
+        "description": "People who had it lost its access."
+      },
+      "schedule_activities_post": {
+        "title": "Activity added",
+        "description": "{name} is on the calendar."
+      },
+      "schedule_activities_put": {
+        "title": "Activity saved",
+        "description": "{name} is up to date on the calendar."
+      },
+      "schedule_activities_delete": {
+        "title": "Activity deleted",
+        "description": "It was removed from the calendar."
+      },
+      "schedule_day_put": {
+        "title": "School day saved",
+        "description": "Timetables now use these periods."
+      },
+      "schedule_holidays_post": {
+        "title": "Holidays added",
+        "description": "Holidays added to the calendar: {count}."
+      },
+      "schedule_holidays_post_none": {
+        "title": "Nothing to add",
+        "description": "These holidays are already on the calendar."
+      },
+      "schedule_timetable_copy_post": {
+        "title": "Timetable copied",
+        "description": "Lessons copied: {count}. Check them before you publish."
+      },
+      "schedule_timetable_lesson_put": {
+        "title": "Lesson saved",
+        "description": "The timetable is up to date."
+      },
+      "schedule_timetable_lesson_put_removed": {
+        "title": "Lesson removed",
+        "description": "The period is free again."
+      },
+      "schedule_timetable_publish_post": {
+        "title": "Timetable published",
+        "description": "Teachers and families can see it now."
+      },
+      "schedule_timetable_publish_post_hidden": {
+        "title": "Timetable hidden",
+        "description": "Only people who manage the schedule can see it."
+      },
+      "platform_schools_post_sent": {
+        "title": "School created",
+        "description": "{email} gets a link to set it up."
+      },
+      "platform_schools_post_unsent": {
+        "title": "School created, email not sent",
+        "description": "Open the school and send the invitation again."
+      },
+      "platform_schools_invite_post_sent": {
+        "title": "Invitation sent",
+        "description": "{email} gets a new link. Earlier links stop working."
+      },
+      "platform_schools_invite_post_unsent": {
+        "title": "Email not sent",
+        "description": "The mail server refused it. Check the address and try again."
+      },
+      "admin_mail_settings_senders_put": {
+        "title": "Sender addresses saved",
+        "description": "Send a test to check that your mail server accepts them."
+      },
+      "academics_courses_post_one": {
+        "title": "Subject added",
+        "description": "{name} can now be taught and assessed."
+      },
+      "academics_courses_post_many": {
+        "title": "{count} subjects added",
+        "description": "They can now be taught and assessed."
+      },
+      "academics_programmes_post_one": {
+        "title": "Programme added",
+        "description": "{name} can now be chosen for classes."
+      },
+      "academics_programmes_post_many": {
+        "title": "{count} programmes added",
+        "description": "They can now be chosen for classes."
+      },
+      "academics_levels_post_one": {
+        "title": "Level added",
+        "description": "{name} was added to the end of the list."
+      },
+      "academics_levels_post_many": {
+        "title": "{count} levels added",
+        "description": "They were added to the end of the list."
+      },
+      "academics_classes_post_one": {
+        "title": "Class added",
+        "description": "{name} is ready for learners and teachers."
+      },
+      "academics_classes_post_many": {
+        "title": "{count} classes added",
+        "description": "They are ready for learners and teachers."
+      },
+      "learners_houses_post_one": {
+        "title": "House added",
+        "description": "{name} is ready for learners."
+      },
+      "learners_houses_post_many": {
+        "title": "{count} houses added",
+        "description": "They are ready for learners."
+      }
+    },
+    "failed": {
+      "save": {
+        "title": "Not saved",
+        "description": "Something about this change was not accepted. Check the details and try again."
+      },
+      "delete": {
+        "title": "Not deleted",
+        "description": "It may still be in use. Try again in a moment."
+      },
+      "load": {
+        "title": "Could not be loaded",
+        "description": "Try again in a moment."
+      },
+      "signIn": {
+        "title": "Sign in again",
+        "description": "Your session has ended."
+      },
+      "forbidden": {
+        "title": "Not allowed",
+        "description": "You do not have permission to do this."
+      },
+      "tooMany": {
+        "title": "Too many attempts",
+        "description": "Wait a minute and try again."
+      },
+      "server": {
+        "title": "Something went wrong",
+        "description": "The problem is on our side. Try again in a moment."
+      },
+      "offline": {
+        "title": "No connection",
+        "description": "The portal could not be reached. Check your internet and try again."
+      }
+    }
+  },
+  "placeholders": {
+    "choose": "Choose an option",
+    "className": "e.g. Basic 4 Gold",
+    "capacity": "e.g. 35",
+    "room": "e.g. Block B, Room 4",
+    "subject": "e.g. Integrated Science",
+    "department": "e.g. Science",
+    "credits": "e.g. 3",
+    "subjectAbout": "What learners cover, in a sentence or two",
+    "levelCode": "e.g. JHS1",
+    "levelName": "e.g. JHS 1",
+    "ageFrom": "e.g. 12",
+    "ageTo": "e.g. 13",
+    "externalExam": "e.g. BECE",
+    "term": "e.g. First term",
+    "programmeCode": "e.g. GSCI",
+    "programme": "e.g. General Science",
+    "duration": "e.g. 9",
+    "creditsRequired": "e.g. 120",
+    "programmeAbout": "Who it is for and what it leads to",
+    "year": "e.g. 2026/2027",
+    "splitCount": "e.g. 3",
+    "currentPassword": "Enter your current password",
+    "password": "Enter your password",
+    "newPassword": "At least 12 characters",
+    "repeatPassword": "Type it again",
+    "authCode": "6-digit code",
+    "recoveryCode": "One of your saved codes",
+    "mailUsername": "e.g. school{'@'}gmail.com",
+    "mailPassword": "Password or app password",
+    "senderName": "e.g. Akoma Learning Centre",
+    "senderEmail": "e.g. office{'@'}school.edu.gh",
+    "replyTo": "e.g. info{'@'}school.edu.gh",
+    "testEmail": "e.g. you{'@'}school.edu.gh",
+    "decisionMessage": "What the family should know or do next",
+    "decisionNote": "Only staff can see this",
+    "firstName": "e.g. Ama",
+    "lastName": "e.g. Mensah",
+    "middleName": "e.g. Serwaa",
+    "fullName": "e.g. Ama Mensah",
+    "preferredName": "What they like to be called",
+    "guardianFirstName": "e.g. Kofi",
+    "previousSchool": "e.g. Ridge Primary School",
+    "phone": "e.g. 024 123 4567",
+    "email": "e.g. name{'@'}example.com",
+    "occupation": "e.g. Teacher",
+    "address": "e.g. 12 Palm Street, East Legon, Accra",
+    "applicationMessage": "Anything the school should know",
+    "intakeInstructions": "e.g. Bring a birth certificate and two passport photos",
+    "weight": "e.g. 30",
+    "assessmentTitle": "e.g. Class test 1",
+    "maxScore": "e.g. 20",
+    "remark": "e.g. Hardworking and always ready to help",
+    "schemeName": "e.g. JHS grades",
+    "grade": "A",
+    "bandMin": "80",
+    "bandMax": "100",
+    "bandPoint": "None",
+    "bandRemark": "e.g. Excellent",
+    "days": "e.g. 7",
+    "percent": "e.g. 80",
+    "paymentInstructions": "e.g. Pay at GCB Bank, account 1234567890, with the invoice number",
+    "footerNote": "e.g. Thank you for paying on time",
+    "signature": "e.g. Bursar",
+    "paidBy": "e.g. Kofi Mensah",
+    "paymentNote": "e.g. Part payment for first term",
+    "reason": "e.g. Entered for the wrong learner",
+    "moveReason": "e.g. Family moved to another town",
+    "houseCode": "e.g. RED",
+    "nationalId": "e.g. GHA-123456789-0",
+    "religion": "e.g. Christian",
+    "admissionNumber": "e.g. 2026-0042",
+    "examIndex": "e.g. 0101234567",
+    "support": "e.g. Large print, extra time in exams",
+    "roleAbout": "What people with this role do",
+    "staffEmail": "e.g. ama{'@'}school.edu.gh",
+    "activityTitle": "e.g. Inter-house athletics",
+    "location": "e.g. School field",
+    "activityAbout": "What to bring, wear or prepare",
+    "campusName": "e.g. East Legon campus",
+    "campusCode": "e.g. ELG",
+    "city": "e.g. Accra",
+    "region": "e.g. Greater Accra",
+    "country": "GH",
+    "schoolName": "e.g. Akoma Learning Centre",
+    "schoolCode": "e.g. ALC",
+    "registration": "e.g. GES/PR/1234",
+    "addressLine2": "e.g. P.O. Box 123",
+    "officePhone": "e.g. 030 212 3456",
+    "periodName": "e.g. Period 1",
+    "correctionReason": "e.g. Marked the wrong learner absent",
+    "markCorrection": "e.g. Question 4 was added up wrongly",
+    "district": "e.g. Ayawaso West",
+    "postalCode": "e.g. GA-123-4567",
+    "schoolSlug": "e.g. akoma"
+  },
+  "confirm": {
+    "confirm": {
+      "title": "Are you sure?",
+      "description": "Please check before you continue.",
+      "action": "Confirm"
+    },
+    "delete": {
+      "title": "Delete this?",
+      "description": "This cannot be undone.",
+      "action": "Delete"
+    },
+    "warning": {
+      "title": "Are you sure?",
+      "description": "Check what this changes before you continue.",
+      "action": "Continue"
+    },
+    "info": {
+      "title": "Good to know",
+      "description": "There is nothing you need to do.",
+      "action": "Got it"
+    },
+    "success": {
+      "title": "All done",
+      "description": "Your change was made.",
+      "action": "Continue"
+    },
+    "save": {
+      "title": "Save changes to {name}?",
+      "description": "The new details replace the current ones.",
+      "settingsTitle": "Save these settings?",
+      "settingsDescription": "They apply straight away to everyone they affect."
+    },
+    "names": {
+      "remarks": "these remarks"
+    },
+    "period": {
+      "active": {
+        "title": "Start {name}?",
+        "description": "It becomes the current period for registers, marks and timetables.",
+        "action": "Start"
+      },
+      "closed": {
+        "title": "Close {name}?",
+        "description": "Check that registers and marks are complete first.",
+        "action": "Close it"
+      }
+    },
+    "password": {
+      "title": "Change your password?",
+      "description": "Your other devices will be signed out.",
+      "action": "Change password"
+    },
+    "logo": {
+      "title": "Remove the logo?",
+      "description": "The school name will be shown instead."
+    },
+    "photo": {
+      "title": "Remove the photo of {name}?",
+      "description": "Their initials will be shown instead."
+    },
+    "lesson": {
+      "title": "Remove this lesson?",
+      "description": "The class will have a free slot at this time."
+    },
+    "payment": {
+      "title": "Record this payment?",
+      "description": "Check the amount. A recorded payment can only be reversed, not edited.",
+      "amount": "Amount"
+    },
+    "invoice": {
+      "title": "Create this invoice?",
+      "description": "The amount is added to what the learner owes.",
+      "total": "Total"
+    },
+    "marks": {
+      "title": "Publish these marks?",
+      "description": "They count towards results. Later changes need a reason.",
+      "action": "Publish marks"
+    },
+    "register": {
+      "title": "Submit this register?",
+      "description": "Later changes need a reason.",
+      "action": "Submit register"
+    },
+    "leave": {
+      "title": "Leave without saving?",
+      "action": "Leave page"
+    },
+    "copyTimetable": {
+      "title": "Copy this timetable?",
+      "description": "Every lesson from the other term is copied here.",
+      "action": "Copy lessons"
+    },
+    "publishTimetable": {
+      "title": "Publish this timetable?",
+      "description": "Teachers and families will be able to see it.",
+      "action": "Publish"
+    },
+    "enableMember": {
+      "title": "Give {name} access again?",
+      "description": "They will be able to sign in with the same role.",
+      "action": "Give access"
+    },
+    "session": {
+      "title": "Sign out {name}?",
+      "description": "That device will need to sign in again."
+    },
+    "otherSessions": {
+      "title": "Sign out your other devices?",
+      "description": "You stay signed in on this one."
+    }
+  },
+  "platform": {
+    "schools": {
+      "title": "Schools",
+      "description": "Create schools and invite the people who run them.",
+      "search": "Search by name or short name",
+      "create": "Create school",
+      "loadError": "Could not load the schools",
+      "empty": "No schools yet",
+      "noMatch": "No school matches your search",
+      "noAddress": "No address yet",
+      "columns": {
+        "school": "School",
+        "address": "Address",
+        "created": "Created"
+      },
+      "twoFactor": {
+        "title": "Turn on two-step sign-in first",
+        "description": "This page reaches every school, so your password alone is not enough to open it.",
+        "action": "Open security settings"
+      },
+      "form": {
+        "title": "Create a school",
+        "description": "The school gets its own address, and its administrator gets an email to join.",
+        "school": "School",
+        "name": "School name",
+        "slug": "Short name",
+        "slugHelp": "The first part of the school's address.",
+        "slugInvalid": "Use 2 to 40 letters, numbers and single hyphens.",
+        "slugReserved": "The system uses this name. Choose another one.",
+        "address": "Address: {host}",
+        "timezone": "Time zone",
+        "administrator": "Administrator",
+        "administratorHint": "This person sets up the school and invites everyone else."
+      },
+      "details": {
+        "open": "Open the school",
+        "loadError": "Could not load this school",
+        "hasAdmin": "This school has an administrator, who can invite others.",
+        "waiting": "Waiting for {email} to join. The link works until {date}.",
+        "expired": "The link sent to {email} has expired. Send a new one.",
+        "noInvitation": "Nobody has been invited to run this school yet.",
+        "replaces": "Sending again replaces the earlier link. Correct the email here if it was wrong.",
+        "send": "Send invitation"
+      }
+    }
   }
 }

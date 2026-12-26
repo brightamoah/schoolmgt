@@ -10,7 +10,7 @@ const LEVELS = [
   { key: "earlyYears", icon: "i-lucide-baby" },
   { key: "primary", icon: "i-lucide-pencil" },
   { key: "secondary", icon: "i-lucide-book-open" },
-  { key: "tvet", icon: "i-lucide-wrench" },
+  { key: "tvet", icon: "heroicons:wrench-screwdriver" },
   { key: "college", icon: "i-lucide-library" },
   { key: "university", icon: "i-lucide-graduation-cap" },
 ] as const;

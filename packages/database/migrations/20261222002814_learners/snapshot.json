@@ -1,0 +1,3163 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "cb40192f-96de-4d2f-9f5d-60450223c8f0",
+  "prevIds": [
+    "370928c2-647b-4609-8f44-7d42ef1b6f85"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "student"
+      ],
+      "writes": [
+        "s|sch|student",
+        "n|sch|student",
+        "e|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "student",
+        "enrolment_status"
+      ],
+      "writes": [
+        "s|enum|student.enrolment_status",
+        "n|enum|student.enrolment_status",
+        "e|enum|student.enrolment_status",
+        "n|type|student.enrolment_status"
+      ],
+      "reads": [
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "student",
+        "guardian_relationship"
+      ],
+      "writes": [
+        "s|enum|student.guardian_relationship",
+        "n|enum|student.guardian_relationship",
+        "e|enum|student.guardian_relationship",
+        "n|type|student.guardian_relationship"
+      ],
+      "reads": [
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "student",
+        "learner_sex"
+      ],
+      "writes": [
+        "s|enum|student.learner_sex",
+        "n|enum|student.learner_sex",
+        "e|enum|student.learner_sex",
+        "n|type|student.learner_sex"
+      ],
+      "reads": [
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "student",
+        "learner_status"
+      ],
+      "writes": [
+        "s|enum|student.learner_status",
+        "n|enum|student.learner_status",
+        "e|enum|student.learner_status",
+        "n|type|student.learner_status"
+      ],
+      "reads": [
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "student",
+        "residency"
+      ],
+      "writes": [
+        "s|enum|student.residency",
+        "n|enum|student.residency",
+        "e|enum|student.residency",
+        "n|type|student.residency"
+      ],
+      "reads": [
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "student",
+        "enrolments"
+      ],
+      "writes": [
+        "s|tbl|student.enrolments",
+        "n|tbl|student.enrolments",
+        "e|tbl|student.enrolments",
+        "n|rel|student.enrolments",
+        "n|type|student.enrolments",
+        "n|rel|student.enrolments_pkey"
+      ],
+      "reads": [
+        "n|sch|student",
+        "n|enum|student.enrolment_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "student",
+        "guardians"
+      ],
+      "writes": [
+        "s|tbl|student.guardians",
+        "n|tbl|student.guardians",
+        "e|tbl|student.guardians",
+        "n|rel|student.guardians",
+        "n|type|student.guardians",
+        "n|rel|student.guardians_pkey"
+      ],
+      "reads": [
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "student",
+        "learner_guardians"
+      ],
+      "writes": [
+        "s|tbl|student.learner_guardians",
+        "n|tbl|student.learner_guardians",
+        "e|tbl|student.learner_guardians",
+        "n|rel|student.learner_guardians",
+        "n|type|student.learner_guardians",
+        "n|rel|student.learner_guardians_pkey"
+      ],
+      "reads": [
+        "n|sch|student",
+        "n|enum|student.guardian_relationship"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "student",
+        "houses"
+      ],
+      "writes": [
+        "s|tbl|student.houses",
+        "n|tbl|student.houses",
+        "e|tbl|student.houses",
+        "n|rel|student.houses",
+        "n|type|student.houses",
+        "n|rel|student.houses_pkey"
+      ],
+      "reads": [
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "student",
+        "admission_counters"
+      ],
+      "writes": [
+        "s|tbl|student.admission_counters",
+        "n|tbl|student.admission_counters",
+        "e|tbl|student.admission_counters",
+        "n|rel|student.admission_counters",
+        "n|type|student.admission_counters",
+        "n|rel|student.admission_counters_pkey"
+      ],
+      "reads": [
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "student",
+        "learners"
+      ],
+      "writes": [
+        "s|tbl|student.learners",
+        "n|tbl|student.learners",
+        "e|tbl|student.learners",
+        "n|rel|student.learners",
+        "n|type|student.learners",
+        "n|rel|student.learners_pkey"
+      ],
+      "reads": [
+        "n|sch|student",
+        "n|enum|student.learner_sex",
+        "n|enum|student.learner_status",
+        "n|enum|student.residency"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "enrolments",
+        "student_enrolments_one_active"
+      ],
+      "writes": [
+        "s|idx|student.student_enrolments_one_active",
+        "n|idx|student.student_enrolments_one_active",
+        "e|idx|student.student_enrolments_one_active",
+        "n|rel|student.student_enrolments_one_active"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "n|col|student.enrolments.tenant_id",
+        "n|col|student.enrolments.learner_id",
+        "n|col|student.enrolments.academic_year_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "enrolments",
+        "student_enrolments_class_idx"
+      ],
+      "writes": [
+        "s|idx|student.student_enrolments_class_idx",
+        "n|idx|student.student_enrolments_class_idx",
+        "e|idx|student.student_enrolments_class_idx",
+        "n|rel|student.student_enrolments_class_idx"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "n|col|student.enrolments.tenant_id",
+        "n|col|student.enrolments.class_group_id",
+        "n|col|student.enrolments.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "enrolments",
+        "student_enrolments_learner_idx"
+      ],
+      "writes": [
+        "s|idx|student.student_enrolments_learner_idx",
+        "n|idx|student.student_enrolments_learner_idx",
+        "e|idx|student.student_enrolments_learner_idx",
+        "n|rel|student.student_enrolments_learner_idx"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "n|col|student.enrolments.tenant_id",
+        "n|col|student.enrolments.learner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "enrolments",
+        "student_enrolments_year_level_idx"
+      ],
+      "writes": [
+        "s|idx|student.student_enrolments_year_level_idx",
+        "n|idx|student.student_enrolments_year_level_idx",
+        "e|idx|student.student_enrolments_year_level_idx",
+        "n|rel|student.student_enrolments_year_level_idx"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "n|col|student.enrolments.tenant_id",
+        "n|col|student.enrolments.academic_year_id",
+        "n|col|student.enrolments.education_level_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "guardians",
+        "student_guardians_phone_idx"
+      ],
+      "writes": [
+        "s|idx|student.student_guardians_phone_idx",
+        "n|idx|student.student_guardians_phone_idx",
+        "e|idx|student.student_guardians_phone_idx",
+        "n|rel|student.student_guardians_phone_idx"
+      ],
+      "reads": [
+        "n|tbl|student.guardians",
+        "n|sch|student",
+        "n|col|student.guardians.tenant_id",
+        "n|col|student.guardians.phone"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "guardians",
+        "student_guardians_user_idx"
+      ],
+      "writes": [
+        "s|idx|student.student_guardians_user_idx",
+        "n|idx|student.student_guardians_user_idx",
+        "e|idx|student.student_guardians_user_idx",
+        "n|rel|student.student_guardians_user_idx"
+      ],
+      "reads": [
+        "n|tbl|student.guardians",
+        "n|sch|student",
+        "n|col|student.guardians.tenant_id",
+        "n|col|student.guardians.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "learner_guardians",
+        "student_learner_guardians_unique"
+      ],
+      "writes": [
+        "s|idx|student.student_learner_guardians_unique",
+        "n|idx|student.student_learner_guardians_unique",
+        "e|idx|student.student_learner_guardians_unique",
+        "n|rel|student.student_learner_guardians_unique"
+      ],
+      "reads": [
+        "n|tbl|student.learner_guardians",
+        "n|sch|student",
+        "n|col|student.learner_guardians.tenant_id",
+        "n|col|student.learner_guardians.learner_id",
+        "n|col|student.learner_guardians.guardian_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "learner_guardians",
+        "student_learner_guardians_one_primary"
+      ],
+      "writes": [
+        "s|idx|student.student_learner_guardians_one_primary",
+        "n|idx|student.student_learner_guardians_one_primary",
+        "e|idx|student.student_learner_guardians_one_primary",
+        "n|rel|student.student_learner_guardians_one_primary"
+      ],
+      "reads": [
+        "n|tbl|student.learner_guardians",
+        "n|sch|student",
+        "n|col|student.learner_guardians.tenant_id",
+        "n|col|student.learner_guardians.learner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "learner_guardians",
+        "student_learner_guardians_guardian_idx"
+      ],
+      "writes": [
+        "s|idx|student.student_learner_guardians_guardian_idx",
+        "n|idx|student.student_learner_guardians_guardian_idx",
+        "e|idx|student.student_learner_guardians_guardian_idx",
+        "n|rel|student.student_learner_guardians_guardian_idx"
+      ],
+      "reads": [
+        "n|tbl|student.learner_guardians",
+        "n|sch|student",
+        "n|col|student.learner_guardians.tenant_id",
+        "n|col|student.learner_guardians.guardian_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "houses",
+        "student_houses_institution_code_unique"
+      ],
+      "writes": [
+        "s|idx|student.student_houses_institution_code_unique",
+        "n|idx|student.student_houses_institution_code_unique",
+        "e|idx|student.student_houses_institution_code_unique",
+        "n|rel|student.student_houses_institution_code_unique"
+      ],
+      "reads": [
+        "n|tbl|student.houses",
+        "n|sch|student",
+        "n|col|student.houses.tenant_id",
+        "n|col|student.houses.institution_id",
+        "n|col|student.houses.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "admission_counters",
+        "student_admission_counters_unique"
+      ],
+      "writes": [
+        "s|idx|student.student_admission_counters_unique",
+        "n|idx|student.student_admission_counters_unique",
+        "e|idx|student.student_admission_counters_unique",
+        "n|rel|student.student_admission_counters_unique"
+      ],
+      "reads": [
+        "n|tbl|student.admission_counters",
+        "n|sch|student",
+        "n|col|student.admission_counters.tenant_id",
+        "n|col|student.admission_counters.institution_id",
+        "n|col|student.admission_counters.year"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "learners",
+        "student_learners_admission_number_unique"
+      ],
+      "writes": [
+        "s|idx|student.student_learners_admission_number_unique",
+        "n|idx|student.student_learners_admission_number_unique",
+        "e|idx|student.student_learners_admission_number_unique",
+        "n|rel|student.student_learners_admission_number_unique"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|student.learners.tenant_id",
+        "n|col|student.learners.institution_id",
+        "n|col|student.learners.admission_number"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "learners",
+        "student_learners_institution_name_idx"
+      ],
+      "writes": [
+        "s|idx|student.student_learners_institution_name_idx",
+        "n|idx|student.student_learners_institution_name_idx",
+        "e|idx|student.student_learners_institution_name_idx",
+        "n|rel|student.student_learners_institution_name_idx"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|student.learners.tenant_id",
+        "n|col|student.learners.institution_id",
+        "n|col|student.learners.last_name",
+        "n|col|student.learners.first_name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "learners",
+        "student_learners_institution_status_idx"
+      ],
+      "writes": [
+        "s|idx|student.student_learners_institution_status_idx",
+        "n|idx|student.student_learners_institution_status_idx",
+        "e|idx|student.student_learners_institution_status_idx",
+        "n|rel|student.student_learners_institution_status_idx"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|student.learners.tenant_id",
+        "n|col|student.learners.institution_id",
+        "n|col|student.learners.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "student",
+        "learners",
+        "student_learners_house_idx"
+      ],
+      "writes": [
+        "s|idx|student.student_learners_house_idx",
+        "n|idx|student.student_learners_house_idx",
+        "e|idx|student.student_learners_house_idx",
+        "n|rel|student.student_learners_house_idx"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|student.learners.house_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "student",
+        "enrolments"
+      ],
+      "writes": [
+        "s|fk|student.enrolments.enrolments_learner_id_learners_id_fkey",
+        "n|fk|student.enrolments.enrolments_learner_id_learners_id_fkey",
+        "e|fk|student.enrolments.enrolments_learner_id_learners_id_fkey",
+        "n|con|student.enrolments.enrolments_learner_id_learners_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|student.enrolments.learner_id",
+        "n|col|student.learners.id",
+        "e|uniqueness|student.learners.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "student",
+        "enrolments"
+      ],
+      "writes": [
+        "s|fk|student.enrolments.enrolments_academic_year_id_academic_years_id_fkey",
+        "n|fk|student.enrolments.enrolments_academic_year_id_academic_years_id_fkey",
+        "e|fk|student.enrolments.enrolments_academic_year_id_academic_years_id_fkey",
+        "n|con|student.enrolments.enrolments_academic_year_id_academic_years_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "n|col|student.enrolments.academic_year_id",
+        "n|col|academic.academic_years.id",
+        "e|uniqueness|academic.academic_years.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "student",
+        "enrolments"
+      ],
+      "writes": [
+        "s|fk|student.enrolments.enrolments_class_group_id_class_groups_id_fkey",
+        "n|fk|student.enrolments.enrolments_class_group_id_class_groups_id_fkey",
+        "e|fk|student.enrolments.enrolments_class_group_id_class_groups_id_fkey",
+        "n|con|student.enrolments.enrolments_class_group_id_class_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|col|student.enrolments.class_group_id",
+        "n|col|academic.class_groups.id",
+        "e|uniqueness|academic.class_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "student",
+        "enrolments"
+      ],
+      "writes": [
+        "s|fk|student.enrolments.enrolments_education_level_id_education_levels_id_fkey",
+        "n|fk|student.enrolments.enrolments_education_level_id_education_levels_id_fkey",
+        "e|fk|student.enrolments.enrolments_education_level_id_education_levels_id_fkey",
+        "n|con|student.enrolments.enrolments_education_level_id_education_levels_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|col|student.enrolments.education_level_id",
+        "n|col|academic.education_levels.id",
+        "e|uniqueness|academic.education_levels.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "student",
+        "enrolments"
+      ],
+      "writes": [
+        "s|fk|student.enrolments.enrolments_programme_id_programmes_id_fkey",
+        "n|fk|student.enrolments.enrolments_programme_id_programmes_id_fkey",
+        "e|fk|student.enrolments.enrolments_programme_id_programmes_id_fkey",
+        "n|con|student.enrolments.enrolments_programme_id_programmes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "n|tbl|academic.programmes",
+        "n|sch|academic",
+        "n|col|student.enrolments.programme_id",
+        "n|col|academic.programmes.id",
+        "e|uniqueness|academic.programmes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "student",
+        "learner_guardians"
+      ],
+      "writes": [
+        "s|fk|student.learner_guardians.learner_guardians_learner_id_learners_id_fkey",
+        "n|fk|student.learner_guardians.learner_guardians_learner_id_learners_id_fkey",
+        "e|fk|student.learner_guardians.learner_guardians_learner_id_learners_id_fkey",
+        "n|con|student.learner_guardians.learner_guardians_learner_id_learners_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|student.learner_guardians",
+        "n|sch|student",
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|student.learner_guardians.learner_id",
+        "n|col|student.learners.id",
+        "e|uniqueness|student.learners.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "student",
+        "learner_guardians"
+      ],
+      "writes": [
+        "s|fk|student.learner_guardians.learner_guardians_guardian_id_guardians_id_fkey",
+        "n|fk|student.learner_guardians.learner_guardians_guardian_id_guardians_id_fkey",
+        "e|fk|student.learner_guardians.learner_guardians_guardian_id_guardians_id_fkey",
+        "n|con|student.learner_guardians.learner_guardians_guardian_id_guardians_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|student.learner_guardians",
+        "n|sch|student",
+        "n|tbl|student.guardians",
+        "n|sch|student",
+        "n|col|student.learner_guardians.guardian_id",
+        "n|col|student.guardians.id",
+        "e|uniqueness|student.guardians.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "student",
+        "learners"
+      ],
+      "writes": [
+        "s|fk|student.learners.learners_house_id_houses_id_fkey",
+        "n|fk|student.learners.learners_house_id_houses_id_fkey",
+        "e|fk|student.learners.learners_house_id_houses_id_fkey",
+        "n|con|student.learners.learners_house_id_houses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|tbl|student.houses",
+        "n|sch|student",
+        "n|col|student.learners.house_id",
+        "n|col|student.houses.id",
+        "e|uniqueness|student.houses.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "enrolments"
+      ],
+      "writes": [
+        "s|pol|student.enrolments.tenant_isolation",
+        "n|pol|student.enrolments.tenant_isolation",
+        "e|pol|student.enrolments.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "e|rls|student.enrolments"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "guardians"
+      ],
+      "writes": [
+        "s|pol|student.guardians.tenant_isolation",
+        "n|pol|student.guardians.tenant_isolation",
+        "e|pol|student.guardians.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|student.guardians",
+        "n|sch|student",
+        "e|rls|student.guardians"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "learner_guardians"
+      ],
+      "writes": [
+        "s|pol|student.learner_guardians.tenant_isolation",
+        "n|pol|student.learner_guardians.tenant_isolation",
+        "e|pol|student.learner_guardians.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|student.learner_guardians",
+        "n|sch|student",
+        "e|rls|student.learner_guardians"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "houses"
+      ],
+      "writes": [
+        "s|pol|student.houses.tenant_isolation",
+        "n|pol|student.houses.tenant_isolation",
+        "e|pol|student.houses.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|student.houses",
+        "n|sch|student",
+        "e|rls|student.houses"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "admission_counters"
+      ],
+      "writes": [
+        "s|pol|student.admission_counters.tenant_isolation",
+        "n|pol|student.admission_counters.tenant_isolation",
+        "e|pol|student.admission_counters.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|student.admission_counters",
+        "n|sch|student",
+        "e|rls|student.admission_counters"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "learners"
+      ],
+      "writes": [
+        "s|pol|student.learners.tenant_isolation",
+        "n|pol|student.learners.tenant_isolation",
+        "e|pol|student.learners.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "e|rls|student.learners"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "student",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "enrolments",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "guardians",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "learner_guardians",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "houses",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "admission_counters",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "learners",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "enrolment_status",
+        "values": [
+          "active",
+          "completed",
+          "promoted",
+          "repeated",
+          "moved",
+          "transferred",
+          "withdrawn"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "guardian_relationship",
+        "values": [
+          "mother",
+          "father",
+          "guardian",
+          "grandparent",
+          "sibling",
+          "aunt_uncle",
+          "sponsor",
+          "other"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "learner_sex",
+        "values": [
+          "female",
+          "male"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "learner_status",
+        "values": [
+          "active",
+          "suspended",
+          "graduated",
+          "transferred",
+          "withdrawn",
+          "deceased"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "name": "residency",
+        "values": [
+          "day",
+          "boarding"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "learner_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "academic_year_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "class_group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "education_level_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "programme_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "status",
+        "type": "enrolment_status",
+        "typeSchema": "student",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "enrolled_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "left_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "first_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "last_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "alt_phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "occupation",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "address",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "preferred_language",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "learner_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "guardian_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "relationship",
+        "type": "guardian_relationship",
+        "typeSchema": "student",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "is_primary",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "is_emergency_contact",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "is_fee_payer",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "can_pick_up",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "lives_with",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "is_active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "year",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "last_value",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "admission_number",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "first_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "middle_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "last_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "preferred_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "date_of_birth",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "sex",
+        "type": "learner_sex",
+        "typeSchema": "student",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "status",
+        "type": "learner_status",
+        "typeSchema": "student",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "status_reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "admission_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "left_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "nationality",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "national_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "religion",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "home_language",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "residency",
+        "type": "residency",
+        "typeSchema": "student",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'day'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "house_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "previous_school",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "exam_index_number",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "medical_notes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "special_needs",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "student_enrolments_one_active",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_year_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'active'",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "student_enrolments_class_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "class_group_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "student_enrolments_learner_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "student_enrolments_year_level_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_year_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "education_level_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "student_guardians_phone_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "phone",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "student_guardians_user_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "student_learner_guardians_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "guardian_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "student_learner_guardians_one_primary",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"is_primary\"",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "student_learner_guardians_guardian_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "guardian_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "student_houses_institution_code_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "student_admission_counters_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "year",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "student_learners_admission_number_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "admission_number",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "student_learners_institution_name_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "last_name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "first_name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "student_learners_institution_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "student_learners_house_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "house_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "enrolments_learner_id_learners_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "learner_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "learners",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "enrolments_academic_year_id_academic_years_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_year_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_years",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "enrolments_class_group_id_class_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "class_group_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "class_groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "enrolments_education_level_id_education_levels_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "education_level_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "education_levels",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "enrolments_programme_id_programmes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "programme_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "programmes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "learner_guardians_learner_id_learners_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "learner_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "learners",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "learner_guardians_guardian_id_guardians_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "guardian_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "guardians",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "learners_house_id_houses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "house_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "houses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "enrolments_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "guardians_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "learner_guardians_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "houses_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "admission_counters_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "learners_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "student_enrolments_dates_check",
+        "value": "\"left_on\" is null or \"left_on\" >= \"enrolled_on\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "student_admission_counters_value_check",
+        "value": "\"last_value\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "student_learners_nationality_check",
+        "value": "\"nationality\" is null or \"nationality\" ~ '^[A-Z]{2}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "student_learners_left_check",
+        "value": "\"left_on\" is null or \"left_on\" >= \"admission_date\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"student\".\"enrolments\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"student\".\"enrolments\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "guardians",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"student\".\"guardians\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"student\".\"guardians\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"student\".\"learner_guardians\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"student\".\"learner_guardians\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"student\".\"houses\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"student\".\"houses\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"student\".\"admission_counters\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"student\".\"admission_counters\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"student\".\"learners\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"student\".\"learners\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

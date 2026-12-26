@@ -85,7 +85,7 @@ every service rejects `/internal/**` without the header and with encoded-path va
 
 ## References
 
-- [Identity & access §2.3](../04-security/identity-and-access.md)
-- [Security architecture](../04-security/security-architecture.md)
-- [Integration & events](../01-architecture/integration-and-events.md)
-- [Hosting services](../07-devops/hosting-services.md)
+- [Identity & access §2.3](../architecture/security/identity-and-access.md)
+- [Security architecture](../architecture/security/security-architecture.md)
+- [Integration & events](../architecture/system/integration-and-events.md)
+- [Hosting services](../guides/hosting-services.md)

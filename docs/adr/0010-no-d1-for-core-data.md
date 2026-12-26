@@ -38,6 +38,6 @@ Hyperdrive, replicas, caching, cells).
 
 ## References
 
-- [Data architecture](../03-data/data-architecture.md)
+- [Data architecture](../architecture/data/data-architecture.md)
 - [ADR-0003](0003-postgres-hyperdrive-and-rls.md)
-- [Cloudflare review](../01-architecture/cloudflare-platform-review.md)
+- [Cloudflare review](../architecture/system/cloudflare-platform-review.md)

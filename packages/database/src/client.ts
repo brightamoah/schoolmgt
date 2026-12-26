@@ -62,26 +62,30 @@ const processDatabases: DatabaseCache = new Map();
 export type ResolveDatabaseOptions = {
   /** Hyperdrive (Workers) connection string; when present a request-scoped client is created. */
   hyperdriveConnectionString?: string | undefined;
-  /** Fallback connection string for Node (local dev, tests). */
+  /** Direct connection string, used when there is no Hyperdrive (local dev, tests). */
   connectionString?: string | undefined;
-  /** Registers the client shutdown with the Worker request lifetime. */
-  waitUntil?: ((promise: Promise<unknown>) => void) | undefined;
 };
+
+/** True on Cloudflare and in its local runtime, where requests cannot share a connection. */
+function isWorkersRuntime(): boolean {
+  const { navigator } = globalThis as { navigator?: { userAgent?: string } };
+  return navigator?.userAgent === "Cloudflare-Workers";
+}
 
 /**
  * Returns a database client without leaking connections:
- * - On Workers (Hyperdrive), sockets cannot be shared between requests, so a small client is
- *   created per request and closed through `waitUntil` once the response is sent.
+ * - On Workers (with or without Hyperdrive), sockets cannot be shared between requests, so a small client is
+ *   created per request. Never call `end()` on it here: that rejects every later query with
+ *   CONNECTION_ENDED. Workers drops the connection itself when the request ends.
  * - In Node, one pooled client is reused for the whole process.
  */
 export function resolveDatabase(options: ResolveDatabaseOptions): Database | null {
   if (options.hyperdriveConnectionString) {
-    const db = createDatabase(options.hyperdriveConnectionString, { max: 5 });
-    options.waitUntil?.(db.$client.end({ timeout: 5 }));
-    return db;
+    return createDatabase(options.hyperdriveConnectionString, { max: 5 });
   }
 
   if (!options.connectionString) return null;
+  if (isWorkersRuntime()) return createDatabase(options.connectionString, { max: 5 });
 
   let db = processDatabases.get(options.connectionString);
   if (!db) {

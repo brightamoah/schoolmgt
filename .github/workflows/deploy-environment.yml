@@ -1,0 +1,130 @@
+# The steps that deploy one environment. Started by deploy.yml, never on its own.
+# Guide: docs/guides/hosting-services.md, section 8.
+name: Deploy environment
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: staging or production
+        required: true
+        type: string
+      ref:
+        description: The commit to deploy
+        required: true
+        type: string
+      site-url:
+        description: A school's address in this environment, used to check the result
+        required: true
+        type: string
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+      MIGRATION_DATABASE_URL:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Migrate, deploy and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # Approval rules and secrets saved on this GitHub environment apply here.
+    environment: ${{ inputs.environment }}
+    # One deployment at a time per environment, and never stopped halfway.
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    env:
+      TARGET: ${{ inputs.environment }}
+      SITE_URL: ${{ inputs.site-url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Check the settings
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+        run: |
+          failed=0
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID MIGRATION_DATABASE_URL SITE_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is empty for $TARGET. See section 8.1 of the hosting guide."
+              failed=1
+            fi
+          done
+          if grep -n "REPLACE_WITH_${TARGET^^}_" services/*/wrangler.jsonc; then
+            echo "::error::Fill in the $TARGET Hyperdrive id. See section 6.5 of the hosting guide."
+            failed=1
+          fi
+          if grep -n '"zone_name": "athena.example"' apps/portal/wrangler.jsonc; then
+            echo "::error::Replace athena.example with your domain. See section 6.5 of the hosting guide."
+            failed=1
+          fi
+          exit "$failed"
+
+      # The pnpm version comes from "packageManager" in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Automatic deployments only start after CI passed, so this is for the ones started by hand.
+      - name: Test
+        if: github.event_name == 'workflow_dispatch'
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      # Before the code that needs them. A failed migration stops the deployment.
+      - name: Apply migrations
+        run: pnpm db:migrate
+        env:
+          DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+
+      # A service must be live before another one uses it, so the portal comes last.
+      # Secrets already saved on the Workers are kept.
+      - name: Deploy the Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          commit=$(git rev-parse --short HEAD)
+          for name in tenant-service notification-service academic-service identity-service portal; do
+            echo "::group::$name"
+            pnpm --filter "@athena/$name" exec wrangler deploy --env "$TARGET" --message "Commit $commit"
+            echo "::endgroup::"
+          done
+
+      - name: Check the site
+        run: |
+          check() {
+            local status=""
+            for _ in 1 2 3 4 5 6; do
+              status=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "${SITE_URL%/}$1" || true)
+              if [ "$status" = "$2" ]; then echo "OK    $1 -> $status"; return 0; fi
+              sleep 10
+            done
+            echo "::error::$1 answered $status, expected $2. Roll back if the site is broken (hosting guide, section 9)."
+            return 1
+          }
+          check /api/health 200
+          check /auth/login 200
+          check /api/dashboard 401

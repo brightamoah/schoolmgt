@@ -1,0 +1,42 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "3ec9e663-59d8-426e-9791-3028c024b0fb",
+  "prevIds": [
+    "f9ad150a-aecc-482b-8d21-9148a444fcc9"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "tenant",
+        "tenants"
+      ],
+      "writes": [
+        "s|ck|tenant.tenants.tenants_logo_ref_check",
+        "n|ck|tenant.tenants.tenants_logo_ref_check",
+        "e|ck|tenant.tenants.tenants_logo_ref_check",
+        "n|con|tenant.tenants.tenants_logo_ref_check"
+      ],
+      "reads": [
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant",
+        "n|col|tenant.tenants.logo_url"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "tenants",
+        "name": "tenants_logo_ref_check",
+        "value": "\"logo_url\" like 'r2://files/tenants/%'",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

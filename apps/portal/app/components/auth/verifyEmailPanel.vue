@@ -6,6 +6,7 @@ const { token } = defineProps<{
 type VerifyState = "verifying" | "success" | "error";
 
 const { t } = useI18n();
+const localePath = useLocalePath();
 
 const state = ref<VerifyState>("verifying");
 const errorMessage = ref<string>("");
@@ -37,7 +38,6 @@ async function verify() {
 async function resend() {
   resending.value = true;
   resent.value = false;
-  errorMessage.value = "";
 
   try {
     await $fetch("/api/auth/resend-verification", {
@@ -59,53 +59,63 @@ onMounted(verify);
 </script>
 
 <template>
-  <div class="space-y-6">
-    <UAlert
+  <div
+    v-auto-animate
+    class="space-y-6"
+  >
+    <div
       v-if="state === 'verifying'"
-      color="info"
-      variant="subtle"
-      :title="t('auth.verify.verifying')"
-    />
-
-    <template v-else-if="state === 'success'">
-      <UAlert
-        color="success"
-        variant="subtle"
-        :title="t('auth.verify.success')"
+      class="flex items-center gap-3 text-sm text-muted"
+      role="status"
+    >
+      <UIcon
+        name="i-lucide-loader-circle"
+        class="size-5 animate-spin text-primary"
       />
 
+      {{ t("auth.verify.verifying") }}
+    </div>
+
+    <AuthResult
+      v-else-if="state === 'success'"
+      icon="i-lucide-badge-check"
+      color="success"
+      :title="t('auth.verify.successTitle')"
+      :description="t('auth.verify.success')"
+    >
       <UButton
         :label="t('common.signIn')"
-        to="/auth/login"
+        :to="localePath('/auth/login')"
         trailing-icon="i-lucide-arrow-right"
       />
-    </template>
+    </AuthResult>
 
     <template v-else>
-      <UAlert
+      <AuthResult
+        icon="i-lucide-link-2-off"
         color="error"
-        variant="subtle"
-        :title="errorMessage"
+        :title="t('auth.verify.errorTitle')"
+        :description="errorMessage"
       />
-
-      <p class="text-sm text-muted">
-        {{ t('auth.verify.resendHint') }}
-      </p>
 
       <UForm
         :state="emailState"
-        class="space-y-5"
+        class="space-y-4"
         @submit="resend"
       >
         <UFormField
           :label="t('common.email')"
+          :description="t('auth.verify.resendHint')"
           name="email"
           required
         >
           <UInput
             v-model="emailState.email"
+            icon="i-lucide-mail"
             type="email"
             autocomplete="email"
+            :placeholder="t('form.emailPlaceholder')"
+            size="lg"
             class="w-full"
             required
           />
@@ -115,8 +125,9 @@ onMounted(verify);
           type="submit"
           :label="t('auth.verify.resend')"
           :loading="resending"
-          color="neutral"
-          variant="outline"
+          icon="i-lucide-send"
+          size="lg"
+          block
         />
       </UForm>
 
@@ -124,13 +135,16 @@ onMounted(verify);
         v-if="resent"
         color="info"
         variant="subtle"
+        icon="i-lucide-info"
         :title="t('auth.verify.resent')"
       />
 
       <UButton
         :label="t('common.backToSignIn')"
-        to="/auth/login"
-        variant="ghost"
+        :to="localePath('/auth/login')"
+        icon="i-lucide-arrow-left"
+        color="neutral"
+        variant="link"
         class="px-0"
       />
     </template>

@@ -1,6 +1,6 @@
 import { tenantResolveQuerySchema } from "@athena/contracts";
-import { createError, defineEventHandler, getValidatedQuery } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
+import { getValidatedQuery } from "nitro/h3";
 import { findTenantByHost, findTenantBySlug } from "../../../../queries/tenant/tenants";
 import { getDatabase } from "../../../../utils/db";
 
@@ -21,7 +21,7 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const { host } = await getValidatedQuery(event, tenantResolveQuerySchema.parse);
   const normalizedHost = normalizeHost(host);
   const db = getDatabase(event);
@@ -35,9 +35,9 @@ export default defineEventHandler(async (event) => {
   }
 
   if (!tenant) {
-    throw createError({
-      statusCode: 404,
-      statusMessage: "TENANT_NOT_FOUND",
+    throw new HTTPError({
+      status: 404,
+      statusText: "TENANT_NOT_FOUND",
       message: "No institution is available at this address.",
     });
   }

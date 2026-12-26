@@ -188,6 +188,92 @@ export function renderMail(template: MailTemplate, data: TemplateData): Rendered
         }),
       };
 
+    case "invitation": {
+      const inviter = value(data, "inviter_name", "");
+      const invitedBy = inviter
+        ? `${inviter} invited you`
+        : "You have been invited";
+
+      return {
+        subject: `You're invited to join ${tenantName} on Athena`,
+        text: [
+          `Hello ${recipient},`,
+          "",
+          `${invitedBy} to join ${tenantName} on Athena.`,
+          "Use the link below to accept the invitation and set up your access.",
+          "",
+          actionUrl,
+          "",
+          `This link expires in ${expiresIn}. If you were not expecting this invitation, you can ignore this email.`,
+        ].join("\n"),
+        html: layout({
+          tenantName,
+          heading: `Join ${tenantName}`,
+          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+                 <p style="margin:0">${escapeHtml(invitedBy)} to join ${escapeHtml(tenantName)} on Athena. Accept the invitation to set up your access.</p>`,
+          actionLabel: "Accept invitation",
+          actionUrl,
+          footnote: `This link expires in ${escapeHtml(expiresIn)}. If you were not expecting this invitation, you can ignore this email.`,
+        }),
+      };
+    }
+
+    case "application_received":
+      return {
+        subject: `Application received: ${value(data, "reference", "")}`,
+        text: [
+          `Hello ${recipient},`,
+          "",
+          `${tenantName} received the application for ${value(data, "learner_name", "your child")}. The reference is ${value(data, "reference", "")}.`,
+          "Use your private link to follow it and to answer an offer. Do not share the link.",
+          "",
+          actionUrl,
+        ].join("\n"),
+        html: layout({
+          tenantName,
+          heading: "We received your application",
+          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+                 <p style="margin:0 0 12px">${escapeHtml(tenantName)} received the application for ${escapeHtml(value(data, "learner_name", "your child"))}.</p>
+                 <p style="margin:0">Reference: <strong>${escapeHtml(value(data, "reference", ""))}</strong></p>`,
+          actionLabel: "Follow the application",
+          actionUrl,
+          footnote: "This link is private to you. Anyone who has it can see and answer the application.",
+        }),
+      };
+
+    case "application_update": {
+      const status = value(data, "status_text", "There is news about the application.");
+      const message = value(data, "message", "");
+      return {
+        subject: `Update on application ${value(data, "reference", "")}`,
+        text: [
+          `Hello ${recipient},`,
+          "",
+          `${value(data, "learner_name", "Your child")}: ${status}`,
+          ...(message
+            ? [
+                "",
+                message,
+              ]
+            : []),
+          "",
+          actionUrl,
+        ].join("\n"),
+        html: layout({
+          tenantName,
+          heading: "News about your application",
+          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+                 <p style="margin:0 0 12px"><strong>${escapeHtml(value(data, "learner_name", "Your child"))}</strong>: ${escapeHtml(status)}</p>
+                 ${message
+                    ? `<p style="margin:0;white-space:pre-line">${escapeHtml(message)}</p>`
+                    : ""}`,
+          actionLabel: "Open the application",
+          actionUrl,
+          footnote: "This link is private to you. Anyone who has it can see and answer the application.",
+        }),
+      };
+    }
+
     case "mail_test":
       return {
         subject: `SMTP test for ${tenantName}`,

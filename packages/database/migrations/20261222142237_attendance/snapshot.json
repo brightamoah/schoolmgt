@@ -1,0 +1,1879 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "8a5a9375-5d90-4781-9f48-8492df2fa2da",
+  "prevIds": [
+    "cb40192f-96de-4d2f-9f5d-60450223c8f0"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "attendance"
+      ],
+      "writes": [
+        "s|sch|attendance",
+        "n|sch|attendance",
+        "e|sch|attendance"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "attendance",
+        "absence_reason"
+      ],
+      "writes": [
+        "s|enum|attendance.absence_reason",
+        "n|enum|attendance.absence_reason",
+        "e|enum|attendance.absence_reason",
+        "n|type|attendance.absence_reason"
+      ],
+      "reads": [
+        "n|sch|attendance"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "attendance",
+        "attendance_status"
+      ],
+      "writes": [
+        "s|enum|attendance.attendance_status",
+        "n|enum|attendance.attendance_status",
+        "e|enum|attendance.attendance_status",
+        "n|type|attendance.attendance_status"
+      ],
+      "reads": [
+        "n|sch|attendance"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "attendance",
+        "register_session"
+      ],
+      "writes": [
+        "s|enum|attendance.register_session",
+        "n|enum|attendance.register_session",
+        "e|enum|attendance.register_session",
+        "n|type|attendance.register_session"
+      ],
+      "reads": [
+        "n|sch|attendance"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "attendance",
+        "register_status"
+      ],
+      "writes": [
+        "s|enum|attendance.register_status",
+        "n|enum|attendance.register_status",
+        "e|enum|attendance.register_status",
+        "n|type|attendance.register_status"
+      ],
+      "reads": [
+        "n|sch|attendance"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "attendance",
+        "registers_per_day"
+      ],
+      "writes": [
+        "s|enum|attendance.registers_per_day",
+        "n|enum|attendance.registers_per_day",
+        "e|enum|attendance.registers_per_day",
+        "n|type|attendance.registers_per_day"
+      ],
+      "reads": [
+        "n|sch|attendance"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "corrections"
+      ],
+      "writes": [
+        "s|tbl|attendance.corrections",
+        "n|tbl|attendance.corrections",
+        "e|tbl|attendance.corrections",
+        "n|rel|attendance.corrections",
+        "n|type|attendance.corrections",
+        "n|rel|attendance.corrections_pkey"
+      ],
+      "reads": [
+        "n|sch|attendance",
+        "n|enum|attendance.attendance_status",
+        "n|enum|attendance.attendance_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "records"
+      ],
+      "writes": [
+        "s|tbl|attendance.records",
+        "n|tbl|attendance.records",
+        "e|tbl|attendance.records",
+        "n|rel|attendance.records",
+        "n|type|attendance.records",
+        "n|rel|attendance.records_pkey"
+      ],
+      "reads": [
+        "n|sch|attendance",
+        "n|enum|attendance.attendance_status",
+        "n|enum|attendance.absence_reason"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "registers"
+      ],
+      "writes": [
+        "s|tbl|attendance.registers",
+        "n|tbl|attendance.registers",
+        "e|tbl|attendance.registers",
+        "n|rel|attendance.registers",
+        "n|type|attendance.registers",
+        "n|rel|attendance.registers_pkey"
+      ],
+      "reads": [
+        "n|sch|attendance",
+        "n|enum|attendance.register_session",
+        "n|enum|attendance.register_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "settings"
+      ],
+      "writes": [
+        "s|tbl|attendance.settings",
+        "n|tbl|attendance.settings",
+        "e|tbl|attendance.settings",
+        "n|rel|attendance.settings",
+        "n|type|attendance.settings",
+        "n|rel|attendance.settings_pkey"
+      ],
+      "reads": [
+        "n|sch|attendance",
+        "n|enum|attendance.registers_per_day"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "attendance",
+        "corrections",
+        "attendance_corrections_record_idx"
+      ],
+      "writes": [
+        "s|idx|attendance.attendance_corrections_record_idx",
+        "n|idx|attendance.attendance_corrections_record_idx",
+        "e|idx|attendance.attendance_corrections_record_idx",
+        "n|rel|attendance.attendance_corrections_record_idx"
+      ],
+      "reads": [
+        "n|tbl|attendance.corrections",
+        "n|sch|attendance",
+        "n|col|attendance.corrections.tenant_id",
+        "n|col|attendance.corrections.record_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "attendance",
+        "records",
+        "attendance_records_unique"
+      ],
+      "writes": [
+        "s|idx|attendance.attendance_records_unique",
+        "n|idx|attendance.attendance_records_unique",
+        "e|idx|attendance.attendance_records_unique",
+        "n|rel|attendance.attendance_records_unique"
+      ],
+      "reads": [
+        "n|tbl|attendance.records",
+        "n|sch|attendance",
+        "n|col|attendance.records.tenant_id",
+        "n|col|attendance.records.register_id",
+        "n|col|attendance.records.learner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "attendance",
+        "records",
+        "attendance_records_learner_idx"
+      ],
+      "writes": [
+        "s|idx|attendance.attendance_records_learner_idx",
+        "n|idx|attendance.attendance_records_learner_idx",
+        "e|idx|attendance.attendance_records_learner_idx",
+        "n|rel|attendance.attendance_records_learner_idx"
+      ],
+      "reads": [
+        "n|tbl|attendance.records",
+        "n|sch|attendance",
+        "n|col|attendance.records.tenant_id",
+        "n|col|attendance.records.learner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "attendance",
+        "registers",
+        "attendance_registers_unique"
+      ],
+      "writes": [
+        "s|idx|attendance.attendance_registers_unique",
+        "n|idx|attendance.attendance_registers_unique",
+        "e|idx|attendance.attendance_registers_unique",
+        "n|rel|attendance.attendance_registers_unique"
+      ],
+      "reads": [
+        "n|tbl|attendance.registers",
+        "n|sch|attendance",
+        "n|col|attendance.registers.tenant_id",
+        "n|col|attendance.registers.class_group_id",
+        "n|col|attendance.registers.date",
+        "n|col|attendance.registers.session"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "attendance",
+        "registers",
+        "attendance_registers_day_idx"
+      ],
+      "writes": [
+        "s|idx|attendance.attendance_registers_day_idx",
+        "n|idx|attendance.attendance_registers_day_idx",
+        "e|idx|attendance.attendance_registers_day_idx",
+        "n|rel|attendance.attendance_registers_day_idx"
+      ],
+      "reads": [
+        "n|tbl|attendance.registers",
+        "n|sch|attendance",
+        "n|col|attendance.registers.tenant_id",
+        "n|col|attendance.registers.institution_id",
+        "n|col|attendance.registers.date"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "attendance",
+        "registers",
+        "attendance_registers_class_idx"
+      ],
+      "writes": [
+        "s|idx|attendance.attendance_registers_class_idx",
+        "n|idx|attendance.attendance_registers_class_idx",
+        "e|idx|attendance.attendance_registers_class_idx",
+        "n|rel|attendance.attendance_registers_class_idx"
+      ],
+      "reads": [
+        "n|tbl|attendance.registers",
+        "n|sch|attendance",
+        "n|col|attendance.registers.tenant_id",
+        "n|col|attendance.registers.class_group_id",
+        "n|col|attendance.registers.date"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "attendance",
+        "settings",
+        "attendance_settings_institution_unique"
+      ],
+      "writes": [
+        "s|idx|attendance.attendance_settings_institution_unique",
+        "n|idx|attendance.attendance_settings_institution_unique",
+        "e|idx|attendance.attendance_settings_institution_unique",
+        "n|rel|attendance.attendance_settings_institution_unique"
+      ],
+      "reads": [
+        "n|tbl|attendance.settings",
+        "n|sch|attendance",
+        "n|col|attendance.settings.tenant_id",
+        "n|col|attendance.settings.institution_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "corrections"
+      ],
+      "writes": [
+        "s|fk|attendance.corrections.corrections_record_id_records_id_fkey",
+        "n|fk|attendance.corrections.corrections_record_id_records_id_fkey",
+        "e|fk|attendance.corrections.corrections_record_id_records_id_fkey",
+        "n|con|attendance.corrections.corrections_record_id_records_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|attendance.corrections",
+        "n|sch|attendance",
+        "n|tbl|attendance.records",
+        "n|sch|attendance",
+        "n|col|attendance.corrections.record_id",
+        "n|col|attendance.records.id",
+        "e|uniqueness|attendance.records.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "records"
+      ],
+      "writes": [
+        "s|fk|attendance.records.records_register_id_registers_id_fkey",
+        "n|fk|attendance.records.records_register_id_registers_id_fkey",
+        "e|fk|attendance.records.records_register_id_registers_id_fkey",
+        "n|con|attendance.records.records_register_id_registers_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|attendance.records",
+        "n|sch|attendance",
+        "n|tbl|attendance.registers",
+        "n|sch|attendance",
+        "n|col|attendance.records.register_id",
+        "n|col|attendance.registers.id",
+        "e|uniqueness|attendance.registers.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "records"
+      ],
+      "writes": [
+        "s|fk|attendance.records.records_learner_id_learners_id_fkey",
+        "n|fk|attendance.records.records_learner_id_learners_id_fkey",
+        "e|fk|attendance.records.records_learner_id_learners_id_fkey",
+        "n|con|attendance.records.records_learner_id_learners_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|attendance.records",
+        "n|sch|attendance",
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|attendance.records.learner_id",
+        "n|col|student.learners.id",
+        "e|uniqueness|student.learners.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "registers"
+      ],
+      "writes": [
+        "s|fk|attendance.registers.registers_class_group_id_class_groups_id_fkey",
+        "n|fk|attendance.registers.registers_class_group_id_class_groups_id_fkey",
+        "e|fk|attendance.registers.registers_class_group_id_class_groups_id_fkey",
+        "n|con|attendance.registers.registers_class_group_id_class_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|attendance.registers",
+        "n|sch|attendance",
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|col|attendance.registers.class_group_id",
+        "n|col|academic.class_groups.id",
+        "e|uniqueness|academic.class_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "registers"
+      ],
+      "writes": [
+        "s|fk|attendance.registers.registers_academic_year_id_academic_years_id_fkey",
+        "n|fk|attendance.registers.registers_academic_year_id_academic_years_id_fkey",
+        "e|fk|attendance.registers.registers_academic_year_id_academic_years_id_fkey",
+        "n|con|attendance.registers.registers_academic_year_id_academic_years_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|attendance.registers",
+        "n|sch|attendance",
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "n|col|attendance.registers.academic_year_id",
+        "n|col|academic.academic_years.id",
+        "e|uniqueness|academic.academic_years.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "registers"
+      ],
+      "writes": [
+        "s|fk|attendance.registers.registers_academic_period_id_academic_periods_id_fkey",
+        "n|fk|attendance.registers.registers_academic_period_id_academic_periods_id_fkey",
+        "e|fk|attendance.registers.registers_academic_period_id_academic_periods_id_fkey",
+        "n|con|attendance.registers.registers_academic_period_id_academic_periods_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|attendance.registers",
+        "n|sch|attendance",
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|col|attendance.registers.academic_period_id",
+        "n|col|academic.academic_periods.id",
+        "e|uniqueness|academic.academic_periods.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "corrections"
+      ],
+      "writes": [
+        "s|pol|attendance.corrections.tenant_isolation",
+        "n|pol|attendance.corrections.tenant_isolation",
+        "e|pol|attendance.corrections.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|attendance.corrections",
+        "n|sch|attendance",
+        "e|rls|attendance.corrections"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "records"
+      ],
+      "writes": [
+        "s|pol|attendance.records.tenant_isolation",
+        "n|pol|attendance.records.tenant_isolation",
+        "e|pol|attendance.records.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|attendance.records",
+        "n|sch|attendance",
+        "e|rls|attendance.records"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "registers"
+      ],
+      "writes": [
+        "s|pol|attendance.registers.tenant_isolation",
+        "n|pol|attendance.registers.tenant_isolation",
+        "e|pol|attendance.registers.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|attendance.registers",
+        "n|sch|attendance",
+        "e|rls|attendance.registers"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "settings"
+      ],
+      "writes": [
+        "s|pol|attendance.settings.tenant_isolation",
+        "n|pol|attendance.settings.tenant_isolation",
+        "e|pol|attendance.settings.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|attendance.settings",
+        "n|sch|attendance",
+        "e|rls|attendance.settings"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "attendance",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "name": "corrections",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "name": "records",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "name": "registers",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "name": "settings",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "name": "absence_reason",
+        "values": [
+          "illness",
+          "medical_appointment",
+          "family",
+          "bereavement",
+          "religious",
+          "transport",
+          "weather",
+          "school_activity",
+          "unknown",
+          "other"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "name": "attendance_status",
+        "values": [
+          "present",
+          "late",
+          "absent",
+          "excused",
+          "sick",
+          "suspended",
+          "remote",
+          "not_expected"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "name": "register_session",
+        "values": [
+          "daily",
+          "morning",
+          "afternoon"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "name": "register_status",
+        "values": [
+          "draft",
+          "submitted"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "name": "registers_per_day",
+        "values": [
+          "once",
+          "twice"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "record_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "from_status",
+        "type": "attendance_status",
+        "typeSchema": "attendance",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "to_status",
+        "type": "attendance_status",
+        "typeSchema": "attendance",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "corrected_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "corrected_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "register_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "learner_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "status",
+        "type": "attendance_status",
+        "typeSchema": "attendance",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "reason",
+        "type": "absence_reason",
+        "typeSchema": "attendance",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "minutes_late",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "recorded_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "class_group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "academic_year_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "academic_period_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "session",
+        "type": "register_session",
+        "typeSchema": "attendance",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'daily'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "status",
+        "type": "register_status",
+        "typeSchema": "attendance",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'draft'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "taken_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "submitted_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "submitted_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "registers_per_day",
+        "type": "registers_per_day",
+        "typeSchema": "attendance",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'once'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "edit_window_days",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "3",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "weekend_registers",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "low_attendance_percent",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "90",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "attendance_corrections_record_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "record_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "attendance_records_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "register_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "attendance_records_learner_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "attendance_registers_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "class_group_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "date",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "session",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "attendance_registers_day_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "date",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "attendance_registers_class_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "class_group_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "date",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "attendance_settings_institution_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "corrections_record_id_records_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "record_id"
+        ],
+        "schemaTo": "attendance",
+        "tableTo": "records",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "records_register_id_registers_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "register_id"
+        ],
+        "schemaTo": "attendance",
+        "tableTo": "registers",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "records_learner_id_learners_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "learner_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "learners",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "registers_class_group_id_class_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "class_group_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "class_groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "registers_academic_year_id_academic_years_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_year_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_years",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "registers_academic_period_id_academic_periods_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_period_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_periods",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "corrections_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "records_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "registers_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "settings_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "attendance_records_minutes_check",
+        "value": "\"minutes_late\" is null or \"minutes_late\" between 0 and 600",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "attendance_settings_window_check",
+        "value": "\"edit_window_days\" between 0 and 60",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "attendance_settings_low_check",
+        "value": "\"low_attendance_percent\" between 0 and 100",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "corrections",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"attendance\".\"corrections\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"attendance\".\"corrections\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"attendance\".\"records\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"attendance\".\"records\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"attendance\".\"registers\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"attendance\".\"registers\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"attendance\".\"settings\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"attendance\".\"settings\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

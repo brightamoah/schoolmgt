@@ -48,6 +48,7 @@ export default antfu(
     files: [
       "packages/database/src/seed.ts",
       "packages/database/src/doctor.ts",
+      "packages/database/src/rlsCheck.ts",
       "packages/database/drizzle.config.ts",
       "scripts/**/*.mjs",
     ],
@@ -84,6 +85,7 @@ export default antfu(
       "services/notification/src/utils/mailer.ts",
       "packages/database/src/seed.ts",
       "packages/database/src/doctor.ts",
+      "packages/database/src/rlsCheck.ts",
       "packages/database/drizzle.config.ts",
       "packages/domain-kit/**",
       "scripts/**/*.mjs",

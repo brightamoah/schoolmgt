@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-import type { MailDeliveryResult } from "@athena/contracts";
+import type { MailDeliveryResult, MailPurpose } from "@athena/contracts";
+import type { SelectMenuItem } from "@nuxt/ui";
+import { mailPurposeSchema } from "@athena/contracts";
 
 const { defaultEmail } = defineProps<{
   defaultEmail: string;
@@ -7,9 +9,16 @@ const { defaultEmail } = defineProps<{
 
 const { t } = useI18n();
 
-const state = reactive<{ to: string }>({
+const state = reactive<{ to: string; purpose: MailPurpose }>({
   to: defaultEmail,
+  purpose: "account",
 });
+
+const purposeItems = computed<SelectMenuItem[]>(() =>
+  mailPurposeSchema.options.map(value => ({
+    label: t(`admin.mail.purposes.${value}.title`),
+    value,
+  })));
 
 const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
@@ -23,7 +32,7 @@ async function submit() {
   try {
     const result = await $fetch<{ data: MailDeliveryResult }>("/api/admin/mail-settings/test", {
       method: "POST",
-      body: { to: state.to },
+      body: { to: state.to, purpose: state.purpose },
     });
 
     successMessage.value = result.data.delivered
@@ -40,11 +49,15 @@ async function submit() {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div
+    v-auto-animate
+    class="space-y-6"
+  >
     <UAlert
       v-if="successMessage"
       color="success"
       variant="subtle"
+      icon="i-lucide-send"
       :title="successMessage"
     />
 
@@ -52,6 +65,7 @@ async function submit() {
       v-if="errorMessage"
       color="error"
       variant="subtle"
+      icon="i-lucide-circle-alert"
       :title="errorMessage"
     />
 
@@ -68,11 +82,25 @@ async function submit() {
       >
         <UInput
           v-model="state.to"
+          :placeholder="t('placeholders.testEmail')"
           icon="i-lucide-mail"
-          leading
           type="email"
           class="w-full"
           required
+        />
+      </UFormField>
+
+      <UFormField
+        :label="t('admin.mail.testPurpose')"
+        name="purpose"
+        required
+        class="sm:w-56"
+      >
+        <USelectMenu
+          v-model="state.purpose"
+          :items="purposeItems"
+          value-key="value"
+          class="w-full"
         />
       </UFormField>
 
@@ -80,6 +108,7 @@ async function submit() {
         type="submit"
         :label="pending ? t('admin.mail.testing') : t('admin.mail.testSubmit')"
         :loading="pending"
+        icon="i-lucide-send"
         color="neutral"
         variant="outline"
       />

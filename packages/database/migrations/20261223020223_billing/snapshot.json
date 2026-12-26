@@ -1,0 +1,3738 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "437d5507-0aea-4e17-bcc1-9b9e3f78ca73",
+  "prevIds": [
+    "be7ebbb5-2b5b-47fb-8dd0-aa4046d1bd17"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "billing"
+      ],
+      "writes": [
+        "s|sch|billing",
+        "n|sch|billing",
+        "e|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "number_kind"
+      ],
+      "writes": [
+        "s|enum|billing.number_kind",
+        "n|enum|billing.number_kind",
+        "e|enum|billing.number_kind",
+        "n|type|billing.number_kind"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "fee_audience"
+      ],
+      "writes": [
+        "s|enum|billing.fee_audience",
+        "n|enum|billing.fee_audience",
+        "e|enum|billing.fee_audience",
+        "n|type|billing.fee_audience"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "fee_category"
+      ],
+      "writes": [
+        "s|enum|billing.fee_category",
+        "n|enum|billing.fee_category",
+        "e|enum|billing.fee_category",
+        "n|type|billing.fee_category"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "invoice_line_kind"
+      ],
+      "writes": [
+        "s|enum|billing.invoice_line_kind",
+        "n|enum|billing.invoice_line_kind",
+        "e|enum|billing.invoice_line_kind",
+        "n|type|billing.invoice_line_kind"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "invoice_status"
+      ],
+      "writes": [
+        "s|enum|billing.invoice_status",
+        "n|enum|billing.invoice_status",
+        "e|enum|billing.invoice_status",
+        "n|type|billing.invoice_status"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "payment_method"
+      ],
+      "writes": [
+        "s|enum|billing.payment_method",
+        "n|enum|billing.payment_method",
+        "e|enum|billing.payment_method",
+        "n|type|billing.payment_method"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "payment_status"
+      ],
+      "writes": [
+        "s|enum|billing.payment_status",
+        "n|enum|billing.payment_status",
+        "e|enum|billing.payment_status",
+        "n|type|billing.payment_status"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_lines"
+      ],
+      "writes": [
+        "s|tbl|billing.fee_lines",
+        "n|tbl|billing.fee_lines",
+        "e|tbl|billing.fee_lines",
+        "n|rel|billing.fee_lines",
+        "n|type|billing.fee_lines",
+        "n|rel|billing.fee_lines_pkey"
+      ],
+      "reads": [
+        "n|sch|billing",
+        "n|enum|billing.fee_category",
+        "n|enum|billing.fee_audience"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_structure_levels"
+      ],
+      "writes": [
+        "s|tbl|billing.fee_structure_levels",
+        "n|tbl|billing.fee_structure_levels",
+        "e|tbl|billing.fee_structure_levels",
+        "n|rel|billing.fee_structure_levels",
+        "n|type|billing.fee_structure_levels",
+        "n|rel|billing.fee_structure_levels_pkey"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_structures"
+      ],
+      "writes": [
+        "s|tbl|billing.fee_structures",
+        "n|tbl|billing.fee_structures",
+        "e|tbl|billing.fee_structures",
+        "n|rel|billing.fee_structures",
+        "n|type|billing.fee_structures",
+        "n|rel|billing.fee_structures_pkey"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "number_counters"
+      ],
+      "writes": [
+        "s|tbl|billing.number_counters",
+        "n|tbl|billing.number_counters",
+        "e|tbl|billing.number_counters",
+        "n|rel|billing.number_counters",
+        "n|type|billing.number_counters",
+        "n|rel|billing.number_counters_pkey"
+      ],
+      "reads": [
+        "n|sch|billing",
+        "n|enum|billing.number_kind"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoice_lines"
+      ],
+      "writes": [
+        "s|tbl|billing.invoice_lines",
+        "n|tbl|billing.invoice_lines",
+        "e|tbl|billing.invoice_lines",
+        "n|rel|billing.invoice_lines",
+        "n|type|billing.invoice_lines",
+        "n|rel|billing.invoice_lines_pkey"
+      ],
+      "reads": [
+        "n|sch|billing",
+        "n|enum|billing.invoice_line_kind",
+        "n|enum|billing.fee_category"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoices"
+      ],
+      "writes": [
+        "s|tbl|billing.invoices",
+        "n|tbl|billing.invoices",
+        "e|tbl|billing.invoices",
+        "n|rel|billing.invoices",
+        "n|type|billing.invoices",
+        "n|rel|billing.invoices_pkey"
+      ],
+      "reads": [
+        "n|sch|billing",
+        "n|enum|billing.invoice_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "payment_allocations"
+      ],
+      "writes": [
+        "s|tbl|billing.payment_allocations",
+        "n|tbl|billing.payment_allocations",
+        "e|tbl|billing.payment_allocations",
+        "n|rel|billing.payment_allocations",
+        "n|type|billing.payment_allocations",
+        "n|rel|billing.payment_allocations_pkey"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "payments"
+      ],
+      "writes": [
+        "s|tbl|billing.payments",
+        "n|tbl|billing.payments",
+        "e|tbl|billing.payments",
+        "n|rel|billing.payments",
+        "n|type|billing.payments",
+        "n|rel|billing.payments_pkey"
+      ],
+      "reads": [
+        "n|sch|billing",
+        "n|enum|billing.payment_method",
+        "n|enum|billing.payment_status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "fee_lines",
+        "billing_fee_lines_structure_idx"
+      ],
+      "writes": [
+        "s|idx|billing.billing_fee_lines_structure_idx",
+        "n|idx|billing.billing_fee_lines_structure_idx",
+        "e|idx|billing.billing_fee_lines_structure_idx",
+        "n|rel|billing.billing_fee_lines_structure_idx"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_lines",
+        "n|sch|billing",
+        "n|col|billing.fee_lines.tenant_id",
+        "n|col|billing.fee_lines.fee_structure_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "fee_structure_levels",
+        "billing_fee_structure_levels_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_fee_structure_levels_unique",
+        "n|idx|billing.billing_fee_structure_levels_unique",
+        "e|idx|billing.billing_fee_structure_levels_unique",
+        "n|rel|billing.billing_fee_structure_levels_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structure_levels",
+        "n|sch|billing",
+        "n|col|billing.fee_structure_levels.tenant_id",
+        "n|col|billing.fee_structure_levels.fee_structure_id",
+        "n|col|billing.fee_structure_levels.level_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "fee_structures",
+        "billing_fee_structures_name_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_fee_structures_name_unique",
+        "n|idx|billing.billing_fee_structures_name_unique",
+        "e|idx|billing.billing_fee_structures_name_unique",
+        "n|rel|billing.billing_fee_structures_name_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structures",
+        "n|sch|billing",
+        "n|col|billing.fee_structures.tenant_id",
+        "n|col|billing.fee_structures.academic_year_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "fee_structures",
+        "billing_fee_structures_institution_idx"
+      ],
+      "writes": [
+        "s|idx|billing.billing_fee_structures_institution_idx",
+        "n|idx|billing.billing_fee_structures_institution_idx",
+        "e|idx|billing.billing_fee_structures_institution_idx",
+        "n|rel|billing.billing_fee_structures_institution_idx"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structures",
+        "n|sch|billing",
+        "n|col|billing.fee_structures.tenant_id",
+        "n|col|billing.fee_structures.institution_id",
+        "n|col|billing.fee_structures.academic_year_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "number_counters",
+        "billing_number_counters_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_number_counters_unique",
+        "n|idx|billing.billing_number_counters_unique",
+        "e|idx|billing.billing_number_counters_unique",
+        "n|rel|billing.billing_number_counters_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.number_counters",
+        "n|sch|billing",
+        "n|col|billing.number_counters.tenant_id",
+        "n|col|billing.number_counters.institution_id",
+        "n|col|billing.number_counters.kind",
+        "n|col|billing.number_counters.year"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "invoice_lines",
+        "billing_invoice_lines_invoice_idx"
+      ],
+      "writes": [
+        "s|idx|billing.billing_invoice_lines_invoice_idx",
+        "n|idx|billing.billing_invoice_lines_invoice_idx",
+        "e|idx|billing.billing_invoice_lines_invoice_idx",
+        "n|rel|billing.billing_invoice_lines_invoice_idx"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_lines",
+        "n|sch|billing",
+        "n|col|billing.invoice_lines.tenant_id",
+        "n|col|billing.invoice_lines.invoice_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "invoices",
+        "billing_invoices_number_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_invoices_number_unique",
+        "n|idx|billing.billing_invoices_number_unique",
+        "e|idx|billing.billing_invoices_number_unique",
+        "n|rel|billing.billing_invoices_number_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "n|col|billing.invoices.tenant_id",
+        "n|col|billing.invoices.institution_id",
+        "n|col|billing.invoices.invoice_number"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "invoices",
+        "billing_invoices_structure_learner_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_invoices_structure_learner_unique",
+        "n|idx|billing.billing_invoices_structure_learner_unique",
+        "e|idx|billing.billing_invoices_structure_learner_unique",
+        "n|rel|billing.billing_invoices_structure_learner_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "n|col|billing.invoices.tenant_id",
+        "n|col|billing.invoices.fee_structure_id",
+        "n|col|billing.invoices.learner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "invoices",
+        "billing_invoices_learner_idx"
+      ],
+      "writes": [
+        "s|idx|billing.billing_invoices_learner_idx",
+        "n|idx|billing.billing_invoices_learner_idx",
+        "e|idx|billing.billing_invoices_learner_idx",
+        "n|rel|billing.billing_invoices_learner_idx"
+      ],
+      "reads": [
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "n|col|billing.invoices.tenant_id",
+        "n|col|billing.invoices.learner_id",
+        "n|col|billing.invoices.due_on"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "invoices",
+        "billing_invoices_institution_idx"
+      ],
+      "writes": [
+        "s|idx|billing.billing_invoices_institution_idx",
+        "n|idx|billing.billing_invoices_institution_idx",
+        "e|idx|billing.billing_invoices_institution_idx",
+        "n|rel|billing.billing_invoices_institution_idx"
+      ],
+      "reads": [
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "n|col|billing.invoices.tenant_id",
+        "n|col|billing.invoices.institution_id",
+        "n|col|billing.invoices.status",
+        "n|col|billing.invoices.due_on"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "payment_allocations",
+        "billing_payment_allocations_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_payment_allocations_unique",
+        "n|idx|billing.billing_payment_allocations_unique",
+        "e|idx|billing.billing_payment_allocations_unique",
+        "n|rel|billing.billing_payment_allocations_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.payment_allocations",
+        "n|sch|billing",
+        "n|col|billing.payment_allocations.tenant_id",
+        "n|col|billing.payment_allocations.payment_id",
+        "n|col|billing.payment_allocations.invoice_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "payment_allocations",
+        "billing_payment_allocations_invoice_idx"
+      ],
+      "writes": [
+        "s|idx|billing.billing_payment_allocations_invoice_idx",
+        "n|idx|billing.billing_payment_allocations_invoice_idx",
+        "e|idx|billing.billing_payment_allocations_invoice_idx",
+        "n|rel|billing.billing_payment_allocations_invoice_idx"
+      ],
+      "reads": [
+        "n|tbl|billing.payment_allocations",
+        "n|sch|billing",
+        "n|col|billing.payment_allocations.tenant_id",
+        "n|col|billing.payment_allocations.invoice_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "payments",
+        "billing_payments_receipt_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_payments_receipt_unique",
+        "n|idx|billing.billing_payments_receipt_unique",
+        "e|idx|billing.billing_payments_receipt_unique",
+        "n|rel|billing.billing_payments_receipt_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.payments",
+        "n|sch|billing",
+        "n|col|billing.payments.tenant_id",
+        "n|col|billing.payments.institution_id",
+        "n|col|billing.payments.receipt_number"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "payments",
+        "billing_payments_request_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_payments_request_unique",
+        "n|idx|billing.billing_payments_request_unique",
+        "e|idx|billing.billing_payments_request_unique",
+        "n|rel|billing.billing_payments_request_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.payments",
+        "n|sch|billing",
+        "n|col|billing.payments.tenant_id",
+        "n|col|billing.payments.request_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "payments",
+        "billing_payments_learner_idx"
+      ],
+      "writes": [
+        "s|idx|billing.billing_payments_learner_idx",
+        "n|idx|billing.billing_payments_learner_idx",
+        "e|idx|billing.billing_payments_learner_idx",
+        "n|rel|billing.billing_payments_learner_idx"
+      ],
+      "reads": [
+        "n|tbl|billing.payments",
+        "n|sch|billing",
+        "n|col|billing.payments.tenant_id",
+        "n|col|billing.payments.learner_id",
+        "n|col|billing.payments.received_on"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "payments",
+        "billing_payments_institution_idx"
+      ],
+      "writes": [
+        "s|idx|billing.billing_payments_institution_idx",
+        "n|idx|billing.billing_payments_institution_idx",
+        "e|idx|billing.billing_payments_institution_idx",
+        "n|rel|billing.billing_payments_institution_idx"
+      ],
+      "reads": [
+        "n|tbl|billing.payments",
+        "n|sch|billing",
+        "n|col|billing.payments.tenant_id",
+        "n|col|billing.payments.institution_id",
+        "n|col|billing.payments.received_on"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_lines"
+      ],
+      "writes": [
+        "s|fk|billing.fee_lines.fee_lines_fee_structure_id_fee_structures_id_fkey",
+        "n|fk|billing.fee_lines.fee_lines_fee_structure_id_fee_structures_id_fkey",
+        "e|fk|billing.fee_lines.fee_lines_fee_structure_id_fee_structures_id_fkey",
+        "n|con|billing.fee_lines.fee_lines_fee_structure_id_fee_structures_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_lines",
+        "n|sch|billing",
+        "n|tbl|billing.fee_structures",
+        "n|sch|billing",
+        "n|col|billing.fee_lines.fee_structure_id",
+        "n|col|billing.fee_structures.id",
+        "e|uniqueness|billing.fee_structures.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_structure_levels"
+      ],
+      "writes": [
+        "s|fk|billing.fee_structure_levels.fee_structure_levels_fee_structure_id_fee_structures_id_fkey",
+        "n|fk|billing.fee_structure_levels.fee_structure_levels_fee_structure_id_fee_structures_id_fkey",
+        "e|fk|billing.fee_structure_levels.fee_structure_levels_fee_structure_id_fee_structures_id_fkey",
+        "n|con|billing.fee_structure_levels.fee_structure_levels_fee_structure_id_fee_structures_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structure_levels",
+        "n|sch|billing",
+        "n|tbl|billing.fee_structures",
+        "n|sch|billing",
+        "n|col|billing.fee_structure_levels.fee_structure_id",
+        "n|col|billing.fee_structures.id",
+        "e|uniqueness|billing.fee_structures.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_structure_levels"
+      ],
+      "writes": [
+        "s|fk|billing.fee_structure_levels.fee_structure_levels_level_id_education_levels_id_fkey",
+        "n|fk|billing.fee_structure_levels.fee_structure_levels_level_id_education_levels_id_fkey",
+        "e|fk|billing.fee_structure_levels.fee_structure_levels_level_id_education_levels_id_fkey",
+        "n|con|billing.fee_structure_levels.fee_structure_levels_level_id_education_levels_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structure_levels",
+        "n|sch|billing",
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|col|billing.fee_structure_levels.level_id",
+        "n|col|academic.education_levels.id",
+        "e|uniqueness|academic.education_levels.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_structures"
+      ],
+      "writes": [
+        "s|fk|billing.fee_structures.fee_structures_academic_year_id_academic_years_id_fkey",
+        "n|fk|billing.fee_structures.fee_structures_academic_year_id_academic_years_id_fkey",
+        "e|fk|billing.fee_structures.fee_structures_academic_year_id_academic_years_id_fkey",
+        "n|con|billing.fee_structures.fee_structures_academic_year_id_academic_years_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structures",
+        "n|sch|billing",
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "n|col|billing.fee_structures.academic_year_id",
+        "n|col|academic.academic_years.id",
+        "e|uniqueness|academic.academic_years.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_structures"
+      ],
+      "writes": [
+        "s|fk|billing.fee_structures.fee_structures_academic_period_id_academic_periods_id_fkey",
+        "n|fk|billing.fee_structures.fee_structures_academic_period_id_academic_periods_id_fkey",
+        "e|fk|billing.fee_structures.fee_structures_academic_period_id_academic_periods_id_fkey",
+        "n|con|billing.fee_structures.fee_structures_academic_period_id_academic_periods_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structures",
+        "n|sch|billing",
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|col|billing.fee_structures.academic_period_id",
+        "n|col|academic.academic_periods.id",
+        "e|uniqueness|academic.academic_periods.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoice_lines"
+      ],
+      "writes": [
+        "s|fk|billing.invoice_lines.invoice_lines_invoice_id_invoices_id_fkey",
+        "n|fk|billing.invoice_lines.invoice_lines_invoice_id_invoices_id_fkey",
+        "e|fk|billing.invoice_lines.invoice_lines_invoice_id_invoices_id_fkey",
+        "n|con|billing.invoice_lines.invoice_lines_invoice_id_invoices_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_lines",
+        "n|sch|billing",
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "n|col|billing.invoice_lines.invoice_id",
+        "n|col|billing.invoices.id",
+        "e|uniqueness|billing.invoices.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoices"
+      ],
+      "writes": [
+        "s|fk|billing.invoices.invoices_learner_id_learners_id_fkey",
+        "n|fk|billing.invoices.invoices_learner_id_learners_id_fkey",
+        "e|fk|billing.invoices.invoices_learner_id_learners_id_fkey",
+        "n|con|billing.invoices.invoices_learner_id_learners_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|billing.invoices.learner_id",
+        "n|col|student.learners.id",
+        "e|uniqueness|student.learners.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoices"
+      ],
+      "writes": [
+        "s|fk|billing.invoices.invoices_fee_structure_id_fee_structures_id_fkey",
+        "n|fk|billing.invoices.invoices_fee_structure_id_fee_structures_id_fkey",
+        "e|fk|billing.invoices.invoices_fee_structure_id_fee_structures_id_fkey",
+        "n|con|billing.invoices.invoices_fee_structure_id_fee_structures_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "n|tbl|billing.fee_structures",
+        "n|sch|billing",
+        "n|col|billing.invoices.fee_structure_id",
+        "n|col|billing.fee_structures.id",
+        "e|uniqueness|billing.fee_structures.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoices"
+      ],
+      "writes": [
+        "s|fk|billing.invoices.invoices_academic_year_id_academic_years_id_fkey",
+        "n|fk|billing.invoices.invoices_academic_year_id_academic_years_id_fkey",
+        "e|fk|billing.invoices.invoices_academic_year_id_academic_years_id_fkey",
+        "n|con|billing.invoices.invoices_academic_year_id_academic_years_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "n|col|billing.invoices.academic_year_id",
+        "n|col|academic.academic_years.id",
+        "e|uniqueness|academic.academic_years.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "payment_allocations"
+      ],
+      "writes": [
+        "s|fk|billing.payment_allocations.payment_allocations_payment_id_payments_id_fkey",
+        "n|fk|billing.payment_allocations.payment_allocations_payment_id_payments_id_fkey",
+        "e|fk|billing.payment_allocations.payment_allocations_payment_id_payments_id_fkey",
+        "n|con|billing.payment_allocations.payment_allocations_payment_id_payments_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.payment_allocations",
+        "n|sch|billing",
+        "n|tbl|billing.payments",
+        "n|sch|billing",
+        "n|col|billing.payment_allocations.payment_id",
+        "n|col|billing.payments.id",
+        "e|uniqueness|billing.payments.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "payment_allocations"
+      ],
+      "writes": [
+        "s|fk|billing.payment_allocations.payment_allocations_invoice_id_invoices_id_fkey",
+        "n|fk|billing.payment_allocations.payment_allocations_invoice_id_invoices_id_fkey",
+        "e|fk|billing.payment_allocations.payment_allocations_invoice_id_invoices_id_fkey",
+        "n|con|billing.payment_allocations.payment_allocations_invoice_id_invoices_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.payment_allocations",
+        "n|sch|billing",
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "n|col|billing.payment_allocations.invoice_id",
+        "n|col|billing.invoices.id",
+        "e|uniqueness|billing.invoices.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "payments"
+      ],
+      "writes": [
+        "s|fk|billing.payments.payments_learner_id_learners_id_fkey",
+        "n|fk|billing.payments.payments_learner_id_learners_id_fkey",
+        "e|fk|billing.payments.payments_learner_id_learners_id_fkey",
+        "n|con|billing.payments.payments_learner_id_learners_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.payments",
+        "n|sch|billing",
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|billing.payments.learner_id",
+        "n|col|student.learners.id",
+        "e|uniqueness|student.learners.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_lines"
+      ],
+      "writes": [
+        "s|pol|billing.fee_lines.tenant_isolation",
+        "n|pol|billing.fee_lines.tenant_isolation",
+        "e|pol|billing.fee_lines.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_lines",
+        "n|sch|billing",
+        "e|rls|billing.fee_lines"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_structure_levels"
+      ],
+      "writes": [
+        "s|pol|billing.fee_structure_levels.tenant_isolation",
+        "n|pol|billing.fee_structure_levels.tenant_isolation",
+        "e|pol|billing.fee_structure_levels.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structure_levels",
+        "n|sch|billing",
+        "e|rls|billing.fee_structure_levels"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_structures"
+      ],
+      "writes": [
+        "s|pol|billing.fee_structures.tenant_isolation",
+        "n|pol|billing.fee_structures.tenant_isolation",
+        "e|pol|billing.fee_structures.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structures",
+        "n|sch|billing",
+        "e|rls|billing.fee_structures"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "number_counters"
+      ],
+      "writes": [
+        "s|pol|billing.number_counters.tenant_isolation",
+        "n|pol|billing.number_counters.tenant_isolation",
+        "e|pol|billing.number_counters.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.number_counters",
+        "n|sch|billing",
+        "e|rls|billing.number_counters"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoice_lines"
+      ],
+      "writes": [
+        "s|pol|billing.invoice_lines.tenant_isolation",
+        "n|pol|billing.invoice_lines.tenant_isolation",
+        "e|pol|billing.invoice_lines.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_lines",
+        "n|sch|billing",
+        "e|rls|billing.invoice_lines"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoices"
+      ],
+      "writes": [
+        "s|pol|billing.invoices.tenant_isolation",
+        "n|pol|billing.invoices.tenant_isolation",
+        "e|pol|billing.invoices.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "e|rls|billing.invoices"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "payment_allocations"
+      ],
+      "writes": [
+        "s|pol|billing.payment_allocations.tenant_isolation",
+        "n|pol|billing.payment_allocations.tenant_isolation",
+        "e|pol|billing.payment_allocations.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.payment_allocations",
+        "n|sch|billing",
+        "e|rls|billing.payment_allocations"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "payments"
+      ],
+      "writes": [
+        "s|pol|billing.payments.tenant_isolation",
+        "n|pol|billing.payments.tenant_isolation",
+        "e|pol|billing.payments.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.payments",
+        "n|sch|billing",
+        "e|rls|billing.payments"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "billing",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "fee_lines",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "fee_structure_levels",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "fee_structures",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "number_counters",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "invoice_lines",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "invoices",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "payment_allocations",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "payments",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "number_kind",
+        "values": [
+          "invoice",
+          "receipt"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "fee_audience",
+        "values": [
+          "all",
+          "day",
+          "boarding"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "fee_category",
+        "values": [
+          "tuition",
+          "admission",
+          "boarding",
+          "feeding",
+          "transport",
+          "examination",
+          "books",
+          "uniform",
+          "association",
+          "facilities",
+          "other"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "invoice_line_kind",
+        "values": [
+          "charge",
+          "discount"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "invoice_status",
+        "values": [
+          "issued",
+          "cancelled"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "payment_method",
+        "values": [
+          "cash",
+          "mobile_money",
+          "bank_transfer",
+          "bank_deposit",
+          "card",
+          "cheque",
+          "other"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "payment_status",
+        "values": [
+          "recorded",
+          "reversed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "fee_structure_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "category",
+        "type": "fee_category",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "audience",
+        "type": "fee_audience",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'all'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "amount_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "sequence",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structure_levels",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structure_levels",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structure_levels",
+        "name": "fee_structure_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structure_levels",
+        "name": "level_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "academic_year_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "academic_period_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "due_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "created_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "kind",
+        "type": "number_kind",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "year",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "last_value",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "invoice_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "kind",
+        "type": "invoice_line_kind",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'charge'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "category",
+        "type": "fee_category",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "amount_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "created_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "learner_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "fee_structure_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "academic_year_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "invoice_number",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "issued_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "due_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "status",
+        "type": "invoice_status",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'issued'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "total_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "paid_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "balance_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": {
+          "as": "total_minor - paid_minor",
+          "type": "stored"
+        },
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "issued_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "cancelled_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "cancelled_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "cancel_reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "payment_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "invoice_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "amount_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "learner_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "receipt_number",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "request_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "amount_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "method",
+        "type": "payment_method",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "reference",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "paid_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "received_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "received_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "status",
+        "type": "payment_status",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'recorded'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "reversed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "reversed_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "reversal_reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "billing_fee_lines_structure_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "fee_structure_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structure_levels",
+        "name": "billing_fee_structure_levels_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "fee_structure_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "level_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "billing_fee_structures_name_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_year_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lower(\"name\")",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "billing_fee_structures_institution_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_year_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "billing_number_counters_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "kind",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "year",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "billing_invoice_lines_invoice_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "invoice_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "billing_invoices_number_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "invoice_number",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "billing_invoices_structure_learner_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "fee_structure_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'issued'",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "billing_invoices_learner_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "due_on",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "billing_invoices_institution_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "due_on",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "billing_payment_allocations_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "payment_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "invoice_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "billing_payment_allocations_invoice_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "invoice_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "billing_payments_receipt_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "receipt_number",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "billing_payments_request_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "request_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "billing_payments_learner_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "received_on",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "billing_payments_institution_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "received_on",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "fee_lines_fee_structure_id_fee_structures_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "fee_structure_id"
+        ],
+        "schemaTo": "billing",
+        "tableTo": "fee_structures",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structure_levels",
+        "name": "fee_structure_levels_fee_structure_id_fee_structures_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "fee_structure_id"
+        ],
+        "schemaTo": "billing",
+        "tableTo": "fee_structures",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structure_levels",
+        "name": "fee_structure_levels_level_id_education_levels_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "level_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "education_levels",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "fee_structures_academic_year_id_academic_years_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_year_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_years",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "fee_structures_academic_period_id_academic_periods_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_period_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_periods",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "invoice_lines_invoice_id_invoices_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "invoice_id"
+        ],
+        "schemaTo": "billing",
+        "tableTo": "invoices",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "invoices_learner_id_learners_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "learner_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "learners",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "invoices_fee_structure_id_fee_structures_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "fee_structure_id"
+        ],
+        "schemaTo": "billing",
+        "tableTo": "fee_structures",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "invoices_academic_year_id_academic_years_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_year_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_years",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "payment_allocations_payment_id_payments_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "payment_id"
+        ],
+        "schemaTo": "billing",
+        "tableTo": "payments",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "payment_allocations_invoice_id_invoices_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "invoice_id"
+        ],
+        "schemaTo": "billing",
+        "tableTo": "invoices",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "payments_learner_id_learners_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "learner_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "learners",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "fee_lines_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structure_levels",
+        "name": "fee_structure_levels_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "fee_structures_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "number_counters_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "invoice_lines_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "invoices_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "payment_allocations_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "payments_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "billing_fee_lines_amount_check",
+        "value": "\"amount_minor\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "billing_fee_structures_currency_check",
+        "value": "\"currency\" ~ '^[A-Z]{3}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "billing_invoice_lines_amount_check",
+        "value": "\"amount_minor\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "billing_invoices_amounts_check",
+        "value": "\"total_minor\" >= 0 and \"paid_minor\" between 0 and \"total_minor\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "billing_invoices_due_check",
+        "value": "\"due_on\" >= \"issued_on\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "billing_invoices_cancelled_check",
+        "value": "\"status\" = 'issued' or (\"cancel_reason\" is not null and \"paid_minor\" = 0)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "billing_payment_allocations_amount_check",
+        "value": "\"amount_minor\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "billing_payments_amount_check",
+        "value": "\"amount_minor\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "billing_payments_reversed_check",
+        "value": "\"status\" = 'recorded' or \"reversal_reason\" is not null",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_lines",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"fee_lines\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"fee_lines\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structure_levels",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"fee_structure_levels\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"fee_structure_levels\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"fee_structures\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"fee_structures\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"number_counters\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"number_counters\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_lines",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"invoice_lines\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"invoice_lines\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"invoices\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"invoices\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payment_allocations",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"payment_allocations\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"payment_allocations\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"payments\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"payments\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

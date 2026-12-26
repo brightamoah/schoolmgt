@@ -1,6 +1,8 @@
-import { defineNitroPlugin, useRuntimeConfig } from "nitropack/runtime";
+import { emailSchema } from "@athena/contracts";
+import { definePlugin } from "nitro";
+import { useRuntimeConfig } from "nitro/runtime-config";
 
-export default defineNitroPlugin(() => {
+export default definePlugin(() => {
   const config = useRuntimeConfig();
   const internalServiceToken = config["internalServiceToken"];
 
@@ -20,6 +22,18 @@ export default defineNitroPlugin(() => {
   for (const [key, value] of required) {
     if (typeof value !== "string" || value.length === 0) {
       throw new Error(`NITRO_${key.replace(/([A-Z])/g, "_$1").toUpperCase()} is required.`);
+    }
+  }
+
+  for (const key of [
+    "defaultMailFromAccount",
+    "defaultMailFromInvitation",
+    "defaultMailFromAdmissions",
+    "defaultMailReplyTo",
+  ]) {
+    const value = config[key];
+    if (value && !emailSchema.safeParse(value).success) {
+      throw new Error(`NITRO_${key.replace(/([A-Z])/g, "_$1").toUpperCase()} must be an email address, or empty.`);
     }
   }
 

@@ -1,11 +1,18 @@
-export default defineEventHandler(async (event) => {
-  const tenant = await resolveTenant(event);
+import type { TenantContextResponse } from "@athena/contracts";
+import { defineHandler } from "nuxt/server";
+
+export default defineHandler(async (event): Promise<TenantContextResponse> => {
+  // `logo_ref` stays on the server; browsers only get a signed link.
+  const { logo_ref: _, ...tenant } = await resolveTenant(event);
 
   return {
     data: {
       ...tenant,
+      logo_url: await createLogoLink(event.context.tenant!),
       branding: {
         name: tenant.name,
+        primary_color: tenant.primary_color,
+        neutral_color: tenant.neutral_color,
       },
     },
   };

@@ -1,4 +1,4 @@
-import type { MembershipRole } from "@athena/contracts";
+import type { MembershipRole, Permission } from "@athena/contracts";
 
 declare module "#auth-utils" {
   interface User {
@@ -6,6 +6,10 @@ declare module "#auth-utils" {
     email: string;
     name: string;
     role: MembershipRole;
+    /** Effective permissions, refreshed with every session check. */
+    permissions: Permission[];
+    /** Runs the whole system and may create schools; refreshed with every session check. */
+    platformAdmin?: boolean;
     tenantId: string;
     tenantSlug: string;
   }
@@ -15,13 +19,8 @@ declare module "#auth-utils" {
     sessionId: string;
     loggedInAt: string;
     expiresAt: string;
-    tenant: {
-      id: string;
-      slug: string;
-      name: string;
-      host: string;
-      self_signup_enabled: boolean;
-    };
+    /** The id only; read everything else from `resolveTenant` (server) or `useTenant` (app). */
+    tenant: { id: string };
   }
 }
 

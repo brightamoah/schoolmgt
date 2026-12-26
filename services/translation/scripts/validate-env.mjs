@@ -23,12 +23,14 @@ const parsed = z
     NITRO_INTERNAL_SERVICE_TOKEN: z
       .string()
       .min(32, "NITRO_INTERNAL_SERVICE_TOKEN must be at least 32 characters (openssl rand -base64 32)"),
-    NITRO_AZURE_TRANSLATOR_KEY: z
+    NITRO_DEEPL_API_KEY: z
       .string()
-      .min(1, "NITRO_AZURE_TRANSLATOR_KEY is required"),
-    NITRO_AZURE_TRANSLATOR_ENDPOINT: z
-      .string()
-      .url("NITRO_AZURE_TRANSLATOR_ENDPOINT must be a valid URL")
+      .min(1, "NITRO_DEEPL_API_KEY is required (create a DeepL API Free key at deepl.com/pro-api)"),
+    NITRO_DEEPL_API_URL: z
+      .union([
+        z.literal(""),
+        z.url({ protocol: /^https$/, error: "NITRO_DEEPL_API_URL must be an https URL" }),
+      ])
       .optional(),
   })
   .safeParse(process.env);

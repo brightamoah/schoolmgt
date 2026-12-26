@@ -1,0 +1,69 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "athena-academic-dev",
+  "main": ".output/server/index.mjs",
+  // Internal service: reachable only through service bindings, never on *.workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SERVICE_NAME": "academic",
+    "ENVIRONMENT": "dev"
+  },
+  // School files. Private: never add a public address (r2.dev or custom domain) to these buckets.
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "athena-files-dev"
+    }
+  ],
+  "assets": {
+    "directory": ".output/public"
+  },
+  // Hosted environments: deploy with --env staging or --env production. Bindings and vars are not
+  // inherited, so they are repeated. See docs/guides/hosting-services.md, section 6.5.
+  "env": {
+    "staging": {
+      "name": "athena-academic-staging",
+      "vars": {
+        "SERVICE_NAME": "academic",
+        "ENVIRONMENT": "staging"
+      },
+      "r2_buckets": [
+        {
+          "binding": "FILES",
+          "bucket_name": "athena-files-staging"
+        }
+      ],
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "dfd7f109da8a45efab1203b43c653143"
+        }
+      ]
+    },
+    "production": {
+      "name": "athena-academic-production",
+      "vars": {
+        "SERVICE_NAME": "academic",
+        "ENVIRONMENT": "production"
+      },
+      "r2_buckets": [
+        {
+          "binding": "FILES",
+          "bucket_name": "athena-files-production"
+        }
+      ],
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "REPLACE_WITH_PRODUCTION_HYPERDRIVE_ID"
+        }
+      ]
+    }
+  }
+}

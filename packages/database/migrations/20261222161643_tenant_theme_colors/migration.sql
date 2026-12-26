@@ -1,0 +1,4 @@
+CREATE TYPE "tenant"."theme_neutral_color" AS ENUM('zinc', 'slate', 'stone', 'gray', 'neutral');--> statement-breakpoint
+CREATE TYPE "tenant"."theme_primary_color" AS ENUM('brand', 'emerald', 'green', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose', 'red', 'orange', 'amber', 'yellow', 'lime');--> statement-breakpoint
+ALTER TABLE "tenant"."tenants" ADD COLUMN "primary_color" "tenant"."theme_primary_color" DEFAULT 'brand'::"tenant"."theme_primary_color" NOT NULL;--> statement-breakpoint
+ALTER TABLE "tenant"."tenants" ADD COLUMN "neutral_color" "tenant"."theme_neutral_color" DEFAULT 'zinc'::"tenant"."theme_neutral_color" NOT NULL;

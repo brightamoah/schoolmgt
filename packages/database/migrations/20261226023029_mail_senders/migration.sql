@@ -1,0 +1,1 @@
+ALTER TABLE "notification"."mail_settings" ADD COLUMN "senders" jsonb DEFAULT '{}' NOT NULL;

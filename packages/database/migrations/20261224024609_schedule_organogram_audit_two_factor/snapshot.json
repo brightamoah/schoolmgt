@@ -1,0 +1,4007 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "1ec739af-2dc2-49bc-8f30-68e326212993",
+  "prevIds": [
+    "5f4efac4-07c0-4489-9a7d-99a3cd12b1f7"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "audit"
+      ],
+      "writes": [
+        "s|sch|audit",
+        "n|sch|audit",
+        "e|sch|audit"
+      ]
+    },
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "scheduling"
+      ],
+      "writes": [
+        "s|sch|scheduling",
+        "n|sch|scheduling",
+        "e|sch|scheduling"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "audit",
+        "area"
+      ],
+      "writes": [
+        "s|enum|audit.area",
+        "n|enum|audit.area",
+        "e|enum|audit.area",
+        "n|type|audit.area"
+      ],
+      "reads": [
+        "n|sch|audit"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "scheduling",
+        "activity_audience"
+      ],
+      "writes": [
+        "s|enum|scheduling.activity_audience",
+        "n|enum|scheduling.activity_audience",
+        "e|enum|scheduling.activity_audience",
+        "n|type|scheduling.activity_audience"
+      ],
+      "reads": [
+        "n|sch|scheduling"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "scheduling",
+        "activity_category"
+      ],
+      "writes": [
+        "s|enum|scheduling.activity_category",
+        "n|enum|scheduling.activity_category",
+        "e|enum|scheduling.activity_category",
+        "n|type|scheduling.activity_category"
+      ],
+      "reads": [
+        "n|sch|scheduling"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "scheduling",
+        "slot_kind"
+      ],
+      "writes": [
+        "s|enum|scheduling.slot_kind",
+        "n|enum|scheduling.slot_kind",
+        "e|enum|scheduling.slot_kind",
+        "n|type|scheduling.slot_kind"
+      ],
+      "reads": [
+        "n|sch|scheduling"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "auth_token_purpose"
+      ],
+      "writes": [
+        "s|enum|identity.auth_token_purpose"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "permission"
+      ],
+      "writes": [
+        "s|enum|identity.permission"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "audit",
+        "events"
+      ],
+      "writes": [
+        "s|tbl|audit.events",
+        "n|tbl|audit.events",
+        "e|tbl|audit.events",
+        "n|rel|audit.events",
+        "n|type|audit.events",
+        "n|rel|audit.events_pkey"
+      ],
+      "reads": [
+        "n|sch|audit",
+        "n|enum|audit.area"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "identity",
+        "position_holders"
+      ],
+      "writes": [
+        "s|tbl|identity.position_holders",
+        "n|tbl|identity.position_holders",
+        "e|tbl|identity.position_holders",
+        "n|rel|identity.position_holders",
+        "n|type|identity.position_holders",
+        "n|rel|identity.position_holders_pkey"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "identity",
+        "positions"
+      ],
+      "writes": [
+        "s|tbl|identity.positions",
+        "n|tbl|identity.positions",
+        "e|tbl|identity.positions",
+        "n|rel|identity.positions",
+        "n|type|identity.positions",
+        "n|rel|identity.positions_pkey"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "identity",
+        "recovery_codes"
+      ],
+      "writes": [
+        "s|tbl|identity.recovery_codes",
+        "n|tbl|identity.recovery_codes",
+        "e|tbl|identity.recovery_codes",
+        "n|rel|identity.recovery_codes",
+        "n|type|identity.recovery_codes",
+        "n|rel|identity.recovery_codes_pkey"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "identity",
+        "two_factor"
+      ],
+      "writes": [
+        "s|tbl|identity.two_factor",
+        "n|tbl|identity.two_factor",
+        "e|tbl|identity.two_factor",
+        "n|rel|identity.two_factor",
+        "n|type|identity.two_factor",
+        "n|rel|identity.two_factor_pkey",
+        "n|rel|identity.two_factor_user_id_key"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "activities"
+      ],
+      "writes": [
+        "s|tbl|scheduling.activities",
+        "n|tbl|scheduling.activities",
+        "e|tbl|scheduling.activities",
+        "n|rel|scheduling.activities",
+        "n|type|scheduling.activities",
+        "n|rel|scheduling.activities_pkey"
+      ],
+      "reads": [
+        "n|sch|scheduling",
+        "n|enum|scheduling.activity_category",
+        "n|enum|scheduling.activity_audience"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "schedule_settings"
+      ],
+      "writes": [
+        "s|tbl|scheduling.schedule_settings",
+        "n|tbl|scheduling.schedule_settings",
+        "e|tbl|scheduling.schedule_settings",
+        "n|rel|scheduling.schedule_settings",
+        "n|type|scheduling.schedule_settings",
+        "n|rel|scheduling.schedule_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|scheduling"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "time_slots"
+      ],
+      "writes": [
+        "s|tbl|scheduling.time_slots",
+        "n|tbl|scheduling.time_slots",
+        "e|tbl|scheduling.time_slots",
+        "n|rel|scheduling.time_slots",
+        "n|type|scheduling.time_slots",
+        "n|rel|scheduling.time_slots_pkey"
+      ],
+      "reads": [
+        "n|sch|scheduling",
+        "n|enum|scheduling.slot_kind"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_entries"
+      ],
+      "writes": [
+        "s|tbl|scheduling.timetable_entries",
+        "n|tbl|scheduling.timetable_entries",
+        "e|tbl|scheduling.timetable_entries",
+        "n|rel|scheduling.timetable_entries",
+        "n|type|scheduling.timetable_entries",
+        "n|rel|scheduling.timetable_entries_pkey"
+      ],
+      "reads": [
+        "n|sch|scheduling"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_publications"
+      ],
+      "writes": [
+        "s|tbl|scheduling.timetable_publications",
+        "n|tbl|scheduling.timetable_publications",
+        "e|tbl|scheduling.timetable_publications",
+        "n|rel|scheduling.timetable_publications",
+        "n|type|scheduling.timetable_publications",
+        "n|rel|scheduling.timetable_publications_pkey"
+      ],
+      "reads": [
+        "n|sch|scheduling"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "auth_tokens",
+        "attempts"
+      ],
+      "writes": [
+        "s|col|identity.auth_tokens.attempts",
+        "n|col|identity.auth_tokens.attempts",
+        "e|col|identity.auth_tokens.attempts"
+      ],
+      "reads": [
+        "n|tbl|identity.auth_tokens",
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "audit",
+        "events",
+        "audit_events_tenant_time_idx"
+      ],
+      "writes": [
+        "s|idx|audit.audit_events_tenant_time_idx",
+        "n|idx|audit.audit_events_tenant_time_idx",
+        "e|idx|audit.audit_events_tenant_time_idx",
+        "n|rel|audit.audit_events_tenant_time_idx"
+      ],
+      "reads": [
+        "n|tbl|audit.events",
+        "n|sch|audit",
+        "n|col|audit.events.tenant_id",
+        "n|col|audit.events.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "audit",
+        "events",
+        "audit_events_tenant_actor_idx"
+      ],
+      "writes": [
+        "s|idx|audit.audit_events_tenant_actor_idx",
+        "n|idx|audit.audit_events_tenant_actor_idx",
+        "e|idx|audit.audit_events_tenant_actor_idx",
+        "n|rel|audit.audit_events_tenant_actor_idx"
+      ],
+      "reads": [
+        "n|tbl|audit.events",
+        "n|sch|audit",
+        "n|col|audit.events.tenant_id",
+        "n|col|audit.events.actor_user_id",
+        "n|col|audit.events.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "audit",
+        "events",
+        "audit_events_tenant_subject_idx"
+      ],
+      "writes": [
+        "s|idx|audit.audit_events_tenant_subject_idx",
+        "n|idx|audit.audit_events_tenant_subject_idx",
+        "e|idx|audit.audit_events_tenant_subject_idx",
+        "n|rel|audit.audit_events_tenant_subject_idx"
+      ],
+      "reads": [
+        "n|tbl|audit.events",
+        "n|sch|audit",
+        "n|col|audit.events.tenant_id",
+        "n|col|audit.events.subject_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "position_holders",
+        "identity_position_holders_unique"
+      ],
+      "writes": [
+        "s|idx|identity.identity_position_holders_unique",
+        "n|idx|identity.identity_position_holders_unique",
+        "e|idx|identity.identity_position_holders_unique",
+        "n|rel|identity.identity_position_holders_unique"
+      ],
+      "reads": [
+        "n|tbl|identity.position_holders",
+        "n|sch|identity",
+        "n|col|identity.position_holders.tenant_id",
+        "n|col|identity.position_holders.position_id",
+        "n|col|identity.position_holders.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "position_holders",
+        "identity_position_holders_user_idx"
+      ],
+      "writes": [
+        "s|idx|identity.identity_position_holders_user_idx",
+        "n|idx|identity.identity_position_holders_user_idx",
+        "e|idx|identity.identity_position_holders_user_idx",
+        "n|rel|identity.identity_position_holders_user_idx"
+      ],
+      "reads": [
+        "n|tbl|identity.position_holders",
+        "n|sch|identity",
+        "n|col|identity.position_holders.tenant_id",
+        "n|col|identity.position_holders.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "positions",
+        "identity_positions_tenant_id_unique"
+      ],
+      "writes": [
+        "s|idx|identity.identity_positions_tenant_id_unique",
+        "n|idx|identity.identity_positions_tenant_id_unique",
+        "e|idx|identity.identity_positions_tenant_id_unique",
+        "n|rel|identity.identity_positions_tenant_id_unique"
+      ],
+      "reads": [
+        "n|tbl|identity.positions",
+        "n|sch|identity",
+        "n|col|identity.positions.tenant_id",
+        "n|col|identity.positions.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "positions",
+        "identity_positions_parent_idx"
+      ],
+      "writes": [
+        "s|idx|identity.identity_positions_parent_idx",
+        "n|idx|identity.identity_positions_parent_idx",
+        "e|idx|identity.identity_positions_parent_idx",
+        "n|rel|identity.identity_positions_parent_idx"
+      ],
+      "reads": [
+        "n|tbl|identity.positions",
+        "n|sch|identity",
+        "n|col|identity.positions.tenant_id",
+        "n|col|identity.positions.parent_id",
+        "n|col|identity.positions.sequence"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "identity",
+        "recovery_codes",
+        "identity_recovery_codes_user_idx"
+      ],
+      "writes": [
+        "s|idx|identity.identity_recovery_codes_user_idx",
+        "n|idx|identity.identity_recovery_codes_user_idx",
+        "e|idx|identity.identity_recovery_codes_user_idx",
+        "n|rel|identity.identity_recovery_codes_user_idx"
+      ],
+      "reads": [
+        "n|tbl|identity.recovery_codes",
+        "n|sch|identity",
+        "n|col|identity.recovery_codes.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "activities",
+        "scheduling_activities_dates_idx"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_activities_dates_idx",
+        "n|idx|scheduling.scheduling_activities_dates_idx",
+        "e|idx|scheduling.scheduling_activities_dates_idx",
+        "n|rel|scheduling.scheduling_activities_dates_idx"
+      ],
+      "reads": [
+        "n|tbl|scheduling.activities",
+        "n|sch|scheduling",
+        "n|col|scheduling.activities.tenant_id",
+        "n|col|scheduling.activities.institution_id",
+        "n|col|scheduling.activities.starts_on"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "schedule_settings",
+        "scheduling_settings_institution_unique"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_settings_institution_unique",
+        "n|idx|scheduling.scheduling_settings_institution_unique",
+        "e|idx|scheduling.scheduling_settings_institution_unique",
+        "n|rel|scheduling.scheduling_settings_institution_unique"
+      ],
+      "reads": [
+        "n|tbl|scheduling.schedule_settings",
+        "n|sch|scheduling",
+        "n|col|scheduling.schedule_settings.tenant_id",
+        "n|col|scheduling.schedule_settings.institution_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "time_slots",
+        "scheduling_time_slots_institution_idx"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_time_slots_institution_idx",
+        "n|idx|scheduling.scheduling_time_slots_institution_idx",
+        "e|idx|scheduling.scheduling_time_slots_institution_idx",
+        "n|rel|scheduling.scheduling_time_slots_institution_idx"
+      ],
+      "reads": [
+        "n|tbl|scheduling.time_slots",
+        "n|sch|scheduling",
+        "n|col|scheduling.time_slots.tenant_id",
+        "n|col|scheduling.time_slots.institution_id",
+        "n|col|scheduling.time_slots.starts_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "timetable_entries",
+        "scheduling_entries_class_unique"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_entries_class_unique",
+        "n|idx|scheduling.scheduling_entries_class_unique",
+        "e|idx|scheduling.scheduling_entries_class_unique",
+        "n|rel|scheduling.scheduling_entries_class_unique"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|col|scheduling.timetable_entries.tenant_id",
+        "n|col|scheduling.timetable_entries.academic_period_id",
+        "n|col|scheduling.timetable_entries.class_group_id",
+        "n|col|scheduling.timetable_entries.weekday",
+        "n|col|scheduling.timetable_entries.slot_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "timetable_entries",
+        "scheduling_entries_teacher_unique"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_entries_teacher_unique",
+        "n|idx|scheduling.scheduling_entries_teacher_unique",
+        "e|idx|scheduling.scheduling_entries_teacher_unique",
+        "n|rel|scheduling.scheduling_entries_teacher_unique"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|col|scheduling.timetable_entries.tenant_id",
+        "n|col|scheduling.timetable_entries.academic_period_id",
+        "n|col|scheduling.timetable_entries.teacher_user_id",
+        "n|col|scheduling.timetable_entries.weekday",
+        "n|col|scheduling.timetable_entries.slot_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "timetable_entries",
+        "scheduling_entries_room_unique"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_entries_room_unique",
+        "n|idx|scheduling.scheduling_entries_room_unique",
+        "e|idx|scheduling.scheduling_entries_room_unique",
+        "n|rel|scheduling.scheduling_entries_room_unique"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|col|scheduling.timetable_entries.tenant_id",
+        "n|col|scheduling.timetable_entries.academic_period_id",
+        "n|col|scheduling.timetable_entries.weekday",
+        "n|col|scheduling.timetable_entries.slot_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "timetable_entries",
+        "scheduling_entries_teacher_idx"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_entries_teacher_idx",
+        "n|idx|scheduling.scheduling_entries_teacher_idx",
+        "e|idx|scheduling.scheduling_entries_teacher_idx",
+        "n|rel|scheduling.scheduling_entries_teacher_idx"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|col|scheduling.timetable_entries.tenant_id",
+        "n|col|scheduling.timetable_entries.teacher_user_id",
+        "n|col|scheduling.timetable_entries.weekday"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "timetable_entries",
+        "scheduling_entries_slot_idx"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_entries_slot_idx",
+        "n|idx|scheduling.scheduling_entries_slot_idx",
+        "e|idx|scheduling.scheduling_entries_slot_idx",
+        "n|rel|scheduling.scheduling_entries_slot_idx"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|col|scheduling.timetable_entries.slot_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "timetable_entries",
+        "scheduling_entries_course_idx"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_entries_course_idx",
+        "n|idx|scheduling.scheduling_entries_course_idx",
+        "e|idx|scheduling.scheduling_entries_course_idx",
+        "n|rel|scheduling.scheduling_entries_course_idx"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|col|scheduling.timetable_entries.course_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "timetable_publications",
+        "scheduling_publications_period_unique"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_publications_period_unique",
+        "n|idx|scheduling.scheduling_publications_period_unique",
+        "e|idx|scheduling.scheduling_publications_period_unique",
+        "n|rel|scheduling.scheduling_publications_period_unique"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_publications",
+        "n|sch|scheduling",
+        "n|col|scheduling.timetable_publications.tenant_id",
+        "n|col|scheduling.timetable_publications.academic_period_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "position_holders"
+      ],
+      "writes": [
+        "s|fk|identity.position_holders.position_holders_position_fkey",
+        "n|fk|identity.position_holders.position_holders_position_fkey",
+        "e|fk|identity.position_holders.position_holders_position_fkey",
+        "n|con|identity.position_holders.position_holders_position_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.position_holders",
+        "n|sch|identity",
+        "n|tbl|identity.positions",
+        "n|sch|identity",
+        "n|col|identity.position_holders.tenant_id",
+        "n|col|identity.position_holders.position_id",
+        "n|col|identity.positions.tenant_id",
+        "n|col|identity.positions.id",
+        "e|uniqueness|identity.positions.id.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "position_holders"
+      ],
+      "writes": [
+        "s|fk|identity.position_holders.position_holders_membership_fkey",
+        "n|fk|identity.position_holders.position_holders_membership_fkey",
+        "e|fk|identity.position_holders.position_holders_membership_fkey",
+        "n|con|identity.position_holders.position_holders_membership_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.position_holders",
+        "n|sch|identity",
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "n|col|identity.position_holders.tenant_id",
+        "n|col|identity.position_holders.user_id",
+        "n|col|identity.memberships.tenant_id",
+        "n|col|identity.memberships.user_id",
+        "e|uniqueness|identity.memberships.tenant_id.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "positions"
+      ],
+      "writes": [
+        "s|fk|identity.positions.positions_parent_fkey",
+        "n|fk|identity.positions.positions_parent_fkey",
+        "e|fk|identity.positions.positions_parent_fkey",
+        "n|con|identity.positions.positions_parent_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.positions",
+        "n|sch|identity",
+        "n|tbl|identity.positions",
+        "n|sch|identity",
+        "n|col|identity.positions.tenant_id",
+        "n|col|identity.positions.parent_id",
+        "n|col|identity.positions.tenant_id",
+        "n|col|identity.positions.id",
+        "e|uniqueness|identity.positions.id.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "recovery_codes"
+      ],
+      "writes": [
+        "s|fk|identity.recovery_codes.recovery_codes_user_id_users_id_fkey",
+        "n|fk|identity.recovery_codes.recovery_codes_user_id_users_id_fkey",
+        "e|fk|identity.recovery_codes.recovery_codes_user_id_users_id_fkey",
+        "n|con|identity.recovery_codes.recovery_codes_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.recovery_codes",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.recovery_codes.user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "identity",
+        "two_factor"
+      ],
+      "writes": [
+        "s|fk|identity.two_factor.two_factor_user_id_users_id_fkey",
+        "n|fk|identity.two_factor.two_factor_user_id_users_id_fkey",
+        "e|fk|identity.two_factor.two_factor_user_id_users_id_fkey",
+        "n|con|identity.two_factor.two_factor_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|identity.two_factor",
+        "n|sch|identity",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|identity.two_factor.user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "activities"
+      ],
+      "writes": [
+        "s|fk|scheduling.activities.activities_class_group_id_class_groups_id_fkey",
+        "n|fk|scheduling.activities.activities_class_group_id_class_groups_id_fkey",
+        "e|fk|scheduling.activities.activities_class_group_id_class_groups_id_fkey",
+        "n|con|scheduling.activities.activities_class_group_id_class_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|scheduling.activities",
+        "n|sch|scheduling",
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|col|scheduling.activities.class_group_id",
+        "n|col|academic.class_groups.id",
+        "e|uniqueness|academic.class_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_entries"
+      ],
+      "writes": [
+        "s|fk|scheduling.timetable_entries.timetable_entries_academic_period_id_academic_periods_id_fkey",
+        "n|fk|scheduling.timetable_entries.timetable_entries_academic_period_id_academic_periods_id_fkey",
+        "e|fk|scheduling.timetable_entries.timetable_entries_academic_period_id_academic_periods_id_fkey",
+        "n|con|scheduling.timetable_entries.timetable_entries_academic_period_id_academic_periods_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|col|scheduling.timetable_entries.academic_period_id",
+        "n|col|academic.academic_periods.id",
+        "e|uniqueness|academic.academic_periods.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_entries"
+      ],
+      "writes": [
+        "s|fk|scheduling.timetable_entries.timetable_entries_class_group_id_class_groups_id_fkey",
+        "n|fk|scheduling.timetable_entries.timetable_entries_class_group_id_class_groups_id_fkey",
+        "e|fk|scheduling.timetable_entries.timetable_entries_class_group_id_class_groups_id_fkey",
+        "n|con|scheduling.timetable_entries.timetable_entries_class_group_id_class_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|col|scheduling.timetable_entries.class_group_id",
+        "n|col|academic.class_groups.id",
+        "e|uniqueness|academic.class_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_entries"
+      ],
+      "writes": [
+        "s|fk|scheduling.timetable_entries.timetable_entries_slot_id_time_slots_id_fkey",
+        "n|fk|scheduling.timetable_entries.timetable_entries_slot_id_time_slots_id_fkey",
+        "e|fk|scheduling.timetable_entries.timetable_entries_slot_id_time_slots_id_fkey",
+        "n|con|scheduling.timetable_entries.timetable_entries_slot_id_time_slots_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|tbl|scheduling.time_slots",
+        "n|sch|scheduling",
+        "n|col|scheduling.timetable_entries.slot_id",
+        "n|col|scheduling.time_slots.id",
+        "e|uniqueness|scheduling.time_slots.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_entries"
+      ],
+      "writes": [
+        "s|fk|scheduling.timetable_entries.timetable_entries_course_id_courses_id_fkey",
+        "n|fk|scheduling.timetable_entries.timetable_entries_course_id_courses_id_fkey",
+        "e|fk|scheduling.timetable_entries.timetable_entries_course_id_courses_id_fkey",
+        "n|con|scheduling.timetable_entries.timetable_entries_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "n|tbl|academic.courses",
+        "n|sch|academic",
+        "n|col|scheduling.timetable_entries.course_id",
+        "n|col|academic.courses.id",
+        "e|uniqueness|academic.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_publications"
+      ],
+      "writes": [
+        "s|fk|scheduling.timetable_publications.timetable_publications_ZoAmRlOED5fC_fkey",
+        "n|fk|scheduling.timetable_publications.timetable_publications_ZoAmRlOED5fC_fkey",
+        "e|fk|scheduling.timetable_publications.timetable_publications_ZoAmRlOED5fC_fkey",
+        "n|con|scheduling.timetable_publications.timetable_publications_ZoAmRlOED5fC_fkey"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_publications",
+        "n|sch|scheduling",
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|col|scheduling.timetable_publications.academic_period_id",
+        "n|col|academic.academic_periods.id",
+        "e|uniqueness|academic.academic_periods.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "audit",
+        "events"
+      ],
+      "writes": [
+        "s|pol|audit.events.tenant_isolation",
+        "n|pol|audit.events.tenant_isolation",
+        "e|pol|audit.events.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|audit.events",
+        "n|sch|audit",
+        "e|rls|audit.events"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "position_holders"
+      ],
+      "writes": [
+        "s|pol|identity.position_holders.tenant_isolation",
+        "n|pol|identity.position_holders.tenant_isolation",
+        "e|pol|identity.position_holders.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.position_holders",
+        "n|sch|identity",
+        "e|rls|identity.position_holders"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "positions"
+      ],
+      "writes": [
+        "s|pol|identity.positions.tenant_isolation",
+        "n|pol|identity.positions.tenant_isolation",
+        "e|pol|identity.positions.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.positions",
+        "n|sch|identity",
+        "e|rls|identity.positions"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "recovery_codes"
+      ],
+      "writes": [
+        "s|pol|identity.recovery_codes.user_isolation",
+        "n|pol|identity.recovery_codes.user_isolation",
+        "e|pol|identity.recovery_codes.user_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.recovery_codes",
+        "n|sch|identity",
+        "e|rls|identity.recovery_codes"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "two_factor"
+      ],
+      "writes": [
+        "s|pol|identity.two_factor.user_isolation",
+        "n|pol|identity.two_factor.user_isolation",
+        "e|pol|identity.two_factor.user_isolation"
+      ],
+      "reads": [
+        "n|tbl|identity.two_factor",
+        "n|sch|identity",
+        "e|rls|identity.two_factor"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "activities"
+      ],
+      "writes": [
+        "s|pol|scheduling.activities.tenant_isolation",
+        "n|pol|scheduling.activities.tenant_isolation",
+        "e|pol|scheduling.activities.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|scheduling.activities",
+        "n|sch|scheduling",
+        "e|rls|scheduling.activities"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "schedule_settings"
+      ],
+      "writes": [
+        "s|pol|scheduling.schedule_settings.tenant_isolation",
+        "n|pol|scheduling.schedule_settings.tenant_isolation",
+        "e|pol|scheduling.schedule_settings.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|scheduling.schedule_settings",
+        "n|sch|scheduling",
+        "e|rls|scheduling.schedule_settings"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "time_slots"
+      ],
+      "writes": [
+        "s|pol|scheduling.time_slots.tenant_isolation",
+        "n|pol|scheduling.time_slots.tenant_isolation",
+        "e|pol|scheduling.time_slots.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|scheduling.time_slots",
+        "n|sch|scheduling",
+        "e|rls|scheduling.time_slots"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_entries"
+      ],
+      "writes": [
+        "s|pol|scheduling.timetable_entries.tenant_isolation",
+        "n|pol|scheduling.timetable_entries.tenant_isolation",
+        "e|pol|scheduling.timetable_entries.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "e|rls|scheduling.timetable_entries"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_publications"
+      ],
+      "writes": [
+        "s|pol|scheduling.timetable_publications.tenant_isolation",
+        "n|pol|scheduling.timetable_publications.tenant_isolation",
+        "e|pol|scheduling.timetable_publications.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_publications",
+        "n|sch|scheduling",
+        "e|rls|scheduling.timetable_publications"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "audit",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "name": "scheduling",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "name": "events",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "position_holders",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "positions",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "recovery_codes",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "name": "two_factor",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "name": "activities",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "name": "schedule_settings",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "name": "time_slots",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "name": "timetable_entries",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "name": "timetable_publications",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "name": "area",
+        "values": [
+          "account",
+          "settings",
+          "people",
+          "academics",
+          "schedule",
+          "learners",
+          "attendance",
+          "assessment",
+          "admissions",
+          "finance"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "name": "activity_audience",
+        "values": [
+          "everyone",
+          "staff"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "name": "activity_category",
+        "values": [
+          "holiday",
+          "exam",
+          "meeting",
+          "sports",
+          "trip",
+          "club",
+          "deadline",
+          "other"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "name": "slot_kind",
+        "values": [
+          "lesson",
+          "break",
+          "assembly"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "actor_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "actor_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "area",
+        "type": "area",
+        "typeSchema": "audit",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "action",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "subject_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "subject_label",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "ip",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "position_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "department",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "parent_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "sequence",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "auth_tokens",
+        "name": "attempts",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "recovery_codes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "recovery_codes",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "recovery_codes",
+        "name": "code_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "recovery_codes",
+        "name": "used_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "recovery_codes",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "secret_ciphertext",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "confirmed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "last_used_step",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "category",
+        "type": "activity_category",
+        "typeSchema": "scheduling",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'other'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "audience",
+        "type": "activity_audience",
+        "typeSchema": "scheduling",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'everyone'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "starts_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "ends_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "starts_at",
+        "type": "time",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "ends_at",
+        "type": "time",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "location",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "class_group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "repeat_until",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "created_by_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "weekdays",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "kind",
+        "type": "slot_kind",
+        "typeSchema": "scheduling",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'lesson'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "starts_at",
+        "type": "time",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "ends_at",
+        "type": "time",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "academic_period_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "class_group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "slot_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "weekday",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "teacher_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "room",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "academic_period_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "published_by_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "audit_events_tenant_time_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "audit_events_tenant_actor_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "actor_user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "audit_events_tenant_subject_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "subject_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "identity_position_holders_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "position_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "identity_position_holders_user_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "identity_positions_tenant_id_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "identity_positions_parent_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "parent_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sequence",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "recovery_codes",
+        "name": "identity_recovery_codes_user_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "scheduling_activities_dates_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "starts_on",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "scheduling_settings_institution_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "scheduling_time_slots_institution_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "starts_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "scheduling_entries_class_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_period_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "class_group_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "weekday",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "slot_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "scheduling_entries_teacher_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_period_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "teacher_user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "weekday",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "slot_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"teacher_user_id\" is not null",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "scheduling_entries_room_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_period_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lower(\"room\")",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "weekday",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "slot_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"room\" is not null",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "scheduling_entries_teacher_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "teacher_user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "weekday",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "scheduling_entries_slot_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "slot_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "scheduling_entries_course_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "course_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "scheduling_publications_period_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_period_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "position_holders_position_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "tenant_id",
+          "position_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "positions",
+        "columnsTo": [
+          "tenant_id",
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "position_holders_membership_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "tenant_id",
+          "user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "memberships",
+        "columnsTo": [
+          "tenant_id",
+          "user_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "positions_parent_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "tenant_id",
+          "parent_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "positions",
+        "columnsTo": [
+          "tenant_id",
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "recovery_codes",
+        "name": "recovery_codes_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "two_factor_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "activities_class_group_id_class_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "class_group_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "class_groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "timetable_entries_academic_period_id_academic_periods_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_period_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_periods",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "timetable_entries_class_group_id_class_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "class_group_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "class_groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "timetable_entries_slot_id_time_slots_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "slot_id"
+        ],
+        "schemaTo": "scheduling",
+        "tableTo": "time_slots",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "timetable_entries_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "timetable_publications_ZoAmRlOED5fC_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_period_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_periods",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "events_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "position_holders_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "positions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "recovery_codes",
+        "name": "recovery_codes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "two_factor_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "activities_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "schedule_settings_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "time_slots_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "timetable_entries_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "timetable_publications_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "two_factor_user_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "identity_positions_parent_check",
+        "value": "\"parent_id\" <> \"id\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "scheduling_activities_dates_check",
+        "value": "\"ends_on\" >= \"starts_on\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "scheduling_activities_times_check",
+        "value": "(\"starts_at\" is null) = (\"ends_at\" is null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "scheduling_activities_repeat_check",
+        "value": "\"repeat_until\" is null or \"repeat_until\" > \"ends_on\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "scheduling_time_slots_order_check",
+        "value": "\"ends_at\" > \"starts_at\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "scheduling_entries_weekday_check",
+        "value": "\"weekday\" between 1 and 7",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "audit",
+        "table": "events",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"audit\".\"events\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"audit\".\"events\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "position_holders",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"identity\".\"position_holders\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"identity\".\"position_holders\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"identity\".\"positions\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"identity\".\"positions\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "recovery_codes",
+        "name": "user_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"identity\".\"recovery_codes\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid",
+        "withCheck": "\"identity\".\"recovery_codes\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "two_factor",
+        "name": "user_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"identity\".\"two_factor\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid",
+        "withCheck": "\"identity\".\"two_factor\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"scheduling\".\"activities\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"scheduling\".\"activities\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"scheduling\".\"schedule_settings\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"scheduling\".\"schedule_settings\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"scheduling\".\"time_slots\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"scheduling\".\"time_slots\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"scheduling\".\"timetable_entries\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"scheduling\".\"timetable_entries\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"scheduling\".\"timetable_publications\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"scheduling\".\"timetable_publications\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"identity\",\"auth_token_purpose\"]",
+      "set": {
+        "values": [
+          "email_verification",
+          "password_reset",
+          "sign_in_challenge"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"identity\",\"permission\"]",
+      "set": {
+        "values": [
+          "settings.manage",
+          "people.view",
+          "people.manage",
+          "organisation.view",
+          "organisation.manage",
+          "roles.manage",
+          "academics.view",
+          "academics.manage",
+          "schedule.manage",
+          "learners.view",
+          "learners.manage",
+          "attendance.take",
+          "attendance.view",
+          "attendance.manage",
+          "assessment.enter",
+          "assessment.view",
+          "assessment.manage",
+          "admissions.view",
+          "admissions.manage",
+          "finance.view",
+          "finance.collect",
+          "finance.manage",
+          "audit.view"
+        ]
+      }
+    }
+  ]
+}

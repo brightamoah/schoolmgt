@@ -1,0 +1,203 @@
+<script lang="ts" setup>
+const { t } = useI18n();
+const localePath = useLocalePath();
+const { title, showHeading, widthClass } = useAppPageMeta();
+const { name: tenantName } = useTenant();
+const { sidebarGroups, sidebarGroupOpenValues, sidebarFooterLinks } = usePortalNavigation();
+
+const sidebarOpen = ref<boolean>(false);
+const sidebarCollapsed = ref<boolean>(false);
+const sidebarScrolled = ref<boolean>(false);
+
+const openGroups = ref<string[][]>(
+  sidebarGroupOpenValues.value.map(values => [...values]),
+);
+
+function expandAllNestedMenus() {
+  openGroups.value = sidebarGroupOpenValues.value.map(values => [...values]);
+}
+
+// Re-open every nested menu whenever the sidebar expands or permission groups hydrate.
+watch(sidebarCollapsed, (collapsed) => {
+  if (!collapsed) {
+    expandAllNestedMenus();
+  }
+});
+
+watch(sidebarGroupOpenValues, (next, prev) => {
+  const signatureChanged = next.length !== prev.length
+    || next.some((values, index) => values.join(",") !== prev[index]?.join(","));
+
+  if (signatureChanged && !sidebarCollapsed.value) {
+    expandAllNestedMenus();
+  }
+});
+</script>
+
+<template>
+  <UDashboardGroup
+    unit="rem"
+    class="bg-muted/70 dark:bg-default"
+  >
+    <UDashboardSidebar
+      id="portal-sidebar"
+      v-model:open="sidebarOpen"
+      v-model:collapsed="sidebarCollapsed"
+      collapsible
+      resizable
+      :default-size="18"
+      :min-size="15.5"
+      :max-size="17"
+      :collapsed-size="4.5"
+      class="bg-transparent border-none"
+      :ui="{
+        root: 'transition-[width] duration-300 ease-out-expo will-change-[width] data-[dragging=true]:transition-none overflow-hidden',
+        header: sidebarCollapsed
+          ? 'overflow-hidden p-1.5 h-(--ui-header-height) transition-[padding] duration-300 ease-out-expo'
+          : 'overflow-hidden px-3 pt-3 pb-1 h-auto transition-[padding] duration-300 ease-out-expo',
+        body: sidebarCollapsed
+          ? 'overflow-x-hidden px-2 py-2.5 gap-1.5 transition-[padding,gap] duration-300 ease-out-expo'
+          : 'overflow-x-hidden px-3.5 py-4 gap-3.5 transition-[padding,gap] duration-300 ease-out-expo',
+        footer: sidebarCollapsed
+          ? 'lg:border-t-0 overflow-hidden px-2 py-2.5 transition-[padding] duration-300 ease-out-expo'
+          : 'lg:border-t-0 overflow-hidden px-3.5 py-3 transition-[padding] duration-300 ease-out-expo',
+      }"
+    >
+      <template #header="{ collapsed }">
+        <ULink
+          :to="localePath('/dashboard')"
+          :aria-label="tenantName || t('app.name')"
+          class="block rounded-lg w-full overflow-hidden"
+        >
+          <AppLogo
+            :fit="collapsed ? 'contain' : 'cover'"
+            class="block rounded-lg transition-[height,max-height] duration-300 ease-[var(--ease-out-expo)]"
+            :class="collapsed ? 'h-11 w-full' : ['h-auto w-full', sidebarScrolled ? 'max-h-16' : 'max-h-28']"
+          />
+        </ULink>
+      </template>
+
+      <template #default="{ collapsed }">
+        <AppScrollWatcher v-model:scrolled="sidebarScrolled" />
+
+        <div
+          v-for="(group, index) in sidebarGroups"
+          :key="group.key"
+          class="w-full transition-[padding] duration-300 ease-out-expo"
+          :class="index > 0
+            ? (collapsed ? 'border-t border-default/60 pt-1.5' : 'border-t border-default/60 pt-3.5')
+            : ''"
+        >
+          <div
+            class="grid transition-[grid-template-rows,opacity,margin] duration-250 ease-out-expo"
+            :class="collapsed ? 'mb-0 grid-rows-[0fr] opacity-0' : 'mb-1.5 grid-rows-[1fr] opacity-100'"
+            :aria-hidden="collapsed || undefined"
+          >
+            <p class="px-2.5 overflow-hidden text-dimmed whitespace-nowrap type-eyebrow">
+              {{ group.label }}
+            </p>
+          </div>
+
+          <UNavigationMenu
+            v-model="openGroups[index]"
+            :items="group.items"
+            :collapsed="collapsed"
+            type="multiple"
+            orientation="vertical"
+            tooltip
+            popover
+            :ui="{
+              list: 'space-y-0.5',
+              linkLeadingIcon: collapsed ? 'size-4.5' : 'size-4',
+              linkTrailingIcon: 'size-4',
+              link: collapsed
+                ? 'rounded-lg px-0 py-2 lg:py-1.5 justify-center transition-[color,background-color,box-shadow,padding] duration-250 ease-out-expo data-active:bg-default data-active:shadow-surface data-active:ring data-active:ring-default dark:data-active:bg-elevated'
+                : 'rounded-lg px-2.5 py-2 lg:py-1.5 text-[13px]/[18px] gap-2 transition-[color,background-color,box-shadow,padding] duration-250 ease-out-expo data-active:bg-default data-active:shadow-surface data-active:ring data-active:ring-default dark:data-active:bg-elevated',
+              childList: 'ms-4 mt-1 mb-1.5 space-y-0.5 border-s border-default/80 ps-2 [&_a]:text-xs/[18px] lg:[&_a]:py-1',
+              childLink: 'rounded-md px-2 py-1.5 lg:py-1 text-xs/[18px]',
+              childLinkIcon: 'size-3.5 mt-0.5',
+            }"
+          />
+        </div>
+
+        <div
+          class="mt-auto border-default/60 border-t w-full transition-[padding] duration-300 ease-out-expo"
+          :class="collapsed ? 'pt-1.5' : 'pt-3.5'"
+        >
+          <UNavigationMenu
+            :items="sidebarFooterLinks"
+            :collapsed="collapsed"
+            orientation="vertical"
+            tooltip
+            :ui="{
+              list: 'space-y-0.5',
+              linkLeadingIcon: collapsed ? 'size-4.5' : 'size-4',
+              linkTrailingIcon: 'size-4',
+              link: collapsed
+                ? 'rounded-lg px-0 py-2 lg:py-1.5 justify-center transition-[color,background-color,padding] duration-250 ease-out-expo'
+                : 'rounded-lg px-2.5 py-2 lg:py-1.5 text-[13px]/[18px] gap-2 transition-[color,background-color,padding] duration-250 ease-out-expo',
+            }"
+          />
+        </div>
+      </template>
+
+      <template #footer="{ collapsed }">
+        <AppUserMenu :collapsed="collapsed" />
+      </template>
+    </UDashboardSidebar>
+
+    <AppPageSearch />
+
+    <UDashboardPanel
+      id="portal-main"
+      class="lg:bg-default dark:lg:bg-elevated/30 lg:shadow-surface lg:my-2 lg:me-2 lg:rounded-xl lg:ring lg:ring-default"
+    >
+      <template #header>
+        <UDashboardNavbar
+          :as="{ title: showHeading ? 'h1' : 'span' }"
+          :title="title"
+          :ui="{ root: 'lg:rounded-t-xl', title: 'text-lg font-semibold tracking-tight text-highlighted', right: 'gap-1' }"
+        >
+          <template #leading>
+            <UDashboardSidebarCollapse />
+          </template>
+
+          <template #right>
+            <UDashboardSearchButton
+              :label="t('nav.searchPages')"
+              :kbds="['meta', 'K']"
+              size="sm"
+              class="hidden md:inline-flex me-1 w-48 lg:w-64"
+            />
+
+            <UDashboardSearchButton
+              collapsed
+              :aria-label="t('nav.searchPages')"
+              size="sm"
+              class="md:hidden"
+            />
+
+            <AppRefreshButton />
+
+            <AppLocaleSwitcher />
+
+            <UColorModeButton
+              color="neutral"
+              variant="ghost"
+              size="sm"
+            />
+          </template>
+        </UDashboardNavbar>
+      </template>
+
+      <template #body>
+        <div
+          class="space-y-6 pb-4 sm:pb-6 w-full"
+          :class="widthClass"
+        >
+          <slot />
+        </div>
+      </template>
+    </UDashboardPanel>
+  </UDashboardGroup>
+</template>

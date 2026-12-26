@@ -54,5 +54,5 @@ encourages worse escapes (`@ts-ignore`, `unknown` casts).
 
 ## References
 
-- [Monorepo & tooling](../01-architecture/monorepo-and-tooling.md)
-- [API & event contracts](../05-api/api-and-event-contracts.md)
+- [Monorepo & tooling](../architecture/system/monorepo-and-tooling.md)
+- [API & event contracts](../architecture/api/api-and-event-contracts.md)

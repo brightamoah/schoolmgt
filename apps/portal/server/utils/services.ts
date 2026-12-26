@@ -1,26 +1,33 @@
-import type { H3Event } from "h3";
+import type { RequestEvent } from "nuxt/server";
+import { failureParamsSchema } from "@athena/contracts";
 import {
   CLIENT_IP_HEADER,
   CLIENT_USER_AGENT_HEADER,
   INTERNAL_TOKEN_HEADER,
 } from "@athena/platform";
+import { createError, getRequestHeader, getRequestIP, useRuntimeConfig } from "nuxt/server";
 
 type ServiceBinding = {
   fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 };
 
-type ServiceName = "TENANT" | "IDENTITY" | "NOTIFICATION" | "TRANSLATION";
+type ServiceName = "TENANT" | "IDENTITY" | "ACADEMIC" | "NOTIFICATION" | "TRANSLATION";
 
 type RecordLike = Record<string, unknown>;
 
 type CallServiceOptions = {
   method: "GET" | "POST" | "PUT" | "DELETE";
   body?: unknown;
+  /** Sends raw bytes (an image) instead of a JSON `body`. */
+  file?: Uint8Array<ArrayBuffer>;
   /** Forward the browser's IP and user agent (identity stores them on sessions). */
   forwardClient?: boolean;
 };
 
-const SERVICE_TIMEOUT_MS = 15_000;
+// In development every service starts at the same time, so the first answers can take much longer.
+const SERVICE_TIMEOUT_MS = import.meta.dev
+  ? 60_000
+  : 15_000;
 
 function isRecord(value: unknown): value is RecordLike {
   return typeof value === "object" && value !== null;
@@ -38,7 +45,7 @@ function stringField(detail: unknown, key: string): string | undefined {
     : undefined;
 }
 
-function getBinding(event: H3Event, name: ServiceName): ServiceBinding | undefined {
+function getBinding(event: RequestEvent, name: ServiceName): ServiceBinding | undefined {
   // Local Nuxt dev uses the explicit service URLs, not Cloudflare emulated bindings.
   if (import.meta.dev) return undefined;
 
@@ -48,36 +55,33 @@ function getBinding(event: H3Event, name: ServiceName): ServiceBinding | undefin
     : undefined;
 }
 
-function getServiceUrl(event: H3Event, name: ServiceName): string {
-  const config = useRuntimeConfig(event);
+function getServiceUrl(event: RequestEvent, name: ServiceName): string {
+  const config = useRuntimeConfig();
   if (name === "TENANT") return config.tenantServiceUrl;
   if (name === "IDENTITY") return config.identityServiceUrl;
+  if (name === "ACADEMIC") return config.academicServiceUrl;
   if (name === "NOTIFICATION") return config.notificationServiceUrl;
   return config.translationServiceUrl;
 }
 
-/**
- * Calls an internal service through its Cloudflare service binding (production) or URL (dev),
- * always presenting the internal service token. Upstream failures are re-thrown with only the
- * stable error code and user-facing message; internal details never reach the browser.
- */
-export async function callService<T>(
-  event: H3Event,
+/** `callService` for JSON answers; use this directly only when the answer is a file. */
+export async function fetchService(
+  event: RequestEvent,
   name: ServiceName,
   path: string,
   options: CallServiceOptions,
-  parse: (input: unknown) => T,
-): Promise<T> {
+): Promise<Response> {
   const binding = getBinding(event, name);
   const url = binding
     ? `https://${name.toLowerCase()}.internal${path}`
     : `${getServiceUrl(event, name)}${path}`;
 
   const headers: Record<string, string> = {
-    [INTERNAL_TOKEN_HEADER]: useRuntimeConfig(event).internalServiceToken,
+    [INTERNAL_TOKEN_HEADER]: useRuntimeConfig().internalServiceToken,
   };
 
-  if (options.body !== undefined) headers["content-type"] = "application/json";
+  if (options.file) headers["content-type"] = "application/octet-stream";
+  else if (options.body !== undefined) headers["content-type"] = "application/json";
 
   if (options.forwardClient) {
     const ip = getRequestIP(event, { xForwardedFor: false })
@@ -91,11 +95,13 @@ export async function callService<T>(
     method: options.method,
     headers,
     signal: AbortSignal.timeout(SERVICE_TIMEOUT_MS),
-    ...(options.body !== undefined
-      ? {
-          body: JSON.stringify(options.body),
-        }
-      : {}),
+    ...(options.file
+      ? { body: options.file }
+      : options.body !== undefined
+        ? {
+            body: JSON.stringify(options.body),
+          }
+        : {}),
   };
 
   let response: Response;
@@ -107,8 +113,8 @@ export async function callService<T>(
   catch (error) {
     console.error(`[portal] ${name} service unreachable`, error);
     throw createError({
-      statusCode: 503,
-      statusMessage: "SERVICE_UNAVAILABLE",
+      status: 503,
+      statusText: "SERVICE_UNAVAILABLE",
       message: "The service is temporarily unavailable. Please try again.",
     });
   }
@@ -122,23 +128,43 @@ export async function callService<T>(
       detail = null;
     }
 
-    // 5xx details stay in the logs; 4xx carry a stable code and a user-facing message.
+    // 5xx details stay in the logs; 4xx carry a stable code, a message and its details.
     if (response.status >= 500) {
       console.error(`[portal] ${name} ${path} failed with ${response.status}`, detail);
       throw createError({
-        statusCode: 502,
-        statusMessage: stringField(detail, "statusMessage") ?? "SERVICE_ERROR",
+        status: 502,
+        statusText: stringField(detail, "statusText") ?? "SERVICE_ERROR",
         message: "The request could not be completed. Please try again.",
       });
     }
 
+    const params = failureParamsSchema.safeParse(detail);
     throw createError({
-      statusCode: response.status,
-      statusMessage: stringField(detail, "statusMessage") ?? "SERVICE_ERROR",
+      status: response.status,
+      statusText: stringField(detail, "statusText") ?? "SERVICE_ERROR",
       message: stringField(detail, "message") ?? "The request could not be completed.",
+      ...(params.success
+        ? { data: params.data.data }
+        : {}),
     });
   }
 
+  return response;
+}
+
+/**
+ * Calls an internal service through its Cloudflare service binding (production) or URL (dev),
+ * always presenting the internal service token. Upstream failures are re-thrown with only the
+ * stable error code and user-facing message; internal details never reach the browser.
+ */
+export async function callService<T>(
+  event: RequestEvent,
+  name: ServiceName,
+  path: string,
+  options: CallServiceOptions,
+  parse: (input: unknown) => T,
+): Promise<T> {
+  const response = await fetchService(event, name, path, options);
   const body: unknown = await response.json();
   return parse(body);
 }

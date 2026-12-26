@@ -1,6 +1,16 @@
 export default defineNuxtConfig({
-  compatibilityDate: "2026-11-10",
-  devtools: { enabled: true },
+  compatibilityDate: "latest",
+
+  future: {
+    compatibilityVersion: 5,
+  },
+
+  devtools: {
+    enabled: true,
+    timeline: {
+      enabled: true,
+    },
+  },
 
   imports: {
     autoImport: true,
@@ -12,7 +22,13 @@ export default defineNuxtConfig({
     "@nuxtjs/i18n",
     "@nuxt/eslint",
     "@nuxt/image",
+    "@formkit/auto-animate/nuxt",
   ],
+
+  app: {
+    pageTransition: { name: "page", mode: "out-in" },
+    layoutTransition: { name: "layout", mode: "out-in" },
+  },
 
   eslint: {
     config: {
@@ -55,6 +71,8 @@ export default defineNuxtConfig({
     },
     experimental: {
       typedOptionsAndMessages: "default",
+      // `localePath("/learners")`: the typed version takes route names only.
+      typedPages: false,
     },
   },
 
@@ -69,6 +87,7 @@ export default defineNuxtConfig({
     internalServiceToken: "",
     tenantServiceUrl: "http://localhost:3002",
     identityServiceUrl: "http://localhost:3003",
+    academicServiceUrl: "http://localhost:3008",
     notificationServiceUrl: "http://localhost:3006",
     translationServiceUrl: "http://localhost:3007",
     // nuxt-auth-utils session cookie options (sealed with appSecret).
@@ -99,9 +118,42 @@ export default defineNuxtConfig({
         "permissions-policy": "camera=(), microphone=(), geolocation=()",
       },
     },
+    "/__nuxt_devtools__/**": {
+      headers: {
+        "x-frame-options": "SAMEORIGIN",
+      },
+    },
+    "/__devtools/**": {
+      headers: {
+        "x-frame-options": "SAMEORIGIN",
+      },
+    },
   },
 
   nitro: {
-    preset: "cloudflare-module",
+    preset: "cloudflare_module",
+    // Deploy with wrangler.jsonc and --env. The config Nitro would generate cannot hold environments.
+    cloudflare: { deployConfig: false },
+    // `pnpm dev` calls the services by URL and needs no Cloudflare bindings, and Nuxt's development
+    // code cannot start inside the Workers emulator. Production still runs on Workers.
+    devServer: { runner: "node-worker" },
+    experimental: {
+      openAPI: true,
+    },
+    openAPI: {
+      // route: "/openapi.json",
+      production: false,
+      meta: {
+        title: "Athena Portal API",
+        description: "Portal authentication, student/teacher personal data, enrollment, fees, grades, timetables and reports.",
+        version: "0.1.0",
+      },
+      ui: {
+        swagger: {
+          route: "/docs",
+        },
+        scalar: false,
+      },
+    },
   },
 });

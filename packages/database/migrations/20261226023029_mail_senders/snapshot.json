@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "00afae67-d26f-46ef-9f48-c7afff0eb251",
+  "prevIds": [
+    "a2f841b9-8f6b-488b-8455-6df1e7163453"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "notification",
+        "mail_settings",
+        "senders"
+      ],
+      "writes": [
+        "s|col|notification.mail_settings.senders",
+        "n|col|notification.mail_settings.senders",
+        "e|col|notification.mail_settings.senders"
+      ],
+      "reads": [
+        "n|tbl|notification.mail_settings",
+        "n|sch|notification"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "notification",
+        "table": "mail_settings",
+        "name": "senders",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

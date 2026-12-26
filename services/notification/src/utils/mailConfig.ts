@@ -1,10 +1,9 @@
-import type { MailSettingsView } from "@athena/contracts";
-import type { DbClient } from "@athena/database";
-import type { H3Event } from "h3";
+import type { MailPurpose, MailSenders, MailSettingsView } from "@athena/contracts";
+import type { DbClient, MailSenderOverrides, MailSettings } from "@athena/database";
 import type { MailSettingsSource, SmtpConfig } from "../types/mail";
 import { decryptSecret } from "@athena/platform";
-import { createError } from "h3";
-import { useRuntimeConfig } from "nitropack/runtime";
+import { HTTPError } from "nitro";
+import { useRuntimeConfig } from "nitro/runtime-config";
 import { findMailSettingsByTenant } from "../queries/notification/mailSettings";
 import { getMailKeyring, mailSecretContext } from "./keyring";
 
@@ -13,8 +12,33 @@ type ResolvedMailConfig = {
   smtp: SmtpConfig;
 };
 
-function defaultSmtpConfig(event: H3Event): SmtpConfig {
-  const config = useRuntimeConfig(event);
+const DEFAULT_SENDER_KEYS: Record<MailPurpose, string> = {
+  account: "defaultMailFromAccount",
+  invitation: "defaultMailFromInvitation",
+  admissions: "defaultMailFromAdmissions",
+};
+
+/** Every purpose, with null where the school set nothing. */
+export function toMailSenders(saved: MailSenderOverrides): MailSenders {
+  const empty = { from_email: null, reply_to: null };
+  return {
+    account: {
+      ...empty,
+      ...saved.account,
+    },
+    invitation: {
+      ...empty,
+      ...saved.invitation,
+    },
+    admissions: {
+      ...empty,
+      ...saved.admissions,
+    },
+  };
+}
+
+function defaultSmtpConfig(purpose?: MailPurpose): SmtpConfig {
+  const config = useRuntimeConfig();
   const host = String(config["defaultSmtpHost"] ?? "");
   const username = String(config["defaultSmtpUser"] ?? "");
   const password = String(config["defaultSmtpPassword"] ?? "");
@@ -22,9 +46,9 @@ function defaultSmtpConfig(event: H3Event): SmtpConfig {
   const port = Number(config["defaultSmtpPort"] ?? 587);
 
   if (!host || !username || !password || !fromEmail) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "DEFAULT_SMTP_NOT_CONFIGURED",
+    throw new HTTPError({
+      status: 500,
+      statusText: "DEFAULT_SMTP_NOT_CONFIGURED",
       message: "The application default SMTP settings are incomplete.",
     });
   }
@@ -37,44 +61,47 @@ function defaultSmtpConfig(event: H3Event): SmtpConfig {
     username,
     password,
     fromName: String(config["defaultMailFromName"] ?? "Athena"),
-    fromEmail,
-    replyTo: null,
+    fromEmail: (purpose && String(config[DEFAULT_SENDER_KEYS[purpose]] ?? "")) || fromEmail,
+    replyTo: String(config["defaultMailReplyTo"] ?? "") || null,
   };
 }
 
 /**
  * Tenant SMTP wins whenever it exists and is active. Everything else (signup, invitations,
- * pre-onboarding actions) falls back to the application SMTP. Run inside `withTenant`.
+ * pre-onboarding actions) falls back to the application SMTP. Either way the purpose decides the
+ * sender address, and a purpose without its own uses the main one. Run inside `withTenant`.
  */
 export async function resolveMailConfig(
-  event: H3Event,
   db: DbClient,
   tenantId: string,
+  purpose: MailPurpose,
 ): Promise<ResolvedMailConfig> {
   const settings = await findMailSettingsByTenant(db, tenantId);
 
   if (!settings || settings.status !== "active") {
     return {
       source: "default",
-      smtp: defaultSmtpConfig(event),
+      smtp: defaultSmtpConfig(purpose),
     };
   }
 
   let password: string;
   try {
     password = await decryptSecret(settings.passwordCiphertext, {
-      keyring: getMailKeyring(event),
+      keyring: getMailKeyring(),
       context: mailSecretContext(tenantId),
     });
   }
   catch {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "MAIL_SETTINGS_UNREADABLE",
+    throw new HTTPError({
+      status: 500,
+      statusText: "MAIL_SETTINGS_UNREADABLE",
       message:
         "The stored SMTP password could not be decrypted. Re-enter the institution SMTP settings.",
     });
   }
+
+  const sender = toMailSenders(settings.senders)[purpose];
 
   return {
     source: "tenant",
@@ -85,15 +112,33 @@ export async function resolveMailConfig(
       username: settings.username,
       password,
       fromName: settings.fromName,
-      fromEmail: settings.fromEmail,
-      replyTo: settings.replyTo ?? null,
+      fromEmail: sender.from_email ?? settings.fromEmail,
+      replyTo: sender.reply_to ?? settings.replyTo,
     },
   };
 }
 
+/** A school's own mail settings, without the password. */
+export function tenantMailSettingsView(settings: MailSettings): MailSettingsView {
+  return {
+    configured: true,
+    source: "tenant",
+    status: settings.status,
+    provider: settings.provider,
+    host: settings.host,
+    port: settings.port,
+    secure: settings.secure,
+    username: settings.username,
+    from_name: settings.fromName,
+    from_email: settings.fromEmail,
+    reply_to: settings.replyTo,
+    senders: toMailSenders(settings.senders),
+  };
+}
+
 /** The platform default as seen by a tenant admin: sender identity only, no server or account. */
-export function defaultMailSettingsView(event: H3Event): MailSettingsView {
-  const smtp = defaultSmtpConfig(event);
+export function defaultMailSettingsView(): MailSettingsView {
+  const smtp = defaultSmtpConfig();
 
   return {
     configured: false,
@@ -107,5 +152,6 @@ export function defaultMailSettingsView(event: H3Event): MailSettingsView {
     from_name: smtp.fromName,
     from_email: smtp.fromEmail,
     reply_to: null,
+    senders: null,
   };
 }

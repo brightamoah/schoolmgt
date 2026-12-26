@@ -1,22 +1,21 @@
 import type { SecretKeyring } from "@athena/platform";
-import type { H3Event } from "h3";
-import { createError } from "h3";
-import { useRuntimeConfig } from "nitropack/runtime";
+import { HTTPError } from "nitro";
+import { useRuntimeConfig } from "nitro/runtime-config";
 
 /**
  * Builds the SMTP password keyring from runtime config:
  * - NITRO_MAIL_ENCRYPTION_KEY + NITRO_MAIL_ENCRYPTION_KEY_VERSION: the key used for new writes.
  * - NITRO_MAIL_ENCRYPTION_PREVIOUS_KEYS: "<version>:<key>,..." kept for decryption during rotation.
  */
-export function getMailKeyring(event: H3Event): SecretKeyring {
-  const config = useRuntimeConfig(event);
+export function getMailKeyring(): SecretKeyring {
+  const config = useRuntimeConfig();
   const currentKey = String(config["mailEncryptionKey"] ?? "");
   const currentVersion = Number(config["mailEncryptionKeyVersion"] ?? 1);
 
   if (currentKey.length < 32 || !Number.isInteger(currentVersion) || currentVersion < 1) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "MAIL_KEY_NOT_CONFIGURED",
+    throw new HTTPError({
+      status: 500,
+      statusText: "MAIL_KEY_NOT_CONFIGURED",
       message: "The mail encryption key is not configured.",
     });
   }

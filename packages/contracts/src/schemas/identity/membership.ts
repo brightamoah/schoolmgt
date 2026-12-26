@@ -22,13 +22,8 @@ export const membershipRoleSchema = z.enum([
   "learner",
   "auditor",
   "integration",
+  /** Staff without a built-in job role; access comes from custom roles. */
+  "staff",
 ]);
 
 export type MembershipRole = z.infer<typeof membershipRoleSchema>;
-
-/** Roles that may change institution-wide settings such as SMTP. */
-export const adminRoles = ["tenant_admin", "institution_admin"] as const satisfies readonly MembershipRole[];
-
-export function isAdminRole(role: MembershipRole): boolean {
-  return (adminRoles as readonly MembershipRole[]).includes(role);
-}

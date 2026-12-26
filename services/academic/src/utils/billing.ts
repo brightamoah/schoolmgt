@@ -1,0 +1,553 @@
+import type {
+  BilledLearner,
+  BillingContext,
+  BillingSummary,
+  CreateInvoiceRequest,
+  FeeStructure,
+  Invoice,
+  InvoiceDetail,
+  IssueFeesResult,
+  LearnerAccount,
+  Payment,
+  PaymentMethod,
+  recordPaymentRequestSchema,
+  SaveFeeStructureRequest,
+} from "@athena/contracts";
+import type { DbClient } from "@athena/database";
+import type { z } from "zod";
+import type { InvoiceRow, PaymentRow } from "../queries/billing/accounts";
+import type { FeeStructureRow } from "../queries/billing/fees";
+import { invoiceState } from "@athena/contracts";
+import { listLevels } from "../queries/academic/levels";
+import { findYearHeader } from "../queries/academic/years";
+import { findPeriodWithYear } from "../queries/assessment/assessments";
+import {
+  findBilledLearner,
+  findInvoice,
+  findPayment,
+  findPaymentByRequest,
+  insertDiscount,
+  insertInvoices,
+  insertPayment,
+  listBilledLearnerIds,
+  listLearnerInvoices,
+  listLearnerPayments,
+  listLearnersWithCredit,
+  loadLedger,
+  lockAccounts,
+  markInvoiceCancelled,
+  markPaymentReversed,
+  replaceAllocations,
+  reserveNumbers,
+  setInvoiceAmounts,
+  summariseInvoices,
+  summarisePayments,
+} from "../queries/billing/accounts";
+import {
+  countIssuedByStructure,
+  deleteFeeStructure,
+  findFeeStructure,
+  hasInvoices,
+  insertFeeStructure,
+  listBillableLearners,
+  listFeeStructures,
+  lockFeeStructure,
+  replaceFeeDetails,
+  updateFeeStructure,
+} from "../queries/billing/fees";
+import { formatBillingNumber, lastMonths, linesFor, planAllocations } from "./billingRules";
+import { academicErrors, billingErrors, studentErrors } from "./errors";
+
+type LearnerSummaryRow = InvoiceRow["learner"];
+
+function toBilledLearner(row: LearnerSummaryRow): BilledLearner {
+  return {
+    id: row.id,
+    name: [row.firstName, row.middleName, row.lastName].filter(Boolean).join(" "),
+    admission_number: row.admissionNumber,
+    class_name: row.enrolments[0]?.classGroup.name ?? null,
+  };
+}
+
+export function toInvoice(row: Omit<InvoiceRow, "lines">, today: string): Invoice {
+  return {
+    id: row.id,
+    institution_id: row.institutionId,
+    invoice_number: row.invoiceNumber,
+    title: row.title,
+    currency: row.currency,
+    issued_on: row.issuedOn,
+    due_on: row.dueOn,
+    state: invoiceState(row, today),
+    total_minor: row.totalMinor,
+    paid_minor: row.paidMinor,
+    balance_minor: row.status === "cancelled"
+      ? 0
+      : row.balanceMinor,
+    cancel_reason: row.cancelReason,
+    learner: toBilledLearner(row.learner),
+  };
+}
+
+export function toInvoiceDetail(row: InvoiceRow, today: string): InvoiceDetail {
+  return {
+    ...toInvoice(row, today),
+    lines: row.lines.map(line => ({
+      id: line.id,
+      kind: line.kind,
+      category: line.category,
+      description: line.description,
+      amount_minor: line.amountMinor,
+    })),
+  };
+}
+
+export function toPayment(row: PaymentRow): Payment {
+  return {
+    id: row.id,
+    institution_id: row.institutionId,
+    receipt_number: row.receiptNumber,
+    currency: row.currency,
+    amount_minor: row.amountMinor,
+    method: row.method,
+    reference: row.reference,
+    paid_by: row.paidBy,
+    note: row.note,
+    received_on: row.receivedOn,
+    status: row.status,
+    reversal_reason: row.reversalReason,
+    allocations: row.allocations.map(item => ({
+      invoice_number: item.invoice.invoiceNumber,
+      title: item.invoice.title,
+      amount_minor: item.amountMinor,
+    })),
+    learner: toBilledLearner(row.learner),
+  };
+}
+
+function toFeeStructure(row: FeeStructureRow, invoiceCount: number): FeeStructure {
+  return {
+    id: row.id,
+    institution_id: row.institutionId,
+    academic_year_id: row.academicYearId,
+    academic_period_id: row.academicPeriodId,
+    period_name: row.period?.name ?? null,
+    name: row.name,
+    currency: row.currency,
+    due_on: row.dueOn,
+    level_ids: row.levels.map(level => level.levelId),
+    lines: row.lines.map(line => ({
+      category: line.category,
+      description: line.description,
+      audience: line.audience,
+      amount_minor: line.amountMinor,
+    })),
+    invoice_count: invoiceCount,
+  };
+}
+
+// ── Fee structures ──────────────────────────────────────────────────────────────────────────────
+
+export async function loadFeeStructures(db: DbClient, tenantId: string, institutionId: string, yearId?: string) {
+  const rows = await listFeeStructures(db, tenantId, institutionId, yearId);
+  const counts = await countIssuedByStructure(db, tenantId, rows.map(row => row.id));
+  return rows.map(row => toFeeStructure(row, counts.get(row.id) ?? 0));
+}
+
+async function checkFeeStructure(db: DbClient, tenantId: string, input: SaveFeeStructureRequest) {
+  const year = await findYearHeader(db, tenantId, input.academic_year_id);
+  if (!year || year.institutionId !== input.institution_id) throw academicErrors.yearNotFound();
+  if (year.status === "closed") throw academicErrors.yearClosed();
+  if (input.academic_period_id) {
+    const period = await findPeriodWithYear(db, tenantId, input.academic_period_id);
+    if (!period || period.academicYearId !== year.id) throw academicErrors.periodNotFound();
+  }
+  if (input.level_ids.length > 0) {
+    const known = new Set((await listLevels(db, tenantId, input.institution_id)).map(level => level.id));
+    if (input.level_ids.some(id => !known.has(id))) throw academicErrors.levelNotFound();
+  }
+}
+
+export async function saveFeeStructure(
+  db: DbClient,
+  id: string | null,
+  input: SaveFeeStructureRequest & BillingContext,
+): Promise<FeeStructure> {
+  const tenantId = input.tenant_id;
+  await checkFeeStructure(db, tenantId, input);
+  const values = {
+    academicYearId: input.academic_year_id,
+    academicPeriodId: input.academic_period_id,
+    name: input.name,
+    currency: input.currency,
+    dueOn: input.due_on,
+  };
+  let savedId = id;
+  if (savedId) {
+    await requireEditableFees(db, tenantId, savedId, input.institution_id);
+    await updateFeeStructure(db, tenantId, savedId, values);
+  }
+  else {
+    const created = await insertFeeStructure(db, {
+      ...values,
+      tenantId,
+      institutionId: input.institution_id,
+      createdBy: input.actor_user_id,
+    });
+    savedId = created.id;
+  }
+  await replaceFeeDetails(db, tenantId, savedId, input.level_ids, input.lines);
+  return toFeeStructure((await findFeeStructure(db, tenantId, savedId))!, 0);
+}
+
+/** Fees that were ever invoiced stay as they were billed. */
+async function requireEditableFees(db: DbClient, tenantId: string, id: string, institutionId: string) {
+  await lockFeeStructure(db, tenantId, id);
+  const row = await findFeeStructure(db, tenantId, id);
+  if (!row || row.institutionId !== institutionId) throw billingErrors.feesNotFound();
+  if (await hasInvoices(db, tenantId, id)) throw billingErrors.feesInvoiced();
+}
+
+export async function removeFeeStructure(db: DbClient, tenantId: string, id: string, institutionId: string) {
+  await requireEditableFees(db, tenantId, id, institutionId);
+  await deleteFeeStructure(db, tenantId, id);
+}
+
+/** Bills every matching learner who has no invoice from these fees yet. Safe to run again. */
+export async function issueFees(
+  db: DbClient,
+  id: string,
+  input: BillingContext & { institution_id: string; dry_run: boolean },
+): Promise<IssueFeesResult> {
+  const tenantId = input.tenant_id;
+  await lockFeeStructure(db, tenantId, id);
+  const fees = await findFeeStructure(db, tenantId, id);
+  if (!fees || fees.institutionId !== input.institution_id) throw billingErrors.feesNotFound();
+  const year = await findYearHeader(db, tenantId, fees.academicYearId);
+  if (year?.status === "closed") throw academicErrors.yearClosed();
+
+  const candidates = await listBillableLearners(db, tenantId, {
+    institutionId: fees.institutionId,
+    academicYearId: fees.academicYearId,
+    levelIds: fees.levels.map(level => level.levelId),
+  });
+  const billed = await listBilledLearnerIds(db, tenantId, id);
+  const pending = candidates
+    .filter(learner => !billed.has(learner.id))
+    .map(learner => ({
+      learner,
+      lines: linesFor(fees.lines, learner.residency),
+    }));
+  const due = pending.filter(item => item.lines.length > 0);
+  const totals = due.map(item => item.lines.reduce((sum, line) => sum + line.amountMinor, 0));
+  const result: IssueFeesResult = {
+    issued: due.length,
+    already_billed: candidates.length - pending.length,
+    not_applicable: pending.length - due.length,
+    total_minor: totals.reduce((sum, value) => sum + value, 0),
+    currency: fees.currency,
+  };
+  if (input.dry_run || due.length === 0) return result;
+
+  const learnerIds = due.map(item => item.learner.id);
+  await lockAccounts(db, tenantId, learnerIds);
+  const calendarYear = Number(input.today.slice(0, 4));
+  const first = await reserveNumbers(
+    db,
+    {
+      tenantId,
+      institutionId: fees.institutionId,
+      kind: "invoice",
+      year: calendarYear,
+    },
+    due.length,
+  );
+  await insertInvoices(db, due.map((item, index) => ({
+    values: {
+      tenantId,
+      institutionId: fees.institutionId,
+      learnerId: item.learner.id,
+      feeStructureId: fees.id,
+      academicYearId: fees.academicYearId,
+      invoiceNumber: formatBillingNumber("invoice", input.institution_code, calendarYear, first + index),
+      title: fees.name,
+      currency: fees.currency,
+      issuedOn: input.today,
+      // Learners who join late get until today at the earliest.
+      dueOn: fees.dueOn < input.today
+        ? input.today
+        : fees.dueOn,
+      totalMinor: totals[index]!,
+      issuedBy: input.actor_user_id,
+    },
+    lines: item.lines.map(line => ({
+      tenantId,
+      category: line.category,
+      description: line.description,
+      amountMinor: line.amountMinor,
+      createdBy: input.actor_user_id,
+    })),
+  })));
+  for (const learnerId of await listLearnersWithCredit(db, tenantId, learnerIds)) {
+    await settle(db, tenantId, learnerId, fees.currency);
+  }
+  return result;
+}
+
+/** One invoice with its lines, after a change. */
+export async function loadInvoice(db: DbClient, tenantId: string, id: string, today: string): Promise<InvoiceDetail> {
+  const row = await findInvoice(db, tenantId, id);
+  if (!row) throw billingErrors.invoiceNotFound();
+  return toInvoiceDetail(row, today);
+}
+
+// ── Accounts ────────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Brings a learner's allocations and paid amounts in line with their open invoices and recorded
+ * payments. Call it with the account locked, after every change. `totals` carries new invoice
+ * totals (discounts) and `excluded` an invoice about to be cancelled.
+ */
+async function settle(
+  db: DbClient,
+  tenantId: string,
+  learnerId: string,
+  currency: string,
+  change: { totals?: Map<string, number>; excluded?: string } = {},
+) {
+  const ledger = await loadLedger(db, tenantId, learnerId, currency);
+  const open = ledger.invoices
+    .filter(invoice => invoice.id !== change.excluded)
+    .map(invoice => ({ ...invoice, nextTotal: change.totals?.get(invoice.id) ?? invoice.totalMinor }));
+  const plan = planAllocations(
+    open.map(invoice => ({ id: invoice.id, totalMinor: invoice.nextTotal, dueOn: invoice.dueOn })),
+    ledger.payments.filter(payment => payment.status === "recorded"),
+    ledger.payments.flatMap(payment => payment.allocations),
+  );
+  await replaceAllocations(db, tenantId, ledger.payments.map(payment => payment.id), plan);
+
+  const paid = new Map<string, number>();
+  for (const item of plan) paid.set(item.invoiceId, (paid.get(item.invoiceId) ?? 0) + item.amountMinor);
+  for (const invoice of open) {
+    const nextPaid = paid.get(invoice.id) ?? 0;
+    if (nextPaid !== invoice.paidMinor || invoice.nextTotal !== invoice.totalMinor) {
+      await setInvoiceAmounts(db, tenantId, invoice.id, invoice.nextTotal, nextPaid);
+    }
+  }
+}
+
+async function lockAccount(db: DbClient, tenantId: string, learnerId: string, institutionId: string) {
+  const [learner] = await lockAccounts(db, tenantId, [learnerId]);
+  if (!learner || learner.institutionId !== institutionId) throw studentErrors.learnerNotFound();
+}
+
+export async function createInvoice(db: DbClient, input: CreateInvoiceRequest & BillingContext): Promise<string> {
+  const tenantId = input.tenant_id;
+  if (input.due_on < input.today) throw billingErrors.dueDatePast();
+  await lockAccount(db, tenantId, input.learner_id, input.institution_id);
+  const year = Number(input.today.slice(0, 4));
+  const sequence = await reserveNumbers(
+    db,
+    {
+      tenantId,
+      institutionId: input.institution_id,
+      kind: "invoice",
+      year,
+    },
+    1,
+  );
+  const [id] = await insertInvoices(db, [
+    {
+      values: {
+        tenantId,
+        institutionId: input.institution_id,
+        learnerId: input.learner_id,
+        invoiceNumber: formatBillingNumber("invoice", input.institution_code, year, sequence),
+        title: input.title,
+        currency: input.currency,
+        issuedOn: input.today,
+        dueOn: input.due_on,
+        totalMinor: input.lines.reduce((sum, line) => sum + line.amount_minor, 0),
+        issuedBy: input.actor_user_id,
+      },
+      lines: input.lines.map(line => ({
+        tenantId,
+        category: line.category,
+        description: line.description,
+        amountMinor: line.amount_minor,
+        createdBy: input.actor_user_id,
+      })),
+    },
+  ]);
+  await settle(db, tenantId, input.learner_id, input.currency);
+  return id!;
+}
+
+/** Locks the account, then reads the invoice again so the change works on current amounts. */
+async function lockInvoice(db: DbClient, tenantId: string, id: string, institutionId: string) {
+  const found = await findInvoice(db, tenantId, id);
+  if (!found || found.institutionId !== institutionId) throw billingErrors.invoiceNotFound();
+  await lockAccount(db, tenantId, found.learnerId, institutionId);
+  const invoice = (await findInvoice(db, tenantId, id))!;
+  if (invoice.status === "cancelled") throw billingErrors.invoiceCancelled();
+  return invoice;
+}
+
+/** Cancels an invoice. Money already paid on it moves to other invoices or becomes credit. */
+export async function cancelInvoice(
+  db: DbClient,
+  id: string,
+  input: BillingContext & { institution_id: string; reason: string },
+) {
+  const invoice = await lockInvoice(db, input.tenant_id, id, input.institution_id);
+  await settle(db, input.tenant_id, invoice.learnerId, invoice.currency, { excluded: id });
+  await markInvoiceCancelled(db, input.tenant_id, id, input.actor_user_id, input.reason);
+}
+
+export async function discountInvoice(
+  db: DbClient,
+  id: string,
+  input: BillingContext & { institution_id: string; amount_minor: number; reason: string },
+) {
+  const invoice = await lockInvoice(db, input.tenant_id, id, input.institution_id);
+  if (input.amount_minor > invoice.totalMinor) throw billingErrors.discountTooLarge();
+  await insertDiscount(db, {
+    tenantId: input.tenant_id,
+    invoiceId: id,
+    kind: "discount",
+    category: "other",
+    description: input.reason,
+    amountMinor: input.amount_minor,
+    createdBy: input.actor_user_id,
+  });
+  await settle(db, input.tenant_id, invoice.learnerId, invoice.currency, {
+    totals: new Map([
+      [id, invoice.totalMinor - input.amount_minor],
+    ]),
+  });
+}
+
+export async function recordPayment(
+  db: DbClient,
+  input: z.output<typeof recordPaymentRequestSchema> & BillingContext,
+): Promise<Payment> {
+  const tenantId = input.tenant_id;
+  if (input.received_on > input.today) throw billingErrors.paymentInFuture();
+  await lockAccount(db, tenantId, input.learner_id, input.institution_id);
+
+  const repeated = await findPaymentByRequest(db, tenantId, input.request_id);
+  if (repeated) return samePayment(repeated, input);
+
+  const year = Number(input.today.slice(0, 4));
+  const sequence = await reserveNumbers(
+    db,
+    {
+      tenantId,
+      institutionId: input.institution_id,
+      kind: "receipt",
+      year,
+    },
+    1,
+  );
+  const created = await insertPayment(db, {
+    tenantId,
+    institutionId: input.institution_id,
+    learnerId: input.learner_id,
+    receiptNumber: formatBillingNumber("receipt", input.institution_code, year, sequence),
+    requestId: input.request_id,
+    currency: input.currency,
+    amountMinor: input.amount_minor,
+    method: input.method,
+    reference: input.reference,
+    paidBy: input.paid_by,
+    note: input.note,
+    receivedOn: input.received_on,
+    receivedBy: input.actor_user_id,
+  });
+  // The same request id was used for another learner at the same moment.
+  if (!created) throw billingErrors.paymentRepeated();
+  await settle(db, tenantId, input.learner_id, input.currency);
+  return toPayment((await findPayment(db, tenantId, created.id))!);
+}
+
+function samePayment(row: PaymentRow, input: { learner_id: string; amount_minor: number }): Payment {
+  if (row.learnerId !== input.learner_id || row.amountMinor !== input.amount_minor) throw billingErrors.paymentRepeated();
+  return toPayment(row);
+}
+
+/** Reverses a payment recorded by mistake; the invoices it settled are owed again. */
+export async function reversePayment(
+  db: DbClient,
+  id: string,
+  input: BillingContext & { institution_id: string; reason: string },
+): Promise<Payment> {
+  const found = await findPayment(db, input.tenant_id, id);
+  if (!found || found.institutionId !== input.institution_id) throw billingErrors.paymentNotFound();
+  await lockAccount(db, input.tenant_id, found.learnerId, input.institution_id);
+  if (!await markPaymentReversed(db, input.tenant_id, id, input.actor_user_id, input.reason)) {
+    throw billingErrors.paymentReversed();
+  }
+  await settle(db, input.tenant_id, found.learnerId, found.currency);
+  return toPayment((await findPayment(db, input.tenant_id, id))!);
+}
+
+export async function loadLearnerAccount(
+  db: DbClient,
+  tenantId: string,
+  learnerId: string,
+  query: { institution_id: string; currency: string; today: string },
+): Promise<LearnerAccount> {
+  const learner = await findBilledLearner(db, tenantId, learnerId);
+  if (!learner || learner.institutionId !== query.institution_id) throw studentErrors.learnerNotFound();
+  const invoiceRows = await listLearnerInvoices(db, tenantId, learnerId);
+  const paymentRows = await listLearnerPayments(db, tenantId, learnerId);
+
+  const invoices = invoiceRows.map(row => toInvoiceDetail(row, query.today));
+  const payments = paymentRows.map(toPayment);
+  const issued = invoices.filter(invoice => invoice.state !== "cancelled" && invoice.currency === query.currency);
+  const received = payments.filter(payment => payment.status === "recorded" && payment.currency === query.currency);
+  const total = (values: number[]) => values.reduce((sum, value) => sum + value, 0);
+  const paid = total(received.map(payment => payment.amount_minor));
+
+  return {
+    learner: toBilledLearner(learner),
+    currency: query.currency,
+    billed_minor: total(issued.map(invoice => invoice.total_minor)),
+    paid_minor: paid,
+    owed_minor: total(issued.map(invoice => invoice.balance_minor)),
+    overdue_minor: total(issued.filter(invoice => invoice.state === "overdue").map(invoice => invoice.balance_minor)),
+    credit_minor: paid - total(issued.map(invoice => invoice.paid_minor)),
+    invoices,
+    payments,
+  };
+}
+
+export async function loadBillingSummary(
+  db: DbClient,
+  tenantId: string,
+  query: { institution_id: string; currency: string; today: string },
+): Promise<BillingSummary> {
+  const invoiceTotals = await summariseInvoices(db, tenantId, query.institution_id, query.currency, query.today);
+  const received = await summarisePayments(db, tenantId, query.institution_id, query.currency);
+  const byMonth = new Map<string, number>();
+  const byMethod = new Map<PaymentMethod, number>();
+  for (const row of received) {
+    const amount = Number(row.amount ?? 0);
+    byMonth.set(row.month, (byMonth.get(row.month) ?? 0) + amount);
+    byMethod.set(row.method, (byMethod.get(row.method) ?? 0) + amount);
+  }
+  return {
+    currency: query.currency,
+    billed_minor: Number(invoiceTotals?.billed ?? 0),
+    collected_minor: [
+      ...byMonth.values(),
+    ].reduce((sum, value) => sum + value, 0),
+    owed_minor: Number(invoiceTotals?.owed ?? 0),
+    overdue_minor: Number(invoiceTotals?.overdue ?? 0),
+    learners_owing: invoiceTotals?.learnersOwing ?? 0,
+    by_month: lastMonths(query.today).map(month => ({ month, amount_minor: byMonth.get(month) ?? 0 })),
+    by_method: [...byMethod]
+      .map(([method, amount]) => ({ method, amount_minor: amount }))
+      .sort((a, b) => b.amount_minor - a.amount_minor),
+  };
+}

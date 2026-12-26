@@ -1,6 +1,7 @@
 import type { SessionCheck } from "@athena/contracts";
-import type { H3Event } from "h3";
+import type { RequestEvent } from "nuxt/server";
 import { sessionCheckResponseSchema } from "@athena/contracts";
+import { createError } from "nuxt/server";
 
 /** How long a successful identity check is trusted before asking again. */
 const SESSION_CHECK_TTL_MS = 30_000;
@@ -11,12 +12,24 @@ export function forgetSessionCheck(sessionId: string): void {
   sessionCache.delete(sessionId);
 }
 
+/** Forget everything after a role changes for many people at once. */
+export function forgetAllSessionChecks(): void {
+  sessionCache.clear();
+}
+
+/** Forget every cached check of one user, so a role change or disable applies on this isolate now. */
+export function forgetUserSessionChecks(userId: string): void {
+  for (const [sessionId, entry] of sessionCache) {
+    if (entry.check.user_id === userId) sessionCache.delete(sessionId);
+  }
+}
+
 /**
  * Live state of an identity session, or null when it is expired, revoked, or the user/membership is
  * no longer active. Successful checks are cached briefly per isolate.
  */
 export async function checkIdentitySession(
-  event: H3Event,
+  event: RequestEvent,
   sessionId: string,
   tenantId: string,
 ): Promise<SessionCheck | null> {
@@ -42,7 +55,7 @@ export async function checkIdentitySession(
     return payload.data;
   }
   catch (error) {
-    if (error && typeof error === "object" && "statusCode" in error && error.statusCode === 404) {
+    if (error && typeof error === "object" && "status" in error && error.status === 404) {
       sessionCache.delete(sessionId);
       return null;
     }
@@ -52,13 +65,13 @@ export async function checkIdentitySession(
 }
 
 /** Requires a live session; `01.session` has already validated it for this request. */
-export async function requireAuthenticatedSession(event: H3Event) {
+export async function requireAuthenticatedSession(event: RequestEvent) {
   const session = await getUserSession(event);
 
   if (!session.user || !session.sessionId || !session.tenant) {
     throw createError({
-      statusCode: 401,
-      statusMessage: "SESSION_REQUIRED",
+      status: 401,
+      statusText: "SESSION_REQUIRED",
       message: "Sign in to continue.",
     });
   }

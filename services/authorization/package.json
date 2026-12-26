@@ -13,13 +13,13 @@
   "dependencies": {
     "@athena/contracts": "workspace:*",
     "@athena/platform": "workspace:*",
-    "h3": "^1.15.11",
-    "nitropack": "^2.13.6"
+    "nitro": "latest"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261110.1",
-    "rimraf": "^6.0.1",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "rimraf": "^6.1.5",
+    "rolldown": "^1.6.0",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }

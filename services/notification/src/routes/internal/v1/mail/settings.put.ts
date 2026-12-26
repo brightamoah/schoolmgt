@@ -1,13 +1,13 @@
-import type { MailSettingsView } from "@athena/contracts";
 import { mailSettingsWithTenantRequestSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { uuidv7 } from "@athena/domain-kit";
 import { encryptSecret } from "@athena/platform";
-import { createError, defineEventHandler, readValidatedBody } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
+import { readValidatedBody } from "nitro/h3";
 import { upsertMailSettings } from "../../../../queries/notification/mailSettings";
 import { getDatabase } from "../../../../utils/db";
 import { getMailKeyring, mailSecretContext } from "../../../../utils/keyring";
+import { tenantMailSettingsView } from "../../../../utils/mailConfig";
 
 defineRouteMeta({
   openAPI: {
@@ -23,12 +23,12 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, mailSettingsWithTenantRequestSchema.parse);
   const db = getDatabase(event);
 
   const { ciphertext, keyVersion } = await encryptSecret(input.password, {
-    keyring: getMailKeyring(event),
+    keyring: getMailKeyring(),
     context: mailSecretContext(input.tenant_id),
   });
 
@@ -48,22 +48,10 @@ export default defineEventHandler(async (event) => {
     }));
 
   if (!saved) {
-    throw createError({ statusCode: 500, statusMessage: "MAIL_SETTINGS_NOT_SAVED" });
+    throw new HTTPError({ status: 500, statusText: "MAIL_SETTINGS_NOT_SAVED" });
   }
 
-  const view: MailSettingsView = {
-    configured: true,
-    source: "tenant",
-    status: saved.status,
-    provider: saved.provider,
-    host: saved.host,
-    port: saved.port,
-    secure: saved.secure,
-    username: saved.username,
-    from_name: saved.fromName,
-    from_email: saved.fromEmail,
-    reply_to: saved.replyTo,
+  return {
+    data: tenantMailSettingsView(saved),
   };
-
-  return { data: view };
 });

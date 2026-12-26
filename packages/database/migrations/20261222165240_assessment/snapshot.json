@@ -1,0 +1,4692 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "a97c08d1-d2d0-448a-af59-4b3d4dfb705e",
+  "prevIds": [
+    "19a48493-5cc9-4ede-8745-4ea6b31332a7"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "assessment"
+      ],
+      "writes": [
+        "s|sch|assessment",
+        "n|sch|assessment",
+        "e|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "assessment",
+        "assessment_status"
+      ],
+      "writes": [
+        "s|enum|assessment.assessment_status",
+        "n|enum|assessment.assessment_status",
+        "e|enum|assessment.assessment_status",
+        "n|type|assessment.assessment_status"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "assessment",
+        "component_kind"
+      ],
+      "writes": [
+        "s|enum|assessment.component_kind",
+        "n|enum|assessment.component_kind",
+        "e|enum|assessment.component_kind",
+        "n|type|assessment.component_kind"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "assessment",
+        "grading_preset"
+      ],
+      "writes": [
+        "s|enum|assessment.grading_preset",
+        "n|enum|assessment.grading_preset",
+        "e|enum|assessment.grading_preset",
+        "n|type|assessment.grading_preset"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "assessment",
+        "grading_scheme_status"
+      ],
+      "writes": [
+        "s|enum|assessment.grading_scheme_status",
+        "n|enum|assessment.grading_scheme_status",
+        "e|enum|assessment.grading_scheme_status",
+        "n|type|assessment.grading_scheme_status"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "assessment",
+        "mark_flag"
+      ],
+      "writes": [
+        "s|enum|assessment.mark_flag",
+        "n|enum|assessment.mark_flag",
+        "e|enum|assessment.mark_flag",
+        "n|type|assessment.mark_flag"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "assessment",
+        "result_status"
+      ],
+      "writes": [
+        "s|enum|assessment.result_status",
+        "n|enum|assessment.result_status",
+        "e|enum|assessment.result_status",
+        "n|type|assessment.result_status"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "components"
+      ],
+      "writes": [
+        "s|tbl|assessment.components",
+        "n|tbl|assessment.components",
+        "e|tbl|assessment.components",
+        "n|rel|assessment.components",
+        "n|type|assessment.components",
+        "n|rel|assessment.components_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment",
+        "n|enum|assessment.component_kind"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "mark_corrections"
+      ],
+      "writes": [
+        "s|tbl|assessment.mark_corrections",
+        "n|tbl|assessment.mark_corrections",
+        "e|tbl|assessment.mark_corrections",
+        "n|rel|assessment.mark_corrections",
+        "n|type|assessment.mark_corrections",
+        "n|rel|assessment.mark_corrections_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment",
+        "n|enum|assessment.mark_flag",
+        "n|enum|assessment.mark_flag"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "marks"
+      ],
+      "writes": [
+        "s|tbl|assessment.marks",
+        "n|tbl|assessment.marks",
+        "e|tbl|assessment.marks",
+        "n|rel|assessment.marks",
+        "n|type|assessment.marks",
+        "n|rel|assessment.marks_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment",
+        "n|enum|assessment.mark_flag"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "assessments"
+      ],
+      "writes": [
+        "s|tbl|assessment.assessments",
+        "n|tbl|assessment.assessments",
+        "e|tbl|assessment.assessments",
+        "n|rel|assessment.assessments",
+        "n|type|assessment.assessments",
+        "n|rel|assessment.assessments_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment",
+        "n|enum|assessment.assessment_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "settings"
+      ],
+      "writes": [
+        "s|tbl|assessment.settings",
+        "n|tbl|assessment.settings",
+        "e|tbl|assessment.settings",
+        "n|rel|assessment.settings",
+        "n|type|assessment.settings",
+        "n|rel|assessment.settings_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "grade_bands"
+      ],
+      "writes": [
+        "s|tbl|assessment.grade_bands",
+        "n|tbl|assessment.grade_bands",
+        "e|tbl|assessment.grade_bands",
+        "n|rel|assessment.grade_bands",
+        "n|type|assessment.grade_bands",
+        "n|rel|assessment.grade_bands_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "grading_schemes"
+      ],
+      "writes": [
+        "s|tbl|assessment.grading_schemes",
+        "n|tbl|assessment.grading_schemes",
+        "e|tbl|assessment.grading_schemes",
+        "n|rel|assessment.grading_schemes",
+        "n|type|assessment.grading_schemes",
+        "n|rel|assessment.grading_schemes_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment",
+        "n|enum|assessment.grading_preset",
+        "n|enum|assessment.grading_scheme_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "level_schemes"
+      ],
+      "writes": [
+        "s|tbl|assessment.level_schemes",
+        "n|tbl|assessment.level_schemes",
+        "e|tbl|assessment.level_schemes",
+        "n|rel|assessment.level_schemes",
+        "n|type|assessment.level_schemes",
+        "n|rel|assessment.level_schemes_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "report_remarks"
+      ],
+      "writes": [
+        "s|tbl|assessment.report_remarks",
+        "n|tbl|assessment.report_remarks",
+        "e|tbl|assessment.report_remarks",
+        "n|rel|assessment.report_remarks",
+        "n|type|assessment.report_remarks",
+        "n|rel|assessment.report_remarks_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "result_publications"
+      ],
+      "writes": [
+        "s|tbl|assessment.result_publications",
+        "n|tbl|assessment.result_publications",
+        "e|tbl|assessment.result_publications",
+        "n|rel|assessment.result_publications",
+        "n|type|assessment.result_publications",
+        "n|rel|assessment.result_publications_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment",
+        "n|enum|assessment.result_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "subject_results"
+      ],
+      "writes": [
+        "s|tbl|assessment.subject_results",
+        "n|tbl|assessment.subject_results",
+        "e|tbl|assessment.subject_results",
+        "n|rel|assessment.subject_results",
+        "n|type|assessment.subject_results",
+        "n|rel|assessment.subject_results_pkey"
+      ],
+      "reads": [
+        "n|sch|assessment"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "components",
+        "assessment_components_scope_idx"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_components_scope_idx",
+        "n|idx|assessment.assessment_components_scope_idx",
+        "e|idx|assessment.assessment_components_scope_idx",
+        "n|rel|assessment.assessment_components_scope_idx"
+      ],
+      "reads": [
+        "n|tbl|assessment.components",
+        "n|sch|assessment",
+        "n|col|assessment.components.tenant_id",
+        "n|col|assessment.components.institution_id",
+        "n|col|assessment.components.level_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "mark_corrections",
+        "assessment_mark_corrections_mark_idx"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_mark_corrections_mark_idx",
+        "n|idx|assessment.assessment_mark_corrections_mark_idx",
+        "e|idx|assessment.assessment_mark_corrections_mark_idx",
+        "n|rel|assessment.assessment_mark_corrections_mark_idx"
+      ],
+      "reads": [
+        "n|tbl|assessment.mark_corrections",
+        "n|sch|assessment",
+        "n|col|assessment.mark_corrections.tenant_id",
+        "n|col|assessment.mark_corrections.mark_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "marks",
+        "assessment_marks_unique"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_marks_unique",
+        "n|idx|assessment.assessment_marks_unique",
+        "e|idx|assessment.assessment_marks_unique",
+        "n|rel|assessment.assessment_marks_unique"
+      ],
+      "reads": [
+        "n|tbl|assessment.marks",
+        "n|sch|assessment",
+        "n|col|assessment.marks.tenant_id",
+        "n|col|assessment.marks.assessment_id",
+        "n|col|assessment.marks.learner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "marks",
+        "assessment_marks_learner_idx"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_marks_learner_idx",
+        "n|idx|assessment.assessment_marks_learner_idx",
+        "e|idx|assessment.assessment_marks_learner_idx",
+        "n|rel|assessment.assessment_marks_learner_idx"
+      ],
+      "reads": [
+        "n|tbl|assessment.marks",
+        "n|sch|assessment",
+        "n|col|assessment.marks.tenant_id",
+        "n|col|assessment.marks.learner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "assessments",
+        "assessment_assessments_class_idx"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_assessments_class_idx",
+        "n|idx|assessment.assessment_assessments_class_idx",
+        "e|idx|assessment.assessment_assessments_class_idx",
+        "n|rel|assessment.assessment_assessments_class_idx"
+      ],
+      "reads": [
+        "n|tbl|assessment.assessments",
+        "n|sch|assessment",
+        "n|col|assessment.assessments.tenant_id",
+        "n|col|assessment.assessments.class_group_id",
+        "n|col|assessment.assessments.academic_period_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "assessments",
+        "assessment_assessments_course_idx"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_assessments_course_idx",
+        "n|idx|assessment.assessment_assessments_course_idx",
+        "e|idx|assessment.assessment_assessments_course_idx",
+        "n|rel|assessment.assessment_assessments_course_idx"
+      ],
+      "reads": [
+        "n|tbl|assessment.assessments",
+        "n|sch|assessment",
+        "n|col|assessment.assessments.tenant_id",
+        "n|col|assessment.assessments.course_id",
+        "n|col|assessment.assessments.academic_period_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "settings",
+        "assessment_settings_institution_unique"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_settings_institution_unique",
+        "n|idx|assessment.assessment_settings_institution_unique",
+        "e|idx|assessment.assessment_settings_institution_unique",
+        "n|rel|assessment.assessment_settings_institution_unique"
+      ],
+      "reads": [
+        "n|tbl|assessment.settings",
+        "n|sch|assessment",
+        "n|col|assessment.settings.tenant_id",
+        "n|col|assessment.settings.institution_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "grade_bands",
+        "assessment_grade_bands_sequence_unique"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_grade_bands_sequence_unique",
+        "n|idx|assessment.assessment_grade_bands_sequence_unique",
+        "e|idx|assessment.assessment_grade_bands_sequence_unique",
+        "n|rel|assessment.assessment_grade_bands_sequence_unique"
+      ],
+      "reads": [
+        "n|tbl|assessment.grade_bands",
+        "n|sch|assessment",
+        "n|col|assessment.grade_bands.tenant_id",
+        "n|col|assessment.grade_bands.scheme_id",
+        "n|col|assessment.grade_bands.sequence"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "grading_schemes",
+        "assessment_grading_schemes_institution_idx"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_grading_schemes_institution_idx",
+        "n|idx|assessment.assessment_grading_schemes_institution_idx",
+        "e|idx|assessment.assessment_grading_schemes_institution_idx",
+        "n|rel|assessment.assessment_grading_schemes_institution_idx"
+      ],
+      "reads": [
+        "n|tbl|assessment.grading_schemes",
+        "n|sch|assessment",
+        "n|col|assessment.grading_schemes.tenant_id",
+        "n|col|assessment.grading_schemes.institution_id",
+        "n|col|assessment.grading_schemes.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "level_schemes",
+        "assessment_level_schemes_level_unique"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_level_schemes_level_unique",
+        "n|idx|assessment.assessment_level_schemes_level_unique",
+        "e|idx|assessment.assessment_level_schemes_level_unique",
+        "n|rel|assessment.assessment_level_schemes_level_unique"
+      ],
+      "reads": [
+        "n|tbl|assessment.level_schemes",
+        "n|sch|assessment",
+        "n|col|assessment.level_schemes.tenant_id",
+        "n|col|assessment.level_schemes.level_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "report_remarks",
+        "assessment_report_remarks_unique"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_report_remarks_unique",
+        "n|idx|assessment.assessment_report_remarks_unique",
+        "e|idx|assessment.assessment_report_remarks_unique",
+        "n|rel|assessment.assessment_report_remarks_unique"
+      ],
+      "reads": [
+        "n|tbl|assessment.report_remarks",
+        "n|sch|assessment",
+        "n|col|assessment.report_remarks.tenant_id",
+        "n|col|assessment.report_remarks.learner_id",
+        "n|col|assessment.report_remarks.academic_period_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "result_publications",
+        "assessment_result_publications_unique"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_result_publications_unique",
+        "n|idx|assessment.assessment_result_publications_unique",
+        "e|idx|assessment.assessment_result_publications_unique",
+        "n|rel|assessment.assessment_result_publications_unique"
+      ],
+      "reads": [
+        "n|tbl|assessment.result_publications",
+        "n|sch|assessment",
+        "n|col|assessment.result_publications.tenant_id",
+        "n|col|assessment.result_publications.class_group_id",
+        "n|col|assessment.result_publications.academic_period_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "result_publications",
+        "assessment_result_publications_scheme_idx"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_result_publications_scheme_idx",
+        "n|idx|assessment.assessment_result_publications_scheme_idx",
+        "e|idx|assessment.assessment_result_publications_scheme_idx",
+        "n|rel|assessment.assessment_result_publications_scheme_idx"
+      ],
+      "reads": [
+        "n|tbl|assessment.result_publications",
+        "n|sch|assessment",
+        "n|col|assessment.result_publications.tenant_id",
+        "n|col|assessment.result_publications.scheme_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "subject_results",
+        "assessment_subject_results_unique"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_subject_results_unique",
+        "n|idx|assessment.assessment_subject_results_unique",
+        "e|idx|assessment.assessment_subject_results_unique",
+        "n|rel|assessment.assessment_subject_results_unique"
+      ],
+      "reads": [
+        "n|tbl|assessment.subject_results",
+        "n|sch|assessment",
+        "n|col|assessment.subject_results.tenant_id",
+        "n|col|assessment.subject_results.publication_id",
+        "n|col|assessment.subject_results.learner_id",
+        "n|col|assessment.subject_results.course_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "assessment",
+        "subject_results",
+        "assessment_subject_results_learner_idx"
+      ],
+      "writes": [
+        "s|idx|assessment.assessment_subject_results_learner_idx",
+        "n|idx|assessment.assessment_subject_results_learner_idx",
+        "e|idx|assessment.assessment_subject_results_learner_idx",
+        "n|rel|assessment.assessment_subject_results_learner_idx"
+      ],
+      "reads": [
+        "n|tbl|assessment.subject_results",
+        "n|sch|assessment",
+        "n|col|assessment.subject_results.tenant_id",
+        "n|col|assessment.subject_results.learner_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "components"
+      ],
+      "writes": [
+        "s|fk|assessment.components.components_level_id_education_levels_id_fkey",
+        "n|fk|assessment.components.components_level_id_education_levels_id_fkey",
+        "e|fk|assessment.components.components_level_id_education_levels_id_fkey",
+        "n|con|assessment.components.components_level_id_education_levels_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.components",
+        "n|sch|assessment",
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|col|assessment.components.level_id",
+        "n|col|academic.education_levels.id",
+        "e|uniqueness|academic.education_levels.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "mark_corrections"
+      ],
+      "writes": [
+        "s|fk|assessment.mark_corrections.mark_corrections_mark_id_marks_id_fkey",
+        "n|fk|assessment.mark_corrections.mark_corrections_mark_id_marks_id_fkey",
+        "e|fk|assessment.mark_corrections.mark_corrections_mark_id_marks_id_fkey",
+        "n|con|assessment.mark_corrections.mark_corrections_mark_id_marks_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.mark_corrections",
+        "n|sch|assessment",
+        "n|tbl|assessment.marks",
+        "n|sch|assessment",
+        "n|col|assessment.mark_corrections.mark_id",
+        "n|col|assessment.marks.id",
+        "e|uniqueness|assessment.marks.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "marks"
+      ],
+      "writes": [
+        "s|fk|assessment.marks.marks_assessment_id_assessments_id_fkey",
+        "n|fk|assessment.marks.marks_assessment_id_assessments_id_fkey",
+        "e|fk|assessment.marks.marks_assessment_id_assessments_id_fkey",
+        "n|con|assessment.marks.marks_assessment_id_assessments_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.marks",
+        "n|sch|assessment",
+        "n|tbl|assessment.assessments",
+        "n|sch|assessment",
+        "n|col|assessment.marks.assessment_id",
+        "n|col|assessment.assessments.id",
+        "e|uniqueness|assessment.assessments.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "marks"
+      ],
+      "writes": [
+        "s|fk|assessment.marks.marks_learner_id_learners_id_fkey",
+        "n|fk|assessment.marks.marks_learner_id_learners_id_fkey",
+        "e|fk|assessment.marks.marks_learner_id_learners_id_fkey",
+        "n|con|assessment.marks.marks_learner_id_learners_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.marks",
+        "n|sch|assessment",
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|assessment.marks.learner_id",
+        "n|col|student.learners.id",
+        "e|uniqueness|student.learners.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "assessments"
+      ],
+      "writes": [
+        "s|fk|assessment.assessments.assessments_class_group_id_class_groups_id_fkey",
+        "n|fk|assessment.assessments.assessments_class_group_id_class_groups_id_fkey",
+        "e|fk|assessment.assessments.assessments_class_group_id_class_groups_id_fkey",
+        "n|con|assessment.assessments.assessments_class_group_id_class_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.assessments",
+        "n|sch|assessment",
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|col|assessment.assessments.class_group_id",
+        "n|col|academic.class_groups.id",
+        "e|uniqueness|academic.class_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "assessments"
+      ],
+      "writes": [
+        "s|fk|assessment.assessments.assessments_course_id_courses_id_fkey",
+        "n|fk|assessment.assessments.assessments_course_id_courses_id_fkey",
+        "e|fk|assessment.assessments.assessments_course_id_courses_id_fkey",
+        "n|con|assessment.assessments.assessments_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.assessments",
+        "n|sch|assessment",
+        "n|tbl|academic.courses",
+        "n|sch|academic",
+        "n|col|assessment.assessments.course_id",
+        "n|col|academic.courses.id",
+        "e|uniqueness|academic.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "assessments"
+      ],
+      "writes": [
+        "s|fk|assessment.assessments.assessments_academic_period_id_academic_periods_id_fkey",
+        "n|fk|assessment.assessments.assessments_academic_period_id_academic_periods_id_fkey",
+        "e|fk|assessment.assessments.assessments_academic_period_id_academic_periods_id_fkey",
+        "n|con|assessment.assessments.assessments_academic_period_id_academic_periods_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.assessments",
+        "n|sch|assessment",
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|col|assessment.assessments.academic_period_id",
+        "n|col|academic.academic_periods.id",
+        "e|uniqueness|academic.academic_periods.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "assessments"
+      ],
+      "writes": [
+        "s|fk|assessment.assessments.assessments_component_id_components_id_fkey",
+        "n|fk|assessment.assessments.assessments_component_id_components_id_fkey",
+        "e|fk|assessment.assessments.assessments_component_id_components_id_fkey",
+        "n|con|assessment.assessments.assessments_component_id_components_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.assessments",
+        "n|sch|assessment",
+        "n|tbl|assessment.components",
+        "n|sch|assessment",
+        "n|col|assessment.assessments.component_id",
+        "n|col|assessment.components.id",
+        "e|uniqueness|assessment.components.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "settings"
+      ],
+      "writes": [
+        "s|fk|assessment.settings.settings_default_scheme_id_grading_schemes_id_fkey",
+        "n|fk|assessment.settings.settings_default_scheme_id_grading_schemes_id_fkey",
+        "e|fk|assessment.settings.settings_default_scheme_id_grading_schemes_id_fkey",
+        "n|con|assessment.settings.settings_default_scheme_id_grading_schemes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.settings",
+        "n|sch|assessment",
+        "n|tbl|assessment.grading_schemes",
+        "n|sch|assessment",
+        "n|col|assessment.settings.default_scheme_id",
+        "n|col|assessment.grading_schemes.id",
+        "e|uniqueness|assessment.grading_schemes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "grade_bands"
+      ],
+      "writes": [
+        "s|fk|assessment.grade_bands.grade_bands_scheme_id_grading_schemes_id_fkey",
+        "n|fk|assessment.grade_bands.grade_bands_scheme_id_grading_schemes_id_fkey",
+        "e|fk|assessment.grade_bands.grade_bands_scheme_id_grading_schemes_id_fkey",
+        "n|con|assessment.grade_bands.grade_bands_scheme_id_grading_schemes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.grade_bands",
+        "n|sch|assessment",
+        "n|tbl|assessment.grading_schemes",
+        "n|sch|assessment",
+        "n|col|assessment.grade_bands.scheme_id",
+        "n|col|assessment.grading_schemes.id",
+        "e|uniqueness|assessment.grading_schemes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "level_schemes"
+      ],
+      "writes": [
+        "s|fk|assessment.level_schemes.level_schemes_level_id_education_levels_id_fkey",
+        "n|fk|assessment.level_schemes.level_schemes_level_id_education_levels_id_fkey",
+        "e|fk|assessment.level_schemes.level_schemes_level_id_education_levels_id_fkey",
+        "n|con|assessment.level_schemes.level_schemes_level_id_education_levels_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.level_schemes",
+        "n|sch|assessment",
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "n|col|assessment.level_schemes.level_id",
+        "n|col|academic.education_levels.id",
+        "e|uniqueness|academic.education_levels.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "level_schemes"
+      ],
+      "writes": [
+        "s|fk|assessment.level_schemes.level_schemes_scheme_id_grading_schemes_id_fkey",
+        "n|fk|assessment.level_schemes.level_schemes_scheme_id_grading_schemes_id_fkey",
+        "e|fk|assessment.level_schemes.level_schemes_scheme_id_grading_schemes_id_fkey",
+        "n|con|assessment.level_schemes.level_schemes_scheme_id_grading_schemes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.level_schemes",
+        "n|sch|assessment",
+        "n|tbl|assessment.grading_schemes",
+        "n|sch|assessment",
+        "n|col|assessment.level_schemes.scheme_id",
+        "n|col|assessment.grading_schemes.id",
+        "e|uniqueness|assessment.grading_schemes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "report_remarks"
+      ],
+      "writes": [
+        "s|fk|assessment.report_remarks.report_remarks_learner_id_learners_id_fkey",
+        "n|fk|assessment.report_remarks.report_remarks_learner_id_learners_id_fkey",
+        "e|fk|assessment.report_remarks.report_remarks_learner_id_learners_id_fkey",
+        "n|con|assessment.report_remarks.report_remarks_learner_id_learners_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.report_remarks",
+        "n|sch|assessment",
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|assessment.report_remarks.learner_id",
+        "n|col|student.learners.id",
+        "e|uniqueness|student.learners.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "report_remarks"
+      ],
+      "writes": [
+        "s|fk|assessment.report_remarks.report_remarks_academic_period_id_academic_periods_id_fkey",
+        "n|fk|assessment.report_remarks.report_remarks_academic_period_id_academic_periods_id_fkey",
+        "e|fk|assessment.report_remarks.report_remarks_academic_period_id_academic_periods_id_fkey",
+        "n|con|assessment.report_remarks.report_remarks_academic_period_id_academic_periods_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.report_remarks",
+        "n|sch|assessment",
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|col|assessment.report_remarks.academic_period_id",
+        "n|col|academic.academic_periods.id",
+        "e|uniqueness|academic.academic_periods.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "result_publications"
+      ],
+      "writes": [
+        "s|fk|assessment.result_publications.result_publications_class_group_id_class_groups_id_fkey",
+        "n|fk|assessment.result_publications.result_publications_class_group_id_class_groups_id_fkey",
+        "e|fk|assessment.result_publications.result_publications_class_group_id_class_groups_id_fkey",
+        "n|con|assessment.result_publications.result_publications_class_group_id_class_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.result_publications",
+        "n|sch|assessment",
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "n|col|assessment.result_publications.class_group_id",
+        "n|col|academic.class_groups.id",
+        "e|uniqueness|academic.class_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "result_publications"
+      ],
+      "writes": [
+        "s|fk|assessment.result_publications.result_publications_academic_period_id_academic_periods_id_fkey",
+        "n|fk|assessment.result_publications.result_publications_academic_period_id_academic_periods_id_fkey",
+        "e|fk|assessment.result_publications.result_publications_academic_period_id_academic_periods_id_fkey",
+        "n|con|assessment.result_publications.result_publications_academic_period_id_academic_periods_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.result_publications",
+        "n|sch|assessment",
+        "n|tbl|academic.academic_periods",
+        "n|sch|academic",
+        "n|col|assessment.result_publications.academic_period_id",
+        "n|col|academic.academic_periods.id",
+        "e|uniqueness|academic.academic_periods.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "result_publications"
+      ],
+      "writes": [
+        "s|fk|assessment.result_publications.result_publications_scheme_id_grading_schemes_id_fkey",
+        "n|fk|assessment.result_publications.result_publications_scheme_id_grading_schemes_id_fkey",
+        "e|fk|assessment.result_publications.result_publications_scheme_id_grading_schemes_id_fkey",
+        "n|con|assessment.result_publications.result_publications_scheme_id_grading_schemes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.result_publications",
+        "n|sch|assessment",
+        "n|tbl|assessment.grading_schemes",
+        "n|sch|assessment",
+        "n|col|assessment.result_publications.scheme_id",
+        "n|col|assessment.grading_schemes.id",
+        "e|uniqueness|assessment.grading_schemes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "subject_results"
+      ],
+      "writes": [
+        "s|fk|assessment.subject_results.subject_results_publication_id_result_publications_id_fkey",
+        "n|fk|assessment.subject_results.subject_results_publication_id_result_publications_id_fkey",
+        "e|fk|assessment.subject_results.subject_results_publication_id_result_publications_id_fkey",
+        "n|con|assessment.subject_results.subject_results_publication_id_result_publications_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.subject_results",
+        "n|sch|assessment",
+        "n|tbl|assessment.result_publications",
+        "n|sch|assessment",
+        "n|col|assessment.subject_results.publication_id",
+        "n|col|assessment.result_publications.id",
+        "e|uniqueness|assessment.result_publications.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "subject_results"
+      ],
+      "writes": [
+        "s|fk|assessment.subject_results.subject_results_learner_id_learners_id_fkey",
+        "n|fk|assessment.subject_results.subject_results_learner_id_learners_id_fkey",
+        "e|fk|assessment.subject_results.subject_results_learner_id_learners_id_fkey",
+        "n|con|assessment.subject_results.subject_results_learner_id_learners_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.subject_results",
+        "n|sch|assessment",
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "n|col|assessment.subject_results.learner_id",
+        "n|col|student.learners.id",
+        "e|uniqueness|student.learners.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "subject_results"
+      ],
+      "writes": [
+        "s|fk|assessment.subject_results.subject_results_course_id_courses_id_fkey",
+        "n|fk|assessment.subject_results.subject_results_course_id_courses_id_fkey",
+        "e|fk|assessment.subject_results.subject_results_course_id_courses_id_fkey",
+        "n|con|assessment.subject_results.subject_results_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|assessment.subject_results",
+        "n|sch|assessment",
+        "n|tbl|academic.courses",
+        "n|sch|academic",
+        "n|col|assessment.subject_results.course_id",
+        "n|col|academic.courses.id",
+        "e|uniqueness|academic.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "components"
+      ],
+      "writes": [
+        "s|pol|assessment.components.tenant_isolation",
+        "n|pol|assessment.components.tenant_isolation",
+        "e|pol|assessment.components.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.components",
+        "n|sch|assessment",
+        "e|rls|assessment.components"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "mark_corrections"
+      ],
+      "writes": [
+        "s|pol|assessment.mark_corrections.tenant_isolation",
+        "n|pol|assessment.mark_corrections.tenant_isolation",
+        "e|pol|assessment.mark_corrections.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.mark_corrections",
+        "n|sch|assessment",
+        "e|rls|assessment.mark_corrections"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "marks"
+      ],
+      "writes": [
+        "s|pol|assessment.marks.tenant_isolation",
+        "n|pol|assessment.marks.tenant_isolation",
+        "e|pol|assessment.marks.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.marks",
+        "n|sch|assessment",
+        "e|rls|assessment.marks"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "assessments"
+      ],
+      "writes": [
+        "s|pol|assessment.assessments.tenant_isolation",
+        "n|pol|assessment.assessments.tenant_isolation",
+        "e|pol|assessment.assessments.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.assessments",
+        "n|sch|assessment",
+        "e|rls|assessment.assessments"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "settings"
+      ],
+      "writes": [
+        "s|pol|assessment.settings.tenant_isolation",
+        "n|pol|assessment.settings.tenant_isolation",
+        "e|pol|assessment.settings.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.settings",
+        "n|sch|assessment",
+        "e|rls|assessment.settings"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "grade_bands"
+      ],
+      "writes": [
+        "s|pol|assessment.grade_bands.tenant_isolation",
+        "n|pol|assessment.grade_bands.tenant_isolation",
+        "e|pol|assessment.grade_bands.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.grade_bands",
+        "n|sch|assessment",
+        "e|rls|assessment.grade_bands"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "grading_schemes"
+      ],
+      "writes": [
+        "s|pol|assessment.grading_schemes.tenant_isolation",
+        "n|pol|assessment.grading_schemes.tenant_isolation",
+        "e|pol|assessment.grading_schemes.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.grading_schemes",
+        "n|sch|assessment",
+        "e|rls|assessment.grading_schemes"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "level_schemes"
+      ],
+      "writes": [
+        "s|pol|assessment.level_schemes.tenant_isolation",
+        "n|pol|assessment.level_schemes.tenant_isolation",
+        "e|pol|assessment.level_schemes.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.level_schemes",
+        "n|sch|assessment",
+        "e|rls|assessment.level_schemes"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "report_remarks"
+      ],
+      "writes": [
+        "s|pol|assessment.report_remarks.tenant_isolation",
+        "n|pol|assessment.report_remarks.tenant_isolation",
+        "e|pol|assessment.report_remarks.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.report_remarks",
+        "n|sch|assessment",
+        "e|rls|assessment.report_remarks"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "result_publications"
+      ],
+      "writes": [
+        "s|pol|assessment.result_publications.tenant_isolation",
+        "n|pol|assessment.result_publications.tenant_isolation",
+        "e|pol|assessment.result_publications.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.result_publications",
+        "n|sch|assessment",
+        "e|rls|assessment.result_publications"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "subject_results"
+      ],
+      "writes": [
+        "s|pol|assessment.subject_results.tenant_isolation",
+        "n|pol|assessment.subject_results.tenant_isolation",
+        "e|pol|assessment.subject_results.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|assessment.subject_results",
+        "n|sch|assessment",
+        "e|rls|assessment.subject_results"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "assessment",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "components",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "mark_corrections",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "marks",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "assessments",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "settings",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "grade_bands",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "grading_schemes",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "level_schemes",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "report_remarks",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "result_publications",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "subject_results",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "assessment_status",
+        "values": [
+          "draft",
+          "published"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "component_kind",
+        "values": [
+          "class_work",
+          "homework",
+          "project",
+          "test",
+          "mid_term",
+          "exam",
+          "practical",
+          "other"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "grading_preset",
+        "values": [
+          "ghana_wassce",
+          "ghana_bece",
+          "ghana_standards",
+          "letter",
+          "gpa_4",
+          "custom"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "grading_scheme_status",
+        "values": [
+          "active",
+          "retired"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "mark_flag",
+        "values": [
+          "absent",
+          "exempt",
+          "incomplete"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "name": "result_status",
+        "values": [
+          "draft",
+          "published"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "level_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "kind",
+        "type": "component_kind",
+        "typeSchema": "assessment",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "weight",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "sequence",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "mark_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "from_score",
+        "type": "numeric(6,2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "from_flag",
+        "type": "mark_flag",
+        "typeSchema": "assessment",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "to_score",
+        "type": "numeric(6,2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "to_flag",
+        "type": "mark_flag",
+        "typeSchema": "assessment",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "corrected_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "corrected_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "assessment_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "learner_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "score",
+        "type": "numeric(6,2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "flag",
+        "type": "mark_flag",
+        "typeSchema": "assessment",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "comment",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "recorded_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "class_group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "academic_period_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "component_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "max_score",
+        "type": "numeric(6,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "held_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "status",
+        "type": "assessment_status",
+        "typeSchema": "assessment",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'draft'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "created_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "published_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "default_scheme_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "show_positions",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "scheme_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "sequence",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "min_score",
+        "type": "numeric(5,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "max_score",
+        "type": "numeric(5,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "grade",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "grade_point",
+        "type": "numeric(4,2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "remark",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "is_pass",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "preset",
+        "type": "grading_preset",
+        "typeSchema": "assessment",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'custom'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "status",
+        "type": "grading_scheme_status",
+        "typeSchema": "assessment",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "previous_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "created_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "level_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "scheme_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "learner_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "academic_period_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "conduct",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "interest",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "class_teacher_remark",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "head_teacher_remark",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "updated_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "class_group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "academic_period_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "status",
+        "type": "result_status",
+        "typeSchema": "assessment",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'draft'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "scheme_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "show_positions",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "published_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "publication_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "learner_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "components",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "total",
+        "type": "numeric(5,2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "complete",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "grade",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "grade_point",
+        "type": "numeric(4,2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "remark",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "is_pass",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "position",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "assessment_components_scope_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "level_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "assessment_mark_corrections_mark_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "mark_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "assessment_marks_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "assessment_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "assessment_marks_learner_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "assessment_assessments_class_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "class_group_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_period_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "assessment_assessments_course_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "course_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_period_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "assessment_settings_institution_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "assessment_grade_bands_sequence_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "scheme_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sequence",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "assessment_grading_schemes_institution_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "assessment_level_schemes_level_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "level_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "assessment_report_remarks_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_period_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "assessment_result_publications_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "class_group_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "academic_period_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "assessment_result_publications_scheme_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "scheme_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "assessment_subject_results_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "publication_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "course_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "assessment_subject_results_learner_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "learner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "components_level_id_education_levels_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "level_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "education_levels",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "mark_corrections_mark_id_marks_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "mark_id"
+        ],
+        "schemaTo": "assessment",
+        "tableTo": "marks",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "marks_assessment_id_assessments_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "assessment_id"
+        ],
+        "schemaTo": "assessment",
+        "tableTo": "assessments",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "marks_learner_id_learners_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "learner_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "learners",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "assessments_class_group_id_class_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "class_group_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "class_groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "assessments_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "assessments_academic_period_id_academic_periods_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_period_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_periods",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "assessments_component_id_components_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "component_id"
+        ],
+        "schemaTo": "assessment",
+        "tableTo": "components",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "settings_default_scheme_id_grading_schemes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "default_scheme_id"
+        ],
+        "schemaTo": "assessment",
+        "tableTo": "grading_schemes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "grade_bands_scheme_id_grading_schemes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "scheme_id"
+        ],
+        "schemaTo": "assessment",
+        "tableTo": "grading_schemes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "level_schemes_level_id_education_levels_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "level_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "education_levels",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "level_schemes_scheme_id_grading_schemes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "scheme_id"
+        ],
+        "schemaTo": "assessment",
+        "tableTo": "grading_schemes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "report_remarks_learner_id_learners_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "learner_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "learners",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "report_remarks_academic_period_id_academic_periods_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_period_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_periods",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "result_publications_class_group_id_class_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "class_group_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "class_groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "result_publications_academic_period_id_academic_periods_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "academic_period_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "academic_periods",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "result_publications_scheme_id_grading_schemes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "scheme_id"
+        ],
+        "schemaTo": "assessment",
+        "tableTo": "grading_schemes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "subject_results_publication_id_result_publications_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "publication_id"
+        ],
+        "schemaTo": "assessment",
+        "tableTo": "result_publications",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "subject_results_learner_id_learners_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "learner_id"
+        ],
+        "schemaTo": "student",
+        "tableTo": "learners",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "subject_results_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "academic",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "components_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "mark_corrections_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "marks_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "assessments_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "settings_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "grade_bands_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "grading_schemes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "level_schemes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "report_remarks_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "result_publications_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "subject_results_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "assessment_components_weight_check",
+        "value": "\"weight\" between 1 and 100",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "assessment_marks_score_or_flag_check",
+        "value": "(\"score\" is null) <> (\"flag\" is null) and (\"score\" is null or \"score\" >= 0)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "assessment_assessments_max_check",
+        "value": "\"max_score\" > 0 and \"max_score\" <= 1000",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "assessment_grade_bands_range_check",
+        "value": "\"min_score\" >= 0 and \"max_score\" <= 100 and \"max_score\" >= \"min_score\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "assessment_grading_schemes_version_check",
+        "value": "\"version\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"components\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"components\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "mark_corrections",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"mark_corrections\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"mark_corrections\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"marks\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"marks\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"assessments\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"assessments\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"settings\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"settings\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grade_bands",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"grade_bands\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"grade_bands\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"grading_schemes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"grading_schemes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"level_schemes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"level_schemes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"report_remarks\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"report_remarks\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"result_publications\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"result_publications\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"assessment\".\"subject_results\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"assessment\".\"subject_results\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

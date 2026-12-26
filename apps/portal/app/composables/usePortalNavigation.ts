@@ -1,15 +1,4 @@
-import type { DropdownMenuItem, NavigationMenuItem } from "@nuxt/ui";
-
-export interface FooterColumn {
-  key: string;
-  title: string;
-  links: Array<{
-    label: string;
-    to: string;
-  }>;
-}
-
-const ADMIN_ROLES = new Set<string>(["tenant_admin", "institution_admin"]);
+import type { DropdownMenuItem, FooterColumn, NavigationMenuItem } from "@nuxt/ui";
 
 export function usePortalNavigation() {
   const { t } = useI18n();
@@ -19,7 +8,11 @@ export function usePortalNavigation() {
 
   const signingOut = ref<boolean>(false);
 
-  const isAdmin = computed<boolean>(() => ADMIN_ROLES.has(user.value?.role ?? ""));
+  const { can } = usePermissions();
+  const { learners: familyLearners } = useFamilyLearners();
+  const isFamily = computed<boolean>(() => user.value?.role === "guardian" || user.value?.role === "learner");
+  /** People who run the institution's settings. */
+  const isAdmin = computed<boolean>(() => can("settings.manage"));
 
   function isActive(path: string): boolean {
     const target = localePath(path);
@@ -51,37 +44,470 @@ export function usePortalNavigation() {
     })),
   );
 
+  /** Settings tabs: personal first, then school setup in dependency order. */
+  const settingsLinks = computed<NavigationMenuItem[]>(() =>
+    [
+      {
+        key: "profile",
+        icon: "i-lucide-user-round",
+        path: "/settings",
+        exact: true,
+        show: true,
+      },
+      {
+        key: "security",
+        icon: "i-lucide-shield",
+        path: "/settings/security",
+        show: true,
+      },
+      {
+        key: "preferences",
+        icon: "i-lucide-sliders-horizontal",
+        path: "/settings/preferences",
+        show: true,
+      },
+      {
+        key: "institution",
+        icon: "i-lucide-building-2",
+        path: "/settings/institution",
+        show: isAdmin.value,
+      },
+      {
+        key: "schools",
+        icon: "i-lucide-school",
+        path: "/settings/schools",
+        show: can("settings.manage"),
+      },
+      {
+        key: "email",
+        icon: "i-lucide-mail",
+        path: "/settings/email",
+        show: isAdmin.value,
+      },
+      {
+        key: "attendance",
+        icon: "i-lucide-clipboard-check",
+        path: "/settings/attendance",
+        show: can("attendance.manage"),
+      },
+      {
+        key: "assessment",
+        icon: "i-lucide-notebook-pen",
+        path: "/settings/assessment",
+        show: can("assessment.manage"),
+      },
+      {
+        key: "invoices",
+        icon: "i-lucide-receipt-text",
+        path: "/settings/invoices",
+        show: can("finance.manage"),
+      },
+    ]
+      .filter(link => link.show)
+      .map(link => ({
+        label: t(`settings.tabs.${link.key}`),
+        icon: link.icon,
+        to: localePath(link.path),
+        exact: link.exact,
+      })),
+  );
+
+  /** Academics tabs: the calendar first, then the structure that hangs off it. */
+  const academicsLinks = computed<NavigationMenuItem[]>(() =>
+    [
+      {
+        key: "calendar",
+        icon: "i-lucide-calendar-range",
+        path: "/academics",
+        exact: true,
+      },
+      { key: "levels", icon: "i-lucide-layers", path: "/academics/levels" },
+      { key: "programmes", icon: "i-lucide-route", path: "/academics/programmes" },
+      { key: "subjects", icon: "i-lucide-book-open", path: "/academics/subjects" },
+      { key: "classes", icon: "i-lucide-users-round", path: "/academics/classes" },
+      ...(can("learners.view")
+        ? [
+            { key: "houses", icon: "i-lucide-house", path: "/academics/houses" },
+          ]
+        : []),
+    ].map(link => ({
+      label: t(`academics.tabs.${link.key}`),
+      icon: link.icon,
+      to: localePath(link.path),
+      exact: link.exact,
+    })),
+  );
+
+  /** Anyone who takes, follows or manages registers. */
+  const canUseAttendance = computed<boolean>(() =>
+    can("attendance.take") || can("attendance.view") || can("attendance.manage"));
+
+  /** Attendance tabs: the day's registers (and the register screen), then reports. */
+  const attendanceLinks = computed<NavigationMenuItem[]>(() => [
+    {
+      label: t("attendance.tabs.registers"),
+      icon: "i-lucide-clipboard-check",
+      to: localePath("/attendance"),
+      active: route.path === localePath("/attendance") || isActive("/attendance/register"),
+    },
+    {
+      label: t("attendance.tabs.reports"),
+      icon: "i-lucide-chart-column",
+      to: localePath("/attendance/reports"),
+      active: isActive("/attendance/reports"),
+    },
+  ]);
+
+  /** Schedule tabs: what is on first, then the pages that set it up. */
+  const scheduleLinks = computed<NavigationMenuItem[]>(() =>
+    [
+      {
+        key: "week",
+        icon: "i-lucide-calendar-days",
+        path: "/schedule",
+        exact: true,
+      },
+      { key: "activities", icon: "i-lucide-calendar-heart", path: "/schedule/activities" },
+      ...(can("schedule.manage")
+        ? [
+            { key: "timetable", icon: "i-lucide-table-2", path: "/schedule/timetable" },
+            { key: "day", icon: "i-lucide-clock", path: "/schedule/day" },
+          ]
+        : []),
+    ].map(link => ({
+      label: t(`schedule.tabs.${link.key}`),
+      icon: link.icon,
+      to: localePath(link.path),
+      exact: link.exact,
+    })),
+  );
+
+  /** Anyone who enters, follows or manages marks. */
+  const canUseAssessment = computed<boolean>(() =>
+    can("assessment.enter") || can("assessment.view") || can("assessment.manage"));
+  const assessmentLinks = useAssessmentLinks();
+
+  /** Admissions tabs: the applications to work through, then the intakes they belong to. */
+  const applicationsLinks = computed<NavigationMenuItem[]>(() => [
+    {
+      label: t("applications.tabs.applications"),
+      icon: "i-lucide-inbox",
+      to: localePath("/applications"),
+      active: isActive("/applications") && !isActive("/applications/intakes"),
+    },
+    {
+      label: t("applications.tabs.intakes"),
+      icon: "i-lucide-door-open",
+      to: localePath("/applications/intakes"),
+      active: isActive("/applications/intakes"),
+    },
+  ]);
+
+  /** Fees tabs: what is owed first, then the records, then the fees they come from. */
+  const feesLinks = computed<NavigationMenuItem[]>(() =>
+    [
+      {
+        key: "overview",
+        icon: "i-lucide-chart-pie",
+        path: "/fees",
+        exact: true,
+      },
+      { key: "structures", icon: "i-lucide-list-tree", path: "/fees/structures" },
+      { key: "invoices", icon: "i-lucide-file-text", path: "/fees/invoices" },
+      { key: "payments", icon: "i-lucide-banknote", path: "/fees/payments" },
+    ].map(link => ({
+      label: t(`fees.tabs.${link.key}`),
+      icon: link.icon,
+      to: localePath(link.path),
+      exact: link.exact,
+    })),
+  );
+
+  const peopleLinks = computed<NavigationMenuItem[]>(() =>
+    [
+      {
+        key: "members",
+        icon: "i-lucide-contact-round",
+        path: "/people",
+        exact: true,
+      },
+      { key: "invitations", icon: "i-lucide-send", path: "/people/invitations" },
+      { key: "roles", icon: "i-lucide-key-round", path: "/people/roles" },
+    ].map(link => ({
+      label: t(`people.tabs.${link.key}`),
+      icon: link.icon,
+      to: localePath(link.path),
+      exact: link.exact,
+    })),
+  );
+
   const accountLinks = computed<NavigationMenuItem[]>(() =>
     [
       {
         label: t("nav.dashboard"),
         icon: "i-lucide-layout-dashboard",
-        path: "/admin/dashboard",
-        show: true,
+        path: "/dashboard",
       },
       {
-        label: t("nav.changePassword"),
-        icon: "i-lucide-key-round",
-        path: "/account/password",
-        show: true,
+        label: t("nav.settings"),
+        icon: "i-lucide-settings",
+        path: "/settings",
       },
-      {
-        label: t("nav.mailSettings"),
-        icon: "i-lucide-mail",
-        path: "/admin/settings/mail",
-        show: isAdmin.value,
-      },
-    ]
-      .filter(link => link.show)
-      .map(link => ({
-        label: link.label,
-        icon: link.icon,
-        to: localePath(link.path),
-        active: isActive(link.path),
-      })),
+    ].map(link => ({
+      label: link.label,
+      icon: link.icon,
+      to: localePath(link.path),
+      active: isActive(link.path),
+    })),
   );
 
-  const legalLinks = computed<NavigationMenuItem[]>(() => [
+  /**
+   * Dashboard sidebar in the order a school is set up and data flows through it:
+   * Overview → Setup (academic structure, then the staff who teach it) → Learners (admitted and
+   * enrolled into classes) → Teaching (the timetable, then registers and assessment, which need classes and learners)
+   * → Finance (fees billed to enrolled learners) → Administration (settings).
+   */
+  const sidebarGroups = computed<{ key: string; label: string; items: NavigationMenuItem[] }[]>(() => {
+    const setupGroup: NavigationMenuItem[] = [
+      ...(can("academics.view")
+        ? [
+            {
+              value: "academics",
+              label: t("nav.academics"),
+              icon: "i-lucide-graduation-cap",
+              to: localePath("/academics"),
+              active: isActive("/academics"),
+              defaultOpen: true,
+              children: academicsLinks.value,
+            },
+          ]
+        : []),
+      ...(can("people.view")
+        ? [
+            {
+              value: "people",
+              label: t("nav.people"),
+              icon: "i-lucide-users",
+              to: localePath("/people"),
+              active: isActive("/people"),
+              children: peopleLinks.value,
+            },
+          ]
+        : []),
+      ...(can("organisation.view")
+        ? [
+            {
+              value: "organisation",
+              label: t("nav.organisation"),
+              icon: "i-lucide-network",
+              to: localePath("/organisation"),
+              active: isActive("/organisation"),
+            },
+          ]
+        : []),
+    ];
+
+    // Families apply first; an accepted application becomes a learner.
+    const learnersGroup: NavigationMenuItem[] = [
+      ...(can("admissions.view")
+        ? [
+            {
+              value: "applications",
+              label: t("nav.admissions"),
+              icon: "i-lucide-inbox",
+              to: localePath("/applications"),
+              active: isActive("/applications"),
+              children: applicationsLinks.value,
+            },
+          ]
+        : []),
+      ...(can("learners.view")
+        ? [
+            {
+              value: "learners",
+              label: t("nav.learners"),
+              icon: "i-lucide-backpack",
+              to: localePath("/learners"),
+              active: isActive("/learners"),
+            },
+          ]
+        : []),
+    ];
+
+    const teachingGroup: NavigationMenuItem[] = [
+      ...(can("academics.view")
+        ? [
+            {
+              value: "schedule",
+              label: t("nav.schedule"),
+              icon: "i-lucide-calendar-days",
+              to: localePath("/schedule"),
+              active: isActive("/schedule"),
+              children: scheduleLinks.value,
+            },
+          ]
+        : []),
+      ...(canUseAttendance.value
+        ? [
+            {
+              value: "attendance",
+              label: t("nav.attendance"),
+              icon: "i-lucide-clipboard-check",
+              to: localePath("/attendance"),
+              active: isActive("/attendance"),
+              defaultOpen: true,
+              children: attendanceLinks.value,
+            },
+          ]
+        : []),
+      ...(canUseAssessment.value
+        ? [
+            {
+              value: "assessment",
+              label: t("nav.assessment"),
+              icon: "i-lucide-notebook-pen",
+              to: localePath("/assessment"),
+              active: isActive("/assessment"),
+              defaultOpen: true,
+              children: assessmentLinks.value,
+            },
+          ]
+        : []),
+    ];
+
+    const groups = [
+      {
+        key: "overview",
+        label: t("nav.groups.overview"),
+        items: [
+          ...(isFamily.value
+            ? []
+            : [
+                {
+                  value: "dashboard",
+                  label: t("nav.dashboard"),
+                  icon: "i-lucide-layout-dashboard",
+                  to: localePath("/dashboard"),
+                  active: isActive("/dashboard"),
+                },
+              ]),
+          // Staff whose own children attend the school see it too.
+          ...(isFamily.value || familyLearners.value.length > 0
+            ? [
+                {
+                  value: "family",
+                  label: t("nav.family"),
+                  icon: "i-lucide-users-round",
+                  to: localePath("/family"),
+                  active: isActive("/family"),
+                },
+              ]
+            : []),
+        ],
+      },
+      {
+        key: "setup",
+        label: t("nav.groups.setup"),
+        items: setupGroup,
+      },
+      {
+        key: "learners",
+        label: t("nav.groups.learners"),
+        items: learnersGroup,
+      },
+      {
+        key: "teaching",
+        label: t("nav.groups.teaching"),
+        items: teachingGroup,
+      },
+      {
+        key: "finance",
+        label: t("nav.groups.finance"),
+        items: can("finance.view")
+          ? [
+              {
+                value: "fees",
+                label: t("nav.fees"),
+                icon: "i-lucide-wallet",
+                to: localePath("/fees"),
+                active: isActive("/fees"),
+                children: feesLinks.value,
+              },
+            ]
+          : [],
+      },
+      {
+        key: "administration",
+        label: t("nav.groups.administration"),
+        items: [
+          {
+            value: "settings",
+            label: t("nav.settings"),
+            icon: "i-lucide-settings",
+            to: localePath("/settings"),
+            active: isActive("/settings"),
+            children: settingsLinks.value,
+          },
+          ...(can("audit.view")
+            ? [
+                {
+                  value: "audit",
+                  label: t("nav.audit"),
+                  icon: "i-lucide-scroll-text",
+                  to: localePath("/audit"),
+                  active: isActive("/audit"),
+                },
+              ]
+            : []),
+        ],
+      },
+      {
+        key: "platform",
+        label: t("nav.groups.platform"),
+        items: user.value?.platformAdmin
+          ? [
+              {
+                value: "platform-schools",
+                label: t("nav.schools"),
+                icon: "i-lucide-school",
+                to: localePath("/platform/schools"),
+                active: isActive("/platform/schools"),
+              },
+            ]
+          : [],
+      },
+    ];
+
+    return groups.filter(group => group.items.length > 0);
+  });
+
+  const sidebarLinks = computed<NavigationMenuItem[][]>(() =>
+    sidebarGroups.value.map(group => group.items));
+
+  const sidebarGroupOpenValues = computed<string[][]>(() =>
+    sidebarLinks.value.map(group =>
+      group
+        .filter(item => Boolean(item.children?.length) && typeof item.value === "string")
+        .map(item => String(item.value)),
+    ),
+  );
+
+  /** Sidebar footer links back to the public site. */
+  const sidebarFooterLinks = computed<NavigationMenuItem[]>(() => [
+    {
+      label: t("nav.help"),
+      icon: "i-lucide-life-buoy",
+      to: localePath("/help"),
+    },
+    {
+      label: t("nav.publicSite"),
+      icon: "i-lucide-globe",
+      to: localePath("/"),
+    },
+  ]);
+
+  /** Privacy and terms: the footer's bottom bar. */
+  const policyLinks = computed<NavigationMenuItem[]>(() => [
     {
       label: t("footer.privacy"),
       to: localePath("/privacy"),
@@ -90,17 +516,22 @@ export function usePortalNavigation() {
       label: t("footer.terms"),
       to: localePath("/terms"),
     },
+  ]);
+
+  /** Policy links plus help: the slim auth-layout footer. */
+  const legalLinks = computed<NavigationMenuItem[]>(() => [
+    ...policyLinks.value,
     {
       label: t("nav.help"),
       to: localePath("/help"),
     },
   ]);
 
+  /** Public footer directory, shaped for `UFooterColumns`. Policy links live in the bottom bar. */
   const footerColumns = computed<FooterColumn[]>(() => [
     {
-      key: "portal",
-      title: t("footer.columns.portal"),
-      links: [
+      label: t("footer.columns.explore"),
+      children: [
         {
           label: t("nav.programmes"),
           to: localePath("/programmes"),
@@ -113,24 +544,36 @@ export function usePortalNavigation() {
           label: t("nav.about"),
           to: localePath("/about"),
         },
+      ],
+    },
+    {
+      label: t("footer.columns.support"),
+      children: [
         {
           label: t("nav.help"),
           to: localePath("/help"),
         },
+        {
+          label: t("auth.login.forgot"),
+          to: localePath("/auth/forgot-password"),
+        },
+        {
+          label: t("footer.verifyEmail"),
+          to: localePath("/auth/verify-email"),
+        },
       ],
     },
     {
-      key: "account",
-      title: t("footer.columns.account"),
-      links: loggedIn.value
+      label: t("footer.columns.account"),
+      children: loggedIn.value
         ? [
             {
               label: t("nav.dashboard"),
-              to: localePath("/admin/dashboard"),
+              to: localePath("/dashboard"),
             },
             {
-              label: t("nav.changePassword"),
-              to: localePath("/account/password"),
+              label: t("nav.settings"),
+              to: localePath("/settings"),
             },
           ]
         : [
@@ -142,25 +585,7 @@ export function usePortalNavigation() {
               label: t("nav.getStarted"),
               to: localePath("/auth/signup"),
             },
-            {
-              label: t("auth.login.forgot"),
-              to: localePath("/auth/forgot-password"),
-            },
           ],
-    },
-    {
-      key: "legal",
-      title: t("footer.columns.legal"),
-      links: [
-        {
-          label: t("footer.privacy"),
-          to: localePath("/privacy"),
-        },
-        {
-          label: t("footer.terms"),
-          to: localePath("/terms"),
-        },
-      ],
     },
   ]);
 
@@ -170,7 +595,8 @@ export function usePortalNavigation() {
     try {
       await $fetch("/api/auth/logout", { method: "POST" });
       await clear();
-      await navigateTo(localePath("/auth/login"));
+      // A full page load, so nothing this person saw stays in memory for the next one.
+      await navigateTo(localePath("/auth/login"), { external: true, replace: true });
     }
     finally {
       signingOut.value = false;
@@ -187,6 +613,7 @@ export function usePortalNavigation() {
       {
         label: t("common.signOut"),
         icon: "i-lucide-log-out",
+        color: "error",
         onSelect: () => {
           void signOut();
         },
@@ -201,6 +628,19 @@ export function usePortalNavigation() {
     signingOut,
     publicLinks,
     accountLinks,
+    settingsLinks,
+    academicsLinks,
+    attendanceLinks,
+    scheduleLinks,
+    feesLinks,
+    applicationsLinks,
+    canUseAttendance,
+    peopleLinks,
+    sidebarGroups,
+    sidebarLinks,
+    sidebarGroupOpenValues,
+    sidebarFooterLinks,
+    policyLinks,
     legalLinks,
     footerColumns,
     accountItems,

@@ -1,0 +1,599 @@
+# Code navigation guide
+
+A map of the Athena monorepo: where things live, how a request flows, and where to make common
+changes. Rules that every change must follow are in [`AGENTS.md`](../../AGENTS.md); architecture and
+decisions are in the rest of [`docs/`](../README.md).
+
+## 1. Repository layout
+
+```text
+apps/
+  portal/                 Nuxt 4.7 portal + BFF with Nuxt 5 behaviour (public Worker). Browser talks only to this.
+services/                 Nitro Workers. Internal services are binding-only (workers_dev: false).
+  gateway/        :3001   Public edge API (stub: health, routing placeholder)
+  tenant/         :3002   Host → tenant resolution; institutions (schools) and campuses
+  identity/       :3003   Users, sessions, two-step sign-in, people, organogram, audit log
+  authorization/  :3004   Stub (Cedar/ReBAC later)
+  audit/          :3005   Stub (the audit log lives in identity for now)
+  notification/   :3006   Transactional email, tenant SMTP settings
+  translation/    :3007   DeepL proxy for `pnpm i18n:sync`
+  academic/       :3008   School structure, learners, attendance, marks, fees, schedule
+packages/
+  contracts/              Zod schemas + inferred types shared by every app and service
+  database/               Drizzle schema, relations, migrations, client, seed, doctor
+  platform/               Runtime-neutral helpers: passwords, secret crypto, internal auth, errors
+  domain-kit/             Result type, DomainError, uuidv7()
+docs/                     Product, architecture, data, security, API, SDLC, DevOps, ADRs
+.github/workflows/ci.yml  Lint, typecheck, test, build, Worker dry-runs, Postgres + RLS job
+.github/workflows/deploy.yml  Deploy staging/production by hand or after CI (hosting guide, section 8)
+```
+
+Each service has the same shape:
+
+```text
+services/<name>/
+  nitro.config.ts         Nitro v3, preset cloudflare_module, runtimeConfig (NITRO_* env), dev-only OpenAPI
+  wrangler.jsonc          Worker name, bindings, workers_dev: false (internal services)
+  scripts/validate-env.mjs  pre-start env check for `pnpm dev`
+  src/
+    middleware/00.security.ts   security headers on every response, errors included
+    middleware/internalAuth.ts  401 for /internal/** without x-athena-internal-token
+    plugins/00.validateEnv.ts   fails start when required runtime config is missing
+    routes/                     file-based routes; internal API under routes/internal/v1/**
+    queries/<schema>/<entity>.ts  every database query (relational API first)
+    utils/                      service helpers (db, mail, tokens, …)
+    dev/bindings.ts             local file storage for `pnpm dev` (academic, tenant), from `@athena/platform/dev`; never deployed
+  test/                         vitest tests (never beside source)
+```
+
+## 2. Request flow
+
+```text
+Browser ──HTTPS──▶ portal (Nuxt, apps/portal)
+                   server/middleware/00.tenant.ts   Host → tenant (cached 60 s)
+                   server/middleware/01.session.ts  cookie ↔ identity session re-check (cached 30 s)
+                   server/api/**                    validate input, rate-limit, callService()
+                        │  service binding (prod) / URL (dev)
+                        │  + x-athena-internal-token
+                        ▼
+                   services/<svc>/src/middleware/internalAuth.ts
+                   services/<svc>/src/routes/internal/v1/**   validate input (contracts)
+                        │  withTenant(db, tenantId, tx => …)   sets app.tenant_id for RLS
+                        ▼
+                   services/<svc>/src/queries/**  ──▶ Postgres (Hyperdrive in prod)
+```
+
+Key files on this path:
+
+| Concern | File |
+|---|---|
+| Calling a service (token, client IP, error sanitising) | `apps/portal/server/utils/services.ts` |
+| Tenant resolution + cache | `apps/portal/server/utils/tenant.ts` → `services/tenant/src/routes/internal/v1/tenants/resolve.get.ts` |
+| Session re-validation | `apps/portal/server/utils/session.ts`, `server/middleware/01.session.ts` → `services/identity/src/routes/internal/v1/auth/session/[id].get.ts` |
+| Admin guard | `apps/portal/server/utils/admin.ts` (`requireTenantAdmin`); pages also use `app/middleware/admin.ts` |
+| Account (profile, signed-in devices) | `apps/portal/server/api/account/**` → `services/identity/src/routes/internal/v1/account/**` (user resolved from the live session by `utils/accountSession.ts`) |
+| Institution settings | `apps/portal/server/api/admin/institution.{get,put}.ts` → `services/tenant/src/routes/internal/v1/tenants/[id]/settings.{get,put}.ts` |
+| Settings UI | `apps/portal/app/pages/settings.vue` (route tabs) + `pages/settings/{index,security,preferences,institution,email}.vue`; components in `app/components/settings/` |
+| Rate limiting | `apps/portal/server/utils/rateLimit.ts` (`AUTH_RATE_LIMITER` binding) |
+| Links in emails | `apps/portal/server/utils/request.ts` (`getTenantAppUrl`) → `services/identity/src/utils/tenantAccess.ts` (`requireTenantOrigin`) |
+| Internal auth check | `packages/platform/src/internal.ts` |
+| DB client per request | `packages/database/src/client.ts` (`resolveDatabase`, `withTenant`, `setUserContext`) |
+
+## 3. Authentication flows (identity service)
+
+All in `services/identity/src/routes/internal/v1/auth/`; the portal routes with the same names are in
+`apps/portal/server/api/auth/`.
+
+| Flow | Identity route | What happens |
+|---|---|---|
+| Sign in | `login.post.ts` | Open tenant → user by email (dummy hash if unknown) → verified + active → active membership → session row (8 h) → rehash if old parameters |
+| Sign up | `signup.post.ts` | Uniform response. New email: invited user + membership + verify link. Verified account: `account_exists` mail. Unverified account: `complete_signup` mail with set-password link (password in the request is discarded) |
+| Verify email | `verify-email.post.ts` | Atomic token consume → verify email, activate user and membership |
+| Forgot password | `forgot-password.post.ts` | Always `ok`; 3 links / 15 min per user |
+| Reset password | `reset-password.post.ts` | Atomic consume → `setUserContext` → new hash, verify + activate, revoke every session in every tenant |
+| Change password | `change-password.post.ts` | Live session → verify current → new hash, revoke other sessions everywhere |
+| Session check | `session/[id].get.ts` | Unexpired, unrevoked, active user, active membership → live role |
+| Logout | `logout.post.ts` | Revoke the session row; portal clears the cookie |
+
+Supporting code: `queries/identity/{users,memberships,sessions,tokens}.ts`,
+`utils/authTokens.ts` (issue + throttle), `utils/notify.ts` (mail via notification service),
+`utils/tenantAccess.ts`, `utils/requestContext.ts`.
+
+Passwords: `packages/platform/src/password.ts` (PBKDF2-SHA256; 10,000 rounds for
+the Workers Free plan, to be switched to 100,000 for production).
+
+## 4. Data layer
+
+| What | Where |
+|---|---|
+| Table definitions (one file per entity) | `packages/database/src/schema/<schema>/<entity>.ts` |
+| Row-level security policy helper | `packages/database/src/schema/shared/tenantIsolation.ts` |
+| Relations (defined once) | `packages/database/src/relations.ts` |
+| Migrations (generated, plus FORCE RLS) | `packages/database/migrations/*/migration.sql` |
+| Client, transactions, tenant/user context | `packages/database/src/client.ts` |
+| Demo seed / health check | `packages/database/src/seed.ts`, `src/doctor.ts` |
+
+Schemas: `tenant` (tenants, domains — global), `identity` (users — global; memberships, sessions,
+auth_tokens — RLS), `notification` (mail_settings — RLS), `academic` and `student` (learners,
+guardians, enrolments, houses — RLS; see 6b).
+
+Query style (Drizzle v1 relational API, see AGENTS.md):
+
+```ts
+export async function findActiveSession(db: DbClient, sessionId: string, tenantId: string) {
+  return db.query.sessions.findFirst({
+    where: { id: sessionId, tenantId, revokedAt: { isNull: true }, expiresAt: { gt: new Date() } },
+    with: { user: { with: { memberships: { where: { tenantId }, limit: 1 } } } },
+  });
+}
+```
+
+Tenant-scoped work in a route:
+
+```ts
+const result = await withTenant(db, input.tenant_id, async (tx) => {
+  const token = await consumeAuthToken(tx, { tokenHash, purpose: "password_reset", tenantId });
+  if (!token) return null;
+  await setUserContext(tx, token.userId); // only after the user is proven
+  // …
+});
+```
+
+## 5. Contracts
+
+`packages/contracts/src/schemas/<domain>/<entity>.ts`, re-exported from `schemas/index.ts`:
+
+| Domain | File | Notable exports |
+|---|---|---|
+| common | `common.ts` | `emailSchema` (trim + lower-case), `passwordSchema`, `uuidV7Schema`, `apiEnvelopeSchema` |
+| identity | `identity/auth.ts` | public request schemas + `…WithTenantRequestSchema` internal variants |
+| identity | `identity/session.ts` | login response, `sessionCheckSchema` |
+| identity | `identity/membership.ts` | `membershipRoleSchema`, `isAdminRole` |
+| notification | `notification/mail.ts` | templates, SMTP host/port rules, settings view |
+| tenant | `tenant/tenants.ts` | `tenantSummarySchema`, `tenantStatusSchema`, `isTenantOpen` |
+| translation | `translation/translation.ts` | translate request/response |
+
+Routes validate with `readValidatedBody`, `getValidatedQuery` and `getValidatedRouterParams`.
+
+## 6. Portal (apps/portal)
+
+```text
+app/
+  pages/            thin pages; definePageMeta sets title, width, middleware
+  components/<domain>/<name>.vue   used as <DomainName> (e.g. <AuthLoginForm>)
+  composables/      useTenant, useTenantBaseUrl, useI18nSeo, usePortalNavigation, …
+  layouts/          default, auth, dashboard
+  middleware/auth.ts               client redirect to the localised login page
+  middleware/permission.ts         sends people without `meta.permission` back to /dashboard
+  utils/errorMessage.ts            API error code → apiErrors.<CODE> translation
+  pages/academics/  calendar (index), levels, programmes, subjects, classes (tabs in academics.vue)
+  pages/people/     members (index), invitations (tabs in people.vue)
+  pages/learners/   list (index), profile ([id]); houses live under academics
+  pages/settings/   profile, security, preferences, institution, schools, email (tabs in settings.vue)
+  pages/auth/accept-invite.vue     invitation landing page
+server/
+  middleware/       00.tenant, 01.session
+  api/              auth/*, account/*, admin/*, academics/*, people/*, institutions, tenant/context, health
+  utils/            services, tenant, session, admin, permissions, institutions, academic, rateLimit, request, paths
+  plugins/00.validateEnv.ts        NUXT_APP_SECRET, NUXT_INTERNAL_SERVICE_TOKEN, service URLs
+i18n/locales/en.json               the only authored locale (fr/es generated)
+```
+
+## 6a. School setup (institutions, academics, people)
+
+One tenant (the customer account) can run several **institutions** (schools), each with campuses.
+A school has:
+
+- a **type** (pre-school, basic school creche–JHS, primary, secondary/SHS, combined, TVET,
+  college, university, training provider);
+- an **education system** (`ghana`, `nigeria`, `british`, `american`, `ib`, `francophone`,
+  `custom`) and the **stages** it runs (creche, nursery, kindergarten, primary, lower secondary,
+  upper secondary, sixth form, tertiary, vocational). Each system names the stages its own way
+  (Ghana: KG, Primary/Basic 1–6, JHS, SHS; British: Reception, Year 1–13; francophone: CP–CM2,
+  6e–3e, Seconde–Terminale) and suggests levels, end-of-stage exams (BECE, WASSCE, IGCSE,
+  Baccalauréat) and, for Ghana/Nigeria senior high, elective programmes;
+- **wording** chosen by the school: `level_term` (Class, Grade, Form, Year, Level…),
+  `group_term` (Class, Stream, Section, Arm, Form group…) and `subject_term`. `useAcademicTerms`
+  reads them, so every academic screen speaks the school's language;
+- a Ghana-friendly **profile**: ownership (public, private, mission…), learners (mixed, boys,
+  girls), day/boarding, registration number (GES/NaSIA licence, EMIS code) and district.
+
+New schools go through a four-step wizard (`/settings/schools/new`): school → levels (stages,
+a naming style per stage, then every name, code and exam editable before saving) → wording and
+calendar → profile and contact. The catalogue only suggests; nothing is hard-coded per country.
+
+| Piece | Where |
+|---|---|
+| Tables | `tenant.institutions`, `tenant.campuses`, `academic.*` (years, periods, levels, programmes, courses, class_groups, class_teachers), `identity.invitations`; all RLS-forced |
+| Migrations | `20261221124943_setup_foundation` (tables, RLS, grants to `athena_app`), `20261222001137_school_systems` (education system, stages, wording, profile, level stage and exam) |
+| Permissions | `packages/contracts/src/schemas/identity/permissions.ts` (section 6f); checked in the portal (`requirePermission`) and again in identity for people routes |
+| Education systems | `packages/contracts/src/schemas/academic/systems.ts`: `stageCatalog`, `suggestLevels`, `suggestProgrammes`, `defaultStages`, `defaultVocabulary`; `suggestCalendarStructure` in `tenant/institutions.ts` (Ghana SHS → semesters, basic → terms); tests in `services/academic/test/systems.test.ts` |
+| Level and programme creation | `levels/template` and `programmes/template` take the confirmed drafts (`academic/drafts.ts`) |
+| Terms and vacations | `planPeriods`, `hasBreak` in `contracts/.../academic/periodPlan.ts` suggest the dates; `yearForm.vue`, `periodForm.vue` and `usePeriodBreaks()` let people change them. The year is the outer limit, set separately from its terms |
+| Why a delete is refused | `recordInUse()` in `services/academic/src/utils/errors.ts`; `middleware/recordInUse.ts` covers every other blocked delete |
+| Setup UI | `pages/settings/schools/{index,new}.vue`, `components/schools/{levelPlanner,wordingFields,profileFields,contactFields,schoolForm}.vue`, `composables/useSchoolForm.ts`; Academics › Levels reuses the planner in `components/academics/levelSetup.vue` |
+| Institutions API | `services/tenant/src/routes/internal/v1/institutions/**` |
+| Academic API | `services/academic/src/routes/internal/v1/academic/**` |
+| People API | `services/identity/src/routes/internal/v1/people/**` |
+| Portal proxy | `apps/portal/server/api/{institutions.get.ts,admin/institutions,academics,people,auth/invitation}` |
+| Current school | `useCurrentInstitution()`: cookie `athena_institution`; every academic call sends `institution_id` and the portal checks it belongs to the tenant (`requireInstitution`) |
+
+Cross-service ids (`institution_id`, `campus_id`, `user_id`) are stored by value with no foreign
+key; the owning service validates them.
+
+## 6b. Learners, guardians and enrolment
+
+Learner records belong to the planned **student-service**; until it exists they live in the
+`student` PostgreSQL schema and are served by academic-service under `/internal/v1/student/**`
+(enrolment needs the class and year rows academic-service owns, in the same transaction).
+
+| Piece | Where |
+|---|---|
+| Tables | `packages/database/src/schema/student/` — `learners.ts` (learners, admission_counters), `guardians.ts` (guardians, learner_guardians), `enrolments.ts`, `houses.ts`, `schema.ts` (schema + enums); all RLS-forced |
+| Migration | `packages/database/migrations/20261222002814_learners` (FORCE RLS + `athena_app` grants on `student`) |
+| Contracts | `packages/contracts/src/schemas/student/` — `learners.ts`, `guardians.ts`, `enrolments.ts`, `houses.ts`, `phone.ts` (`normalisePhoneNumber`) |
+| Permissions | `learners.view` (teachers, assistants, bursars, nurses, wardens, counsellors…), `learners.manage` (admins, principal, registrar, admissions officer) |
+| Service routes | `services/academic/src/routes/internal/v1/student/**` |
+| Queries | `services/academic/src/queries/student/{learners,guardians,enrolments,houses}.ts` |
+| Rules (pure, tested) | `utils/enrolmentRules.ts` (capacity, closed year, one active enrolment, status changes), `utils/admissionNumbers.ts` |
+| Portal proxy | `apps/portal/server/api/learners/**` via `studentRequest` (`server/utils/learners.ts`) |
+| Portal UI | `pages/learners/index.vue` (list), `pages/learners/[id].vue` (profile), `pages/academics/houses.vue`, `components/learners/*` (learner form, guardian fields/form, status, enrolment, class roster, house form) |
+
+Rules worth knowing:
+
+- **Admission numbers**: blank → `<school code>/<year>/<0001>` from `student.admission_counters`
+  (one upsert per number, so concurrent admissions never collide); typed numbers must be unique per
+  school. The portal adds the school code from the tenant service, never from the browser.
+- **Guardians** are tenant-wide and reused across siblings: the form looks a phone up
+  (`GET /api/learners/guardians/lookup`) and offers to link the existing guardian. Phones are
+  stored in E.164; local numbers are read using the school's country (Ghana when unknown).
+- **Health notes** (`medical_notes`, `special_needs`) are only returned when the portal sends
+  `include_health=true`, which it does for `learners.manage` only; lists never include them.
+- **Enrolment**: one active row per learner per academic year (partial unique index). Enrolling
+  locks the class row, checks the class and year belong to the school, the year is open, the class
+  is active and has room (`CLASS_FULL` unless `override_capacity`). Moving class closes the row as
+  `moved` and opens a new one; leaving statuses close the active row (graduated → completed).
+- **Vocabulary**: the UI uses `useAcademicTerms()` (Class/Stream in Ghanaian basic schools,
+  Form/Class in SHS…); exam index fields appear for levels with an `external_exam` (BECE, WASSCE),
+  houses and day/boarding only when the school has houses or offers boarding.
+
+## 6c. Attendance (class registers)
+
+Registers belong to the planned **attendance-service**; until it exists they live in the
+`attendance` PostgreSQL schema and are served by academic-service under `/internal/v1/attendance/**`
+(a register needs the class, year and enrolment rows academic-service owns).
+
+| Piece | Where |
+|---|---|
+| Tables | `packages/database/src/schema/attendance/` — `registers.ts` (registers, records, corrections), `settings.ts` (per-school rules), `schema.ts` (schema + enums); all RLS-forced |
+| Migration | `packages/database/migrations/20261222142237_attendance` (FORCE RLS + `athena_app` grants on `attendance`) |
+| Contracts | `packages/contracts/src/schemas/attendance/` — `registers.ts`, `reports.ts`, `settings.ts`, `rules.ts` (`summariseMarks`, `registerDateProblem`, `localDate`, `sessionsFor`) |
+| Permissions | `attendance.take` (teachers and assistants: their own classes), `attendance.view` (counsellors, wardens, auditors: every class, read-only), `attendance.manage` (admins, principal, registrar: any class, any day, register settings) |
+| Service routes | `services/academic/src/routes/internal/v1/attendance/**` (`day`, `register` GET/PUT, `reports/class`, `learners/[id]`, `settings` GET/PUT) |
+| Queries | `services/academic/src/queries/attendance/{registers,settings,calendar}.ts` |
+| Logic | `utils/attendance.ts` (context, save, day, reports), `utils/attendanceRules.ts` (pure, tested) |
+| Portal proxy | `apps/portal/server/api/attendance/**` and `server/api/learners/[id]/attendance.get.ts` via `attendanceRequest` (`server/utils/attendance.ts`) |
+| Portal UI | `pages/attendance.vue` (tabs), `pages/attendance/index.vue` (the day), `pages/attendance/register.vue` (take a register), `pages/attendance/reports.vue`, `pages/settings/attendance.vue`, `components/attendance/*`, learner profile "Attendance" tab, dashboard "Registers today" |
+
+Rules worth knowing:
+
+- **Who decides scope**: the portal turns the live role into an actor (`actor_user_id`,
+  `actor_scope` `all` | `assigned`, `actor_can_manage`); the service checks `assigned` actors
+  against `academic.class_teachers` on every read and write.
+- **Today is the school's day**: the portal computes `today` with `localDate(institution.timezone)`
+  and sends it; nobody marks a future day, teachers only `edit_window_days` back, managers any day
+  of a year that is not closed. Weekends need `weekend_registers`.
+- **Registers per day**: `once` → one `daily` register; `twice` → `morning` and `afternoon`
+  (common in Ghanaian basic schools). Old registers of another session stay readable.
+- **Roster on a date**: enrolments that started on or before the date and had not ended by then,
+  so old registers keep the learners who were there.
+- **Saving** (`PUT register`) is one transaction: the client sends the `version` it loaded
+  (`REGISTER_CHANGED` when someone saved first), submitting needs a mark for everyone
+  (`REGISTER_INCOMPLETE`), and changing a submitted mark needs `correction_reason`; every such
+  change is kept in `attendance.corrections`.
+- **Counting**: present/late/remote attend; excused/sick/suspended are authorised absences;
+  absent is unauthorised; `not_expected` is left out. Reports use submitted registers only and
+  flag learners at or below the school's `low_attendance_percent`.
+
+## 6d. Dashboard (one request)
+
+The dashboard loads with **one browser request**, `GET /api/dashboard?institution_id=…`
+(`apps/portal/server/api/dashboard.get.ts`). The portal checks the member's permissions, then calls
+the services **in parallel**, one call each, asking only for what the member may see:
+
+| Section | Service call | Who |
+|---|---|---|
+| `profile`, `devices` | identity `/internal/v1/account/profile`, `/account/sessions` | everyone |
+| `institution`, `mail` | tenant `/tenants/:id/settings`, notification `/mail/settings` | admins |
+| `school` | academic `/internal/v1/dashboard` — academic summary, learners (with counts per level and sex), attendance today and a 14-day trend, all in **one transaction** (`utils/dashboard.ts`) | `academics.view`, `learners.view`, attendance permissions |
+| `people` | identity `/internal/v1/people/counts` — staff, guardians, learner accounts, pending invitations and the newest four, in one aggregate | `people.view` |
+
+A failing service blanks only its section and is listed in `failed`; the page shows a warning
+with a retry. On the client, `pages/dashboard.vue` calls `provideDashboard()` and every widget in
+`components/dashboard/` reads the same result with `useDashboard()` — widgets never fetch, so the
+whole page renders in one step. Charts use Nuxt UI's `UChart` (`analyticsOverview.vue`).
+
+## 6e. Assessment and report cards
+
+Lives in the `assessment` PostgreSQL schema, served by academic-service under
+`/internal/v1/assessment/**` until a dedicated assessment-service exists.
+
+| Piece | Where |
+|---|---|
+| Tables | `packages/database/src/schema/assessment/` — schemes and bands, settings, level overrides, components, assessments, marks and corrections, publications, subject results, report remarks; all RLS-forced |
+| Migration | `packages/database/migrations/20261222165240_assessment` |
+| Contracts | `packages/contracts/src/schemas/assessment/` — `rules.ts` holds the presets (WASSCE, BECE, standards-based, letters, GPA) and all calculations (pure, tested) |
+| Permissions | `assessment.enter` (class teachers), `assessment.view` (read-only), `assessment.manage` (schemes, publishing, any class) |
+| Service | `services/academic/src/utils/assessment*.ts`, `queries/assessment/*` |
+| Portal | `server/api/assessment/**`, `pages/assessment/**`, `pages/settings/assessment.vue`, `components/assessment/*` |
+
+Rules worth knowing:
+
+- **Totals**: components have weights that add up to 100. Absent and incomplete count as zero, exempt
+  is left out; a component without marks scales the others up and the subject is shown as incomplete.
+- **Schemes** used by published results are never edited: an edit creates the next version.
+- **Publishing** freezes a class's results for the term and locks its marks. Mark saves, publishing
+  and reopening all lock the class row first, so frozen results always match the marks.
+- **Corrections**: changing a mark on a published assessment needs a reason and is kept.
+- **Subject teachers** (`academic.subject_teachers`) enter marks for their subject in that class only;
+  class teachers can enter every subject. The rule is `canWriteSubject` in `utils/assessment.ts`.
+
+## 6f. Roles and permissions
+
+Permissions are fixed in code (`permissions.ts`); **roles are data**. A member has one built-in role
+and any number of the school's own roles, and may do what any of them allows.
+
+| Piece | Where |
+|---|---|
+| Tables | `identity.roles` (own roles, and changed defaults marked by `system_role`), `identity.role_assignments` |
+| Rules (pure, tested) | `packages/contracts/src/schemas/identity/permissions.ts`: catalogue, defaults, dependencies, `canAssignRole`, `coversPermissions` |
+| Service | `services/identity/src/routes/internal/v1/people/{roles,members}/**` |
+| Portal | `pages/people/roles.vue`, `server/utils/permissions.ts`, `middleware/permission.ts`, `usePermissions()` |
+
+- A tenant admin always has everything; the role cannot be reduced, and the last one cannot be removed.
+- Nobody can create, give or take away a role with access they do not hold (`ROLE_EXCEEDS_ACCESS`).
+- Permissions travel with the live session check, so a change applies within 30 seconds.
+- **New permission:** add it to the catalogue, to the default roles, to the labels in `en.json`, then
+  call `requirePermission` in the portal route.
+
+## 6g. Fees and billing
+
+| Piece | Where |
+|---|---|
+| Tables | `packages/database/src/schema/billing/`: fee structures and lines, invoices and lines, payments, allocations, number counters |
+| Rules (pure, tested) | `services/academic/src/utils/billingRules.ts`; money helpers in `contracts/.../billing/money.ts` |
+| Service | `utils/billing.ts`, `queries/billing/*`, routes `internal/v1/billing/**` |
+| Portal | `server/api/fees/**`, `pages/fees/**`, `components/fees/*` |
+
+- Amounts are whole minor units (pesewas, cents), never decimals. Use `MoneyInput` and `formatMoney`.
+- Invoices are cancelled and payments reversed; nothing is deleted.
+- Payments settle the oldest invoice first; the rest is credit, used by the next invoice.
+- Every change locks the learner row, and `request_id` makes a repeated submit return the first payment.
+
+**Invoice design and export**
+
+| Piece | Where |
+|---|---|
+| Table | `billing.invoice_designs`, one row per institution. No row means `DEFAULT_INVOICE_DESIGN` (`contracts/.../billing/designs.ts`) |
+| Service | `utils/invoiceDocuments.ts`, routes `billing/invoice-design`, `billing/invoices/export`, `student/family/learners/[id]/invoices` |
+| Portal | `pages/settings/invoices.vue` (`finance.manage`), `pages/invoices.vue` (export), `components/fees/{invoiceSheet,sheetFrame,designForm}.vue` |
+
+- The export page uses the `document` layout: no menus, one sheet per page. The browser's print window
+  makes the PDF. Up to 100 invoices print at a time.
+- Staff need `finance.view`. Families only get learners whose fees they may see, without staff reasons.
+- To add a layout: extend `invoiceLayoutSchema` and `billing.invoice_layout`, then style the header in
+  `invoiceSheet.vue`.
+
+## 6h. Admissions
+
+| Piece | Where |
+|---|---|
+| Tables | `packages/database/src/schema/admissions/`: intakes, levels with places, applications, history, private links, counters |
+| Status rules | `applicationMoves` in `contracts/.../admissions/applications.ts` |
+| Service | `services/academic/src/utils/admissions.ts`, routes `internal/v1/admissions/**` |
+| Portal (public) | `pages/admissions/{apply,track}.vue`, `server/api/admissions/**` (rate limited) |
+| Portal (staff) | `pages/applications/**`, `server/api/applications/**` |
+
+- A family follows its application through a private link. Only the hash of the token is stored, and
+  the token sits after `#` in the address, so it never reaches server logs.
+- Staff never receive the token; internal notes are never sent to the family.
+- Enrolling creates learner, guardian and class place in one transaction.
+
+## 6i. Family access
+
+| Piece | Where |
+|---|---|
+| Link | `student.guardians.user_id` and `student.learners.user_id`. **This link is the only thing that gives access**, not the role |
+| Invitation | `POST people/family-access` in identity; the invitation carries `subject_type` and `subject_id`, and accepting it sets the link |
+| What families see | `services/academic/src/utils/family.ts`: published results, attendance, fees; staff notes and unpublished remarks are removed there |
+| Portal | `pages/family.vue`, `server/api/family/**`, `server/api/learners/access.*` |
+
+Fees are shown to the primary contact and fee payers only. Staff who are parents get the same page.
+
+## 6j. School logo, learner photos and private files
+
+| Piece | Where |
+|---|---|
+| Storage | Private R2 bucket, bound as `FILES` to tenant-service (logos) and academic-service (photos) |
+| Database | `tenant.tenants.logo_url` holds an `r2://files/tenants/<id>/branding/<uuid>.webp` reference; a check constraint refuses anything else |
+| Service | `services/tenant/src/utils/logo.ts`, routes `internal/v1/tenants/[id]/logo` |
+| Portal | `server/api/admin/logo.*` (change it, needs `settings.manage`), `server/api/branding/logo.get.ts` (view it), `server/utils/logoLink.ts` |
+
+Learner photos follow the same pattern: `student.learners.photo_ref`, `services/academic/src/utils/photos.ts`,
+routes `student/learners/[id]/photo`, and in the portal `server/utils/photos.ts` and
+`components/learners/{avatar,photoField}.vue`. Shared checks are in `packages/platform/src/files.ts`.
+
+- Photos have **no signed links**. Staff need `learners.view` to see one and `learners.manage` to change it;
+  families see only learners linked to their account. The browser gets `photo_version`, never the reference.
+- Show photos with `<LearnersAvatar>`. A bare `UAvatar` goes through `@nuxt/image`, which fetches without
+  the person's session and fails.
+- The bucket has no public address, and the reference never leaves the server.
+- Viewing needs a session at that school, or the signed link the portal puts in the page. The link is
+  tied to the school and expires after 6 to 12 hours. The sign-in page needs it, so **anyone who opens a
+  school's sign-in page can see its logo**. Never use signed page links for private documents.
+- The file type is read from its bytes. SVG is refused because it can carry scripts.
+
+## 6k. Page tools (refresh, search, ordering, guards)
+
+| Piece | Where |
+|---|---|
+| Refresh button | `components/app/refreshButton.vue`, `composables/usePageRefresh.ts`, `utils/refreshCooldown.ts` |
+| Unsaved changes | `composables/useUnsavedChanges.ts` |
+| Page search and shortcuts | `components/app/pageSearch.vue` |
+| Drag and drop | `components/form/sortableList.vue`, `components/form/dragHandle.vue`, `utils/moveItem.ts` |
+| Shrinking sidebar logo | `components/app/scrollWatcher.vue`, used in `layouts/dashboard.vue` |
+| Route guards | `middleware/auth.ts`, `guest.ts`, `permission.ts`, `admin.ts`, `familyHome.ts` |
+
+- The two-minute wait is per page and kept in the `athena-refresh` cookie, so the server already renders
+  the button as inactive. It is a courtesy limit in the browser, not a security control.
+- `guest` covers sign-in, sign-up and forgot-password. Reset, verify and invitation pages stay open to
+  signed-in people because they are opened from email links.
+- Signing out loads the sign-in page afresh, so no data stays in memory for the next person.
+- `plugins/devSearchShortcut.client.ts` only runs in development, where Nuxt DevTools also uses Ctrl+K.
+
+### Confirmations and instant changes
+
+| What | Where |
+|---|---|
+| The dialog | `app/components/app/confirmDialog.vue`, opened with `useConfirm()` |
+| Asking before an edit is saved | `useConfirmSave()` in `app/composables/useConfirm.ts` |
+| Showing a change before it is saved | `useOptimistic()`; it undoes the change when saving fails |
+| Wording | `confirm.*` and `placeholders.*` in `en.json` |
+| Grading schemes | `app/components/assessment/schemeCard.vue` (swatches), `schemeDetails.vue` (every grade) and `gradeScale.vue` |
+| Tables | `app/components/app/dataTable.vue`, `tablePagination.vue`; column helpers in `app/utils/table.ts` |
+| Data that failed to load | `app/components/app/loadError.vue` |
+
+### Toasts
+
+| What | Where |
+|---|---|
+| Wording | `toasts.done` (one per audit action) and `toasts.failed` in `en.json` |
+| Added to answers and errors | `server/middleware/00.answers.ts`, `server/utils/toast.ts` |
+| Choosing between outcomes | `setToast(event, "published")` in the route; `setToast(event, null)` for none |
+| Shown by | `useApiAction().run()` or `useServerToast()` |
+
+The language comes from the `athena_locale` cookie, then the browser. A failed request says what did
+not happen (title) and why (`apiErrors.<CODE>`). Facts for the message (a name, dates, what uses the
+record) come from the service as `data.params` and are written in the reader's language by
+`server/utils/toast.ts`.
+
+## 6l. Schedule (activities and timetables)
+
+| Piece | Where |
+|---|---|
+| Tables | `packages/database/src/schema/scheduling/`: school days, slots, lessons, activities |
+| Public holidays | `suggestHolidays` in `contracts/.../scheduling/holidays.ts` (Ghana); a person checks the dates in `components/schedule/holidaysForm.vue`, and they are saved as whole-school holiday activities |
+| Weekends, holidays and vacations | `closure` in `components/schedule/weekGrid.vue` and `pages/schedule/activities.vue`; icons in `utils/schedule.ts` |
+| Rules (pure, tested) | `packages/contracts/src/schemas/scheduling/rules.ts` |
+| Service | academic: `utils/schedule.ts`, `queries/scheduling/*`, routes `internal/v1/schedule/**` |
+| Portal | `pages/schedule/{index,activities,timetable,day}.vue`, `components/schedule/`, `components/family/schedule.vue` |
+
+- Subjects take one of eight colours in the order they were created (`tone`, set by the service), so a
+  subject looks the same in every view. The colours are `--tone-*` in `main.css`.
+- Anyone with `academics.view` sees the week and activities; `schedule.manage` edits them.
+- A term's timetable is a draft until it is published. Teachers and families only see published ones.
+- A teacher or room cannot be in two lessons at once, also across the schools of one tenant.
+- Families see only their child's class, and only activities meant for families or that class.
+
+## 6m. Organogram
+
+| Piece | Where |
+|---|---|
+| Table | `packages/database/src/schema/identity/positions.ts`: a position, who it reports to, and its holders |
+| Service | identity: `queries/identity/positions.ts`, routes `organisation/positions/**` |
+| Portal | `pages/organisation.vue`; `components/organisation/directory.vue` (folders) and `chart.vue` (tree); `utils/positionTree.ts` |
+
+- Permissions: `organisation.view` and `organisation.manage`. A position never gives access to anything;
+  roles do.
+- A position cannot report to itself or to anyone below it.
+
+## 6n. Audit log
+
+| Piece | Where |
+|---|---|
+| Actions and areas | `packages/contracts/src/schemas/audit/events.ts` |
+| Recording changes | `apps/portal/server/middleware/00.answers.ts` and `server/utils/auditLog.ts`, after every successful change |
+| Recording sign-ins | identity: `utils/audit.ts` |
+| Table | `audit.events`. Triggers refuse updates and deletes; `athena_app` may only read and add |
+| Reading | `pages/audit.vue`, permission `audit.view` |
+
+- Portal events are best effort: if saving one fails, the change stands and the failure is logged.
+- It has no hash chain, so a database owner who removes the triggers could still alter it.
+
+## 6n-2. Creating schools (system owners)
+
+| Piece | Where |
+|---|---|
+| Who may | `identity.platform_admins`. Its only policy allows reading, so the app cannot add anyone (hosting guide 6.2) |
+| Checks | identity: `requirePlatformAdmin` in `utils/platform.ts` (live session, listed, two-step sign-in on) |
+| Routes | identity: `routes/internal/v1/platform/schools`; portal: `server/api/platform/schools` |
+| Short names and addresses | `packages/contracts/src/schemas/platform/schools.ts`, plus `NITRO_SCHOOL_HOST_SUFFIX` in identity |
+| Screens | `pages/platform/schools.vue`, `components/platform`, middleware `platform` |
+
+- The school, its address and the invitation are saved in one transaction, so a refusal leaves nothing behind.
+- Identity writes `tenant.tenants` and `tenant.domains` here, because the invitation must be part of that transaction.
+- Events go to the new school's audit log, not to the one the owner is signed in to.
+
+## 6o. Two-step sign-in
+
+- Service: identity `utils/{totp,twoFactor}.ts`, `queries/identity/twoFactor.ts`, routes
+  `account/two-factor/**` and `auth/two-factor`. Screens: `components/account/twoFactor.vue`,
+  `components/auth/secondStep.vue`.
+- A correct password returns a short-lived challenge, not a session. The session starts after the code.
+- Secrets are encrypted with `NITRO_TWO_FACTOR_ENCRYPTION_KEY`. **Losing or changing the key locks out
+  everyone who uses two-step sign-in** until an admin resets them. Without the key, nobody can turn it on
+  and enrolled accounts are refused rather than let in with a password alone.
+
+## 7. Notification service
+
+`services/notification/src/`:
+
+- `routes/internal/v1/mail/send.post.ts`: send a template for a tenant.
+- `routes/internal/v1/mail/settings.{get,put}.ts`, `settings/test.post.ts`: tenant SMTP.
+- `utils/mailConfig.ts`: tenant SMTP if active, otherwise the platform default, and the sender for the email's
+  purpose. `mailPurposeOf` in `contracts/schemas/notification/mail.ts` gives every template its purpose.
+- `routes/internal/v1/mail/settings/senders.put.ts`: a tenant's own sender per purpose.
+- `utils/keyring.ts`: encryption keys and the tenant-bound AAD.
+- `utils/mailer.ts`: `worker-mailer` over Workers sockets; logs instead in Node dev.
+- `utils/templates.ts`: HTML and text for every `MailTemplate`.
+
+## 8. Environment variables
+
+| Where | Variable | Notes |
+|---|---|---|
+| all services | `NITRO_INTERNAL_SERVICE_TOKEN` | 32+ chars; same value everywhere |
+| portal | `NUXT_INTERNAL_SERVICE_TOKEN` | equals the services' token |
+| portal | `NUXT_APP_SECRET` | 32+ chars; nuxt-auth-utils derives the cookie sealing key from it |
+| portal | `NUXT_*_SERVICE_URL` (tenant, identity, notification, academic) | dev only; production uses service bindings |
+| tenant, identity, notification, academic | `NITRO_DATABASE_URL` | dev; production uses `HYPERDRIVE` |
+| identity | `NITRO_NOTIFICATION_SERVICE_URL` | dev; production uses the `NOTIFICATION` binding |
+| identity | `NITRO_TWO_FACTOR_ENCRYPTION_KEY` | 32+ chars; encrypts two-step sign-in secrets. Never change it |
+| notification | `NITRO_MAIL_ENCRYPTION_KEY`, `…_KEY_VERSION`, `…_PREVIOUS_KEYS` | SMTP password keyring |
+| notification | `NITRO_DEFAULT_MAIL_FROM_ACCOUNT`, `…_INVITATION`, `…_ADMISSIONS`, `NITRO_DEFAULT_MAIL_REPLY_TO` | optional sender per kind of email |
+| notification | `NITRO_DEFAULT_SMTP_*`, `NITRO_DEFAULT_MAIL_FROM_*` | platform fallback SMTP (port 465 or 587) |
+| translation | `NITRO_DEEPL_API_KEY` (optional `NITRO_DEEPL_API_URL`) | DeepL API |
+| CLI only | `DATABASE_URL`, `ATHENA_ALLOW_SEED`, `ATHENA_SEED_ADMIN_PASSWORD` | Drizzle Kit, seed, doctor |
+
+Every `.env.example` lists its service's variables.
+
+## 9. Where to make common changes
+
+| Task | Steps |
+|---|---|
+| New table | schema file in `packages/database/src/schema/<schema>/` → export from that folder's `index.ts` → relations in `relations.ts` → `tenantIsolationPolicy` if tenant-scoped → `pnpm db:generate` → add FORCE RLS to the migration → `pnpm db:migrate` |
+| New internal endpoint | contracts schema (public + `WithTenant` variant) → query module → `routes/internal/v1/...` with `readValidatedBody` and `withTenant` → `defineRouteMeta` |
+| New portal API | `apps/portal/server/api/...` → validate with contracts → `enforceRateLimit` for auth-like actions → `callService` → audit action and label if it changes data |
+| New page | `app/pages/...` with `definePageMeta` → components in `app/components/<domain>/` → English strings in `en.json` → `pnpm i18n:sync` |
+| New mail template | add to `mailTemplateSchema` → case in `notification/src/utils/templates.ts` |
+| New error message | return a stable `statusText` code → add `apiErrors.<CODE>` to `en.json` |
+
+## 10. Commands
+
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | all apps and services |
+| `pnpm lint` / `pnpm lint:fix` | ESLint (antfu) across the repo |
+| `pnpm typecheck` / `pnpm test` / `pnpm build` | Turbo pipelines |
+| `pnpm db:generate` / `db:migrate` / `db:doctor` / `db:seed` / `db:studio` | database |
+| `pnpm i18n:sync` / `i18n:check` | generate and check fr/es (needs the translation service) |
+| `pnpm apis` | list service APIs |

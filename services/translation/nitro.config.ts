@@ -1,15 +1,20 @@
-import type { NitroConfig } from "nitropack/types";
+import { defineConfig } from "nitro";
 
-const config: NitroConfig = {
-  preset: "cloudflare-module",
-  srcDir: "src",
-  compatibilityDate: "2026-01-01",
+export default defineConfig({
+  preset: "cloudflare_module",
+  serverDir: "./src",
+  compatibilityDate: "latest",
+  // Deploy with wrangler.jsonc and --env. The config Nitro would generate cannot hold environments.
+  cloudflare: { deployConfig: false },
+  // `pnpm dev` runs in Node, so requests share one database connection. Deployed, it runs on Workers.
+  devServer: { runner: "node-worker" },
   runtimeConfig: {
     // Shared secret required on every /internal/** request (NITRO_INTERNAL_SERVICE_TOKEN).
     internalServiceToken: "",
-    azureTranslatorKey: "",
-    azureTranslatorRegion: "",
-    azureTranslatorEndpoint: "https://api.cognitive.microsofttranslator.com",
+    // DeepL API key (NITRO_DEEPL_API_KEY). Free keys end in ":fx" and use api-free.deepl.com.
+    deeplApiKey: "",
+    // Optional endpoint override (NITRO_DEEPL_API_URL); derived from the key when empty.
+    deeplApiUrl: "",
   },
   experimental: {
     openAPI: true,
@@ -19,7 +24,7 @@ const config: NitroConfig = {
     production: false,
     meta: {
       title: "Athena Translation API",
-      description: "Internal text translation through Azure Translator.",
+      description: "Internal text translation through DeepL.",
       version: "0.1.0",
     },
     ui: {
@@ -29,9 +34,4 @@ const config: NitroConfig = {
       scalar: false,
     },
   },
-  imports: {
-    autoImport: true,
-  },
-};
-
-export default config;
+});

@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "573bb22f-aff2-4bda-b3b9-77c79b8f3ab1",
+  "prevIds": [
+    "a97c08d1-d2d0-448a-af59-4b3d4dfb705e"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "tenants",
+        "logo_url"
+      ],
+      "writes": [
+        "s|col|tenant.tenants.logo_url",
+        "n|col|tenant.tenants.logo_url",
+        "e|col|tenant.tenants.logo_url"
+      ],
+      "reads": [
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "tenants",
+        "name": "logo_url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

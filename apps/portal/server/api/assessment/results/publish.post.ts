@@ -1,0 +1,23 @@
+import { classResultsResponseSchema, publishResultsRequestSchema } from "@athena/contracts";
+import { defineHandler, readValidatedBody } from "nuxt/server";
+
+export default defineHandler(async (event) => {
+  await requirePermission(event, "assessment.manage");
+  const { session, actor } = await requireAssessmentActor(event, { write: true });
+  const input = await readValidatedBody(event, publishResultsRequestSchema.parse);
+  await requireInstitution(event, session.tenant.id, input.institution_id);
+
+  return assessmentRequest(
+    event,
+    session.tenant.id,
+    {
+      method: "POST",
+      path: "results/publish",
+      body: {
+        ...input,
+        ...actor,
+      },
+    },
+    payload => classResultsResponseSchema.parse(payload),
+  );
+});

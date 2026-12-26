@@ -2,8 +2,8 @@ import { signupWithTenantRequestSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { uuidv7 } from "@athena/domain-kit";
 import { hashPassword } from "@athena/platform";
-import { createError, defineEventHandler, readValidatedBody } from "h3";
-import { defineRouteMeta } from "nitropack/runtime";
+import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
+import { readValidatedBody } from "nitro/h3";
 import { createInvitedMembership } from "../../../../queries/identity/memberships";
 import { createUser, findUserByEmail } from "../../../../queries/identity/users";
 import {
@@ -31,16 +31,16 @@ defineRouteMeta({
   },
 });
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, signupWithTenantRequestSchema.parse);
   const db = getDatabase(event);
 
   const tenant = await requireOpenTenant(db, input.tenant_id);
 
   if (!tenant.selfSignupEnabled) {
-    throw createError({
-      statusCode: 403,
-      statusMessage: "SIGNUP_DISABLED",
+    throw new HTTPError({
+      status: 403,
+      statusText: "SIGNUP_DISABLED",
       message: "Self-service signup is disabled for this institution.",
     });
   }

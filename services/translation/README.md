@@ -1,24 +1,25 @@
 # @athena/translation-service
 
-Internal translation gateway backed by **Azure Translator**.
+Internal translation gateway backed by **DeepL** (API Free or Pro).
 
-Other services and the portal locale-sync job call this service instead of talking to Azure
-directly. That keeps the provider key in one place and allows switching providers later.
+Other services and the portal locale-sync job call this service instead of talking to DeepL
+directly. That keeps the provider key in one place; the provider code lives in
+`src/utils/deepl.ts`, so a future switch touches only this service.
 
-## Azure setup
+## DeepL setup
 
-1. In the Azure portal, create a **Translator** resource.
-2. Choose the **F0** free tier.
-3. Copy **Key 1** and the resource **Region**.
-4. Put them in `services/translation/.env`:
+1. Create a **DeepL API Free** account at <https://www.deepl.com/pro-api>
+   (500,000 characters a month; a card is needed to verify the account, Free is not charged).
+2. In **Account → API Keys**, copy the key. Free keys end in `:fx`.
+3. Put it in `services/translation/.env`:
 
 ```bash
-NITRO_AZURE_TRANSLATOR_KEY=<key>
-NITRO_AZURE_TRANSLATOR_REGION=<region>
-NITRO_AZURE_TRANSLATOR_ENDPOINT=https://api.cognitive.microsofttranslator.com
+NITRO_DEEPL_API_KEY=<key>:fx
+# Optional. Derived from the key when empty (":fx" → https://api-free.deepl.com).
+NITRO_DEEPL_API_URL=
 ```
 
-5. Start the service:
+4. Start the service:
 
 ```bash
 pnpm --filter @athena/translation-service dev
@@ -26,14 +27,23 @@ pnpm --filter @athena/translation-service dev
 
 The service listens on `http://localhost:3007`.
 
+## Privacy
+
+On API Free, DeepL may keep and use submitted text to improve its models. Send **UI strings only**:
+no learner data and no tenant-authored content. Move to DeepL API Pro (which does not keep text)
+before translating tenant content. Request bodies are never logged.
+
 ## Endpoint
+
+Every `/internal/**` call needs the `x-athena-internal-token` header.
 
 ```http
 POST /internal/v1/translations/translate
 Content-Type: application/json
+x-athena-internal-token: <NITRO_INTERNAL_SERVICE_TOKEN>
 
 {
-  "texts": ["Sign in", "Forgot password?"],
+  "texts": ["Sign in", "Welcome to {tenant}"],
   "source_locale": "en",
   "target_locale": "fr"
 }
@@ -44,55 +54,44 @@ Response:
 ```json
 {
   "data": {
-    "translations": ["Se connecter", "Mot de passe oublié ?"],
+    "translations": ["Se connecter", "Bienvenue sur {tenant}"],
     "detected_language": "en"
   }
 }
 ```
 
-`detected_language` is optional. Azure may omit it when `from` is supplied.
+## How it works
 
-## Reading the PowerShell response
+- Texts are sent in batches of up to 50 (DeepL's limit) and returned in input order.
+- `{name}` placeholders and the `__ATHENA_PH_n__` tokens used by `pnpm i18n:sync` are wrapped in an
+  ignored XML tag, so DeepL neither translates nor drops them. A response that changes a placeholder
+  is rejected with `TRANSLATION_PLACEHOLDER_MISMATCH`.
+- `en` targets map to `EN-GB` and `pt` to `PT-PT`, because DeepL needs a variant for those.
+- 429 and 5xx responses are retried twice with back-off.
 
-PowerShell collapses nested arrays in the console. Use:
+| Error (`statusText`)                 | Meaning                                         |
+| --------------------------------------- | ----------------------------------------------- |
+| `TRANSLATION_PROVIDER_FAILED`           | DeepL rejected the call (403 = wrong key)       |
+| `TRANSLATION_QUOTA_EXCEEDED`            | The monthly character quota is used up (456)    |
+| `TRANSLATION_PLACEHOLDER_MISMATCH`      | DeepL altered a placeholder                     |
+| `TRANSLATION_PROVIDER_INVALID_RESPONSE` | DeepL returned an unexpected body               |
 
-```powershell
-$result.data.translations
-$result | ConvertTo-Json -Depth 10
+Check the key directly:
+
+```bash
+curl -X POST https://api-free.deepl.com/v2/translate \
+  -H "Authorization: DeepL-Auth-Key $NITRO_DEEPL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"text":["Sign in"],"target_lang":"FR"}'
 ```
-
-Or call Azure directly to verify the key and region:
-
-```powershell
-$key = "<key>"
-$region = "<region>"
-$endpoint = "https://api.cognitive.microsofttranslator.com"
-
-Invoke-RestMethod `
-  -Method Post `
-  -Uri "$endpoint/translate?api-version=3.0&from=en&to=fr" `
-  -Headers @{
-    "Ocp-Apim-Subscription-Key" = $key
-    "Ocp-Apim-Subscription-Region" = $region
-  } `
-  -ContentType "application/json" `
-  -Body (@(@{ Text = "Sign in" }) | ConvertTo-Json)
-```
-
-Reference:
-[Azure Translator REST quickstart](https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/quickstart/rest-api?tabs=nodejs).
-
-The service batches requests to respect Azure's per-request character limit and returns translations
-in the same order as the input.
 
 ## Production
 
-Store the key and region as Worker secrets:
+Store the key as a Worker secret:
 
 ```bash
 cd services/translation
-pnpm exec wrangler secret put NITRO_AZURE_TRANSLATOR_KEY
-pnpm exec wrangler secret put NITRO_AZURE_TRANSLATOR_REGION
+pnpm exec wrangler secret put NITRO_DEEPL_API_KEY
 ```
 
 Then bind the service to other Workers as `TRANSLATION`.

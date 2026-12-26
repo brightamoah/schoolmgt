@@ -7,6 +7,10 @@
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts"
+    },
+    "./dev": {
+      "types": "./src/dev/localBucket.ts",
+      "import": "./src/dev/localBucket.ts"
     }
   },
   "main": "./src/index.ts",
@@ -20,6 +24,6 @@
   },
   "devDependencies": {
     "typescript": "^5.9.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }

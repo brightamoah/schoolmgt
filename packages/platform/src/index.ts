@@ -8,6 +8,8 @@ export {
 export type { EncryptSecretOptions, SecretKeyring } from "./crypto";
 export { forbidden, isProblemError, notFound, ProblemError, unauthorized } from "./errors";
 export type { ProblemErrorOptions } from "./errors";
+export { detectImageType, fileObjectKey, newImageRef } from "./files";
+export type { StoredImageType } from "./files";
 export { securityHeaders, serviceMetadata } from "./http";
 export {
   CLIENT_IP_HEADER,
