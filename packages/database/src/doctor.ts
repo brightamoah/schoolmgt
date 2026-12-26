@@ -35,7 +35,13 @@ try {
       to_regclass('identity.users')::text as users,
       to_regclass('identity.auth_tokens')::text as tokens,
       to_regclass('notification.mail_settings')::text as "mailSettings",
-      to_regclass('drizzle.__drizzle_migrations')::text as migrations,
+      -- The runtime role may not open the drizzle schema, and to_regclass() fails on it. The catalogue is readable.
+      (
+        select n.nspname || '.' || c.relname
+        from pg_class c
+        join pg_namespace n on n.oid = c.relnamespace
+        where n.nspname = 'drizzle' and c.relname = '__drizzle_migrations'
+      ) as migrations,
       r.rolsuper as superuser,
       r.rolbypassrls as "bypassRls"
     from pg_roles r
