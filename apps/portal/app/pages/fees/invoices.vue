@@ -10,7 +10,7 @@ import type {
   InvoiceListResponse,
 } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
-import { invoiceFilterSchema, MAX_BULK_INVOICES } from "@athena/contracts";
+import { invoiceFilterSchema, MAX_BULK_INVOICES, MAX_REMINDER_INVOICES } from "@athena/contracts";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
@@ -143,6 +143,28 @@ async function changeSelected(kind: "cancel" | "discount", input: { reason: stri
   await reload();
 }
 
+const confirm = useConfirm();
+async function remind() {
+  const confirmed = await confirm({
+    icon: "i-lucide-mail",
+    title: t("fees.remind.title"),
+    description: t("fees.remind.description"),
+    details: [
+      {
+        label: t("fees.tabs.invoices"),
+        value: String(selectedIds.value.length),
+      },
+    ],
+    confirmLabel: t("fees.remind.action"),
+  });
+  if (!confirmed) return;
+  const result = await run(() => $fetch("/api/fees/reminders", {
+    method: "POST",
+    body: { institution_id: institution.id, invoice_ids: selectedIds.value },
+  }));
+  if (result) selection.value = {};
+}
+
 /** Exports what the filter and the search show, not only this page. */
 const exportLink = computed(() => localePath({
   path: "/invoices",
@@ -216,7 +238,7 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
           :items="filterItems"
           value-key="value"
           :aria-label="t('common.status')"
-          class="w-44"
+          class="min-w-36 flex-1 sm:w-44 sm:flex-none"
         />
 
         <USelectMenu
@@ -225,7 +247,7 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
           :items="classItems"
           value-key="value"
           :aria-label="terms.class"
-          class="w-40"
+          class="min-w-36 flex-1 sm:w-40 sm:flex-none"
         />
       </div>
 
@@ -338,6 +360,17 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
       />
 
       <template v-if="canManage">
+        <UButton
+          :label="t('fees.remind.action')"
+          icon="i-lucide-mail"
+          color="neutral"
+          variant="outline"
+          size="sm"
+          :loading="changing"
+          :disabled="selectedIds.length > MAX_REMINDER_INVOICES"
+          @click="remind"
+        />
+
         <UButton
           :label="t('fees.discount.action')"
           icon="i-lucide-badge-percent"

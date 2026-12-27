@@ -1,4 +1,14 @@
-import { defineHandler } from "nuxt/server";
+import { createError, defineHandler } from "nuxt/server";
+
+/** What someone may still use while their school waits for them to set up two-step sign-in. */
+const SETUP_PATHS = [
+  "/api/account/",
+  "/api/auth/",
+  "/api/_auth/",
+  "/api/tenant/",
+  "/api/_nuxt_icon/",
+  "/api/health",
+];
 
 /**
  * Re-validates the sealed session cookie on every page and API request:
@@ -41,7 +51,8 @@ export default defineHandler(async (event) => {
 
   const permissionsChanged = check.permissions.join() !== (session.user.permissions ?? []).join();
   const platformChanged = check.is_platform_admin !== Boolean(session.user.platformAdmin);
-  if (check.role !== session.user.role || permissionsChanged || platformChanged) {
+  const setupChanged = check.two_factor_setup_required !== Boolean(session.user.twoFactorSetup);
+  if (check.role !== session.user.role || permissionsChanged || platformChanged || setupChanged) {
     await replaceUserSession(event, {
       ...session,
       user: {
@@ -49,7 +60,17 @@ export default defineHandler(async (event) => {
         role: check.role,
         permissions: check.permissions,
         platformAdmin: check.is_platform_admin,
+        twoFactorSetup: check.two_factor_setup_required,
       },
+    });
+  }
+
+  const { pathname } = event.url;
+  if (check.two_factor_setup_required && pathname.startsWith("/api/") && !SETUP_PATHS.some(path => pathname.startsWith(path))) {
+    throw createError({
+      status: 403,
+      statusText: "TWO_FACTOR_SETUP_REQUIRED",
+      message: "Your school requires two-step sign-in. Set it up on the security page first.",
     });
   }
 });

@@ -10,8 +10,8 @@
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 
-/** Tenant-scoped tables after the schedule migration (17 + 6 `admissions` + 8 `billing` + 6 `student` + 4 `attendance` + 11 `assessment` + 5 `scheduling` + 2 organogram + 1 `audit`). */
-const EXPECTED_TENANT_TABLES = 61;
+/** Tenant-scoped tables after the schedule migration (17 + 6 `admissions` + 8 `billing` + 6 `student` + 4 `attendance` + 11 `assessment` + 5 `scheduling` + 2 organogram + 1 `audit` + 1 `communication` + absence requests and fee reminders). */
+const EXPECTED_TENANT_TABLES = 64;
 
 const connectionString = process.env["DATABASE_URL"] ?? process.env["NITRO_DATABASE_URL"];
 
@@ -68,7 +68,7 @@ try {
     join information_schema.columns col
       on col.table_schema = n.nspname and col.table_name = c.relname and col.column_name = 'tenant_id'
     where c.relkind = 'r'
-      and n.nspname in ('tenant', 'identity', 'notification', 'academic', 'student', 'attendance', 'assessment', 'billing', 'admissions', 'scheduling', 'audit')
+      and n.nspname in ('tenant', 'identity', 'notification', 'academic', 'student', 'attendance', 'assessment', 'billing', 'admissions', 'scheduling', 'audit', 'communication')
       and (n.nspname, c.relname) <> ('tenant', 'domains')
     order by 1
   `;

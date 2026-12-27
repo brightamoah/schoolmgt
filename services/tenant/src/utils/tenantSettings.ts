@@ -23,6 +23,7 @@ export async function loadTenantSettings(db: DbClient, tenantId: string): Promis
     default_locale: tenant.defaultLocale,
     timezone: tenant.timezone,
     self_signup_enabled: tenant.selfSignupEnabled,
+    two_factor_policy: tenant.twoFactorPolicy,
     primary_color: tenant.primaryColor,
     neutral_color: tenant.neutralColor,
     created_at: tenant.createdAt.toISOString(),

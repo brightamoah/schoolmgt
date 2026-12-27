@@ -366,7 +366,7 @@ useUnsavedChanges(() =>
             :items="yearItems(fromYears)"
             value-key="value"
             :disabled="moving !== null"
-            class="w-48"
+            class="w-full sm:w-48"
           />
         </UFormField>
 
@@ -381,7 +381,7 @@ useUnsavedChanges(() =>
             :items="yearItems(toYears)"
             value-key="value"
             :disabled="moving !== null"
-            class="w-48"
+            class="w-full sm:w-48"
           />
         </UFormField>
       </div>

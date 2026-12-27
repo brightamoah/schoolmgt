@@ -280,29 +280,38 @@ function exportCsv() {
 <template>
   <div class="space-y-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
-      <div class="flex flex-wrap items-end gap-3">
-        <UFormField :label="terms.class">
+      <div class="flex w-full flex-wrap items-end gap-3 sm:w-auto">
+        <UFormField
+          :label="terms.class"
+          class="w-full sm:w-auto"
+        >
           <USelectMenu
             v-model="classId"
             :items="classItems"
             value-key="value"
             :placeholder="t('attendance.reports.chooseClass', { class: terms.class.toLowerCase() })"
-            class="w-56"
+            class="w-full sm:w-56"
           />
         </UFormField>
 
-        <UFormField :label="t('attendance.reports.period')">
+        <UFormField
+          :label="t('attendance.reports.period')"
+          class="w-full sm:w-auto"
+        >
           <USelectMenu
             v-model="preset"
             :items="presetItems"
             value-key="value"
-            class="w-48"
+            class="w-full sm:w-48"
           />
         </UFormField>
 
         <template v-if="preset === 'custom'">
-          <UFormField :label="t('attendance.reports.from')">
-            <div class="w-44">
+          <UFormField
+            :label="t('attendance.reports.from')"
+            class="min-w-36 flex-1 sm:w-auto sm:flex-none"
+          >
+            <div class="w-full sm:w-44">
               <FormDatePicker
                 v-model="customFrom"
                 :max="today"
@@ -310,8 +319,11 @@ function exportCsv() {
             </div>
           </UFormField>
 
-          <UFormField :label="t('attendance.reports.to')">
-            <div class="w-44">
+          <UFormField
+            :label="t('attendance.reports.to')"
+            class="min-w-36 flex-1 sm:w-auto sm:flex-none"
+          >
+            <div class="w-full sm:w-44">
               <FormDatePicker
                 v-model="customTo"
                 :max="today"

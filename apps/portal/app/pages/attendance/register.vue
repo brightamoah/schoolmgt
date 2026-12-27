@@ -86,7 +86,18 @@ function load(value: ClassRegister) {
   const next: Record<string, MarkDraft> = {};
   const stored: Record<string, AttendanceStatus> = {};
   for (const learner of value.learners) {
-    if (!learner.mark) continue;
+    if (!learner.mark) {
+      // An approved absence is filled in for the teacher, who can still change it.
+      if (learner.approved_absence && value.editable) {
+        next[learner.learner_id] = {
+          status: statusForAbsence(learner.approved_absence),
+          reason: learner.approved_absence,
+          minutes_late: null,
+          note: "",
+        };
+      }
+      continue;
+    }
     next[learner.learner_id] = {
       status: learner.mark.status,
       reason: learner.mark.reason,
@@ -511,6 +522,15 @@ onBeforeRouteLeave(async () => {
                       v-if="learner.learner_status !== 'active'"
                       :label="t(`learners.statuses.${learner.learner_status}`)"
                       :color="learnerStatusColor[learner.learner_status]"
+                      variant="subtle"
+                      size="sm"
+                    />
+
+                    <UBadge
+                      v-if="learner.approved_absence"
+                      :label="t('attendance.register.approvedAbsence')"
+                      icon="i-lucide-message-square-text"
+                      color="info"
                       variant="subtle"
                       size="sm"
                     />

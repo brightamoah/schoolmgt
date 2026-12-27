@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { Institution, MarkFlag, MarkSheet, SheetLearner } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
+import type { ImportedMark } from "~/utils/markSheet";
 import { markFlagSchema } from "@athena/contracts";
 
 const { institution } = defineProps<{
@@ -153,6 +154,16 @@ function setFlag(learnerId: string, value: unknown) {
       ? { score: null }
       : {}),
   });
+}
+
+const importOpen = ref<boolean>(false);
+/** Fills the sheet in; nothing is saved until the teacher does it. */
+function fillIn(imported: ImportedMark[]) {
+  const next = { ...marks.value };
+  for (const { learnerId, score } of imported) {
+    next[learnerId] = { comment: next[learnerId]?.comment ?? "", score, flag: null };
+  }
+  marks.value = next;
 }
 
 /** Enter moves to the next learner's score, like a spreadsheet. */
@@ -411,13 +422,33 @@ onBeforeRouteLeave(async () => {
             </dl>
           </div>
 
-          <UInput
-            v-model="search"
-            icon="i-lucide-search"
-            :placeholder="t('assessment.sheet.search')"
-            :aria-label="t('assessment.sheet.search')"
-            class="w-full sm:w-64"
-          />
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <UInput
+              v-model="search"
+              icon="i-lucide-search"
+              :placeholder="t('assessment.sheet.search')"
+              :aria-label="t('assessment.sheet.search')"
+              class="w-full sm:w-64"
+            />
+
+            <template v-if="editable">
+              <UButton
+                :label="t('assessment.import.action')"
+                icon="i-lucide-file-spreadsheet"
+                color="neutral"
+                variant="outline"
+                @click="importOpen = true"
+              />
+
+              <AssessmentMarksImport
+                v-model:open="importOpen"
+                :learners="learners"
+                :max-score="maxScore"
+                :title="`${sheet.assessment.class_name} ${sheet.assessment.title}`"
+                @imported="fillIn"
+              />
+            </template>
+          </div>
 
           <ul class="surface divide-y divide-default overflow-hidden rounded-xl">
             <li
@@ -442,32 +473,34 @@ onBeforeRouteLeave(async () => {
                 </p>
               </div>
 
-              <UInputNumber
-                :data-score-index="index"
-                :model-value="marks[learner.learner_id]?.score ?? undefined"
-                :min="0"
-                :max="maxScore"
-                :step="0.5"
-                :increment="false"
-                :decrement="false"
-                :disabled="!editable"
-                :placeholder="`/ ${formatScore(maxScore, locale, 2)}`"
-                :aria-label="t('assessment.sheet.scoreFor', { name: learnerDisplayName(learner) })"
-                class="w-full"
-                @update:model-value="setScore(learner.learner_id, $event)"
-                @keydown.enter.prevent="focusNext(index)"
-              />
+              <div class="grid grid-cols-2 gap-2 sm:contents">
+                <UInputNumber
+                  :data-score-index="index"
+                  :model-value="marks[learner.learner_id]?.score ?? undefined"
+                  :min="0"
+                  :max="maxScore"
+                  :step="0.5"
+                  :increment="false"
+                  :decrement="false"
+                  :disabled="!editable"
+                  :placeholder="`/ ${formatScore(maxScore, locale, 2)}`"
+                  :aria-label="t('assessment.sheet.scoreFor', { name: learnerDisplayName(learner) })"
+                  class="w-full"
+                  @update:model-value="setScore(learner.learner_id, $event)"
+                  @keydown.enter.prevent="focusNext(index)"
+                />
 
-              <USelectMenu
-                :model-value="marks[learner.learner_id]?.flag ?? NO_FLAG"
-                :items="flagItems"
-                value-key="value"
-                :search-input="false"
-                :disabled="!editable"
-                :aria-label="t('assessment.sheet.flagFor', { name: learnerDisplayName(learner) })"
-                class="w-full"
-                @update:model-value="setFlag(learner.learner_id, $event)"
-              />
+                <USelectMenu
+                  :model-value="marks[learner.learner_id]?.flag ?? NO_FLAG"
+                  :items="flagItems"
+                  value-key="value"
+                  :search-input="false"
+                  :disabled="!editable"
+                  :aria-label="t('assessment.sheet.flagFor', { name: learnerDisplayName(learner) })"
+                  class="w-full"
+                  @update:model-value="setFlag(learner.learner_id, $event)"
+                />
+              </div>
 
               <UInput
                 :model-value="marks[learner.learner_id]?.comment ?? ''"

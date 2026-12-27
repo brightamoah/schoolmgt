@@ -26,7 +26,7 @@ const query = computed(() => ({
 const { data, status, error: cardsError, execute, clear } = useFetch<{ data: IdCardPage }>("/api/learners/cards", {
   method: "GET",
   key: () => `id-cards-${current.value?.id}`,
-  query: computed(() => ({ institution_id: current.value?.id, ...query.value })),
+  query: computed(() => ({ institution_id: current.value?.id, ...query.value, preview: true })),
   lazy: true,
   immediate: false,
   watch: false,
@@ -40,7 +40,7 @@ watch([
 }, { immediate: true });
 
 const cards = computed<IdCardPage | null>(() => data.value?.data ?? null);
-const sample = computed(() => cards.value?.learners.find(item => item.photo_version) ?? cards.value?.learners[0] ?? null);
+const sample = computed(() => cards.value?.learners[0] ?? null);
 
 const printLink = computed(() => localePath({
   path: "/id-cards",

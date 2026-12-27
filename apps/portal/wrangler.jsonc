@@ -58,6 +58,14 @@
         "limit": 60,
         "period": 60
       }
+    },
+    {
+      "name": "DRAFT_RATE_LIMITER",
+      "namespace_id": "1201",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
     }
   ],
   "vars": {
@@ -125,6 +133,14 @@
             "limit": 60,
             "period": 60
           }
+        },
+        {
+          "name": "DRAFT_RATE_LIMITER",
+          "namespace_id": "1203",
+          "simple": {
+            "limit": 12,
+            "period": 60
+          }
         }
       ]
     },
@@ -180,6 +196,14 @@
           "namespace_id": "1102",
           "simple": {
             "limit": 60,
+            "period": 60
+          }
+        },
+        {
+          "name": "DRAFT_RATE_LIMITER",
+          "namespace_id": "1202",
+          "simple": {
+            "limit": 12,
             "period": 60
           }
         }

@@ -229,7 +229,7 @@ async function save() {
               v-for="(row, index) in rows"
               :key="row.key"
               data-sortable
-              class="grid grid-cols-[2rem_1fr_auto_2rem] items-center gap-2 sm:grid-cols-[2rem_1fr_12rem_7rem_2rem]"
+              class="grid grid-cols-[2rem_1fr_2rem] items-center gap-2 border-b border-default pb-3 sm:grid-cols-[2rem_1fr_12rem_7rem_2rem] sm:border-0 sm:pb-0"
             >
               <FormDragHandle
                 :index="index"
@@ -242,24 +242,28 @@ async function save() {
                 :maxlength="60"
                 :placeholder="t('assessment.settings.components.name')"
                 :aria-label="t('assessment.settings.components.name')"
+                class="w-full"
               />
 
-              <USelectMenu
-                v-model="row.kind"
-                :items="kindItems"
-                value-key="value"
-                :aria-label="t('assessment.settings.components.kind')"
-                class="max-sm:order-last max-sm:col-span-3 max-sm:col-start-2"
-              />
+              <div class="col-span-2 col-start-2 grid grid-cols-[1fr_6.5rem] gap-2 sm:contents">
+                <USelectMenu
+                  v-model="row.kind"
+                  :items="kindItems"
+                  value-key="value"
+                  :aria-label="t('assessment.settings.components.kind')"
+                  class="w-full"
+                />
 
-              <UInputNumber
-                v-model="row.weight"
-                :placeholder="t('placeholders.weight')"
-                :min="1"
-                :max="100"
-                :aria-label="t('assessment.settings.components.weight')"
-                :format-options="{ style: 'unit', unit: 'percent' }"
-              />
+                <UInputNumber
+                  v-model="row.weight"
+                  :placeholder="t('placeholders.weight')"
+                  :min="1"
+                  :max="100"
+                  :aria-label="t('assessment.settings.components.weight')"
+                  :format-options="{ style: 'unit', unit: 'percent' }"
+                  class="w-full"
+                />
+              </div>
 
               <UButton
                 icon="i-lucide-trash-2"
@@ -267,6 +271,7 @@ async function save() {
                 variant="ghost"
                 size="sm"
                 :aria-label="t('common.delete')"
+                class="max-sm:col-start-3 max-sm:row-start-1"
                 @click="removeRow(row.key)"
               />
             </li>

@@ -201,7 +201,7 @@ function onSaved(value: Application) {
               <div
                 v-for="[label, value] in section.rows"
                 :key="String(label)"
-                class="grid grid-cols-[minmax(0,10rem)_1fr] gap-4 px-5 py-2.5 text-sm"
+                class="grid gap-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-4 sm:px-5"
               >
                 <dt class="text-muted">
                   {{ label }}

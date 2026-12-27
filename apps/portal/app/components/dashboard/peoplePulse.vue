@@ -65,7 +65,7 @@ const stats = computed(() => [
         v-for="stat in stats"
         :key="stat.key"
         :to="localePath(stat.to)"
-        class="space-y-1 px-5 py-4 transition-colors hover:bg-elevated/60"
+        class="min-w-0 space-y-1 px-3 py-3 sm:px-5 sm:py-4 transition-colors hover:bg-elevated/60"
       >
         <dt class="truncate text-xs text-muted">
           {{ stat.label }}

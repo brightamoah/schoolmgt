@@ -109,7 +109,7 @@ async function print() {
           />
 
           <template #content>
-            <LearnersIdCardOptions class="w-72 p-4" />
+            <LearnersIdCardOptions class="w-72 max-w-[calc(100vw-2rem)] p-4" />
           </template>
         </UPopover>
 
@@ -158,15 +158,17 @@ async function print() {
         />
       </div>
 
-      <div class="id-card-sheet">
-        <LearnersIdCard
-          v-for="learner in cards.learners"
-          :key="learner.id"
-          :learner="learner"
-          :institution="institution"
-          :options="options"
-          :valid-until="validUntil || null"
-        />
+      <div class="overflow-x-auto pb-2 print:overflow-visible print:pb-0">
+        <div class="id-card-sheet">
+          <LearnersIdCard
+            v-for="learner in cards.learners"
+            :key="learner.id"
+            :learner="learner"
+            :institution="institution"
+            :options="options"
+            :valid-until="validUntil || null"
+          />
+        </div>
       </div>
     </template>
   </div>

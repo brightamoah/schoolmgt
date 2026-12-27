@@ -16,6 +16,7 @@ const emit = defineEmits<{
 
 const open = defineModel<boolean>("open", { default: false });
 const { t, locale } = useI18n();
+const { isMobile } = useScreen();
 
 const bands = computed<GradeBand[]>(() => [...scheme.bands].sort((a, b) => b.min_score - a.min_score));
 const passMark = computed<number | null>(() => gradePassMark(scheme.bands));
@@ -96,7 +97,43 @@ function leave(action: "edit" | "remove") {
 
         <AssessmentGradeScale :bands="scheme.bands" />
 
+        <ul
+          v-if="isMobile"
+          class="surface divide-y divide-default overflow-hidden"
+        >
+          <li
+            v-for="band in bands"
+            :key="band.grade"
+            class="flex items-center justify-between gap-3 px-4 py-3 text-sm"
+          >
+            <div class="flex items-baseline gap-3">
+              <span class="min-w-8 text-base font-semibold text-highlighted">
+                {{ band.grade }}
+              </span>
+
+              <span class="text-default tabular-nums">
+                {{ formatScore(band.min_score, locale, 2) }}–{{ formatScore(band.max_score, locale, 2) }}
+              </span>
+
+              <span
+                v-if="band.grade_point !== null"
+                class="text-xs text-muted tabular-nums"
+              >
+                ({{ formatScore(band.grade_point, locale, 2) }})
+              </span>
+            </div>
+
+            <span
+              class="shrink-0 text-end"
+              :class="band.is_pass ? 'text-muted' : 'font-medium text-error'"
+            >
+              {{ band.remark || t(`assessment.settings.schemes.${band.is_pass ? "pass" : "fail"}`) }}
+            </span>
+          </li>
+        </ul>
+
         <UTable
+          v-else
           :data="bands"
           :columns="columns"
           class="surface"

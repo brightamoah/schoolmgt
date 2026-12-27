@@ -263,7 +263,6 @@ async function submit() {
 
         <UFormField
           :label="t('settings.invoices.signature')"
-          :description="t('settings.invoices.signatureHint')"
           name="signature_label"
         >
           <UInput

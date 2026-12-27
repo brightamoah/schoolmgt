@@ -76,7 +76,7 @@ export default defineHandler(async (event) => {
       });
     });
 
-    await sendAuthMail(event, {
+    sendAuthMail(event, {
       tenantId: tenant.id,
       to: input.email,
       template: "verify_email",
@@ -90,7 +90,7 @@ export default defineHandler(async (event) => {
   }
   else if (existing.emailVerifiedAt) {
     // Never create a second account or reveal that one exists; tell the inbox owner instead.
-    await sendAuthMail(event, {
+    sendAuthMail(event, {
       tenantId: tenant.id,
       to: existing.email,
       template: "account_exists",
@@ -124,7 +124,7 @@ export default defineHandler(async (event) => {
     });
 
     if (token) {
-      await sendAuthMail(event, {
+      sendAuthMail(event, {
         tenantId: tenant.id,
         to: existing.email,
         template: "complete_signup",

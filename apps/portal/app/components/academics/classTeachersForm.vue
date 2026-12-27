@@ -163,7 +163,7 @@ async function submit() {
           <li
             v-for="row in rows"
             :key="row.key"
-            class="items-center gap-2 grid grid-cols-[1fr_10rem_auto]"
+            class="grid items-center gap-2 border-b border-default pb-3 sm:grid-cols-[1fr_10rem_auto] sm:border-0 sm:pb-0"
           >
             <USelectMenu
               v-model="row.userId"
@@ -187,6 +187,7 @@ async function submit() {
               color="error"
               variant="ghost"
               :aria-label="t('common.delete')"
+              class="justify-self-end"
               @click="removeRow(row.key)"
             />
           </li>
@@ -227,7 +228,7 @@ async function submit() {
             <li
               v-for="row in subjectRows"
               :key="row.key"
-              class="items-center gap-2 grid grid-cols-[1fr_1fr_auto]"
+              class="grid items-center gap-2 border-b border-default pb-3 sm:grid-cols-[1fr_1fr_auto] sm:border-0 sm:pb-0"
             >
               <USelectMenu
                 v-model="row.userId"

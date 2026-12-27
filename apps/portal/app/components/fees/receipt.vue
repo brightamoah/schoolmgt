@@ -39,7 +39,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <article class="print-sheet surface mx-auto max-w-2xl space-y-6 p-8">
+  <article class="print-sheet surface mx-auto max-w-2xl space-y-6 p-4 sm:p-8">
     <header class="flex items-start justify-between gap-4 border-b border-default pb-5">
       <div>
         <p class="text-lg font-semibold tracking-tight text-highlighted">
@@ -68,7 +68,7 @@ const rows = computed(() => [
       <div
         v-for="row in rows"
         :key="row.label"
-        class="grid grid-cols-[10rem_1fr] gap-4"
+        class="grid gap-0.5 sm:grid-cols-[10rem_1fr] sm:gap-4"
       >
         <dt class="text-muted">
           {{ row.label }}

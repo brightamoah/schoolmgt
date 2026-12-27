@@ -29,6 +29,7 @@ export default defineHandler(async (event): Promise<{ data: TenantSettings }> =>
     defaultLocale: input.default_locale,
     timezone: input.timezone,
     selfSignupEnabled: input.self_signup_enabled,
+    twoFactorPolicy: input.two_factor_policy,
     primaryColor: input.primary_color,
     neutralColor: input.neutral_color,
   });

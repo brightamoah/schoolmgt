@@ -129,7 +129,8 @@
     "organisation": "Organigrama",
     "audit": "Registro de auditoría",
     "schools": "Todos los colegios",
-    "setup": "Configuración desde Excel"
+    "setup": "Configuración de Excel",
+    "announcements": "Anuncios"
   },
   "home": {
     "hero": {
@@ -147,7 +148,7 @@
     },
     "bento": {
       "eyebrow": "Plataforma",
-      "title": "Todo lo que necesita tu centro",
+      "title": "Todo lo que tu colegio necesita",
       "description": "Un portal de confianza para los alumnos, las familias y el personal.",
       "identity": {
         "title": "Identidad autohospedada",
@@ -265,8 +266,8 @@
         "staff": {
           "metrics": {
             "attendance": {
-              "label": "Asistencia de hoy",
-              "meta": "+0,6 % esta semana"
+              "label": "Asistencia",
+              "meta": "+0,6 %"
             },
             "activeClasses": {
               "label": "Clases activas",
@@ -431,7 +432,7 @@
       "submitting": "Creando cuenta…",
       "successTitle": "Revisa tu correo",
       "success": "Enviamos un enlace de verificación a {email}. Ábrelo para activar tu cuenta de {tenant}.",
-      "resend": "Reenviar correo de verificación",
+      "resend": "Reenviar el correo electrónico",
       "resent": "Se ha enviado un nuevo correo de verificación.",
       "already": "¿Ya tienes cuenta?",
       "error": "No se pudo crear la cuenta. Inténtalo de nuevo.",
@@ -447,7 +448,7 @@
       "error": "Este enlace de verificación no es válido o ha caducado.",
       "missingToken": "A este enlace de verificación le falta el token.",
       "resendHint": "Introduce tu correo para solicitar un nuevo enlace de verificación.",
-      "resend": "Reenviar correo de verificación",
+      "resend": "Reenviar el correo electrónico",
       "resent": "Si la cuenta necesita verificación, se ha enviado un nuevo enlace.",
       "resendError": "No se pudo reenviar el correo de verificación.",
       "successTitle": "Correo electrónico verificado",
@@ -471,7 +472,7 @@
       "submit": "Cambiar contraseña",
       "submitting": "Guardando…",
       "success": "Tu contraseña se ha cambiado y se cerraron las demás sesiones.",
-      "signInAgain": "Inicia sesión con tu nueva contraseña",
+      "signInAgain": "Iniciar sesión",
       "error": "Este enlace no es válido o ha caducado. Solicita uno nuevo.",
       "successTitle": "Se ha cambiado la contraseña"
     },
@@ -530,7 +531,7 @@
     },
     "twoFactor": {
       "title": "Inicio de sesión en dos pasos",
-      "description": "Solicita un código desde tu teléfono, además de tu contraseña, para que no baste con que te roben la contraseña.",
+      "description": "Solicita un código de teléfono, además de tu contraseña, al iniciar sesión.",
       "turnOn": "Encender",
       "turnOff": "Apagar",
       "on": "El inicio de sesión en dos pasos está activado",
@@ -560,7 +561,9 @@
         "done": "Hecho",
         "copiedDescription": "Guárdalas en un lugar seguro, como un gestor de contraseñas.",
         "copyFailedDescription": "Tu navegador no las ha aceptado. Descárgalas en su lugar."
-      }
+      },
+      "requiredTitle": "Configura el inicio de sesión en dos pasos para continuar",
+      "requiredDescription": "Tu centro educativo lo exige. Las demás páginas se vuelven a abrir en cuanto se activa."
     }
   },
   "admin": {
@@ -599,7 +602,7 @@
       "readiness": {
         "emailVerified": "Dirección de correo electrónico verificada",
         "sessionActive": "Sesión activa del dispositivo",
-        "customMail": "SMTP de la institución configurado",
+        "customMail": "Servidor de correo propio",
         "verifiedDomain": "Dirección web personalizada verificada",
         "signupPolicy": "Política de registro por cuenta propia",
         "done": "Listo",
@@ -716,14 +719,14 @@
       },
       "sections": {
         "operationsEyebrow": "Operaciones diarias",
-        "operationsTitle": "Actividad escolar y preparación para la escuela",
+        "operationsTitle": "Actividad y preparación",
         "shortcutsEyebrow": "Flujo de trabajo"
       },
       "analytics": {
         "eyebrow": "Análisis",
         "title": "Información en directo sobre el colegio",
         "openReports": "Informes de asistencia",
-        "attendanceTitle": "Asistencia por clase hoy",
+        "attendanceTitle": "Asistencia de hoy",
         "attendanceDescription": "Recuento de los que llegan puntuales, los que llegan tarde, los autorizados y los ausentes en todos los registros activos.",
         "attendanceEmpty": "Aún no se ha registrado ninguna marca de asistencia para hoy.",
         "structureTitle": "Estructura académica",
@@ -742,7 +745,7 @@
           "people": "Gente",
           "rate": "Asistencia"
         },
-        "trendTitle": "Asistencia durante las dos últimas semanas",
+        "trendTitle": "Asistencia durante 14 días",
         "trendDescription": "Porcentaje de alumnos que acuden al colegio cada día y cuyos registros de asistencia se han presentado.",
         "trendAverage": "Media",
         "trendEmptyTitle": "Aún no se observa ninguna tendencia en la asistencia",
@@ -772,14 +775,14 @@
     "mail": {
       "title": "Correo del centro",
       "descriptionTenant": "Este centro envía correos a través de su propio servidor SMTP.",
-      "descriptionDefault": "Este centro usa actualmente el SMTP de la aplicación. Guarda el servidor SMTP de tu escuela para que la verificación, el restablecimiento y los correos escolares salgan de tu propio dominio.",
+      "descriptionDefault": "Se utiliza el SMTP predeterminado de la plataforma. Añade tu servidor a continuación para enviar mensajes desde tu propio dominio.",
       "tenantBadge": "SMTP del centro",
       "defaultBadge": "Predeterminado",
       "smtpHost": "Host SMTP",
       "port": "Puerto",
       "username": "Usuario SMTP",
       "smtpPassword": "Contraseña SMTP",
-      "passwordHint": "La contraseña se cifra en reposo y nunca se vuelve a mostrar. Vuelve a introducirla para guardar.",
+      "passwordHint": "Cifrado y no volverá a mostrarse. Vuelve a introducirlo al guardar.",
       "fromName": "Nombre del remitente",
       "fromEmail": "Correo del remitente",
       "replyTo": "Responder a",
@@ -803,7 +806,7 @@
       "serverDescription": "El servidor que utiliza tu institución para enviar correos electrónicos.",
       "sendersTitle": "Direcciones de remitente",
       "sendersDescription": "Envía cada tipo de correo electrónico desde su propia dirección. Los campos vacíos utilizarán la dirección principal indicada más arriba.",
-      "sendersSave": "Guardar las direcciones de los remitentes",
+      "sendersSave": "Guardar remitentes",
       "testPurpose": "Envíalo como",
       "purposes": {
         "account": {
@@ -1207,7 +1210,24 @@
     "NO_CLASSES_TO_COPY": "Todas las clases de ese curso ya existen en el nuevo curso.",
     "SCHOOL_NO_MATCH": "Ningún colegio se le puede comparar. Comprueba la ortografía o pide a tu colegio que te facilite el enlace.",
     "AUDIENCE_TOO_LARGE": "Son más alumnos de los que se pueden admitir de una sola vez. Elige mejor algunos niveles o clases.",
-    "RESULTS_WITHOUT_MARKS": "{name} aún no tiene notas para este semestre. Introduce las notas y, a continuación, publícalas."
+    "RESULTS_WITHOUT_MARKS": "{name} aún no tiene notas para este semestre. Introduce las notas y, a continuación, publícalas.",
+    "SIGN_IN_PAUSED": "Se han introducido demasiadas contraseñas incorrectas. Inténtalo de nuevo dentro de {minutes} minutos o restablece tu contraseña.",
+    "TWO_FACTOR_REQUIRED": "Tu centro educativo exige el inicio de sesión en dos pasos, por lo que no se puede desactivar.",
+    "TWO_FACTOR_SETUP_REQUIRED": "Tu centro educativo exige el inicio de sesión en dos pasos. Configúralo primero en la página de seguridad.",
+    "HUMAN_CHECK_FAILED": "No hemos podido confirmar que seas una persona. Actualiza la página e inténtalo de nuevo.",
+    "SMTP_HOST_NOT_PUBLIC": "Este nombre de servidor de correo no corresponde a ningún servidor público. Comprueba la ortografía.",
+    "SMTP_HOST_LOOKUP_FAILED": "No se ha podido comprobar la dirección del servidor de correo. Inténtalo de nuevo dentro de un momento.",
+    "ABSENCE_NOT_FOUND": "Esta solicitud de ausencia ya no existe.",
+    "ABSENCE_OVERLAPS": "Ya hay una solicitud para algunos de estos días.",
+    "ABSENCE_DECIDED": "Esta solicitud ya ha sido respondida o retirada.",
+    "ABSENCE_TOO_OLD": "Ha pasado demasiado tiempo desde ese día. Ponte en contacto con el colegio.",
+    "ANNOUNCEMENT_NOT_FOUND": "Este anuncio ya no existe.",
+    "ANNOUNCEMENT_EMAILED": "Este comunicado ya se ha enviado por correo electrónico.",
+    "ANNOUNCEMENT_STAFF_ONLY": "Los comunicados para el personal no se envían por correo electrónico.",
+    "REGISTER_ON_HOLIDAY": "Hoy es festivo escolar, por lo que no hay pase de lista.",
+    "REGISTER_BETWEEN_TERMS": "Hoy es un día entre dos trimestres, por lo que no hay lista de asistencia.",
+    "SCHOOL_IS_YOURS": "Estás matriculado en este centro, por lo que no puedes darlo de baja.",
+    "SCHOOL_STATUS_UNCHANGED": "Mientras tanto, el estado de la escuela ha cambiado. Actualiza la página."
   },
   "recordUses": {
     "lessons": "clases del horario",
@@ -1299,7 +1319,7 @@
     "sessions": {
       "title": "Dispositivos conectados",
       "description": "Dispositivos que han iniciado sesión en tu cuenta en esta institución. Cierra la sesión en aquellos que no reconozcas.",
-      "revokeOthers": "Cerrar sesión en otros dispositivos",
+      "revokeOthers": "Cerrar sesión de otros usuarios",
       "revoke": "Cerrar sesión",
       "current": "Este dispositivo",
       "lastActive": "Activo {time}",
@@ -1343,7 +1363,7 @@
         "savedDescription": "Ahora los botones, los campos y las tarjetas lo utilizan en este dispositivo."
       },
       "schoolTheme": {
-        "title": "Colores temáticos del colegio",
+        "title": "Tema escolar",
         "description": "Los colores corporativos se han aplicado en todo el portal para todos los miembros de esta institución.",
         "manage": "Personalizar colores",
         "activeNote": "Los colores del centro los configuran los administradores de la institución.",
@@ -1353,7 +1373,7 @@
       "languageSavedDescription": "Ahora los menús, las páginas y los mensajes lo utilizan en este dispositivo."
     },
     "theme": {
-      "title": "Colores y temática del colegio",
+      "title": "Tema escolar",
       "description": "Elige el color principal de la marca de tu centro educativo y el tono neutro de fondo utilizando los colores de Nuxt UI. Los cambios se aplicarán a todos los miembros de esta institución.",
       "reset": "Restablecer colores",
       "primaryTitle": "Color primario",
@@ -1393,7 +1413,7 @@
         "neutral": "Neutro"
       },
       "schoolColour": "El color de tu colegio",
-      "schoolColourHint": "Código hexadecimal, por ejemplo, el de tu escudo",
+      "schoolColourHint": "Código de color hexadecimal",
       "openColourPicker": "Elige un color",
       "matched": "Resultado más parecido: {color}. Aún puedes elegir otra opción de las que aparecen a continuación.",
       "noHue": "Este color es gris, por lo que no tiene ningún color de contraste a juego. Elige uno de los siguientes."
@@ -1417,7 +1437,7 @@
       "timezoneHint": "Se utiliza para fechas, plazos y horarios.",
       "timezoneSearch": "Buscar zonas horarias…",
       "selfSignup": "Registro por cuenta propia",
-      "selfSignupHint": "Permite que los alumnos y los tutores creen sus propias cuentas. Cuando esta opción está desactivada, solo se pueden crear cuentas mediante invitación.",
+      "selfSignupHint": "Permite que los alumnos y los tutores se registren sin necesidad de invitación.",
       "domainsTitle": "Direcciones web",
       "domainsDescription": "Siempre que esté disponible el portal de esta institución.",
       "domainsNote": "Para añadir o modificar una dirección web, ponte en contacto con el servicio de asistencia de la plataforma para que se pueda verificar el dominio.",
@@ -1438,11 +1458,18 @@
         "deleted": "Eliminado"
       },
       "saveError": "No se han podido guardar los ajustes de la institución.",
-      "loadError": "No se han podido cargar los ajustes de la institución."
+      "loadError": "No se han podido cargar los ajustes de la institución.",
+      "twoFactorPolicy": "Inicio de sesión en dos pasos",
+      "twoFactorPolicyHint": "Quienes deben confirmar cada inicio de sesión con un código que reciben en su teléfono.",
+      "twoFactorPolicies": {
+        "optional": "Cada uno decide",
+        "managers": "Requisitos para los directivos",
+        "staff": "Obligatorio para todo el personal"
+      }
     },
     "schools": {
       "title": "Colegios y campus",
-      "description": "Cada centro educativo tiene su propio calendario, niveles y clases. Añade otro centro si tu institución gestiona más de uno.",
+      "description": "Cada colegio tiene su propio calendario, sus propios niveles y sus propias clases.",
       "add": "Añadir centro educativo",
       "edit": "Editar centro educativo",
       "loadError": "No se han podido cargar tus centros educativos.",
@@ -1489,7 +1516,7 @@
         "countryHint": "Determina cómo se leen los números de teléfono, las regiones y los días festivos.",
         "status": "Estado",
         "isMain": "Campus principal",
-        "isMainHint": "Se utiliza el campus principal cuando no se selecciona ninguna otra opción.",
+        "isMainHint": "Campus predeterminado para este centro educativo.",
         "campusTimezone": "Zona horaria",
         "campusTimezoneHint": "Déjalo en blanco para utilizar la zona horaria del colegio.",
         "system": "Sistema educativo",
@@ -1498,7 +1525,7 @@
         "genderPolicy": "Estudiantes",
         "boarding": "Diurno o con internado",
         "registration": "Número de matrícula",
-        "registrationHint": "Licencia GES o NaSIA, código EMIS o el número que te haya asignado tu organismo regulador.",
+        "registrationHint": "N.º de licencia, EMIS o código regulador.",
         "district": "Distrito o municipio",
         "levelTerm": "Un nivel se denomina",
         "groupTerm": "Un grupo docente se denomina",
@@ -1671,7 +1698,7 @@
       },
       "planner": {
         "stages": "Niveles que imparte este centro educativo",
-        "stagesHint": "Marca todas las etapas educativas que imparte el centro. Muchos centros de enseñanza básica ofrecen servicios desde la guardería hasta la ESO; la mayoría de los institutos de secundaria son centros independientes.",
+        "stagesHint": "Selecciona todas las etapas que imparte este centro educativo.",
         "naming": "Denominación",
         "name": "Nombre",
         "code": "Código",
@@ -1692,7 +1719,7 @@
     "invoices": {
       "title": "Diseño de facturas",
       "description": "Aspecto de las facturas de {school} cuando se imprimen o se guardan en formato PDF.",
-      "useDefault": "Utiliza el diseño predeterminado",
+      "useDefault": "Restablecer los valores predeterminados",
       "saved": "Diseño de factura guardado",
       "saveError": "No se ha podido guardar el diseño de la factura.",
       "loadError": "No se ha podido cargar el diseño de la factura.",
@@ -1743,7 +1770,7 @@
       "calendar": "Calendario",
       "levels": "Niveles",
       "programmes": "Programas",
-      "subjects": "Asignaturas y cursos",
+      "subjects": "Temas",
       "classes": "Clases",
       "houses": "Casas"
     },
@@ -1853,7 +1880,7 @@
       "description": "Se muestran de primero a último. Las clases y los alumnos se agrupan según estos criterios.",
       "add": "Añadir",
       "edit": "Editar",
-      "useTemplate": "Configurar a partir de una plantilla",
+      "useTemplate": "Utilizar plantilla",
       "empty": {
         "title": "Configura tu {levels}",
         "description": "Empieza por la lista habitual de tu sistema educativo o ve añadiendo las tuyas propias una a una."
@@ -1873,7 +1900,7 @@
         "ageFrom": "A partir de los",
         "ageTo": "Envejecer",
         "active": "En uso",
-        "activeHint": "Las entradas ocultas permanecen en los registros antiguos, pero no se pueden seleccionar para nuevas clases.",
+        "activeHint": "Los niveles ocultos no se pueden elegir para las nuevas clases.",
         "stage": "Escenario",
         "exam": "Examen al final",
         "examHint": "Por ejemplo, el BECE, el WASSCE, el IGCSE o el Bachillerato."
@@ -2143,7 +2170,7 @@
         "description": "Elige qué puede hacer {name}.",
         "role": "Función principal",
         "customRoles": "Papel secundario",
-        "customRolesHint": "El acceso desde estos roles se añade al rol principal. Para revocarlo, elimina uno de ellos.",
+        "customRolesHint": "Se añaden permisos al rol principal.",
         "customRolesPlaceholder": "Sin funciones adicionales"
       },
       "range": "{from}–{to} de {total}",
@@ -2311,12 +2338,12 @@
       "notRecorded": "No registrado",
       "nationality": "Nacionalidad",
       "nationalId": "Documento nacional de identidad",
-      "nationalIdHelp": "PIN de la tarjeta de Ghana, NIN, pasaporte u otro número nacional.",
+      "nationalIdHelp": "DNI, pasaporte o NIF.",
       "homeLanguage": "Idioma materno",
       "homeLanguageHint": "Por ejemplo, el twi, el ewe o el hausa",
       "religion": "Religión",
       "admissionNumber": "Número de matrícula",
-      "admissionNumberHelp": "Déjalo en blanco para que se numere automáticamente, por ejemplo, {example}.",
+      "admissionNumberHelp": "Déjalo en blanco para que se numere automáticamente (p. ej., {example}).",
       "admissionDate": "Fecha de admisión",
       "placeLater": "Dejarlo para más tarde",
       "placementHelp": "Opcional. Puedes asignar al alumno a una clase más adelante.",
@@ -2326,7 +2353,7 @@
       "examIndex": "Número de índice {exam}",
       "examIndexGeneric": "Número de referencia del examen",
       "previousSchool": "Centro educativo anterior",
-      "guardiansHelp": "Añade al menos una persona a la que el colegio pueda llamar. Un número que ya figure en tus datos vincula al tutor actual, por lo que los hermanos comparten un mismo contacto.",
+      "guardiansHelp": "Los números de teléfono existentes se vinculan automáticamente, de modo que los hermanos comparten un mismo contacto.",
       "healthHelp": "Solo pueden ver esto las personas que supervisan a los alumnos.",
       "medicalNotes": "Notas médicas",
       "medicalNotesHint": "Alergias, enfermedades, medicación, datos de contacto del médico",
@@ -2387,10 +2414,11 @@
       "tabs": {
         "overview": "Resumen",
         "guardians": "Guardianes",
-        "enrolments": "Historial de matriculación",
+        "enrolments": "Matriculaciones",
         "attendance": "Asistencia",
         "assessment": "Evaluación"
-      }
+      },
+      "sections": "Sección"
     },
     "status": {
       "title": "Cambiar estado",
@@ -2454,7 +2482,7 @@
         "name": "Nombre",
         "nameHint": "Por ejemplo, Aggrey House",
         "active": "Activo",
-        "activeHelp": "Las viviendas inactivas permanecen en los expedientes de los alumnos, pero no pueden seleccionarse para los nuevos alumnos."
+        "activeHelp": "Las casas inactivas no pueden seleccionarse para los nuevos alumnos."
       },
       "empty": {
         "title": "Todavía no hay casas",
@@ -2470,10 +2498,10 @@
       "remove": "Eliminar el acceso al portal",
       "title": "Acceso al portal para {name}",
       "description": {
-        "guardian": "Pueden consultar los resultados publicados, el registro de asistencia y, si abonan las tasas o son la persona de contacto principal, la cuenta de tasas de cada alumno vinculado a ellos.",
+        "guardian": "Muestra los resultados publicados, la asistencia y las tasas de los alumnos vinculados.",
         "learner": "Pueden ver sus propios resultados publicados y su asistencia. Las cuotas solo se muestran a los tutores."
       },
-      "emailHint": "Enviamos una invitación. Las personas que ya tienen una cuenta aquí se vinculan de inmediato.",
+      "emailHint": "Envía una invitación o vincula una cuenta ya existente.",
       "error": "No se ha podido modificar el acceso al portal. Inténtalo de nuevo.",
       "removeTitle": "¿Eliminar el acceso al portal para {name}?",
       "removeDescription": "Dejarán de ver los expedientes escolares de inmediato. Puedes volver a concederles acceso más adelante."
@@ -2485,13 +2513,13 @@
       "unreadable": "No se ha podido leer esta imagen. Inténtalo con otra."
     },
     "tabs": {
-      "all": "Todos los alumnos",
+      "all": "Todo",
       "import": "Importar",
       "yearMove": "El año que viene",
       "idCards": "Tarjetas de identificación"
     },
     "export": {
-      "action": "Exportar esta lista",
+      "action": "Exportar",
       "fileName": "estudiantes",
       "limitTitle": "No todo el mundo cabe en un solo archivo",
       "limitDescription": "El archivo contiene los primeros alumnos de {limit}, de un total de {total}. Utiliza los filtros para exportar el resto."
@@ -2499,7 +2527,7 @@
     "import": {
       "title": "Importar alumnos",
       "description": "Añade o actualiza los datos de muchos alumnos y sus tutores a partir de una hoja de cálculo.",
-      "action": "Importar desde una hoja de cálculo",
+      "action": "Importar hoja de cálculo",
       "intro": "Añade a todo el centro educativo desde una hoja de cálculo o modifica los datos de varios alumnos a la vez. Podrás ver cada fila antes de guardar los cambios.",
       "loadError": "No se han podido cargar tus clases y residencias.",
       "drop": "Suelta aquí tu hoja de cálculo o haz clic para seleccionarla",
@@ -2509,7 +2537,7 @@
       "pastePlaceholder": "Copia las filas con sus encabezados y, a continuación, pégalas aquí",
       "readPasted": "Lee las filas pegadas",
       "pastedName": "Filas pegadas",
-      "template": "Descargar la plantilla",
+      "template": "Descargar plantilla",
       "templateName": "plantilla-para-estudiantes",
       "classColumn": "Clase",
       "guardianColumn": "Guardian {number} {field}",
@@ -2526,7 +2554,7 @@
         "tooLarge": "Este archivo supera los 5 MB. Elimina las imágenes y las hojas que sobren, o guárdalo en formato CSV.",
         "unreadable": "No se ha podido leer este archivo. Guárdalo con extensión .xlsx o .csv y vuelve a intentarlo."
       },
-      "another": "Elige otro archivo",
+      "another": "Modificar archivo",
       "year": "Asigna a los alumnos a {classes} de",
       "admissionDate": "Fecha de admisión",
       "admissionDateHelp": "Para las filas que no tienen ninguna.",
@@ -2536,7 +2564,7 @@
         "month": "Primero del mes, por ejemplo, 25/03/2015"
       },
       "unmatched": {
-        "title": "Columnas que no hemos reconocido",
+        "title": "Columnas sin par",
         "description": "Elige qué poner dentro o déjalos fuera."
       },
       "ignoreColumn": "Omitir",
@@ -2592,7 +2620,7 @@
       "saving": "Se ha guardado {done} de {total}",
       "savingHelp": "Deja esta página abierta hasta que haya terminado.",
       "checkError": "No se han podido comprobar las filas.",
-      "downloadBlocked": "Descargar las filas que hay que corregir",
+      "downloadBlocked": "Errores de descarga",
       "leftOutName": "aprender a arreglar",
       "finished": {
         "title": "Se ha añadido {added}, se ha actualizado {updated}",
@@ -2610,7 +2638,7 @@
       "checking": "Comprobar cada fila"
     },
     "yearMove": {
-      "title": "Pasar al año siguiente",
+      "title": "El año que viene",
       "description": "Promover, repetir o dar de alta a los alumnos al final del curso académico.",
       "loadError": "No se han podido cargar las clases.",
       "from": "De",
@@ -2619,7 +2647,7 @@
       "learners": "Estudiantes",
       "different": "Se decidieron uno por uno",
       "graduating": "Promociones que se gradúan",
-      "undecided": "Clases para las que aún no hay opción",
+      "undecided": "Clases sin asignar",
       "choices": {
         "none": "Elige una opción",
         "class": "Me gusta la clase: {choice}",
@@ -2688,7 +2716,7 @@
       "send": "Enviar invitación {count} | Enviar invitación {count} | Enviar invitaciones {count}"
     },
     "idCard": {
-      "pageTitle": "Tarjetas de identificación de estudiante",
+      "pageTitle": "Tarjetas de identificación",
       "title": "Tarjeta de estudiante",
       "description": "Crea e imprime tarjetas de identificación de alumnos con un código QR.",
       "of": "Tarjeta de identificación de {name}",
@@ -2716,7 +2744,7 @@
       "count": "Sin tarjetas | Tarjeta {count} | Tarjetas {count}",
       "noPhoto": "{count}: el alumno no tiene foto | {count}: el alumno no tiene foto | {count}: los alumnos no tienen foto",
       "noPhotoHint": "En su lugar, se imprimen sus iniciales. Añade fotos en la página de cada alumno.",
-      "open": "Tarjetas para imprimir",
+      "open": "Imprimir tarjetas",
       "print": "Imprimir tarjetas de identificación",
       "printHint": "Tamaño de una tarjeta bancaria. Imprime a escala 100 % y, a continuación, recorta o dobla por el borde.",
       "batches": "Tarjetas {total}, {size} cada vez. Imprime cada lote por separado.",
@@ -2733,7 +2761,8 @@
     "loadError": "No se ha podido cargar la asistencia.",
     "tabs": {
       "registers": "Registros",
-      "reports": "Informes"
+      "reports": "Informes",
+      "absences": "Solicitudes de baja"
     },
     "sessions": {
       "daily": "Registrarse",
@@ -2783,7 +2812,6 @@
       "view": "Ver",
       "continue": "Continuar",
       "take": "Pasar lista",
-      "notSchoolDay": "Hoy no es día lectivo. Se pueden consultar los registros, pero no llevárselos.",
       "noYear": {
         "title": "Ningún curso académico incluye esta fecha",
         "description": "Los registros corresponden a un curso académico. Añade primero el año y sus semestres.",
@@ -2797,6 +2825,11 @@
       "notAssigned": {
         "title": "Aún no tienes {classes}",
         "description": "Pide a un responsable del centro que te asigne a una clase. Los registros de esa clase aparecerán aquí."
+      },
+      "closed": {
+        "weekend": "Los fines de semana no hay clase, así que no se pasan lista.",
+        "holiday": "Hoy es día festivo escolar, por lo que no se pasan listas.",
+        "between_terms": "Hoy es un día entre dos trimestres, por lo que no se pasan listas."
       }
     },
     "register": {
@@ -2812,12 +2845,12 @@
       "noMatch": "No hay ningún alumno que coincida con tu búsqueda.",
       "progress": "{marked} de {total} marcado",
       "unsaved": "Cambios no guardados",
-      "allPresent": "Marca a todos los presentes",
-      "restPresent": "Marca a los demás como presentes",
+      "allPresent": "Todos los presentes",
+      "restPresent": "Descansa en paz",
       "saveDraft": "Guardar borrador",
       "submit": "Enviar registro",
       "saveChanges": "Guardar cambios",
-      "history": "Historial de cambios ({count})",
+      "history": "Historia ({count})",
       "reload": "Recargar registro",
       "saveError": "No se ha podido guardar el registro.",
       "leaveWarning": "Las marcas que has modificado se perderán.",
@@ -2830,14 +2863,17 @@
         "outside_window": "Este registro es demasiado antiguo para que puedas modificarlo. Pide a alguien que se encargue del control de asistencia que lo corrija.",
         "year_closed": "Este curso académico está cerrado. Se pueden consultar sus registros, pero no modificarlos.",
         "class_archived": "Esta clase está archivada. Sus registros se pueden consultar, pero no modificar.",
-        "not_school_day": "Hoy no hay clase en este colegio."
+        "weekend": "El fin de semana no hay clase.",
+        "holiday": "Hoy es día festivo escolar, así que no hay pase de asistencia.",
+        "between_terms": "Hoy es un día entre dos trimestres, por lo que no hay lista de asistencia."
       },
       "correction": {
         "title": "¿Por qué estás modificando este registro?",
         "description": "Has modificado una nota enviada. Se conservan la nota anterior y el motivo que has indicado. | Has modificado {count} notas enviadas. Se conservan las notas anteriores y el motivo que has indicado.",
         "reason": "Motivo del cambio",
         "confirm": "Guardar cambios"
-      }
+      },
+      "approvedAbsence": "Ausencia autorizada"
     },
     "reports": {
       "last30": "Últimos 30 días",
@@ -2863,7 +2899,7 @@
         "mixTitle": "Distribución de la asistencia",
         "marks": "Puntuaciones",
         "learnersEyebrow": "Por el alumno",
-        "learnersTitle": "Índice de asistencia por alumno",
+        "learnersTitle": "Asistencia por alumno",
         "lowestFirst": "De menor a mayor (hasta 12)"
       }
     },
@@ -2877,12 +2913,14 @@
       "twice": "Por la mañana y por la tarde",
       "twiceHint": "Dos inscripciones por clase cada día lectivo.",
       "editWindow": "Días en los que los profesores pueden volver",
-      "editWindowHint": "¿Hasta cuántos días atrás puede un profesor seguir pasando lista o corregir el registro de asistencia? Los responsables del centro siempre pueden corregirlo.",
+      "editWindowHint": "Los profesores pueden editar los días anteriores. Los responsables siempre pueden editarlos.",
       "weekends": "Registros del fin de semana",
-      "weekendsHint": "Realiza las inscripciones los sábados y domingos, para las clases de fin de semana o los colegios con internado.",
+      "weekendsHint": "Permitir las inscripciones los sábados y domingos.",
       "lowAttendance": "Baja asistencia (%)",
       "lowAttendanceHint": "Los alumnos que se sitúan en este índice de asistencia o por debajo de él aparecen señalados en los informes.",
-      "saveError": "No se han podido guardar los ajustes del registro."
+      "saveError": "No se han podido guardar los ajustes del registro.",
+      "notify": "Informar a los tutores sobre las ausencias",
+      "notifyHint": "Envía un correo electrónico al contacto principal cuando se marca a un alumno como ausente hoy."
     },
     "learner": {
       "range": "{from} a {to}",
@@ -2901,6 +2939,31 @@
       "allDone": "Todos los registros están en",
       "outstanding": "No hay registros pendientes | Queda un registro por registrar | Quedan por registrar los registros {count}",
       "nothingPending": "Tus {classes} ya están marcados para hoy."
+    },
+    "absences": {
+      "learner": "Estudiante",
+      "days": "Días",
+      "message": "Mensaje",
+      "answer": "Respuesta a la familia",
+      "approve": "Aprobar",
+      "decline": "Descenso",
+      "loadError": "No se han podido cargar las solicitudes de baja",
+      "filters": {
+        "pending": "Esperando",
+        "approved": "Aprobado",
+        "declined": "Rechazado",
+        "all": "Todas las solicitudes"
+      },
+      "statuses": {
+        "pending": "Esperando",
+        "approved": "Aprobado",
+        "declined": "Rechazado",
+        "withdrawn": "Retirado"
+      },
+      "empty": {
+        "title": "No hay solicitudes",
+        "description": "Aquí aparecen las solicitudes que envían los tutores desde la página familiar."
+      }
     }
   },
   "assessment": {
@@ -2909,7 +2972,7 @@
     "loadError": "No se ha podido cargar la información sobre la evaluación.",
     "tabs": {
       "assessments": "Evaluaciones",
-      "results": "Resultados e informes"
+      "results": "Resultados"
     },
     "statuses": {
       "draft": "Borrador",
@@ -2985,7 +3048,7 @@
       "noStructure": {
         "title": "No se ha establecido la estructura de evaluación",
         "description": "Elige los componentes y sus ponderaciones (por ejemplo, nota de clase: 30 %, examen: 70 %) antes de que los profesores añadan las tareas.",
-        "action": "Abrir la configuración de evaluación"
+        "action": "Configuración de la evaluación"
       },
       "empty": {
         "title": "No hay evaluaciones este trimestre",
@@ -3136,7 +3199,7 @@
     "settings": {
       "schemes": {
         "title": "Sistemas de calificación",
-        "description": "Cómo se convierten las puntuaciones sobre 100 en notas en {school}. Empieza con una configuración predeterminada para Ghana o internacional y ajústala.",
+        "description": "Cómo se convierten las puntuaciones sobre 100 en notas en {school}.",
         "add": "Añadir esquema",
         "empty": "Aún no hay ningún sistema de calificación. Añade uno de los predefinidos para calificar los resultados.",
         "default": "Ausencia justificada por motivos escolares",
@@ -3183,7 +3246,7 @@
         "defaultSchemeHint": "Lo utilizan todos los niveles que no dispongan de uno propio.",
         "noScheme": "Sin plan",
         "showPositions": "Mostrar puestos",
-        "showPositionsHint": "Clasifica a los alumnos por asignatura y en general según sus resultados y boletines de notas. Las directrices del GES desaconsejan la clasificación, por lo que esta opción está desactivada por defecto.",
+        "showPositionsHint": "Clasifica a los alumnos según sus resultados y boletines de notas.",
         "levelSchemes": "Esquemas para {levels}",
         "levelSchemesHint": "Por ejemplo, las calificaciones basadas en los estándares para infantil y primaria, y las calificaciones del BECE para la ESO.",
         "noLevels": "Añade {levels} en «Académico» para que tengan su propio esquema.",
@@ -3195,9 +3258,9 @@
         "school": "Todo el colegio",
         "levelOwn": "{level} (pesos propios)",
         "followsSchool": "Este nivel utiliza los componentes y las ponderaciones del centro educativo.",
-        "customise": "Asigna a este nivel sus propios pesos",
-        "useSchool": "Utiliza las pesas del colegio en su lugar",
-        "preset3070": "Nota de clase: 30 / Examen: 70",
+        "customise": "Personalizar los pesos",
+        "useSchool": "Utiliza las pesas del colegio",
+        "preset3070": "30 / 70",
         "preset5050": "50 / 50",
         "classScore": "Puntuación de la clase",
         "exam": "Examen",
@@ -3211,7 +3274,7 @@
     },
     "printAll": {
       "title": "Boletines de notas",
-      "action": "Imprimir boletines de notas",
+      "action": "Imprimir informes",
       "heading": "Boletines de notas de {name}, {term}",
       "count": "Sin boletines de notas | 1 boletín de notas, en una hoja aparte | {count} boletines de notas, cada uno en una hoja aparte",
       "draft": "Estos resultados aún no se han publicado, por lo que aún pueden sufrir cambios.",
@@ -3229,6 +3292,25 @@
       "title": "Publicar varias clases",
       "description": "Las familias de estas clases pueden consultar los resultados y los boletines de notas. Las clases que aún no están preparadas aparecen en la lista junto con el motivo.",
       "submit": "Publicar la clase {count} | Publicar la clase {count} | Publicar las clases {count}"
+    },
+    "import": {
+      "action": "Importar marcas",
+      "title": "Importar marcas",
+      "description": "Utiliza un archivo o pega los datos desde Excel. Los alumnos se identifican por su número de matrícula, y la última columna, que contiene números, corresponde a la nota.",
+      "download": "Descargar la lista de alumnos",
+      "file": "Elige un archivo Excel o CSV",
+      "paste": "O bien, pégalo aquí",
+      "score": "Mark",
+      "ready": "{count}, marca lista | {count}, marcas listas",
+      "skipped": "Se ha omitido la línea {count} | Se han omitido las líneas {count}",
+      "line": "Línea {row}, {text}:",
+      "noMatch": "No se ha encontrado ningún número de matrícula de esta clase con una nota.",
+      "apply": "Rellenar las casillas",
+      "reasons": {
+        "unknown": "No en esta clase.",
+        "score": "La marca debe ser un número comprendido entre 0 y {max}.",
+        "repeated": "Este alumno aparece dos veces en la lista."
+      }
     }
   },
   "permissions": {
@@ -3243,7 +3325,8 @@
       "finance": "Tarifas",
       "organisation": "Organigrama",
       "schedule": "Calendario",
-      "audit": "Registro de auditoría"
+      "audit": "Registro de auditoría",
+      "announcements": "Anuncios"
     },
     "items": {
       "settings_manage": "Gestionar la configuración del colegio",
@@ -3268,7 +3351,8 @@
       "organisation_view": "Consulta el organigrama",
       "organisation_manage": "Cambiar los cargos y quiénes los ocupan",
       "schedule_manage": "Planificar horarios y actividades",
-      "audit_view": "Ver y exportar el registro de auditoría"
+      "audit_view": "Ver y exportar el registro de auditoría",
+      "announcements_manage": "Redactar comunicados para el personal y las familias"
     }
   },
   "fees": {
@@ -3366,7 +3450,7 @@
       "period": "Término",
       "wholeYear": "Todo el año",
       "levels": "A quién se aplica",
-      "levelsHint": "Déjalo en blanco para todos los cursos del centro educativo.",
+      "levelsHint": "Déjalo en blanco para todos los niveles.",
       "allLevels": "Cada nivel",
       "issued": "Aún no se ha emitido ninguna factura | Se ha emitido la factura {count} | Se han emitido las facturas {count}",
       "empty": {
@@ -3477,7 +3561,7 @@
       "action": "Exportar",
       "one": "Factura de exportación {number}",
       "hint": "Para guardar un archivo, selecciona «Guardar como PDF» en la ventana de impresión.",
-      "print": "Imprimir o guardar como PDF",
+      "print": "Imprimir / PDF",
       "batches": "Facturas {total}, en lotes de {size}. Imprime cada lote por separado."
     },
     "issueForm": {
@@ -3488,8 +3572,8 @@
       "class": "Clase",
       "locks": "Una vez emitidas, estas tasas ya no se pueden modificar.",
       "skipRepeated": "Omitir a los alumnos que ya tengan esta factura",
-      "skipRepeatedHint": "Comprueba el título para que a nadie se le cobre dos veces por error.",
-      "check": "Comprueba a quién se le factura",
+      "skipRepeatedHint": "Compara por título de factura para evitar duplicados.",
+      "check": "Vista previa de las facturas",
       "checkTitle": "Compruébalo antes de emitirlo",
       "checkDescription": "Desmarca a cualquier persona a la que no se le deba facturar.",
       "facts": {
@@ -3507,7 +3591,7 @@
       "total": "Total",
       "paid": "Remunerado",
       "balance": "Aún pendiente de pago",
-      "account": "Abrir la cuenta del alumno",
+      "account": "Ver cuenta",
       "print": "Imprimir"
     },
     "bulk": {
@@ -3521,7 +3605,12 @@
       },
       "percent": "Descuento porcentual"
     },
-    "ofTotal": "de {amount}"
+    "ofTotal": "de {amount}",
+    "remind": {
+      "action": "Enviar recordatorio",
+      "title": "¿Se lo recordamos a estas familias?",
+      "description": "Quien pague recibirá un correo electrónico por alumno con el importe total. Las familias a las que se les haya recordado el pago en los últimos tres días quedan excluidas."
+    }
   },
   "applications": {
     "title": "Admisiones",
@@ -3555,7 +3644,7 @@
       "boarding": "Embarque",
       "relationship": "Relación con el niño",
       "phone": "Teléfono",
-      "emailHint": "Te enviamos el enlace privado y cualquier decisión al respecto.",
+      "emailHint": "Recibe tu enlace de seguimiento y tu decisión.",
       "occupation": "Profesión",
       "address": "Dirección",
       "message": "Cualquier cosa que la escuela deba saber"
@@ -3607,7 +3696,7 @@
       "noClass": "Elige una clase más tarde",
       "override": "Inscríbete aunque la clase esté completa",
       "guardian": "Este número de teléfono ya figura en nuestros registros",
-      "guardianHint": "Selecciona la persona ya existente cuando se trate del mismo progenitor, de modo que los hermanos compartan un mismo registro.",
+      "guardianHint": "Selecciona el tutor actual para que los hermanos compartan un mismo registro.",
       "newGuardian": "Alguien nuevo: {name}"
     },
     "intakes": {
@@ -3730,6 +3819,16 @@
     "noSchedule": {
       "title": "Esta semana no tengo nada previsto",
       "description": "Las clases aparecerán aquí en cuanto el colegio publique su horario."
+    },
+    "absences": {
+      "title": "Solicitudes de baja",
+      "report": "Notificar una ausencia",
+      "empty": "No se han registrado ausencias.",
+      "from": "Primer día",
+      "to": "Último día",
+      "send": "Enviar",
+      "withdraw": "Retirar",
+      "withdrawTitle": "¿Quieres retirar esta solicitud?"
     }
   },
   "schedule": {
@@ -3835,7 +3934,7 @@
         "title": "¿Ocultar este horario?",
         "description": "Los profesores y las familias dejarán de ver las lecciones hasta que las vuelvas a publicar."
       },
-      "copy": "Copiar de otro período",
+      "copy": "Copiar término",
       "copyFrom": "Copiar {term}",
       "addLesson": "Añadir una lección",
       "closed": "Este trimestre ya ha finalizado, por lo que su horario ya no puede modificarse.",
@@ -3879,9 +3978,9 @@
         "assembly": "Montaje"
       },
       "lessonName": "Período {number}",
-      "addSlot": "Añade un punto o un salto de línea",
+      "addSlot": "Añadir punto",
       "removeSlot": "Eliminar {name}",
-      "useStarter": "Empieza con un día cualquiera",
+      "useStarter": "Día de inicio",
       "empty": {
         "title": "Aún no me ha venido la regla",
         "description": "Empieza con ocho clases de 40 minutos y dos descansos, y luego adapta los horarios."
@@ -3958,7 +4057,7 @@
       "title": "Aún no hay organigrama",
       "description": "Aparecerá aquí en cuanto el centro educativo añada sus puestos.",
       "manager": "Empieza con una estructura escolar habitual y cámbiale el nombre, o añade puestos uno a uno.",
-      "starter": "Utiliza una estructura inicial"
+      "starter": "Utiliza un árbol de inicio"
     },
     "starter": {
       "board": "Consejo de Administración",
@@ -3978,7 +4077,7 @@
       "reportsTo": "Depende de",
       "top": "Nadie (en la parte superior del organigrama)",
       "holders": "Organizado por",
-      "holdersHelp": "Empleados con una cuenta activa. El puesto no determina lo que pueden hacer; lo que lo determina son las funciones.",
+      "holdersHelp": "Solo personal en activo. Los permisos se basan en las funciones, no en los puestos.",
       "department": "Departamento",
       "school": "Colegio",
       "allSchools": "Todos los colegios"
@@ -4149,7 +4248,17 @@
       "fees_invoices_bulk_post": "Facturas emitidas a varios alumnos",
       "fees_invoices_bulk_cancel_post": "Se han cancelado varias facturas",
       "fees_invoices_bulk_discount_post": "Apliqué un descuento a varias facturas",
-      "learners_cards_get": "Tarjetas de identificación abiertas para imprimir"
+      "learners_cards_get": "Tarjetas de identificación abiertas para imprimir",
+      "auth_login_paused": "El inicio de sesión se ha suspendido tras introducir contraseñas incorrectas",
+      "announcements_delete": "Se ha eliminado un anuncio",
+      "announcements_email_post": "Envié un comunicado por correo electrónico",
+      "announcements_post": "Se ha añadido un anuncio",
+      "announcements_put": "Se ha modificado un anuncio",
+      "attendance_absences_put": "He respondido a una solicitud de ausencia",
+      "family_learners_absences_delete": "He cancelado una solicitud de ausencia",
+      "family_learners_absences_post": "Ha comunicado una ausencia",
+      "fees_reminders_post": "Se han enviado recordatorios de pago",
+      "platform_schools_status_put": "Se ha modificado el acceso de un colegio"
     },
     "exportLimitTitle": "La exportación está incompleta",
     "details": "¿Qué se registró en relación con este cambio?"
@@ -4719,6 +4828,66 @@
       "fees_invoices_bulk_discount_post": {
         "title": "Descuentos ahorrados",
         "description": "Modificados: {changed}. Se han dejado tal cual: {skipped}."
+      },
+      "announcements_delete": {
+        "title": "Anuncio eliminado",
+        "description": "Ya nadie lo ve."
+      },
+      "announcements_email_post_sent": {
+        "title": "Correos electrónicos enviados",
+        "description": "Los tutores que disponían de una dirección de correo electrónico recibieron el comunicado."
+      },
+      "announcements_email_post_failed": {
+        "title": "Algunos correos electrónicos no se han enviado correctamente",
+        "description": "Se han rechazado los correos electrónicos de {failed}. Comprueba la configuración del correo electrónico."
+      },
+      "announcements_email_post_nobody": {
+        "title": "No hay nadie a quien enviar un correo electrónico",
+        "description": "Aquí ningún tutor tiene dirección de correo electrónico."
+      },
+      "announcements_post": {
+        "title": "Anuncio publicado",
+        "description": "Ahora se puede leer «{name}»."
+      },
+      "announcements_put": {
+        "title": "Anuncio guardado",
+        "description": "Se ha actualizado «{name}»."
+      },
+      "attendance_absences_put_approved": {
+        "title": "Ausencia autorizada",
+        "description": "Se ha rellenado el registro correspondiente a {name}."
+      },
+      "attendance_absences_put_declined": {
+        "title": "Las ausencias se redujeron",
+        "description": "La familia de {name} puede ver tu respuesta."
+      },
+      "family_learners_absences_delete": {
+        "title": "Solicitud retirada",
+        "description": "El colegio ya no lo considera una espera."
+      },
+      "family_learners_absences_post": {
+        "title": "Solicitud enviada",
+        "description": "El colegio responderá aquí."
+      },
+      "fees_reminders_post_sent": {
+        "title": "Recordatorios enviados",
+        "description": "Enviado a los alumnos de {sent}. Los de {skipped} quedaron excluidos."
+      },
+      "fees_reminders_post_failed": {
+        "title": "Algunos recordatorios no se han enviado",
+        "description": "Enviado a los alumnos de {sent}, rechazado para {failed}. Comprueba la configuración del correo electrónico."
+      },
+      "fees_reminders_post_nobody": {
+        "title": "No se han enviado recordatorios",
+        "description": "Han pagado, se les ha recordado recientemente o no tienen dirección de correo electrónico."
+      },
+      "platform_schools_status_put_active": {
+        "title": "La escuela vuelve a abrir sus puertas",
+        "description": "Las personas de {name} pueden iniciar sesión."
+      },
+      "platform_schools_status_put_suspended": {
+        "title": "Se suspenden las clases",
+        "description": "{name} se cierra en un minuto."
       }
     },
     "failed": {
@@ -4854,7 +5023,12 @@
     "countryChoose": "Elige un país",
     "countrySearch": "Escribe un nombre o un código, p. ej., GH",
     "currencySearch": "Escribe un código, un nombre o un país",
-    "chooseOrType": "Elige una opción o escribe la tuya propia"
+    "chooseOrType": "Elige una opción o escribe la tuya propia",
+    "announcementTitle": "Por ejemplo, la reunión de la Asociación de Padres y Madres el viernes",
+    "announcementBody": "¿Qué debería saber la gente?",
+    "absenceAnswer": "p. ej., Que te mejores pronto",
+    "absenceNote": "Por ejemplo: tiene una cita en el hospital",
+    "pasteMarks": "Número de matrícula y nota"
   },
   "confirm": {
     "confirm": {
@@ -4982,7 +5156,7 @@
       "twoFactor": {
         "title": "Activa primero el inicio de sesión en dos pasos",
         "description": "Esta página es accesible desde todos los colegios, por lo que tu contraseña por sí sola no basta para abrirla.",
-        "action": "Abrir la configuración de seguridad"
+        "action": "Configuración de seguridad"
       },
       "form": {
         "title": "Crear un colegio",
@@ -5007,6 +5181,19 @@
         "noInvitation": "Todavía no se ha invitado a nadie a dirigir este colegio.",
         "replaces": "Al volver a enviarlo, se sustituye el enlace anterior. Corrige aquí la dirección de correo electrónico si era incorrecta.",
         "send": "Enviar invitación"
+      },
+      "access": "Acceso",
+      "suspended": {
+        "action": "Suspender las clases",
+        "title": "¿Suspender {name}?",
+        "description": "En menos de un minuto, nadie podrá abrir el colegio ni registrarse. No se borra nada.",
+        "hint": "Cierra la escuela para todo el mundo. Los datos se conservan."
+      },
+      "active": {
+        "action": "Volver a abrir",
+        "title": "¿Volver a abrir {name}?",
+        "description": "Todo el mundo puede iniciar sesión como hasta ahora.",
+        "hint": "El colegio está cerrado: nadie puede abrirlo."
       }
     }
   },
@@ -5022,17 +5209,17 @@
     }
   },
   "setup": {
-    "title": "Configuración desde Excel",
+    "title": "Configuración de Excel",
     "description": "Rellena un archivo de Excel y añade a todo el colegio de una sola vez.",
     "action": "Importar desde Excel",
-    "checklist": "Hazlo todo desde Excel",
+    "checklist": "Importar desde Excel",
     "intro": "Añade tu centro educativo, calendario, niveles, asignaturas, clases, personal y alumnos desde un único archivo de Excel. Podrás ver todas las filas antes de guardar nada.",
     "introList": "Añadir o modificar varias entradas a la vez: {list}. Podrás ver todas las filas antes de guardar los cambios.",
     "loadError": "No se han podido cargar los datos de tu centro educativo.",
     "download": {
       "title": "1. Rellena la plantilla",
       "description": "Un archivo con una hoja para cada uno de ellos. Lo que ya tiene tu colegio está rellenado.",
-      "action": "Descargar la plantilla"
+      "action": "Descargar plantilla"
     },
     "upload": {
       "title": "2. Devuélvelo",
@@ -5242,6 +5429,45 @@
       "computing": "Informática",
       "sports": "Deportes",
       "administration": "Administración"
+    }
+  },
+  "announcements": {
+    "title": "Anuncios",
+    "description": "Noticias para el personal y las familias.",
+    "add": "Nuevo anuncio",
+    "edit": "Editar anuncio",
+    "publish": "Publicar",
+    "pinned": "Destacado",
+    "ended": "Finalizado",
+    "until": "Hasta {date}",
+    "emailed": "Enviado por correo electrónico a {date}",
+    "sendEmail": "Correo electrónico de los tutores",
+    "actionsFor": "Acciones para {title}",
+    "loadError": "No se han podido cargar los anuncios",
+    "deleteTitle": "¿Quieres eliminar este anuncio?",
+    "deleteDescription": "«{title}» desaparece para todo el mundo.",
+    "fields": {
+      "title": "Título",
+      "body": "Mensaje",
+      "audience": "¿Quién lo lee?",
+      "target": "Centro educativo, nivel o {class}",
+      "expiresOn": "Mostrar hasta el",
+      "pinned": "Mantener en la parte superior",
+      "email": "Envía un correo electrónico a los tutores ahora mismo"
+    },
+    "audiences": {
+      "everyone": "El personal y las familias",
+      "families": "Familias",
+      "staff": "Solo para el personal"
+    },
+    "empty": {
+      "title": "No hay anuncios",
+      "description": "Aquí se publican las noticias del colegio.",
+      "manager": "Comparte las noticias con el personal y las familias."
+    },
+    "emailConfirm": {
+      "title": "¿Enviar esto por correo electrónico a los tutores?",
+      "description": "Todos los tutores que tengan una dirección de correo electrónico la reciben una vez. No se puede retirar."
     }
   }
 }

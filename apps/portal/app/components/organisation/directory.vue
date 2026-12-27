@@ -70,7 +70,7 @@ function names(position: Position): string {
       />
     </div>
 
-    <div class="surface p-3">
+    <div class="surface overflow-x-auto p-3">
       <!-- UTree leaves open folders out of the server render, so it is drawn in the browser. -->
       <ClientOnly>
         <UTree

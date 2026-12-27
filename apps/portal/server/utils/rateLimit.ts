@@ -9,11 +9,13 @@ type Bucket = { count: number; resetAt: number };
 
 /**
  * Requests per minute and key. Mirrors the bindings in wrangler.jsonc. `bulk` is for signed-in staff
- * inviting a whole class or team one after the other.
+ * inviting a whole class or team one after the other. `drafts` saves on its own while someone types,
+ * and counts per person only: a whole school often shares one internet address.
  */
 const LIMITERS = {
-  auth: { binding: "AUTH_RATE_LIMITER", perMinute: 10 },
-  bulk: { binding: "BULK_RATE_LIMITER", perMinute: 60 },
+  auth: { binding: "AUTH_RATE_LIMITER", perMinute: 10, byIp: true },
+  bulk: { binding: "BULK_RATE_LIMITER", perMinute: 60, byIp: true },
+  drafts: { binding: "DRAFT_RATE_LIMITER", perMinute: 12, byIp: false },
 } as const;
 type Limiter = keyof typeof LIMITERS;
 
@@ -58,11 +60,13 @@ export async function enforceRateLimit(
   subject?: string,
   limiter: Limiter = "auth",
 ): Promise<void> {
-  const { binding: bindingName, perMinute } = LIMITERS[limiter];
+  const { binding: bindingName, perMinute, byIp } = LIMITERS[limiter];
   const scope = event.context.systemAddress
     ? "system"
     : (await resolveTenant(event)).id;
-  const keys = [`${action}:${scope}:ip:${clientIp(event)}`];
+  const keys = byIp || !subject
+    ? [`${action}:${scope}:ip:${clientIp(event)}`]
+    : [];
   if (subject) keys.push(`${action}:${scope}:subject:${subject.toLowerCase()}`);
 
   const binding = getBinding(event, bindingName);

@@ -18,6 +18,7 @@ const label = computed<string>(() =>
         color="neutral"
         variant="ghost"
         size="sm"
+        class="max-md:min-h-9 max-md:min-w-9 justify-center"
         :disabled="refreshing || remaining > 0"
         :aria-label="label"
         :ui="{ leadingIcon: refreshing ? 'animate-spin' : '' }"

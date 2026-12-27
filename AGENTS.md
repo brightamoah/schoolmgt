@@ -305,6 +305,14 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     `<FormBatchModal>`, with what the school typed before first (`mergeSuggestions()`). The lists are in
     `app/utils/places.ts` and `useOptionWords()`; the Excel files use the same ones.
 
+41. **Phones get their own layout, desktop stays as it is.** Decide with `useScreen()` or Tailwind breakpoints.
+    `<AppDataTable>` turns rows into cards by itself; long tab rows use `<AppPageTabs>` or `<AppSectionSelect>`.
+    Labels stay short enough for one line at 360 px, and touch targets are at least 36 px.
+42. **Emails to many people go through `sendNotices()`** (`server/utils/notices.ts`), never one `callService` per
+    person. Addresses stay on the server. Say how many were sent or refused.
+43. **Scripts and connections to other addresses need the content security policy**
+    (`server/utils/contentSecurity.ts`). Never add `'unsafe-inline'` to `script-src`.
+
 ## Hand-drawn illustrations and doodles
 
 1. **Location and naming.** All custom inline SVG illustrations and doodles live in

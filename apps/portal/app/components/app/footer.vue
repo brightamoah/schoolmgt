@@ -4,7 +4,7 @@ const localePath = useLocalePath();
 const { name: tenantName, host: tenantHost } = useTenant();
 const { footerColumns, policyLinks } = usePortalNavigation();
 
-const year = new Date().getFullYear();
+const year = new Date(useRenderTime()).getUTCFullYear();
 
 const siteName = computed<string>(() => tenantName.value || t("app.name"));
 </script>
@@ -79,7 +79,7 @@ const siteName = computed<string>(() => tenantName.value || t("app.name"));
 
       <USeparator
         orientation="vertical"
-        class="mx-1.5 h-4"
+        class="mx-1.5 hidden h-4 sm:block"
       />
 
       <AppLocaleSwitcher />

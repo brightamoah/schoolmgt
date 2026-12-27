@@ -84,13 +84,24 @@ export async function sendTenantMail(event: H3Event, input: NotifyInput): Promis
   }
 }
 
+const RETRY_AFTER_MS = 2000;
+
 /**
- * Authentication mail is best-effort: a delivery failure must not roll back account changes.
- * The user can request a new verification or reset link from the portal.
+ * Authentication mail is best-effort: a delivery failure must not roll back account changes, and the
+ * user can request a new link from the portal. It is sent after the answer, so a slow mail server keeps
+ * nobody waiting and the time taken does not tell which addresses have an account.
  */
-export async function sendAuthMail(event: H3Event, input: NotifyInput): Promise<void> {
+export function sendAuthMail(event: H3Event, input: NotifyInput): void {
+  const delivery = deliver(event, input);
+  void event.req.waitUntil?.(delivery);
+}
+
+async function deliver(event: H3Event, input: NotifyInput): Promise<void> {
   try {
-    await sendTenantMail(event, input);
+    await sendTenantMail(event, input).catch(async () => {
+      await new Promise(resolve => setTimeout(resolve, RETRY_AFTER_MS));
+      await sendTenantMail(event, input);
+    });
   }
   catch (error) {
     console.error("[identity] auth mail delivery failed", {

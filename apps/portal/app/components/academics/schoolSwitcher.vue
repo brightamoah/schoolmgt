@@ -22,14 +22,15 @@ const model = computed<string | undefined>({
     v-if="institutions.length > 1"
     :label="t('academics.school')"
     orientation="horizontal"
-    :ui="{ root: 'items-center gap-3', label: 'text-muted' }"
+    class="w-full sm:w-auto"
+    :ui="{ root: 'items-center gap-3', label: 'shrink-0 text-muted', container: 'min-w-0 flex-1 sm:flex-initial' }"
   >
     <USelectMenu
       v-model="model"
       :items="items"
       value-key="value"
       icon="i-lucide-school"
-      class="min-w-56"
+      class="w-full sm:w-auto sm:min-w-56"
     />
   </UFormField>
 </template>

@@ -10,6 +10,8 @@ declare module "#auth-utils" {
     permissions: Permission[];
     /** Runs the whole system and may create schools; refreshed with every session check. */
     platformAdmin?: boolean;
+    /** The school requires two-step sign-in: until it is set up, only the security page opens. */
+    twoFactorSetup?: boolean;
     tenantId: string;
     tenantSlug: string;
   }

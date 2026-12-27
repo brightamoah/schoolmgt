@@ -94,19 +94,11 @@ async function remove() {
 <template>
   <div class="space-y-3">
     <div class="flex flex-wrap items-center gap-4">
-      <UAvatar
-        v-if="preview"
-        :as="{ img: 'img' }"
-        :src="preview"
-        :alt="name"
-        class="size-20 text-2xl"
-      />
-
       <LearnersAvatar
-        v-else
         :learner-id="learnerId ?? ''"
         :name="name"
         :version="version"
+        :preview="preview"
         class="size-20 text-2xl"
       />
 

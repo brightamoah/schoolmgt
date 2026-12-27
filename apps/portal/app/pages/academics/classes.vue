@@ -258,7 +258,7 @@ function onSaved(academicYearId: string) {
           value-key="value"
           :aria-label="t('academics.classes.year')"
           icon="i-lucide-calendar-range"
-          class="w-56"
+          class="w-full sm:w-56"
         />
 
         <SetupImportButton list="classes" />

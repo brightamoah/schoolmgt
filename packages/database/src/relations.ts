@@ -487,6 +487,23 @@ export const relations = defineRelations(schema, r => ({
       optional: false,
     }),
   },
+  announcements: {
+    level: r.one.educationLevels({
+      from: r.announcements.levelId,
+      to: r.educationLevels.id,
+    }),
+    classGroup: r.one.classGroups({
+      from: r.announcements.classGroupId,
+      to: r.classGroups.id,
+    }),
+  },
+  absenceRequests: {
+    learner: r.one.learners({
+      from: r.absenceRequests.learnerId,
+      to: r.learners.id,
+      optional: false,
+    }),
+  },
   activities: {
     classGroup: r.one.classGroups({
       from: r.activities.classGroupId,

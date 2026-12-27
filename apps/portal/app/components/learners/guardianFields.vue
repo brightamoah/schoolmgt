@@ -113,7 +113,6 @@ function siblings(match: GuardianMatch): string {
     >
       <UFormField
         :label="t('learners.guardian.phone')"
-        :hint="t('learners.guardian.phoneHint')"
         required
         class="sm:col-span-2"
       >

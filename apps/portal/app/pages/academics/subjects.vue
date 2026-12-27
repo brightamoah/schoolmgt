@@ -130,7 +130,7 @@ function actions(course: Course): DropdownMenuItem[][] {
           icon="i-lucide-search"
           :placeholder="t('common.search')"
           :aria-label="t('common.search')"
-          class="w-56"
+          class="w-full sm:w-56"
         />
 
         <SetupImportButton list="subjects" />

@@ -28,6 +28,10 @@ export const tenantDomainSchema = z.object({
 
 export type TenantDomain = z.infer<typeof tenantDomainSchema>;
 
+/** Who must use two-step sign-in. Mirrors `tenant.two_factor_policy`. */
+export const twoFactorPolicySchema = z.enum(["optional", "managers", "staff"]);
+export type TwoFactorPolicy = z.infer<typeof twoFactorPolicySchema>;
+
 export const tenantSettingsSchema = z.object({
   id: uuidV7Schema,
   slug: z.string().min(1),
@@ -36,6 +40,7 @@ export const tenantSettingsSchema = z.object({
   default_locale: appLocaleSchema,
   timezone: z.string().min(1),
   self_signup_enabled: z.boolean(),
+  two_factor_policy: twoFactorPolicySchema,
   primary_color: themePrimaryColorSchema,
   neutral_color: themeNeutralColorSchema,
   created_at: z.iso.datetime(),
@@ -51,6 +56,7 @@ export const tenantSettingsInputSchema = z.object({
   default_locale: appLocaleSchema,
   timezone: timeZoneSchema,
   self_signup_enabled: z.boolean(),
+  two_factor_policy: twoFactorPolicySchema.default("optional"),
   primary_color: themePrimaryColorSchema.default("brand"),
   neutral_color: themeNeutralColorSchema.default("zinc"),
 });

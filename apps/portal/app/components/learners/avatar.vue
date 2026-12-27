@@ -2,7 +2,7 @@
 import type { AvatarProps } from "@nuxt/ui";
 
 /** A learner's photo, or their initials. The photo's address only works for people allowed to see it. */
-const { learnerId, name, version = null, size = "sm", family = false } = defineProps<{
+const { learnerId, name, version = null, size = "sm", family = false, preview = null } = defineProps<{
   learnerId: string;
   name: string;
   /** `photo_version` of the learner. */
@@ -10,12 +10,14 @@ const { learnerId, name, version = null, size = "sm", family = false } = defineP
   size?: AvatarProps["size"];
   /** Use the address for guardians and learners instead of the one for staff. */
   family?: boolean;
+  /** A picture that was just chosen and is not saved yet. */
+  preview?: string | null;
 }>();
 
 const src = computed<string | undefined>(() =>
-  version
+  preview ?? (version
     ? `/api/${family ? "family/learners" : "learners"}/${learnerId}/photo?v=${version}`
-    : undefined);
+    : undefined));
 </script>
 
 <template>
@@ -28,7 +30,7 @@ const src = computed<string | undefined>(() =>
     :size="size"
     :style="{ backgroundColor: generateColor(learnerId) }"
     :ui="{
-      fallback: 'text-white',
+      fallback: 'text-ink-highlighted',
     }"
     loading="lazy"
   />

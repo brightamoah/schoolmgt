@@ -59,7 +59,7 @@ export default defineHandler(async (event) => {
     throw new HTTPError(errors[result.error]);
   }
 
-  await sendAuthMail(event, {
+  sendAuthMail(event, {
     tenantId: tenant.id,
     to: result.user.email,
     template: "password_changed",

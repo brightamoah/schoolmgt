@@ -357,7 +357,7 @@ function onSaved(learner: Learner) {
           :items="statusItems"
           value-key="value"
           :aria-label="t('common.status')"
-          class="w-40"
+          class="min-w-36 flex-1 sm:w-40 sm:flex-none"
         />
 
         <USelectMenu
@@ -366,7 +366,7 @@ function onSaved(learner: Learner) {
           :items="levelItems"
           value-key="value"
           :aria-label="terms.level"
-          class="w-40"
+          class="min-w-36 flex-1 sm:w-40 sm:flex-none"
         />
 
         <USelectMenu
@@ -375,7 +375,7 @@ function onSaved(learner: Learner) {
           :items="classItems"
           value-key="value"
           :aria-label="terms.class"
-          class="w-40"
+          class="min-w-36 flex-1 sm:w-40 sm:flex-none"
         />
 
         <USelectMenu
@@ -384,7 +384,7 @@ function onSaved(learner: Learner) {
           :items="houseItems"
           value-key="value"
           :aria-label="t('learners.form.house')"
-          class="w-40"
+          class="min-w-36 flex-1 sm:w-40 sm:flex-none"
         />
 
         <UButton

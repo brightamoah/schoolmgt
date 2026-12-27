@@ -15,6 +15,12 @@ import { recordRefusal } from "../../../../utils/audit";
 import { issueSignInChallenge } from "../../../../utils/authTokens";
 import { getDatabase } from "../../../../utils/db";
 import { openSession, tenantAccessDenied } from "../../../../utils/signIn";
+import {
+  countWrongPassword,
+  forgetWrongPasswords,
+  requireSignInAllowed,
+  signInPaused,
+} from "../../../../utils/signInPause";
 import { requireOpenTenant } from "../../../../utils/tenantAccess";
 
 defineRouteMeta({
@@ -26,6 +32,7 @@ defineRouteMeta({
     responses: {
       200: { description: "Authenticated" },
       401: { description: "Invalid credentials" },
+      429: { description: "SIGN_IN_PAUSED: too many wrong passwords for this address" },
       403: { description: "Email not verified, account unavailable or no access to this tenant" },
     },
   },
@@ -44,6 +51,8 @@ export default defineHandler(async (event) => {
   const db = getDatabase(event);
   const tenant = await requireOpenTenant(db, input.tenant_id);
 
+  await requireSignInAllowed(db, input.email);
+
   const user = await findUserByEmail(db, input.email);
   // Unknown emails burn the same PBKDF2 work so timing does not reveal which accounts exist.
   const passwordValid = user
@@ -51,9 +60,19 @@ export default defineHandler(async (event) => {
     : await verifyPasswordAgainstDummy(input.password);
 
   if (!user || !passwordValid) {
-    await recordRefusal(event, db, { tenantId: tenant.id, action: "auth_login_failed", subjectLabel: input.email });
-    throw invalidCredentials();
+    const pausedUntil = await countWrongPassword(db, input.email);
+    await recordRefusal(event, db, {
+      tenantId: tenant.id,
+      action: pausedUntil
+        ? "auth_login_paused"
+        : "auth_login_failed",
+      subjectLabel: input.email,
+    });
+    throw pausedUntil
+      ? signInPaused(pausedUntil)
+      : invalidCredentials();
   }
+  await forgetWrongPasswords(db, input.email);
 
   // Only reachable with the correct password, so these messages do not enumerate accounts.
   if (!user.emailVerifiedAt) {

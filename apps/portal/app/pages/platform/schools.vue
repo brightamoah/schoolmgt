@@ -197,6 +197,7 @@ const columns = computed<TableColumn<PlatformSchool>[]>(() => [
       :key="selected.id"
       v-model:open="detailsOpen"
       :school="selected"
+      @changed="refresh()"
     />
   </div>
 </template>

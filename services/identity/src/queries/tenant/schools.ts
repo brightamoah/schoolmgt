@@ -72,6 +72,10 @@ export async function lockSchool(db: DbClient, id: string) {
   await db.select({ id: tenants.id }).from(tenants).where(eq(tenants.id, id)).for("update");
 }
 
+export async function setSchoolStatus(db: DbClient, id: string, status: "active" | "suspended") {
+  await db.update(tenants).set({ status }).where(eq(tenants.id, id));
+}
+
 type NewSchool = { id: string; name: string; slug: string; timezone: string; defaultLocale: AppLocale };
 
 /** Adds the school; false when its short name is taken. */

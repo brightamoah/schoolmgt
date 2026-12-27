@@ -136,7 +136,7 @@ function actions(invitation: Invitation): DropdownMenuItem[][] {
         <li
           v-for="invitation in invitations"
           :key="invitation.id"
-          class="flex items-center gap-4 px-5 py-3.5"
+          class="flex flex-wrap items-center gap-3 px-4 py-3.5 sm:flex-nowrap sm:gap-4 sm:px-5"
         >
           <div class="min-w-0 flex-1 space-y-0.5">
             <p class="flex flex-wrap items-center gap-2 text-sm font-medium text-highlighted">

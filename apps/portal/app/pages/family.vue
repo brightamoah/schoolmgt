@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { FamilyPage } from "@athena/contracts";
+import type { Announcement, FamilyPage } from "@athena/contracts";
 import type { SelectMenuItem, TabsItem } from "@nuxt/ui";
 
 definePageMeta({
@@ -21,7 +21,17 @@ const selectedId = computed<string | null>(() => {
   return (learners.value.find(item => item.id === wanted) ?? learners.value[0])?.id ?? null;
 });
 const termId = ref<string | undefined>(undefined);
-const tab = ref<string>("results");
+const tab = ref<string>(route.query.tab === "attendance"
+  ? "attendance"
+  : "results");
+
+const { data: news } = useFetch<{ data: Announcement[] }>("/api/family/announcements", {
+  method: "GET",
+  key: "family-announcements",
+  lazy: true,
+  server: false,
+});
+const announcements = computed<Announcement[]>(() => news.value?.data ?? []);
 
 function select(id: string) {
   termId.value = undefined;
@@ -128,6 +138,25 @@ function print() {
       key="content"
       class="space-y-6"
     >
+      <section
+        v-if="announcements.length > 0"
+        class="space-y-3"
+      >
+        <h2 class="text-base font-semibold text-highlighted">
+          {{ t("announcements.title") }}
+        </h2>
+
+        <ul class="max-h-96 divide-y divide-default overflow-y-auto surface">
+          <li
+            v-for="item in announcements"
+            :key="item.id"
+            class="p-4"
+          >
+            <AnnouncementsCard :announcement="item" />
+          </li>
+        </ul>
+      </section>
+
       <header class="flex flex-wrap items-start justify-between gap-4">
         <div class="flex min-w-0 items-center gap-4">
           <LearnersAvatar
@@ -155,7 +184,7 @@ function print() {
           :items="learnerItems"
           value-key="value"
           :aria-label="t('family.choose')"
-          class="w-56"
+          class="w-full sm:w-56"
           @update:model-value="select(String($event))"
         />
       </header>
@@ -165,7 +194,7 @@ function print() {
         :items="tabs"
         variant="link"
         class="w-full"
-        :ui="{ list: 'border-b border-default', content: 'pt-6' }"
+        :ui="{ list: 'overflow-x-auto overflow-y-hidden [scrollbar-width:none] border-b border-default', trigger: 'shrink-0', content: 'pt-6' }"
       >
         <template #results>
           <div class="space-y-4">
@@ -177,7 +206,7 @@ function print() {
                 value-key="value"
                 :loading="status === 'pending'"
                 :aria-label="t('family.term')"
-                class="w-48"
+                class="w-full sm:w-48"
                 @update:model-value="termId = String($event)"
               />
 
@@ -217,7 +246,16 @@ function print() {
         </template>
 
         <template #attendance>
-          <AttendanceLearnerDetails :summary="page.attendance" />
+          <div class="space-y-8">
+            <FamilyAbsences
+              v-if="page.learner.relationship"
+              :key="page.learner.id"
+              :learner-id="page.learner.id"
+              :institution="page.institution"
+            />
+
+            <AttendanceLearnerDetails :summary="page.attendance" />
+          </div>
         </template>
 
         <template #fees>

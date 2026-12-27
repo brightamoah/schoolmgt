@@ -1,9 +1,17 @@
 import { z } from "zod";
 import { apiEnvelopeSchema, isoDateSchema, uuidV7Schema } from "../common";
+import { audienceQuerySchema, audienceWithTenantQuerySchema } from "./audience";
 import { residencySchema } from "./learners";
 
 /** Cards on one print page: photos of more would take too long to load. */
 export const ID_CARD_PAGE_SIZE = 60;
+
+/** `preview` answers with the counts and one sample card, so choosing people hands out nobody's details. */
+const previewField = {
+  preview: z.stringbool().default(false),
+};
+export const idCardQuerySchema = audienceQuerySchema.safeExtend(previewField);
+export const idCardWithTenantQuerySchema = audienceWithTenantQuerySchema.safeExtend(previewField);
 
 export const idCardLearnerSchema = z.object({
   id: uuidV7Schema,

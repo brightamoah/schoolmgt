@@ -5,6 +5,7 @@ export default defineHandler(async (event) => {
   const tenant = await resolveTenant(event);
   const input = await readValidatedBody(event, signupRequestSchema.parse);
   await enforceRateLimit(event, "signup", input.email);
+  await requireHumanCheck(event);
 
   return callService(
     event,

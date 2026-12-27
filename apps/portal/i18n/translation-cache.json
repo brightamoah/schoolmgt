@@ -193,8 +193,8 @@
       "value": "Nous avons envoyé un lien de vérification à {email}. Ouvrez-le pour activer votre compte {tenant}."
     },
     "auth.signup.resend": {
-      "sourceHash": "900852de7cb8725f4e7f6ea076b7a7be127729c5510212f13973a14640fd232a",
-      "value": "Renvoyer l'e-mail de vérification"
+      "sourceHash": "4f44603ef678e4cb0e4a4bbfd50c6dff498ea5239cc1f1a59b9cb8b759e4ef28",
+      "value": "Renvoyer l'e-mail"
     },
     "auth.signup.resent": {
       "sourceHash": "10399378985a95455b926561e133138e739dba155f9dd94e76ffffd5d8f7ec96",
@@ -233,8 +233,8 @@
       "value": "Saisissez votre e-mail pour demander un nouveau lien de vérification."
     },
     "auth.verify.resend": {
-      "sourceHash": "900852de7cb8725f4e7f6ea076b7a7be127729c5510212f13973a14640fd232a",
-      "value": "Renvoyer l'e-mail de vérification"
+      "sourceHash": "4f44603ef678e4cb0e4a4bbfd50c6dff498ea5239cc1f1a59b9cb8b759e4ef28",
+      "value": "Renvoyer l'e-mail"
     },
     "auth.verify.resent": {
       "sourceHash": "b3fb007eda763c2746e087259c588ea76a542a3b93cad8e6eec331dfcaab156e",
@@ -297,8 +297,8 @@
       "value": "Votre mot de passe a été modifié et toutes les autres sessions ont été déconnectées."
     },
     "auth.reset.signInAgain": {
-      "sourceHash": "0c77656273dde0f767015ff3c72fdc35db2d52a52901f1ccf5f93f74689ec079",
-      "value": "Se connecter avec le nouveau mot de passe"
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Se connecter"
     },
     "auth.reset.error": {
       "sourceHash": "81af3a42112c1814702d64af7bf9f387ceb7f7263adf2920b637de2ac5253c8f",
@@ -345,8 +345,8 @@
       "value": "Cet établissement envoie ses e-mails via son propre serveur SMTP."
     },
     "admin.mail.descriptionDefault": {
-      "sourceHash": "0f732c66ed1f43cefd7076de089d942d8f7b5f6313fd569f76268df2ec3874c8",
-      "value": "Cet établissement utilise actuellement le SMTP de l'application. Enregistrez le serveur SMTP de votre école ci-dessous pour que la vérification, la réinitialisation et les e-mails scolaires viennent de votre propre domaine."
+      "sourceHash": "405bd5aa6b66792a50f4a117b354b63b98ffd4b892d2cfeca0596ee8905e3056",
+      "value": "Utilisation du SMTP par défaut de la plateforme. Ajoutez votre serveur ci-dessous pour envoyer des e-mails depuis votre propre domaine."
     },
     "admin.mail.tenantBadge": {
       "sourceHash": "3162087c82e68389b950b3d95623fe753d8c0d50770a937394a9af25f48a78bf",
@@ -373,8 +373,8 @@
       "value": "Mot de passe SMTP"
     },
     "admin.mail.passwordHint": {
-      "sourceHash": "d2059827d66f8f596d976add82b1f7a9ef34c30368652ccb5995104ddc97d749",
-      "value": "Le mot de passe est chiffré au repos et n'est plus jamais affiché. Saisissez-le à nouveau pour enregistrer."
+      "sourceHash": "f571e8fca305d309daf4077d5ca63feac1d4d50c2162900fc1462c0218b9f89b",
+      "value": "Chiffré et ne s'affichera plus jamais. Saisissez-le à nouveau lors de l'enregistrement."
     },
     "admin.mail.fromName": {
       "sourceHash": "b28f93eabf3b40d2ab6ac8cbdaaa626434d302168d2a6451e8d54cccbcc192c7",
@@ -541,8 +541,8 @@
       "value": "Plateforme"
     },
     "home.bento.title": {
-      "sourceHash": "9aa6adcf5f80f53d31c3a42091e0d59eaf3aa4219320559743318e50090b889f",
-      "value": "Tout ce dont votre établissement a besoin"
+      "sourceHash": "8154f4d9f7ecac294e1149ed9d8c1da24328518a11879b8c5cae097261a55676",
+      "value": "Tout ce dont votre école a besoin"
     },
     "home.bento.description": {
       "sourceHash": "5bde62f5b125d205915853e172cfeec8ec132650468408cba38abfe261e68677",
@@ -1385,12 +1385,12 @@
       "value": "Paramètres"
     },
     "home.preview.data.staff.metrics.attendance.label": {
-      "sourceHash": "c1d0cb1953b56cbe6a3cdfc3a751b55db11f39b1c9be4a68bc9c5744ceef9f00",
-      "value": "Présences du jour"
+      "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
+      "value": "Présence"
     },
     "home.preview.data.staff.metrics.attendance.meta": {
-      "sourceHash": "6319002152a281017d261739008356f3594d38c8a72cf31b9ce929d052876527",
-      "value": "+0,6 % cette semaine"
+      "sourceHash": "f5cdaa4b79674438cb6400a714ae1649f63278fc7f1af08f29800c602e9d66a6",
+      "value": "+0,6 %"
     },
     "home.preview.data.staff.metrics.activeClasses.label": {
       "sourceHash": "0350125216845d518b57815d162d81248da7abc1ca33b175f148a49ca8d25b6d",
@@ -1953,8 +1953,8 @@
       "value": "Appareils connectés à votre compte au sein de cet établissement. Déconnectez ceux que vous ne reconnaissez pas."
     },
     "settings.sessions.revokeOthers": {
-      "sourceHash": "2e75111bfa435de018488018629773de1f8eac4e393b479979c45ce06af1944b",
-      "value": "Se déconnecter des autres appareils"
+      "sourceHash": "dd53370b3c227b5769c33f24bb20930b9c85bbb3ea9bfb7a01704c07a96f17af",
+      "value": "Déconnecter les autres utilisateurs"
     },
     "settings.sessions.revoke": {
       "sourceHash": "48f0d3d397d49f135f116d947a805b49f084f637154a8e9913e7233a11dc16a0",
@@ -2053,8 +2053,8 @@
       "value": "Inscription en libre-service"
     },
     "settings.institution.selfSignupHint": {
-      "sourceHash": "bd9603b9aa6ce667eaadaabf16bfff34c88aa388751836124ea124944e822bc1",
-      "value": "Permettez aux élèves et aux tuteurs de créer leurs propres comptes. Lorsque cette option est désactivée, la création de comptes se fait uniquement sur invitation."
+      "sourceHash": "bade3963470c5e9136a59edd3f19925603911354c4338d8a7e66af8fcd6b2fc6",
+      "value": "Permettre aux apprenants et aux tuteurs de s'inscrire sans invitation."
     },
     "settings.institution.domainsTitle": {
       "sourceHash": "74d8f5da55abb07ea43e497e2460986fc01a668607ec27d9d9e2651858b899d2",
@@ -2173,8 +2173,8 @@
       "value": "Session active de l'appareil"
     },
     "admin.dashboard.readiness.customMail": {
-      "sourceHash": "0ddcc8cc6d3599d73337d85e5056292b7406ea7476dc46d55ccd11ac2753827b",
-      "value": "SMTP de l'établissement configuré"
+      "sourceHash": "0fc81a57bcf5d62d1040150171f2eba11df2b12f0dd6f76c9035359a851a3bfb",
+      "value": "Serveur de messagerie propre"
     },
     "admin.dashboard.readiness.verifiedDomain": {
       "sourceHash": "308f047de1ea935ee682829c732417afb65c174c7b8608675fc37eb1e59b3bae",
@@ -2605,8 +2605,8 @@
       "value": "Écoles et campus"
     },
     "settings.schools.description": {
-      "sourceHash": "a55b7d05f695327024223a40023ae16fd078d8218d0ece9bf0ba4afadc900787",
-      "value": "Chaque établissement gère son propre calendrier, ses niveaux et ses classes. Ajoutez un autre établissement si votre institution en gère plusieurs."
+      "sourceHash": "36bdabdf8f9c9123afe201702f37c0f839d77d6bdab2b2f369a92b183309539b",
+      "value": "Chaque établissement dispose de son propre calendrier, de ses propres niveaux et de ses propres classes."
     },
     "settings.schools.add": {
       "sourceHash": "b1326538a0bb811898332e9bd456ad7913fdb0db0d939b7f2e2cab294e2eb535",
@@ -2757,8 +2757,8 @@
       "value": "Campus principal"
     },
     "settings.schools.form.isMainHint": {
-      "sourceHash": "891bc9766d035df4fb2cbe449d115ea113b24a442bea19f1e8616965ae11e08d",
-      "value": "Le campus principal est utilisé lorsqu'aucune autre option n'est sélectionnée."
+      "sourceHash": "daaa5f1424ca7d31a299f5ecfadf9fc87b9de533c381fe0f94869469fd5f3edd",
+      "value": "Campus par défaut pour cet établissement."
     },
     "settings.schools.form.campusTimezone": {
       "sourceHash": "b9fe1464783e1c0d3a12dbde2686e883482a4fa03f33351af3e576d7a9d32fe0",
@@ -2869,8 +2869,8 @@
       "value": "Programmes"
     },
     "academics.tabs.subjects": {
-      "sourceHash": "1b7c48fab8f382586445b0aeeeff3bdd2767bce1fc06a90f513258128876167b",
-      "value": "Matières et cours"
+      "sourceHash": "1a7529ab14fd6195f5dd87d8e4beccb72c33d9fe45537877349cd639a8fb3bac",
+      "value": "Matières"
     },
     "academics.tabs.classes": {
       "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
@@ -3109,8 +3109,8 @@
       "value": "Modifier"
     },
     "academics.levels.useTemplate": {
-      "sourceHash": "957dbcd26c85aa133c8a148d497154f110ac02218e09d7d2913f9a2355cb1648",
-      "value": "Configuration à partir d'un modèle"
+      "sourceHash": "351dd54e532779ce0529adaf7aeb9f2b4eea977aa3bba921ed2362a4c2018b7e",
+      "value": "Utiliser le modèle"
     },
     "academics.levels.empty.title": {
       "sourceHash": "11753b2ea1999d62eeeca3a0c4f9cc9986953104e0a0980acb326c306f39f84c",
@@ -3169,8 +3169,8 @@
       "value": "En cours d'utilisation"
     },
     "academics.levels.form.activeHint": {
-      "sourceHash": "e55f29f5588cf4e516b321eb41903e039c58046a90614d0697853b74b7440a09",
-      "value": "Les entrées masquées restent dans les anciennes fiches, mais ne peuvent pas être sélectionnées pour les nouvelles classes."
+      "sourceHash": "52089731a54d83a24a44fd73b51bd09046a0293c3e7fd60bfc621ec7a3d004ea",
+      "value": "Les niveaux cachés ne peuvent pas être sélectionnés pour les nouvelles classes."
     },
     "academics.programmes.title": {
       "sourceHash": "7848722e77625dbba9b31923da41d5ef2f59786060bc92ef5b288e9785f9e087",
@@ -3869,8 +3869,8 @@
       "value": "Numéro d'immatriculation"
     },
     "settings.schools.form.registrationHint": {
-      "sourceHash": "f9232ff719a8e912cc53c63e940fafe0a08670e62161bababa93d89b62075414",
-      "value": "Licence GES ou NaSIA, code EMIS ou numéro attribué par votre autorité de régulation."
+      "sourceHash": "56c65b4c34d85f0e77636f74521d92a39d16f72d85233a54d71eae56c74b9bb6",
+      "value": "Numéro de licence, code EMIS ou code de l'autorité de régulation."
     },
     "settings.schools.form.district": {
       "sourceHash": "3ad5535e63b65d9d3a6cef6fa1092076ee88b4b1e0d51324249c4b1120b3fa91",
@@ -4241,8 +4241,8 @@
       "value": "Niveaux proposés par cet établissement"
     },
     "settings.schools.planner.stagesHint": {
-      "sourceHash": "399fff8124305442d02b961e6fd3ce90367b88ba6d310c94057d6a768f9c2c71",
-      "value": "Cochez tous les niveaux enseignés par l'établissement. De nombreuses écoles primaires et secondaires proposent des services de crèche jusqu'au collège ; la plupart des lycées sont des établissements autonomes."
+      "sourceHash": "0d20c39b0f9b5b518a420e52cefe9151a391f2031e2f6008728c9814088901af",
+      "value": "Sélectionnez tous les niveaux enseignés dans cet établissement."
     },
     "settings.schools.planner.naming": {
       "sourceHash": "a64cb3fcdcf665a2b8d0b69efb112112ca59b2ab29d43e408b382892912efe4a",
@@ -4749,8 +4749,8 @@
       "value": "Carte d'identité nationale"
     },
     "learners.form.nationalIdHelp": {
-      "sourceHash": "cc145377c021305ca2f38149b9ebb4805fc91353a630ef9226512bfc46da8e2c",
-      "value": "Code PIN de la Ghana Card, NIN, numéro de passeport ou tout autre numéro national."
+      "sourceHash": "e54267a566c3b9fa39f058e241030f5ca1c99bb5d5619a1d073087c70be051e9",
+      "value": "Carte d'identité nationale, passeport ou code PIN."
     },
     "learners.form.homeLanguage": {
       "sourceHash": "8e5c35ccc834b89f7c85c3eeed4e65aa166866c87cab750e3b3f13b89a45762f",
@@ -4769,8 +4769,8 @@
       "value": "Numéro d'inscription"
     },
     "learners.form.admissionNumberHelp": {
-      "sourceHash": "c8b8a7081540e62d6037767769684ba120f31bfaeeaa1e5bf2949d8c30ec51ad",
-      "value": "Laissez ce champ vide pour que la numérotation se fasse automatiquement, par exemple {example}."
+      "sourceHash": "f1e8b2e71c071c1cfe4ddaa1694dac64cc643614e9adafe701578fc2b2c4fd49",
+      "value": "Laissez ce champ vide pour une numérotation automatique (par exemple : {example})."
     },
     "learners.form.admissionDate": {
       "sourceHash": "ad5111210cc88d254b750085e39951a48ea9fac87dffc818cd04b250c37f1c3d",
@@ -4809,8 +4809,8 @@
       "value": "Ancienne école"
     },
     "learners.form.guardiansHelp": {
-      "sourceHash": "50516bfafb57b74996a8eb40345f4514cfbfe28fea1c961a824d1b03b1a36555",
-      "value": "Indiquez au moins une personne que l'établissement scolaire pourra contacter. Un numéro déjà enregistré dans votre dossier permet d'identifier le tuteur actuel ; les frères et sœurs partagent donc un seul contact."
+      "sourceHash": "0cdbf46592188c12755f5ab5d54ccff0c991fc0ab9e39ae13250942230d06de4",
+      "value": "Les numéros de téléphone existants sont automatiquement associés, ce qui permet aux frères et sœurs de partager un seul contact."
     },
     "learners.form.healthHelp": {
       "sourceHash": "aeaa0339ca0c8ca01d47f8d4298f4c8cf16e7d73591b5220b7f9f20c3f0f7e73",
@@ -5001,8 +5001,8 @@
       "value": "Les Gardiens"
     },
     "learners.profile.tabs.enrolments": {
-      "sourceHash": "c462a3ed3f38706ade0a8a6882761ff110b264e1c11393e633d9ef26377c14f8",
-      "value": "Historique des inscriptions"
+      "sourceHash": "4fb0747cbaea3377f6425f73ee74c82c08ca8fec295a79220a3ea4b5b69ee33d",
+      "value": "Inscriptions"
     },
     "learners.profile.tabs.attendance": {
       "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
@@ -5185,8 +5185,8 @@
       "value": "Actif"
     },
     "learners.houses.form.activeHelp": {
-      "sourceHash": "c3568a06f3445730fea6e80a8bf83a25250d86188fbafd0cfdbef4cfc645c4d7",
-      "value": "Les maisons inactives restent dans les dossiers des apprenants, mais ne peuvent pas être sélectionnées pour les nouveaux apprenants."
+      "sourceHash": "20b7ef1c50e1ad421dba462ddfd1d3d9bc162eeaac80f856641b48fae015df78",
+      "value": "Les maisons inactives ne peuvent pas être choisies pour les nouveaux élèves."
     },
     "learners.houses.empty.title": {
       "sourceHash": "b157e071d33734347a11995f57b8412135b5e7b0a1a8c1507a43ad59bd71979c",
@@ -5380,10 +5380,6 @@
       "sourceHash": "534520e500e0bad080d83282de79d94a018b838ae4553c94560929ab782363b2",
       "value": "Faire l'appel"
     },
-    "attendance.day.notSchoolDay": {
-      "sourceHash": "1f29fa5930c0229ea94f80be83ebb45ba4e3e12ef20b1a9260e0e2777eee7b7a",
-      "value": "Ce n'est pas un jour d'école. Les registres peuvent toujours être consultés, mais ne peuvent pas être emportés."
-    },
     "attendance.day.noYear.title": {
       "sourceHash": "8782291203f7f3d7077def093b7cad21897446da9ae0cd5248e2db71106ed88b",
       "value": "Aucune année scolaire ne correspond à cette date"
@@ -5465,12 +5461,12 @@
       "value": "Modifications non enregistrées"
     },
     "attendance.register.allPresent": {
-      "sourceHash": "201508a29adc805a59de14b12f963d790b14dfd9db6c929359377a3fe4966f48",
-      "value": "Cochez tous les noms des personnes présentes"
+      "sourceHash": "36ed29d8bce0e46b9225669d30f95778e8f7cb7b09cb9dbb50a2e4ebe11b5bc0",
+      "value": "Tous présents"
     },
     "attendance.register.restPresent": {
-      "sourceHash": "93c2a905e745c9fb69d13e145918416c2343518af88936437d5fb708eff375c6",
-      "value": "Cochez la case « présent » pour les autres"
+      "sourceHash": "30dbaed8fb45339991d9080c6ada350f383ef8204c52c9c4f559b782145fdec3",
+      "value": "Repos présent"
     },
     "attendance.register.saveDraft": {
       "sourceHash": "3de100106dd4e52eaa1f8a07bb71180adf2046a5ed79cbd6dcbb3a5d8505f01a",
@@ -5485,8 +5481,8 @@
       "value": "Enregistrer les modifications"
     },
     "attendance.register.history": {
-      "sourceHash": "8d1c846a2f498d85d86fe13885a520d293d02d05c9a8c9e71f83abee0d255981",
-      "value": "Historique des modifications ({count})"
+      "sourceHash": "faf54f2e4c5edb6ce4b90b801c5d11f9f0ccefc1b224e965510d8f593bae24b3",
+      "value": "Historique ({count})"
     },
     "attendance.register.reload": {
       "sourceHash": "f8f721497cac5c2938a4f2ed3189fa00404f80cbd587e6dc62dd3ff7a99eb9f5",
@@ -5523,10 +5519,6 @@
     "attendance.register.locked.class_archived": {
       "sourceHash": "bf5f8102ca3fda61b3103478d1fc571bc4130ba66eaa63193bd6053729ec166a",
       "value": "Ce cours est archivé. Ses registres peuvent être consultés, mais ne peuvent pas être modifiés."
-    },
-    "attendance.register.locked.not_school_day": {
-      "sourceHash": "23aca8868d324c0a7088e075570f160d97d9977d3ff0db853d0bc115803e6a08",
-      "value": "Aujourd'hui, il n'y a pas cours dans cet établissement."
     },
     "attendance.register.correction.title": {
       "sourceHash": "899593e5072338994bf0ef4c3b28c4a1583fe77abc7445493aa70336dca33b7f",
@@ -5653,16 +5645,16 @@
       "value": "Jours où les enseignants peuvent reprendre le travail"
     },
     "attendance.settings.editWindowHint": {
-      "sourceHash": "de1658291dec3ac9860da2ce8eae15ad68f1790af5e98e6b80922c3a2240c167",
-      "value": "Jusqu'à combien de jours en arrière un enseignant peut-il encore remplir ou corriger un registre de présence ? Les responsables d'établissement peuvent toujours le corriger."
+      "sourceHash": "343ee694490370e7298b45a0f718ef0251a83f23d78ac14fdba2a453e9cf5ca0",
+      "value": "Les enseignants peuvent modifier les données des jours précédents. Les responsables peuvent les modifier à tout moment."
     },
     "attendance.settings.weekends": {
       "sourceHash": "a00d887c32dfd4e7ea42f4bbd9bec83f04f97744ec07cf1075bf80e8523faf06",
       "value": "Registres du week-end"
     },
     "attendance.settings.weekendsHint": {
-      "sourceHash": "1b197373af76201d534b75b6c4ac588659a3c0c3813be635d54917d5a9b96279",
-      "value": "Inscrivez-vous les samedis et dimanches, pour les cours du week-end ou les internats."
+      "sourceHash": "3b43ba37b85d7b0780fa74ea5bb27a635fd094c4102c9a14d218f56c0c4647c7",
+      "value": "Autoriser les inscriptions le samedi et le dimanche."
     },
     "attendance.settings.lowAttendance": {
       "sourceHash": "2cad8d56612c53db6a256125dd7e0ba5669bcfbe779d461d60dd519d1d89c125",
@@ -5877,8 +5869,8 @@
       "value": "Activités quotidiennes"
     },
     "admin.dashboard.sections.operationsTitle": {
-      "sourceHash": "9d380630d23da520c4c6135bf04d4d897bb7d3be881a595060e6ea07e1e8eae6",
-      "value": "Activité scolaire et préparation à l'école"
+      "sourceHash": "ecfb043777fde9a4bfb59a6d5d981e0b8341a7b72a51c24d61b6c9998a0050bd",
+      "value": "Activité et état de préparation"
     },
     "admin.dashboard.sections.shortcutsEyebrow": {
       "sourceHash": "2e2d5c5649b718b542fae80e72768b9cfcfea9bcfa51ecc25bf6f3ce532eb5b3",
@@ -5897,8 +5889,8 @@
       "value": "Rapports de présence"
     },
     "admin.dashboard.analytics.attendanceTitle": {
-      "sourceHash": "3dee65e9b8760f7c35df1386c1e13c096231a3803c59cb48e0106070cb938bef",
-      "value": "Présence par classe aujourd'hui"
+      "sourceHash": "c1d0cb1953b56cbe6a3cdfc3a751b55db11f39b1c9be4a68bc9c5744ceef9f00",
+      "value": "Présences du jour"
     },
     "admin.dashboard.analytics.attendanceDescription": {
       "sourceHash": "dac616b24796daaad0d01daf17bb4dcebd2c2186966b8e89e16533fd65425942",
@@ -6005,8 +5997,8 @@
       "value": "Des cartes sympas en forme de pilule."
     },
     "settings.preferences.schoolTheme.title": {
-      "sourceHash": "28d0a870b60054182db99edacca18b1a601989233fbb843a829fd7477ffdb9dd",
-      "value": "Couleurs thématiques de l'école"
+      "sourceHash": "eb7a7a8a2de8043f754783443a0f0c00c7635d1e5ce1fa614bbc2e5b8b5060f1",
+      "value": "Thème scolaire"
     },
     "settings.preferences.schoolTheme.description": {
       "sourceHash": "c8567d3d4bc31347c7e02697922aff9db3136430c4de794116694219ada92217",
@@ -6029,8 +6021,8 @@
       "value": "Neutre"
     },
     "settings.theme.title": {
-      "sourceHash": "9b88b17039044eff45d08fadaeef00f7b4adb9219698fd74104097a38a1d3410",
-      "value": "Couleurs et thème de l'école"
+      "sourceHash": "eb7a7a8a2de8043f754783443a0f0c00c7635d1e5ce1fa614bbc2e5b8b5060f1",
+      "value": "Thème scolaire"
     },
     "settings.theme.description": {
       "sourceHash": "8db8320233b5c47a01b1f3fb45b2d70a1817cdfd211611345e57c7105b3ff866",
@@ -6185,8 +6177,8 @@
       "value": "Par l'apprenant"
     },
     "attendance.reports.charts.learnersTitle": {
-      "sourceHash": "82e5f08934b0fd889d7a7ce5aa94dc853d4929d810e9c54d6b627b04fb9f1115",
-      "value": "Taux de présence par apprenant"
+      "sourceHash": "79402461a8b0384d716bf231d7099befa705c38f1037ca950fce85440ce9dbbd",
+      "value": "Présence par apprenant"
     },
     "attendance.reports.charts.lowestFirst": {
       "sourceHash": "c31bdde341b9517cffb130ccc193595e00586760b65b8bc7909281f12a4cb311",
@@ -6213,8 +6205,8 @@
       "value": "Présence"
     },
     "admin.dashboard.analytics.trendTitle": {
-      "sourceHash": "ed03934e1f4f430dd9a046d751df6e24942da9f9d8a8fc24aaf465f1b09612f8",
-      "value": "Fréquentation au cours des deux dernières semaines"
+      "sourceHash": "fe49e30292856870f4bd24447b946c06b23fa21ec5d629c132aa67a3578f2d89",
+      "value": "Présence sur 14 jours"
     },
     "admin.dashboard.analytics.trendDescription": {
       "sourceHash": "be4632325774910b8cda87e7a04afa9936f5ae965b1245694c301599d5b25744",
@@ -6353,8 +6345,8 @@
       "value": "La couleur de votre école"
     },
     "settings.theme.schoolColourHint": {
-      "sourceHash": "cf0e1dda4ad48c68f08194227913c4b17ad8dbeff1843df58c087772ae59edc3",
-      "value": "Code hexadécimal, provenant par exemple de vos armoiries"
+      "sourceHash": "7edc0dfd50d0d41e051b98a7be8ca5daf9db72a982fae315567f79a0097ee8cc",
+      "value": "Code couleur hexadécimal"
     },
     "settings.theme.openColourPicker": {
       "sourceHash": "db1608796438535b0781a9dba5e2c0cf145eacf9c408a41c641128ffc5d64b81",
@@ -6389,8 +6381,8 @@
       "value": "Évaluations"
     },
     "assessment.tabs.results": {
-      "sourceHash": "d57f92110b6a098d001d95b20753a75f7378dca22fcd6a9e20de268a0531cd8a",
-      "value": "Résultats et rapports"
+      "sourceHash": "219c4a6c86a716e99d5dc9611b61e584deb11b57e972d87d4b773387ebc3cadd",
+      "value": "Résultats"
     },
     "assessment.statuses.draft": {
       "sourceHash": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
@@ -6577,8 +6569,8 @@
       "value": "Choisissez la répartition des notes (par exemple, 30 % pour les travaux en classe et 70 % pour l'examen) avant que les enseignants n'ajoutent des devoirs."
     },
     "assessment.list.noStructure.action": {
-      "sourceHash": "7616c82c89b5305af946ff93ab1b48536112c981cbeb0b6d25ab27097a998510",
-      "value": "Ouvrir les paramètres d'évaluation"
+      "sourceHash": "802443a9f9dddf3bbbe4859f8032fd0628497711331472f6e078437becf6a3d8",
+      "value": "Paramètres d'évaluation"
     },
     "assessment.list.empty.title": {
       "sourceHash": "1771fa0f080229bc0dffde3d74e027ecfe1201e40cb7835993224ba5debc035a",
@@ -7029,8 +7021,8 @@
       "value": "Barèmes de notation"
     },
     "assessment.settings.schemes.description": {
-      "sourceHash": "1cbea8fb6e225adf699f60f10bb9f613ca3633bf179628f51e7543659cfe9f52",
-      "value": "Comment les notes sur 100 sont converties en notes scolaires chez {school}. Commencez par choisir un préréglage ghanéen ou international, puis ajustez-le."
+      "sourceHash": "28125a9b291b67f7ece3d92cc5e65488dcbfb6cc2b62c6325236599ba7bbfa84",
+      "value": "Comment les notes sur 100 sont converties en notes à {school}."
     },
     "assessment.settings.schemes.add": {
       "sourceHash": "868296a26221594c71056dcf92767318368d0d5a2cfac720dcf1b7903213e45c",
@@ -7173,8 +7165,8 @@
       "value": "Afficher les postes"
     },
     "assessment.settings.grading.showPositionsHint": {
-      "sourceHash": "4f61f7c3333929e15a7d7929490012c442bab31c6dc458d1fa23114f1f5ba8b8",
-      "value": "Classez les élèves par matière et globalement en fonction de leurs résultats et de leurs bulletins scolaires. Les recommandations du GES déconseillent le classement ; cette option est donc désactivée par défaut."
+      "sourceHash": "1881e1ff3538220229a72594f4b6cb62be4f17a5c5617eec87300ead7fa401ed",
+      "value": "Classez les élèves en fonction de leurs résultats et de leurs bulletins scolaires."
     },
     "assessment.settings.grading.levelSchemes": {
       "sourceHash": "2034dc8b9682ca201fda5413e45eb0a3297a51ab01296d3a457cdd1e65335f1b",
@@ -7213,16 +7205,16 @@
       "value": "Ce niveau utilise les composantes et les pondérations propres à l'établissement."
     },
     "assessment.settings.components.customise": {
-      "sourceHash": "7476288a67693d1e704f18ffadaded851fc1829abb0eb1c9f113cd22f86a2a3c",
-      "value": "Attribuez à ce niveau ses propres pondérations"
+      "sourceHash": "6fccae11a33f1bd5df46e187eb51c171a0adb3bfcb0535376928c4726beb9d16",
+      "value": "Personnaliser les poids"
     },
     "assessment.settings.components.useSchool": {
-      "sourceHash": "ff6674b32226384c9dccf67fcb16b9fc517c1f47a0c5af48a8cab59d4a3bdf26",
-      "value": "Utilisez plutôt les haltères de l'école"
+      "sourceHash": "b7f20bc0b2411b88169bb2cd63067e53c4e38c683ec4623f0ad4bc9dc570d61a",
+      "value": "Utilisez les poids scolaires"
     },
     "assessment.settings.components.preset3070": {
-      "sourceHash": "65365c8effd02a2bb7bd5b8752baca788b31bd7967cb054a0da4eff0f0e541e5",
-      "value": "Note en cours : 30 / Examen : 70"
+      "sourceHash": "1351c3588ec99c743907a467575d5ea0a9b01ac3b5ceef5712b2edecdf5b2e46",
+      "value": "30 / 70"
     },
     "assessment.settings.components.preset5050": {
       "sourceHash": "ec2e975a973c74426de6691c5eb1b27b6fd8198795a11dd5fd6263688523ec0d",
@@ -7473,8 +7465,8 @@
       "value": "Rôles supplémentaires"
     },
     "people.members.roleForm.customRolesHint": {
-      "sourceHash": "feebd67238b0b2c3294b4c8d235bd05b0b1218443a0372aad2d07874882417a3",
-      "value": "L'accès associé à ces rôles est ajouté au rôle principal. Pour le révoquer, supprimez l'un d'entre eux."
+      "sourceHash": "897fa7e2df4f5f8c1614c71cb342cdd546de010c32b1b90fa4c9b751a0c0d7e7",
+      "value": "Les autorisations sont ajoutées au rôle principal."
     },
     "people.members.roleForm.customRolesPlaceholder": {
       "sourceHash": "599ac3342682974b562e71187030dd426530151b857a09d5acd2d36a7bbe2e1a",
@@ -7605,16 +7597,16 @@
       "value": "Accès au portail pour {name}"
     },
     "learners.access.description.guardian": {
-      "sourceHash": "4e34db126fe0d2e84b8b2daaa01983126e3666328909fefca77bd9a8bd316c83",
-      "value": "Ils peuvent consulter les résultats publiés, les présences et, s'ils s'acquittent des frais ou s'ils sont la personne de contact principale, le compte de paiement de chaque apprenant qui leur est rattaché."
+      "sourceHash": "a8842459af30159bc89db00448f55e95deac5aa80e73d52b31433331710c28ab",
+      "value": "Affiche les résultats obtenus, la fréquentation et les frais de scolarité des élèves associés."
     },
     "learners.access.description.learner": {
       "sourceHash": "0917df6dd2b00642dc06ab368a20c8b63c90a24bdba7aedd8fd4cbdec6db5d2f",
       "value": "Ils peuvent consulter leurs propres résultats publiés ainsi que leur assiduité. Les frais ne sont visibles que par les tuteurs."
     },
     "learners.access.emailHint": {
-      "sourceHash": "5b956358ab86b773cfdbb5352a0e9abc7b94736b6fba5e86573dec94ab21a949",
-      "value": "Nous envoyons une invitation. Les personnes qui possèdent déjà un compte sur ce site y sont immédiatement associées."
+      "sourceHash": "af80179475a6b138da6762f7b9333fa20cad5faa93c0d818b2c344d5a40b1554",
+      "value": "Envoie une invitation ou associe un compte existant."
     },
     "learners.access.error": {
       "sourceHash": "fb4a2d4ab759f16f243f03b5ea241c3cb787bb585448b0381d6a98005aaf9439",
@@ -8037,8 +8029,8 @@
       "value": "À qui s'adresse-t-il ?"
     },
     "fees.structures.levelsHint": {
-      "sourceHash": "9f0fd4f514265bd657f4a942fbca862a6f48ae66f1b97be88926cafb3eb2198a",
-      "value": "Laisser vide pour chaque niveau de l'établissement."
+      "sourceHash": "024f56f7dcec4bc2f678327f7c9e07da0659358e73e9c251a2b4a906ab8e8c4d",
+      "value": "Laisser vide pour tous les niveaux."
     },
     "fees.structures.allLevels": {
       "sourceHash": "ba5603277a265cfb2c7f5b2fed7a9b7416308b63bcd45b03f2e0a29c78fc714b",
@@ -8417,8 +8409,8 @@
       "value": "Téléphone"
     },
     "applications.form.emailHint": {
-      "sourceHash": "d513fda261ecfba6541c8101c7d2e71d00462f8df0fc20b47c4124ec21f5b15d",
-      "value": "Nous vous enverrons le lien privé et vous ferons part de notre décision ici."
+      "sourceHash": "5a2e7b5dac4f87e689e0f427f92a9596ff73c611e599e7e989264ff399f8bd90",
+      "value": "Reçoit votre lien de suivi et votre décision."
     },
     "applications.form.occupation": {
       "sourceHash": "3c769560ced7be187e26568c0cca17f2409ae0dbd0044ec3a124c88eecabe70e",
@@ -8585,8 +8577,8 @@
       "value": "Ce numéro de téléphone figure déjà dans nos fichiers"
     },
     "applications.enrol.guardianHint": {
-      "sourceHash": "e50417a310969a20d00e6308e32be238cb072ea2a70e9194b9d3ebe1053be008",
-      "value": "Sélectionnez la personne existante lorsqu'il s'agit du même parent, afin que les frères et sœurs partagent une seule fiche."
+      "sourceHash": "fb72ca491086d642aca019debb803cb4d9090c5a1970410d4e107621a6e6905e",
+      "value": "Sélectionnez le tuteur existant afin que les frères et sœurs partagent une même fiche."
     },
     "applications.enrol.newGuardian": {
       "sourceHash": "e5fee78bc69af1616c3ff1c5ede730acefad46435eedac4e724e245c7a41eca4",
@@ -8965,8 +8957,8 @@
       "value": "À quoi ressemblent les factures de {school} lorsqu'elles sont imprimées ou enregistrées au format PDF ?"
     },
     "settings.invoices.useDefault": {
-      "sourceHash": "e19eb8635a5dc71d8149e81138a0f20e516301c0bf3f9b59863c480021434288",
-      "value": "Utiliser le thème par défaut"
+      "sourceHash": "bc5b45ae7b60692ade0bb26ebe5b6830f150d97134153e3c3091882eb72e7c25",
+      "value": "Rétablir les paramètres par défaut"
     },
     "settings.invoices.saved": {
       "sourceHash": "a3f9d84443316e018e8fa4e3061e95ddee3c31f3ac243df3321616414e07167e",
@@ -9149,8 +9141,8 @@
       "value": "Pour enregistrer un fichier, sélectionnez « Enregistrer au format PDF » dans la fenêtre d'impression."
     },
     "fees.export.print": {
-      "sourceHash": "24d7db5d48307f88b514a250a0bd582c04d35a168f96ea2b0a79e067cf0f8e52",
-      "value": "Imprimer ou enregistrer au format PDF"
+      "sourceHash": "9b0db239785a19d67d534efa9e619223737f07ae644dafb6664d3b8c250623e6",
+      "value": "Imprimer / PDF"
     },
     "fees.export.batches": {
       "sourceHash": "41e191c538c92ff6779a7fe018173d7c175a631557b16e1eb7fe70e848a9d262",
@@ -9213,8 +9205,8 @@
       "value": "Connexion en deux étapes"
     },
     "account.twoFactor.description": {
-      "sourceHash": "1f0ee1d6c16d025b03c8bb1bd510d9d96bb092644aeb5cfc8964ee4d958b1b6d",
-      "value": "Demandez un code à saisir depuis votre téléphone en plus de votre mot de passe, afin qu'un mot de passe volé ne suffise pas."
+      "sourceHash": "726ca2f0f7d37b602ee98b4e229100a26c979df24ae6d8cd86994ed4d6f5ecde",
+      "value": "Exiger un code de vérification par téléphone en plus de votre mot de passe lors de la connexion."
     },
     "account.twoFactor.turnOn": {
       "sourceHash": "5a1f096a0d8d767454ccb576f4fad61a5f204e942257554bdeb95b1ef7206409",
@@ -9741,8 +9733,8 @@
       "value": "Les enseignants et les familles ne pourront plus accéder à ses leçons tant que vous ne les aurez pas republiées."
     },
     "schedule.timetable.copy": {
-      "sourceHash": "f7c2e198975979fcde7cba07ba40f94a6684dbb2d3549c5e140c8fe177ade55b",
-      "value": "Copier depuis un autre semestre"
+      "sourceHash": "001bc0c0ef99bc062b9c6132c8902b371c2315d898eb9e6d4708cbdef5f74fec",
+      "value": "Copier le terme"
     },
     "schedule.timetable.copyFrom": {
       "sourceHash": "739668a741a55a0208bdfe896bae3c445e87ac659dccd61b6a72d91266912b6b",
@@ -9849,16 +9841,16 @@
       "value": "Période {number}"
     },
     "schedule.day.addSlot": {
-      "sourceHash": "108e46edfa3ff0386a3ae2352f4c78dadee334e30784ce4ed168a781853e386d",
-      "value": "Ajouter un point ou un saut de ligne"
+      "sourceHash": "5e3050f47305567e1a9ac2646e358e8e0e3be8bf16036a933602029004001e11",
+      "value": "Ajouter un point"
     },
     "schedule.day.removeSlot": {
       "sourceHash": "e6a3c4a1250a6ad3f10faa22333e5e50a6ba78e5b28a3b26f5743d9f8c7ede93",
       "value": "Supprimer {name}"
     },
     "schedule.day.useStarter": {
-      "sourceHash": "5df7bbaa431e61370b0863a49f8a4c38a4f3be2dc9346b6bed269be9dd560273",
-      "value": "Commençons par une journée comme les autres"
+      "sourceHash": "1dddf31a6b75ce2e71e20e65ba65a174b5ce5a81753f7131909aa27ad1bbea3e",
+      "value": "Jour de mise en route"
     },
     "schedule.day.empty.title": {
       "sourceHash": "c2f9037a3f02e50d7ba71799904fb873a63763d422a2b737636c5b372192adc9",
@@ -9981,8 +9973,8 @@
       "value": "Commencez par une structure scolaire classique, puis renommez-la ou ajoutez des postes un par un."
     },
     "organisation.empty.starter": {
-      "sourceHash": "0ed206651c3d5a867dccacd26ee28e1a53acea8d5b145fa9353fccf1292921a9",
-      "value": "Utilisez une structure de départ"
+      "sourceHash": "d31510d3d8e7addeef7ea91df6cb01ad48fea5ff4cc6839aaa03fb03e1421df9",
+      "value": "Utiliser un arbre de départ"
     },
     "organisation.starter.board": {
       "sourceHash": "76795caa34887b34c80eaff01b7870209a013143b7a72b2e9333db647e74db74",
@@ -10045,8 +10037,8 @@
       "value": "Organisé par"
     },
     "organisation.form.holdersHelp": {
-      "sourceHash": "5d3e9adc3d30df73ba30a48b85126fb269bb10142fe46bbb217bc65be8dbe276",
-      "value": "Les collaborateurs disposant d'un compte actif. Ce n'est pas le poste qui détermine leurs compétences, mais leur rôle."
+      "sourceHash": "aa51a7436f6fe2d940137ef2741fca74a5922d39310f390ed2e56db8b62669cf",
+      "value": "Personnel en activité uniquement. Les autorisations dépendent des rôles, et non des postes."
     },
     "organisation.form.department": {
       "sourceHash": "5304ab98e5815a35d33c39ddd9557ecf39e7902f29f1c132da4e69c265e9b9bf",
@@ -12733,8 +12725,8 @@
       "value": "Cette page est accessible à toutes les écoles ; votre mot de passe ne suffit donc pas à lui seul pour y accéder."
     },
     "platform.schools.twoFactor.action": {
-      "sourceHash": "7f16333e7e9e6bfe627e4ca8a785a106058e0a8bf5c1018ef5c4d189c4ad1294",
-      "value": "Ouvrir les paramètres de sécurité"
+      "sourceHash": "92ceebb5bdb9939406e315a1460b45d197e8c00811c3ce907050215889b57a16",
+      "value": "Paramètres de sécurité"
     },
     "platform.schools.form.title": {
       "sourceHash": "72e426018ec60379da35a77e0b2aa14d5f1acf0e89271bbdc32f0db4610e882f",
@@ -12853,8 +12845,8 @@
       "value": "Envoyez chaque type d'e-mail depuis son adresse spécifique. Les champs laissés vides utiliseront l'adresse principale indiquée ci-dessus."
     },
     "admin.mail.sendersSave": {
-      "sourceHash": "28a35852d49131a2482a63aeac275ca6f83c97575dfa3f79c53989c959e1629f",
-      "value": "Enregistrer les adresses des expéditeurs"
+      "sourceHash": "b9d9b74fa6f8c476d309d1055319e044329945e4c257642266d49481d2e72d30",
+      "value": "Enregistrer les expéditeurs"
     },
     "admin.mail.testPurpose": {
       "sourceHash": "82a350818406b1abe1786d6dcd926f9145f8e970c0625f9f744ad8fa7c5b9ac2",
@@ -13005,8 +12997,8 @@
       "value": "Toutes les classes de cette année-là existent déjà dans la nouvelle année."
     },
     "learners.tabs.all": {
-      "sourceHash": "df997d3de7ff952535c60f079d73140b70f381cf675af3b4933c35e421828ea2",
-      "value": "Tous les apprenants"
+      "sourceHash": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+      "value": "Tout"
     },
     "learners.tabs.import": {
       "sourceHash": "2cff9baabf56ca002610e113bc94deb6ededddfc3c130365b6e88ed5195bf774",
@@ -13017,8 +13009,8 @@
       "value": "L'année prochaine"
     },
     "learners.export.action": {
-      "sourceHash": "602bff1a21923465e0bd46583b7fc8cb82384c10ee75596c48519b32e0e79618",
-      "value": "Exporter cette liste"
+      "sourceHash": "3664895579f0a7e68c4aa09c91316e20239bc74499010e6423ece40cad7c28f7",
+      "value": "Exporter"
     },
     "learners.export.fileName": {
       "sourceHash": "dc2ae85746a8c6fd1a48814be4ca0de6f9c8e83f340e8b90efa9410916fd6fc6",
@@ -13041,8 +13033,8 @@
       "value": "Ajoutez ou modifiez les données de nombreux élèves et de leurs tuteurs à partir d'un tableur."
     },
     "learners.import.action": {
-      "sourceHash": "d60ec926811c0d0c8b1b490babf4dadc054a0e0d5869cb646b0500345ec84a08",
-      "value": "Importer depuis une feuille de calcul"
+      "sourceHash": "390d53d00539c8d4825cc29b17d64fbaf345c02e3d23d85ad0030fcf77cd643d",
+      "value": "Importer une feuille de calcul"
     },
     "learners.import.intro": {
       "sourceHash": "db300ab2398426d3e14f94c774d47920bc7a7b13bac7a5acb7eb6a41d5bdb738",
@@ -13081,7 +13073,7 @@
       "value": "Lignes collées"
     },
     "learners.import.template": {
-      "sourceHash": "649f7f04523cbc0debee9d33f930b41261cfdb70109c6f77a3771b84c50397a5",
+      "sourceHash": "332b74013ffeb0d2e768c69cf688e73a7b6e7bfba2650774bf84d541c180fdf2",
       "value": "Télécharger le modèle"
     },
     "learners.import.templateName": {
@@ -13129,8 +13121,8 @@
       "value": "Ce fichier n'a pas pu être lu. Enregistrez-le au format .xlsx ou .csv, puis réessayez."
     },
     "learners.import.another": {
-      "sourceHash": "26eac8f8c95b6a861b74e865b4582b2f735353368a0c0cca8888b1131755e957",
-      "value": "Choisissez un autre fichier"
+      "sourceHash": "1a675bfd38c34ab004ca0673fd5d3f79e2349d3ed2135f65b12da890c0dcab75",
+      "value": "Modifier le fichier"
     },
     "learners.import.year": {
       "sourceHash": "ca578c03617c873e4bbd1569adaca122131a790aafa714a9f75f7d94dcce76d6",
@@ -13157,8 +13149,8 @@
       "value": "Jour du mois, par exemple le 25/03/2015"
     },
     "learners.import.unmatched.title": {
-      "sourceHash": "50484c4eb8c1d2f86fe40938faaaead1ef4858e7abe37f9c4b5242950d255566",
-      "value": "Colonnes que nous n'avons pas reconnues"
+      "sourceHash": "a34623b93369836dda1eef996a1d3d72141302812538f0a49af613e60aa5211f",
+      "value": "Colonnes non appariées"
     },
     "learners.import.unmatched.description": {
       "sourceHash": "ba953b3e28f4f5413ca826c89950f50663601cc8721f76e952795bcfc3bec1af",
@@ -13289,8 +13281,8 @@
       "value": "Il n'a pas été possible de vérifier ces lignes."
     },
     "learners.import.downloadBlocked": {
-      "sourceHash": "64d2a3ac406e9b4e6a1db48f865715c43a820dfe34a78b165edc42774733667a",
-      "value": "Télécharger les lignes à corriger"
+      "sourceHash": "a75586dafbba9a3e5d197a3ba5342890818c0879af2d9108403d1cbe4d5441a1",
+      "value": "Erreurs de téléchargement"
     },
     "learners.import.leftOutName": {
       "sourceHash": "87c7fb0b031ea558f4fe186b7d9b4c5e5d52c46807ec94c1e86fa1a21aaf409a",
@@ -13313,8 +13305,8 @@
       "value": "Voir les apprenants"
     },
     "learners.yearMove.title": {
-      "sourceHash": "9a840a23838cfdf045bc1217a12b7920d53afa1c7d60e36b96e3401e46fad017",
-      "value": "Passer à l'année suivante"
+      "sourceHash": "a21a5dc62ee1cde38ae0ed641c23228cc66f0bd0f4681cd66777dc64a7d9ca41",
+      "value": "L'année prochaine"
     },
     "learners.yearMove.description": {
       "sourceHash": "46e675b3d6f18d724269931eeb5953d49360f31e272d326899beb25b377a8bfd",
@@ -13349,8 +13341,8 @@
       "value": "Promotions qui obtiennent leur diplôme"
     },
     "learners.yearMove.undecided": {
-      "sourceHash": "7caf56e821be853391ea864b2e1adda70865ae5f3c586d3fec0cb1191294a7ba",
-      "value": "Cours pour lesquels aucun choix n'a encore été proposé"
+      "sourceHash": "6a836c786fe1b858e67cad5f773e2c2007607c1c4b09be610ecacb32296caaad",
+      "value": "Cours non définis"
     },
     "learners.yearMove.choices.none": {
       "sourceHash": "aef4076f194a6de6f2051d79f6829396e53024529352ad3845b6c4b6a3f2a48c",
@@ -13485,8 +13477,8 @@
       "value": "Bulletins scolaires"
     },
     "assessment.printAll.action": {
-      "sourceHash": "363d9cca840a0fcc6d98858ab8fcc18a65cfc299e0b9f53a79ffaa7f07e3b7c1",
-      "value": "Imprimer les bulletins scolaires"
+      "sourceHash": "7e5c6d6005c95d4b1ef0861ac302de5f74cbb39e5428c8a2f7d5efb3a5b297d5",
+      "value": "Imprimer les rapports"
     },
     "assessment.printAll.heading": {
       "sourceHash": "330d151a8273b82d9541554c2b9b40d8d38bcb0968703bc666027b0f264b09b2",
@@ -13589,8 +13581,8 @@
       "value": "Non"
     },
     "nav.setup": {
-      "sourceHash": "d7b0a319f6baf5a007cc70c9e4b48cb9bf6323dfe79906e46ab6dec29fdb375c",
-      "value": "Configuration à partir d'Excel"
+      "sourceHash": "92ec6fd2b51076949509419becccaac3a6cb2f6564c343c4cce27070d0b9bcdc",
+      "value": "Configuration d'Excel"
     },
     "learners.import.stats.update": {
       "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
@@ -13661,8 +13653,8 @@
       "value": "Utilisez au maximum {max} caractères."
     },
     "setup.title": {
-      "sourceHash": "d7b0a319f6baf5a007cc70c9e4b48cb9bf6323dfe79906e46ab6dec29fdb375c",
-      "value": "Configuration à partir d'Excel"
+      "sourceHash": "92ec6fd2b51076949509419becccaac3a6cb2f6564c343c4cce27070d0b9bcdc",
+      "value": "Configuration d'Excel"
     },
     "setup.description": {
       "sourceHash": "15232bec2905c272faf3e59d63adf1ef91e3403df71a71bf7846b23fca30af01",
@@ -13673,8 +13665,8 @@
       "value": "Importer depuis Excel"
     },
     "setup.checklist": {
-      "sourceHash": "6b29d2e65725fbaeb84524f5db2921b84f49ad0282e7e84aabd1827fe4feb578",
-      "value": "Tout faire depuis Excel"
+      "sourceHash": "a08120408397e0656f989341487855a68af1220425611a1022c2b758d20ddc3f",
+      "value": "Importer depuis Excel"
     },
     "setup.intro": {
       "sourceHash": "22b4ee40c6d1b5fc96056235a2a2be8812b365182703e016badcc2a45a044f9c",
@@ -13697,7 +13689,7 @@
       "value": "Un dossier contenant une fiche pour chacun d'entre eux. Les informations dont dispose déjà votre établissement sont déjà renseignées."
     },
     "setup.download.action": {
-      "sourceHash": "649f7f04523cbc0debee9d33f930b41261cfdb70109c6f77a3771b84c50397a5",
+      "sourceHash": "332b74013ffeb0d2e768c69cf688e73a7b6e7bfba2650774bf84d541c180fdf2",
       "value": "Télécharger le modèle"
     },
     "setup.upload.title": {
@@ -14225,8 +14217,8 @@
       "value": "Envoyer l'invitation {count} | Envoyer l'invitation {count} | Envoyer les invitations {count}"
     },
     "learners.idCard.pageTitle": {
-      "sourceHash": "e974594ce630a20f6f15e684febbbbae3545bfb165a79281bc81d930c27dd0af",
-      "value": "Cartes d'étudiant"
+      "sourceHash": "470da91bde89d6eb980cc881ca8a87b92ffc0ed86c39b7a76478cc1614f61f6e",
+      "value": "Cartes d'identité"
     },
     "learners.idCard.title": {
       "sourceHash": "9682d356e8a6796be3669ddcd03fadba52bd1f4b57cb0eb20ccbbc3c7a3ce73a",
@@ -14321,8 +14313,8 @@
       "value": "Leurs initiales sont imprimées à la place. Ajoutez des photos sur la page de chaque élève."
     },
     "learners.idCard.open": {
-      "sourceHash": "974ccc00bbb58a7cb87ec74cbcdd6075d6ec47e17df74f849873c16f1612d033",
-      "value": "Cartes à ouvrir pour les imprimer"
+      "sourceHash": "62df1454d3ee1327e1e732b48b09a6877ffb187e8504b2ffa2e70403e80d91fe",
+      "value": "Imprimer des cartes"
     },
     "learners.idCard.print": {
       "sourceHash": "2572ba90f728c55e59ce8fb0fd94a8ed404555f41d44227a88888b989610f2b4",
@@ -14405,12 +14397,12 @@
       "value": "Ignorer les apprenants qui ont déjà reçu cette facture"
     },
     "fees.issueForm.skipRepeatedHint": {
-      "sourceHash": "764a16b5130a4153d997389d203b83d1093d8b3f18da75263ee3cd91db2966c2",
-      "value": "Compare le titre, afin que personne ne soit facturé deux fois par erreur."
+      "sourceHash": "0c6ec83e24f4964826f778c1be92ec3173e7f653f5836b551c483f9e8fbf167f",
+      "value": "Comparaison avec le libellé de la facture pour éviter les doublons."
     },
     "fees.issueForm.check": {
-      "sourceHash": "6bf33b161e175ccb7820e4cec95689dc23c0dca57b86f037892b56fadbf05bad",
-      "value": "Vérifier à qui la facture est adressée"
+      "sourceHash": "12233e80f29a19d0959c41dd35b2130a84afada84768d85bbb8178aa716aad8f",
+      "value": "Aperçu des factures"
     },
     "fees.issueForm.checkTitle": {
       "sourceHash": "fa9466fb39f886b4aabdd4c9a9d26516d1ee9043646cc89f70e4ea896311f393",
@@ -14465,8 +14457,8 @@
       "value": "Encore dû"
     },
     "fees.details.account": {
-      "sourceHash": "31a07ac2d5da5cce05030215102df48cd20767eb161954f54e6226426ef1e16c",
-      "value": "Ouvrir le compte de l'apprenant"
+      "sourceHash": "4071433234fe95d2f28ddabb99526c00caf14adcc22673ca97430effae9924de",
+      "value": "Consulter le compte"
     },
     "fees.details.print": {
       "sourceHash": "df0fe79898ef413ea686b3c25368cff678815b14862c796aa366ca40bdb547c7",
@@ -14835,6 +14827,662 @@
     "options.religions.jewish": {
       "sourceHash": "24c22477e62eebee20d0fe36e5b9d68f40908d3456ff90588cef4e399d995cf6",
       "value": "juif"
+    },
+    "nav.announcements": {
+      "sourceHash": "fe02680f247961a1369a66f681f990ec1e4a8708a2e84871019a93a7287ae7dd",
+      "value": "Annonces"
+    },
+    "account.twoFactor.requiredTitle": {
+      "sourceHash": "f3e3c8762165bf2a947b032494423cabcd3e11d8d70ea925b76b026a8187fa75",
+      "value": "Configurez la connexion en deux étapes pour continuer"
+    },
+    "account.twoFactor.requiredDescription": {
+      "sourceHash": "e1dcc3a7138802459a38149aaecd26f19557550f954651099fb4941f24220eac",
+      "value": "C'est une exigence de ton établissement. Les autres pages s'ouvrent à nouveau dès que cette option est activée."
+    },
+    "apiErrors.SIGN_IN_PAUSED": {
+      "sourceHash": "6b5711a776932ce71146a68d7e22475032d2136424e98c0af1a12c83ce1199db",
+      "value": "Trop de mots de passe incorrects. Veuillez réessayer dans {minutes} minutes ou réinitialisez votre mot de passe."
+    },
+    "apiErrors.TWO_FACTOR_REQUIRED": {
+      "sourceHash": "a68206a9ffc6e332df91fc463532829e2f90de2461db8be425749c25fdc0cf75",
+      "value": "Votre établissement impose une authentification en deux étapes ; celle-ci ne peut donc pas être désactivée."
+    },
+    "apiErrors.TWO_FACTOR_SETUP_REQUIRED": {
+      "sourceHash": "3fbc146bad1ed5fda24d2490526577f9ca871da41c89a9a67c39f5205aa38e6e",
+      "value": "Votre établissement exige une authentification en deux étapes. Commencez par la configurer sur la page dédiée à la sécurité."
+    },
+    "apiErrors.HUMAN_CHECK_FAILED": {
+      "sourceHash": "7fd1107c90c071bbfef922fe529d19a3b4ec654f6e757f654f706f2cc5bc7b0d",
+      "value": "Nous n'avons pas pu vérifier que vous êtes bien une personne. Actualisez la page et réessayez."
+    },
+    "apiErrors.SMTP_HOST_NOT_PUBLIC": {
+      "sourceHash": "01bbe4ccc0f59e74959b91ccf4118d83efc9573a9517f4d199b5d0ba9bddc7cb",
+      "value": "Ce nom de serveur de messagerie ne correspond à aucun serveur public. Vérifiez l'orthographe."
+    },
+    "apiErrors.SMTP_HOST_LOOKUP_FAILED": {
+      "sourceHash": "3878527f62b22aa254721476c5503821175586ac7c4323ec787c0f25961ee70f",
+      "value": "L'adresse du serveur de messagerie n'a pas pu être vérifiée. Veuillez réessayer dans quelques instants."
+    },
+    "apiErrors.ABSENCE_NOT_FOUND": {
+      "sourceHash": "6b18f18217e7866cb55c7d84f380f56277596761692b1075258e40e8fb539ef9",
+      "value": "Cette demande d'absence n'existe plus."
+    },
+    "apiErrors.ABSENCE_OVERLAPS": {
+      "sourceHash": "99f0bbcb00429c155ad9ca911abcab7c527c33c359373d6fadeb911934dcab80",
+      "value": "Une demande a déjà été formulée pour certaines de ces journées."
+    },
+    "apiErrors.ABSENCE_DECIDED": {
+      "sourceHash": "26fc1d0ceecac0b85d9c0df55ebc9c8a03722fada51166e3db6853c076cdd006",
+      "value": "Cette demande a déjà reçu une réponse ou a été retirée."
+    },
+    "apiErrors.ABSENCE_TOO_OLD": {
+      "sourceHash": "59f6654689d4334f9eb5c1cc6b8f332f1208d54055f18efa4ef58e8f48df34a3",
+      "value": "Cela remonte à trop longtemps. Contactez plutôt l'école."
+    },
+    "apiErrors.ANNOUNCEMENT_NOT_FOUND": {
+      "sourceHash": "c2a3c971b2260ebcad02bd616781f29afb4025bdcc2d6e43d49e31a5e30e6e79",
+      "value": "Cette annonce n'existe plus."
+    },
+    "apiErrors.ANNOUNCEMENT_EMAILED": {
+      "sourceHash": "bc1be52894524e2bec45af072dfad17442ee0a3ce8260a4a37b4b1e045781073",
+      "value": "Cette annonce a déjà été envoyée par e-mail."
+    },
+    "apiErrors.ANNOUNCEMENT_STAFF_ONLY": {
+      "sourceHash": "6590fd33ba974598a77af9db7ad28e7a6f7d9c631a260f8a3d8ef2df4dc28ff7",
+      "value": "Les annonces destinées au personnel ne sont pas envoyées par e-mail."
+    },
+    "apiErrors.REGISTER_ON_HOLIDAY": {
+      "sourceHash": "9a9bc5865ac2d366076d686772c0995e509080b37fb1297a25e203973ba6b16f",
+      "value": "C'est un jour de vacances scolaires, il n'y a donc pas d'appel."
+    },
+    "apiErrors.REGISTER_BETWEEN_TERMS": {
+      "sourceHash": "579866c11cc6bb8a1e37863d96811bb54fcf98111c89ab127f7363206be60655",
+      "value": "Ce jour-là se situe entre deux trimestres, il n'y a donc pas d'appel."
+    },
+    "apiErrors.SCHOOL_IS_YOURS": {
+      "sourceHash": "7d0e6b77f2c9deb7777a9faa02e80bcd386b5edc16a792d6f4bdf51abfaf92fa",
+      "value": "Vous êtes connecté(e) à cet établissement, vous ne pouvez donc pas suspendre votre inscription."
+    },
+    "apiErrors.SCHOOL_STATUS_UNCHANGED": {
+      "sourceHash": "37dad62c814bf65e59746546ca8b2626125fdf9bcbb5f1c3e7bbb06c2cc05b6a",
+      "value": "Le statut de l'établissement a changé entre-temps. Veuillez actualiser la page."
+    },
+    "settings.institution.twoFactorPolicy": {
+      "sourceHash": "cd5a53de7b05a690ce33127d5b22be9e45145e5e5a0c93985b2b877973ede105",
+      "value": "Connexion en deux étapes"
+    },
+    "settings.institution.twoFactorPolicyHint": {
+      "sourceHash": "cb6817019f7f5979bb68107541e1278421b5fc1cb0200753181a586bae150822",
+      "value": "Qui doit confirmer chaque connexion à l'aide d'un code reçu sur son téléphone."
+    },
+    "settings.institution.twoFactorPolicies.optional": {
+      "sourceHash": "c1fd2540b381be3b676bb502ed1704d84f83d84765c54261be803574df475f99",
+      "value": "Chacun décide"
+    },
+    "settings.institution.twoFactorPolicies.managers": {
+      "sourceHash": "8e74e64da799a5e924067e70dedf41c49dfc34dc872cf30e7cb6de13c4a6f68f",
+      "value": "Obligatoire pour les cadres"
+    },
+    "settings.institution.twoFactorPolicies.staff": {
+      "sourceHash": "57c440a75b89932648eb212d64a0e87960a0fa20f01b9db6647ba4d6b5ccc502",
+      "value": "Obligatoire pour l'ensemble du personnel"
+    },
+    "learners.profile.sections": {
+      "sourceHash": "dfca5da56b8cdb627309e2aa5a45e17b0e3e3e09e729209216b4fb0684ad8bae",
+      "value": "Section"
+    },
+    "attendance.tabs.absences": {
+      "sourceHash": "183ed97e0dfe2a5dd0a4065c9650baeb5dfb7faf3672a8abe48bd480b83cff2d",
+      "value": "Demandes d'absence"
+    },
+    "attendance.day.closed.weekend": {
+      "sourceHash": "9a3edec50f82a35c229a201c771b30a94ecd30373d90764c04180649086e1071",
+      "value": "Il n'y a pas d'école le week-end, donc on ne fait pas l'appel."
+    },
+    "attendance.day.closed.holiday": {
+      "sourceHash": "7ee374da02eff3e577122fc9308e85be5b93522a177417298cbbbab8c87e1337",
+      "value": "C'est un jour férié scolaire, il n'y a donc pas d'appel."
+    },
+    "attendance.day.closed.between_terms": {
+      "sourceHash": "5a595c75e026ecd93b30977ca361fc20a0aded571e68169d1438808dad3ba481",
+      "value": "Ce jour-là se situe entre deux trimestres, il n'y a donc pas d'appel."
+    },
+    "attendance.register.locked.weekend": {
+      "sourceHash": "c9bb2b2f66d019c8b5e9cb310acd823d1be7d5dea11b597d278fcb71d031b116",
+      "value": "Il n'y a pas d'école le week-end."
+    },
+    "attendance.register.locked.holiday": {
+      "sourceHash": "0808d009e8cbebe2aa9ac72e39011ecc7d976aafc4e4f1ae396db74dcc2ba3b4",
+      "value": "C'est un jour de vacances scolaires, il n'y a donc pas d'appel."
+    },
+    "attendance.register.locked.between_terms": {
+      "sourceHash": "579866c11cc6bb8a1e37863d96811bb54fcf98111c89ab127f7363206be60655",
+      "value": "Ce jour-là se situe entre deux trimestres, il n'y a donc pas d'appel."
+    },
+    "attendance.register.approvedAbsence": {
+      "sourceHash": "8550cb0eb17dbd55b26a5fc18cb3c1de19cb84ac5f4038b3a29a70328422488c",
+      "value": "Absence autorisée"
+    },
+    "attendance.settings.notify": {
+      "sourceHash": "b40bd960e0e56baaf6dd0bb72eb4724745e08cf2bf9a7ce649094d11f49dadef",
+      "value": "Informer les tuteurs des absences"
+    },
+    "attendance.settings.notifyHint": {
+      "sourceHash": "78698345eba6dbbc74c38f939e5f4368f96fd0ba9eb24fe76f683a3ead75990c",
+      "value": "Envoie un e-mail au contact principal lorsqu'un apprenant est signalé comme absent aujourd'hui."
+    },
+    "attendance.absences.learner": {
+      "sourceHash": "0815286c81c0a2b10ca38fcc85bb966b9dab29baeb5d2b1286adc5b831f443ed",
+      "value": "Apprenant"
+    },
+    "attendance.absences.days": {
+      "sourceHash": "e08c0aa8f558f39fa99077e92036cf7d2210fe88ffae4d3b30fd489d9ac99e02",
+      "value": "Jours"
+    },
+    "attendance.absences.message": {
+      "sourceHash": "2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91",
+      "value": "Message"
+    },
+    "attendance.absences.answer": {
+      "sourceHash": "59528851155368dde111998cc6e04d9acb6b910fd98ba4e0b29b4b0e0509b6e6",
+      "value": "Réponse à la famille"
+    },
+    "attendance.absences.approve": {
+      "sourceHash": "6007acbe30b2cd98703e83350ea665c06009fcd51f26dd73b309294235f45f21",
+      "value": "Approuver"
+    },
+    "attendance.absences.decline": {
+      "sourceHash": "a2d285b352873457207a34a015267524bb4613c3e8c961c8998da4e08e0d5745",
+      "value": "Baisse"
+    },
+    "attendance.absences.loadError": {
+      "sourceHash": "bccf430a2b493cc781fdba545fce074329b885f018fd7a6cc666946bd6a25537",
+      "value": "Les demandes d'absence n'ont pas pu être chargées"
+    },
+    "attendance.absences.filters.pending": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "En attente"
+    },
+    "attendance.absences.filters.approved": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Approuvé"
+    },
+    "attendance.absences.filters.declined": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Refusé"
+    },
+    "attendance.absences.filters.all": {
+      "sourceHash": "f3b02766029debcbbb203e46ae368f7ed350b80ebcb2374c8cefdb0da0639150",
+      "value": "Toutes les demandes"
+    },
+    "attendance.absences.statuses.pending": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "En attente"
+    },
+    "attendance.absences.statuses.approved": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Approuvé"
+    },
+    "attendance.absences.statuses.declined": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Refusé"
+    },
+    "attendance.absences.statuses.withdrawn": {
+      "sourceHash": "00c0b03fcfa2ac02fc0be8f640ccb282dc899197395335c38f2051f36f25d98b",
+      "value": "Retiré"
+    },
+    "attendance.absences.empty.title": {
+      "sourceHash": "29f7a933bca17e48016d4f629be397bc918c1ec30e0f26180efd0225fb900406",
+      "value": "Aucune demande"
+    },
+    "attendance.absences.empty.description": {
+      "sourceHash": "b793fced9caee62e11db3e1efb59910ef789f7b1cb7f1af2029e249c10e9a3ba",
+      "value": "Les demandes que les tuteurs envoient depuis la page familiale s'affichent ici."
+    },
+    "assessment.import.action": {
+      "sourceHash": "1c731a75102e8f716d521af0d56779f4e93d7734f95d135fa321545313fda25f",
+      "value": "Importer des repères"
+    },
+    "assessment.import.title": {
+      "sourceHash": "1c731a75102e8f716d521af0d56779f4e93d7734f95d135fa321545313fda25f",
+      "value": "Importer des repères"
+    },
+    "assessment.import.description": {
+      "sourceHash": "98a48584786ce7155672e8c7139262095d7b78b2b79217353faf9f7a617d9329",
+      "value": "Utilisez un fichier ou copiez-collez depuis Excel. Les élèves sont identifiés par leur numéro d'inscription, et la dernière colonne contenant des chiffres correspond aux notes."
+    },
+    "assessment.import.download": {
+      "sourceHash": "9b3e89e12dd89121534abc47a0f3a7568487f0ff0628102af95ca3ecde984133",
+      "value": "Télécharger la liste des élèves"
+    },
+    "assessment.import.file": {
+      "sourceHash": "1ce83aadd9259f27a351d10102c8202aa83452df98b801fb3bd083729595c7c5",
+      "value": "Sélectionnez un fichier Excel ou CSV"
+    },
+    "assessment.import.paste": {
+      "sourceHash": "61e29ba6bcc33a5ea7ef5e762ad79843a3f53065c2c39fca94508728e4dd74e2",
+      "value": "Ou collez-le ici"
+    },
+    "assessment.import.score": {
+      "sourceHash": "d7cda0ca2c8586e512c425368fcb2bba62e81475bfceb4284f4906de8ec242bc",
+      "value": "Mark"
+    },
+    "assessment.import.ready": {
+      "sourceHash": "971c134280a31e7e894722fb70515de3711a854bfbc06c76ee4639d32fe82445",
+      "value": "{count}, marque prête | {count}, marques prêtes"
+    },
+    "assessment.import.skipped": {
+      "sourceHash": "fdf390cc80d1f215f4687728762707a7a1ed7c3c946369c4f72e112954d1035e",
+      "value": "Ligne {count} ignorée | Lignes {count} ignorées"
+    },
+    "assessment.import.line": {
+      "sourceHash": "406904154c4073ba6162db3310c878f37fb8dfb97f3c0094e008906d41f8c6f9",
+      "value": "Ligne {row}, {text} :"
+    },
+    "assessment.import.noMatch": {
+      "sourceHash": "e3ec6de5abb7126c46fa1b045ff2d9faf41cca627896f70dd0ee7dcf2e541f62",
+      "value": "Aucun numéro d'inscription correspondant à cette classe et associé à une note n'a été trouvé."
+    },
+    "assessment.import.apply": {
+      "sourceHash": "630029fa68cddcab96e81d029f09fdcb49af807bb476aae2d6e5bfc389167cab",
+      "value": "Remplir les cases"
+    },
+    "assessment.import.reasons.unknown": {
+      "sourceHash": "78976ca4d2a148f89b641f54e527c44760a4a937773b635de494f5cfa2d08f05",
+      "value": "pas dans cette classe."
+    },
+    "assessment.import.reasons.score": {
+      "sourceHash": "f5473a64e2e8f9420c74543f16bb04327dd4e5dd9b76738ecc2d9ae03ef2efa8",
+      "value": "La note doit être un nombre compris entre 0 et {max}."
+    },
+    "assessment.import.reasons.repeated": {
+      "sourceHash": "b3b1f6157bce4dfce5bbac51640ecadfce2a0e1540b5eb6fe67b0a334f1f8f3e",
+      "value": "Cet apprenant apparaît deux fois dans la liste."
+    },
+    "permissions.areas.announcements": {
+      "sourceHash": "fe02680f247961a1369a66f681f990ec1e4a8708a2e84871019a93a7287ae7dd",
+      "value": "Annonces"
+    },
+    "permissions.items.announcements_manage": {
+      "sourceHash": "1b41ab41804582fef4ceb2865ebdde8d4d0561360c788b660ed4915f8c31adcb",
+      "value": "Rédiger des communications à l'intention du personnel et des familles"
+    },
+    "fees.remind.action": {
+      "sourceHash": "a713c360cf7e1117c6031d355e605e4ab39f8e502f1c466da72c932e5bcc1599",
+      "value": "Envoyer un rappel"
+    },
+    "fees.remind.title": {
+      "sourceHash": "4d58e30f6141f421d59777f7c55b4c6176b22baa0571f12200093662356edf78",
+      "value": "Rappeler cela à ces familles ?"
+    },
+    "fees.remind.description": {
+      "sourceHash": "d70c0a4b599f532384540720f27879cd6167d5666815db93332ea9551cf68bd0",
+      "value": "La personne qui effectue le paiement reçoit un e-mail par apprenant indiquant le solde total. Les familles ayant reçu un rappel au cours des trois derniers jours ne sont pas concernées."
+    },
+    "family.absences.title": {
+      "sourceHash": "183ed97e0dfe2a5dd0a4065c9650baeb5dfb7faf3672a8abe48bd480b83cff2d",
+      "value": "Demandes d'absence"
+    },
+    "family.absences.report": {
+      "sourceHash": "36805034f3970a706006f017f3fa6d3c82db284655efd9f1ab1bf183077490f9",
+      "value": "Signaler une absence"
+    },
+    "family.absences.empty": {
+      "sourceHash": "5c1b0c28ff8dddd9c2430a5bdc0a9c5a45ab750b098f294327e4b04b073b5f9c",
+      "value": "Aucune absence n'a été signalée."
+    },
+    "family.absences.from": {
+      "sourceHash": "6c0f6d250287a58051ed88d343ed575481f0ac2a88f78f88cd5dd5d21a5db80f",
+      "value": "Premier jour"
+    },
+    "family.absences.to": {
+      "sourceHash": "a4e24bc476c8577306d696c7a5d5f34e09e4411d53d712611bcec5663388d62d",
+      "value": "Dernier jour"
+    },
+    "family.absences.send": {
+      "sourceHash": "f6f4688ff23d50c67053963c251fa0ce64a925cf283537cf066b1f362cb9b778",
+      "value": "Envoyer"
+    },
+    "family.absences.withdraw": {
+      "sourceHash": "164546a9c54814805d81b2474160728961ec0230d8efe0c5eb1626c7a2b55fe7",
+      "value": "Retrait"
+    },
+    "family.absences.withdrawTitle": {
+      "sourceHash": "b03cac819e472a6c7cd9dfe7373994a07a9efd65b1ffe23633d8b8b0537320bc",
+      "value": "Retirer cette demande ?"
+    },
+    "audit.actions.auth_login_paused": {
+      "sourceHash": "49bded489416d4bcab8757e26afc2c9be2817b9f3def8a4d8942a15d4bd472bc",
+      "value": "Connexion suspendue après la saisie de mots de passe incorrects"
+    },
+    "audit.actions.announcements_delete": {
+      "sourceHash": "773f1096576909d7b334c64e642a3b03f64c656696d152116347efd78e21ab18",
+      "value": "Suppression d'une annonce"
+    },
+    "audit.actions.announcements_email_post": {
+      "sourceHash": "043481e5e49c4af965d9ff72e5ebd7879a940849242f88a8fbdb1f0cd828ae74",
+      "value": "Envoi d'une annonce par e-mail"
+    },
+    "audit.actions.announcements_post": {
+      "sourceHash": "328a25a6d51a92837c579a3c3e798e4a6d3c43c85ddd3987787ca73de2e5bc1f",
+      "value": "Ajout d'une annonce"
+    },
+    "audit.actions.announcements_put": {
+      "sourceHash": "15289ec89c964cd69e135d7c4a141b8dcc5ef032da8a092b5df44018952b13a7",
+      "value": "Modification d'une annonce"
+    },
+    "audit.actions.attendance_absences_put": {
+      "sourceHash": "650fbe8c84d43ab627cb8063993cd73b7008052bda652e60634a9ab5395657ad",
+      "value": "J'ai répondu à une demande d'autorisation d'absence"
+    },
+    "audit.actions.family_learners_absences_delete": {
+      "sourceHash": "a7d47f5a8383ea5725741124281dcbd6fd9c6e8c46f8c7e0f03cae995fcc98a1",
+      "value": "A annulé une demande d'absence"
+    },
+    "audit.actions.family_learners_absences_post": {
+      "sourceHash": "4d50d4886cbaa4923cc250c6ed07872c47f2a4082eff48267c77f07abad2633b",
+      "value": "A signalé une absence"
+    },
+    "audit.actions.fees_reminders_post": {
+      "sourceHash": "98bf5c88f6cd0283713501d42f9fb03cf330ae5c0453f8388956513bcf7687c5",
+      "value": "Envoi de rappels de paiement"
+    },
+    "audit.actions.platform_schools_status_put": {
+      "sourceHash": "6720fd912ed8a21264a1bd3b28c510f70bfd35d1d890a8116d0e4eb5c0c6a111",
+      "value": "Modification des droits d'accès d'un établissement scolaire"
+    },
+    "toasts.done.announcements_delete.title": {
+      "sourceHash": "3865ae373ed8ac5336e2319a6c1b3a88713b02ce0cbd5614aa86282c63af5b1f",
+      "value": "Annonce supprimée"
+    },
+    "toasts.done.announcements_delete.description": {
+      "sourceHash": "8c062b6178a9104475a556d7ae1a71f6718b53de0fe5e864769de0937e082b0b",
+      "value": "Personne ne le voit plus."
+    },
+    "toasts.done.announcements_email_post_sent.title": {
+      "sourceHash": "be604792ec0884a88ede333e18aea97f089826f78c1ce6819b3e40659628f22b",
+      "value": "E-mails envoyés"
+    },
+    "toasts.done.announcements_email_post_sent.description": {
+      "sourceHash": "6e3dcd91ee1c5b9131a42c29e147c42b8717e4e0891a579fcc764dd182756ab5",
+      "value": "Les tuteurs disposant d'une adresse e-mail ont reçu cette annonce."
+    },
+    "toasts.done.announcements_email_post_failed.title": {
+      "sourceHash": "c413341ac27f722b19aa2c43fced84726cc09913e12e6312235edf2b388520bd",
+      "value": "Certains e-mails n'ont pas pu être envoyés"
+    },
+    "toasts.done.announcements_email_post_failed.description": {
+      "sourceHash": "c04ac029c462d8076aff75d612db14a2ed89b63995a3a0a714324f6f56ff4390",
+      "value": "Les e-mails {failed} ont été rejetés. Vérifiez les paramètres de messagerie."
+    },
+    "toasts.done.announcements_email_post_nobody.title": {
+      "sourceHash": "34960a3851705104134d7d407a391f25016a8e916b875fdd188b816e58f02f6d",
+      "value": "Je n'ai personne à qui envoyer un e-mail"
+    },
+    "toasts.done.announcements_email_post_nobody.description": {
+      "sourceHash": "0de8906ec5d9657cf361f96d57988793ce1502fea757272bb4f65291fcbff1ce",
+      "value": "Aucun tuteur ici n'a d'adresse e-mail."
+    },
+    "toasts.done.announcements_post.title": {
+      "sourceHash": "ebd3278e86b1704aa2d6bc062b622464704173b2cc348f4c58de1dbd7b2d01d6",
+      "value": "Annonce publiée"
+    },
+    "toasts.done.announcements_post.description": {
+      "sourceHash": "7b6d37436aafb64697e25405a36423d658464d0b20128f3ebd1b145bcd94e3ac",
+      "value": "« {name} » peut désormais être lu."
+    },
+    "toasts.done.announcements_put.title": {
+      "sourceHash": "5212a69a17b2fba245f4101e8d412a04578654c040f2fef910ba24b695726fed",
+      "value": "Annonce enregistrée"
+    },
+    "toasts.done.announcements_put.description": {
+      "sourceHash": "f39e82e98388842fe3ede7de6924b67189a4c5ef3ae9ef4634a62be3612c0d83",
+      "value": "« {name} » a été mis à jour."
+    },
+    "toasts.done.attendance_absences_put_approved.title": {
+      "sourceHash": "1af0256b8d5b2a6abbadfc05ed1b32ccd35d552482ff9179020e5c1fa1a7b228",
+      "value": "Absence autorisée"
+    },
+    "toasts.done.attendance_absences_put_approved.description": {
+      "sourceHash": "f0dcf899b8c3a8f72347e9b2c38c87f368329518a9e0b2373320940d9c10dd56",
+      "value": "Le registre est renseigné pour {name}."
+    },
+    "toasts.done.attendance_absences_put_declined.title": {
+      "sourceHash": "d51a15067060b02f5e0ec7eb84321c97f6e8967d4051d155dc65bd6eed366d53",
+      "value": "Baisse du nombre d'absences"
+    },
+    "toasts.done.attendance_absences_put_declined.description": {
+      "sourceHash": "c61266c02e9fc7fd5a86e44ba429bef277ba6127329adeda79a58f74288c19d8",
+      "value": "La famille d'{name} peut voir votre réponse."
+    },
+    "toasts.done.family_learners_absences_delete.title": {
+      "sourceHash": "15727f6969681808a198956764ded126e2edfc544a67b5e484f82d647bb4e639",
+      "value": "Demande retirée"
+    },
+    "toasts.done.family_learners_absences_delete.description": {
+      "sourceHash": "15d483d7c3800b03a427a52d20655a8fe8e9ed173f13c11ce0237e37b9394c5b",
+      "value": "L'école ne considère plus cela comme une période d'attente."
+    },
+    "toasts.done.family_learners_absences_post.title": {
+      "sourceHash": "a73f99f6bfc81c3007f60d87ce8f8890ad270d5a25e1d02d0836fd0e91c8eb1e",
+      "value": "Demande envoyée"
+    },
+    "toasts.done.family_learners_absences_post.description": {
+      "sourceHash": "3bb200c950cf68219633dd3cd0cdc4c52313c4e10a2730b8f99ded093db35428",
+      "value": "L'école répondra ici."
+    },
+    "toasts.done.fees_reminders_post_sent.title": {
+      "sourceHash": "49d29c0b8197687479e2f8680c7cf67e19588ed17604f3723c030d042efc722d",
+      "value": "Rappels envoyés"
+    },
+    "toasts.done.fees_reminders_post_sent.description": {
+      "sourceHash": "a54a0934752ba6d7df246c1c5c517cad22c5c805f7be32daf5de9f5777cce8c1",
+      "value": "Envoyé aux apprenants {sent}. Les apprenants {skipped} n'ont pas été pris en compte."
+    },
+    "toasts.done.fees_reminders_post_failed.title": {
+      "sourceHash": "4e797a26da3d7c83050682a6f6a96c4ba027fc2d031eaa47c6a0751451b366c4",
+      "value": "Certains rappels ont échoué"
+    },
+    "toasts.done.fees_reminders_post_failed.description": {
+      "sourceHash": "9df6651d6642ce1aef7897ddaedab22a9418388c0d9bb591c18dedfad5032753",
+      "value": "Envoyé aux apprenants {sent}, refusé pour {failed}. Vérifiez les paramètres de votre messagerie."
+    },
+    "toasts.done.fees_reminders_post_nobody.title": {
+      "sourceHash": "e27e7916a5e83fd87aea874548fe1054a6a6966089fe9a63a57880ceb91b5fe7",
+      "value": "Aucun rappel n'a été envoyé"
+    },
+    "toasts.done.fees_reminders_post_nobody.description": {
+      "sourceHash": "339335875e61ef83be66a2477e1da996d45084dcc6e2eaaf3644fd60539af36f",
+      "value": "Ils ont payé, ont reçu un rappel récemment ou n'ont pas d'adresse e-mail."
+    },
+    "toasts.done.platform_schools_status_put_active.title": {
+      "sourceHash": "0b28a43de5654a111bbccbedf2c6505cb3c853b327793939073e0417aace0f0f",
+      "value": "Réouverture des écoles"
+    },
+    "toasts.done.platform_schools_status_put_active.description": {
+      "sourceHash": "bab960f068aad68bc35d2620050db62f5e6b110ac365706152d1c2ff809c1b4d",
+      "value": "Les personnes travaillant chez {name} peuvent se connecter."
+    },
+    "toasts.done.platform_schools_status_put_suspended.title": {
+      "sourceHash": "5cef146ebea45478ad305e1ab79809009ffdfbc5abbc60d3e32678352d829f62",
+      "value": "Suspension des cours"
+    },
+    "toasts.done.platform_schools_status_put_suspended.description": {
+      "sourceHash": "41a416cb72a2c59dd0dbbc8adaa87f8cbfe568da215d8a41c58313b3c1146b27",
+      "value": "{name} se termine dans une minute."
+    },
+    "placeholders.announcementTitle": {
+      "sourceHash": "ab4e4a5f49eb702743f2c0430b6826feb3957bd67889c91740ad53a94dacc986",
+      "value": "par exemple, la réunion de l'association des parents d'élèves vendredi"
+    },
+    "placeholders.announcementBody": {
+      "sourceHash": "8876c06a81efb7ad6a4d723a6c93430763b23299483487883032861f75460fca",
+      "value": "Que faut-il savoir ?"
+    },
+    "placeholders.absenceAnswer": {
+      "sourceHash": "ad31989b10373f3366aaffd12b16aed98da06b4174601c262d62034b94938ccd",
+      "value": "par exemple : « Bon rétablissement »"
+    },
+    "placeholders.absenceNote": {
+      "sourceHash": "ede8505fdcf820ee492f41313c11561ed4893e928f518ac2b2b3c6c6315a282d",
+      "value": "par exemple : a un rendez-vous à l'hôpital"
+    },
+    "placeholders.pasteMarks": {
+      "sourceHash": "c54694f27cb8bb9e8d4f6b2015f0ace6e264104322a6041dbc7ffe06892d9aee",
+      "value": "Numéro d'inscription et note"
+    },
+    "platform.schools.access": {
+      "sourceHash": "ec5ba0abb717da87aab2655bd4b4a40f93f2a591a0ade63611c42925c49c17e9",
+      "value": "Accès"
+    },
+    "platform.schools.suspended.action": {
+      "sourceHash": "13172fdd03c450a5e3d6b20f6ab6bf73664e67aab26c1bb30da601160e707520",
+      "value": "Suspendre les cours"
+    },
+    "platform.schools.suspended.title": {
+      "sourceHash": "af58ff2ddf20aebc5e2fe765d13a945f98fe31d41328d5dfd5d41b3e4c6c6dd5",
+      "value": "Suspendre {name} ?"
+    },
+    "platform.schools.suspended.description": {
+      "sourceHash": "527dd7a1d9a2d1a4150283d42034064b3ad081bb61d400e22bab999c33837e80",
+      "value": "En moins d'une minute, plus personne ne peut ouvrir l'école ni s'enregistrer. Rien n'est supprimé."
+    },
+    "platform.schools.suspended.hint": {
+      "sourceHash": "a02a32f946b1f5bcd03f5fcd6642b9a5bb26fac8237e7ac6fb2d74b6e2101c60",
+      "value": "Ferme l'école à tout le monde. Ses données sont conservées."
+    },
+    "platform.schools.active.action": {
+      "sourceHash": "ecae00bf50d90e8b064ea4346cc8c89f1f3aea65f604d7bd757f0afa7b5b9d54",
+      "value": "Réouverture"
+    },
+    "platform.schools.active.title": {
+      "sourceHash": "331348277cbc30f7a6ca6ce1d00b3dfa1a38a899bb1bfaf8ebfe7e0943d4bfb2",
+      "value": "Rouvrir {name} ?"
+    },
+    "platform.schools.active.description": {
+      "sourceHash": "79077734cc1448c39c733990647352e74c750c0910ff5ab656f1edd11553122a",
+      "value": "Tout le monde peut se connecter comme avant."
+    },
+    "platform.schools.active.hint": {
+      "sourceHash": "4a0a46a2d40d09a842c6141c9738fe0587d726bdd970da5411cf82cddaf26690",
+      "value": "L'école est fermée : personne ne peut l'ouvrir."
+    },
+    "announcements.title": {
+      "sourceHash": "fe02680f247961a1369a66f681f990ec1e4a8708a2e84871019a93a7287ae7dd",
+      "value": "Annonces"
+    },
+    "announcements.description": {
+      "sourceHash": "6db5d551a8be2d5474ef3961e2d2067b1d123370ef4a7a2b5c3174f710eaf797",
+      "value": "Actualités destinées au personnel et aux familles."
+    },
+    "announcements.add": {
+      "sourceHash": "93bff01288a660a0c3da76097cc76479fe660e949c5a6b38bfda60866df33533",
+      "value": "Nouvelle annonce"
+    },
+    "announcements.edit": {
+      "sourceHash": "9022a0447ae96f0c1d1680b4972fbfe7b94d8a94a76c4d6fe3aeba54fd34b055",
+      "value": "Modifier l'annonce"
+    },
+    "announcements.publish": {
+      "sourceHash": "859390eb495b2ead7f05f0f799546c71435b2db31dbe082adecc3426fffc3391",
+      "value": "Publier"
+    },
+    "announcements.pinned": {
+      "sourceHash": "f20c879465551f0d1457a13d4390d0f1ece456b115d75463169c5d55341b9b1e",
+      "value": "Épinglé"
+    },
+    "announcements.ended": {
+      "sourceHash": "7cdc804e6996997d599232fbf8ce066a4f6c0696e7b586fc7b3ee499f35d4559",
+      "value": "Terminé"
+    },
+    "announcements.until": {
+      "sourceHash": "c53a7c94eaa4ab9a896d751ac80fcd6c8a6feda1c6255d5fac1f342de0158dc2",
+      "value": "Jusqu'à {date}"
+    },
+    "announcements.emailed": {
+      "sourceHash": "1b875e95dd024654916a0ceb7883e231ca5c075f795cb97e26a3050111cd9e2e",
+      "value": "Envoyé par e-mail à {date}"
+    },
+    "announcements.sendEmail": {
+      "sourceHash": "76259e9db8a5e41bdbf8ad80254b57e3428435a1557b15c2eaa07837c7fd7d17",
+      "value": "Envoyer un e-mail aux tuteurs"
+    },
+    "announcements.actionsFor": {
+      "sourceHash": "bc0d30cf9fce2f2caf3a9d7eca0f33b2ec8d82262af872421749c5646c9f2bed",
+      "value": "Actions pour {title}"
+    },
+    "announcements.loadError": {
+      "sourceHash": "0aaecb0c786714fc03fe26abc71dd639d6b33a7b3efe855331da57d0fb6ed390",
+      "value": "Les annonces n'ont pas pu être chargées"
+    },
+    "announcements.deleteTitle": {
+      "sourceHash": "f07f87d95d9cd3ba657b84d65e666b0c0ff27eee2e2626b668c4da1ebd2971d9",
+      "value": "Supprimer cette annonce ?"
+    },
+    "announcements.deleteDescription": {
+      "sourceHash": "959a214bdea39c9c43055a3cb64461b32fafcada84a3119c37cbb7e10047eed0",
+      "value": "« {title} » disparaît pour tout le monde."
+    },
+    "announcements.fields.title": {
+      "sourceHash": "7e8cd2056da73a7fefb6cd91f4e5d199d08d9058c517b9a2476b1b520324d674",
+      "value": "Titre"
+    },
+    "announcements.fields.body": {
+      "sourceHash": "2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91",
+      "value": "Message"
+    },
+    "announcements.fields.audience": {
+      "sourceHash": "7b68c4d40b7046c5607a1e1f5d0f2c51ea5dc99361becbfa3ad2cdf1c37e6541",
+      "value": "Qui le lit ?"
+    },
+    "announcements.fields.target": {
+      "sourceHash": "7fb0f0eaa23eba7b1bb70de1d00bf21c5846a8a4cdb53c169682ec8185849f8a",
+      "value": "Établissement scolaire, niveau ou {class}"
+    },
+    "announcements.fields.expiresOn": {
+      "sourceHash": "07490ac70d1089aa9055a152709eba1d888e7dad5db5d4cedd4cb8d6a74a9ead",
+      "value": "Afficher jusqu'au"
+    },
+    "announcements.fields.pinned": {
+      "sourceHash": "812226f5d9d1bbe8ca00cbf390b5c8b50f5700d952bdd8dd7ded2d5065e8012d",
+      "value": "Rester en tête"
+    },
+    "announcements.fields.email": {
+      "sourceHash": "84ac4c11b7d87eb4d999fc2c519c3447f8cef3cefaf70a46fe521a117dc027c5",
+      "value": "Envoyez dès maintenant un e-mail aux tuteurs"
+    },
+    "announcements.audiences.everyone": {
+      "sourceHash": "ec85de911d1302d3f6ba8f60834c9dc37660ea41cdfdd27e2f4375155a375606",
+      "value": "Le personnel et les familles"
+    },
+    "announcements.audiences.families": {
+      "sourceHash": "e23e043568998f9bcf7f7ef3784aeabb150ce153f37db8673fc549103a6b18fc",
+      "value": "Familles"
+    },
+    "announcements.audiences.staff": {
+      "sourceHash": "b3a64b77c8a70675d232dc0b584cbb2a90c1414abc88f447de3cd58247f0c439",
+      "value": "Réservé au personnel"
+    },
+    "announcements.empty.title": {
+      "sourceHash": "8762f38ae3d54173583565bf0609bef3f44be3c99cb16b4e735a257fbd2ae4f2",
+      "value": "Aucune annonce"
+    },
+    "announcements.empty.description": {
+      "sourceHash": "4a6e55714133b58ad9e7e8ba9dafeefd1e6945ca797dc58e904a263c270c7e59",
+      "value": "Les actualités de l'école sont publiées ici."
+    },
+    "announcements.empty.manager": {
+      "sourceHash": "1ec1a4b14e98428de004032af4402c8adfa5c1d078defc2abe34328aa29b770d",
+      "value": "Partagez les actualités avec le personnel et les familles."
+    },
+    "announcements.emailConfirm.title": {
+      "sourceHash": "798d771cf627a356d77d3379dcd1b24e14f22ff909f80ea975a529afabdc0945",
+      "value": "Envoyer cet e-mail aux tuteurs ?"
+    },
+    "announcements.emailConfirm.description": {
+      "sourceHash": "e7a968ae2e2abe5a153c2cf7566f8b05858adf4dde7d3bda13574dffd9034f7d",
+      "value": "Chaque tuteur disposant d'une adresse e-mail la reçoit une seule fois. Elle ne peut pas être réclamée une seconde fois."
     }
   },
   "es": {
@@ -15031,8 +15679,8 @@
       "value": "Enviamos un enlace de verificación a {email}. Ábrelo para activar tu cuenta de {tenant}."
     },
     "auth.signup.resend": {
-      "sourceHash": "900852de7cb8725f4e7f6ea076b7a7be127729c5510212f13973a14640fd232a",
-      "value": "Reenviar correo de verificación"
+      "sourceHash": "4f44603ef678e4cb0e4a4bbfd50c6dff498ea5239cc1f1a59b9cb8b759e4ef28",
+      "value": "Reenviar el correo electrónico"
     },
     "auth.signup.resent": {
       "sourceHash": "10399378985a95455b926561e133138e739dba155f9dd94e76ffffd5d8f7ec96",
@@ -15071,8 +15719,8 @@
       "value": "Introduce tu correo para solicitar un nuevo enlace de verificación."
     },
     "auth.verify.resend": {
-      "sourceHash": "900852de7cb8725f4e7f6ea076b7a7be127729c5510212f13973a14640fd232a",
-      "value": "Reenviar correo de verificación"
+      "sourceHash": "4f44603ef678e4cb0e4a4bbfd50c6dff498ea5239cc1f1a59b9cb8b759e4ef28",
+      "value": "Reenviar el correo electrónico"
     },
     "auth.verify.resent": {
       "sourceHash": "b3fb007eda763c2746e087259c588ea76a542a3b93cad8e6eec331dfcaab156e",
@@ -15135,8 +15783,8 @@
       "value": "Tu contraseña se ha cambiado y se cerraron las demás sesiones."
     },
     "auth.reset.signInAgain": {
-      "sourceHash": "0c77656273dde0f767015ff3c72fdc35db2d52a52901f1ccf5f93f74689ec079",
-      "value": "Inicia sesión con tu nueva contraseña"
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Iniciar sesión"
     },
     "auth.reset.error": {
       "sourceHash": "81af3a42112c1814702d64af7bf9f387ceb7f7263adf2920b637de2ac5253c8f",
@@ -15183,8 +15831,8 @@
       "value": "Este centro envía correos a través de su propio servidor SMTP."
     },
     "admin.mail.descriptionDefault": {
-      "sourceHash": "0f732c66ed1f43cefd7076de089d942d8f7b5f6313fd569f76268df2ec3874c8",
-      "value": "Este centro usa actualmente el SMTP de la aplicación. Guarda el servidor SMTP de tu escuela para que la verificación, el restablecimiento y los correos escolares salgan de tu propio dominio."
+      "sourceHash": "405bd5aa6b66792a50f4a117b354b63b98ffd4b892d2cfeca0596ee8905e3056",
+      "value": "Se utiliza el SMTP predeterminado de la plataforma. Añade tu servidor a continuación para enviar mensajes desde tu propio dominio."
     },
     "admin.mail.tenantBadge": {
       "sourceHash": "3162087c82e68389b950b3d95623fe753d8c0d50770a937394a9af25f48a78bf",
@@ -15211,8 +15859,8 @@
       "value": "Contraseña SMTP"
     },
     "admin.mail.passwordHint": {
-      "sourceHash": "d2059827d66f8f596d976add82b1f7a9ef34c30368652ccb5995104ddc97d749",
-      "value": "La contraseña se cifra en reposo y nunca se vuelve a mostrar. Vuelve a introducirla para guardar."
+      "sourceHash": "f571e8fca305d309daf4077d5ca63feac1d4d50c2162900fc1462c0218b9f89b",
+      "value": "Cifrado y no volverá a mostrarse. Vuelve a introducirlo al guardar."
     },
     "admin.mail.fromName": {
       "sourceHash": "b28f93eabf3b40d2ab6ac8cbdaaa626434d302168d2a6451e8d54cccbcc192c7",
@@ -15379,8 +16027,8 @@
       "value": "Plataforma"
     },
     "home.bento.title": {
-      "sourceHash": "9aa6adcf5f80f53d31c3a42091e0d59eaf3aa4219320559743318e50090b889f",
-      "value": "Todo lo que necesita tu centro"
+      "sourceHash": "8154f4d9f7ecac294e1149ed9d8c1da24328518a11879b8c5cae097261a55676",
+      "value": "Todo lo que tu colegio necesita"
     },
     "home.bento.description": {
       "sourceHash": "5bde62f5b125d205915853e172cfeec8ec132650468408cba38abfe261e68677",
@@ -16223,12 +16871,12 @@
       "value": "Configuración"
     },
     "home.preview.data.staff.metrics.attendance.label": {
-      "sourceHash": "c1d0cb1953b56cbe6a3cdfc3a751b55db11f39b1c9be4a68bc9c5744ceef9f00",
-      "value": "Asistencia de hoy"
+      "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
+      "value": "Asistencia"
     },
     "home.preview.data.staff.metrics.attendance.meta": {
-      "sourceHash": "6319002152a281017d261739008356f3594d38c8a72cf31b9ce929d052876527",
-      "value": "+0,6 % esta semana"
+      "sourceHash": "f5cdaa4b79674438cb6400a714ae1649f63278fc7f1af08f29800c602e9d66a6",
+      "value": "+0,6 %"
     },
     "home.preview.data.staff.metrics.activeClasses.label": {
       "sourceHash": "0350125216845d518b57815d162d81248da7abc1ca33b175f148a49ca8d25b6d",
@@ -16791,8 +17439,8 @@
       "value": "Dispositivos que han iniciado sesión en tu cuenta en esta institución. Cierra la sesión en aquellos que no reconozcas."
     },
     "settings.sessions.revokeOthers": {
-      "sourceHash": "2e75111bfa435de018488018629773de1f8eac4e393b479979c45ce06af1944b",
-      "value": "Cerrar sesión en otros dispositivos"
+      "sourceHash": "dd53370b3c227b5769c33f24bb20930b9c85bbb3ea9bfb7a01704c07a96f17af",
+      "value": "Cerrar sesión de otros usuarios"
     },
     "settings.sessions.revoke": {
       "sourceHash": "48f0d3d397d49f135f116d947a805b49f084f637154a8e9913e7233a11dc16a0",
@@ -16891,8 +17539,8 @@
       "value": "Registro por cuenta propia"
     },
     "settings.institution.selfSignupHint": {
-      "sourceHash": "bd9603b9aa6ce667eaadaabf16bfff34c88aa388751836124ea124944e822bc1",
-      "value": "Permite que los alumnos y los tutores creen sus propias cuentas. Cuando esta opción está desactivada, solo se pueden crear cuentas mediante invitación."
+      "sourceHash": "bade3963470c5e9136a59edd3f19925603911354c4338d8a7e66af8fcd6b2fc6",
+      "value": "Permite que los alumnos y los tutores se registren sin necesidad de invitación."
     },
     "settings.institution.domainsTitle": {
       "sourceHash": "74d8f5da55abb07ea43e497e2460986fc01a668607ec27d9d9e2651858b899d2",
@@ -17011,8 +17659,8 @@
       "value": "Sesión activa del dispositivo"
     },
     "admin.dashboard.readiness.customMail": {
-      "sourceHash": "0ddcc8cc6d3599d73337d85e5056292b7406ea7476dc46d55ccd11ac2753827b",
-      "value": "SMTP de la institución configurado"
+      "sourceHash": "0fc81a57bcf5d62d1040150171f2eba11df2b12f0dd6f76c9035359a851a3bfb",
+      "value": "Servidor de correo propio"
     },
     "admin.dashboard.readiness.verifiedDomain": {
       "sourceHash": "308f047de1ea935ee682829c732417afb65c174c7b8608675fc37eb1e59b3bae",
@@ -17443,8 +18091,8 @@
       "value": "Colegios y campus"
     },
     "settings.schools.description": {
-      "sourceHash": "a55b7d05f695327024223a40023ae16fd078d8218d0ece9bf0ba4afadc900787",
-      "value": "Cada centro educativo tiene su propio calendario, niveles y clases. Añade otro centro si tu institución gestiona más de uno."
+      "sourceHash": "36bdabdf8f9c9123afe201702f37c0f839d77d6bdab2b2f369a92b183309539b",
+      "value": "Cada colegio tiene su propio calendario, sus propios niveles y sus propias clases."
     },
     "settings.schools.add": {
       "sourceHash": "b1326538a0bb811898332e9bd456ad7913fdb0db0d939b7f2e2cab294e2eb535",
@@ -17595,8 +18243,8 @@
       "value": "Campus principal"
     },
     "settings.schools.form.isMainHint": {
-      "sourceHash": "891bc9766d035df4fb2cbe449d115ea113b24a442bea19f1e8616965ae11e08d",
-      "value": "Se utiliza el campus principal cuando no se selecciona ninguna otra opción."
+      "sourceHash": "daaa5f1424ca7d31a299f5ecfadf9fc87b9de533c381fe0f94869469fd5f3edd",
+      "value": "Campus predeterminado para este centro educativo."
     },
     "settings.schools.form.campusTimezone": {
       "sourceHash": "b9fe1464783e1c0d3a12dbde2686e883482a4fa03f33351af3e576d7a9d32fe0",
@@ -17707,8 +18355,8 @@
       "value": "Programas"
     },
     "academics.tabs.subjects": {
-      "sourceHash": "1b7c48fab8f382586445b0aeeeff3bdd2767bce1fc06a90f513258128876167b",
-      "value": "Asignaturas y cursos"
+      "sourceHash": "1a7529ab14fd6195f5dd87d8e4beccb72c33d9fe45537877349cd639a8fb3bac",
+      "value": "Temas"
     },
     "academics.tabs.classes": {
       "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
@@ -17947,8 +18595,8 @@
       "value": "Editar"
     },
     "academics.levels.useTemplate": {
-      "sourceHash": "957dbcd26c85aa133c8a148d497154f110ac02218e09d7d2913f9a2355cb1648",
-      "value": "Configurar a partir de una plantilla"
+      "sourceHash": "351dd54e532779ce0529adaf7aeb9f2b4eea977aa3bba921ed2362a4c2018b7e",
+      "value": "Utilizar plantilla"
     },
     "academics.levels.empty.title": {
       "sourceHash": "11753b2ea1999d62eeeca3a0c4f9cc9986953104e0a0980acb326c306f39f84c",
@@ -18007,8 +18655,8 @@
       "value": "En uso"
     },
     "academics.levels.form.activeHint": {
-      "sourceHash": "e55f29f5588cf4e516b321eb41903e039c58046a90614d0697853b74b7440a09",
-      "value": "Las entradas ocultas permanecen en los registros antiguos, pero no se pueden seleccionar para nuevas clases."
+      "sourceHash": "52089731a54d83a24a44fd73b51bd09046a0293c3e7fd60bfc621ec7a3d004ea",
+      "value": "Los niveles ocultos no se pueden elegir para las nuevas clases."
     },
     "academics.programmes.title": {
       "sourceHash": "7848722e77625dbba9b31923da41d5ef2f59786060bc92ef5b288e9785f9e087",
@@ -18707,8 +19355,8 @@
       "value": "Número de matrícula"
     },
     "settings.schools.form.registrationHint": {
-      "sourceHash": "f9232ff719a8e912cc53c63e940fafe0a08670e62161bababa93d89b62075414",
-      "value": "Licencia GES o NaSIA, código EMIS o el número que te haya asignado tu organismo regulador."
+      "sourceHash": "56c65b4c34d85f0e77636f74521d92a39d16f72d85233a54d71eae56c74b9bb6",
+      "value": "N.º de licencia, EMIS o código regulador."
     },
     "settings.schools.form.district": {
       "sourceHash": "3ad5535e63b65d9d3a6cef6fa1092076ee88b4b1e0d51324249c4b1120b3fa91",
@@ -19079,8 +19727,8 @@
       "value": "Niveles que imparte este centro educativo"
     },
     "settings.schools.planner.stagesHint": {
-      "sourceHash": "399fff8124305442d02b961e6fd3ce90367b88ba6d310c94057d6a768f9c2c71",
-      "value": "Marca todas las etapas educativas que imparte el centro. Muchos centros de enseñanza básica ofrecen servicios desde la guardería hasta la ESO; la mayoría de los institutos de secundaria son centros independientes."
+      "sourceHash": "0d20c39b0f9b5b518a420e52cefe9151a391f2031e2f6008728c9814088901af",
+      "value": "Selecciona todas las etapas que imparte este centro educativo."
     },
     "settings.schools.planner.naming": {
       "sourceHash": "a64cb3fcdcf665a2b8d0b69efb112112ca59b2ab29d43e408b382892912efe4a",
@@ -19587,8 +20235,8 @@
       "value": "Documento nacional de identidad"
     },
     "learners.form.nationalIdHelp": {
-      "sourceHash": "cc145377c021305ca2f38149b9ebb4805fc91353a630ef9226512bfc46da8e2c",
-      "value": "PIN de la tarjeta de Ghana, NIN, pasaporte u otro número nacional."
+      "sourceHash": "e54267a566c3b9fa39f058e241030f5ca1c99bb5d5619a1d073087c70be051e9",
+      "value": "DNI, pasaporte o NIF."
     },
     "learners.form.homeLanguage": {
       "sourceHash": "8e5c35ccc834b89f7c85c3eeed4e65aa166866c87cab750e3b3f13b89a45762f",
@@ -19607,8 +20255,8 @@
       "value": "Número de matrícula"
     },
     "learners.form.admissionNumberHelp": {
-      "sourceHash": "c8b8a7081540e62d6037767769684ba120f31bfaeeaa1e5bf2949d8c30ec51ad",
-      "value": "Déjalo en blanco para que se numere automáticamente, por ejemplo, {example}."
+      "sourceHash": "f1e8b2e71c071c1cfe4ddaa1694dac64cc643614e9adafe701578fc2b2c4fd49",
+      "value": "Déjalo en blanco para que se numere automáticamente (p. ej., {example})."
     },
     "learners.form.admissionDate": {
       "sourceHash": "ad5111210cc88d254b750085e39951a48ea9fac87dffc818cd04b250c37f1c3d",
@@ -19647,8 +20295,8 @@
       "value": "Centro educativo anterior"
     },
     "learners.form.guardiansHelp": {
-      "sourceHash": "50516bfafb57b74996a8eb40345f4514cfbfe28fea1c961a824d1b03b1a36555",
-      "value": "Añade al menos una persona a la que el colegio pueda llamar. Un número que ya figure en tus datos vincula al tutor actual, por lo que los hermanos comparten un mismo contacto."
+      "sourceHash": "0cdbf46592188c12755f5ab5d54ccff0c991fc0ab9e39ae13250942230d06de4",
+      "value": "Los números de teléfono existentes se vinculan automáticamente, de modo que los hermanos comparten un mismo contacto."
     },
     "learners.form.healthHelp": {
       "sourceHash": "aeaa0339ca0c8ca01d47f8d4298f4c8cf16e7d73591b5220b7f9f20c3f0f7e73",
@@ -19839,8 +20487,8 @@
       "value": "Guardianes"
     },
     "learners.profile.tabs.enrolments": {
-      "sourceHash": "c462a3ed3f38706ade0a8a6882761ff110b264e1c11393e633d9ef26377c14f8",
-      "value": "Historial de matriculación"
+      "sourceHash": "4fb0747cbaea3377f6425f73ee74c82c08ca8fec295a79220a3ea4b5b69ee33d",
+      "value": "Matriculaciones"
     },
     "learners.profile.tabs.attendance": {
       "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
@@ -20023,8 +20671,8 @@
       "value": "Activo"
     },
     "learners.houses.form.activeHelp": {
-      "sourceHash": "c3568a06f3445730fea6e80a8bf83a25250d86188fbafd0cfdbef4cfc645c4d7",
-      "value": "Las viviendas inactivas permanecen en los expedientes de los alumnos, pero no pueden seleccionarse para los nuevos alumnos."
+      "sourceHash": "20b7ef1c50e1ad421dba462ddfd1d3d9bc162eeaac80f856641b48fae015df78",
+      "value": "Las casas inactivas no pueden seleccionarse para los nuevos alumnos."
     },
     "learners.houses.empty.title": {
       "sourceHash": "b157e071d33734347a11995f57b8412135b5e7b0a1a8c1507a43ad59bd71979c",
@@ -20218,10 +20866,6 @@
       "sourceHash": "534520e500e0bad080d83282de79d94a018b838ae4553c94560929ab782363b2",
       "value": "Pasar lista"
     },
-    "attendance.day.notSchoolDay": {
-      "sourceHash": "1f29fa5930c0229ea94f80be83ebb45ba4e3e12ef20b1a9260e0e2777eee7b7a",
-      "value": "Hoy no es día lectivo. Se pueden consultar los registros, pero no llevárselos."
-    },
     "attendance.day.noYear.title": {
       "sourceHash": "8782291203f7f3d7077def093b7cad21897446da9ae0cd5248e2db71106ed88b",
       "value": "Ningún curso académico incluye esta fecha"
@@ -20303,12 +20947,12 @@
       "value": "Cambios no guardados"
     },
     "attendance.register.allPresent": {
-      "sourceHash": "201508a29adc805a59de14b12f963d790b14dfd9db6c929359377a3fe4966f48",
-      "value": "Marca a todos los presentes"
+      "sourceHash": "36ed29d8bce0e46b9225669d30f95778e8f7cb7b09cb9dbb50a2e4ebe11b5bc0",
+      "value": "Todos los presentes"
     },
     "attendance.register.restPresent": {
-      "sourceHash": "93c2a905e745c9fb69d13e145918416c2343518af88936437d5fb708eff375c6",
-      "value": "Marca a los demás como presentes"
+      "sourceHash": "30dbaed8fb45339991d9080c6ada350f383ef8204c52c9c4f559b782145fdec3",
+      "value": "Descansa en paz"
     },
     "attendance.register.saveDraft": {
       "sourceHash": "3de100106dd4e52eaa1f8a07bb71180adf2046a5ed79cbd6dcbb3a5d8505f01a",
@@ -20323,8 +20967,8 @@
       "value": "Guardar cambios"
     },
     "attendance.register.history": {
-      "sourceHash": "8d1c846a2f498d85d86fe13885a520d293d02d05c9a8c9e71f83abee0d255981",
-      "value": "Historial de cambios ({count})"
+      "sourceHash": "faf54f2e4c5edb6ce4b90b801c5d11f9f0ccefc1b224e965510d8f593bae24b3",
+      "value": "Historia ({count})"
     },
     "attendance.register.reload": {
       "sourceHash": "f8f721497cac5c2938a4f2ed3189fa00404f80cbd587e6dc62dd3ff7a99eb9f5",
@@ -20361,10 +21005,6 @@
     "attendance.register.locked.class_archived": {
       "sourceHash": "bf5f8102ca3fda61b3103478d1fc571bc4130ba66eaa63193bd6053729ec166a",
       "value": "Esta clase está archivada. Sus registros se pueden consultar, pero no modificar."
-    },
-    "attendance.register.locked.not_school_day": {
-      "sourceHash": "23aca8868d324c0a7088e075570f160d97d9977d3ff0db853d0bc115803e6a08",
-      "value": "Hoy no hay clase en este colegio."
     },
     "attendance.register.correction.title": {
       "sourceHash": "899593e5072338994bf0ef4c3b28c4a1583fe77abc7445493aa70336dca33b7f",
@@ -20491,16 +21131,16 @@
       "value": "Días en los que los profesores pueden volver"
     },
     "attendance.settings.editWindowHint": {
-      "sourceHash": "de1658291dec3ac9860da2ce8eae15ad68f1790af5e98e6b80922c3a2240c167",
-      "value": "¿Hasta cuántos días atrás puede un profesor seguir pasando lista o corregir el registro de asistencia? Los responsables del centro siempre pueden corregirlo."
+      "sourceHash": "343ee694490370e7298b45a0f718ef0251a83f23d78ac14fdba2a453e9cf5ca0",
+      "value": "Los profesores pueden editar los días anteriores. Los responsables siempre pueden editarlos."
     },
     "attendance.settings.weekends": {
       "sourceHash": "a00d887c32dfd4e7ea42f4bbd9bec83f04f97744ec07cf1075bf80e8523faf06",
       "value": "Registros del fin de semana"
     },
     "attendance.settings.weekendsHint": {
-      "sourceHash": "1b197373af76201d534b75b6c4ac588659a3c0c3813be635d54917d5a9b96279",
-      "value": "Realiza las inscripciones los sábados y domingos, para las clases de fin de semana o los colegios con internado."
+      "sourceHash": "3b43ba37b85d7b0780fa74ea5bb27a635fd094c4102c9a14d218f56c0c4647c7",
+      "value": "Permitir las inscripciones los sábados y domingos."
     },
     "attendance.settings.lowAttendance": {
       "sourceHash": "2cad8d56612c53db6a256125dd7e0ba5669bcfbe779d461d60dd519d1d89c125",
@@ -20715,8 +21355,8 @@
       "value": "Operaciones diarias"
     },
     "admin.dashboard.sections.operationsTitle": {
-      "sourceHash": "9d380630d23da520c4c6135bf04d4d897bb7d3be881a595060e6ea07e1e8eae6",
-      "value": "Actividad escolar y preparación para la escuela"
+      "sourceHash": "ecfb043777fde9a4bfb59a6d5d981e0b8341a7b72a51c24d61b6c9998a0050bd",
+      "value": "Actividad y preparación"
     },
     "admin.dashboard.sections.shortcutsEyebrow": {
       "sourceHash": "2e2d5c5649b718b542fae80e72768b9cfcfea9bcfa51ecc25bf6f3ce532eb5b3",
@@ -20735,8 +21375,8 @@
       "value": "Informes de asistencia"
     },
     "admin.dashboard.analytics.attendanceTitle": {
-      "sourceHash": "3dee65e9b8760f7c35df1386c1e13c096231a3803c59cb48e0106070cb938bef",
-      "value": "Asistencia por clase hoy"
+      "sourceHash": "c1d0cb1953b56cbe6a3cdfc3a751b55db11f39b1c9be4a68bc9c5744ceef9f00",
+      "value": "Asistencia de hoy"
     },
     "admin.dashboard.analytics.attendanceDescription": {
       "sourceHash": "dac616b24796daaad0d01daf17bb4dcebd2c2186966b8e89e16533fd65425942",
@@ -20843,8 +21483,8 @@
       "value": "Tarjetas con forma de pastilla muy simpáticas."
     },
     "settings.preferences.schoolTheme.title": {
-      "sourceHash": "28d0a870b60054182db99edacca18b1a601989233fbb843a829fd7477ffdb9dd",
-      "value": "Colores temáticos del colegio"
+      "sourceHash": "eb7a7a8a2de8043f754783443a0f0c00c7635d1e5ce1fa614bbc2e5b8b5060f1",
+      "value": "Tema escolar"
     },
     "settings.preferences.schoolTheme.description": {
       "sourceHash": "c8567d3d4bc31347c7e02697922aff9db3136430c4de794116694219ada92217",
@@ -20867,8 +21507,8 @@
       "value": "Neutro"
     },
     "settings.theme.title": {
-      "sourceHash": "9b88b17039044eff45d08fadaeef00f7b4adb9219698fd74104097a38a1d3410",
-      "value": "Colores y temática del colegio"
+      "sourceHash": "eb7a7a8a2de8043f754783443a0f0c00c7635d1e5ce1fa614bbc2e5b8b5060f1",
+      "value": "Tema escolar"
     },
     "settings.theme.description": {
       "sourceHash": "8db8320233b5c47a01b1f3fb45b2d70a1817cdfd211611345e57c7105b3ff866",
@@ -21023,8 +21663,8 @@
       "value": "Por el alumno"
     },
     "attendance.reports.charts.learnersTitle": {
-      "sourceHash": "82e5f08934b0fd889d7a7ce5aa94dc853d4929d810e9c54d6b627b04fb9f1115",
-      "value": "Índice de asistencia por alumno"
+      "sourceHash": "79402461a8b0384d716bf231d7099befa705c38f1037ca950fce85440ce9dbbd",
+      "value": "Asistencia por alumno"
     },
     "attendance.reports.charts.lowestFirst": {
       "sourceHash": "c31bdde341b9517cffb130ccc193595e00586760b65b8bc7909281f12a4cb311",
@@ -21051,8 +21691,8 @@
       "value": "Asistencia"
     },
     "admin.dashboard.analytics.trendTitle": {
-      "sourceHash": "ed03934e1f4f430dd9a046d751df6e24942da9f9d8a8fc24aaf465f1b09612f8",
-      "value": "Asistencia durante las dos últimas semanas"
+      "sourceHash": "fe49e30292856870f4bd24447b946c06b23fa21ec5d629c132aa67a3578f2d89",
+      "value": "Asistencia durante 14 días"
     },
     "admin.dashboard.analytics.trendDescription": {
       "sourceHash": "be4632325774910b8cda87e7a04afa9936f5ae965b1245694c301599d5b25744",
@@ -21191,8 +21831,8 @@
       "value": "El color de tu colegio"
     },
     "settings.theme.schoolColourHint": {
-      "sourceHash": "cf0e1dda4ad48c68f08194227913c4b17ad8dbeff1843df58c087772ae59edc3",
-      "value": "Código hexadecimal, por ejemplo, el de tu escudo"
+      "sourceHash": "7edc0dfd50d0d41e051b98a7be8ca5daf9db72a982fae315567f79a0097ee8cc",
+      "value": "Código de color hexadecimal"
     },
     "settings.theme.openColourPicker": {
       "sourceHash": "db1608796438535b0781a9dba5e2c0cf145eacf9c408a41c641128ffc5d64b81",
@@ -21227,8 +21867,8 @@
       "value": "Evaluaciones"
     },
     "assessment.tabs.results": {
-      "sourceHash": "d57f92110b6a098d001d95b20753a75f7378dca22fcd6a9e20de268a0531cd8a",
-      "value": "Resultados e informes"
+      "sourceHash": "219c4a6c86a716e99d5dc9611b61e584deb11b57e972d87d4b773387ebc3cadd",
+      "value": "Resultados"
     },
     "assessment.statuses.draft": {
       "sourceHash": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
@@ -21415,8 +22055,8 @@
       "value": "Elige los componentes y sus ponderaciones (por ejemplo, nota de clase: 30 %, examen: 70 %) antes de que los profesores añadan las tareas."
     },
     "assessment.list.noStructure.action": {
-      "sourceHash": "7616c82c89b5305af946ff93ab1b48536112c981cbeb0b6d25ab27097a998510",
-      "value": "Abrir la configuración de evaluación"
+      "sourceHash": "802443a9f9dddf3bbbe4859f8032fd0628497711331472f6e078437becf6a3d8",
+      "value": "Configuración de la evaluación"
     },
     "assessment.list.empty.title": {
       "sourceHash": "1771fa0f080229bc0dffde3d74e027ecfe1201e40cb7835993224ba5debc035a",
@@ -21867,8 +22507,8 @@
       "value": "Sistemas de calificación"
     },
     "assessment.settings.schemes.description": {
-      "sourceHash": "1cbea8fb6e225adf699f60f10bb9f613ca3633bf179628f51e7543659cfe9f52",
-      "value": "Cómo se convierten las puntuaciones sobre 100 en notas en {school}. Empieza con una configuración predeterminada para Ghana o internacional y ajústala."
+      "sourceHash": "28125a9b291b67f7ece3d92cc5e65488dcbfb6cc2b62c6325236599ba7bbfa84",
+      "value": "Cómo se convierten las puntuaciones sobre 100 en notas en {school}."
     },
     "assessment.settings.schemes.add": {
       "sourceHash": "868296a26221594c71056dcf92767318368d0d5a2cfac720dcf1b7903213e45c",
@@ -22011,8 +22651,8 @@
       "value": "Mostrar puestos"
     },
     "assessment.settings.grading.showPositionsHint": {
-      "sourceHash": "4f61f7c3333929e15a7d7929490012c442bab31c6dc458d1fa23114f1f5ba8b8",
-      "value": "Clasifica a los alumnos por asignatura y en general según sus resultados y boletines de notas. Las directrices del GES desaconsejan la clasificación, por lo que esta opción está desactivada por defecto."
+      "sourceHash": "1881e1ff3538220229a72594f4b6cb62be4f17a5c5617eec87300ead7fa401ed",
+      "value": "Clasifica a los alumnos según sus resultados y boletines de notas."
     },
     "assessment.settings.grading.levelSchemes": {
       "sourceHash": "2034dc8b9682ca201fda5413e45eb0a3297a51ab01296d3a457cdd1e65335f1b",
@@ -22051,16 +22691,16 @@
       "value": "Este nivel utiliza los componentes y las ponderaciones del centro educativo."
     },
     "assessment.settings.components.customise": {
-      "sourceHash": "7476288a67693d1e704f18ffadaded851fc1829abb0eb1c9f113cd22f86a2a3c",
-      "value": "Asigna a este nivel sus propios pesos"
+      "sourceHash": "6fccae11a33f1bd5df46e187eb51c171a0adb3bfcb0535376928c4726beb9d16",
+      "value": "Personalizar los pesos"
     },
     "assessment.settings.components.useSchool": {
-      "sourceHash": "ff6674b32226384c9dccf67fcb16b9fc517c1f47a0c5af48a8cab59d4a3bdf26",
-      "value": "Utiliza las pesas del colegio en su lugar"
+      "sourceHash": "b7f20bc0b2411b88169bb2cd63067e53c4e38c683ec4623f0ad4bc9dc570d61a",
+      "value": "Utiliza las pesas del colegio"
     },
     "assessment.settings.components.preset3070": {
-      "sourceHash": "65365c8effd02a2bb7bd5b8752baca788b31bd7967cb054a0da4eff0f0e541e5",
-      "value": "Nota de clase: 30 / Examen: 70"
+      "sourceHash": "1351c3588ec99c743907a467575d5ea0a9b01ac3b5ceef5712b2edecdf5b2e46",
+      "value": "30 / 70"
     },
     "assessment.settings.components.preset5050": {
       "sourceHash": "ec2e975a973c74426de6691c5eb1b27b6fd8198795a11dd5fd6263688523ec0d",
@@ -22311,8 +22951,8 @@
       "value": "Papel secundario"
     },
     "people.members.roleForm.customRolesHint": {
-      "sourceHash": "feebd67238b0b2c3294b4c8d235bd05b0b1218443a0372aad2d07874882417a3",
-      "value": "El acceso desde estos roles se añade al rol principal. Para revocarlo, elimina uno de ellos."
+      "sourceHash": "897fa7e2df4f5f8c1614c71cb342cdd546de010c32b1b90fa4c9b751a0c0d7e7",
+      "value": "Se añaden permisos al rol principal."
     },
     "people.members.roleForm.customRolesPlaceholder": {
       "sourceHash": "599ac3342682974b562e71187030dd426530151b857a09d5acd2d36a7bbe2e1a",
@@ -22443,16 +23083,16 @@
       "value": "Acceso al portal para {name}"
     },
     "learners.access.description.guardian": {
-      "sourceHash": "4e34db126fe0d2e84b8b2daaa01983126e3666328909fefca77bd9a8bd316c83",
-      "value": "Pueden consultar los resultados publicados, el registro de asistencia y, si abonan las tasas o son la persona de contacto principal, la cuenta de tasas de cada alumno vinculado a ellos."
+      "sourceHash": "a8842459af30159bc89db00448f55e95deac5aa80e73d52b31433331710c28ab",
+      "value": "Muestra los resultados publicados, la asistencia y las tasas de los alumnos vinculados."
     },
     "learners.access.description.learner": {
       "sourceHash": "0917df6dd2b00642dc06ab368a20c8b63c90a24bdba7aedd8fd4cbdec6db5d2f",
       "value": "Pueden ver sus propios resultados publicados y su asistencia. Las cuotas solo se muestran a los tutores."
     },
     "learners.access.emailHint": {
-      "sourceHash": "5b956358ab86b773cfdbb5352a0e9abc7b94736b6fba5e86573dec94ab21a949",
-      "value": "Enviamos una invitación. Las personas que ya tienen una cuenta aquí se vinculan de inmediato."
+      "sourceHash": "af80179475a6b138da6762f7b9333fa20cad5faa93c0d818b2c344d5a40b1554",
+      "value": "Envía una invitación o vincula una cuenta ya existente."
     },
     "learners.access.error": {
       "sourceHash": "fb4a2d4ab759f16f243f03b5ea241c3cb787bb585448b0381d6a98005aaf9439",
@@ -22875,8 +23515,8 @@
       "value": "A quién se aplica"
     },
     "fees.structures.levelsHint": {
-      "sourceHash": "9f0fd4f514265bd657f4a942fbca862a6f48ae66f1b97be88926cafb3eb2198a",
-      "value": "Déjalo en blanco para todos los cursos del centro educativo."
+      "sourceHash": "024f56f7dcec4bc2f678327f7c9e07da0659358e73e9c251a2b4a906ab8e8c4d",
+      "value": "Déjalo en blanco para todos los niveles."
     },
     "fees.structures.allLevels": {
       "sourceHash": "ba5603277a265cfb2c7f5b2fed7a9b7416308b63bcd45b03f2e0a29c78fc714b",
@@ -23255,8 +23895,8 @@
       "value": "Teléfono"
     },
     "applications.form.emailHint": {
-      "sourceHash": "d513fda261ecfba6541c8101c7d2e71d00462f8df0fc20b47c4124ec21f5b15d",
-      "value": "Te enviamos el enlace privado y cualquier decisión al respecto."
+      "sourceHash": "5a2e7b5dac4f87e689e0f427f92a9596ff73c611e599e7e989264ff399f8bd90",
+      "value": "Recibe tu enlace de seguimiento y tu decisión."
     },
     "applications.form.occupation": {
       "sourceHash": "3c769560ced7be187e26568c0cca17f2409ae0dbd0044ec3a124c88eecabe70e",
@@ -23423,8 +24063,8 @@
       "value": "Este número de teléfono ya figura en nuestros registros"
     },
     "applications.enrol.guardianHint": {
-      "sourceHash": "e50417a310969a20d00e6308e32be238cb072ea2a70e9194b9d3ebe1053be008",
-      "value": "Selecciona la persona ya existente cuando se trate del mismo progenitor, de modo que los hermanos compartan un mismo registro."
+      "sourceHash": "fb72ca491086d642aca019debb803cb4d9090c5a1970410d4e107621a6e6905e",
+      "value": "Selecciona el tutor actual para que los hermanos compartan un mismo registro."
     },
     "applications.enrol.newGuardian": {
       "sourceHash": "e5fee78bc69af1616c3ff1c5ede730acefad46435eedac4e724e245c7a41eca4",
@@ -23803,8 +24443,8 @@
       "value": "Aspecto de las facturas de {school} cuando se imprimen o se guardan en formato PDF."
     },
     "settings.invoices.useDefault": {
-      "sourceHash": "e19eb8635a5dc71d8149e81138a0f20e516301c0bf3f9b59863c480021434288",
-      "value": "Utiliza el diseño predeterminado"
+      "sourceHash": "bc5b45ae7b60692ade0bb26ebe5b6830f150d97134153e3c3091882eb72e7c25",
+      "value": "Restablecer los valores predeterminados"
     },
     "settings.invoices.saved": {
       "sourceHash": "a3f9d84443316e018e8fa4e3061e95ddee3c31f3ac243df3321616414e07167e",
@@ -23987,8 +24627,8 @@
       "value": "Para guardar un archivo, selecciona «Guardar como PDF» en la ventana de impresión."
     },
     "fees.export.print": {
-      "sourceHash": "24d7db5d48307f88b514a250a0bd582c04d35a168f96ea2b0a79e067cf0f8e52",
-      "value": "Imprimir o guardar como PDF"
+      "sourceHash": "9b0db239785a19d67d534efa9e619223737f07ae644dafb6664d3b8c250623e6",
+      "value": "Imprimir / PDF"
     },
     "fees.export.batches": {
       "sourceHash": "41e191c538c92ff6779a7fe018173d7c175a631557b16e1eb7fe70e848a9d262",
@@ -24051,8 +24691,8 @@
       "value": "Inicio de sesión en dos pasos"
     },
     "account.twoFactor.description": {
-      "sourceHash": "1f0ee1d6c16d025b03c8bb1bd510d9d96bb092644aeb5cfc8964ee4d958b1b6d",
-      "value": "Solicita un código desde tu teléfono, además de tu contraseña, para que no baste con que te roben la contraseña."
+      "sourceHash": "726ca2f0f7d37b602ee98b4e229100a26c979df24ae6d8cd86994ed4d6f5ecde",
+      "value": "Solicita un código de teléfono, además de tu contraseña, al iniciar sesión."
     },
     "account.twoFactor.turnOn": {
       "sourceHash": "5a1f096a0d8d767454ccb576f4fad61a5f204e942257554bdeb95b1ef7206409",
@@ -24579,8 +25219,8 @@
       "value": "Los profesores y las familias dejarán de ver las lecciones hasta que las vuelvas a publicar."
     },
     "schedule.timetable.copy": {
-      "sourceHash": "f7c2e198975979fcde7cba07ba40f94a6684dbb2d3549c5e140c8fe177ade55b",
-      "value": "Copiar de otro período"
+      "sourceHash": "001bc0c0ef99bc062b9c6132c8902b371c2315d898eb9e6d4708cbdef5f74fec",
+      "value": "Copiar término"
     },
     "schedule.timetable.copyFrom": {
       "sourceHash": "739668a741a55a0208bdfe896bae3c445e87ac659dccd61b6a72d91266912b6b",
@@ -24687,16 +25327,16 @@
       "value": "Período {number}"
     },
     "schedule.day.addSlot": {
-      "sourceHash": "108e46edfa3ff0386a3ae2352f4c78dadee334e30784ce4ed168a781853e386d",
-      "value": "Añade un punto o un salto de línea"
+      "sourceHash": "5e3050f47305567e1a9ac2646e358e8e0e3be8bf16036a933602029004001e11",
+      "value": "Añadir punto"
     },
     "schedule.day.removeSlot": {
       "sourceHash": "e6a3c4a1250a6ad3f10faa22333e5e50a6ba78e5b28a3b26f5743d9f8c7ede93",
       "value": "Eliminar {name}"
     },
     "schedule.day.useStarter": {
-      "sourceHash": "5df7bbaa431e61370b0863a49f8a4c38a4f3be2dc9346b6bed269be9dd560273",
-      "value": "Empieza con un día cualquiera"
+      "sourceHash": "1dddf31a6b75ce2e71e20e65ba65a174b5ce5a81753f7131909aa27ad1bbea3e",
+      "value": "Día de inicio"
     },
     "schedule.day.empty.title": {
       "sourceHash": "c2f9037a3f02e50d7ba71799904fb873a63763d422a2b737636c5b372192adc9",
@@ -24819,8 +25459,8 @@
       "value": "Empieza con una estructura escolar habitual y cámbiale el nombre, o añade puestos uno a uno."
     },
     "organisation.empty.starter": {
-      "sourceHash": "0ed206651c3d5a867dccacd26ee28e1a53acea8d5b145fa9353fccf1292921a9",
-      "value": "Utiliza una estructura inicial"
+      "sourceHash": "d31510d3d8e7addeef7ea91df6cb01ad48fea5ff4cc6839aaa03fb03e1421df9",
+      "value": "Utiliza un árbol de inicio"
     },
     "organisation.starter.board": {
       "sourceHash": "76795caa34887b34c80eaff01b7870209a013143b7a72b2e9333db647e74db74",
@@ -24883,8 +25523,8 @@
       "value": "Organizado por"
     },
     "organisation.form.holdersHelp": {
-      "sourceHash": "5d3e9adc3d30df73ba30a48b85126fb269bb10142fe46bbb217bc65be8dbe276",
-      "value": "Empleados con una cuenta activa. El puesto no determina lo que pueden hacer; lo que lo determina son las funciones."
+      "sourceHash": "aa51a7436f6fe2d940137ef2741fca74a5922d39310f390ed2e56db8b62669cf",
+      "value": "Solo personal en activo. Los permisos se basan en las funciones, no en los puestos."
     },
     "organisation.form.department": {
       "sourceHash": "5304ab98e5815a35d33c39ddd9557ecf39e7902f29f1c132da4e69c265e9b9bf",
@@ -27571,8 +28211,8 @@
       "value": "Esta página es accesible desde todos los colegios, por lo que tu contraseña por sí sola no basta para abrirla."
     },
     "platform.schools.twoFactor.action": {
-      "sourceHash": "7f16333e7e9e6bfe627e4ca8a785a106058e0a8bf5c1018ef5c4d189c4ad1294",
-      "value": "Abrir la configuración de seguridad"
+      "sourceHash": "92ceebb5bdb9939406e315a1460b45d197e8c00811c3ce907050215889b57a16",
+      "value": "Configuración de seguridad"
     },
     "platform.schools.form.title": {
       "sourceHash": "72e426018ec60379da35a77e0b2aa14d5f1acf0e89271bbdc32f0db4610e882f",
@@ -27691,8 +28331,8 @@
       "value": "Envía cada tipo de correo electrónico desde su propia dirección. Los campos vacíos utilizarán la dirección principal indicada más arriba."
     },
     "admin.mail.sendersSave": {
-      "sourceHash": "28a35852d49131a2482a63aeac275ca6f83c97575dfa3f79c53989c959e1629f",
-      "value": "Guardar las direcciones de los remitentes"
+      "sourceHash": "b9d9b74fa6f8c476d309d1055319e044329945e4c257642266d49481d2e72d30",
+      "value": "Guardar remitentes"
     },
     "admin.mail.testPurpose": {
       "sourceHash": "82a350818406b1abe1786d6dcd926f9145f8e970c0625f9f744ad8fa7c5b9ac2",
@@ -27843,8 +28483,8 @@
       "value": "Todas las clases de ese curso ya existen en el nuevo curso."
     },
     "learners.tabs.all": {
-      "sourceHash": "df997d3de7ff952535c60f079d73140b70f381cf675af3b4933c35e421828ea2",
-      "value": "Todos los alumnos"
+      "sourceHash": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+      "value": "Todo"
     },
     "learners.tabs.import": {
       "sourceHash": "2cff9baabf56ca002610e113bc94deb6ededddfc3c130365b6e88ed5195bf774",
@@ -27855,8 +28495,8 @@
       "value": "El año que viene"
     },
     "learners.export.action": {
-      "sourceHash": "602bff1a21923465e0bd46583b7fc8cb82384c10ee75596c48519b32e0e79618",
-      "value": "Exportar esta lista"
+      "sourceHash": "3664895579f0a7e68c4aa09c91316e20239bc74499010e6423ece40cad7c28f7",
+      "value": "Exportar"
     },
     "learners.export.fileName": {
       "sourceHash": "dc2ae85746a8c6fd1a48814be4ca0de6f9c8e83f340e8b90efa9410916fd6fc6",
@@ -27879,8 +28519,8 @@
       "value": "Añade o actualiza los datos de muchos alumnos y sus tutores a partir de una hoja de cálculo."
     },
     "learners.import.action": {
-      "sourceHash": "d60ec926811c0d0c8b1b490babf4dadc054a0e0d5869cb646b0500345ec84a08",
-      "value": "Importar desde una hoja de cálculo"
+      "sourceHash": "390d53d00539c8d4825cc29b17d64fbaf345c02e3d23d85ad0030fcf77cd643d",
+      "value": "Importar hoja de cálculo"
     },
     "learners.import.intro": {
       "sourceHash": "db300ab2398426d3e14f94c774d47920bc7a7b13bac7a5acb7eb6a41d5bdb738",
@@ -27919,8 +28559,8 @@
       "value": "Filas pegadas"
     },
     "learners.import.template": {
-      "sourceHash": "649f7f04523cbc0debee9d33f930b41261cfdb70109c6f77a3771b84c50397a5",
-      "value": "Descargar la plantilla"
+      "sourceHash": "332b74013ffeb0d2e768c69cf688e73a7b6e7bfba2650774bf84d541c180fdf2",
+      "value": "Descargar plantilla"
     },
     "learners.import.templateName": {
       "sourceHash": "2df77f605c23f86eb501a59e370b5be58e32f8f4e19a4ad704065cf2e4150af3",
@@ -27967,8 +28607,8 @@
       "value": "No se ha podido leer este archivo. Guárdalo con extensión .xlsx o .csv y vuelve a intentarlo."
     },
     "learners.import.another": {
-      "sourceHash": "26eac8f8c95b6a861b74e865b4582b2f735353368a0c0cca8888b1131755e957",
-      "value": "Elige otro archivo"
+      "sourceHash": "1a675bfd38c34ab004ca0673fd5d3f79e2349d3ed2135f65b12da890c0dcab75",
+      "value": "Modificar archivo"
     },
     "learners.import.year": {
       "sourceHash": "ca578c03617c873e4bbd1569adaca122131a790aafa714a9f75f7d94dcce76d6",
@@ -27995,8 +28635,8 @@
       "value": "Primero del mes, por ejemplo, 25/03/2015"
     },
     "learners.import.unmatched.title": {
-      "sourceHash": "50484c4eb8c1d2f86fe40938faaaead1ef4858e7abe37f9c4b5242950d255566",
-      "value": "Columnas que no hemos reconocido"
+      "sourceHash": "a34623b93369836dda1eef996a1d3d72141302812538f0a49af613e60aa5211f",
+      "value": "Columnas sin par"
     },
     "learners.import.unmatched.description": {
       "sourceHash": "ba953b3e28f4f5413ca826c89950f50663601cc8721f76e952795bcfc3bec1af",
@@ -28127,8 +28767,8 @@
       "value": "No se han podido comprobar las filas."
     },
     "learners.import.downloadBlocked": {
-      "sourceHash": "64d2a3ac406e9b4e6a1db48f865715c43a820dfe34a78b165edc42774733667a",
-      "value": "Descargar las filas que hay que corregir"
+      "sourceHash": "a75586dafbba9a3e5d197a3ba5342890818c0879af2d9108403d1cbe4d5441a1",
+      "value": "Errores de descarga"
     },
     "learners.import.leftOutName": {
       "sourceHash": "87c7fb0b031ea558f4fe186b7d9b4c5e5d52c46807ec94c1e86fa1a21aaf409a",
@@ -28151,8 +28791,8 @@
       "value": "Ver alumnos"
     },
     "learners.yearMove.title": {
-      "sourceHash": "9a840a23838cfdf045bc1217a12b7920d53afa1c7d60e36b96e3401e46fad017",
-      "value": "Pasar al año siguiente"
+      "sourceHash": "a21a5dc62ee1cde38ae0ed641c23228cc66f0bd0f4681cd66777dc64a7d9ca41",
+      "value": "El año que viene"
     },
     "learners.yearMove.description": {
       "sourceHash": "46e675b3d6f18d724269931eeb5953d49360f31e272d326899beb25b377a8bfd",
@@ -28187,8 +28827,8 @@
       "value": "Promociones que se gradúan"
     },
     "learners.yearMove.undecided": {
-      "sourceHash": "7caf56e821be853391ea864b2e1adda70865ae5f3c586d3fec0cb1191294a7ba",
-      "value": "Clases para las que aún no hay opción"
+      "sourceHash": "6a836c786fe1b858e67cad5f773e2c2007607c1c4b09be610ecacb32296caaad",
+      "value": "Clases sin asignar"
     },
     "learners.yearMove.choices.none": {
       "sourceHash": "aef4076f194a6de6f2051d79f6829396e53024529352ad3845b6c4b6a3f2a48c",
@@ -28323,8 +28963,8 @@
       "value": "Boletines de notas"
     },
     "assessment.printAll.action": {
-      "sourceHash": "363d9cca840a0fcc6d98858ab8fcc18a65cfc299e0b9f53a79ffaa7f07e3b7c1",
-      "value": "Imprimir boletines de notas"
+      "sourceHash": "7e5c6d6005c95d4b1ef0861ac302de5f74cbb39e5428c8a2f7d5efb3a5b297d5",
+      "value": "Imprimir informes"
     },
     "assessment.printAll.heading": {
       "sourceHash": "330d151a8273b82d9541554c2b9b40d8d38bcb0968703bc666027b0f264b09b2",
@@ -28427,8 +29067,8 @@
       "value": "No"
     },
     "nav.setup": {
-      "sourceHash": "d7b0a319f6baf5a007cc70c9e4b48cb9bf6323dfe79906e46ab6dec29fdb375c",
-      "value": "Configuración desde Excel"
+      "sourceHash": "92ec6fd2b51076949509419becccaac3a6cb2f6564c343c4cce27070d0b9bcdc",
+      "value": "Configuración de Excel"
     },
     "learners.import.stats.update": {
       "sourceHash": "7db9e307659ab97d2b331b72d0db1541127ce98ec4926395f771180cd7107d61",
@@ -28499,8 +29139,8 @@
       "value": "Utiliza como máximo {max} caracteres."
     },
     "setup.title": {
-      "sourceHash": "d7b0a319f6baf5a007cc70c9e4b48cb9bf6323dfe79906e46ab6dec29fdb375c",
-      "value": "Configuración desde Excel"
+      "sourceHash": "92ec6fd2b51076949509419becccaac3a6cb2f6564c343c4cce27070d0b9bcdc",
+      "value": "Configuración de Excel"
     },
     "setup.description": {
       "sourceHash": "15232bec2905c272faf3e59d63adf1ef91e3403df71a71bf7846b23fca30af01",
@@ -28511,8 +29151,8 @@
       "value": "Importar desde Excel"
     },
     "setup.checklist": {
-      "sourceHash": "6b29d2e65725fbaeb84524f5db2921b84f49ad0282e7e84aabd1827fe4feb578",
-      "value": "Hazlo todo desde Excel"
+      "sourceHash": "a08120408397e0656f989341487855a68af1220425611a1022c2b758d20ddc3f",
+      "value": "Importar desde Excel"
     },
     "setup.intro": {
       "sourceHash": "22b4ee40c6d1b5fc96056235a2a2be8812b365182703e016badcc2a45a044f9c",
@@ -28535,8 +29175,8 @@
       "value": "Un archivo con una hoja para cada uno de ellos. Lo que ya tiene tu colegio está rellenado."
     },
     "setup.download.action": {
-      "sourceHash": "649f7f04523cbc0debee9d33f930b41261cfdb70109c6f77a3771b84c50397a5",
-      "value": "Descargar la plantilla"
+      "sourceHash": "332b74013ffeb0d2e768c69cf688e73a7b6e7bfba2650774bf84d541c180fdf2",
+      "value": "Descargar plantilla"
     },
     "setup.upload.title": {
       "sourceHash": "bb26c30a8b5a703007df58debfe3eea5a8b969bceeaafd20d65d0b225e26d073",
@@ -29063,8 +29703,8 @@
       "value": "Enviar invitación {count} | Enviar invitación {count} | Enviar invitaciones {count}"
     },
     "learners.idCard.pageTitle": {
-      "sourceHash": "e974594ce630a20f6f15e684febbbbae3545bfb165a79281bc81d930c27dd0af",
-      "value": "Tarjetas de identificación de estudiante"
+      "sourceHash": "470da91bde89d6eb980cc881ca8a87b92ffc0ed86c39b7a76478cc1614f61f6e",
+      "value": "Tarjetas de identificación"
     },
     "learners.idCard.title": {
       "sourceHash": "9682d356e8a6796be3669ddcd03fadba52bd1f4b57cb0eb20ccbbc3c7a3ce73a",
@@ -29159,8 +29799,8 @@
       "value": "En su lugar, se imprimen sus iniciales. Añade fotos en la página de cada alumno."
     },
     "learners.idCard.open": {
-      "sourceHash": "974ccc00bbb58a7cb87ec74cbcdd6075d6ec47e17df74f849873c16f1612d033",
-      "value": "Tarjetas para imprimir"
+      "sourceHash": "62df1454d3ee1327e1e732b48b09a6877ffb187e8504b2ffa2e70403e80d91fe",
+      "value": "Imprimir tarjetas"
     },
     "learners.idCard.print": {
       "sourceHash": "2572ba90f728c55e59ce8fb0fd94a8ed404555f41d44227a88888b989610f2b4",
@@ -29243,12 +29883,12 @@
       "value": "Omitir a los alumnos que ya tengan esta factura"
     },
     "fees.issueForm.skipRepeatedHint": {
-      "sourceHash": "764a16b5130a4153d997389d203b83d1093d8b3f18da75263ee3cd91db2966c2",
-      "value": "Comprueba el título para que a nadie se le cobre dos veces por error."
+      "sourceHash": "0c6ec83e24f4964826f778c1be92ec3173e7f653f5836b551c483f9e8fbf167f",
+      "value": "Compara por título de factura para evitar duplicados."
     },
     "fees.issueForm.check": {
-      "sourceHash": "6bf33b161e175ccb7820e4cec95689dc23c0dca57b86f037892b56fadbf05bad",
-      "value": "Comprueba a quién se le factura"
+      "sourceHash": "12233e80f29a19d0959c41dd35b2130a84afada84768d85bbb8178aa716aad8f",
+      "value": "Vista previa de las facturas"
     },
     "fees.issueForm.checkTitle": {
       "sourceHash": "fa9466fb39f886b4aabdd4c9a9d26516d1ee9043646cc89f70e4ea896311f393",
@@ -29303,8 +29943,8 @@
       "value": "Aún pendiente de pago"
     },
     "fees.details.account": {
-      "sourceHash": "31a07ac2d5da5cce05030215102df48cd20767eb161954f54e6226426ef1e16c",
-      "value": "Abrir la cuenta del alumno"
+      "sourceHash": "4071433234fe95d2f28ddabb99526c00caf14adcc22673ca97430effae9924de",
+      "value": "Ver cuenta"
     },
     "fees.details.print": {
       "sourceHash": "df0fe79898ef413ea686b3c25368cff678815b14862c796aa366ca40bdb547c7",
@@ -29673,6 +30313,662 @@
     "options.religions.jewish": {
       "sourceHash": "24c22477e62eebee20d0fe36e5b9d68f40908d3456ff90588cef4e399d995cf6",
       "value": "judío"
+    },
+    "nav.announcements": {
+      "sourceHash": "fe02680f247961a1369a66f681f990ec1e4a8708a2e84871019a93a7287ae7dd",
+      "value": "Anuncios"
+    },
+    "account.twoFactor.requiredTitle": {
+      "sourceHash": "f3e3c8762165bf2a947b032494423cabcd3e11d8d70ea925b76b026a8187fa75",
+      "value": "Configura el inicio de sesión en dos pasos para continuar"
+    },
+    "account.twoFactor.requiredDescription": {
+      "sourceHash": "e1dcc3a7138802459a38149aaecd26f19557550f954651099fb4941f24220eac",
+      "value": "Tu centro educativo lo exige. Las demás páginas se vuelven a abrir en cuanto se activa."
+    },
+    "apiErrors.SIGN_IN_PAUSED": {
+      "sourceHash": "6b5711a776932ce71146a68d7e22475032d2136424e98c0af1a12c83ce1199db",
+      "value": "Se han introducido demasiadas contraseñas incorrectas. Inténtalo de nuevo dentro de {minutes} minutos o restablece tu contraseña."
+    },
+    "apiErrors.TWO_FACTOR_REQUIRED": {
+      "sourceHash": "a68206a9ffc6e332df91fc463532829e2f90de2461db8be425749c25fdc0cf75",
+      "value": "Tu centro educativo exige el inicio de sesión en dos pasos, por lo que no se puede desactivar."
+    },
+    "apiErrors.TWO_FACTOR_SETUP_REQUIRED": {
+      "sourceHash": "3fbc146bad1ed5fda24d2490526577f9ca871da41c89a9a67c39f5205aa38e6e",
+      "value": "Tu centro educativo exige el inicio de sesión en dos pasos. Configúralo primero en la página de seguridad."
+    },
+    "apiErrors.HUMAN_CHECK_FAILED": {
+      "sourceHash": "7fd1107c90c071bbfef922fe529d19a3b4ec654f6e757f654f706f2cc5bc7b0d",
+      "value": "No hemos podido confirmar que seas una persona. Actualiza la página e inténtalo de nuevo."
+    },
+    "apiErrors.SMTP_HOST_NOT_PUBLIC": {
+      "sourceHash": "01bbe4ccc0f59e74959b91ccf4118d83efc9573a9517f4d199b5d0ba9bddc7cb",
+      "value": "Este nombre de servidor de correo no corresponde a ningún servidor público. Comprueba la ortografía."
+    },
+    "apiErrors.SMTP_HOST_LOOKUP_FAILED": {
+      "sourceHash": "3878527f62b22aa254721476c5503821175586ac7c4323ec787c0f25961ee70f",
+      "value": "No se ha podido comprobar la dirección del servidor de correo. Inténtalo de nuevo dentro de un momento."
+    },
+    "apiErrors.ABSENCE_NOT_FOUND": {
+      "sourceHash": "6b18f18217e7866cb55c7d84f380f56277596761692b1075258e40e8fb539ef9",
+      "value": "Esta solicitud de ausencia ya no existe."
+    },
+    "apiErrors.ABSENCE_OVERLAPS": {
+      "sourceHash": "99f0bbcb00429c155ad9ca911abcab7c527c33c359373d6fadeb911934dcab80",
+      "value": "Ya hay una solicitud para algunos de estos días."
+    },
+    "apiErrors.ABSENCE_DECIDED": {
+      "sourceHash": "26fc1d0ceecac0b85d9c0df55ebc9c8a03722fada51166e3db6853c076cdd006",
+      "value": "Esta solicitud ya ha sido respondida o retirada."
+    },
+    "apiErrors.ABSENCE_TOO_OLD": {
+      "sourceHash": "59f6654689d4334f9eb5c1cc6b8f332f1208d54055f18efa4ef58e8f48df34a3",
+      "value": "Ha pasado demasiado tiempo desde ese día. Ponte en contacto con el colegio."
+    },
+    "apiErrors.ANNOUNCEMENT_NOT_FOUND": {
+      "sourceHash": "c2a3c971b2260ebcad02bd616781f29afb4025bdcc2d6e43d49e31a5e30e6e79",
+      "value": "Este anuncio ya no existe."
+    },
+    "apiErrors.ANNOUNCEMENT_EMAILED": {
+      "sourceHash": "bc1be52894524e2bec45af072dfad17442ee0a3ce8260a4a37b4b1e045781073",
+      "value": "Este comunicado ya se ha enviado por correo electrónico."
+    },
+    "apiErrors.ANNOUNCEMENT_STAFF_ONLY": {
+      "sourceHash": "6590fd33ba974598a77af9db7ad28e7a6f7d9c631a260f8a3d8ef2df4dc28ff7",
+      "value": "Los comunicados para el personal no se envían por correo electrónico."
+    },
+    "apiErrors.REGISTER_ON_HOLIDAY": {
+      "sourceHash": "9a9bc5865ac2d366076d686772c0995e509080b37fb1297a25e203973ba6b16f",
+      "value": "Hoy es festivo escolar, por lo que no hay pase de lista."
+    },
+    "apiErrors.REGISTER_BETWEEN_TERMS": {
+      "sourceHash": "579866c11cc6bb8a1e37863d96811bb54fcf98111c89ab127f7363206be60655",
+      "value": "Hoy es un día entre dos trimestres, por lo que no hay lista de asistencia."
+    },
+    "apiErrors.SCHOOL_IS_YOURS": {
+      "sourceHash": "7d0e6b77f2c9deb7777a9faa02e80bcd386b5edc16a792d6f4bdf51abfaf92fa",
+      "value": "Estás matriculado en este centro, por lo que no puedes darlo de baja."
+    },
+    "apiErrors.SCHOOL_STATUS_UNCHANGED": {
+      "sourceHash": "37dad62c814bf65e59746546ca8b2626125fdf9bcbb5f1c3e7bbb06c2cc05b6a",
+      "value": "Mientras tanto, el estado de la escuela ha cambiado. Actualiza la página."
+    },
+    "settings.institution.twoFactorPolicy": {
+      "sourceHash": "cd5a53de7b05a690ce33127d5b22be9e45145e5e5a0c93985b2b877973ede105",
+      "value": "Inicio de sesión en dos pasos"
+    },
+    "settings.institution.twoFactorPolicyHint": {
+      "sourceHash": "cb6817019f7f5979bb68107541e1278421b5fc1cb0200753181a586bae150822",
+      "value": "Quienes deben confirmar cada inicio de sesión con un código que reciben en su teléfono."
+    },
+    "settings.institution.twoFactorPolicies.optional": {
+      "sourceHash": "c1fd2540b381be3b676bb502ed1704d84f83d84765c54261be803574df475f99",
+      "value": "Cada uno decide"
+    },
+    "settings.institution.twoFactorPolicies.managers": {
+      "sourceHash": "8e74e64da799a5e924067e70dedf41c49dfc34dc872cf30e7cb6de13c4a6f68f",
+      "value": "Requisitos para los directivos"
+    },
+    "settings.institution.twoFactorPolicies.staff": {
+      "sourceHash": "57c440a75b89932648eb212d64a0e87960a0fa20f01b9db6647ba4d6b5ccc502",
+      "value": "Obligatorio para todo el personal"
+    },
+    "learners.profile.sections": {
+      "sourceHash": "dfca5da56b8cdb627309e2aa5a45e17b0e3e3e09e729209216b4fb0684ad8bae",
+      "value": "Sección"
+    },
+    "attendance.tabs.absences": {
+      "sourceHash": "183ed97e0dfe2a5dd0a4065c9650baeb5dfb7faf3672a8abe48bd480b83cff2d",
+      "value": "Solicitudes de baja"
+    },
+    "attendance.day.closed.weekend": {
+      "sourceHash": "9a3edec50f82a35c229a201c771b30a94ecd30373d90764c04180649086e1071",
+      "value": "Los fines de semana no hay clase, así que no se pasan lista."
+    },
+    "attendance.day.closed.holiday": {
+      "sourceHash": "7ee374da02eff3e577122fc9308e85be5b93522a177417298cbbbab8c87e1337",
+      "value": "Hoy es día festivo escolar, por lo que no se pasan listas."
+    },
+    "attendance.day.closed.between_terms": {
+      "sourceHash": "5a595c75e026ecd93b30977ca361fc20a0aded571e68169d1438808dad3ba481",
+      "value": "Hoy es un día entre dos trimestres, por lo que no se pasan listas."
+    },
+    "attendance.register.locked.weekend": {
+      "sourceHash": "c9bb2b2f66d019c8b5e9cb310acd823d1be7d5dea11b597d278fcb71d031b116",
+      "value": "El fin de semana no hay clase."
+    },
+    "attendance.register.locked.holiday": {
+      "sourceHash": "0808d009e8cbebe2aa9ac72e39011ecc7d976aafc4e4f1ae396db74dcc2ba3b4",
+      "value": "Hoy es día festivo escolar, así que no hay pase de asistencia."
+    },
+    "attendance.register.locked.between_terms": {
+      "sourceHash": "579866c11cc6bb8a1e37863d96811bb54fcf98111c89ab127f7363206be60655",
+      "value": "Hoy es un día entre dos trimestres, por lo que no hay lista de asistencia."
+    },
+    "attendance.register.approvedAbsence": {
+      "sourceHash": "8550cb0eb17dbd55b26a5fc18cb3c1de19cb84ac5f4038b3a29a70328422488c",
+      "value": "Ausencia autorizada"
+    },
+    "attendance.settings.notify": {
+      "sourceHash": "b40bd960e0e56baaf6dd0bb72eb4724745e08cf2bf9a7ce649094d11f49dadef",
+      "value": "Informar a los tutores sobre las ausencias"
+    },
+    "attendance.settings.notifyHint": {
+      "sourceHash": "78698345eba6dbbc74c38f939e5f4368f96fd0ba9eb24fe76f683a3ead75990c",
+      "value": "Envía un correo electrónico al contacto principal cuando se marca a un alumno como ausente hoy."
+    },
+    "attendance.absences.learner": {
+      "sourceHash": "0815286c81c0a2b10ca38fcc85bb966b9dab29baeb5d2b1286adc5b831f443ed",
+      "value": "Estudiante"
+    },
+    "attendance.absences.days": {
+      "sourceHash": "e08c0aa8f558f39fa99077e92036cf7d2210fe88ffae4d3b30fd489d9ac99e02",
+      "value": "Días"
+    },
+    "attendance.absences.message": {
+      "sourceHash": "2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91",
+      "value": "Mensaje"
+    },
+    "attendance.absences.answer": {
+      "sourceHash": "59528851155368dde111998cc6e04d9acb6b910fd98ba4e0b29b4b0e0509b6e6",
+      "value": "Respuesta a la familia"
+    },
+    "attendance.absences.approve": {
+      "sourceHash": "6007acbe30b2cd98703e83350ea665c06009fcd51f26dd73b309294235f45f21",
+      "value": "Aprobar"
+    },
+    "attendance.absences.decline": {
+      "sourceHash": "a2d285b352873457207a34a015267524bb4613c3e8c961c8998da4e08e0d5745",
+      "value": "Descenso"
+    },
+    "attendance.absences.loadError": {
+      "sourceHash": "bccf430a2b493cc781fdba545fce074329b885f018fd7a6cc666946bd6a25537",
+      "value": "No se han podido cargar las solicitudes de baja"
+    },
+    "attendance.absences.filters.pending": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "Esperando"
+    },
+    "attendance.absences.filters.approved": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Aprobado"
+    },
+    "attendance.absences.filters.declined": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Rechazado"
+    },
+    "attendance.absences.filters.all": {
+      "sourceHash": "f3b02766029debcbbb203e46ae368f7ed350b80ebcb2374c8cefdb0da0639150",
+      "value": "Todas las solicitudes"
+    },
+    "attendance.absences.statuses.pending": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "Esperando"
+    },
+    "attendance.absences.statuses.approved": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Aprobado"
+    },
+    "attendance.absences.statuses.declined": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Rechazado"
+    },
+    "attendance.absences.statuses.withdrawn": {
+      "sourceHash": "00c0b03fcfa2ac02fc0be8f640ccb282dc899197395335c38f2051f36f25d98b",
+      "value": "Retirado"
+    },
+    "attendance.absences.empty.title": {
+      "sourceHash": "29f7a933bca17e48016d4f629be397bc918c1ec30e0f26180efd0225fb900406",
+      "value": "No hay solicitudes"
+    },
+    "attendance.absences.empty.description": {
+      "sourceHash": "b793fced9caee62e11db3e1efb59910ef789f7b1cb7f1af2029e249c10e9a3ba",
+      "value": "Aquí aparecen las solicitudes que envían los tutores desde la página familiar."
+    },
+    "assessment.import.action": {
+      "sourceHash": "1c731a75102e8f716d521af0d56779f4e93d7734f95d135fa321545313fda25f",
+      "value": "Importar marcas"
+    },
+    "assessment.import.title": {
+      "sourceHash": "1c731a75102e8f716d521af0d56779f4e93d7734f95d135fa321545313fda25f",
+      "value": "Importar marcas"
+    },
+    "assessment.import.description": {
+      "sourceHash": "98a48584786ce7155672e8c7139262095d7b78b2b79217353faf9f7a617d9329",
+      "value": "Utiliza un archivo o pega los datos desde Excel. Los alumnos se identifican por su número de matrícula, y la última columna, que contiene números, corresponde a la nota."
+    },
+    "assessment.import.download": {
+      "sourceHash": "9b3e89e12dd89121534abc47a0f3a7568487f0ff0628102af95ca3ecde984133",
+      "value": "Descargar la lista de alumnos"
+    },
+    "assessment.import.file": {
+      "sourceHash": "1ce83aadd9259f27a351d10102c8202aa83452df98b801fb3bd083729595c7c5",
+      "value": "Elige un archivo Excel o CSV"
+    },
+    "assessment.import.paste": {
+      "sourceHash": "61e29ba6bcc33a5ea7ef5e762ad79843a3f53065c2c39fca94508728e4dd74e2",
+      "value": "O bien, pégalo aquí"
+    },
+    "assessment.import.score": {
+      "sourceHash": "d7cda0ca2c8586e512c425368fcb2bba62e81475bfceb4284f4906de8ec242bc",
+      "value": "Mark"
+    },
+    "assessment.import.ready": {
+      "sourceHash": "971c134280a31e7e894722fb70515de3711a854bfbc06c76ee4639d32fe82445",
+      "value": "{count}, marca lista | {count}, marcas listas"
+    },
+    "assessment.import.skipped": {
+      "sourceHash": "fdf390cc80d1f215f4687728762707a7a1ed7c3c946369c4f72e112954d1035e",
+      "value": "Se ha omitido la línea {count} | Se han omitido las líneas {count}"
+    },
+    "assessment.import.line": {
+      "sourceHash": "406904154c4073ba6162db3310c878f37fb8dfb97f3c0094e008906d41f8c6f9",
+      "value": "Línea {row}, {text}:"
+    },
+    "assessment.import.noMatch": {
+      "sourceHash": "e3ec6de5abb7126c46fa1b045ff2d9faf41cca627896f70dd0ee7dcf2e541f62",
+      "value": "No se ha encontrado ningún número de matrícula de esta clase con una nota."
+    },
+    "assessment.import.apply": {
+      "sourceHash": "630029fa68cddcab96e81d029f09fdcb49af807bb476aae2d6e5bfc389167cab",
+      "value": "Rellenar las casillas"
+    },
+    "assessment.import.reasons.unknown": {
+      "sourceHash": "78976ca4d2a148f89b641f54e527c44760a4a937773b635de494f5cfa2d08f05",
+      "value": "No en esta clase."
+    },
+    "assessment.import.reasons.score": {
+      "sourceHash": "f5473a64e2e8f9420c74543f16bb04327dd4e5dd9b76738ecc2d9ae03ef2efa8",
+      "value": "La marca debe ser un número comprendido entre 0 y {max}."
+    },
+    "assessment.import.reasons.repeated": {
+      "sourceHash": "b3b1f6157bce4dfce5bbac51640ecadfce2a0e1540b5eb6fe67b0a334f1f8f3e",
+      "value": "Este alumno aparece dos veces en la lista."
+    },
+    "permissions.areas.announcements": {
+      "sourceHash": "fe02680f247961a1369a66f681f990ec1e4a8708a2e84871019a93a7287ae7dd",
+      "value": "Anuncios"
+    },
+    "permissions.items.announcements_manage": {
+      "sourceHash": "1b41ab41804582fef4ceb2865ebdde8d4d0561360c788b660ed4915f8c31adcb",
+      "value": "Redactar comunicados para el personal y las familias"
+    },
+    "fees.remind.action": {
+      "sourceHash": "a713c360cf7e1117c6031d355e605e4ab39f8e502f1c466da72c932e5bcc1599",
+      "value": "Enviar recordatorio"
+    },
+    "fees.remind.title": {
+      "sourceHash": "4d58e30f6141f421d59777f7c55b4c6176b22baa0571f12200093662356edf78",
+      "value": "¿Se lo recordamos a estas familias?"
+    },
+    "fees.remind.description": {
+      "sourceHash": "d70c0a4b599f532384540720f27879cd6167d5666815db93332ea9551cf68bd0",
+      "value": "Quien pague recibirá un correo electrónico por alumno con el importe total. Las familias a las que se les haya recordado el pago en los últimos tres días quedan excluidas."
+    },
+    "family.absences.title": {
+      "sourceHash": "183ed97e0dfe2a5dd0a4065c9650baeb5dfb7faf3672a8abe48bd480b83cff2d",
+      "value": "Solicitudes de baja"
+    },
+    "family.absences.report": {
+      "sourceHash": "36805034f3970a706006f017f3fa6d3c82db284655efd9f1ab1bf183077490f9",
+      "value": "Notificar una ausencia"
+    },
+    "family.absences.empty": {
+      "sourceHash": "5c1b0c28ff8dddd9c2430a5bdc0a9c5a45ab750b098f294327e4b04b073b5f9c",
+      "value": "No se han registrado ausencias."
+    },
+    "family.absences.from": {
+      "sourceHash": "6c0f6d250287a58051ed88d343ed575481f0ac2a88f78f88cd5dd5d21a5db80f",
+      "value": "Primer día"
+    },
+    "family.absences.to": {
+      "sourceHash": "a4e24bc476c8577306d696c7a5d5f34e09e4411d53d712611bcec5663388d62d",
+      "value": "Último día"
+    },
+    "family.absences.send": {
+      "sourceHash": "f6f4688ff23d50c67053963c251fa0ce64a925cf283537cf066b1f362cb9b778",
+      "value": "Enviar"
+    },
+    "family.absences.withdraw": {
+      "sourceHash": "164546a9c54814805d81b2474160728961ec0230d8efe0c5eb1626c7a2b55fe7",
+      "value": "Retirar"
+    },
+    "family.absences.withdrawTitle": {
+      "sourceHash": "b03cac819e472a6c7cd9dfe7373994a07a9efd65b1ffe23633d8b8b0537320bc",
+      "value": "¿Quieres retirar esta solicitud?"
+    },
+    "audit.actions.auth_login_paused": {
+      "sourceHash": "49bded489416d4bcab8757e26afc2c9be2817b9f3def8a4d8942a15d4bd472bc",
+      "value": "El inicio de sesión se ha suspendido tras introducir contraseñas incorrectas"
+    },
+    "audit.actions.announcements_delete": {
+      "sourceHash": "773f1096576909d7b334c64e642a3b03f64c656696d152116347efd78e21ab18",
+      "value": "Se ha eliminado un anuncio"
+    },
+    "audit.actions.announcements_email_post": {
+      "sourceHash": "043481e5e49c4af965d9ff72e5ebd7879a940849242f88a8fbdb1f0cd828ae74",
+      "value": "Envié un comunicado por correo electrónico"
+    },
+    "audit.actions.announcements_post": {
+      "sourceHash": "328a25a6d51a92837c579a3c3e798e4a6d3c43c85ddd3987787ca73de2e5bc1f",
+      "value": "Se ha añadido un anuncio"
+    },
+    "audit.actions.announcements_put": {
+      "sourceHash": "15289ec89c964cd69e135d7c4a141b8dcc5ef032da8a092b5df44018952b13a7",
+      "value": "Se ha modificado un anuncio"
+    },
+    "audit.actions.attendance_absences_put": {
+      "sourceHash": "650fbe8c84d43ab627cb8063993cd73b7008052bda652e60634a9ab5395657ad",
+      "value": "He respondido a una solicitud de ausencia"
+    },
+    "audit.actions.family_learners_absences_delete": {
+      "sourceHash": "a7d47f5a8383ea5725741124281dcbd6fd9c6e8c46f8c7e0f03cae995fcc98a1",
+      "value": "He cancelado una solicitud de ausencia"
+    },
+    "audit.actions.family_learners_absences_post": {
+      "sourceHash": "4d50d4886cbaa4923cc250c6ed07872c47f2a4082eff48267c77f07abad2633b",
+      "value": "Ha comunicado una ausencia"
+    },
+    "audit.actions.fees_reminders_post": {
+      "sourceHash": "98bf5c88f6cd0283713501d42f9fb03cf330ae5c0453f8388956513bcf7687c5",
+      "value": "Se han enviado recordatorios de pago"
+    },
+    "audit.actions.platform_schools_status_put": {
+      "sourceHash": "6720fd912ed8a21264a1bd3b28c510f70bfd35d1d890a8116d0e4eb5c0c6a111",
+      "value": "Se ha modificado el acceso de un colegio"
+    },
+    "toasts.done.announcements_delete.title": {
+      "sourceHash": "3865ae373ed8ac5336e2319a6c1b3a88713b02ce0cbd5614aa86282c63af5b1f",
+      "value": "Anuncio eliminado"
+    },
+    "toasts.done.announcements_delete.description": {
+      "sourceHash": "8c062b6178a9104475a556d7ae1a71f6718b53de0fe5e864769de0937e082b0b",
+      "value": "Ya nadie lo ve."
+    },
+    "toasts.done.announcements_email_post_sent.title": {
+      "sourceHash": "be604792ec0884a88ede333e18aea97f089826f78c1ce6819b3e40659628f22b",
+      "value": "Correos electrónicos enviados"
+    },
+    "toasts.done.announcements_email_post_sent.description": {
+      "sourceHash": "6e3dcd91ee1c5b9131a42c29e147c42b8717e4e0891a579fcc764dd182756ab5",
+      "value": "Los tutores que disponían de una dirección de correo electrónico recibieron el comunicado."
+    },
+    "toasts.done.announcements_email_post_failed.title": {
+      "sourceHash": "c413341ac27f722b19aa2c43fced84726cc09913e12e6312235edf2b388520bd",
+      "value": "Algunos correos electrónicos no se han enviado correctamente"
+    },
+    "toasts.done.announcements_email_post_failed.description": {
+      "sourceHash": "c04ac029c462d8076aff75d612db14a2ed89b63995a3a0a714324f6f56ff4390",
+      "value": "Se han rechazado los correos electrónicos de {failed}. Comprueba la configuración del correo electrónico."
+    },
+    "toasts.done.announcements_email_post_nobody.title": {
+      "sourceHash": "34960a3851705104134d7d407a391f25016a8e916b875fdd188b816e58f02f6d",
+      "value": "No hay nadie a quien enviar un correo electrónico"
+    },
+    "toasts.done.announcements_email_post_nobody.description": {
+      "sourceHash": "0de8906ec5d9657cf361f96d57988793ce1502fea757272bb4f65291fcbff1ce",
+      "value": "Aquí ningún tutor tiene dirección de correo electrónico."
+    },
+    "toasts.done.announcements_post.title": {
+      "sourceHash": "ebd3278e86b1704aa2d6bc062b622464704173b2cc348f4c58de1dbd7b2d01d6",
+      "value": "Anuncio publicado"
+    },
+    "toasts.done.announcements_post.description": {
+      "sourceHash": "7b6d37436aafb64697e25405a36423d658464d0b20128f3ebd1b145bcd94e3ac",
+      "value": "Ahora se puede leer «{name}»."
+    },
+    "toasts.done.announcements_put.title": {
+      "sourceHash": "5212a69a17b2fba245f4101e8d412a04578654c040f2fef910ba24b695726fed",
+      "value": "Anuncio guardado"
+    },
+    "toasts.done.announcements_put.description": {
+      "sourceHash": "f39e82e98388842fe3ede7de6924b67189a4c5ef3ae9ef4634a62be3612c0d83",
+      "value": "Se ha actualizado «{name}»."
+    },
+    "toasts.done.attendance_absences_put_approved.title": {
+      "sourceHash": "1af0256b8d5b2a6abbadfc05ed1b32ccd35d552482ff9179020e5c1fa1a7b228",
+      "value": "Ausencia autorizada"
+    },
+    "toasts.done.attendance_absences_put_approved.description": {
+      "sourceHash": "f0dcf899b8c3a8f72347e9b2c38c87f368329518a9e0b2373320940d9c10dd56",
+      "value": "Se ha rellenado el registro correspondiente a {name}."
+    },
+    "toasts.done.attendance_absences_put_declined.title": {
+      "sourceHash": "d51a15067060b02f5e0ec7eb84321c97f6e8967d4051d155dc65bd6eed366d53",
+      "value": "Las ausencias se redujeron"
+    },
+    "toasts.done.attendance_absences_put_declined.description": {
+      "sourceHash": "c61266c02e9fc7fd5a86e44ba429bef277ba6127329adeda79a58f74288c19d8",
+      "value": "La familia de {name} puede ver tu respuesta."
+    },
+    "toasts.done.family_learners_absences_delete.title": {
+      "sourceHash": "15727f6969681808a198956764ded126e2edfc544a67b5e484f82d647bb4e639",
+      "value": "Solicitud retirada"
+    },
+    "toasts.done.family_learners_absences_delete.description": {
+      "sourceHash": "15d483d7c3800b03a427a52d20655a8fe8e9ed173f13c11ce0237e37b9394c5b",
+      "value": "El colegio ya no lo considera una espera."
+    },
+    "toasts.done.family_learners_absences_post.title": {
+      "sourceHash": "a73f99f6bfc81c3007f60d87ce8f8890ad270d5a25e1d02d0836fd0e91c8eb1e",
+      "value": "Solicitud enviada"
+    },
+    "toasts.done.family_learners_absences_post.description": {
+      "sourceHash": "3bb200c950cf68219633dd3cd0cdc4c52313c4e10a2730b8f99ded093db35428",
+      "value": "El colegio responderá aquí."
+    },
+    "toasts.done.fees_reminders_post_sent.title": {
+      "sourceHash": "49d29c0b8197687479e2f8680c7cf67e19588ed17604f3723c030d042efc722d",
+      "value": "Recordatorios enviados"
+    },
+    "toasts.done.fees_reminders_post_sent.description": {
+      "sourceHash": "a54a0934752ba6d7df246c1c5c517cad22c5c805f7be32daf5de9f5777cce8c1",
+      "value": "Enviado a los alumnos de {sent}. Los de {skipped} quedaron excluidos."
+    },
+    "toasts.done.fees_reminders_post_failed.title": {
+      "sourceHash": "4e797a26da3d7c83050682a6f6a96c4ba027fc2d031eaa47c6a0751451b366c4",
+      "value": "Algunos recordatorios no se han enviado"
+    },
+    "toasts.done.fees_reminders_post_failed.description": {
+      "sourceHash": "9df6651d6642ce1aef7897ddaedab22a9418388c0d9bb591c18dedfad5032753",
+      "value": "Enviado a los alumnos de {sent}, rechazado para {failed}. Comprueba la configuración del correo electrónico."
+    },
+    "toasts.done.fees_reminders_post_nobody.title": {
+      "sourceHash": "e27e7916a5e83fd87aea874548fe1054a6a6966089fe9a63a57880ceb91b5fe7",
+      "value": "No se han enviado recordatorios"
+    },
+    "toasts.done.fees_reminders_post_nobody.description": {
+      "sourceHash": "339335875e61ef83be66a2477e1da996d45084dcc6e2eaaf3644fd60539af36f",
+      "value": "Han pagado, se les ha recordado recientemente o no tienen dirección de correo electrónico."
+    },
+    "toasts.done.platform_schools_status_put_active.title": {
+      "sourceHash": "0b28a43de5654a111bbccbedf2c6505cb3c853b327793939073e0417aace0f0f",
+      "value": "La escuela vuelve a abrir sus puertas"
+    },
+    "toasts.done.platform_schools_status_put_active.description": {
+      "sourceHash": "bab960f068aad68bc35d2620050db62f5e6b110ac365706152d1c2ff809c1b4d",
+      "value": "Las personas de {name} pueden iniciar sesión."
+    },
+    "toasts.done.platform_schools_status_put_suspended.title": {
+      "sourceHash": "5cef146ebea45478ad305e1ab79809009ffdfbc5abbc60d3e32678352d829f62",
+      "value": "Se suspenden las clases"
+    },
+    "toasts.done.platform_schools_status_put_suspended.description": {
+      "sourceHash": "41a416cb72a2c59dd0dbbc8adaa87f8cbfe568da215d8a41c58313b3c1146b27",
+      "value": "{name} se cierra en un minuto."
+    },
+    "placeholders.announcementTitle": {
+      "sourceHash": "ab4e4a5f49eb702743f2c0430b6826feb3957bd67889c91740ad53a94dacc986",
+      "value": "Por ejemplo, la reunión de la Asociación de Padres y Madres el viernes"
+    },
+    "placeholders.announcementBody": {
+      "sourceHash": "8876c06a81efb7ad6a4d723a6c93430763b23299483487883032861f75460fca",
+      "value": "¿Qué debería saber la gente?"
+    },
+    "placeholders.absenceAnswer": {
+      "sourceHash": "ad31989b10373f3366aaffd12b16aed98da06b4174601c262d62034b94938ccd",
+      "value": "p. ej., Que te mejores pronto"
+    },
+    "placeholders.absenceNote": {
+      "sourceHash": "ede8505fdcf820ee492f41313c11561ed4893e928f518ac2b2b3c6c6315a282d",
+      "value": "Por ejemplo: tiene una cita en el hospital"
+    },
+    "placeholders.pasteMarks": {
+      "sourceHash": "c54694f27cb8bb9e8d4f6b2015f0ace6e264104322a6041dbc7ffe06892d9aee",
+      "value": "Número de matrícula y nota"
+    },
+    "platform.schools.access": {
+      "sourceHash": "ec5ba0abb717da87aab2655bd4b4a40f93f2a591a0ade63611c42925c49c17e9",
+      "value": "Acceso"
+    },
+    "platform.schools.suspended.action": {
+      "sourceHash": "13172fdd03c450a5e3d6b20f6ab6bf73664e67aab26c1bb30da601160e707520",
+      "value": "Suspender las clases"
+    },
+    "platform.schools.suspended.title": {
+      "sourceHash": "af58ff2ddf20aebc5e2fe765d13a945f98fe31d41328d5dfd5d41b3e4c6c6dd5",
+      "value": "¿Suspender {name}?"
+    },
+    "platform.schools.suspended.description": {
+      "sourceHash": "527dd7a1d9a2d1a4150283d42034064b3ad081bb61d400e22bab999c33837e80",
+      "value": "En menos de un minuto, nadie podrá abrir el colegio ni registrarse. No se borra nada."
+    },
+    "platform.schools.suspended.hint": {
+      "sourceHash": "a02a32f946b1f5bcd03f5fcd6642b9a5bb26fac8237e7ac6fb2d74b6e2101c60",
+      "value": "Cierra la escuela para todo el mundo. Los datos se conservan."
+    },
+    "platform.schools.active.action": {
+      "sourceHash": "ecae00bf50d90e8b064ea4346cc8c89f1f3aea65f604d7bd757f0afa7b5b9d54",
+      "value": "Volver a abrir"
+    },
+    "platform.schools.active.title": {
+      "sourceHash": "331348277cbc30f7a6ca6ce1d00b3dfa1a38a899bb1bfaf8ebfe7e0943d4bfb2",
+      "value": "¿Volver a abrir {name}?"
+    },
+    "platform.schools.active.description": {
+      "sourceHash": "79077734cc1448c39c733990647352e74c750c0910ff5ab656f1edd11553122a",
+      "value": "Todo el mundo puede iniciar sesión como hasta ahora."
+    },
+    "platform.schools.active.hint": {
+      "sourceHash": "4a0a46a2d40d09a842c6141c9738fe0587d726bdd970da5411cf82cddaf26690",
+      "value": "El colegio está cerrado: nadie puede abrirlo."
+    },
+    "announcements.title": {
+      "sourceHash": "fe02680f247961a1369a66f681f990ec1e4a8708a2e84871019a93a7287ae7dd",
+      "value": "Anuncios"
+    },
+    "announcements.description": {
+      "sourceHash": "6db5d551a8be2d5474ef3961e2d2067b1d123370ef4a7a2b5c3174f710eaf797",
+      "value": "Noticias para el personal y las familias."
+    },
+    "announcements.add": {
+      "sourceHash": "93bff01288a660a0c3da76097cc76479fe660e949c5a6b38bfda60866df33533",
+      "value": "Nuevo anuncio"
+    },
+    "announcements.edit": {
+      "sourceHash": "9022a0447ae96f0c1d1680b4972fbfe7b94d8a94a76c4d6fe3aeba54fd34b055",
+      "value": "Editar anuncio"
+    },
+    "announcements.publish": {
+      "sourceHash": "859390eb495b2ead7f05f0f799546c71435b2db31dbe082adecc3426fffc3391",
+      "value": "Publicar"
+    },
+    "announcements.pinned": {
+      "sourceHash": "f20c879465551f0d1457a13d4390d0f1ece456b115d75463169c5d55341b9b1e",
+      "value": "Destacado"
+    },
+    "announcements.ended": {
+      "sourceHash": "7cdc804e6996997d599232fbf8ce066a4f6c0696e7b586fc7b3ee499f35d4559",
+      "value": "Finalizado"
+    },
+    "announcements.until": {
+      "sourceHash": "c53a7c94eaa4ab9a896d751ac80fcd6c8a6feda1c6255d5fac1f342de0158dc2",
+      "value": "Hasta {date}"
+    },
+    "announcements.emailed": {
+      "sourceHash": "1b875e95dd024654916a0ceb7883e231ca5c075f795cb97e26a3050111cd9e2e",
+      "value": "Enviado por correo electrónico a {date}"
+    },
+    "announcements.sendEmail": {
+      "sourceHash": "76259e9db8a5e41bdbf8ad80254b57e3428435a1557b15c2eaa07837c7fd7d17",
+      "value": "Correo electrónico de los tutores"
+    },
+    "announcements.actionsFor": {
+      "sourceHash": "bc0d30cf9fce2f2caf3a9d7eca0f33b2ec8d82262af872421749c5646c9f2bed",
+      "value": "Acciones para {title}"
+    },
+    "announcements.loadError": {
+      "sourceHash": "0aaecb0c786714fc03fe26abc71dd639d6b33a7b3efe855331da57d0fb6ed390",
+      "value": "No se han podido cargar los anuncios"
+    },
+    "announcements.deleteTitle": {
+      "sourceHash": "f07f87d95d9cd3ba657b84d65e666b0c0ff27eee2e2626b668c4da1ebd2971d9",
+      "value": "¿Quieres eliminar este anuncio?"
+    },
+    "announcements.deleteDescription": {
+      "sourceHash": "959a214bdea39c9c43055a3cb64461b32fafcada84a3119c37cbb7e10047eed0",
+      "value": "«{title}» desaparece para todo el mundo."
+    },
+    "announcements.fields.title": {
+      "sourceHash": "7e8cd2056da73a7fefb6cd91f4e5d199d08d9058c517b9a2476b1b520324d674",
+      "value": "Título"
+    },
+    "announcements.fields.body": {
+      "sourceHash": "2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91",
+      "value": "Mensaje"
+    },
+    "announcements.fields.audience": {
+      "sourceHash": "7b68c4d40b7046c5607a1e1f5d0f2c51ea5dc99361becbfa3ad2cdf1c37e6541",
+      "value": "¿Quién lo lee?"
+    },
+    "announcements.fields.target": {
+      "sourceHash": "7fb0f0eaa23eba7b1bb70de1d00bf21c5846a8a4cdb53c169682ec8185849f8a",
+      "value": "Centro educativo, nivel o {class}"
+    },
+    "announcements.fields.expiresOn": {
+      "sourceHash": "07490ac70d1089aa9055a152709eba1d888e7dad5db5d4cedd4cb8d6a74a9ead",
+      "value": "Mostrar hasta el"
+    },
+    "announcements.fields.pinned": {
+      "sourceHash": "812226f5d9d1bbe8ca00cbf390b5c8b50f5700d952bdd8dd7ded2d5065e8012d",
+      "value": "Mantener en la parte superior"
+    },
+    "announcements.fields.email": {
+      "sourceHash": "84ac4c11b7d87eb4d999fc2c519c3447f8cef3cefaf70a46fe521a117dc027c5",
+      "value": "Envía un correo electrónico a los tutores ahora mismo"
+    },
+    "announcements.audiences.everyone": {
+      "sourceHash": "ec85de911d1302d3f6ba8f60834c9dc37660ea41cdfdd27e2f4375155a375606",
+      "value": "El personal y las familias"
+    },
+    "announcements.audiences.families": {
+      "sourceHash": "e23e043568998f9bcf7f7ef3784aeabb150ce153f37db8673fc549103a6b18fc",
+      "value": "Familias"
+    },
+    "announcements.audiences.staff": {
+      "sourceHash": "b3a64b77c8a70675d232dc0b584cbb2a90c1414abc88f447de3cd58247f0c439",
+      "value": "Solo para el personal"
+    },
+    "announcements.empty.title": {
+      "sourceHash": "8762f38ae3d54173583565bf0609bef3f44be3c99cb16b4e735a257fbd2ae4f2",
+      "value": "No hay anuncios"
+    },
+    "announcements.empty.description": {
+      "sourceHash": "4a6e55714133b58ad9e7e8ba9dafeefd1e6945ca797dc58e904a263c270c7e59",
+      "value": "Aquí se publican las noticias del colegio."
+    },
+    "announcements.empty.manager": {
+      "sourceHash": "1ec1a4b14e98428de004032af4402c8adfa5c1d078defc2abe34328aa29b770d",
+      "value": "Comparte las noticias con el personal y las familias."
+    },
+    "announcements.emailConfirm.title": {
+      "sourceHash": "798d771cf627a356d77d3379dcd1b24e14f22ff909f80ea975a529afabdc0945",
+      "value": "¿Enviar esto por correo electrónico a los tutores?"
+    },
+    "announcements.emailConfirm.description": {
+      "sourceHash": "e7a968ae2e2abe5a153c2cf7566f8b05858adf4dde7d3bda13574dffd9034f7d",
+      "value": "Todos los tutores que tengan una dirección de correo electrónico la reciben una vez. No se puede retirar."
     }
   }
 }

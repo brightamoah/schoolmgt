@@ -414,18 +414,20 @@ async function reopen() {
                   size="sm"
                 />
 
-                <div
-                  v-for="key in (['average', 'highest', 'lowest'] as const)"
-                  :key="key"
-                  class="text-sm sm:text-end"
-                >
-                  <p class="text-muted">
-                    {{ t(`assessment.sheet.${key}`) }}
-                  </p>
+                <div class="grid grid-cols-3 gap-2 sm:contents">
+                  <div
+                    v-for="key in (['average', 'highest', 'lowest'] as const)"
+                    :key="key"
+                    class="text-sm sm:text-end"
+                  >
+                    <p class="text-xs text-muted sm:text-sm">
+                      {{ t(`assessment.sheet.${key}`) }}
+                    </p>
 
-                  <p class="font-medium text-highlighted tabular-nums">
-                    {{ formatScore(subject[key], locale) }}
-                  </p>
+                    <p class="font-medium text-highlighted tabular-nums">
+                      {{ formatScore(subject[key], locale) }}
+                    </p>
+                  </div>
                 </div>
               </li>
             </ul>
@@ -442,6 +444,82 @@ async function reopen() {
               wide
               @select="(_: Event, row: { original: LearnerRow }) => navigateTo(reportLink(row.original.learner_id))"
             >
+              <template #mobile-card="{ row }">
+                <div class="space-y-2.5">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="truncate font-medium text-highlighted">
+                        {{ learnerDisplayName(row.original) }}
+                      </p>
+
+                      <p class="text-xs text-muted">
+                        {{ row.original.admission_number }}
+                      </p>
+                    </div>
+
+                    <UButton
+                      :label="t('assessment.results.reportCard')"
+                      :to="reportLink(row.original.learner_id)"
+                      icon="i-lucide-file-text"
+                      color="neutral"
+                      variant="ghost"
+                      size="xs"
+                      class="shrink-0"
+                    />
+                  </div>
+
+                  <dl class="flex flex-wrap gap-x-5 gap-y-1 text-xs">
+                    <div class="flex items-baseline gap-1.5">
+                      <dt class="text-muted">
+                        {{ t("assessment.results.average") }}
+                      </dt>
+
+                      <dd class="text-sm font-semibold text-highlighted tabular-nums">
+                        {{ formatScore(row.original.average, locale) }}
+                      </dd>
+                    </div>
+
+                    <div
+                      v-if="results.show_positions"
+                      class="flex items-baseline gap-1.5"
+                    >
+                      <dt class="text-muted">
+                        {{ t("assessment.results.position") }}
+                      </dt>
+
+                      <dd class="text-sm font-medium text-highlighted tabular-nums">
+                        {{ row.original.position ?? "—" }}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div class="flex flex-wrap gap-1.5">
+                    <span
+                      v-for="subject in results.subjects"
+                      :key="subject.course_id"
+                      class="inline-flex items-center gap-1 rounded-md border border-default bg-muted/40 px-2 py-0.5 text-xs tabular-nums"
+                    >
+                      <span class="max-w-28 truncate text-muted">{{ subject.name }}</span>
+
+                      <template v-if="subjectOf(row.original, subject.course_id)">
+                        <span class="font-medium text-highlighted">{{ formatScore(subjectOf(row.original, subject.course_id)!.total, locale) }}</span>
+
+                        <span
+                          v-if="subjectOf(row.original, subject.course_id)!.grade"
+                          class="font-semibold"
+                          :class="gradeTextClass(subjectOf(row.original, subject.course_id)!.is_pass)"
+                        >{{ subjectOf(row.original, subject.course_id)!.grade }}</span>
+                      </template>
+
+                      <span
+                        v-else
+                        class="text-dimmed"
+                      >—</span>
+                    </span>
+                  </div>
+                </div>
+              </template>
+
               <template #learner-cell="{ row }">
                 <div class="min-w-40">
                   <p class="font-medium text-highlighted">

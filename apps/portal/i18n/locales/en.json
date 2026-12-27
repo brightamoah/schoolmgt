@@ -129,7 +129,8 @@
     "organisation": "Organogram",
     "audit": "Audit log",
     "schools": "All schools",
-    "setup": "Set up from Excel"
+    "setup": "Excel setup",
+    "announcements": "Announcements"
   },
   "home": {
     "hero": {
@@ -147,7 +148,7 @@
     },
     "bento": {
       "eyebrow": "Platform",
-      "title": "Everything your institution needs",
+      "title": "All your school needs",
       "description": "One dependable portal for learners, families and staff.",
       "identity": {
         "title": "Self-hosted identity",
@@ -265,8 +266,8 @@
         "staff": {
           "metrics": {
             "attendance": {
-              "label": "Today's attendance",
-              "meta": "+0.6% this week"
+              "label": "Attendance",
+              "meta": "+0.6%"
             },
             "activeClasses": {
               "label": "Active classes",
@@ -431,7 +432,7 @@
       "submitting": "Creating account…",
       "successTitle": "Check your email",
       "success": "We sent a verification link to {email}. Open it to activate your {tenant} account.",
-      "resend": "Resend verification email",
+      "resend": "Resend email",
       "resent": "A new verification email has been sent.",
       "already": "Already have an account?",
       "error": "Could not create the account. Please try again.",
@@ -447,7 +448,7 @@
       "error": "This verification link is invalid or has expired.",
       "missingToken": "This verification link is missing its token.",
       "resendHint": "Enter your email to request a new verification link.",
-      "resend": "Resend verification email",
+      "resend": "Resend email",
       "resent": "If the account needs verification, a new link has been sent.",
       "resendError": "Could not resend the verification email.",
       "successTitle": "Email verified",
@@ -471,7 +472,7 @@
       "submit": "Change password",
       "submitting": "Saving…",
       "success": "Your password has been changed and every other session was signed out.",
-      "signInAgain": "Sign in with your new password",
+      "signInAgain": "Sign in",
       "error": "This reset link is invalid or has expired. Request a new one.",
       "successTitle": "Password changed"
     },
@@ -530,7 +531,7 @@
     },
     "twoFactor": {
       "title": "Two-step sign-in",
-      "description": "Ask for a code from your phone as well as your password, so a stolen password is not enough.",
+      "description": "Require a phone code as well as your password when signing in.",
       "turnOn": "Turn on",
       "turnOff": "Turn off",
       "on": "Two-step sign-in is on",
@@ -560,7 +561,9 @@
         "done": "Done",
         "copiedDescription": "Paste them somewhere safe, such as a password manager.",
         "copyFailedDescription": "Your browser refused. Download them instead."
-      }
+      },
+      "requiredTitle": "Set up two-step sign-in to continue",
+      "requiredDescription": "Your school requires it. The other pages open again as soon as it is on."
     }
   },
   "admin": {
@@ -599,7 +602,7 @@
       "readiness": {
         "emailVerified": "Email address verified",
         "sessionActive": "Active device session",
-        "customMail": "Institution SMTP configured",
+        "customMail": "Own mail server",
         "verifiedDomain": "Verified custom web address",
         "signupPolicy": "Self-service sign-up policy",
         "done": "Ready",
@@ -716,14 +719,14 @@
       },
       "sections": {
         "operationsEyebrow": "Daily operations",
-        "operationsTitle": "School activity and readiness",
+        "operationsTitle": "Activity & readiness",
         "shortcutsEyebrow": "Workflow"
       },
       "analytics": {
         "eyebrow": "Analytics",
         "title": "Live school insights",
         "openReports": "Attendance reports",
-        "attendanceTitle": "Attendance by class today",
+        "attendanceTitle": "Today's attendance",
         "attendanceDescription": "On-time, late, authorised and absent counts across active registers.",
         "attendanceEmpty": "No attendance marks have been recorded for today yet.",
         "structureTitle": "Academic structure",
@@ -742,7 +745,7 @@
           "people": "People",
           "rate": "Attendance"
         },
-        "trendTitle": "Attendance over the last two weeks",
+        "trendTitle": "14-day attendance",
         "trendDescription": "Share of learners in school on each day with submitted registers.",
         "trendAverage": "Average",
         "trendEmptyTitle": "No attendance trend yet",
@@ -772,14 +775,14 @@
     "mail": {
       "title": "Institution email",
       "descriptionTenant": "This institution sends mail through its own SMTP server.",
-      "descriptionDefault": "This institution currently uses the application SMTP. Save your school's SMTP server below so verification, reset and school mail come from your own domain.",
+      "descriptionDefault": "Using platform default SMTP. Add your server below to send from your own domain.",
       "tenantBadge": "Tenant SMTP",
       "defaultBadge": "App default",
       "smtpHost": "SMTP host",
       "port": "Port",
       "username": "SMTP username",
       "smtpPassword": "SMTP password",
-      "passwordHint": "The password is encrypted at rest and never shown again. Re-enter it to save changes.",
+      "passwordHint": "Encrypted and never shown again. Re-enter when saving.",
       "fromName": "From name",
       "fromEmail": "From email",
       "replyTo": "Reply-to",
@@ -803,7 +806,7 @@
       "serverDescription": "The server your institution uses to send email.",
       "sendersTitle": "Sender addresses",
       "sendersDescription": "Send each kind of email from its own address. Empty fields use the main address above.",
-      "sendersSave": "Save sender addresses",
+      "sendersSave": "Save senders",
       "testPurpose": "Send it as",
       "purposes": {
         "account": {
@@ -1207,7 +1210,24 @@
     "NO_CLASSES_TO_COPY": "Every class of that year already exists in the new year.",
     "SCHOOL_NO_MATCH": "No school matches that. Check the spelling, or ask your school for its link.",
     "AUDIENCE_TOO_LARGE": "That is more learners than one go can take. Choose some levels or classes instead.",
-    "RESULTS_WITHOUT_MARKS": "{name} has no marks for this term yet. Enter marks, then publish."
+    "RESULTS_WITHOUT_MARKS": "{name} has no marks for this term yet. Enter marks, then publish.",
+    "SIGN_IN_PAUSED": "Too many wrong passwords. Try again in {minutes} min, or reset your password.",
+    "TWO_FACTOR_REQUIRED": "Your school requires two-step sign-in, so it cannot be turned off.",
+    "TWO_FACTOR_SETUP_REQUIRED": "Your school requires two-step sign-in. Set it up on the security page first.",
+    "HUMAN_CHECK_FAILED": "We could not confirm that you are a person. Reload the page and try again.",
+    "SMTP_HOST_NOT_PUBLIC": "This mail server name does not lead to a public server. Check the spelling.",
+    "SMTP_HOST_LOOKUP_FAILED": "The mail server's address could not be checked. Try again in a moment.",
+    "ABSENCE_NOT_FOUND": "This absence request no longer exists.",
+    "ABSENCE_OVERLAPS": "There is already a request for some of these days.",
+    "ABSENCE_DECIDED": "This request was already answered or withdrawn.",
+    "ABSENCE_TOO_OLD": "This day is too long ago. Contact the school instead.",
+    "ANNOUNCEMENT_NOT_FOUND": "This announcement no longer exists.",
+    "ANNOUNCEMENT_EMAILED": "This announcement was already emailed.",
+    "ANNOUNCEMENT_STAFF_ONLY": "Announcements for staff are not emailed.",
+    "REGISTER_ON_HOLIDAY": "This day is a school holiday, so there is no register.",
+    "REGISTER_BETWEEN_TERMS": "This day is between two terms, so there is no register.",
+    "SCHOOL_IS_YOURS": "You are signed in to this school, so you cannot suspend it.",
+    "SCHOOL_STATUS_UNCHANGED": "The school's status changed in the meantime. Reload the page."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -1299,7 +1319,7 @@
     "sessions": {
       "title": "Signed-in devices",
       "description": "Devices signed in to your account at this institution. Sign out any you do not recognise.",
-      "revokeOthers": "Sign out other devices",
+      "revokeOthers": "Sign out others",
       "revoke": "Sign out",
       "current": "This device",
       "lastActive": "Active {time}",
@@ -1343,7 +1363,7 @@
         "savedDescription": "Buttons, fields and cards now use it on this device."
       },
       "schoolTheme": {
-        "title": "School theme colours",
+        "title": "School theme",
         "description": "Brand colours applied across the portal for everyone at this institution.",
         "manage": "Customise colours",
         "activeNote": "School colours are configured by institution administrators.",
@@ -1353,7 +1373,7 @@
       "languageSavedDescription": "Menus, pages and messages now use it on this device."
     },
     "theme": {
-      "title": "School colours and theme",
+      "title": "School theme",
       "description": "Choose your school's primary brand colour and neutral surface tone using Nuxt UI colours. Changes apply to everyone at this institution.",
       "reset": "Reset colours",
       "primaryTitle": "Primary colour",
@@ -1393,7 +1413,7 @@
         "neutral": "Neutral"
       },
       "schoolColour": "Your school colour",
-      "schoolColourHint": "Hex code, for example from your crest",
+      "schoolColourHint": "Hex colour code",
       "openColourPicker": "Pick a colour",
       "matched": "Closest match: {color}. You can still pick another below.",
       "noHue": "This colour is a grey, so it has no matching accent. Pick one below."
@@ -1417,7 +1437,7 @@
       "timezoneHint": "Used for dates, deadlines and timetables.",
       "timezoneSearch": "Search time zones…",
       "selfSignup": "Self-service sign-up",
-      "selfSignupHint": "Let learners and guardians create their own accounts. When off, accounts come from invitations only.",
+      "selfSignupHint": "Let learners and guardians sign up without an invitation.",
       "domainsTitle": "Web addresses",
       "domainsDescription": "Where this institution's portal is available.",
       "domainsNote": "To add or change a web address, contact platform support so the domain can be verified.",
@@ -1438,11 +1458,18 @@
         "deleted": "Deleted"
       },
       "saveError": "Could not save the institution settings.",
-      "loadError": "Could not load the institution settings."
+      "loadError": "Could not load the institution settings.",
+      "twoFactorPolicy": "Two-step sign-in",
+      "twoFactorPolicyHint": "Who must confirm each sign-in with a code from their phone.",
+      "twoFactorPolicies": {
+        "optional": "Everyone decides",
+        "managers": "Required for managers",
+        "staff": "Required for all staff"
+      }
     },
     "schools": {
       "title": "Schools and campuses",
-      "description": "Each school keeps its own calendar, levels and classes. Add another school if your institution runs more than one.",
+      "description": "Each school keeps its own calendar, levels and classes.",
       "add": "Add school",
       "edit": "Edit school",
       "loadError": "Your schools could not be loaded.",
@@ -1489,7 +1516,7 @@
         "countryHint": "Decides how phone numbers, regions and public holidays are read.",
         "status": "Status",
         "isMain": "Main campus",
-        "isMainHint": "The main campus is used when nothing else is chosen.",
+        "isMainHint": "Default campus for this school.",
         "campusTimezone": "Time zone",
         "campusTimezoneHint": "Leave empty to use the school's time zone.",
         "system": "Education system",
@@ -1498,7 +1525,7 @@
         "genderPolicy": "Learners",
         "boarding": "Day or boarding",
         "registration": "Registration number",
-        "registrationHint": "GES or NaSIA licence, EMIS code, or the number your regulator issues.",
+        "registrationHint": "Licence, EMIS or regulator code.",
         "district": "District or municipality",
         "levelTerm": "A level is called",
         "groupTerm": "A teaching group is called",
@@ -1671,7 +1698,7 @@
       },
       "planner": {
         "stages": "Stages this school runs",
-        "stagesHint": "Tick every stage the school teaches. Many basic schools run creche to JHS; most senior high schools stand alone.",
+        "stagesHint": "Select every stage this school teaches.",
         "naming": "Naming",
         "name": "Name",
         "code": "Code",
@@ -1692,7 +1719,7 @@
     "invoices": {
       "title": "Invoice design",
       "description": "How invoices of {school} look when they are printed or saved as PDF.",
-      "useDefault": "Use the default design",
+      "useDefault": "Reset to default",
       "saved": "Invoice design saved",
       "saveError": "The invoice design could not be saved.",
       "loadError": "The invoice design could not be loaded.",
@@ -1743,7 +1770,7 @@
       "calendar": "Calendar",
       "levels": "Levels",
       "programmes": "Programmes",
-      "subjects": "Subjects and courses",
+      "subjects": "Subjects",
       "classes": "Classes",
       "houses": "Houses"
     },
@@ -1853,7 +1880,7 @@
       "description": "Listed from first to last. Classes and learners are grouped by these.",
       "add": "Add",
       "edit": "Edit",
-      "useTemplate": "Set up from a template",
+      "useTemplate": "Use template",
       "empty": {
         "title": "Set up your {levels}",
         "description": "Start from the usual list for your education system, or add your own one at a time."
@@ -1873,7 +1900,7 @@
         "ageFrom": "From age",
         "ageTo": "To age",
         "active": "In use",
-        "activeHint": "Hidden entries stay on old records but can't be chosen for new classes.",
+        "activeHint": "Hidden levels can't be chosen for new classes.",
         "stage": "Stage",
         "exam": "Exam at the end",
         "examHint": "For example BECE, WASSCE, IGCSE or Baccalauréat."
@@ -2143,7 +2170,7 @@
         "description": "Choose what {name} can do.",
         "role": "Main role",
         "customRoles": "Extra roles",
-        "customRolesHint": "Access from these roles is added to the main role. Remove one to revoke it.",
+        "customRolesHint": "Permissions are added to the main role.",
         "customRolesPlaceholder": "No extra roles"
       },
       "range": "{from}–{to} of {total}",
@@ -2311,12 +2338,12 @@
       "notRecorded": "Not recorded",
       "nationality": "Nationality",
       "nationalId": "National ID",
-      "nationalIdHelp": "Ghana Card PIN, NIN, passport or another national number.",
+      "nationalIdHelp": "National ID, passport or PIN.",
       "homeLanguage": "Home language",
       "homeLanguageHint": "For example Twi, Ewe or Hausa",
       "religion": "Religion",
       "admissionNumber": "Admission number",
-      "admissionNumberHelp": "Leave blank to number it automatically, for example {example}.",
+      "admissionNumberHelp": "Leave blank to auto-number (e.g. {example}).",
       "admissionDate": "Admission date",
       "placeLater": "Place later",
       "placementHelp": "Optional. You can place the learner in a class later.",
@@ -2326,7 +2353,7 @@
       "examIndex": "{exam} index number",
       "examIndexGeneric": "Exam index number",
       "previousSchool": "Previous school",
-      "guardiansHelp": "Add at least one person the school can call. A number already in your records links the existing guardian, so siblings share one contact.",
+      "guardiansHelp": "Existing phone numbers link automatically so siblings share one contact.",
       "healthHelp": "Only people who manage learners can see this.",
       "medicalNotes": "Medical notes",
       "medicalNotesHint": "Allergies, conditions, medication, doctor's contact",
@@ -2387,10 +2414,11 @@
       "tabs": {
         "overview": "Overview",
         "guardians": "Guardians",
-        "enrolments": "Enrolment history",
+        "enrolments": "Enrolments",
         "attendance": "Attendance",
         "assessment": "Assessment"
-      }
+      },
+      "sections": "Section"
     },
     "status": {
       "title": "Change status",
@@ -2454,7 +2482,7 @@
         "name": "Name",
         "nameHint": "For example Aggrey House",
         "active": "Active",
-        "activeHelp": "Inactive houses stay on learner records but cannot be chosen for new learners."
+        "activeHelp": "Inactive houses can't be chosen for new learners."
       },
       "empty": {
         "title": "No houses yet",
@@ -2470,10 +2498,10 @@
       "remove": "Remove portal access",
       "title": "Portal access for {name}",
       "description": {
-        "guardian": "They can see published results, attendance and, if they pay fees or are the primary contact, the fee account of every learner linked to them.",
+        "guardian": "Shows published results, attendance and fees for linked learners.",
         "learner": "They can see their own published results and attendance. Fees are only shown to guardians."
       },
-      "emailHint": "We send an invitation. Someone who already has an account here is linked at once.",
+      "emailHint": "Sends an invitation, or links an existing account.",
       "error": "Portal access could not be changed. Try again.",
       "removeTitle": "Remove portal access for {name}?",
       "removeDescription": "They stop seeing school records straight away. You can give access again later."
@@ -2485,13 +2513,13 @@
       "unreadable": "This picture could not be read. Try another one."
     },
     "tabs": {
-      "all": "All learners",
+      "all": "All",
       "import": "Import",
       "yearMove": "Next year",
       "idCards": "ID cards"
     },
     "export": {
-      "action": "Export this list",
+      "action": "Export",
       "fileName": "learners",
       "limitTitle": "Not everyone fits in one file",
       "limitDescription": "The file has the first {limit} of {total} learners. Use the filters to export the rest."
@@ -2499,7 +2527,7 @@
     "import": {
       "title": "Import learners",
       "description": "Add or update many learners and their guardians from a spreadsheet.",
-      "action": "Import from a spreadsheet",
+      "action": "Import spreadsheet",
       "intro": "Add your whole school from one spreadsheet, or change many learners at once. You see every row before anything is saved.",
       "loadError": "Your classes and houses could not be loaded.",
       "drop": "Drop your spreadsheet here, or click to choose it",
@@ -2509,7 +2537,7 @@
       "pastePlaceholder": "Copy the rows with their headings, then paste them here",
       "readPasted": "Read the pasted rows",
       "pastedName": "Pasted rows",
-      "template": "Download the template",
+      "template": "Download template",
       "templateName": "learner-template",
       "classColumn": "Class",
       "guardianColumn": "Guardian {number} {field}",
@@ -2526,7 +2554,7 @@
         "tooLarge": "This file is larger than 5 MB. Remove pictures and extra sheets, or save it as CSV.",
         "unreadable": "This file could not be read. Save it as .xlsx or .csv and try again."
       },
-      "another": "Choose another file",
+      "another": "Change file",
       "year": "Place learners in {classes} of",
       "admissionDate": "Admission date",
       "admissionDateHelp": "For rows that have none.",
@@ -2536,7 +2564,7 @@
         "month": "Month first, like 03/25/2015"
       },
       "unmatched": {
-        "title": "Columns we did not recognise",
+        "title": "Unmatched columns",
         "description": "Choose what they hold, or leave them out."
       },
       "ignoreColumn": "Leave out",
@@ -2592,7 +2620,7 @@
       "saving": "Saved {done} of {total}",
       "savingHelp": "Keep this page open until it is finished.",
       "checkError": "The rows could not be checked.",
-      "downloadBlocked": "Download rows to fix",
+      "downloadBlocked": "Download errors",
       "leftOutName": "learners-to-fix",
       "finished": {
         "title": "{added} added, {updated} updated",
@@ -2610,7 +2638,7 @@
       "checking": "Checking every row"
     },
     "yearMove": {
-      "title": "Move to the next year",
+      "title": "Next year",
       "description": "Promote, repeat or graduate learners at the end of an academic year.",
       "loadError": "The classes could not be loaded.",
       "from": "From",
@@ -2619,7 +2647,7 @@
       "learners": "Learners",
       "different": "Decided one by one",
       "graduating": "Classes that graduate",
-      "undecided": "Classes without a choice yet",
+      "undecided": "Undecided classes",
       "choices": {
         "none": "Choose an option",
         "class": "Like the class: {choice}",
@@ -2688,7 +2716,7 @@
       "send": "Send {count} invitation | Send {count} invitation | Send {count} invitations"
     },
     "idCard": {
-      "pageTitle": "Student ID cards",
+      "pageTitle": "ID cards",
       "title": "Student ID card",
       "description": "Make and print student ID cards with a QR code.",
       "of": "ID card of {name}",
@@ -2716,7 +2744,7 @@
       "count": "No cards | {count} card | {count} cards",
       "noPhoto": "{count} learner has no photo | {count} learner has no photo | {count} learners have no photo",
       "noPhotoHint": "Their initials are printed instead. Add photos on each learner's page.",
-      "open": "Open cards to print",
+      "open": "Print cards",
       "print": "Print ID cards",
       "printHint": "Bank card size. Print at 100% scale, then cut or fold along the edge.",
       "batches": "{total} cards, {size} at a time. Print each batch separately.",
@@ -2733,7 +2761,8 @@
     "loadError": "Attendance could not be loaded.",
     "tabs": {
       "registers": "Registers",
-      "reports": "Reports"
+      "reports": "Reports",
+      "absences": "Absence requests"
     },
     "sessions": {
       "daily": "Register",
@@ -2783,7 +2812,6 @@
       "view": "View",
       "continue": "Continue",
       "take": "Take register",
-      "notSchoolDay": "This is not a school day. Registers can still be viewed, but not taken.",
       "noYear": {
         "title": "No academic year covers this date",
         "description": "Registers belong to an academic year. Add the year and its terms first.",
@@ -2797,6 +2825,11 @@
       "notAssigned": {
         "title": "You have no {classes} yet",
         "description": "Ask a school leader to assign you to a class. Its registers will appear here."
+      },
+      "closed": {
+        "weekend": "There is no school at the weekend, so no registers are taken.",
+        "holiday": "This is a school holiday, so no registers are taken.",
+        "between_terms": "This day is between two terms, so no registers are taken."
       }
     },
     "register": {
@@ -2812,12 +2845,12 @@
       "noMatch": "No learner matches your search.",
       "progress": "{marked} of {total} marked",
       "unsaved": "Unsaved changes",
-      "allPresent": "Mark everyone present",
-      "restPresent": "Mark the rest present",
+      "allPresent": "All present",
+      "restPresent": "Rest present",
       "saveDraft": "Save draft",
       "submit": "Submit register",
       "saveChanges": "Save changes",
-      "history": "Change history ({count})",
+      "history": "History ({count})",
       "reload": "Reload register",
       "saveError": "The register could not be saved.",
       "leaveWarning": "The marks you changed will be lost.",
@@ -2830,14 +2863,17 @@
         "outside_window": "This register is too old for you to change. Ask someone who manages attendance to correct it.",
         "year_closed": "This academic year is closed. Its registers can be viewed but not changed.",
         "class_archived": "This class is archived. Its registers can be viewed but not changed.",
-        "not_school_day": "This is not a school day for this school."
+        "weekend": "There is no school at the weekend.",
+        "holiday": "This is a school holiday, so there is no register.",
+        "between_terms": "This day is between two terms, so there is no register."
       },
       "correction": {
         "title": "Why are you changing this register?",
         "description": "You changed one submitted mark. The old mark and your reason are kept. | You changed {count} submitted marks. The old marks and your reason are kept.",
         "reason": "Reason for the change",
         "confirm": "Save changes"
-      }
+      },
+      "approvedAbsence": "Approved absence"
     },
     "reports": {
       "last30": "Last 30 days",
@@ -2863,7 +2899,7 @@
         "mixTitle": "Attendance distribution",
         "marks": "Marks",
         "learnersEyebrow": "By learner",
-        "learnersTitle": "Attendance rate per learner",
+        "learnersTitle": "Attendance by learner",
         "lowestFirst": "Lowest first (up to 12)"
       }
     },
@@ -2877,12 +2913,14 @@
       "twice": "Morning and afternoon",
       "twiceHint": "Two registers per class each school day.",
       "editWindow": "Days teachers can go back",
-      "editWindowHint": "How many past days a teacher can still take or correct a register. School leaders can always correct.",
+      "editWindowHint": "Past days teachers can edit. Leaders can always edit.",
       "weekends": "Weekend registers",
-      "weekendsHint": "Take registers on Saturdays and Sundays, for weekend classes or boarding schools.",
+      "weekendsHint": "Allow registers on Saturday and Sunday.",
       "lowAttendance": "Low attendance (%)",
       "lowAttendanceHint": "Learners at or below this attendance rate are flagged in reports.",
-      "saveError": "The register settings could not be saved."
+      "saveError": "The register settings could not be saved.",
+      "notify": "Tell guardians about absences",
+      "notifyHint": "Emails the main contact when a learner is marked absent today."
     },
     "learner": {
       "range": "{from} to {to}",
@@ -2901,6 +2939,31 @@
       "allDone": "All registers are in",
       "outstanding": "No registers due | One register still to take | {count} registers still to take",
       "nothingPending": "Your {classes} are all marked for today."
+    },
+    "absences": {
+      "learner": "Learner",
+      "days": "Days",
+      "message": "Message",
+      "answer": "Answer to the family",
+      "approve": "Approve",
+      "decline": "Decline",
+      "loadError": "Absence requests could not be loaded",
+      "filters": {
+        "pending": "Waiting",
+        "approved": "Approved",
+        "declined": "Declined",
+        "all": "All requests"
+      },
+      "statuses": {
+        "pending": "Waiting",
+        "approved": "Approved",
+        "declined": "Declined",
+        "withdrawn": "Withdrawn"
+      },
+      "empty": {
+        "title": "No requests",
+        "description": "Requests that guardians send from the family page appear here."
+      }
     }
   },
   "assessment": {
@@ -2909,7 +2972,7 @@
     "loadError": "Assessment information could not be loaded.",
     "tabs": {
       "assessments": "Assessments",
-      "results": "Results and reports"
+      "results": "Results"
     },
     "statuses": {
       "draft": "Draft",
@@ -2985,7 +3048,7 @@
       "noStructure": {
         "title": "Assessment structure not set",
         "description": "Choose the components and weights (for example class score 30%, exam 70%) before teachers add work.",
-        "action": "Open assessment settings"
+        "action": "Assessment settings"
       },
       "empty": {
         "title": "No assessments in this term",
@@ -3136,7 +3199,7 @@
     "settings": {
       "schemes": {
         "title": "Grading schemes",
-        "description": "How scores out of 100 become grades at {school}. Start from a Ghanaian or international preset and adjust.",
+        "description": "How scores out of 100 become grades at {school}.",
         "add": "Add scheme",
         "empty": "No grading scheme yet. Add one from a preset to grade results.",
         "default": "School default",
@@ -3183,7 +3246,7 @@
         "defaultSchemeHint": "Used by every level that does not have its own.",
         "noScheme": "No scheme",
         "showPositions": "Show positions",
-        "showPositionsHint": "Rank learners in each subject and overall on results and report cards. GES guidance discourages ranking, so this is off by default.",
+        "showPositionsHint": "Rank learners on results and report cards.",
         "levelSchemes": "Schemes for {levels}",
         "levelSchemesHint": "For example standards-based grades for KG and primary, BECE grades for JHS.",
         "noLevels": "Add {levels} in Academics to give them their own scheme.",
@@ -3195,9 +3258,9 @@
         "school": "Whole school",
         "levelOwn": "{level} (own weights)",
         "followsSchool": "This level uses the school's components and weights.",
-        "customise": "Give this level its own weights",
-        "useSchool": "Use the school's weights instead",
-        "preset3070": "Class score 30 / Exam 70",
+        "customise": "Customise weights",
+        "useSchool": "Use school weights",
+        "preset3070": "30 / 70",
         "preset5050": "50 / 50",
         "classScore": "Class score",
         "exam": "Examination",
@@ -3211,7 +3274,7 @@
     },
     "printAll": {
       "title": "Report cards",
-      "action": "Print report cards",
+      "action": "Print reports",
       "heading": "Report cards of {name}, {term}",
       "count": "No report cards | 1 report card, on its own sheet | {count} report cards, each on its own sheet",
       "draft": "These results are not published yet, so they can still change.",
@@ -3229,6 +3292,25 @@
       "title": "Publish several classes",
       "description": "Families of these classes can see the results and report cards. A class that is not ready is listed with the reason.",
       "submit": "Publish {count} class | Publish {count} class | Publish {count} classes"
+    },
+    "import": {
+      "action": "Import marks",
+      "title": "Import marks",
+      "description": "Use a file or paste from Excel. Learners are found by admission number, and the last column with numbers is the mark.",
+      "download": "Download the class list",
+      "file": "Choose an Excel or CSV file",
+      "paste": "Or paste here",
+      "score": "Mark",
+      "ready": "{count} mark ready | {count} marks ready",
+      "skipped": "{count} line skipped | {count} lines skipped",
+      "line": "Line {row}, {text}:",
+      "noMatch": "No admission number of this class with a mark was found.",
+      "apply": "Fill in marks",
+      "reasons": {
+        "unknown": "not in this class.",
+        "score": "the mark must be a number from 0 to {max}.",
+        "repeated": "this learner is listed twice."
+      }
     }
   },
   "permissions": {
@@ -3243,7 +3325,8 @@
       "finance": "Fees",
       "organisation": "Organogram",
       "schedule": "Schedule",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "announcements": "Announcements"
     },
     "items": {
       "settings_manage": "Manage school settings",
@@ -3268,7 +3351,8 @@
       "organisation_view": "See the organogram",
       "organisation_manage": "Change positions and who holds them",
       "schedule_manage": "Plan timetables and activities",
-      "audit_view": "See and export the audit log"
+      "audit_view": "See and export the audit log",
+      "announcements_manage": "Write announcements to staff and families"
     }
   },
   "fees": {
@@ -3366,7 +3450,7 @@
       "period": "Term",
       "wholeYear": "Whole year",
       "levels": "Who it applies to",
-      "levelsHint": "Leave empty for every level in the school.",
+      "levelsHint": "Leave empty for all levels.",
       "allLevels": "Every level",
       "issued": "No invoices issued yet | {count} invoice issued | {count} invoices issued",
       "empty": {
@@ -3477,7 +3561,7 @@
       "action": "Export",
       "one": "Export invoice {number}",
       "hint": "To keep a file, choose “Save as PDF” in the print window.",
-      "print": "Print or save as PDF",
+      "print": "Print / PDF",
       "batches": "{total} invoices, in batches of {size}. Print each batch separately."
     },
     "issueForm": {
@@ -3488,8 +3572,8 @@
       "class": "Class",
       "locks": "These fees can no longer be changed once issued.",
       "skipRepeated": "Skip learners who already have this invoice",
-      "skipRepeatedHint": "Compares the title, so nobody is billed twice by mistake.",
-      "check": "Check who is billed",
+      "skipRepeatedHint": "Matches by invoice title to avoid duplicates.",
+      "check": "Preview invoices",
       "checkTitle": "Check before issuing",
       "checkDescription": "Untick anyone who should not be billed.",
       "facts": {
@@ -3507,7 +3591,7 @@
       "total": "Total",
       "paid": "Paid",
       "balance": "Still owed",
-      "account": "Open the learner's account",
+      "account": "View account",
       "print": "Print"
     },
     "bulk": {
@@ -3521,7 +3605,12 @@
       },
       "percent": "Percentage off"
     },
-    "ofTotal": "of {amount}"
+    "ofTotal": "of {amount}",
+    "remind": {
+      "action": "Send reminder",
+      "title": "Remind these families?",
+      "description": "Whoever pays gets one email per learner with the whole balance. Families reminded in the last 3 days are left out."
+    }
   },
   "applications": {
     "title": "Admissions",
@@ -3555,7 +3644,7 @@
       "boarding": "Boarding",
       "relationship": "Relationship to the child",
       "phone": "Phone",
-      "emailHint": "We send the private link and any decision here.",
+      "emailHint": "Receives your tracking link and decision.",
       "occupation": "Occupation",
       "address": "Address",
       "message": "Anything the school should know"
@@ -3607,7 +3696,7 @@
       "noClass": "Choose a class later",
       "override": "Enrol even if the class is full",
       "guardian": "This phone number is already on file",
-      "guardianHint": "Choose the existing person when it is the same parent, so siblings share one record.",
+      "guardianHint": "Select the existing guardian so siblings share one record.",
       "newGuardian": "Someone new: {name}"
     },
     "intakes": {
@@ -3730,6 +3819,16 @@
     "noSchedule": {
       "title": "Nothing planned this week",
       "description": "Lessons appear here once the school publishes its timetable."
+    },
+    "absences": {
+      "title": "Absence requests",
+      "report": "Report an absence",
+      "empty": "No absences reported.",
+      "from": "First day",
+      "to": "Last day",
+      "send": "Send",
+      "withdraw": "Withdraw",
+      "withdrawTitle": "Withdraw this request?"
     }
   },
   "schedule": {
@@ -3835,7 +3934,7 @@
         "title": "Hide this timetable?",
         "description": "Teachers and families stop seeing its lessons until you publish it again."
       },
-      "copy": "Copy from another term",
+      "copy": "Copy term",
       "copyFrom": "Copy {term}",
       "addLesson": "Add a lesson",
       "closed": "This term is closed, so its timetable can no longer change.",
@@ -3879,9 +3978,9 @@
         "assembly": "Assembly"
       },
       "lessonName": "Period {number}",
-      "addSlot": "Add a period or break",
+      "addSlot": "Add period",
       "removeSlot": "Remove {name}",
-      "useStarter": "Start with a common day",
+      "useStarter": "Use starter day",
       "empty": {
         "title": "No periods yet",
         "description": "Start with eight 40-minute lessons and two breaks, then adjust the times."
@@ -3958,7 +4057,7 @@
       "title": "No organogram yet",
       "description": "It appears here once the school adds its positions.",
       "manager": "Start with a usual school structure and rename it, or add positions one by one.",
-      "starter": "Use a starter structure"
+      "starter": "Use starter tree"
     },
     "starter": {
       "board": "Board of governors",
@@ -3978,7 +4077,7 @@
       "reportsTo": "Reports to",
       "top": "Nobody (top of the organogram)",
       "holders": "Held by",
-      "holdersHelp": "Staff with an active account. A position does not change what they can do; roles do.",
+      "holdersHelp": "Active staff only. Permissions come from roles, not positions.",
       "department": "Department",
       "school": "School",
       "allSchools": "All schools"
@@ -4149,7 +4248,17 @@
       "fees_invoices_bulk_post": "Issued invoices to several learners",
       "fees_invoices_bulk_cancel_post": "Cancelled several invoices",
       "fees_invoices_bulk_discount_post": "Gave several invoices a discount",
-      "learners_cards_get": "Opened ID cards to print"
+      "learners_cards_get": "Opened ID cards to print",
+      "auth_login_paused": "Sign-in paused after wrong passwords",
+      "announcements_delete": "Deleted an announcement",
+      "announcements_email_post": "Emailed an announcement",
+      "announcements_post": "Added an announcement",
+      "announcements_put": "Changed an announcement",
+      "attendance_absences_put": "Answered an absence request",
+      "family_learners_absences_delete": "Withdrew an absence request",
+      "family_learners_absences_post": "Reported an absence",
+      "fees_reminders_post": "Sent fee reminders",
+      "platform_schools_status_put": "Changed a school's access"
     },
     "exportLimitTitle": "The export is incomplete",
     "details": "What was recorded for this change."
@@ -4719,6 +4828,66 @@
       "fees_invoices_bulk_discount_post": {
         "title": "Discounts saved",
         "description": "Changed: {changed}. Left as they were: {skipped}."
+      },
+      "announcements_delete": {
+        "title": "Announcement deleted",
+        "description": "Nobody sees it any more."
+      },
+      "announcements_email_post_sent": {
+        "title": "Emails sent",
+        "description": "Guardians with an email address got the announcement."
+      },
+      "announcements_email_post_failed": {
+        "title": "Some emails failed",
+        "description": "{failed} emails were refused. Check the email settings."
+      },
+      "announcements_email_post_nobody": {
+        "title": "Nobody to email",
+        "description": "No guardian here has an email address."
+      },
+      "announcements_post": {
+        "title": "Announcement published",
+        "description": "“{name}” can now be read."
+      },
+      "announcements_put": {
+        "title": "Announcement saved",
+        "description": "“{name}” was updated."
+      },
+      "attendance_absences_put_approved": {
+        "title": "Absence approved",
+        "description": "The register is filled in for {name}."
+      },
+      "attendance_absences_put_declined": {
+        "title": "Absence declined",
+        "description": "The family of {name} can see your answer."
+      },
+      "family_learners_absences_delete": {
+        "title": "Request withdrawn",
+        "description": "The school no longer sees it as waiting."
+      },
+      "family_learners_absences_post": {
+        "title": "Request sent",
+        "description": "The school will answer here."
+      },
+      "fees_reminders_post_sent": {
+        "title": "Reminders sent",
+        "description": "Sent for {sent} learners. {skipped} were left out."
+      },
+      "fees_reminders_post_failed": {
+        "title": "Some reminders failed",
+        "description": "Sent for {sent} learners, refused for {failed}. Check the email settings."
+      },
+      "fees_reminders_post_nobody": {
+        "title": "No reminders sent",
+        "description": "They paid, were reminded lately or have no email address."
+      },
+      "platform_schools_status_put_active": {
+        "title": "School open again",
+        "description": "People at {name} can sign in."
+      },
+      "platform_schools_status_put_suspended": {
+        "title": "School suspended",
+        "description": "{name} closes within a minute."
       }
     },
     "failed": {
@@ -4854,7 +5023,12 @@
     "countryChoose": "Choose a country",
     "countrySearch": "Type a name or code, e.g. GH",
     "currencySearch": "Type a code, name or country",
-    "chooseOrType": "Choose, or type your own"
+    "chooseOrType": "Choose, or type your own",
+    "announcementTitle": "e.g. PTA meeting on Friday",
+    "announcementBody": "What should people know?",
+    "absenceAnswer": "e.g. Get well soon",
+    "absenceNote": "e.g. Has a hospital appointment",
+    "pasteMarks": "Admission number and mark"
   },
   "confirm": {
     "confirm": {
@@ -4982,7 +5156,7 @@
       "twoFactor": {
         "title": "Turn on two-step sign-in first",
         "description": "This page reaches every school, so your password alone is not enough to open it.",
-        "action": "Open security settings"
+        "action": "Security settings"
       },
       "form": {
         "title": "Create a school",
@@ -5007,6 +5181,19 @@
         "noInvitation": "Nobody has been invited to run this school yet.",
         "replaces": "Sending again replaces the earlier link. Correct the email here if it was wrong.",
         "send": "Send invitation"
+      },
+      "access": "Access",
+      "suspended": {
+        "action": "Suspend school",
+        "title": "Suspend {name}?",
+        "description": "Within a minute nobody can open the school or sign in. Nothing is deleted.",
+        "hint": "Closes the school to everyone. Its data stays."
+      },
+      "active": {
+        "action": "Open again",
+        "title": "Open {name} again?",
+        "description": "Everyone can sign in as before.",
+        "hint": "The school is suspended: nobody can open it."
       }
     }
   },
@@ -5022,17 +5209,17 @@
     }
   },
   "setup": {
-    "title": "Set up from Excel",
+    "title": "Excel setup",
     "description": "Fill in one Excel file and add your whole school at once.",
     "action": "Import from Excel",
-    "checklist": "Do it all from Excel",
+    "checklist": "Import from Excel",
     "intro": "Add your school, calendar, levels, subjects, classes, staff and learners from one Excel file. You see every row before anything is saved.",
     "introList": "Add or change many entries at once: {list}. You see every row before anything is saved.",
     "loadError": "Your school's records could not be loaded.",
     "download": {
       "title": "1. Fill in the template",
       "description": "One file with a sheet for each of these. What your school already has is filled in.",
-      "action": "Download the template"
+      "action": "Download template"
     },
     "upload": {
       "title": "2. Bring it back",
@@ -5242,6 +5429,45 @@
       "computing": "Computing",
       "sports": "Sports",
       "administration": "Administration"
+    }
+  },
+  "announcements": {
+    "title": "Announcements",
+    "description": "News for staff and families.",
+    "add": "New announcement",
+    "edit": "Edit announcement",
+    "publish": "Publish",
+    "pinned": "Pinned",
+    "ended": "Ended",
+    "until": "Until {date}",
+    "emailed": "Emailed {date}",
+    "sendEmail": "Email guardians",
+    "actionsFor": "Actions for {title}",
+    "loadError": "Announcements could not be loaded",
+    "deleteTitle": "Delete this announcement?",
+    "deleteDescription": "“{title}” disappears for everyone.",
+    "fields": {
+      "title": "Title",
+      "body": "Message",
+      "audience": "Who reads it",
+      "target": "School, level or {class}",
+      "expiresOn": "Show until",
+      "pinned": "Keep at the top",
+      "email": "Email guardians now"
+    },
+    "audiences": {
+      "everyone": "Staff and families",
+      "families": "Families",
+      "staff": "Staff only"
+    },
+    "empty": {
+      "title": "No announcements",
+      "description": "News from the school appears here.",
+      "manager": "Share news with staff and families."
+    },
+    "emailConfirm": {
+      "title": "Email this to guardians?",
+      "description": "Every guardian with an email address gets it once. It cannot be called back."
     }
   }
 }

@@ -340,10 +340,7 @@ async function submit() {
               />
             </UFormField>
 
-            <UFormField
-              :label="t('learners.form.middleName')"
-              :help="t('learners.form.middleNameHelp')"
-            >
+            <UFormField :label="t('learners.form.middleName')">
               <UInput
                 v-model="state.middleName"
                 :placeholder="t('placeholders.middleName')"
@@ -452,7 +449,6 @@ async function submit() {
             <UFormField
               v-if="!learner"
               :label="terms.class"
-              :help="t('learners.form.placementHelp')"
               class="sm:col-span-2"
             >
               <USelectMenu

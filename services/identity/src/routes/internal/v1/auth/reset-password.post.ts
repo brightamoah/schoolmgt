@@ -15,6 +15,7 @@ import {
 import { recordAudit } from "../../../../utils/audit";
 import { getDatabase } from "../../../../utils/db";
 import { sendAuthMail } from "../../../../utils/notify";
+import { forgetWrongPasswords } from "../../../../utils/signInPause";
 import { requireOpenTenant } from "../../../../utils/tenantAccess";
 
 defineRouteMeta({
@@ -71,7 +72,9 @@ export default defineHandler(async (event) => {
     });
   }
 
-  await sendAuthMail(event, {
+  await forgetWrongPasswords(db, user.email);
+
+  sendAuthMail(event, {
     tenantId: tenant.id,
     to: user.email,
     template: "password_changed",

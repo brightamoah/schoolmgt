@@ -77,7 +77,7 @@ function onDrop() {
             :alt="holder.name"
             :style="{ backgroundColor: generateColor(holder.user_id) }"
             :ui="{
-              fallback: 'text-white',
+              fallback: 'text-ink-highlighted',
             }"
           />
         </UAvatarGroup>

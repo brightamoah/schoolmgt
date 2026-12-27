@@ -45,7 +45,7 @@ export default defineHandler(async (event) => {
   });
 
   if (token) {
-    await sendAuthMail(event, {
+    sendAuthMail(event, {
       tenantId: tenant.id,
       to: user.email,
       template: "reset_password",

@@ -39,6 +39,7 @@ const currentFlag = computed<string>(
       color="neutral"
       variant="ghost"
       size="sm"
+      class="max-md:h-9"
     />
   </UDropdownMenu>
 </template>

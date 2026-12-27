@@ -126,14 +126,14 @@ const highlights = computed(() => [
 
     <!-- Right form column -->
     <main class="flex flex-col min-h-dvh">
-      <header class="flex justify-between items-center gap-4 px-6 sm:px-10 h-16 shrink-0">
-        <div class="flex items-center gap-4">
+      <header class="flex justify-between items-center gap-3 px-4 sm:px-10 h-16 shrink-0">
+        <div class="flex min-w-0 items-center gap-4">
           <ULink
             :to="localePath('/')"
             :aria-label="tenantName || t('app.name')"
             class="lg:hidden inline-flex items-center rounded-md overflow-hidden"
           >
-            <AppLogo class="block rounded-md w-auto max-w-48 h-11 sm:h-12" />
+            <AppLogo class="block rounded-md w-auto max-w-36 sm:max-w-48 h-10 sm:h-12" />
           </ULink>
 
           <ULink
@@ -161,8 +161,8 @@ const highlights = computed(() => [
       </header>
 
       <!-- Top-anchored optical offset so switching Sign in / Create account never jumps -->
-      <div class="flex flex-1 justify-center px-5 sm:px-10 pt-6 sm:pt-10 lg:pt-[clamp(2rem,7vh,5rem)] pb-12">
-        <div class="self-start space-y-6 p-7 sm:p-9 w-full max-w-120 surface">
+      <div class="flex flex-1 justify-center px-4 sm:px-10 pt-5 sm:pt-10 lg:pt-[clamp(2rem,7vh,5rem)] pb-10 sm:pb-12">
+        <div class="self-start space-y-6 p-5 sm:p-9 w-full max-w-120 surface">
           <div
             v-if="showSwitcher"
             class="relative grid grid-cols-2 bg-muted/50 p-1 border border-default rounded-lg"
@@ -178,7 +178,7 @@ const highlights = computed(() => [
               :to="loginPath"
               role="tab"
               :aria-selected="isLogin"
-              class="z-10 relative px-3 py-1.5 rounded-md font-medium text-sm text-center transition-colors duration-200"
+              class="z-10 relative truncate px-2 sm:px-3 py-1.5 rounded-md font-medium text-xs sm:text-sm text-center transition-colors duration-200"
               :class="isLogin ? 'text-highlighted' : 'text-muted hover:text-highlighted'"
             >
               {{ t("common.signIn") }}
@@ -188,7 +188,7 @@ const highlights = computed(() => [
               :to="signupPath"
               role="tab"
               :aria-selected="!isLogin"
-              class="z-10 relative px-3 py-1.5 rounded-md font-medium text-sm text-center transition-colors duration-200"
+              class="z-10 relative truncate px-2 sm:px-3 py-1.5 rounded-md font-medium text-xs sm:text-sm text-center transition-colors duration-200"
               :class="!isLogin ? 'text-highlighted' : 'text-muted hover:text-highlighted'"
             >
               {{ t("auth.signup.submit") }}

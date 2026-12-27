@@ -87,7 +87,7 @@ function print() {
           :items="periodItems"
           value-key="value"
           :aria-label="t('assessment.report.term')"
-          class="w-56"
+          class="w-full sm:w-56"
           @update:model-value="term = $event as string"
         />
 

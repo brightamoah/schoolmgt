@@ -132,15 +132,15 @@ SQL editor uses by default):
 
 ```sql
 create role athena_app login password '<secret>' nosuperuser nobypassrls;
-grant usage on schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
+grant usage on schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling, communication to athena_app;
 grant select, insert, update, delete on all tables in schema
-  tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
+  tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling, communication to athena_app;
 -- The audit log can be read and added to, never changed.
 grant usage on schema audit to athena_app;
 grant select, insert on all tables in schema audit to athena_app;
 -- Tables that the current role creates later get the same access.
 alter default privileges in schema
-  tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling
+  tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling, communication
   grant select, insert, update, delete on tables to athena_app;
 alter default privileges in schema audit grant select, insert on tables to athena_app;
 ```
@@ -396,6 +396,19 @@ used because `$` characters in passwords are changed in the other format.
 - Keep the mail key safe. Without it, SMTP passwords saved by schools cannot be decrypted.
 - Store the values in your password manager and delete the files after the first deployment.
 - `.env.staging-secrets.json` holds staging's own values. Never reuse production secrets there.
+
+### 6.7 Optional: ask visitors to prove they are human
+
+Cloudflare Turnstile protects sign-up, forgotten passwords and online applications. It stays off until both
+keys are set; the portal refuses to start with only one.
+
+1. In the Cloudflare dashboard open **Turnstile**, add a widget and enter the base domain, such as
+   `kayanest.app`. It covers every school below it.
+2. Put the site key in `NUXT_PUBLIC_TURNSTILE_SITE_KEY` and the secret key in `NUXT_TURNSTILE_SECRET_KEY`,
+   as portal secrets like those above.
+
+Nothing needs setting up for the other protections: the content security policy, HSTS (production only) and
+the `DRAFT_RATE_LIMITER` binding are part of the code and `apps/portal/wrangler.jsonc`.
 
 ## 7. Host it: the first deployment
 

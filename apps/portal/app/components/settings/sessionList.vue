@@ -113,9 +113,9 @@ defineExpose({
           <USkeleton class="size-5" />
 
           <div class="flex-1 space-y-2">
-            <USkeleton class="h-4 w-40" />
+            <USkeleton class="h-4 w-40 max-w-full" />
 
-            <USkeleton class="h-3 w-64" />
+            <USkeleton class="h-3 w-64 max-w-full" />
           </div>
         </div>
       </div>

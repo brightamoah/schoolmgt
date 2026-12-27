@@ -151,6 +151,12 @@ export function usePortalNavigation() {
       active: route.path === localePath("/attendance") || isActive("/attendance/register"),
     },
     {
+      label: t("attendance.tabs.absences"),
+      icon: "i-lucide-message-square-text",
+      to: localePath("/attendance/absences"),
+      active: isActive("/attendance/absences"),
+    },
+    {
       label: t("attendance.tabs.reports"),
       icon: "i-lucide-chart-column",
       to: localePath("/attendance/reports"),
@@ -372,6 +378,17 @@ export function usePortalNavigation() {
     ];
 
     const teachingGroup: NavigationMenuItem[] = [
+      ...(can("academics.view")
+        ? [
+            {
+              value: "announcements",
+              label: t("nav.announcements"),
+              icon: "i-lucide-megaphone",
+              to: localePath("/announcements"),
+              active: isActive("/announcements"),
+            },
+          ]
+        : []),
       ...(can("academics.view")
         ? [
             {

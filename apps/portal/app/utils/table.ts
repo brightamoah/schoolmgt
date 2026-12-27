@@ -8,12 +8,17 @@ const Button = UButton as unknown as Component;
 const DropdownMenu = UDropdownMenu as unknown as Component;
 const Checkbox = UCheckbox as unknown as Component;
 
+export type SortableHeaderFn<T> = ((context: HeaderContext<T, unknown>) => ReturnType<typeof h>) & {
+  /** Plain label reused by mobile table cards without rendering a sort button. */
+  label?: string;
+};
+
 /**
  * A column header that sorts its column. Only for tables that hold all their rows: with pages from
  * the server it would sort just the page on screen, so those use a plain text header.
  */
-export function createSortableHeader<T>(label: string, button: object, props: Pick<ButtonProps, "size"> = {}) {
-  return ({ column }: HeaderContext<T, unknown>) => {
+export function createSortableHeader<T>(label: string, button: object, props: Pick<ButtonProps, "size"> = {}): SortableHeaderFn<T> {
+  const render: SortableHeaderFn<T> = ({ column }: HeaderContext<T, unknown>) => {
     const sorted = (column as Column<T>).getIsSorted();
     return h(button as Component, {
       ...props,
@@ -30,6 +35,18 @@ export function createSortableHeader<T>(label: string, button: object, props: Pi
       "onClick": () => column.toggleSorting(sorted === "asc"),
     });
   };
+  render.label = label;
+  return render;
+}
+
+/** Plain text label of a table column, used for mobile card field captions. */
+export function getTableColumnLabel<T>(column: TableColumn<T>): string {
+  if (typeof column.header === "string") return column.header;
+  if (typeof column.header === "function" && "label" in column.header) {
+    const label = (column.header as SortableHeaderFn<T>).label;
+    if (typeof label === "string") return label;
+  }
+  return "";
 }
 
 /** The first column: a box to choose rows with `v-model:row-selection`. Pass `:get-row-id` as well. */

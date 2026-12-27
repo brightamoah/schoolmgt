@@ -187,7 +187,6 @@ async function submit() {
 
         <UFormField
           :label="t('assessment.form.title')"
-          :description="t('assessment.form.titleHint')"
           name="title"
           required
         >
@@ -202,7 +201,6 @@ async function submit() {
 
         <UFormField
           :label="t('assessment.form.component')"
-          :description="t('assessment.form.componentHint')"
           name="componentId"
           required
         >

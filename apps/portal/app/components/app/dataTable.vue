@@ -1,10 +1,23 @@
 <script lang="ts" setup generic="T extends object">
 import type { TableColumn, TableRow, TableSlots } from "@nuxt/ui";
+import type { RowSelectionState } from "@tanstack/vue-table";
 import { getPaginationRowModel } from "@tanstack/vue-table";
 
-// Every list of the portal: a UTable with the same look, sorting and pages. Pass `total` when the
-// server sends one page at a time (with `v-model:page`); otherwise the table pages `data` itself.
-const { data, columns, loading = false, total, pageSize = 10, wide = false, onSelect } = defineProps<{
+// Every list of the portal: a UTable on wider screens and touch-friendly cards on mobile (< md).
+// Pass `total` when the server sends one page at a time (with `v-model:page`); otherwise the table
+// pages `data` itself.
+const {
+  data,
+  columns,
+  loading = false,
+  total,
+  pageSize = 10,
+  wide = false,
+  mobileCards = true,
+  mobileMaxFields = 4,
+  getRowId,
+  onSelect,
+} = defineProps<{
   data: T[];
   columns: TableColumn<T>[];
   loading?: boolean;
@@ -12,17 +25,29 @@ const { data, columns, loading = false, total, pageSize = 10, wide = false, onSe
   pageSize?: number;
   /** For tables with a column per subject: columns take the room they need and the table scrolls. */
   wide?: boolean;
+  /** Render touch-friendly cards instead of a horizontally scrolling table on mobile (< md). */
+  mobileCards?: boolean;
+  /** Maximum secondary fields displayed on each mobile card. */
+  mobileMaxFields?: number;
+  getRowId?: (row: T) => string;
   /** Opens the row's item: `@select`, or `:on-select` when only some people may. */
   onSelect?: (event: Event, row: TableRow<T>) => void;
 }>();
 
 defineOptions({ inheritAttrs: false });
-defineSlots<TableSlots<T>>();
+defineSlots<TableSlots<T> & {
+  "mobile-card"?: (props: { row: TableRow<T> }) => unknown;
+}>();
+
 const page = defineModel<number>("page", { default: 1 });
+const rowSelection = defineModel<RowSelectionState>("rowSelection");
 
 const attrs = useAttrs();
+const { isMobile, mounted } = useScreen();
+
 const fromServer = computed<boolean>(() => total !== undefined);
 const rowCount = computed<number>(() => total ?? data.length);
+const showMobileCards = computed<boolean>(() => mobileCards && isMobile.value);
 
 const pagination = computed({
   get: () => ({
@@ -45,21 +70,18 @@ watch(rowCount, (count) => {
 
 <template>
   <div class="overflow-hidden surface">
-    <UTable
-      v-bind="attrs"
-      v-model:pagination="pagination"
+    <AppDataTableCards
+      v-if="showMobileCards"
+      v-model:row-selection="rowSelection"
       :data="data"
       :columns="columns"
       :loading="loading"
+      :page-index="pagination.pageIndex"
+      :page-size="pageSize"
+      :from-server="fromServer"
+      :max-fields="mobileMaxFields"
+      :get-row-id="getRowId"
       :on-select="onSelect"
-      :pagination-options="{ getPaginationRowModel: getPaginationRowModel(), autoResetPageIndex: false }"
-      :ui="{
-        base: wide ? 'w-full border-collapse' : 'w-full min-w-2xl table-fixed border-collapse',
-        thead: '[&>tr]:bg-elevated/50 [&>tr]:after:content-none',
-        tbody: onSelect ? '[&>tr]:cursor-pointer [&>tr:hover]:bg-muted/40 [&>tr]:transition-colors' : '',
-        th: 'border-b border-muted px-4 py-2.5 text-start text-xs font-semibold text-muted',
-        td: 'border-b border-muted/60 px-4 py-3 text-sm whitespace-normal',
-      }"
     >
       <template
         v-for="(_, name) in $slots"
@@ -71,7 +93,42 @@ watch(rowCount, (count) => {
           v-bind="slotProps ?? {}"
         />
       </template>
-    </UTable>
+    </AppDataTableCards>
+
+    <div
+      v-else
+      :class="mobileCards && !mounted ? 'hidden md:block' : ''"
+    >
+      <UTable
+        v-bind="attrs"
+        v-model:pagination="pagination"
+        v-model:row-selection="rowSelection"
+        :data="data"
+        :columns="columns"
+        :loading="loading"
+        :get-row-id="getRowId"
+        :on-select="onSelect"
+        :pagination-options="{ getPaginationRowModel: getPaginationRowModel(), autoResetPageIndex: false }"
+        :ui="{
+          base: wide ? 'w-full border-collapse' : 'w-full min-w-2xl table-fixed border-collapse',
+          thead: '[&>tr]:bg-elevated/50 [&>tr]:after:content-none',
+          tbody: onSelect ? '[&>tr]:cursor-pointer [&>tr:hover]:bg-muted/40 [&>tr]:transition-colors' : '',
+          th: 'border-b border-muted px-4 py-2.5 text-start text-xs font-semibold text-muted',
+          td: 'border-b border-muted/60 px-4 py-3 text-sm whitespace-normal',
+        }"
+      >
+        <template
+          v-for="(_, name) in $slots"
+          :key="name"
+          #[name]="slotProps"
+        >
+          <slot
+            :name="name"
+            v-bind="slotProps ?? {}"
+          />
+        </template>
+      </UTable>
+    </div>
 
     <AppTablePagination
       v-if="rowCount > 0"

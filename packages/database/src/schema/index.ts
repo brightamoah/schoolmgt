@@ -4,6 +4,7 @@ export * from "./assessment";
 export * from "./attendance";
 export * from "./audit";
 export * from "./billing";
+export * from "./communication";
 export * from "./identity";
 export * from "./notification";
 export * from "./scheduling";

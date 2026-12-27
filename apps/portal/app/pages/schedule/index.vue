@@ -132,7 +132,7 @@ function print() {
 <template>
   <div class="timetable-sheet space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-1">
+      <div class="flex w-full flex-wrap items-center gap-1 sm:w-auto">
         <UButton
           icon="i-lucide-chevron-left"
           color="neutral"
@@ -142,7 +142,7 @@ function print() {
           @click="start = addDays(start, -7)"
         />
 
-        <h2 class="min-w-48 text-center text-lg font-semibold tracking-tight text-highlighted">
+        <h2 class="min-w-0 flex-1 text-center text-base font-semibold tracking-tight text-highlighted sm:min-w-48 sm:flex-none sm:text-lg">
           <span class="hidden print:inline">{{ selectedName }} · </span>{{ rangeLabel }}
         </h2>
 
@@ -166,7 +166,7 @@ function print() {
         />
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 print:hidden">
+      <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto print:hidden">
         <UTabs
           v-model="view"
           :items="viewItems"
@@ -180,7 +180,7 @@ function print() {
           value-key="value"
           :disabled="items.length === 0"
           :aria-label="t('schedule.week.choose')"
-          class="w-52"
+          class="min-w-44 flex-1 sm:w-52 sm:flex-none"
         />
 
         <UButton

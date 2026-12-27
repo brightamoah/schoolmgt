@@ -10,6 +10,7 @@ export const mailTemplateSchema = z.enum([
   "invitation",
   "application_received",
   "application_update",
+  "notice",
   "mail_test",
 ]);
 
@@ -26,6 +27,7 @@ export const mailPurposeOf: Record<MailTemplate, MailPurpose> = {
   account_exists: "account",
   reset_password: "account",
   password_changed: "account",
+  notice: "account",
   mail_test: "account",
   invitation: "invitation",
   application_received: "admissions",
@@ -63,6 +65,17 @@ export const sendMailRequestSchema = z.object({
   template: mailTemplateSchema,
   data: mailTemplateDataSchema.default({}),
 });
+
+/** Messages one request sends over one connection, so it answers before callers stop waiting. */
+export const MAIL_BATCH = 10;
+export const sendNoticesRequestSchema = z.object({
+  tenant_id: uuidV7Schema,
+  notices: z.array(z.object({ to: emailSchema, data: mailTemplateDataSchema })).min(1).max(MAIL_BATCH),
+});
+export const sendNoticesResponseSchema = apiEnvelopeSchema(z.object({
+  /** One answer per notice, in the same order. */
+  sent: z.array(z.boolean()),
+}));
 
 export type SendMailRequest = z.infer<typeof sendMailRequestSchema>;
 

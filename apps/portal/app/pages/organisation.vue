@@ -155,13 +155,13 @@ async function useStarter() {
         size="sm"
       />
 
-      <div class="flex w-full gap-2 sm:w-auto">
+      <div class="flex flex-wrap w-full gap-2 sm:w-auto">
         <UInput
           v-model="search"
           icon="i-lucide-search"
           :placeholder="t('organisation.search')"
           :aria-label="t('organisation.search')"
-          class="flex-1 sm:w-64"
+          class="min-w-44 flex-1 sm:w-64"
         />
 
         <UButton
@@ -272,7 +272,7 @@ async function useStarter() {
                 alt: holder.name,
                 style: { backgroundColor: generateColor(holder.user_id) },
                 ui: {
-                  fallback: 'text-white',
+                  fallback: 'text-ink-highlighted',
                 },
               }"
             />

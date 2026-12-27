@@ -14,5 +14,7 @@ export default defineHandler(async (event) => {
   );
 
   forgetTenant(session.tenant.id);
+  // The rule about two-step sign-in applies from the next request.
+  forgetAllSessionChecks();
   return result;
 });

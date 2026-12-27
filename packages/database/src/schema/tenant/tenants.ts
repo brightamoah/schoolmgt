@@ -43,12 +43,16 @@ export const themeNeutralColorEnum = tenantSchema.enum("theme_neutral_color", [
   "neutral",
 ]);
 
+/** Who must use two-step sign-in: `managers` hold a permission to manage settings, people, roles or money. */
+export const twoFactorPolicyEnum = tenantSchema.enum("two_factor_policy", ["optional", "managers", "staff"]);
+
 export const tenants = tenantSchema.table("tenants", t => ({
   id: t.uuid().primaryKey().default(sql`uuidv7()`),
   slug: t.text().notNull().unique(),
   name: t.text().notNull(),
   status: tenantStatusEnum().notNull().default("active"),
   selfSignupEnabled: t.boolean().notNull().default(false),
+  twoFactorPolicy: twoFactorPolicyEnum().notNull().default("optional"),
   defaultLocale: localeEnum().notNull().default("en"),
   timezone: t.text().notNull().default("UTC"),
   primaryColor: themePrimaryColorEnum().notNull().default("brand"),

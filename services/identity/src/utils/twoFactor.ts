@@ -26,6 +26,11 @@ export const twoFactorErrors = {
     statusText: "CURRENT_PASSWORD_INVALID",
     message: "The current password is incorrect.",
   }),
+  required: () => new HTTPError({
+    status: 409,
+    statusText: "TWO_FACTOR_REQUIRED",
+    message: "Your school requires two-step sign-in, so it cannot be turned off.",
+  }),
   alreadyOn: () => new HTTPError({
     status: 409,
     statusText: "TWO_FACTOR_ON",

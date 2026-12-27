@@ -233,14 +233,14 @@ async function copy(fromId: string) {
 <template>
   <div class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
         <USelectMenu
           v-model="termId"
           :items="termItems"
           value-key="value"
           :loading="loadingTerms"
           :aria-label="t('schedule.timetable.term')"
-          class="w-52"
+          class="w-full sm:w-52"
         />
 
         <USelectMenu
@@ -249,7 +249,7 @@ async function copy(fromId: string) {
           value-key="value"
           :disabled="classItems.length === 0"
           :aria-label="terms.class"
-          class="w-52"
+          class="w-full sm:w-52"
         />
       </div>
 

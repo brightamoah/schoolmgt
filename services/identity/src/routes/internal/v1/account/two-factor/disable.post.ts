@@ -7,6 +7,7 @@ import { deleteTwoFactor } from "../../../../../queries/identity/twoFactor";
 import { requireSessionUser } from "../../../../../utils/accountSession";
 import { getDatabase } from "../../../../../utils/db";
 import { spendSignInCode, twoFactorErrors } from "../../../../../utils/twoFactor";
+import { memberNeedsTwoFactor } from "../../../../../utils/twoFactorPolicy";
 
 defineRouteMeta({
   openAPI: {
@@ -16,6 +17,7 @@ defineRouteMeta({
     responses: {
       200: { description: "Success" },
       400: { description: "CURRENT_PASSWORD_INVALID or CODE_INVALID" },
+      409: { description: "TWO_FACTOR_REQUIRED: the school requires it" },
     },
   },
 });
@@ -23,7 +25,8 @@ defineRouteMeta({
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, secureTwoFactorWithSessionRequestSchema.parse);
   await withTenant(getDatabase(event), input.tenant_id, async (tx) => {
-    const { user } = await requireSessionUser(tx, input.session_id, input.tenant_id);
+    const { user, membership } = await requireSessionUser(tx, input.session_id, input.tenant_id);
+    if (await memberNeedsTwoFactor(tx, input.tenant_id, membership)) throw twoFactorErrors.required();
     await setUserContext(tx, user.id);
     if (!await verifyPassword(user.passwordHash, input.current_password)) throw twoFactorErrors.wrongPassword();
     if (!await spendSignInCode(tx, user.id, input.code)) throw twoFactorErrors.invalidCode();

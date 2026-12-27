@@ -9,6 +9,7 @@ export async function findTenantById(db: DbClient, tenantId: string) {
       slug: true,
       status: true,
       selfSignupEnabled: true,
+      twoFactorPolicy: true,
     },
   });
 

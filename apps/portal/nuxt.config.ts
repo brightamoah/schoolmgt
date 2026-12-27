@@ -87,6 +87,8 @@ export default defineNuxtConfig({
     appSecret: "",
     // Shared secret presented on every internal service call (NUXT_INTERNAL_SERVICE_TOKEN).
     internalServiceToken: "",
+    // Cloudflare Turnstile on public forms; off while empty (NUXT_TURNSTILE_SECRET_KEY).
+    turnstileSecretKey: "",
     tenantServiceUrl: "http://localhost:3002",
     identityServiceUrl: "http://localhost:3003",
     academicServiceUrl: "http://localhost:3008",
@@ -105,6 +107,8 @@ export default defineNuxtConfig({
     },
     public: {
       appName: "Athena",
+      // NUXT_PUBLIC_TURNSTILE_SITE_KEY
+      turnstileSiteKey: "",
       i18n: {
         // Fallback only. Canonical and hreflang links dynamically use the request-aware tenant host.
         baseUrl: "https://portal.athena.edu",
@@ -132,14 +136,31 @@ export default defineNuxtConfig({
     },
   },
 
-  nitro: {
-    // Drafts while developing; deployed code keeps them in Cloudflare KV (server/utils/drafts.ts).
-    devStorage: {
-      drafts: {
-        driver: "fs",
-        base: fileURLToPath(new URL("./.data/drafts", import.meta.url)),
+  // Browsers remember for a year that this address is HTTPS only. Without `includeSubDomains`: the
+  // temporary domain has other sites on it.
+  $production: {
+    routeRules: {
+      "/**": {
+        headers: {
+          "strict-transport-security": "max-age=31536000",
+        },
       },
     },
+  },
+
+  // Drafts while developing; deployed code keeps them in Cloudflare KV (server/utils/drafts.ts).
+  $development: {
+    nitro: {
+      kv: {
+        drafts: {
+          driver: "fs",
+          base: fileURLToPath(new URL("./.data/drafts", import.meta.url)),
+        },
+      },
+    },
+  },
+
+  nitro: {
     preset: "cloudflare_module",
     // Deploy with wrangler.jsonc and --env. The config Nitro would generate cannot hold environments.
     cloudflare: { deployConfig: false },

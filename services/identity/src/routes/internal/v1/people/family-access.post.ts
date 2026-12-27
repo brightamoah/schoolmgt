@@ -113,7 +113,7 @@ export default defineHandler(async (event) => {
   });
 
   if (result.userId === null) {
-    await sendAuthMail(event, {
+    sendAuthMail(event, {
       tenantId: tenant.id,
       to: input.email,
       template: "invitation",

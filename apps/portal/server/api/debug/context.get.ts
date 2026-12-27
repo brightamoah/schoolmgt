@@ -2,7 +2,7 @@ import { createError, defineHandler, getRequestHeader } from "nuxt/server";
 
 export default defineHandler(async (event) => {
   if (!import.meta.dev) {
-    throw createError({ status: 404, statusText: "Not Found" });
+    throw createError({ status: 404, statusText: "NOT_FOUND" });
   }
 
   const host = getRequestHeader(event, "host") ?? "";

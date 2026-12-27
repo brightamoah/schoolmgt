@@ -9,6 +9,13 @@ const sidebarOpen = ref<boolean>(false);
 const sidebarCollapsed = ref<boolean>(false);
 const sidebarScrolled = ref<boolean>(false);
 
+/** The panel scrolls, not the window, so the router cannot put a new page at its top. */
+const content = useTemplateRef<HTMLElement>("content");
+const route = useRoute();
+watch(() => route.path, () => {
+  content.value?.closest("[data-slot=body]")?.scrollTo({ top: 0 });
+}, { flush: "post" });
+
 const openGroups = ref<string[][]>(
   sidebarGroupOpenValues.value.map(values => [...values]),
 );
@@ -44,7 +51,6 @@ watch(sidebarGroupOpenValues, (next, prev) => {
       v-model:open="sidebarOpen"
       v-model:collapsed="sidebarCollapsed"
       collapsible
-      resizable
       :default-size="15"
       :min-size="15"
       :max-size="15"
@@ -52,6 +58,8 @@ watch(sidebarGroupOpenValues, (next, prev) => {
       class="bg-transparent border-none"
       :ui="{
         root: 'transition-[width] duration-300 ease-out-expo will-change-[width] data-[dragging=true]:transition-none overflow-hidden',
+        content: 'w-[74vw] max-w-80 sm:max-w-80',
+        overlay: 'bg-inverted/35 backdrop-blur-[1px]',
         header: sidebarCollapsed
           ? 'overflow-hidden p-1.5 h-(--ui-header-height) transition-[padding] duration-300 ease-out-expo'
           : 'overflow-hidden px-3 pt-3 pb-1 h-auto transition-[padding] duration-300 ease-out-expo',
@@ -67,7 +75,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
         <ULink
           :to="localePath('/dashboard')"
           :aria-label="tenantName || t('app.name')"
-          class="block rounded-lg w-full overflow-hidden"
+          class="block min-w-0 flex-1 rounded-lg w-full overflow-hidden"
         >
           <AppLogo
             :fit="collapsed ? 'contain' : 'cover'"
@@ -156,7 +164,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
         <UDashboardNavbar
           :as="{ title: showHeading ? 'h1' : 'span' }"
           :title="title"
-          :ui="{ root: 'lg:rounded-t-xl', title: 'text-lg font-semibold tracking-tight text-highlighted', right: 'gap-1' }"
+          :ui="{ root: 'lg:rounded-t-xl', title: 'truncate text-base sm:text-lg font-semibold tracking-tight text-highlighted', right: 'gap-0.5 sm:gap-1' }"
         >
           <template #leading>
             <UDashboardSidebarCollapse />
@@ -174,7 +182,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
               collapsed
               :aria-label="t('nav.searchPages')"
               size="sm"
-              class="md:hidden"
+              class="max-md:size-9 justify-center md:hidden"
             />
 
             <AppRefreshButton />
@@ -185,6 +193,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
               color="neutral"
               variant="ghost"
               size="sm"
+              class="max-md:size-9 justify-center"
             />
           </template>
         </UDashboardNavbar>
@@ -192,7 +201,8 @@ watch(sidebarGroupOpenValues, (next, prev) => {
 
       <template #body>
         <div
-          class="space-y-6 pb-4 sm:pb-6 w-full"
+          ref="content"
+          class="min-w-0 space-y-6 pb-4 sm:pb-6 w-full"
           :class="widthClass"
         >
           <!-- Filled by the page, such as a form that was left half done. -->

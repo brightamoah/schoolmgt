@@ -50,6 +50,11 @@ function fit() {
   const natural = chart.value.scrollWidth / zoom.value;
   zoom.value = Math.min(1, Math.max(MIN_ZOOM, viewport.value.clientWidth / natural));
 }
+
+const { isMobile } = useScreen();
+onMounted(() => {
+  if (isMobile.value) void nextTick(fit);
+});
 </script>
 
 <template>

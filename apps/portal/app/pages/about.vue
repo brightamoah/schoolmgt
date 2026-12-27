@@ -70,7 +70,7 @@ const principles = computed(() =>
 
         <DoodleEditorialScene
           variant="community"
-          class="mt-4 w-72 text-muted sm:w-80"
+          class="mt-4 w-72 max-w-full text-muted sm:w-80"
         />
       </div>
 

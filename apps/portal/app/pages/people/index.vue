@@ -201,15 +201,16 @@ function actions(member: Member): DropdownMenuItem[][] {
         :content="false"
         size="sm"
         class="w-full sm:w-auto"
+        :ui="{ list: 'overflow-x-auto', trigger: 'shrink-0' }"
       />
 
-      <div class="flex gap-2 w-full sm:w-auto">
+      <div class="flex flex-wrap gap-2 w-full sm:w-auto">
         <UInput
           v-model="search"
           icon="i-lucide-search"
           :placeholder="t('people.members.search')"
           :aria-label="t('people.members.search')"
-          class="flex-1 sm:w-64"
+          class="min-w-44 flex-1 sm:w-64"
         />
 
         <UButton
@@ -263,7 +264,7 @@ function actions(member: Member): DropdownMenuItem[][] {
               :alt="row.original.name"
               :style="{ backgroundColor: generateColor(row.original.user_id) }"
               :ui="{
-                fallback: 'text-white',
+                fallback: 'text-ink-highlighted',
               }"
             />
 

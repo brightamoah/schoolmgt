@@ -84,7 +84,6 @@ async function submit() {
           <USwitch
             v-model="state.override"
             :label="t('applications.decision.override')"
-            :description="t('applications.decision.overrideHint')"
           />
         </template>
 
@@ -104,7 +103,6 @@ async function submit() {
 
         <UFormField
           :label="t('applications.decision.note')"
-          :description="t('applications.decision.noteHint')"
           name="note"
         >
           <UTextarea

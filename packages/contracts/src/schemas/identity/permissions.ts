@@ -47,6 +47,8 @@ export const permissionSchema = z.enum([
   "admissions.view",
   /** Open intakes, review and decide applications, and admit applicants as learners. */
   "admissions.manage",
+  /** Write announcements to staff and families. */
+  "announcements.manage",
   /** See fees, invoices, payments and balances. */
   "finance.view",
   /** Record payments against invoices. */
@@ -76,6 +78,7 @@ const ACADEMIC_LEADS: readonly Permission[] = [
   "assessment.manage",
   "admissions.view",
   "admissions.manage",
+  "announcements.manage",
   "finance.view",
 ];
 const STAFF: readonly Permission[] = ["organisation.view", "academics.view"];
@@ -254,4 +257,21 @@ export function canAssignRole(
   if (to.role === "tenant_admin" || from?.role === "tenant_admin") return actor.role === "tenant_admin";
   return coversPermissions(actor.permissions, to.permissions)
     && coversPermissions(actor.permissions, from?.permissions ?? []);
+}
+
+/** Permissions that can change other people's access, the school itself or its money. */
+const MANAGER_PERMISSIONS: readonly Permission[] = [
+  "settings.manage",
+  "people.manage",
+  "roles.manage",
+  "finance.manage",
+];
+
+/** Whether a school's rule asks this person to use two-step sign-in. Families are never asked. */
+export function twoFactorRequired(
+  policy: "optional" | "managers" | "staff",
+  person: RoleActor,
+): boolean {
+  if (policy === "optional" || !isStaffRole(person.role)) return false;
+  return policy === "staff" || MANAGER_PERMISSIONS.some(permission => person.permissions.includes(permission));
 }

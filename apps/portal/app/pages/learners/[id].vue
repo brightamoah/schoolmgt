@@ -110,6 +110,7 @@ const houseName = computed<string | null>(() =>
 const externalExam = computed<string | null>(() =>
   levels.value.find(level => level.id === learner.value?.current_enrolment?.education_level_id)?.external_exam ?? null);
 
+const { isMobile } = useScreen();
 const tabs = computed<TabsItem[]>(() => [
   {
     label: t("learners.profile.tabs.overview"),
@@ -163,6 +164,13 @@ const tabs = computed<TabsItem[]>(() => [
       ]
     : []),
 ]);
+const sections = computed(() => tabs.value.map(item => ({
+  label: item.label ?? "",
+  value: String(item.value ?? ""),
+  ...(item.icon
+    ? { icon: item.icon }
+    : {}),
+})));
 
 const cardOptions = useIdCardOptions();
 const { data: cardData, status: cardStatus, error: cardError, execute: loadCard } = useFetch<{ data: IdCardPage }>("/api/learners/cards", {
@@ -684,7 +692,7 @@ function flags(link: LearnerGuardian) {
               <span class="truncate">{{ item.label }}</span>
             </dt>
 
-            <dd class="truncate text-base font-semibold tabular-nums text-highlighted">
+            <dd class="break-words text-sm font-semibold tabular-nums text-highlighted sm:truncate sm:text-base">
               <ULink
                 v-if="item.href"
                 :href="item.href"
@@ -699,12 +707,19 @@ function flags(link: LearnerGuardian) {
           </div>
         </dl>
 
+        <AppSectionSelect
+          v-if="isMobile"
+          v-model="tab"
+          :items="sections"
+          :label="t('learners.profile.sections')"
+        />
+
         <UTabs
           v-model="tab"
           :items="tabs"
           variant="link"
           class="w-full"
-          :ui="{ list: 'overflow-x-auto overflow-y-hidden [scrollbar-width:none] border-b border-default', trigger: 'shrink-0', content: 'pt-6' }"
+          :ui="{ list: ['overflow-x-auto overflow-y-hidden [scrollbar-width:none] border-b border-default', isMobile ? 'hidden' : ''], trigger: 'shrink-0', content: 'md:pt-6' }"
         >
           <template #overview>
             <div class="grid gap-6 lg:grid-cols-2">
@@ -728,7 +743,7 @@ function flags(link: LearnerGuardian) {
                   <div
                     v-for="row in section.rows"
                     :key="row.label"
-                    class="grid grid-cols-[minmax(0,12rem)_1fr] gap-4 px-5 py-2.5 text-sm"
+                    class="grid gap-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,12rem)_1fr] sm:gap-4 sm:px-5"
                   >
                     <dt class="flex items-center gap-2 text-muted">
                       <UIcon
@@ -777,7 +792,7 @@ function flags(link: LearnerGuardian) {
                       { icon: 'i-lucide-accessibility', label: t('learners.form.specialNeeds'), value: learner.health.special_needs },
                     ]"
                     :key="row.label"
-                    class="grid grid-cols-[minmax(0,12rem)_1fr] gap-4 px-5 py-2.5 text-sm"
+                    class="grid gap-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,12rem)_1fr] sm:gap-4 sm:px-5"
                   >
                     <dt class="flex items-center gap-2 text-muted">
                       <UIcon

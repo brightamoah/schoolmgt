@@ -204,10 +204,6 @@ async function addAll(rows: Record<string, BatchValue>[]) {
           </UFormField>
         </div>
 
-        <p class="-mt-3 text-xs text-muted">
-          {{ t("academics.levels.form.codeHint") }}
-        </p>
-
         <div class="grid grid-cols-2 gap-4">
           <UFormField
             :label="t('academics.levels.form.ageFrom')"
@@ -251,7 +247,6 @@ async function addAll(rows: Record<string, BatchValue>[]) {
 
           <UFormField
             :label="t('academics.levels.form.exam')"
-            :description="t('academics.levels.form.examHint')"
             name="externalExam"
           >
             <FormSuggestInput

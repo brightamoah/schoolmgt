@@ -6,6 +6,7 @@ const state = reactive<{ email: string }>({
   email: "",
 });
 
+const humanCheck = useTemplateRef<{ headers: () => Promise<Record<string, string>> }>("humanCheck");
 const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
 const submitted = ref<boolean>(false);
@@ -17,6 +18,7 @@ async function submit() {
   try {
     await $fetch("/api/auth/forgot-password", {
       method: "POST",
+      headers: await humanCheck.value?.headers() ?? {},
       body: { email: state.email },
     });
 
@@ -88,6 +90,8 @@ async function submit() {
             required
           />
         </UFormField>
+
+        <FormHumanCheck ref="humanCheck" />
 
         <UButton
           type="submit"

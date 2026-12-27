@@ -64,6 +64,10 @@ export const attendanceActorSchema = z.object({
 });
 export type AttendanceActor = z.infer<typeof attendanceActorSchema>;
 
+/** Why there are no lessons on a day. */
+export const schoolClosureSchema = z.enum(["weekend", "holiday", "between_terms"]);
+export type SchoolClosure = z.infer<typeof schoolClosureSchema>;
+
 /** Today in the school's time zone, computed by the portal from the institution's settings. */
 const todayField = { today: isoDateSchema };
 
@@ -125,8 +129,9 @@ export const attendanceDaySchema = z.object({
   date: isoDateSchema,
   today: isoDateSchema,
   sessions: z.array(registerSessionSchema),
-  /** False on weekends unless the school takes weekend registers. */
   school_day: z.boolean(),
+  /** Why it is not a school day. */
+  closure: schoolClosureSchema.nullable(),
   /** Whether the actor may take registers on this date (future dates and old dates for teachers are read-only). */
   editable: z.boolean(),
   year: yearRefSchema.nullable(),
@@ -181,6 +186,8 @@ export const registerLearnerSchema = z.object({
   sex: learnerSexSchema.nullable(),
   learner_status: learnerStatusSchema,
   mark: markSchema.nullable(),
+  /** The reason of an approved absence that covers this day. */
+  approved_absence: absenceReasonSchema.nullable(),
 });
 export type RegisterLearner = z.infer<typeof registerLearnerSchema>;
 
@@ -220,7 +227,9 @@ export const classRegisterSchema = z.object({
     "outside_window",
     "year_closed",
     "class_archived",
-    "not_school_day",
+    "weekend",
+    "holiday",
+    "between_terms",
   ]).nullable(),
   learners: z.array(registerLearnerSchema),
   corrections: z.array(correctionSchema),

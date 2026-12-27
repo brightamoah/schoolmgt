@@ -1,4 +1,4 @@
-import { audienceWithTenantQuerySchema, ID_CARD_PAGE_SIZE, idCardResponseSchema } from "@athena/contracts";
+import { ID_CARD_PAGE_SIZE, idCardResponseSchema, idCardWithTenantQuerySchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { getValidatedQuery } from "nitro/h3";
@@ -20,14 +20,19 @@ defineRouteMeta({
 });
 
 export default defineHandler(async (event) => {
-  const query = await getValidatedQuery(event, audienceWithTenantQuerySchema.parse);
+  const query = await getValidatedQuery(event, idCardWithTenantQuerySchema.parse);
   const { tenant_id: tenantId, institution_id: institutionId } = query;
 
   const { rows, counts, year } = await withTenant(getDatabase(event), tenantId, async tx => ({
     counts: await countIdCards(tx, query),
     rows: await listIdCards(tx, query, {
-      limit: ID_CARD_PAGE_SIZE,
-      offset: (query.page - 1) * ID_CARD_PAGE_SIZE,
+      limit: query.preview
+        ? 1
+        : ID_CARD_PAGE_SIZE,
+      offset: query.preview
+        ? 0
+        : (query.page - 1) * ID_CARD_PAGE_SIZE,
+      photosFirst: query.preview,
     }),
     year: await findActiveYear(tx, tenantId, institutionId),
   }));

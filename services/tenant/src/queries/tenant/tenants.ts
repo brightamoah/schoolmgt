@@ -1,4 +1,4 @@
-import type { SchoolAddress, SchoolLookup, TenantSummary, ThemeNeutralColor, ThemePrimaryColor } from "@athena/contracts";
+import type { SchoolAddress, SchoolLookup, TenantSummary, ThemeNeutralColor, ThemePrimaryColor, TwoFactorPolicy } from "@athena/contracts";
 import type { Database, DbClient } from "@athena/database";
 import { isTenantOpen } from "@athena/contracts";
 import { tenants } from "@athena/database";
@@ -102,6 +102,7 @@ type TenantSettingsUpdate = {
   defaultLocale: "en" | "fr" | "es";
   timezone: string;
   selfSignupEnabled: boolean;
+  twoFactorPolicy: TwoFactorPolicy;
   primaryColor: ThemePrimaryColor;
   neutralColor: ThemeNeutralColor;
 };

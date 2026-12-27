@@ -38,24 +38,23 @@
 | Shared packages                 | ✅     | `contracts`, `platform`, `domain-kit`, `database`; tests under `test/`                         |
 | Generated OpenAPI + Swagger UI  | ✅     | `nitro dev` only; never served in production (`openAPI.production: false`)                     |
 | Drizzle v1 RC + migration + MCP | ✅     | Schema by entity, migrations, `db:doctor`, `withTenant`, guarded seed                          |
-| Self-hosted auth flows          | 🟡     | Signup/verify/resend/login/logout/forgot/reset/change, optional two-step sign-in, audited; no account lockout |
+| Self-hosted auth flows          | 🟡     | Signup/verify/resend/login/logout/forgot/reset/change, two-step sign-in, audited; sign-in pauses after 5 wrong passwords (1 to 60 minutes) |
 | Tenant resolution by host       | 🟡     | Verified domains of open tenants; 60 s cache; not yet on Hyperdrive                            |
 | Domain-scoped sessions          | 🟡     | Host-only cookie, 8 h, re-validated every request (30 s cache), live role                      |
 | Internal service auth           | 🟡     | Phase 1 shared token + binding-only reachability; phase 2 signed tokens pending (ADR-0013)    |
-| Auth rate limiting              | 🟡     | `AUTH_RATE_LIMITER` per IP + subject; no Turnstile/lockout                                     |
+| Auth rate limiting              | 🟡     | `AUTH_RATE_LIMITER` per IP + subject; optional Turnstile on sign-up, forgot password and applications (needs the two keys) |
 | UUIDv7                          | ✅     | DB default `uuidv7()`; Zod `uuidV7Schema`                                                       |
 | Nuxt auto-imports               | ✅     | `imports.autoImport = true`                                                                     |
 | CI                              | ✅     | i18n check, lint, typecheck, test, build, Wrangler dry-run, Postgres 18 RLS job                |
 | PostgreSQL / Hyperdrive / RLS   | 🟡     | RLS migration + doctor + CI; Hyperdrive not configured; dev DB migration pending              |
 | Authorization PDP / Cedar       | ⬜     | Roles and permissions are tenant data; no policy engine                                                    |
-| Tenant provisioning             | 🟡     | System owners create schools on a screen; no suspension or removal screen yet |
+| Tenant provisioning             | 🟡     | System owners create, suspend and reopen schools on a screen; no removal yet |
 | Audit outbox / Queue            | 🟡     | Append-only `audit.events`, written after each change (best effort); no outbox, queue or hash chain |
 | Terraform / preview envs        | ⬜     | Not created                                                                                     |
 | Observability / SLOs / DR       | ⬜     | Not created                                                                                     |
 | E2E / load / security tests     | ⬜     | Not created                                                                                     |
 
-**Not yet implemented (security-relevant):** compulsory two-step sign-in per role, Turnstile/CAPTCHA,
-account lockout/backoff beyond rate limits, Hyperdrive binding config, SPF/DKIM checks for tenant
+**Not yet implemented (security-relevant):** Hyperdrive binding config, SPF/DKIM checks for tenant
 From domains, DNS-rebinding/private-IP checks for SMTP hosts, Argon2id, internal token rotation
 tooling, automated session/token invalidation after a PITR restore.
 
@@ -116,7 +115,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Assign teachers to sections                      | Registrar         | 🟡     | Class teachers and subject teachers |
 | Create rooms and resources                       | Operations        | ⬜     | No academic API              |
 | Configure grading schemes                        | Academic lead     | 🟡     | Settings › Assessment |
-| Configure calendar/holidays                      | Registrar         | ⬜     | No calendar API              |
+| Configure calendar/holidays                      | Registrar         | ✅     | Schedule: holidays and vacations; registers close on them and between terms |
 | Bulk import institution setup                    | Tenant admin      | ✅     | Set up from Excel (`/setup`) |
 | Roll over to a new academic year                 | Registrar         | ⬜     | No rollover workflow         |
 
@@ -188,10 +187,10 @@ tooling, automated session/token invalidation after a PITR restore.
 | Mark attendance offline           | Teacher           | ⬜     | No PWA/offline queue     |
 | Sync offline records exactly once | Teacher           | ⬜     | No idempotent sync       |
 | Correct an attendance record      | Teacher/registrar | 🟡     | Teachers within the edit window, managers any day; reason required; additive `attendance.corrections` |
-| Submit an absence request         | Guardian          | ⬜     | No portal/API            |
-| Approve/reject an absence         | Registrar         | ⬜     | No workflow              |
+| Submit an absence request         | Guardian          | ✅     | Family page › Attendance › Report an absence |
+| Approve/reject an absence         | Registrar         | ✅     | Attendance › Absence requests; approved days are filled in on the register |
 | Configure absence thresholds      | Admin             | 🟡     | Settings › Attendance: registers per day, edit window, weekends, low-attendance %; no escalation yet |
-| Send absence alerts to guardians  | System            | ⬜     | No notification pipeline |
+| Send absence alerts to guardians  | System            | 🟡     | Email to the main contact when today's register is submitted; off by default; no SMS |
 | Record staff clock-in/out         | Staff             | ⬜     | No staff attendance      |
 | View attendance summaries         | Staff/guardian    | 🟡     | Staff reports and the family page |
 | Export attendance reports         | Admin             | 🟡     | Class report CSV (client-side); export not audited yet |
@@ -204,7 +203,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Configure GPA/competency rules    | Academic lead | 🟡     | GPA preset with grade points; no competency model |
 | Create an assessment              | Teacher       | 🟡     | Per class, subject and term; class teachers, subject teachers and managers |
 | Enter marks individually          | Teacher       | 🟡     | Mark sheet with flags, drafts, version check, reasoned corrections |
-| Bulk import marks                 | Teacher       | ⬜     | No import tooling           |
+| Bulk import marks                 | Teacher       | ✅     | Mark sheet › Import marks: Excel, CSV or pasted cells |
 | Score with a rubric               | Teacher       | ⬜     | No rubric support           |
 | Submit marks for moderation       | Teacher       | ⬜     | No moderation workflow      |
 | Moderate marks                    | Moderator     | ⬜     | No moderation workflow      |
@@ -230,7 +229,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Issue an invoice                  | Billing officer  | 🟡     | Numbered per school; never issued twice for the same fees |
 | View/print an invoice             | Guardian/learner | ✅     | Exports in the school's own design, for staff and families; PDF through the browser |
 | Issue a credit note               | Finance manager  | ⬜     | No billing API          |
-| Send a statement/dunning reminder | Finance          | ⬜     | No billing/notification |
+| Send a statement/dunning reminder | Finance          | 🟡     | Fees › Invoices: email reminders for chosen invoices; not automatic, no statements |
 | Pay by card                       | Guardian         | ⬜     | No PSP integration      |
 | Pay by bank transfer              | Guardian         | ⬜     | No reconciliation       |
 | Pay by mobile money               | Guardian         | ⬜     | No PSP integration      |
@@ -302,7 +301,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Grade with a rubric               | Teacher          | ⬜     | No LMS API           |
 | Take a quiz                       | Learner          | ⬜     | No LMS API           |
 | Post in a moderated discussion    | Learner/teacher  | ⬜     | No LMS API           |
-| Send an announcement              | Admin/teacher    | ⬜     | No communication API |
+| Send an announcement              | Admin/teacher    | ✅     | Announcements: school, level or class; in the app and by email |
 | Message a teacher/guardian        | Guardian/teacher | ⬜     | No messaging         |
 | Set notification preferences      | All              | ⬜     | No notification API  |
 | Send an emergency broadcast       | Authorised staff | ⬜     | No notification API  |
@@ -325,7 +324,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | View cross-institution analytics     | Group admin      | ⬜     | No reporting service                  |
 | Use the public REST API              | Integrator       | 🟡     | Gateway skeleton; no domain endpoints |
 | Subscribe to webhooks                | Integrator       | ⬜     | No integration service                |
-| Import/export CSV                    | Admin            | 🟡     | School setup, staff invitations, learners and guardians: import `.xlsx`/CSV, learners export `.xlsx`. Not yet: marks, applications |
+| Import/export CSV                    | Admin            | 🟡     | School setup, staff invitations, learners, guardians and marks: import `.xlsx`/CSV, learners export `.xlsx`. Not yet: applications |
 | OneRoster/Ed-Fi import               | Integrator       | ⬜     | No adapter                            |
 | Google Workspace / Microsoft 365 SSO | IT admin         | ⬜     | No integration                        |
 | Moodle/LTI integration               | Teacher          | ⬜     | No integration                        |
@@ -339,7 +338,7 @@ tooling, automated session/token invalidation after a PITR restore.
 
 | Action                             | Persona    | Status | Notes                                       |
 | ---------------------------------- | ---------- | ------ | ------------------------------------------- |
-| Enforce MFA for privileged roles   | Security   | 🟡     | Anyone can turn it on; a role cannot require it yet |
+| Enforce MFA for privileged roles   | Security   | ✅     | Settings › Institution: optional, managers, or all staff |
 | Full-strength password hashing     | Security   | 🟡     | **Before production:** Workers Paid plan, then switch 10,000 rounds to 100,000 in `password.ts` |
 | Enforce tenant isolation in depth  | Security   | 🟡     | RLS on identity/notification tables; doctor + CI check; dev DB bypasses (owner role) |
 | Pass cross-tenant test suite       | Security   | 🟡     | CI RLS smoke test only; no two-tenant suite |
@@ -414,7 +413,7 @@ An action may be marked ✅ only when all of the following exist:
 ## 17. Next items to tick
 
 1. Host a staging environment: Hyperdrive, `athena_app` as runtime role, real email.
-2. Let a school require two-step sign-in per role, and lockout after repeated password failures.
-3. Online payments (mobile money and card), then fee reminders and absence alerts.
+2. Own domain for a school, and removing a closed school.
+3. Online payments (mobile money and card); needs a payment provider account. Then automatic fee reminders and SMS.
 4. Timetable generator and substitutions.
 5. Automated browser tests for the journeys in the end-to-end testing guide.

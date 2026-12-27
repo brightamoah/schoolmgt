@@ -29,6 +29,7 @@ const options = computed(() => intakes.value.map(item => ({
   levelTerm: item.level_term,
   levels: item.levels,
 })));
+const humanCheck = useTemplateRef<{ headers: () => Promise<Record<string, string>> }>("humanCheck");
 const trackLink = computed(() => receipt.value
   ? `${localePath("/admissions/track")}#${receipt.value.token}`
   : "");
@@ -39,6 +40,7 @@ async function submit(input: SubmitApplicationInput) {
   try {
     const result = await $fetch<ApplicationReceiptResponse>("/api/admissions/applications", {
       method: "POST",
+      headers: await humanCheck.value?.headers() ?? {},
       body: input,
     });
     receipt.value = result.data;
@@ -150,6 +152,8 @@ async function submit(input: SubmitApplicationInput) {
           :pending="sending"
           @submit="submit"
         />
+
+        <FormHumanCheck ref="humanCheck" />
 
         <UAlert
           v-if="failure"

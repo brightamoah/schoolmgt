@@ -8,18 +8,22 @@ import type {
   LearnerAttendance,
   RegisterSession,
   RegisterSummary,
+  SchoolClosure,
 } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import type { AttendanceSettingsValues } from "../queries/attendance/settings";
 import {
+  activityOccurrences,
   addDays,
   DEFAULT_ATTENDANCE_SETTINGS,
+  isSchoolHoliday,
   isWeekend,
   registerDateProblem,
   sessionsFor,
   summariseMarks,
 } from "@athena/contracts";
-import { findYearForDate, findYearWithPeriodOn } from "../queries/attendance/calendar";
+import { approvedAbsencesOn } from "../queries/attendance/absences";
+import { findYearForDate, findYearWithPeriodOn, yearHasPeriods } from "../queries/attendance/calendar";
 import {
   advanceRegister,
   countClassMarks,
@@ -37,11 +41,13 @@ import {
   upsertMarks,
 } from "../queries/attendance/registers";
 import { findAttendanceSettings } from "../queries/attendance/settings";
+import { listActivities } from "../queries/scheduling/activities";
 import { findLearner } from "../queries/student/learners";
 import { normaliseMark, statusChanges, unmarkedLearners } from "./attendanceRules";
 import { academicErrors, attendanceErrors, studentErrors } from "./errors";
+import { toActivity } from "./schedule";
 
-type Actor = {
+export type Actor = {
   userId: string;
   scope: AttendanceActor["actor_scope"];
   canManage: boolean;
@@ -64,6 +70,7 @@ export async function loadAttendanceSettings(
     edit_window_days: row.editWindowDays,
     weekend_registers: row.weekendRegisters,
     low_attendance_percent: row.lowAttendancePercent,
+    notify_absences: row.notifyAbsences,
   };
 }
 
@@ -73,17 +80,36 @@ export function settingsValues(input: Omit<AttendanceSettings, "institution_id">
     editWindowDays: input.edit_window_days,
     weekendRegisters: input.weekend_registers,
     lowAttendancePercent: input.low_attendance_percent,
+    notifyAbsences: input.notify_absences,
   };
 }
 
-function isSchoolDay(date: string, settings: AttendanceSettings): boolean {
-  return settings.weekend_registers || !isWeekend(date);
+type YearOnDate = { id: string; periods: unknown[] };
+
+/** Why there are no lessons on `date`: a weekend, a holiday of the whole school, or a break between terms. */
+async function findClosure(
+  db: DbClient,
+  tenantId: string,
+  key: { institutionId: string; date: string },
+  year: YearOnDate,
+  settings: AttendanceSettings,
+): Promise<SchoolClosure | null> {
+  const { institutionId, date } = key;
+  if (!settings.weekend_registers && isWeekend(date)) return "weekend";
+  const holidays = (await listActivities(db, tenantId, institutionId, { from: date, to: date }))
+    .map(toActivity)
+    .filter(isSchoolHoliday);
+  if (activityOccurrences(holidays, date, date).length > 0) return "holiday";
+  return year.periods.length === 0 && await yearHasPeriods(db, tenantId, year.id)
+    ? "between_terms"
+    : null;
 }
 
 type ClassContext = {
   classGroup: NonNullable<Awaited<ReturnType<typeof findRegisterClass>>>;
   settings: AttendanceSettings;
   year: NonNullable<Awaited<ReturnType<typeof findYearWithPeriodOn>>>;
+  closure: SchoolClosure | null;
 };
 
 /** Loads a class for attendance work and checks the actor may use it. */
@@ -105,22 +131,32 @@ async function loadClassContext(
   if (date < year.startsOn || date > year.endsOn) throw attendanceErrors.dateOutsideYear();
 
   const settings = await loadAttendanceSettings(db, tenantId, classGroup.institutionId);
-  return { classGroup, settings, year };
+  const closure = await findClosure(db, tenantId, key, year, settings);
+  return { classGroup, settings, year, closure };
 }
 
 type LockedReason = NonNullable<ClassRegister["locked_reason"]>;
 
-function lockedReason(context: ClassContext, date: string, today: string, actor: Actor): LockedReason | null {
+function lockedReason(
+  context: ClassContext,
+  date: string,
+  today: string,
+  actor: Actor,
+  exists: boolean,
+): LockedReason | null {
   if (context.year.status === "closed") return "year_closed";
   if (context.classGroup.status === "archived") return "class_archived";
-  if (!isSchoolDay(date, context.settings)) return "not_school_day";
+  // A register taken before the day became a holiday can still be corrected.
+  if (context.closure && !exists) return context.closure;
   return registerDateProblem(date, today, context.settings.edit_window_days, actor.canManage);
 }
 
 const lockedErrors: Record<LockedReason, () => Error> = {
   year_closed: academicErrors.yearClosed,
   class_archived: attendanceErrors.classArchived,
-  not_school_day: attendanceErrors.notSchoolDay,
+  weekend: attendanceErrors.notSchoolDay,
+  holiday: attendanceErrors.onHoliday,
+  between_terms: attendanceErrors.betweenTerms,
   future: attendanceErrors.futureDate,
   outside_window: attendanceErrors.windowPassed,
 };
@@ -156,7 +192,8 @@ async function buildRegister(
 
   const marks = new Map((register?.records ?? []).map(record => [record.learnerId, record]));
   const period = context.year.periods[0] ?? null;
-  const locked = lockedReason(context, key.date, today, actor);
+  const locked = lockedReason(context, key.date, today, actor, register !== null);
+  const absences = await approvedAbsencesOn(db, tenantId, roster.map(row => row.learnerId), key.date);
 
   return {
     class_group_id: context.classGroup.id,
@@ -198,6 +235,7 @@ async function buildRegister(
               note: mark.note,
             }
           : null,
+        approved_absence: absences.get(learner.id) ?? null,
       };
     }),
     corrections: (register?.records ?? [])
@@ -223,7 +261,8 @@ export type SaveRegisterCommand = RegisterKey & {
 /**
  * Saves marks for one register in the caller's transaction. Refuses stale versions, learners who
  * are not in the class that day, incomplete submissions and unexplained changes to submitted
- * registers; every change to a submitted mark is kept as a correction.
+ * registers; every change to a submitted mark is kept as a correction. `absentIds` are the learners to
+ * tell guardians about: marked absent when today's register was submitted, and not already this morning.
  */
 export async function saveClassRegister(
   db: DbClient,
@@ -231,13 +270,12 @@ export async function saveClassRegister(
   command: SaveRegisterCommand,
   actor: Actor,
   today: string,
-): Promise<ClassRegister> {
+): Promise<{ register: ClassRegister; absentIds: string[] }> {
   const context = await loadClassContext(db, tenantId, command, actor);
-  const locked = lockedReason(context, command.date, today, actor);
-  if (locked) throw lockedErrors[locked]();
-
   const sessions = sessionsFor(context.settings.registers_per_day);
   const existing = await findRegister(db, tenantId, command.classGroupId, command.date, command.session);
+  const locked = lockedReason(context, command.date, today, actor, existing !== null);
+  if (locked) throw lockedErrors[locked]();
   if (!existing && !sessions.includes(command.session)) throw attendanceErrors.invalidSession();
 
   const roster = await listRosterOn(db, tenantId, [command.classGroupId], command.date);
@@ -305,7 +343,25 @@ export async function saveClassRegister(
     })),
   );
 
-  return buildRegister(db, tenantId, context, command, actor, today);
+  const register = await buildRegister(db, tenantId, context, command, actor, today);
+  return {
+    register,
+    absentIds: submitting && command.date === today && context.settings.notify_absences
+      ? await newlyAbsent(db, tenantId, register)
+      : [],
+  };
+}
+
+async function newlyAbsent(db: DbClient, tenantId: string, register: ClassRegister): Promise<string[]> {
+  const absent = register.learners
+    .filter(learner => learner.mark?.status === "absent")
+    .map(learner => learner.learner_id);
+  if (register.session !== "afternoon") return absent;
+  const morning = await findRegister(db, tenantId, register.class_group_id, register.date, "morning");
+  const told = new Set((morning?.status === "submitted"
+    ? morning.records
+    : []).filter(record => record.status === "absent").map(record => record.learnerId));
+  return absent.filter(id => !told.has(id));
 }
 
 /** Every class's registers for one day, for the attendance home page. */
@@ -319,7 +375,6 @@ export async function loadAttendanceDay(
 ): Promise<AttendanceDay> {
   const settings = await loadAttendanceSettings(db, tenantId, institutionId);
   const sessions = sessionsFor(settings.registers_per_day);
-  const schoolDay = isSchoolDay(date, settings);
   const year = await findYearForDate(db, tenantId, institutionId, date);
 
   if (!year) {
@@ -327,7 +382,10 @@ export async function loadAttendanceDay(
       date,
       today,
       sessions,
-      school_day: schoolDay,
+      school_day: settings.weekend_registers || !isWeekend(date),
+      closure: settings.weekend_registers || !isWeekend(date)
+        ? null
+        : "weekend",
       editable: false,
       year: null,
       period: null,
@@ -335,6 +393,7 @@ export async function loadAttendanceDay(
     };
   }
 
+  const closure = await findClosure(db, tenantId, { institutionId, date }, year, settings);
   const allClasses = await listRegisterClasses(db, tenantId, year.id);
   const classes = allClasses.filter(item =>
     actor.scope === "all" || item.teachers.some(teacher => teacher.userId === actor.userId));
@@ -349,7 +408,7 @@ export async function loadAttendanceDay(
   for (const row of roster) expected.set(row.classGroupId, (expected.get(row.classGroupId) ?? 0) + 1);
 
   const period = year.periods[0] ?? null;
-  const editable = schoolDay
+  const editable = closure === null
     && year.status !== "closed"
     && registerDateProblem(date, today, settings.edit_window_days, actor.canManage) === null;
 
@@ -357,7 +416,8 @@ export async function loadAttendanceDay(
     date,
     today,
     sessions,
-    school_day: schoolDay,
+    school_day: closure === null,
+    closure,
     editable,
     year: { id: year.id, name: year.name, status: year.status },
     period: period

@@ -626,6 +626,31 @@ record) come from the service as `data.params` and are written in the reader's l
   everyone who uses two-step sign-in** until an admin resets them. Without the key, nobody can turn it on
   and enrolled accounts are refused rather than let in with a password alone.
 
+## 6o-2. Protection around signing in
+
+| Part | Where |
+|---|---|
+| Pause after wrong passwords | `services/identity/src/utils/signInPause.ts`; counted per hashed email for all schools |
+| Compulsory two-step sign-in | `tenants.two_factor_policy`; identity answers `two_factor_setup_required`, `server/middleware/01.session.ts` refuses other requests and `app/middleware/twoFactor.global.ts` opens Security |
+| Human check (Turnstile) | `server/utils/humanCheck.ts`, `<FormHumanCheck>`; off without keys |
+| Content security policy | `server/utils/contentSecurity.ts` and `server/plugins/01.contentSecurity.ts`; only reported in development |
+| Mail server addresses | `services/notification/src/utils/smtpHost.ts` |
+
+## 6o-3. Talking to families
+
+| Part | Where |
+|---|---|
+| Announcements | `queries/communication/`, `utils/announcements.ts` (academic-service), `pages/announcements.vue` |
+| Absence requests | `utils/absences.ts`, `components/family/absences.vue`, `pages/attendance/absences.vue` |
+| Absence alerts | `saveClassRegister()` answers `absentIds`; `register.put.ts` in the portal sends the emails and never passes addresses on |
+| Fee reminders | `utils/reminders.ts`, `server/api/fees/reminders.post.ts` |
+| Sending | `sendNotices()` in `server/utils/notices.ts`: 10 messages per connection, 4 connections at once, through `mail/notices` |
+
+One request emails at most 200 guardians; the announcements page repeats it with `next`. An announcement is
+marked as emailed before the first message, so it is never sent twice, even when some messages fail.
+
+Marks are imported in the browser (`app/utils/markSheet.ts`) and saved like typed ones.
+
 ## 6p. Compiled Zod schemas
 
 `packages/contracts/src/index.ts` starts with `import "zod/compile"`, so Zod turns each schema into fast code

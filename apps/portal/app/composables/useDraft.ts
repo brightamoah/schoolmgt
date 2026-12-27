@@ -8,6 +8,10 @@ type LocalDraft = { value: DraftValue | null; saved_at: number };
 
 /** Long enough that typing is one save: Cloudflare's free plan allows 1,000 saves a day. */
 const PAUSE_MS = 2500;
+/** The server counts saves per minute. */
+const BUSY_MS = 60_000;
+/** Comparing a long form with its draft costs time, so it waits for a gap between keystrokes. */
+const COMPARE_MS = 300;
 
 /**
  * Keeps what someone types, so nothing is lost when a page is closed before saving. The draft is
@@ -28,7 +32,11 @@ export function useDraft<T>({ name, read, restore, enabled = () => true }: {
   const loadedName = ref<string | null>(null);
 
   let following = false;
+  /** A form that was saved before its draft had loaded. */
+  let discarded: string | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let comparing: ReturnType<typeof setTimeout> | undefined;
+  let lastText = "";
   let waiting: { name: string; draft: LocalDraft } | null = null;
   let queue: Promise<void> = Promise.resolve();
 
@@ -69,8 +77,15 @@ export function useDraft<T>({ name, read, restore, enabled = () => true }: {
             : "saved";
         }
       }
-      catch {
-        if (!waiting) status.value = "failed";
+      catch (error) {
+        if (waiting) return;
+        // Saving too often: this tab has the draft, and the server gets it a little later.
+        if ((error as { status?: number }).status === 429 && !leaving) {
+          waiting = { name: draftName, draft };
+          timer = setTimeout(flush, BUSY_MS);
+          return;
+        }
+        status.value = "failed";
       }
     };
     // The page may be gone before an earlier save has answered.
@@ -96,9 +111,37 @@ export function useDraft<T>({ name, read, restore, enabled = () => true }: {
 
   /** After saving the form, or when someone starts over. */
   function clear() {
-    if (stored.value === null) return;
-    keep(null);
+    clearTimeout(comparing);
+    comparing = undefined;
+    if (stored.value !== null) {
+      keep(null);
+      flush();
+      return;
+    }
+    // Saved before the draft had loaded: whatever is still on its way is out of date.
+    const draftName = name();
+    if (!draftName || loadedName.value === draftName || !user.value) return;
+    discarded = draftName;
+    const draft: LocalDraft = {
+      value: null,
+      saved_at: Date.now(),
+    };
+    writeLocal(draftName, draft);
+    waiting = { name: draftName, draft };
     flush();
+  }
+
+  /** Keeps the form as it is now, when it differs from what was kept last. */
+  function compare() {
+    clearTimeout(comparing);
+    comparing = undefined;
+    if (!following) return;
+    const value = read();
+    const text = JSON.stringify(value);
+    if (text === lastText) return;
+    lastText = text;
+    // A copy, so later typing does not change what is being saved.
+    keep(JSON.parse(text) as T | null);
   }
 
   async function load(draftName: string) {
@@ -107,6 +150,11 @@ export function useDraft<T>({ name, read, restore, enabled = () => true }: {
       .then(result => result.data)
       .catch(() => null);
     if (name() !== draftName) return;
+    if (discarded === draftName) {
+      discarded = null;
+      loadedName.value = draftName;
+      return;
+    }
     const newest = local && local.saved_at >= (remote?.saved_at ?? 0)
       ? local
       : remote;
@@ -118,7 +166,11 @@ export function useDraft<T>({ name, read, restore, enabled = () => true }: {
   }
 
   onMounted(() => {
-    watch(name, (draftName) => {
+    // Drafts belong to a person, so nothing loads before the session is known.
+    watch(() => (user.value
+      ? name()
+      : null), (draftName) => {
+      compare();
       flush();
       following = false;
       loadedName.value = null;
@@ -133,20 +185,25 @@ export function useDraft<T>({ name, read, restore, enabled = () => true }: {
       await nextTick();
       if (stored.value !== null && read() === null) restore(stored.value);
       await nextTick();
+      lastText = JSON.stringify(read());
       following = enabled() && loadedName.value === draftName;
     }, { immediate: true });
 
-    watch(() => JSON.stringify(read()), (text) => {
-      if (following) keep(JSON.parse(text) as T | null);
-    }, { flush: "post" });
+    watch(read, () => {
+      if (!following) return;
+      clearTimeout(comparing);
+      comparing = setTimeout(compare, COMPARE_MS);
+    }, { flush: "post", deep: true });
 
     window.addEventListener("pagehide", leave);
   });
   function leave() {
+    if (comparing) compare();
     flush(true);
   }
   onBeforeUnmount(() => {
     window.removeEventListener("pagehide", leave);
+    if (comparing) compare();
     flush();
   });
 

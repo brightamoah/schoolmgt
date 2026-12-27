@@ -1,4 +1,4 @@
-import { classRegisterResponseSchema, saveRegisterRequestSchema } from "@athena/contracts";
+import { savedRegisterResponseSchema, saveRegisterRequestSchema } from "@athena/contracts";
 import { defineHandler, readValidatedBody } from "nuxt/server";
 
 export default defineHandler(async (event) => {
@@ -7,7 +7,7 @@ export default defineHandler(async (event) => {
   const institution = await requireInstitution(event, session.tenant.id, input.institution_id);
   if (input.submit) setToast(event, "submitted");
 
-  return attendanceRequest(
+  const { data, notices } = await attendanceRequest(
     event,
     session.tenant.id,
     {
@@ -19,6 +19,16 @@ export default defineHandler(async (event) => {
         today: schoolToday(institution),
       },
     },
-    payload => classRegisterResponseSchema.parse(payload),
+    payload => savedRegisterResponseSchema.parse(payload),
   );
+  sendNoticesLater(event, notices.map(notice => ({
+    to: notice.email,
+    name: notice.name,
+    subject: `${notice.learner_name} is absent today`,
+    heading: `${notice.learner_name} was marked absent`,
+    message: `${notice.learner_name} was marked absent on ${formatDay(data.date, "en")}. If you know why, please tell the school on the family page.`,
+    actionLabel: "Explain the absence",
+    path: "/family?tab=attendance",
+  })));
+  return { data };
 });

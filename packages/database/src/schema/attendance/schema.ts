@@ -47,5 +47,13 @@ export const registerSessionEnum = attendanceSchema.enum("register_session", ["d
 /** `draft` registers are being taken; `submitted` registers count in reports. */
 export const registerStatusEnum = attendanceSchema.enum("register_status", ["draft", "submitted"]);
 
+/** What became of a guardian's request to excuse an absence. */
+export const absenceRequestStatusEnum = attendanceSchema.enum("absence_request_status", [
+  "pending",
+  "approved",
+  "declined",
+  "withdrawn",
+]);
+
 /** How many registers a school takes each day. */
 export const registersPerDayEnum = attendanceSchema.enum("registers_per_day", ["once", "twice"]);

@@ -24,6 +24,7 @@ const state = reactive<SignupState>({
   role: "learner",
 });
 
+const humanCheck = useTemplateRef<{ headers: () => Promise<Record<string, string>> }>("humanCheck");
 const pending = ref<boolean>(false);
 const resending = ref<boolean>(false);
 const errorMessage = ref<string>("");
@@ -52,6 +53,7 @@ async function submit() {
   try {
     await $fetch("/api/auth/signup", {
       method: "POST",
+      headers: await humanCheck.value?.headers() ?? {},
       body: {
         name: state.name,
         email: state.email,
@@ -269,6 +271,8 @@ async function resend() {
             class="mt-2.5"
           />
         </UFormField>
+
+        <FormHumanCheck ref="humanCheck" />
 
         <div class="pt-1">
           <UButton

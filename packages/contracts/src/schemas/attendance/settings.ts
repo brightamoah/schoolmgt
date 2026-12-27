@@ -10,6 +10,8 @@ const settingsFields = {
   weekend_registers: z.boolean(),
   /** Learners at or below this rate (percent) are flagged in reports. */
   low_attendance_percent: z.number().int().min(0).max(100),
+  /** Email guardians when a learner is marked absent today. */
+  notify_absences: z.boolean(),
 };
 
 export const attendanceSettingsSchema = z.object({
@@ -24,6 +26,7 @@ export const DEFAULT_ATTENDANCE_SETTINGS = {
   edit_window_days: 3,
   weekend_registers: false,
   low_attendance_percent: 90,
+  notify_absences: false,
 } as const satisfies Omit<AttendanceSettings, "institution_id">;
 
 export const attendanceSettingsResponseSchema = apiEnvelopeSchema(attendanceSettingsSchema);

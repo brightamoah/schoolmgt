@@ -105,7 +105,7 @@ export default defineHandler(async (event) => {
     return { invitation, inviterName: actor.name, origin };
   });
 
-  await sendAuthMail(event, {
+  sendAuthMail(event, {
     tenantId: tenant.id,
     to: invitation.email,
     template: "invitation",

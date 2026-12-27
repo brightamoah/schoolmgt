@@ -6,6 +6,7 @@ import { findTenantPrimaryColor } from "../../../../../queries/tenant/tenants";
 import { getDatabase } from "../../../../../utils/db";
 import { resolveMailConfig } from "../../../../../utils/mailConfig";
 import { sendSmtpMail } from "../../../../../utils/mailer";
+import { requirePublicSmtpHost } from "../../../../../utils/smtpHost";
 import { renderMail } from "../../../../../utils/templates";
 
 defineRouteMeta({
@@ -27,6 +28,7 @@ export default defineHandler(async (event) => {
     resolved: await resolveMailConfig(tx, input.tenant_id, input.purpose),
     color: await findTenantPrimaryColor(tx, input.tenant_id),
   }));
+  if (resolved.source === "tenant") await requirePublicSmtpHost(resolved.smtp.host);
   const rendered = renderMail("mail_test", {
     tenant_name: resolved.smtp.fromName,
   }, color);

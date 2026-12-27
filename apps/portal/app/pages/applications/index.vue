@@ -177,7 +177,7 @@ async function add(input: SubmitApplicationInput) {
           :items="intakeItems"
           value-key="value"
           :aria-label="t('applications.form.intake')"
-          class="w-48"
+          class="w-full sm:w-48"
         />
 
         <USelectMenu
@@ -185,7 +185,7 @@ async function add(input: SubmitApplicationInput) {
           :items="statusItems"
           value-key="value"
           :aria-label="t('common.status')"
-          class="w-48"
+          class="w-full sm:w-48"
         />
       </div>
 

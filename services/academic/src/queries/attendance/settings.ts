@@ -7,6 +7,7 @@ export type AttendanceSettingsValues = {
   editWindowDays: number;
   weekendRegisters: boolean;
   lowAttendancePercent: number;
+  notifyAbsences: boolean;
 };
 
 export async function findAttendanceSettings(db: DbClient, tenantId: string, institutionId: string) {

@@ -101,7 +101,7 @@ function newDate(): string {
 <template>
   <div class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-1">
+      <div class="flex w-full flex-wrap items-center gap-1 sm:w-auto">
         <UButton
           icon="i-lucide-chevron-left"
           color="neutral"
@@ -110,7 +110,7 @@ function newDate(): string {
           @click="month = monthStart(month, -1)"
         />
 
-        <h2 class="min-w-44 text-center text-lg font-semibold tracking-tight text-highlighted first-letter:uppercase">
+        <h2 class="min-w-0 flex-1 text-center text-base font-semibold tracking-tight text-highlighted first-letter:uppercase sm:min-w-44 sm:flex-none sm:text-lg">
           {{ monthLabel }}
         </h2>
 

@@ -101,6 +101,8 @@ export const peopleSnapshotSchema = z.object({
 
 export type PeopleSnapshot = z.infer<typeof peopleSnapshotSchema>;
 
+export const peopleSnapshotResponseSchema = apiEnvelopeSchema(peopleSnapshotSchema);
+
 /**
  * The whole dashboard in one response. Each section is null when the user may not see it or its
  * service failed; `failed` names the sections that failed so the page can say so.

@@ -22,7 +22,7 @@ export async function countIdCards(db: DbClient, query: AudienceWithTenantQuery)
 export async function listIdCards(
   db: DbClient,
   query: AudienceWithTenantQuery,
-  page: { limit: number; offset: number },
+  page: { limit: number; offset: number; photosFirst?: boolean },
 ) {
   return db.query.learners.findMany({
     where: {
@@ -38,7 +38,14 @@ export async function listIdCards(
       residency: true,
       photoRef: true,
     },
-    orderBy: { lastName: "asc", firstName: "asc", id: "asc" },
+    orderBy: {
+      ...(page.photosFirst
+        ? { photoRef: "asc" as const }
+        : {}),
+      lastName: "asc",
+      firstName: "asc",
+      id: "asc",
+    },
     limit: page.limit,
     offset: page.offset,
     with: {

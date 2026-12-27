@@ -1,4 +1,4 @@
-import type { AttendanceStatus } from "@athena/contracts";
+import type { AbsenceReason, AbsenceRequestStatus, AttendanceStatus } from "@athena/contracts";
 
 type StatusColor = "success" | "warning" | "error" | "info" | "neutral" | "primary";
 
@@ -16,6 +16,27 @@ export const attendanceStatusUi: Record<AttendanceStatus, { icon: string; color:
   remote: { icon: "i-lucide-monitor-smartphone", color: "primary", text: "text-primary" },
   not_expected: { icon: "i-lucide-minus", color: "neutral", text: "text-muted" },
 };
+
+/** The mark an approved absence fills in. */
+export function statusForAbsence(reason: AbsenceReason): AttendanceStatus {
+  return reason === "illness"
+    ? "sick"
+    : "excused";
+}
+
+export const absenceStatusColor: Record<AbsenceRequestStatus, StatusColor> = {
+  pending: "warning",
+  approved: "success",
+  declined: "error",
+  withdrawn: "neutral",
+};
+
+/** `26/12/2026`, or both ends of a longer absence. */
+export function absenceDays(absence: { starts_on: string; ends_on: string }, locale: string): string {
+  return absence.starts_on === absence.ends_on
+    ? formatDay(absence.starts_on, locale)
+    : `${formatDay(absence.starts_on, locale)} – ${formatDay(absence.ends_on, locale)}`;
+}
 
 /** One tap each on the register; the rest sit behind "More". */
 export const QUICK_STATUSES: readonly AttendanceStatus[] = ["present", "late", "absent", "excused"];

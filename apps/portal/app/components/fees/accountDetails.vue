@@ -48,14 +48,14 @@ const stats = computed(() => {
       <div
         v-for="stat in stats"
         :key="stat.key"
-        class="space-y-1 p-5"
+        class="space-y-1 p-3.5 sm:p-5"
       >
-        <dt class="text-sm text-muted">
+        <dt class="text-xs sm:text-sm text-muted">
           {{ t(`fees.account.${stat.key}`) }}
         </dt>
 
         <dd
-          class="text-xl font-semibold tracking-tight tabular-nums"
+          class="break-words text-base font-semibold tracking-tight tabular-nums sm:text-xl"
           :class="stat.tone"
         >
           {{ formatMoney(stat.amount, account.currency, locale) }}
@@ -81,7 +81,7 @@ const stats = computed(() => {
           :key="invoice.id"
           class="space-y-3 px-5 py-4 text-sm"
         >
-          <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-wrap items-start justify-between gap-3 sm:flex-nowrap">
             <div class="min-w-0">
               <p class="flex flex-wrap items-center gap-2 font-medium text-highlighted">
                 {{ invoice.title }}
@@ -159,7 +159,7 @@ const stats = computed(() => {
         <li
           v-for="payment in account.payments"
           :key="payment.id"
-          class="flex items-start justify-between gap-3 px-5 py-4 text-sm"
+          class="flex flex-wrap items-start justify-between gap-3 px-4 py-4 text-sm sm:flex-nowrap sm:px-5"
         >
           <div class="min-w-0">
             <p class="flex flex-wrap items-center gap-2 font-medium text-highlighted">

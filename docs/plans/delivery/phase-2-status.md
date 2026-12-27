@@ -1,6 +1,6 @@
 # Phase 2 — Foundation Status
 
-> **Status:** In progress · **Owner:** Platform Engineering · **Updated:** 2026-12-23
+> **Status:** In progress · **Owner:** Platform Engineering · **Updated:** 2026-12-27
 >
 > This is the working checklist for the walking skeleton. A checked item has code, CI or runtime
 > evidence; it is not "planned". For the full product surface, see the
@@ -37,6 +37,11 @@
 | Fees and billing | `billing` schema (8 tables, RLS forced): fee setup, bulk invoices, payments, receipts, discounts, reversals; migration `20261223020223_billing` |
 | Nitro v3 and Nuxt 5 behaviour | All eight services and the portal run on Nitro v3 / h3 v2; the portal is Nuxt 4.7 with `compatibilityVersion: 5`. The built portal Worker was run locally against the services |
 | Admissions | `admissions` schema (6 tables, RLS forced): intakes, public form, private tracking link, offers, enrolment; migration `20261223022304_admissions` |
+| Sign-in safety | Pause after wrong passwords, compulsory two-step sign-in per school, optional Turnstile, content security policy with a nonce, HSTS in production, checked mail server addresses; migration `20261227142757_safety_communication_absences` |
+| Talking to families | Announcements (app and email), absence requests with approval, absence alerts, fee reminders; same migration |
+| Marks import, closed days | Marks from Excel, CSV or pasted cells; registers close on holidays and between terms |
+| School access | System owners suspend and reopen schools; within a minute nobody can open a suspended one |
+| Phones | Tables become cards, tabs become lists, the menu covers about three quarters of the screen |
 | Family access | Guardians and learners see their own published results, attendance and fees; migration `20261223023325_family_access` |
 | UUIDv7                         | `uuidv7()` DB default; `uuidV7Schema` rejects v4                                                                                                                          |
 | CI                             | `.github/workflows/ci.yml`: i18n check, lint, typecheck, test, build, Wrangler dry-run (gateway, identity, tenant, notification, translation, portal), Postgres 18 RLS job |

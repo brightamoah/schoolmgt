@@ -326,7 +326,7 @@ function submit() {
 
       <UFormField
         :label="t('common.email')"
-        :description="t('applications.form.emailHint')"
+        :help="t('applications.form.emailHint')"
         name="email"
       >
         <UInput

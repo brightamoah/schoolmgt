@@ -198,6 +198,8 @@ export const attendanceErrors = {
       "This register is too old for you to change. Ask someone who manages attendance to correct it.",
     ),
   notSchoolDay: () => unprocessable("NOT_A_SCHOOL_DAY", "This day is not a school day for this school."),
+  onHoliday: () => unprocessable("REGISTER_ON_HOLIDAY", "This day is a school holiday."),
+  betweenTerms: () => unprocessable("REGISTER_BETWEEN_TERMS", "This day falls between two terms."),
   dateOutsideYear: () => unprocessable("DATE_OUTSIDE_YEAR", "The date is outside the class's academic year."),
   classArchived: () => conflict("CLASS_ARCHIVED", "This class is archived; its registers can no longer be changed."),
   invalidSession: () =>
@@ -215,6 +217,19 @@ export const attendanceErrors = {
     unprocessable("LEARNER_NOT_IN_CLASS", "A learner in this register is not in the class on that day."),
   correctionReasonRequired: () =>
     unprocessable("CORRECTION_REASON_REQUIRED", "Give a reason for changing marks on a submitted register."),
+};
+
+export const absenceErrors = {
+  notFound: () => notFound("ABSENCE_NOT_FOUND", "The absence request was not found."),
+  overlaps: () => conflict("ABSENCE_OVERLAPS", "There is already a request for some of these days."),
+  decided: () => conflict("ABSENCE_DECIDED", "This request was already answered or withdrawn."),
+  tooOld: () => unprocessable("ABSENCE_TOO_OLD", "This day is too long ago. Contact the school instead."),
+};
+
+export const announcementErrors = {
+  notFound: () => notFound("ANNOUNCEMENT_NOT_FOUND", "The announcement was not found."),
+  alreadyEmailed: () => conflict("ANNOUNCEMENT_EMAILED", "This announcement was already emailed."),
+  staffOnly: () => unprocessable("ANNOUNCEMENT_STAFF_ONLY", "Announcements for staff are not emailed."),
 };
 
 export const assessmentErrors = {

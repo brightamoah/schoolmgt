@@ -28,6 +28,7 @@
     "@nuxtjs/i18n": "^10.8.0",
     "@tanstack/charts": "^1.5.1",
     "@tanstack/vue-table": "^8.21.3",
+    "@vueuse/core": "^15.1.0",
     "nitro": "latest",
     "nuxt": "^4.7.1",
     "nuxt-auth-utils": "^0.6.5",

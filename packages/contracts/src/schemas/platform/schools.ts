@@ -133,6 +133,12 @@ export const inviteSchoolAdminWithSessionRequestSchema = inviteSchoolAdminReques
   app_url: appUrlSchema,
 });
 
+/** Closes a school to everyone, or opens it again. Nothing is deleted. */
+export const setSchoolStatusRequestSchema = z.object({
+  status: z.enum(["active", "suspended"]),
+});
+export const setSchoolStatusWithSessionRequestSchema = setSchoolStatusRequestSchema.extend(accountSessionSchema.shape);
+
 export const platformSchoolDetailsSchema = platformSchoolSchema.extend({
   /** True once somebody can sign in as the school's administrator. */
   has_admin: z.boolean(),

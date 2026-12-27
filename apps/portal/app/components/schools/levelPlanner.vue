@@ -215,7 +215,7 @@ function setExam(level: LevelDraft, value: string) {
             v-for="(level, index) in rows[stage]"
             :key="levelKey(level)"
             data-sortable
-            class="grid grid-cols-[auto_1fr_6rem_auto] items-center gap-2 px-3 py-2 sm:grid-cols-[auto_1fr_7rem_9rem_auto]"
+            class="grid grid-cols-[auto_1fr_4.5rem_auto] items-center gap-1.5 px-2.5 py-2 sm:grid-cols-[auto_1fr_7rem_9rem_auto] sm:gap-2 sm:px-3"
           >
             <FormDragHandle
               :index="index"

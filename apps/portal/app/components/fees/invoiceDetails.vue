@@ -117,18 +117,18 @@ function paid() {
           variant="subtle"
         />
 
-        <dl class="grid grid-cols-3 gap-4">
+        <dl class="grid grid-cols-3 gap-2 sm:gap-4">
           <div
             v-for="amount in amounts"
             :key="amount.key"
-            class="space-y-1"
+            class="min-w-0 space-y-1"
           >
-            <dt class="text-sm text-muted">
+            <dt class="text-xs sm:text-sm text-muted">
               {{ t(`fees.details.${amount.key}`) }}
             </dt>
 
             <dd
-              class="text-lg font-semibold tabular-nums"
+              class="break-words text-sm font-semibold tabular-nums sm:text-lg"
               :class="amount.key === 'balance' && shown.state === 'overdue' ? 'text-error' : 'text-highlighted'"
             >
               {{ money(amount.value) }}

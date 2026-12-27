@@ -17,6 +17,8 @@ export const attendanceSettings = attendanceSchema.table(
     weekendRegisters: t.boolean().notNull().default(false),
     /** Learners at or below this attendance rate (percent) are flagged in reports. */
     lowAttendancePercent: t.integer().notNull().default(90),
+    /** Email the main guardian when a submitted register marks their child absent without a reason. */
+    notifyAbsences: t.boolean().notNull().default(false),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: t
       .timestamp({ withTimezone: true })

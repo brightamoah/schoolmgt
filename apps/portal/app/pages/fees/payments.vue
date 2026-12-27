@@ -127,7 +127,7 @@ async function onPaid(payment: Payment) {
           :items="filterItems"
           value-key="value"
           :aria-label="t('fees.payment.method')"
-          class="w-44"
+          class="w-full sm:w-44"
         />
 
         <FormDatePicker
@@ -135,7 +135,7 @@ async function onPaid(payment: Payment) {
           :max="to || undefined"
           clearable
           :aria-label="t('fees.payment.from')"
-          class="w-40"
+          class="min-w-36 flex-1 sm:w-40 sm:flex-none"
         />
 
         <FormDatePicker
@@ -143,7 +143,7 @@ async function onPaid(payment: Payment) {
           :min="from || undefined"
           clearable
           :aria-label="t('fees.payment.to')"
-          class="w-40"
+          class="min-w-36 flex-1 sm:w-40 sm:flex-none"
         />
       </div>
 

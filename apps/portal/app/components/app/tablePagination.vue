@@ -9,6 +9,7 @@ const { total, pageSize = 10, selected = 0 } = defineProps<{
 
 const page = defineModel<number>("page", { default: 1 });
 const { t } = useI18n();
+const { isCompact } = useScreen();
 
 const label = computed<string>(() => {
   if (selected > 0) return t("common.table.selected", { count: selected, total });
@@ -35,8 +36,8 @@ const label = computed<string>(() => {
       v-model:page="page"
       :total="total"
       :items-per-page="pageSize"
-      :sibling-count="1"
-      show-edges
+      :sibling-count="isCompact ? 0 : 1"
+      :show-edges="!isCompact"
       size="sm"
     />
   </div>

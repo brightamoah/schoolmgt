@@ -40,7 +40,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
           backgroundColor: generateColor(user.value?.id),
         },
         ui: {
-          fallback: "text-white",
+          fallback: "text-ink-highlighted",
         },
       },
     },
@@ -115,7 +115,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
         :alt="user.name"
         :style="{ backgroundColor: generateColor(user.id) }"
         :ui="{
-          fallback: 'text-white',
+          fallback: 'text-ink-highlighted',
         }"
       />
 

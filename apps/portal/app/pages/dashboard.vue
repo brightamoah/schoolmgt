@@ -47,8 +47,14 @@ const canUseAttendance = computed<boolean>(() =>
 
 const { data: dashboard, loading } = provideDashboard();
 
+const drawnAt = useRenderTime();
 const greetingKey = computed<string>(() => {
-  const hour = new Date().getHours();
+  // The school's clock: the server runs in UTC and must greet like the browser does.
+  const hour = Number(new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    hourCycle: "h23",
+    timeZone: currentSchool.value?.timezone ?? "UTC",
+  }).format(drawnAt));
   if (hour < 12) return "admin.dashboard.greeting.morning";
   return hour < 18
     ? "admin.dashboard.greeting.afternoon"

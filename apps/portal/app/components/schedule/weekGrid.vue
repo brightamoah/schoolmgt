@@ -433,7 +433,7 @@ function pick(weekday: number, slot: TimeSlot) {
         :style="layout.key === 'wide' ? { minWidth: gridWidth(layout.days) } : undefined"
       >
         <colgroup>
-          <col class="w-37">
+          <col :class="layout.key === 'phone' ? 'w-24' : 'w-37'">
 
           <col
             v-for="item in layout.days"

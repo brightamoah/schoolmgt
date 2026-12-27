@@ -47,6 +47,7 @@ describe("audit coverage", () => {
       "learners_cards_get",
       "learners_export_get",
       "auth_login_failed",
+      "auth_login_paused",
       "auth_second_step_failed",
     ]);
     expect(auditActionSchema.options.filter(action => !keys.has(action) && !elsewhere.has(action))).toEqual([]);
@@ -64,6 +65,7 @@ describe("toasts", () => {
     "admissions_applications_post",
     "audit_export_get",
     "auth_login_failed",
+    "auth_login_paused",
     "auth_login_post",
     "auth_logout_post",
     "auth_reset_password_post",

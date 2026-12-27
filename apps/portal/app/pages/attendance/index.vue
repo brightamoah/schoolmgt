@@ -259,7 +259,7 @@ function action(item: DayClass, session: RegisterSession): RegisterAction {
           color="neutral"
           variant="subtle"
           icon="i-lucide-calendar-off"
-          :title="t('attendance.day.notSchoolDay')"
+          :title="t(`attendance.day.closed.${day.closure ?? 'weekend'}`)"
         />
 
         <dl class="surface grid grid-cols-2 overflow-hidden rounded-xl lg:grid-cols-4 lg:divide-x lg:divide-default">

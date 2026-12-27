@@ -8,6 +8,7 @@ import { upsertMailSettings } from "../../../../queries/notification/mailSetting
 import { getDatabase } from "../../../../utils/db";
 import { getMailKeyring, mailSecretContext } from "../../../../utils/keyring";
 import { tenantMailSettingsView } from "../../../../utils/mailConfig";
+import { requirePublicSmtpHost } from "../../../../utils/smtpHost";
 
 defineRouteMeta({
   openAPI: {
@@ -25,6 +26,7 @@ defineRouteMeta({
 
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, mailSettingsWithTenantRequestSchema.parse);
+  await requirePublicSmtpHost(input.host);
   const db = getDatabase(event);
 
   const { ciphertext, keyVersion } = await encryptSecret(input.password, {

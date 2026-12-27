@@ -16,6 +16,7 @@ type State = {
   editWindowDays: number;
   weekendRegisters: boolean;
   lowAttendancePercent: number;
+  notifyAbsences: boolean;
 };
 
 const { t } = useI18n();
@@ -28,6 +29,7 @@ function fromSettings(value: AttendanceSettings): State {
     editWindowDays: value.edit_window_days,
     weekendRegisters: value.weekend_registers,
     lowAttendancePercent: value.low_attendance_percent,
+    notifyAbsences: value.notify_absences,
   };
 }
 
@@ -69,6 +71,7 @@ async function submit() {
         edit_window_days: state.editWindowDays,
         weekend_registers: state.weekendRegisters,
         low_attendance_percent: state.lowAttendancePercent,
+        notify_absences: state.notifyAbsences,
       },
     });
     saved.value = JSON.stringify(fromSettings(result.data));
@@ -179,6 +182,18 @@ useUnsavedChanges(() => changed.value);
           :min="0"
           :max="100"
           class="w-full"
+        />
+      </UFormField>
+
+      <UFormField
+        :label="t('attendance.settings.notify')"
+        :description="t('attendance.settings.notifyHint')"
+        name="notifyAbsences"
+        class="flex items-start justify-between gap-4 p-5 max-sm:flex-col"
+      >
+        <USwitch
+          v-model="state.notifyAbsences"
+          :aria-label="t('attendance.settings.notify')"
         />
       </UFormField>
     </UPageCard>

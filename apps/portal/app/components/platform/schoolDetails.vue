@@ -3,9 +3,11 @@ import type { InviteSchoolAdminRequest, PlatformSchool, PlatformSchoolDetails } 
 import { inviteSchoolAdminRequestSchema, isTenantOpen } from "@athena/contracts";
 
 const { school } = defineProps<{ school: PlatformSchool }>();
+const emit = defineEmits<{ changed: [] }>();
 const open = defineModel<boolean>("open", { default: false });
 
 const { t, locale } = useI18n();
+const confirm = useConfirm();
 const { run, pending } = useApiAction();
 
 const { data, status, error, refresh } = useFetch<{ data: PlatformSchoolDetails }>(() => `/api/platform/schools/${school.id}`, {
@@ -46,6 +48,26 @@ const administrator = computed<string>(() => {
     : t("platform.schools.details.noInvitation");
 });
 
+const schoolStatus = computed(() => details.value?.status ?? school.status);
+async function setStatus(status: "active" | "suspended") {
+  const confirmed = await confirm({
+    type: status === "suspended"
+      ? "warning"
+      : "confirm",
+    title: t(`platform.schools.${status}.title`, { name: school.name }),
+    description: t(`platform.schools.${status}.description`),
+    confirmLabel: t(`platform.schools.${status}.action`),
+  });
+  if (!confirmed) return;
+  const result = await run(() => $fetch<{ data: PlatformSchoolDetails }>(`/api/platform/schools/${school.id}/status`, {
+    method: "PUT",
+    body: { status },
+  }));
+  if (!result) return;
+  await refresh();
+  emit("changed");
+}
+
 async function invite() {
   if (!ready.value) return;
   const result = await run(() => $fetch<{ data: PlatformSchoolDetails }>(`/api/platform/schools/${school.id}/invite`, {
@@ -81,7 +103,7 @@ async function invite() {
         class="space-y-8"
       >
         <UButton
-          v-if="url && isTenantOpen(school.status)"
+          v-if="url && isTenantOpen(schoolStatus)"
           :label="t('platform.schools.details.open')"
           :to="url"
           external
@@ -103,7 +125,7 @@ async function invite() {
           </div>
 
           <UForm
-            v-if="!details.has_admin && school.host && isTenantOpen(school.status)"
+            v-if="!details.has_admin && school.host && isTenantOpen(schoolStatus)"
             :state="state"
             class="space-y-5"
             @submit="invite"
@@ -125,6 +147,39 @@ async function invite() {
               :loading="pending"
             />
           </UForm>
+        </section>
+
+        <section
+          v-if="isTenantOpen(schoolStatus) || schoolStatus === 'suspended'"
+          class="space-y-4"
+        >
+          <div class="space-y-1">
+            <h3 class="text-base font-semibold text-highlighted">
+              {{ t("platform.schools.access") }}
+            </h3>
+
+            <p class="text-sm text-pretty text-muted">
+              {{ schoolStatus === "suspended" ? t("platform.schools.active.hint") : t("platform.schools.suspended.hint") }}
+            </p>
+          </div>
+
+          <UButton
+            v-if="schoolStatus === 'suspended'"
+            :label="t('platform.schools.active.action')"
+            icon="i-lucide-lock-open"
+            :loading="pending"
+            @click="setStatus('active')"
+          />
+
+          <UButton
+            v-else
+            :label="t('platform.schools.suspended.action')"
+            icon="i-lucide-lock"
+            color="error"
+            variant="outline"
+            :loading="pending"
+            @click="setStatus('suspended')"
+          />
         </section>
       </div>
     </template>

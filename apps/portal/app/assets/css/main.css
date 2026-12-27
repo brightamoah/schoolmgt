@@ -244,6 +244,30 @@ h3 {
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  /* No waiting for a double tap, and no grey flash on a touch screen. */
+  button,
+  a,
+  label,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A finger needs about 44 px; the boxes and switches keep their size and get room around them. */
+  @media (pointer: coarse) {
+    [role="checkbox"],
+    [role="switch"] {
+      position: relative;
+    }
+
+    [role="checkbox"]::after,
+    [role="switch"]::after {
+      content: "";
+      position: absolute;
+      inset: -0.75rem;
+    }
+  }
 }
 
 @layer components {

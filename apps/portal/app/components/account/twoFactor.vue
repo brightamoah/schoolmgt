@@ -4,6 +4,7 @@ import { renderSVG } from "uqr";
 
 const { t } = useI18n();
 const { showResult } = useServerToast();
+const { user, fetch: refreshSession } = useUserSession();
 
 type Mode = "setup" | "codes" | "disable";
 type Step = "password" | "scan" | "secure" | "recovery";
@@ -102,7 +103,10 @@ function submit() {
         });
     codes.value = result.data.recovery_codes;
     step.value = "recovery";
-    await refresh();
+    await Promise.all([
+      refresh(),
+      refreshSession(),
+    ]);
   });
 }
 
@@ -115,6 +119,15 @@ const ready = computed<boolean>(() => {
 
 <template>
   <section class="space-y-4">
+    <UAlert
+      v-if="user?.twoFactorSetup"
+      color="warning"
+      variant="subtle"
+      icon="i-lucide-shield-alert"
+      :title="t('account.twoFactor.requiredTitle')"
+      :description="t('account.twoFactor.requiredDescription')"
+    />
+
     <UPageCard
       :title="t('account.twoFactor.title')"
       :description="t('account.twoFactor.description')"

@@ -52,7 +52,7 @@ const complete = computed<boolean>(() => !loading.value && doneCount.value === s
         class="sm:ms-auto"
       />
 
-      <div class="flex w-40 flex-col gap-1.5">
+      <div class="flex w-full sm:w-40 flex-col gap-1.5">
         <span class="text-xs font-medium text-muted tabular-nums">
           {{ t("admin.dashboard.setup.progress", { done: doneCount, total: steps.length }) }}
         </span>

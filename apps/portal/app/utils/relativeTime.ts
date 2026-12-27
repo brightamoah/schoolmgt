@@ -8,7 +8,7 @@ const UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
 ];
 
 /** "3 minutes ago", "in 2 days" in the active locale; "now" for anything under a minute. */
-export function formatRelativeTime(iso: string, locale: string, now: number = Date.now()): string {
+export function formatRelativeTime(iso: string, locale: string, now: number = useRenderTime()): string {
   const seconds = Math.round((Date.parse(iso) - now) / 1000);
   const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
 

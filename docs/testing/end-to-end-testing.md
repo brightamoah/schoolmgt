@@ -494,6 +494,32 @@ Sign in as the **administrator** (or a bursar).
 | 12c.3 | Open `/audit` as a teacher | Refused |
 | 12c.4 | On the test branch as the owner, run `delete from audit.events;` | Refused by the database |
 
+## 12d. Talking to families
+
+Use addresses you own: these steps send real emails when mail is set up.
+
+| # | Do | Expect |
+|---|---|---|
+| 12d.1 | Announcements › New announcement, for one class, with "Email guardians now" | It is in the list, and guardians of that class get one email |
+| 12d.2 | Open the menu of the same announcement | "Email guardians" is gone |
+| 12d.3 | Sign in as a guardian of that class, then of another | Only the first sees it on the family page |
+| 12d.4 | Family page › Attendance › Report an absence for today | It shows "Waiting" |
+| 12d.5 | Attendance › Absence requests: open it and approve | The guardian gets an email; the request shows "Approved" |
+| 12d.6 | Open today's register of that class | The learner is already marked, with "Approved absence" |
+| 12d.7 | Settings › Attendance: turn on "Tell guardians about absences", then submit a register with an absent learner | The main contact gets one email |
+| 12d.8 | Add a holiday for today in Schedule, then open another class's register | It cannot be taken, and the page says it is a holiday |
+| 12d.9 | Fees › Invoices: choose unpaid invoices, Send reminder, then again | Emails arrive once; the second time says no reminders were sent |
+| 12d.10 | Mark sheet › Import marks: download the class list, fill it in and choose it | The marks are filled in but not saved until you save |
+
+## 12e. Protection around signing in
+
+| # | Do | Expect |
+|---|---|---|
+| 12e.1 | Enter a wrong password 5 times | Signing in pauses for a minute; resetting the password ends it |
+| 12e.2 | Settings › Institution: require two-step sign-in for all staff, then sign in as a teacher without it | Only Security opens until it is set up |
+| 12e.3 | As system owner: Schools › a test school › Suspend school | Within a minute its address says no school is available |
+| 12e.4 | Open it again | Everyone can sign in as before |
+
 ## 13. Dashboard, languages and devices
 
 | # | Do | Expect |
@@ -633,6 +659,6 @@ These cannot be tested locally. Run them on the hosted staging site first.
 
 ## 17. Not built yet, so not tested here
 
-Online payments, fee reminders, application documents and fees, importing marks, absence alerts, automatic
-timetables, substitutions, and making two-step sign-in compulsory for a role. The full list is in the
+Online payments, application documents and fees, automatic timetables, substitutions, SMS, a school's own
+domain and removing a school. The full list is in the
 [action checklist](../plans/delivery/action-checklist.md).

@@ -8,6 +8,7 @@ const { card, institution } = defineProps<{
 
 const { t, locale } = useI18n();
 const terms = useAcademicTerms(() => institution);
+const { isMobile } = useScreen();
 
 const facts = computed(() => [
   {
@@ -84,7 +85,7 @@ const remarkRows = computed(() => [
 </script>
 
 <template>
-  <article class="report-card surface space-y-8 rounded-xl bg-default p-6 sm:p-8">
+  <article class="report-card surface space-y-6 rounded-xl bg-default p-4 sm:space-y-8 sm:p-8">
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-default pb-6">
       <div class="space-y-1">
         <p class="text-sm font-medium text-primary">
@@ -111,7 +112,7 @@ const remarkRows = computed(() => [
       />
     </header>
 
-    <dl class="grid gap-4 sm:grid-cols-4">
+    <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
       <div
         v-for="fact in facts"
         :key="fact.key"
@@ -127,7 +128,83 @@ const remarkRows = computed(() => [
       </div>
     </dl>
 
-    <div class="overflow-x-auto">
+    <!-- Mobile subject cards (screen only; desktop and print use the full table) -->
+    <ul
+      v-if="isMobile"
+      class="divide-y divide-default rounded-lg border border-default print:hidden"
+    >
+      <li
+        v-for="subject in card.subjects"
+        :key="subject.course_id"
+        class="space-y-2 p-3.5"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-medium text-highlighted">
+              {{ subject.name }}
+            </p>
+
+            <p
+              v-if="subject.remark"
+              class="text-xs text-muted"
+            >
+              {{ subject.remark }}
+            </p>
+          </div>
+
+          <div class="flex shrink-0 items-baseline gap-2 tabular-nums">
+            <span class="text-base font-semibold text-highlighted">
+              {{ formatScore(subject.total, locale) }}
+            </span>
+
+            <span
+              class="text-sm font-semibold"
+              :class="gradeTextClass(subject.is_pass)"
+            >
+              {{ subject.grade ?? "—" }}
+            </span>
+          </div>
+        </div>
+
+        <dl class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+          <div
+            v-for="component in card.components"
+            :key="component.id"
+            class="flex items-center gap-1"
+          >
+            <dt>{{ component.name }}:</dt>
+
+            <dd class="font-medium text-default tabular-nums">
+              {{ formatScore(subject.components.find(item => item.component_id === component.id)?.score, locale) }}
+            </dd>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <dt>{{ t("assessment.report.classAverage") }}:</dt>
+
+            <dd class="tabular-nums">
+              {{ formatScore(subject.class_average, locale) }}
+            </dd>
+          </div>
+
+          <div
+            v-if="card.show_positions && subject.position !== null"
+            class="flex items-center gap-1"
+          >
+            <dt>{{ t("assessment.report.position") }}:</dt>
+
+            <dd class="font-medium text-default tabular-nums">
+              {{ subject.position }}
+            </dd>
+          </div>
+        </dl>
+      </li>
+    </ul>
+
+    <div
+      class="overflow-x-auto"
+      :class="isMobile ? 'hidden print:block' : ''"
+    >
       <table class="w-full text-sm">
         <thead>
           <tr class="border-b border-default text-start text-muted">
@@ -215,7 +292,7 @@ const remarkRows = computed(() => [
       </table>
     </div>
 
-    <dl class="grid gap-4 border-y border-default py-5 sm:grid-cols-4">
+    <dl class="grid grid-cols-2 gap-4 border-y border-default py-4 sm:grid-cols-4 sm:py-5">
       <div
         v-for="item in summary"
         :key="item.key"

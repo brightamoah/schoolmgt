@@ -20,6 +20,7 @@ definePageMeta({
 
 const { t } = useI18n();
 const localePath = useLocalePath();
+const { isCompact } = useScreen();
 const { refresh } = useCurrentInstitution();
 const { run, pending } = useApiAction();
 const { defaults, toBody, typeItems, systemItems } = useSchoolForm();
@@ -136,6 +137,7 @@ function next() {
     <UStepper
       v-model="step"
       :items="steps"
+      :orientation="isCompact ? 'vertical' : 'horizontal'"
       :linear="true"
       size="sm"
       class="w-full"

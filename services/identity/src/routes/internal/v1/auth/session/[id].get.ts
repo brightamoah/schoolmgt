@@ -5,6 +5,7 @@ import { getValidatedQuery, getValidatedRouterParams } from "nitro/h3";
 import { findActiveSession, touchSession } from "../../../../../queries/identity/sessions";
 import { memberPermissions } from "../../../../../utils/access";
 import { getDatabase } from "../../../../../utils/db";
+import { twoFactorSetupRequired } from "../../../../../utils/twoFactorPolicy";
 
 defineRouteMeta({
   openAPI: {
@@ -39,6 +40,7 @@ export default defineHandler(async (event) => {
       ...found,
       role: membership.role,
       permissions: memberPermissions(membership),
+      twoFactorSetupRequired: await twoFactorSetupRequired(tx, tenantId, found.userId, membership),
     };
   });
 
@@ -58,6 +60,7 @@ export default defineHandler(async (event) => {
       role: session.role,
       permissions: session.permissions,
       is_platform_admin: Boolean(session.user?.platformAdmin),
+      two_factor_setup_required: session.twoFactorSetupRequired,
       expires_at: session.expiresAt.toISOString(),
     },
   };

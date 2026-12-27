@@ -22,6 +22,7 @@ const AREAS = [
   "attendance",
   "assessment",
   "admissions",
+  "announcements",
   "finance",
   "audit",
 ] as const;

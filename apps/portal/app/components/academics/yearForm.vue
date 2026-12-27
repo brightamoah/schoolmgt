@@ -176,7 +176,6 @@ async function submit() {
       >
         <UFormField
           :label="t('academics.years.form.name')"
-          :description="t('academics.years.form.nameHint')"
           name="name"
           required
         >

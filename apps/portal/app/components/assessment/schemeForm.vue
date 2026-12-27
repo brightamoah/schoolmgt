@@ -207,7 +207,7 @@ async function submit() {
             <li
               v-for="band in bands"
               :key="band.key"
-              class="grid grid-cols-3 items-center gap-2 sm:grid-cols-[5rem_5rem_5rem_5rem_1fr_3rem_2rem]"
+              class="grid grid-cols-2 items-center gap-2 rounded-lg border border-default p-3 sm:grid-cols-[5rem_5rem_5rem_5rem_1fr_3rem_2rem] sm:border-0 sm:p-0"
             >
               <UInput
                 v-model="band.grade"

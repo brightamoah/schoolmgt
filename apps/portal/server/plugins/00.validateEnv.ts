@@ -14,6 +14,10 @@ export default definePlugin(() => {
     throw new Error("NUXT_INTERNAL_SERVICE_TOKEN is required and must be at least 32 characters.");
   }
 
+  if (Boolean(config.turnstileSecretKey) !== Boolean(config.public.turnstileSiteKey)) {
+    throw new Error("Set both NUXT_TURNSTILE_SECRET_KEY and NUXT_PUBLIC_TURNSTILE_SITE_KEY, or neither.");
+  }
+
   for (const [key, value] of [
     ["tenantServiceUrl", config.tenantServiceUrl],
     ["identityServiceUrl", config.identityServiceUrl],

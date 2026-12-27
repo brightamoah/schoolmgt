@@ -260,13 +260,13 @@ const displayInstitution = computed<string>(() => tenantName.value || t("home.pr
             <div
               v-for="metric in metrics"
               :key="metric.key"
-              class="space-y-1 p-4 sm:p-5"
+              class="min-w-0 space-y-1 p-3 sm:p-5"
             >
               <p class="truncate text-xs text-muted">
                 {{ metric.label }}
               </p>
 
-              <p class="text-xl font-semibold tabular-nums tracking-tight text-highlighted sm:text-2xl">
+              <p class="text-lg font-semibold tabular-nums tracking-tight text-highlighted sm:text-2xl">
                 {{ metric.value }}
               </p>
 

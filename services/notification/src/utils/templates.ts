@@ -281,6 +281,35 @@ export function renderMail(template: MailTemplate, data: TemplateData, color: Th
       };
     }
 
+    case "notice": {
+      const message = value(data, "message", "");
+      const heading = value(data, "heading", `News from ${tenantName}`);
+      const footnote = value(data, "footnote", `You receive this because ${tenantName} has you as a guardian.`);
+      return {
+        // One line only: a line break would end the header.
+        subject: value(data, "subject", heading).replace(/\s+/g, " "),
+        text: [
+          `Hello ${recipient},`,
+          "",
+          message,
+          ...(actionUrl
+            ? ["", actionUrl]
+            : []),
+          "",
+          footnote,
+        ].join("\n"),
+        html: page({
+          tenantName,
+          heading,
+          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+                 <p style="margin:0;white-space:pre-line">${escapeHtml(message)}</p>`,
+          actionLabel: value(data, "action_label", "Open Athena"),
+          actionUrl,
+          footnote: escapeHtml(footnote),
+        }),
+      };
+    }
+
     case "mail_test":
       return {
         subject: `SMTP test for ${tenantName}`,

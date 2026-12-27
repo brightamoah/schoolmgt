@@ -24,6 +24,7 @@ export const permissionEnum = identitySchema.enum("permission", [
   "assessment.manage",
   "admissions.view",
   "admissions.manage",
+  "announcements.manage",
   "finance.view",
   "finance.collect",
   "finance.manage",

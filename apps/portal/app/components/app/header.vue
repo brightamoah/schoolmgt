@@ -27,10 +27,14 @@ const initials = computed<string>(() =>
     :ui="{
       left: 'min-w-0',
       title: 'flex min-w-0 shrink-0 items-center',
+      content: 'w-[74vw] max-w-80 sm:max-w-80',
+      overlay: 'bg-inverted/35 backdrop-blur-[1px]',
+      header: 'px-4 gap-2',
+      body: 'p-4',
     }"
   >
     <template #title>
-      <AppLogo class="block rounded-md w-auto max-w-52 sm:max-w-60 h-12 sm:h-14 shrink-0" />
+      <AppLogo class="block rounded-md w-auto max-w-32 sm:max-w-52 md:max-w-60 h-10 sm:h-12 md:h-14 shrink-0" />
 
       <span class="sr-only">{{ siteName }}</span>
     </template>
@@ -84,7 +88,7 @@ const initials = computed<string>(() =>
               :alt="user.name"
               :style="{ backgroundColor: generateColor(user.id) }"
               :ui="{
-                fallback: 'text-white',
+                fallback: 'text-ink-highlighted',
               }"
             />
           </UButton>
@@ -134,7 +138,7 @@ const initials = computed<string>(() =>
               alt: user.name,
               style: { backgroundColor: generateColor(user.id) },
               ui: {
-                fallback: 'text-white',
+                fallback: 'text-ink-highlighted',
               },
             }"
           />

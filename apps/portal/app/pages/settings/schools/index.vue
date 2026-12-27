@@ -189,7 +189,7 @@ function place(campus: Campus): string {
                 />
 
                 <div class="min-w-0 flex-1">
-                  <p class="flex items-center gap-2 text-sm font-medium text-highlighted">
+                  <p class="flex flex-wrap items-center gap-2 text-sm font-medium text-highlighted">
                     {{ campus.name }}
                     <UBadge
                       v-if="campus.is_main"

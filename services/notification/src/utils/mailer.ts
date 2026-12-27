@@ -34,25 +34,34 @@ async function loadWorkerMailer(): Promise<WorkerMailerModule["WorkerMailer"] | 
   }
 }
 
-export async function sendSmtpMail(
+export async function sendSmtpMail(config: SmtpConfig, mail: OutgoingMail): Promise<DeliveryResult> {
+  const [result] = await sendSmtpMails(config, [mail]);
+  if (result instanceof Error) throw result;
+  return result!;
+}
+
+/** Sends several messages over one connection. One that is refused does not stop the others. */
+export async function sendSmtpMails(
   config: SmtpConfig,
-  mail: OutgoingMail,
-): Promise<DeliveryResult> {
+  mails: OutgoingMail[],
+): Promise<(DeliveryResult | Error)[]> {
   const WorkerMailer = await loadWorkerMailer();
 
   if (!WorkerMailer) {
-    console.info(
-      JSON.stringify({
-        level: "info",
-        message: "outbound mail (dev log transport)",
-        to: mail.to,
-        from: config.fromEmail,
-        subject: mail.subject,
-        text: mail.text,
-      }),
-    );
+    return mails.map((mail) => {
+      console.info(
+        JSON.stringify({
+          level: "info",
+          message: "outbound mail (dev log transport)",
+          to: mail.to,
+          from: config.fromEmail,
+          subject: mail.subject,
+          text: mail.text,
+        }),
+      );
 
-    return { delivered: false, transport: "log" };
+      return { delivered: false, transport: "log" };
+    });
   }
 
   const mailer = await WorkerMailer.connect({
@@ -69,23 +78,34 @@ export async function sendSmtpMail(
     responseTimeoutMs: 20_000,
   });
 
+  const results: (DeliveryResult | Error)[] = [];
   try {
-    await mailer.send({
-      from: { name: config.fromName, email: config.fromEmail },
-      to: { email: mail.to },
-      subject: mail.subject,
-      text: mail.text,
-      html: mail.html,
-      ...(config.replyTo
-        ? {
-            reply: { email: config.replyTo },
-          }
-        : {}),
-    });
+    for (const mail of mails) {
+      try {
+        await mailer.send({
+          from: { name: config.fromName, email: config.fromEmail },
+          to: { email: mail.to },
+          subject: mail.subject,
+          text: mail.text,
+          html: mail.html,
+          ...(config.replyTo
+            ? {
+                reply: { email: config.replyTo },
+              }
+            : {}),
+        });
+        results.push({ delivered: true, transport: "smtp" });
+      }
+      catch (error) {
+        results.push(error instanceof Error
+          ? error
+          : new Error(String(error)));
+      }
+    }
   }
   finally {
     await mailer.close();
   }
 
-  return { delivered: true, transport: "smtp" };
+  return results;
 }

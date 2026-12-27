@@ -452,7 +452,7 @@ const steps = computed(() =>
 
           <DoodleCampusSketch
             variant="classroom"
-            class="mt-6 w-72 sm:w-80 text-muted"
+            class="mt-6 w-72 max-w-full sm:w-80 text-muted"
           />
         </div>
 

@@ -32,7 +32,7 @@ function show(item: Activity) {
 
 <template>
   <div class="space-y-4">
-    <div class="flex items-center gap-1">
+    <div class="flex w-full items-center gap-1 sm:w-auto">
       <UButton
         icon="i-lucide-chevron-left"
         color="neutral"
@@ -41,7 +41,7 @@ function show(item: Activity) {
         @click="start = addDays(start, -7)"
       />
 
-      <p class="min-w-44 text-center font-medium text-highlighted">
+      <p class="min-w-0 flex-1 text-center text-sm font-medium text-highlighted sm:min-w-44 sm:flex-none sm:text-base">
         {{ formatDayShort(start, locale) }} – {{ formatDay(addDays(start, 6), locale) }}
       </p>
 

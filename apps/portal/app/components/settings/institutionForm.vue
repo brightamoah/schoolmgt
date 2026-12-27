@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import type { AppLocale, TenantSettings, ThemeNeutralColor, ThemePrimaryColor } from "@athena/contracts";
+import type { AppLocale, TenantSettings, ThemeNeutralColor, ThemePrimaryColor, TwoFactorPolicy } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
+import { twoFactorPolicySchema } from "@athena/contracts";
 
 const { settings } = defineProps<{
   settings: TenantSettings;
@@ -15,6 +16,7 @@ interface InstitutionState {
   defaultLocale: AppLocale;
   timezone: string;
   selfSignupEnabled: boolean;
+  twoFactorPolicy: TwoFactorPolicy;
   primaryColor: ThemePrimaryColor;
   neutralColor: ThemeNeutralColor;
 }
@@ -30,6 +32,7 @@ function fromSettings(value: TenantSettings): InstitutionState {
     defaultLocale: value.default_locale,
     timezone: value.timezone,
     selfSignupEnabled: value.self_signup_enabled,
+    twoFactorPolicy: value.two_factor_policy,
     primaryColor: value.primary_color,
     neutralColor: value.neutral_color,
   };
@@ -50,6 +53,7 @@ const changed = computed<boolean>(() => {
     || state.defaultLocale !== saved.defaultLocale
     || state.timezone !== saved.timezone
     || state.selfSignupEnabled !== saved.selfSignupEnabled
+    || state.twoFactorPolicy !== saved.twoFactorPolicy
     || state.primaryColor !== saved.primaryColor
     || state.neutralColor !== saved.neutralColor;
 });
@@ -73,6 +77,13 @@ onBeforeUnmount(() => {
 
 const localeItems = computed<SelectMenuItem[]>(() =>
   locales.value.map(item => ({ label: item.name ?? item.code, value: item.code })),
+);
+
+const policyItems = computed<SelectMenuItem[]>(() =>
+  twoFactorPolicySchema.options.map(value => ({
+    label: t(`settings.institution.twoFactorPolicies.${value}`),
+    value,
+  })),
 );
 
 const timeZones = computed<string[]>(() => {
@@ -113,6 +124,7 @@ async function submit() {
         default_locale: state.defaultLocale,
         timezone: state.timezone,
         self_signup_enabled: state.selfSignupEnabled,
+        two_factor_policy: state.twoFactorPolicy,
         primary_color: state.primaryColor,
         neutral_color: state.neutralColor,
       },
@@ -235,6 +247,23 @@ useUnsavedChanges(() => changed.value);
           :ui="{ container: 'sm:pt-1' }"
         >
           <USwitch v-model="state.selfSignupEnabled" />
+        </UFormField>
+
+        <UFormField
+          :label="t('settings.institution.twoFactorPolicy')"
+          :description="t('settings.institution.twoFactorPolicyHint')"
+          name="twoFactorPolicy"
+          required
+          class="flex items-start justify-between gap-4 p-5 max-sm:flex-col"
+          :ui="{ container: 'w-full sm:max-w-xs' }"
+        >
+          <USelectMenu
+            v-model="state.twoFactorPolicy"
+            :items="policyItems"
+            value-key="value"
+            :search-input="false"
+            class="w-full"
+          />
         </UFormField>
       </UPageCard>
 

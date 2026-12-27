@@ -5,14 +5,11 @@ import {
   dashboardQuerySchema,
   hasPermission,
   mailSettingsResponseSchema,
-  peopleSnapshotSchema,
+  peopleSnapshotResponseSchema,
   schoolDashboardResponseSchema,
   tenantSettingsResponseSchema,
 } from "@athena/contracts";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
-import { z } from "zod";
-
-const peopleResponseSchema = z.object({ data: peopleSnapshotSchema });
 
 /**
  * The whole dashboard in one request. Fans out to the services in parallel (one call each) and
@@ -121,7 +118,7 @@ export default defineHandler(async (event): Promise<{ data: Dashboard }> => {
       "IDENTITY",
       `/internal/v1/people/counts?${account}`,
       { method: "GET" },
-      payload => peopleResponseSchema.parse(payload).data,
+      payload => peopleSnapshotResponseSchema.parse(payload).data,
     )),
   ]);
 
