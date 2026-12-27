@@ -17,8 +17,9 @@ const { can } = usePermissions();
 const confirm = useConfirm();
 const optimistic = useOptimistic();
 const { run } = useApiAction();
-const { current, institutionId, loading: loadingSchool, error: schoolError, refresh: refreshSchool } = useCurrentInstitution();
+const { current, loading: loadingSchool, error: schoolError, refresh: refreshSchool } = useCurrentInstitution();
 
+const institutionId = computed<string | undefined>(() => current.value?.id);
 const canManage = computed<boolean>(() => can("announcements.manage"));
 const today = computed<string>(() => localDate(current.value?.timezone ?? "UTC"));
 
