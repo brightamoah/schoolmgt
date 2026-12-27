@@ -45,9 +45,9 @@ watch(sidebarGroupOpenValues, (next, prev) => {
       v-model:collapsed="sidebarCollapsed"
       collapsible
       resizable
-      :default-size="18"
-      :min-size="15.5"
-      :max-size="17"
+      :default-size="15"
+      :min-size="15"
+      :max-size="15"
       :collapsed-size="4.5"
       class="bg-transparent border-none"
       :ui="{
