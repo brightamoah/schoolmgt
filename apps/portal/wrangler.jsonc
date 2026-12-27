@@ -69,9 +69,7 @@
       "vars": {
         "SERVICE_NAME": "portal",
         "ENVIRONMENT": "staging",
-        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-staging.kayanest.app",
-        // Keep it the same as NITRO_SCHOOL_HOST_SUFFIX in services/identity/wrangler.jsonc.
-        "NUXT_PUBLIC_SCHOOL_HOST_SUFFIX": "-athena-staging.kayanest.app"
+        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-staging.kayanest.app"
       },
       "services": [
         {
@@ -115,9 +113,7 @@
       "vars": {
         "SERVICE_NAME": "portal",
         "ENVIRONMENT": "production",
-        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-prod.kayanest.app",
-        // Keep it the same as NITRO_SCHOOL_HOST_SUFFIX in services/identity/wrangler.jsonc.
-        "NUXT_PUBLIC_SCHOOL_HOST_SUFFIX": "-athena-prod.kayanest.app"
+        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-prod.kayanest.app"
       },
       "services": [
         {

@@ -52,6 +52,7 @@ export * from "./system/files";
 export * from "./system/health";
 export * from "./tenant/institutions";
 export * from "./tenant/logo";
+export * from "./tenant/search";
 export * from "./tenant/settings";
 export * from "./tenant/tenants";
 export * from "./tenant/themeMatch";

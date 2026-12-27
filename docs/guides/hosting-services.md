@@ -342,7 +342,9 @@ Worker names, bindings and rate limits. Replace the placeholders:
 - **`NUXT_PUBLIC_I18N_BASE_URL` is the system's own address.** It shows Athena without a school, and "Sign in"
   there asks for the school's short name. Do not give this address to a school in `tenant.domains`: the school
   would take it over.
-- `NUXT_PUBLIC_SCHOOL_HOST_SUFFIX` in the portal must equal `NITRO_SCHOOL_HOST_SUFFIX` in identity.
+- **Links that open a school from the system's address:** `?tid=` followed by the school's ID, short name or
+  address, such as `https://athena.example/?tid=akoma`. The page stays the same: `/auth/login?tid=akoma` opens
+  that school's sign-in page.
 - Hyperdrive ids are not secrets, so they can be committed. Passwords never go in these files.
 - **Current addresses:** staging is `athena-staging.kayanest.app` and production `athena-prod.kayanest.app`.
   These are the system's own; schools put their name in front: `akoma-athena-staging.kayanest.app`. The

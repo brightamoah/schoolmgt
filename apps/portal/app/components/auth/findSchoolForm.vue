@@ -1,31 +1,36 @@
 <script lang="ts" setup>
-import { schoolHost } from "@athena/contracts";
+import type { SchoolLinkResponse } from "@athena/contracts";
 
-/** Every school signs in at its own address; this opens it. */
+/** Every school signs in at its own address; this finds and opens it. */
 const { t } = useI18n();
 const localePath = useLocalePath();
-const config = useRuntimeConfig();
-const url = useRequestURL();
+const route = useRoute();
 
-const suffix = computed<string>(() => config.public.schoolHostSuffix || (import.meta.dev
-  ? ".localhost"
-  : `.${url.hostname}`));
-
-const state = reactive<{ school: string }>({ school: "" });
+const state = reactive<{ school: string }>({
+  school: String(route.query.school ?? "").slice(0, 500),
+});
 const errorMessage = ref<string>("");
 const pending = ref<boolean>(false);
 
 async function open() {
-  const slug = schoolSlugFrom(state.school, suffix.value);
-  errorMessage.value = slug
-    ? ""
-    : t("auth.findSchool.invalid");
-  if (!slug) return;
-
+  if (!state.school.trim()) return;
   pending.value = true;
-  const port = url.port && `:${url.port}`;
-  await navigateTo(`${url.protocol}//${schoolHost(slug, suffix.value)}${port}${localePath("/auth/login")}`, { external: true });
+  errorMessage.value = "";
+
+  try {
+    const { data } = await $fetch<SchoolLinkResponse>("/api/schools/search", {
+      query: { school: state.school },
+    });
+    await navigateTo(`${data.url}${localePath("/auth/login")}`, { external: true });
+  }
+  catch (error) {
+    errorMessage.value = messageFromError(error, t("auth.findSchool.error"));
+    pending.value = false;
+  }
 }
+
+// A link can bring the school along: `/find-school?school=akoma`.
+onMounted(open);
 </script>
 
 <template>
@@ -47,10 +52,12 @@ async function open() {
         autocapitalize="none"
         autocomplete="off"
         spellcheck="false"
-        :placeholder="t('placeholders.schoolSlug')"
+        maxlength="500"
+        :placeholder="t('placeholders.schoolSearch')"
         size="lg"
         class="w-full"
         required
+        @update:model-value="errorMessage = ''"
       />
     </UFormField>
 

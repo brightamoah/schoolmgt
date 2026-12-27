@@ -508,11 +508,11 @@
     },
     "findSchool": {
       "title": "Trouvez votre établissement scolaire",
-      "description": "Chaque établissement dispose de sa propre adresse. Saisissez le nom abrégé de votre établissement pour vous y connecter.",
-      "label": "Nom abrégé de l'établissement",
-      "help": "La première partie de l'adresse de votre établissement. Elle figure dans le lien que votre établissement vous a envoyé.",
+      "description": "Chaque établissement scolaire a sa propre adresse. Indiquez-nous celle de votre établissement et nous vous redirigerons vers sa page de connexion.",
+      "label": "Ton école",
+      "help": "Utilisez le nom abrégé, l'adresse ou le numéro d'identification que votre établissement vous a attribué.",
       "submit": "Continuer",
-      "invalid": "Saisissez le nom abrégé en utilisant uniquement des lettres, des chiffres et des tirets, ou collez l'adresse de votre établissement."
+      "error": "Nous n'avons pas pu effectuer la recherche pour le moment. Veuillez réessayer."
     }
   },
   "account": {
@@ -1017,7 +1017,12 @@
     }
   },
   "error": {
-    "backHome": "Retour à la page d'accueil"
+    "backHome": "Retour à la page d'accueil",
+    "noSchoolTitle": "Il n'y a pas d'école à cette adresse",
+    "noSchoolText": "Vérifiez qu'il n'y a pas de fautes de frappe dans l'adresse, ou recherchez votre établissement par son nom abrégé.",
+    "findSchool": "Trouvez votre établissement scolaire",
+    "unavailableTitle": "Une erreur s'est produite",
+    "unavailableText": "Cette page n'a pas pu être ouverte pour le moment. Veuillez réessayer dans quelques instants."
   },
   "apiErrors": {
     "CATALOG_CODE_INVALID": "Un code ne peut contenir que des lettres, des chiffres, des points, des tirets et des traits de soulignement. Utilisez un tiret à la place d'un espace, par exemple KG1-A.",
@@ -1194,7 +1199,8 @@
     "YEAR_NOT_FINISHED": "Les apprenants peuvent passer à l'étape suivante une fois que {date} est validé.",
     "LEARNERS_NOT_IN_CLASS": "Certains de ces apprenants ont déjà quitté la classe. Actualisez la page et réessayez.",
     "YEAR_ORDER": "Les élèves ne peuvent passer qu'à l'année scolaire suivante.",
-    "NO_CLASSES_TO_COPY": "Toutes les classes de cette année-là existent déjà dans la nouvelle année."
+    "NO_CLASSES_TO_COPY": "Toutes les classes de cette année-là existent déjà dans la nouvelle année.",
+    "SCHOOL_NO_MATCH": "Aucune école ne peut rivaliser avec ça. Vérifie l'orthographe ou demande à ton école de te fournir son lien."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -4687,7 +4693,8 @@
     "markCorrection": "Par exemple, la question n° 4 a été mal calculée.",
     "district": "par exemple : Ayawaso-Ouest",
     "postalCode": "par exemple : GA-123-4567",
-    "schoolSlug": "par exemple : akoma"
+    "schoolSlug": "par exemple : akoma",
+    "schoolSearch": "par exemple : akoma"
   },
   "confirm": {
     "confirm": {

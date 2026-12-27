@@ -163,6 +163,11 @@ Signed-in people and guest pages:
 | 4.G1 | While signed in, open `/auth/login`, `/auth/signup` and `/auth/forgot-password` | The dashboard (the Family page for a guardian) |
 | 4.G2 | Sign in, then press the browser's Back button | You do not return to the sign-in page |
 | 4.G3 | Sign out, then press Back | The sign-in page; no school data shows |
+| 4.G4 | Open `http://athena.localhost:3000` and press **Sign in** | "Find your school"; no school's name or logo shows |
+| 4.G5 | There, enter `akoma`, then `akoma.localhost`, then the school's ID | Each opens Akoma's sign-in page |
+| 4.G6 | Enter a school that does not exist | A message under the field; you stay on the page |
+| 4.G7 | Open `http://athena.localhost:3000/auth/login?tid=akoma`, then the same with `?tid=nosuch` | Akoma's sign-in page; then "Find your school" with the message |
+| 4.G8 | Open `http://nosuch.localhost:3000` | A page saying there is no school at this address, with a button to find yours |
 
 ## 5. Set up the school
 

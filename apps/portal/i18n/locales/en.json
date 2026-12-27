@@ -508,11 +508,11 @@
     },
     "findSchool": {
       "title": "Find your school",
-      "description": "Every school has its own address. Enter your school's short name to sign in there.",
-      "label": "School short name",
-      "help": "The first part of your school's address. It is in the link your school sent you.",
+      "description": "Every school has its own address. Tell us which one is yours and we will take you to its sign-in page.",
+      "label": "Your school",
+      "help": "Use the short name, the address or the ID your school gave you.",
       "submit": "Continue",
-      "invalid": "Enter the short name with letters, numbers and hyphens only, or paste your school's address."
+      "error": "We could not search right now. Please try again."
     }
   },
   "account": {
@@ -1017,7 +1017,12 @@
     }
   },
   "error": {
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "noSchoolTitle": "No school at this address",
+    "noSchoolText": "Check the address for typing mistakes, or find your school by its short name.",
+    "findSchool": "Find your school",
+    "unavailableTitle": "Something went wrong",
+    "unavailableText": "This page could not be opened right now. Please try again in a moment."
   },
   "apiErrors": {
     "CATALOG_CODE_INVALID": "A code can only have letters, digits, dots, dashes and underscores. Use a dash instead of a space, like KG1-A.",
@@ -1194,7 +1199,8 @@
     "YEAR_NOT_FINISHED": "Learners can move once {date} has passed.",
     "LEARNERS_NOT_IN_CLASS": "Some of these learners already left the class. Reload the page and try again.",
     "YEAR_ORDER": "Learners can only move to a later academic year.",
-    "NO_CLASSES_TO_COPY": "Every class of that year already exists in the new year."
+    "NO_CLASSES_TO_COPY": "Every class of that year already exists in the new year.",
+    "SCHOOL_NO_MATCH": "No school matches that. Check the spelling, or ask your school for its link."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -4687,7 +4693,8 @@
     "markCorrection": "e.g. Question 4 was added up wrongly",
     "district": "e.g. Ayawaso West",
     "postalCode": "e.g. GA-123-4567",
-    "schoolSlug": "e.g. akoma"
+    "schoolSlug": "e.g. akoma",
+    "schoolSearch": "e.g. akoma"
   },
   "confirm": {
     "confirm": {

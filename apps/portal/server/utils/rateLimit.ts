@@ -49,9 +49,11 @@ export async function enforceRateLimit(
   action: string,
   subject?: string,
 ): Promise<void> {
-  const tenant = await resolveTenant(event);
-  const keys = [`${action}:${tenant.id}:ip:${clientIp(event)}`];
-  if (subject) keys.push(`${action}:${tenant.id}:subject:${subject.toLowerCase()}`);
+  const scope = event.context.systemAddress
+    ? "system"
+    : (await resolveTenant(event)).id;
+  const keys = [`${action}:${scope}:ip:${clientIp(event)}`];
+  if (subject) keys.push(`${action}:${scope}:subject:${subject.toLowerCase()}`);
 
   const binding = getBinding(event);
 

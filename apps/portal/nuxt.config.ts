@@ -103,8 +103,6 @@ export default defineNuxtConfig({
     },
     public: {
       appName: "Athena",
-      // What follows a school's short name in its address; the same as NITRO_SCHOOL_HOST_SUFFIX in identity.
-      schoolHostSuffix: "",
       i18n: {
         // Fallback only. Canonical and hreflang links dynamically use the request-aware tenant host.
         baseUrl: "https://portal.athena.edu",

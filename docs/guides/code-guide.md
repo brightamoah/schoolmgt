@@ -576,7 +576,9 @@ record) come from the service as `data.params` and are written in the reader's l
 | Who may | `identity.platform_admins`. Its only policy allows reading, so the app cannot add anyone (hosting guide 6.2) |
 | Checks | identity: `requirePlatformAdmin` in `utils/platform.ts` (live session, listed, two-step sign-in on) |
 | Routes | identity: `routes/internal/v1/platform/schools`; portal: `server/api/platform/schools` |
-| The system's own address (no school) | `apps/portal/server/utils/systemAddress.ts`, `app/middleware/school.global.ts` (which pages work without a school), `pages/find-school.vue`; `athena.localhost:3000` in development |
+| The system's own address (no school) | `apps/portal/server/utils/systemAddress.ts`, `app/middleware/school.global.ts` (which pages work without a school); `athena.localhost:3000` in development |
+| Finding a school (`/find-school`, `?tid=`) | `apps/portal/server/utils/schoolLink.ts`, `server/api/schools/search.get.ts` → `services/tenant/src/routes/internal/v1/tenants/search.get.ts` |
+| Page for an address without a school | `server/middleware/00.tenant.ts` → `app/plugins/addressError.server.ts` → `app/error.vue` |
 | Short names and addresses | `packages/contracts/src/schemas/platform/schools.ts`, plus `NITRO_SCHOOL_HOST_SUFFIX` in identity |
 | Screens | `pages/platform/schools.vue`, `components/platform`, middleware `platform` |
 

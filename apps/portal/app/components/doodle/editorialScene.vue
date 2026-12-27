@@ -6,7 +6,6 @@ const { variant = "community" } = defineProps<{
 </script>
 
 <template>
-  <!-- Community: school bell, connected people nodes, notebook, and mortarboard -->
   <svg
     v-if="variant === 'community'"
     viewBox="0 0 280 155"
@@ -14,6 +13,7 @@ const { variant = "community" } = defineProps<{
     aria-hidden="true"
     class="doodle-draw pointer-events-none select-none overflow-visible"
   >
+    <!-- Community: school bell, connected people nodes, notebook, and mortarboard -->
     <!-- Baseline -->
     <path
       d="M14 138C92 134 192 134 266 138"
@@ -178,7 +178,6 @@ const { variant = "community" } = defineProps<{
     />
   </svg>
 
-  <!-- Shield: security shield with keyhole, custom domain signpost, sealed envelope -->
   <svg
     v-else-if="variant === 'shield'"
     viewBox="0 0 260 140"
@@ -186,6 +185,7 @@ const { variant = "community" } = defineProps<{
     aria-hidden="true"
     class="doodle-draw pointer-events-none select-none overflow-visible"
   >
+    <!-- Shield: security shield with keyhole, custom domain signpost, sealed envelope -->
     <!-- Baseline -->
     <path
       d="M14 124C86 121 174 121 246 124"
@@ -310,7 +310,6 @@ const { variant = "community" } = defineProps<{
     />
   </svg>
 
-  <!-- Workspace: desk lamp with light rays, calendar with checkmarks, mug, pencil -->
   <svg
     v-else-if="variant === 'workspace'"
     viewBox="0 0 260 135"
@@ -318,6 +317,7 @@ const { variant = "community" } = defineProps<{
     aria-hidden="true"
     class="doodle-draw pointer-events-none select-none overflow-visible"
   >
+    <!-- Workspace: desk lamp with light rays, calendar with checkmarks, mug, pencil -->
     <!-- Desk line -->
     <path
       d="M14 120C84 117 176 117 246 120"
@@ -442,7 +442,6 @@ const { variant = "community" } = defineProps<{
     />
   </svg>
 
-  <!-- Scroll: legal document with checkmark seal, fountain pen nib, flourish -->
   <svg
     v-else-if="variant === 'scroll'"
     viewBox="0 0 220 130"
@@ -450,6 +449,7 @@ const { variant = "community" } = defineProps<{
     aria-hidden="true"
     class="doodle-draw pointer-events-none select-none overflow-visible"
   >
+    <!-- Scroll: legal document with checkmark seal, fountain pen nib, flourish -->
     <path
       d="M16 116C76 113 144 113 204 116"
       stroke="currentColor"
@@ -553,7 +553,6 @@ const { variant = "community" } = defineProps<{
     />
   </svg>
 
-  <!-- Compass: compass rose, winding dotted trail, map landmarks (for error pages) -->
   <svg
     v-else
     viewBox="0 0 260 150"
@@ -561,6 +560,7 @@ const { variant = "community" } = defineProps<{
     aria-hidden="true"
     class="doodle-draw pointer-events-none select-none overflow-visible"
   >
+    <!-- Compass: compass rose, winding dotted trail, map landmarks (for error pages) -->
     <!-- Winding trail -->
     <path
       d="M20 118C56 126 74 86 112 94C146 102 158 134 202 122C222 116 234 102 242 90"

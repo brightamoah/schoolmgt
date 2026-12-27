@@ -1,4 +1,4 @@
-import type { TenantSummary, ThemeNeutralColor, ThemePrimaryColor } from "@athena/contracts";
+import type { SchoolAddress, SchoolLookup, TenantSummary, ThemeNeutralColor, ThemePrimaryColor } from "@athena/contracts";
 import type { Database, DbClient } from "@athena/database";
 import { isTenantOpen } from "@athena/contracts";
 import { tenants } from "@athena/database";
@@ -51,6 +51,35 @@ export async function findTenantBySlug(
     neutral_color: tenant.neutralColor,
     logo_ref: readLogoRef(tenant.logoUrl),
   };
+}
+
+/** An open tenant's name and main address, found by its ID, short name or any verified address. */
+export async function findTenantAddress(db: DbClient, lookup: SchoolLookup): Promise<SchoolAddress | null> {
+  const tenant = await db.query.tenants.findFirst({
+    where: "host" in lookup
+      ? {
+          domains: {
+            host: lookup.host,
+            verifiedAt: { isNotNull: true },
+          },
+        }
+      : lookup,
+    columns: { name: true, status: true },
+    with: {
+      domains: {
+        where: {
+          verifiedAt: { isNotNull: true },
+        },
+        columns: { host: true },
+        orderBy: { isPrimary: "desc", host: "asc" },
+        limit: 1,
+      },
+    },
+  });
+
+  const host = tenant?.domains[0]?.host;
+  if (!tenant || !host || !isTenantOpen(tenant.status)) return null;
+  return { name: tenant.name, host };
 }
 
 /** Institution settings with every domain, primary first. */

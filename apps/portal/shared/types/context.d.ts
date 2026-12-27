@@ -4,6 +4,8 @@ type PortalContext = {
   tenant?: TenantSummary;
   /** The system's own address, which belongs to no school. */
   systemAddress?: boolean;
+  /** Why this address cannot be shown; the page renders it instead of answering with JSON. */
+  addressError?: { status: number; statusText: string; message: string };
   /** Who made the request, for the audit log. */
   auditActor?: { id: string; name: string };
   /** The request only previewed a change, so there is nothing to record. */

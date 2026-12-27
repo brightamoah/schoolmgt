@@ -14113,24 +14113,52 @@
       "value": "Trouvez votre établissement scolaire"
     },
     "auth.findSchool.description": {
-      "sourceHash": "cf088e89a90291e13de8fffb0a6bdfc8685e6feb16444cb1c8b38b7d5feb203d",
-      "value": "Chaque établissement dispose de sa propre adresse. Saisissez le nom abrégé de votre établissement pour vous y connecter."
+      "sourceHash": "81f53545b6e36eb45eb370c27a2d975df965251cb5fbb2a62b250e777c776b8b",
+      "value": "Chaque établissement scolaire a sa propre adresse. Indiquez-nous celle de votre établissement et nous vous redirigerons vers sa page de connexion."
     },
     "auth.findSchool.label": {
-      "sourceHash": "f8f48ee8414b2be931b7ceeafe173a64ae47cb90fbba9a744ed2850276f23355",
-      "value": "Nom abrégé de l'établissement"
+      "sourceHash": "e2950e92bd0f435f20f0b84f86c20fbb2044a9363841b59d1144a64836f34316",
+      "value": "Ton école"
     },
     "auth.findSchool.help": {
-      "sourceHash": "770ab729528af750ec8f0ec03a4374fae358f23a584bd1d37359a1c0b38e0af8",
-      "value": "La première partie de l'adresse de votre établissement. Elle figure dans le lien que votre établissement vous a envoyé."
+      "sourceHash": "cc4bd8b677ba70206d2cd32f625cb7b329669e5c557386067781ab8acdc9fc21",
+      "value": "Utilisez le nom abrégé, l'adresse ou le numéro d'identification que votre établissement vous a attribué."
     },
     "auth.findSchool.submit": {
       "sourceHash": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
       "value": "Continuer"
     },
-    "auth.findSchool.invalid": {
-      "sourceHash": "3e2b3cef01ddcd669f2cd3b7276df6b311198ae1b8e84a23a88bc325f25450eb",
-      "value": "Saisissez le nom abrégé en utilisant uniquement des lettres, des chiffres et des tirets, ou collez l'adresse de votre établissement."
+    "auth.findSchool.error": {
+      "sourceHash": "87c90f045131c7227017ba1de597ba28563f30ba26ca26794adb19a2b1b7d72d",
+      "value": "Nous n'avons pas pu effectuer la recherche pour le moment. Veuillez réessayer."
+    },
+    "error.noSchoolTitle": {
+      "sourceHash": "ee72661e66ac2fe78510886e34cdc584267574ba1da986b2604cd8a44b811d9a",
+      "value": "Il n'y a pas d'école à cette adresse"
+    },
+    "error.noSchoolText": {
+      "sourceHash": "91bba6a9b4d0c75ddadf87628485c52517feedb5f5a091b2fe52290554b9475f",
+      "value": "Vérifiez qu'il n'y a pas de fautes de frappe dans l'adresse, ou recherchez votre établissement par son nom abrégé."
+    },
+    "error.findSchool": {
+      "sourceHash": "7bd95415f694e0fd5870a6cecfffaaff96bad4ecb3c81de4335cce47231cab7f",
+      "value": "Trouvez votre établissement scolaire"
+    },
+    "error.unavailableTitle": {
+      "sourceHash": "ab827e3fe17da220a9a652087a35d20adda002aa4df887c5d813b2b1e95228f9",
+      "value": "Une erreur s'est produite"
+    },
+    "error.unavailableText": {
+      "sourceHash": "7467c0f87339f7aa9f3b619d7e03e0363b82dc5447567aefdac26e1a3c9255d6",
+      "value": "Cette page n'a pas pu être ouverte pour le moment. Veuillez réessayer dans quelques instants."
+    },
+    "apiErrors.SCHOOL_NO_MATCH": {
+      "sourceHash": "0177f50cfb2659863bd724701112a4e3bf9086a14341979afbbfcfd2e548973b",
+      "value": "Aucune école ne peut rivaliser avec ça. Vérifie l'orthographe ou demande à ton école de te fournir son lien."
+    },
+    "placeholders.schoolSearch": {
+      "sourceHash": "10d6f2cbf6ac1e2b7c56bc1d03910336d716c761b0b333f9ee41bd211af7e636",
+      "value": "par exemple : akoma"
     }
   },
   "es": {
@@ -28247,24 +28275,52 @@
       "value": "Encuentra tu centro educativo"
     },
     "auth.findSchool.description": {
-      "sourceHash": "cf088e89a90291e13de8fffb0a6bdfc8685e6feb16444cb1c8b38b7d5feb203d",
-      "value": "Cada colegio tiene su propia dirección. Introduce el nombre abreviado de tu colegio para iniciar sesión allí."
+      "sourceHash": "81f53545b6e36eb45eb370c27a2d975df965251cb5fbb2a62b250e777c776b8b",
+      "value": "Cada colegio tiene su propia dirección. Indícanos cuál es la tuya y te llevaremos a su página de inicio de sesión."
     },
     "auth.findSchool.label": {
-      "sourceHash": "f8f48ee8414b2be931b7ceeafe173a64ae47cb90fbba9a744ed2850276f23355",
-      "value": "Nombre abreviado del centro educativo"
+      "sourceHash": "e2950e92bd0f435f20f0b84f86c20fbb2044a9363841b59d1144a64836f34316",
+      "value": "Tu colegio"
     },
     "auth.findSchool.help": {
-      "sourceHash": "770ab729528af750ec8f0ec03a4374fae358f23a584bd1d37359a1c0b38e0af8",
-      "value": "La primera parte de la dirección de tu centro educativo. La encontrarás en el enlace que te ha enviado tu centro."
+      "sourceHash": "cc4bd8b677ba70206d2cd32f625cb7b329669e5c557386067781ab8acdc9fc21",
+      "value": "Utiliza el nombre abreviado, la dirección o el número de identificación que te ha facilitado tu centro educativo."
     },
     "auth.findSchool.submit": {
       "sourceHash": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
       "value": "Continuar"
     },
-    "auth.findSchool.invalid": {
-      "sourceHash": "3e2b3cef01ddcd669f2cd3b7276df6b311198ae1b8e84a23a88bc325f25450eb",
-      "value": "Introduce el nombre abreviado utilizando únicamente letras, números y guiones, o pega la dirección de tu centro educativo."
+    "auth.findSchool.error": {
+      "sourceHash": "87c90f045131c7227017ba1de597ba28563f30ba26ca26794adb19a2b1b7d72d",
+      "value": "No hemos podido realizar la búsqueda en este momento. Inténtalo de nuevo, por favor."
+    },
+    "error.noSchoolTitle": {
+      "sourceHash": "ee72661e66ac2fe78510886e34cdc584267574ba1da986b2604cd8a44b811d9a",
+      "value": "En esta dirección no hay ningún colegio"
+    },
+    "error.noSchoolText": {
+      "sourceHash": "91bba6a9b4d0c75ddadf87628485c52517feedb5f5a091b2fe52290554b9475f",
+      "value": "Comprueba que no haya errores ortográficos en la dirección o busca tu centro educativo por su nombre abreviado."
+    },
+    "error.findSchool": {
+      "sourceHash": "7bd95415f694e0fd5870a6cecfffaaff96bad4ecb3c81de4335cce47231cab7f",
+      "value": "Encuentra tu centro educativo"
+    },
+    "error.unavailableTitle": {
+      "sourceHash": "ab827e3fe17da220a9a652087a35d20adda002aa4df887c5d813b2b1e95228f9",
+      "value": "Ha surgido un problema"
+    },
+    "error.unavailableText": {
+      "sourceHash": "7467c0f87339f7aa9f3b619d7e03e0363b82dc5447567aefdac26e1a3c9255d6",
+      "value": "No se ha podido abrir esta página en este momento. Inténtalo de nuevo dentro de un rato."
+    },
+    "apiErrors.SCHOOL_NO_MATCH": {
+      "sourceHash": "0177f50cfb2659863bd724701112a4e3bf9086a14341979afbbfcfd2e548973b",
+      "value": "Ningún colegio se le puede comparar. Comprueba la ortografía o pide a tu colegio que te facilite el enlace."
+    },
+    "placeholders.schoolSearch": {
+      "sourceHash": "10d6f2cbf6ac1e2b7c56bc1d03910336d716c761b0b333f9ee41bd211af7e636",
+      "value": "p. ej., akoma"
     }
   }
 }

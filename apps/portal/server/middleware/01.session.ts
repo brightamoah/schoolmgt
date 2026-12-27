@@ -12,6 +12,9 @@ export default defineHandler(async (event) => {
   const session = await getUserSession(event);
   if (!session.user) return;
 
+  // The error page needs no session, and must not sign anyone out.
+  if (event.context.addressError) return;
+
   // Nobody is signed in on the system's own address.
   if (event.context.systemAddress) {
     await clearUserSession(event);

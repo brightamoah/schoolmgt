@@ -508,11 +508,11 @@
     },
     "findSchool": {
       "title": "Encuentra tu centro educativo",
-      "description": "Cada colegio tiene su propia dirección. Introduce el nombre abreviado de tu colegio para iniciar sesión allí.",
-      "label": "Nombre abreviado del centro educativo",
-      "help": "La primera parte de la dirección de tu centro educativo. La encontrarás en el enlace que te ha enviado tu centro.",
+      "description": "Cada colegio tiene su propia dirección. Indícanos cuál es la tuya y te llevaremos a su página de inicio de sesión.",
+      "label": "Tu colegio",
+      "help": "Utiliza el nombre abreviado, la dirección o el número de identificación que te ha facilitado tu centro educativo.",
       "submit": "Continuar",
-      "invalid": "Introduce el nombre abreviado utilizando únicamente letras, números y guiones, o pega la dirección de tu centro educativo."
+      "error": "No hemos podido realizar la búsqueda en este momento. Inténtalo de nuevo, por favor."
     }
   },
   "account": {
@@ -1017,7 +1017,12 @@
     }
   },
   "error": {
-    "backHome": "Volver a la página de inicio"
+    "backHome": "Volver a la página de inicio",
+    "noSchoolTitle": "En esta dirección no hay ningún colegio",
+    "noSchoolText": "Comprueba que no haya errores ortográficos en la dirección o busca tu centro educativo por su nombre abreviado.",
+    "findSchool": "Encuentra tu centro educativo",
+    "unavailableTitle": "Ha surgido un problema",
+    "unavailableText": "No se ha podido abrir esta página en este momento. Inténtalo de nuevo dentro de un rato."
   },
   "apiErrors": {
     "CATALOG_CODE_INVALID": "Un código solo puede contener letras, números, puntos, guiones y guiones bajos. Utiliza un guión en lugar de un espacio, como KG1-A.",
@@ -1194,7 +1199,8 @@
     "YEAR_NOT_FINISHED": "Los alumnos pueden avanzar una vez que haya pasado {date}.",
     "LEARNERS_NOT_IN_CLASS": "Algunos de estos alumnos ya han abandonado la clase. Actualiza la página e inténtalo de nuevo.",
     "YEAR_ORDER": "Los alumnos solo pueden pasar a un curso superior.",
-    "NO_CLASSES_TO_COPY": "Todas las clases de ese curso ya existen en el nuevo curso."
+    "NO_CLASSES_TO_COPY": "Todas las clases de ese curso ya existen en el nuevo curso.",
+    "SCHOOL_NO_MATCH": "Ningún colegio se le puede comparar. Comprueba la ortografía o pide a tu colegio que te facilite el enlace."
   },
   "recordUses": {
     "lessons": "clases del horario",
@@ -4687,7 +4693,8 @@
     "markCorrection": "Por ejemplo, la suma de la pregunta 4 estaba mal.",
     "district": "p. ej., Ayawaso Oeste",
     "postalCode": "p. ej., GA-123-4567",
-    "schoolSlug": "p. ej., akoma"
+    "schoolSlug": "p. ej., akoma",
+    "schoolSearch": "p. ej., akoma"
   },
   "confirm": {
     "confirm": {
