@@ -7,7 +7,7 @@ export type BatchValue = string | number | null;
 export interface BatchField {
   key: string;
   label: string;
-  type?: "text" | "email" | "number" | "select";
+  type?: "text" | "email" | "number" | "select" | "suggest";
   placeholder?: string;
   required?: boolean;
   maxlength?: number;
@@ -17,6 +17,8 @@ export interface BatchField {
   max?: number;
   step?: number;
   items?: SelectMenuItem[];
+  /** For `suggest`: usual answers; anything else can be typed. */
+  suggestions?: string[];
   /** What a new row starts with; a select needs one. */
   initial?: BatchValue;
 }

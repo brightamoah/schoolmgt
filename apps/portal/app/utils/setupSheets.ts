@@ -44,6 +44,7 @@ import {
   subjectTermSchema,
 } from "@athena/contracts";
 import { plainText, readSheetDate } from "./learnerSheet";
+import { countryCodes, currencyCodes, timeZoneNames } from "./places";
 
 /**
  * The lists of a school as spreadsheet sheets: what each column is, how a cell is read, and how a row
@@ -79,6 +80,12 @@ export interface SetupColumn {
   /** For `choice`: the values, and where their words are. */
   options?: readonly string[];
   words?: (value: string) => string;
+  /** Words a file may also have, such as the stage names of another education system. */
+  otherWords?: (value: string) => string[];
+  /** From A to Z in the file, for long lists. */
+  sorted?: boolean;
+  /** For `text`: what the file's dropdown offers. Reading still accepts other spellings of the same. */
+  list?: readonly string[];
   /** For `reference`: an entry of that sheet, by name or code. */
   sheet?: SetupKey;
   min?: number;
@@ -167,10 +174,12 @@ const address: SetupColumn[] = [
   },
   {
     key: "country_code",
-    kind: "text",
+    kind: "choice",
     label: `${S}.country`,
-    hint: `${S}.countryHint`,
-    maxlength: 2,
+    options: countryCodes,
+    words: value => `countries.${value}`,
+    sorted: true,
+    width: 24,
   },
 ];
 
@@ -228,17 +237,18 @@ export const setupSheets: Record<SetupKey, SetupSheet> = {
       },
       {
         key: "currency",
-        kind: "text",
+        kind: "choice",
         label: `${S}.currency`,
-        hint: "setup.help.currency",
         required: true,
-        maxlength: 3,
+        options: currencyCodes,
+        words: value => `currencies.${value}`,
       },
       {
         key: "timezone",
         kind: "text",
         label: `${S}.timezone`,
         hint: "setup.help.timezone",
+        list: timeZoneNames,
         required: true,
         maxlength: 64,
       },
@@ -484,6 +494,8 @@ export const setupSheets: Record<SetupKey, SetupSheet> = {
         label: "academics.levels.form.stage",
         options: educationStageSchema.options,
         words: value => `settings.schools.stageNames.generic.${value}`,
+        // The template of a new school is made before anyone has chosen its system.
+        otherWords: value => educationSystemSchema.options.map(system => `settings.schools.stageNames.${system}.${value}`),
         width: 24,
       },
       {
@@ -958,7 +970,9 @@ function readCell(column: SetupColumn, value: string, context: SetupContext): un
     case "choice": {
       const plain = plainText(value);
       return column.options!.find(option =>
-        plainText(option) === plain || plainText(context.words(column.words!(option))) === plain);
+        plainText(option) === plain || plainText(context.words(column.words!(option))) === plain)
+      ?? column.options!.find(option =>
+        column.otherWords?.(option).some(word => plainText(context.words(word)) === plain));
     }
     default:
       return value;

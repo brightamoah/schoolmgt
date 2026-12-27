@@ -125,6 +125,7 @@ flowchart TB
 | What are the threats and privacy rules?       | [Threat model & compliance](architecture/security/threat-model-privacy-compliance.md)                                                   |
 | How do we test it?                            | [Test strategy](testing/test-strategy.md)                                                                                  |
 | How do I test everything by hand?             | [End-to-end testing guide](testing/end-to-end-testing.md) |
+| How do I test each type of school?            | [Testing each type of school](testing/school-types.md) |
 | How do we deploy and roll back?               | [CI/CD & infrastructure](operations/cicd-environments-infrastructure.md)                                                       |
 | How do we host and migrate the services?      | [Hosting & deployment](guides/hosting-services.md)                                                                         |
 | How do we monitor and recover?                | [Observability, SRE & DR](operations/observability-sre-dr.md)                                                                  |
@@ -219,6 +220,7 @@ flowchart TB
 | --- | --- |
 | [Test strategy](testing/test-strategy.md)                                          | Pyramid, Workers tests, contracts, E2E, a11y, load, security, UAT        |
 | [End-to-end testing guide](testing/end-to-end-testing.md) | Manual run through every feature, with expected results |
+| [Testing each type of school](testing/school-types.md) | Nine ready-made schools with Excel files, steps and expected results |
 
 ### Operations (`operations`)
 

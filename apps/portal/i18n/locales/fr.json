@@ -87,7 +87,8 @@
       "email": "Ce n'est pas une adresse e-mail"
     },
     "yes": "Oui",
-    "no": "Non"
+    "no": "Non",
+    "useValue": "Utilisez « {value} »"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -1484,8 +1485,8 @@
         "city": "Ville ou commune",
         "region": "Région ou département",
         "postalCode": "Code postal",
-        "country": "Indicatif pays",
-        "countryHint": "Deux lettres, par exemple GH.",
+        "country": "Pays",
+        "countryHint": "Détermine la manière dont les numéros de téléphone, les régions et les jours fériés sont lus.",
         "status": "Statut",
         "isMain": "Campus principal",
         "isMainHint": "Le campus principal est utilisé lorsqu'aucune autre option n'est sélectionnée.",
@@ -4825,7 +4826,7 @@
     "moveReason": "Par exemple : la famille a déménagé dans une autre ville",
     "houseCode": "par exemple : ROUGE",
     "nationalId": "par exemple : GHA-123456789-0",
-    "religion": "par exemple : Christian",
+    "religion": "Sélectionnez ou saisissez",
     "admissionNumber": "par exemple : 2026-0042",
     "examIndex": "par exemple : 0101234567",
     "support": "par exemple : caractères agrandis, temps supplémentaire lors des examens",
@@ -4838,7 +4839,6 @@
     "campusCode": "par exemple : ELG",
     "city": "par exemple : Accra",
     "region": "par exemple : le Grand Accra",
-    "country": "GH",
     "schoolName": "par exemple : le centre d'apprentissage Akoma",
     "schoolCode": "par exemple : ALC",
     "registration": "par exemple : GES/PR/1234",
@@ -4850,7 +4850,11 @@
     "district": "par exemple : Ayawaso-Ouest",
     "postalCode": "par exemple : GA-123-4567",
     "schoolSlug": "par exemple : akoma",
-    "schoolSearch": "par exemple : akoma"
+    "schoolSearch": "par exemple : akoma",
+    "countryChoose": "Choisissez un pays",
+    "countrySearch": "Saisissez un nom ou un code, par exemple GH",
+    "currencySearch": "Saisissez un code, un nom ou un pays",
+    "chooseOrType": "Sélectionnez une option ou saisissez la vôtre"
   },
   "confirm": {
     "confirm": {
@@ -5089,7 +5093,6 @@
     },
     "help": {
       "code": "Court et sans espaces. Il identifie l'entrée ; ainsi, un nouveau code crée une nouvelle entrée.",
-      "currency": "Trois lettres, comme GHS",
       "timezone": "par exemple : Afrique/Accra",
       "website": "par exemple : https://school.edu.gh",
       "current": "Cochez « Oui » pour l'année en cours. Les années suivantes sont mises à jour sur la page « Calendrier »."
@@ -5205,5 +5208,40 @@
     "keepOpen": "Laissez cette page ouverte jusqu'à ce que ce soit terminé.",
     "failed": "Impossible d'exécuter {count} | Impossible d'exécuter {count} | Impossible d'exécuter {count}",
     "stop": "Arrêt"
+  },
+  "options": {
+    "titles": {
+      "mr": "Monsieur",
+      "mrs": "Madame",
+      "miss": "Mademoiselle",
+      "ms": "Mme",
+      "dr": "Dr",
+      "prof": "Prof.",
+      "rev": "Révérend",
+      "alhaji": "Alhaji",
+      "hajia": "Hajia",
+      "nana": "Nana"
+    },
+    "religions": {
+      "traditional": "Religion traditionnelle",
+      "none": "Sans religion",
+      "christian": "Christian",
+      "muslim": "musulman",
+      "hindu": "hindou",
+      "buddhist": "bouddhiste",
+      "jewish": "juif"
+    },
+    "departments": {
+      "languages": "Langues",
+      "mathematics": "Mathématiques",
+      "science": "Sciences",
+      "humanities": "Sciences humaines",
+      "arts": "Arts créatifs",
+      "business": "Affaires",
+      "technical": "Technique",
+      "computing": "Informatique",
+      "sports": "Sports",
+      "administration": "Administration"
+    }
   }
 }

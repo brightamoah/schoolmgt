@@ -4,11 +4,13 @@ import type { SelectMenuItem } from "@nuxt/ui";
 import type { BatchField, BatchValue } from "~/utils/batchRows";
 import { catalogStatusSchema } from "@athena/contracts";
 
-const { institutionId, programme = null, codes = [] } = defineProps<{
+const { institutionId, programme = null, codes = [], awards = [] } = defineProps<{
   institutionId: string;
   programme?: Programme | null;
   /** Codes already used. */
   codes?: string[];
+  /** Awards of the other programmes. */
+  awards?: (string | null)[];
 }>();
 
 const emit = defineEmits<{
@@ -75,6 +77,8 @@ async function submit() {
   }
 }
 
+const awardItems = computed<string[]>(() => mergeSuggestions(awards, awardSuggestions));
+
 const fields = computed<BatchField[]>(() => [
   {
     key: "code",
@@ -93,6 +97,8 @@ const fields = computed<BatchField[]>(() => [
   },
   {
     key: "award",
+    type: "suggest",
+    suggestions: awardItems.value,
     label: t("academics.programmes.form.award"),
     placeholder: t("academics.programmes.form.awardHint"),
     maxlength: 80,
@@ -188,11 +194,11 @@ async function addAll(rows: Record<string, BatchValue>[]) {
             :label="t('academics.programmes.form.award')"
             name="award"
           >
-            <UInput
+            <FormSuggestInput
               v-model="state.award"
-              :maxlength="80"
+              :suggestions="awardItems"
               :placeholder="t('academics.programmes.form.awardHint')"
-              class="w-full"
+              :maxlength="80"
             />
           </UFormField>
 

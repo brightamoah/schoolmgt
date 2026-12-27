@@ -63,6 +63,11 @@ const sameTime = computed<TimetableEntry[]>(() =>
 function className(id: string): string {
   return timetable.classes.find(item => item.id === id)?.name ?? "";
 }
+const roomItems = computed<string[]>(() =>
+  mergeSuggestions([
+    ...timetable.entries,
+    ...entries,
+  ].map(entry => entry.room)));
 const teacherItems = computed<SelectMenuItem[]>(() => [
   {
     label: t("schedule.lesson.noTeacher"),
@@ -193,11 +198,11 @@ function clear() {
           :label="t('schedule.lesson.room')"
           :error="roomClash || undefined"
         >
-          <UInput
+          <FormSuggestInput
             v-model="state.room"
+            :suggestions="roomItems"
             :placeholder="t('placeholders.room')"
             :maxlength="60"
-            class="w-full"
           />
         </UFormField>
 

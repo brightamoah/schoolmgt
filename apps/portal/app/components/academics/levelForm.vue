@@ -4,11 +4,13 @@ import type { SelectMenuItem } from "@nuxt/ui";
 import type { BatchField, BatchValue } from "~/utils/batchRows";
 import { educationStageSchema, systemStages } from "@athena/contracts";
 
-const { institutionId, level = null, codes = [] } = defineProps<{
+const { institutionId, level = null, codes = [], exams = [] } = defineProps<{
   institutionId: string;
   level?: EducationLevel | null;
   /** Codes already used. */
   codes?: string[];
+  /** Exams of the other levels. */
+  exams?: (string | null)[];
 }>();
 
 const emit = defineEmits<{
@@ -90,6 +92,8 @@ async function submit() {
   }
 }
 
+const examItems = computed<string[]>(() => mergeSuggestions(exams, examSuggestions(current.value?.education_system)));
+
 const fields = computed<BatchField[]>(() => [
   {
     key: "code",
@@ -116,6 +120,8 @@ const fields = computed<BatchField[]>(() => [
   },
   {
     key: "exam",
+    type: "suggest",
+    suggestions: examItems.value,
     label: t("academics.levels.form.exam"),
     placeholder: t("placeholders.externalExam"),
     maxlength: 60,
@@ -248,11 +254,11 @@ async function addAll(rows: Record<string, BatchValue>[]) {
             :description="t('academics.levels.form.examHint')"
             name="externalExam"
           >
-            <UInput
+            <FormSuggestInput
               v-model="state.externalExam"
+              :suggestions="examItems"
               :placeholder="t('placeholders.externalExam')"
               :maxlength="60"
-              class="w-full"
             />
           </UFormField>
         </div>

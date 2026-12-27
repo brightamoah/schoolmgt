@@ -214,6 +214,7 @@ function actions(course: Course): DropdownMenuItem[][] {
       :institution-id="current.id"
       :course="editing"
       :codes="courses.map(item => item.code)"
+      :departments="courses.map(item => item.department)"
       @saved="refresh()"
     />
   </div>

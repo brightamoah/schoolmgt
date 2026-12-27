@@ -283,6 +283,7 @@ function onSaved() {
       :institution-id="current.id"
       :level="editing"
       :codes="levels.map(item => item.code)"
+      :exams="levels.map(item => item.external_exam)"
       @saved="onSaved"
     />
   </div>

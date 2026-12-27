@@ -9,7 +9,7 @@ const kinds: Partial<Record<SetupColumn["kind"], TemplateColumn["type"]>> = {
 
 /** The setup sheets in the page's language: their words, and the Excel files people fill in. */
 export function useSetupSheets() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { user } = useUserSession();
   const { can } = usePermissions();
   const { current } = useCurrentInstitution();
@@ -19,10 +19,15 @@ export function useSetupSheets() {
 
   /** Stages have the names of the school's own system, such as "Junior High School (JHS)". */
   const words: Words = (key) => {
-    const stage = /^settings\.schools\.stageNames\.generic\.(\w+)$/.exec(key)?.[1];
-    return stage
-      ? stageName(current.value?.education_system ?? "ghana", stage as Parameters<typeof stageName>[1])
-      : t(key);
+    const [, system, stage] = /^settings\.schools\.stageNames\.(\w+)\.(\w+)$/.exec(key) ?? [];
+    return system && stage
+      ? stageName(...[
+          system === "generic"
+            ? current.value?.education_system ?? "ghana"
+            : system,
+          stage,
+        ] as Parameters<typeof stageName>)
+      : placeWords(key, locale.value) ?? t(key);
   };
 
   /** The sheets this person may save. */
@@ -46,7 +51,9 @@ export function useSetupSheets() {
         : column.options;
       const list: TemplateList | undefined = column.kind === "choice"
         ? {
-            values: options!.map(option => words(column.words!(option))),
+            values: column.sorted
+              ? options!.map(option => words(column.words!(option))).sort((a, b) => a.localeCompare(b, locale.value))
+              : options!.map(option => words(column.words!(option))),
           }
         : column.kind === "yesno"
           ? {
@@ -57,7 +64,9 @@ export function useSetupSheets() {
             }
           : column.kind === "reference"
             ? choices(column.sheet!, included, records)
-            : undefined;
+            : column.list && {
+              values: [...column.list],
+            };
       return {
         key: column.key,
         label: t(column.label),

@@ -190,25 +190,11 @@ export function useSchoolForm() {
       : t(`settings.schools.stageNames.generic.${stage}`);
   }
 
-  function supported(key: "timeZone" | "currency"): string[] {
-    return typeof Intl.supportedValuesOf === "function"
-      ? Intl.supportedValuesOf(key)
-      : [];
-  }
-
   function timeZones(current: string): string[] {
     return Array.from(new Set([
-      "UTC",
-      ...supported("timeZone"),
+      ...timeZoneNames,
       current,
     ]));
-  }
-
-  function currencies(current: string): string[] {
-    return Array.from(new Set([
-      ...supported("currency"),
-      current,
-    ].filter(Boolean)));
   }
 
   return {
@@ -216,7 +202,6 @@ export function useSchoolForm() {
     toBody,
     stageName,
     timeZones,
-    currencies,
     typeItems,
     calendarItems,
     statusItems,

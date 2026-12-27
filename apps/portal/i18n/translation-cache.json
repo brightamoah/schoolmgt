@@ -2741,12 +2741,12 @@
       "value": "Code postal"
     },
     "settings.schools.form.country": {
-      "sourceHash": "b5bf7a53414612916d460025f950bc70942fc02ce72d0a990db3a079f471ca55",
-      "value": "Indicatif pays"
+      "sourceHash": "701d021d08c54579f23343581e45b65ffb1150b2c99f94352fdac4b7036dbbd5",
+      "value": "Pays"
     },
     "settings.schools.form.countryHint": {
-      "sourceHash": "92a374f1ab67674f8e00bb43b235ec61e3586433c278e3d0686c6e4458e35342",
-      "value": "Deux lettres, par exemple GH."
+      "sourceHash": "d9aa768e6e5fa0a49e1cabe75ba4f33a7b93e0c323c6ce660cb2cd02a37c9775",
+      "value": "Détermine la manière dont les numéros de téléphone, les régions et les jours fériés sont lus."
     },
     "settings.schools.form.status": {
       "sourceHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
@@ -11981,8 +11981,8 @@
       "value": "par exemple : GHA-123456789-0"
     },
     "placeholders.religion": {
-      "sourceHash": "9f6274a48b6c4a00c70e2a7e676f9ff18b58ec62ebef4fc1e8be778fe992d545",
-      "value": "par exemple : Christian"
+      "sourceHash": "3b715e6d093027d4983dbbbd53c1cef607becbd74e75c6f7f23ae13478c8753a",
+      "value": "Sélectionnez ou saisissez"
     },
     "placeholders.admissionNumber": {
       "sourceHash": "141d70eca5beaf0e06b9f8d072f260cbf0a3c17f9081cf8cd52974288a2bba7b",
@@ -12031,10 +12031,6 @@
     "placeholders.region": {
       "sourceHash": "a1f74498b639b6614124b4b4c1f310b861d592ff1b1f544073010026e20fda44",
       "value": "par exemple : le Grand Accra"
-    },
-    "placeholders.country": {
-      "sourceHash": "a7770c6daaa4bdc22db60e2ad2d61f8a94b14b88e42865a93267469abb4cc365",
-      "value": "GH"
     },
     "placeholders.schoolName": {
       "sourceHash": "bf6c7718d71e78db1330683081507bf34cf5357271a12174a161c5b55586f8c0",
@@ -13820,10 +13816,6 @@
       "sourceHash": "06fb1da5adb6657759b54f232147fcf7c563a8baf359acba73c1b39dfd223a69",
       "value": "Court et sans espaces. Il identifie l'entrée ; ainsi, un nouveau code crée une nouvelle entrée."
     },
-    "setup.help.currency": {
-      "sourceHash": "f9f4c1e7a49fa79cdd507478ee430e77311f60ca606b27371f297b3d7c8c2a1a",
-      "value": "Trois lettres, comme GHS"
-    },
     "setup.help.timezone": {
       "sourceHash": "239e9fc2674dd12fc841f48c6c401162772c0981214ac794774c84a48a60bde8",
       "value": "par exemple : Afrique/Accra"
@@ -14715,6 +14707,134 @@
     "schedule.week.layout.rows": {
       "sourceHash": "af948afe6f5f5daa88f52157796ab7715ff6d06c7abe38c0737206577e85b95c",
       "value": "Jours restants"
+    },
+    "common.useValue": {
+      "sourceHash": "14315e6b44429cc50133fddca0a2142a50b7b9837c25126d4442057af5ac20f6",
+      "value": "Utilisez « {value} »"
+    },
+    "placeholders.countryChoose": {
+      "sourceHash": "19323e2d92e71dc6c99394bc714a9912d38af964218be630e3bac64f0ca99e3d",
+      "value": "Choisissez un pays"
+    },
+    "placeholders.countrySearch": {
+      "sourceHash": "17766224b03cdc20aca9e8c9cbd1ce58bc2f5fa8575d710e3a763c12e10fff15",
+      "value": "Saisissez un nom ou un code, par exemple GH"
+    },
+    "placeholders.currencySearch": {
+      "sourceHash": "8ce9ee38c7068bca80fc5a27c3eab6f3eda36c396ad2f54b4987d5e79bbfce13",
+      "value": "Saisissez un code, un nom ou un pays"
+    },
+    "placeholders.chooseOrType": {
+      "sourceHash": "c6317d40096f43333e8e2f095e0207760be76e4f5905124a18e39af2b4c1e073",
+      "value": "Sélectionnez une option ou saisissez la vôtre"
+    },
+    "options.titles.mr": {
+      "sourceHash": "7820f1b6fd39bb5b0c5e597637fbdd1c08741651302f45e48116a18fda4b4f75",
+      "value": "Monsieur"
+    },
+    "options.titles.mrs": {
+      "sourceHash": "d94e462ba29cdf4f9ea4632636b3c1cf0546a0add5fca8bfbb15bd394248f18f",
+      "value": "Madame"
+    },
+    "options.titles.miss": {
+      "sourceHash": "0317c92ad78c13c7887310bac1e747e6c5b6da7f619ab9e7b66481c7cbab86cb",
+      "value": "Mademoiselle"
+    },
+    "options.titles.ms": {
+      "sourceHash": "7887043af41d6abec85ac089d5c4c0499224ad30449b33cceef4a34f83501d06",
+      "value": "Mme"
+    },
+    "options.titles.dr": {
+      "sourceHash": "18da5e45a47fa94496ccb43902957817dbff6cdab09a3cf892249140615ed75c",
+      "value": "Dr"
+    },
+    "options.titles.prof": {
+      "sourceHash": "3f72be4aa269999989b715512d1e2db82d919d574d9b6a55a905e518084bd223",
+      "value": "Prof."
+    },
+    "options.titles.rev": {
+      "sourceHash": "061c0460bdaab2ce6572e031721537dec587f97ce4c1308b6903b76ff5be33e5",
+      "value": "Révérend"
+    },
+    "options.titles.alhaji": {
+      "sourceHash": "04e0b629840c66e11e3d07bdf7d0d60a47e40c7c30e9be6bcbdc7131a7ab1f8d",
+      "value": "Alhaji"
+    },
+    "options.titles.hajia": {
+      "sourceHash": "76fd18749f0dfc384aed5a39e19f63bd374b94b35cb9967352de18dc34a88331",
+      "value": "Hajia"
+    },
+    "options.titles.nana": {
+      "sourceHash": "e88b2fc6d24e692070793cd7f3a09ea42e11c925c817365cb345440ebc99f1e3",
+      "value": "Nana"
+    },
+    "options.religions.traditional": {
+      "sourceHash": "8aff883a106d9168b70b96ff10116f26054c2b36c9f30c2aeee1f2c3518e26af",
+      "value": "Religion traditionnelle"
+    },
+    "options.religions.none": {
+      "sourceHash": "aecc5906b0be3ebfa5a6eea2fd3f5c35e8aa7b267e927889acd124d233f201ff",
+      "value": "Sans religion"
+    },
+    "options.departments.languages": {
+      "sourceHash": "318655cea4bd2096fbfad433d7c019bac40750d1a456fc34d366df41fcc77197",
+      "value": "Langues"
+    },
+    "options.departments.mathematics": {
+      "sourceHash": "cdba6dc33e22fb468026fce488b4a6dc484e9647345ee03901eb8fc3b0ee1693",
+      "value": "Mathématiques"
+    },
+    "options.departments.science": {
+      "sourceHash": "9d948c73e0ad7a5a213a5e7e00b962531ca6b07992a06bd8c2fc2ac5ae23c51b",
+      "value": "Sciences"
+    },
+    "options.departments.humanities": {
+      "sourceHash": "a76cc9a36c0708c5943308d79faa934d7d4aecc39c8ff25e0735a160d2368fa6",
+      "value": "Sciences humaines"
+    },
+    "options.departments.arts": {
+      "sourceHash": "d87c312f3dcc038d0ab0f3bdee2e9573a7704dfe94146d133570b5215b3c48d8",
+      "value": "Arts créatifs"
+    },
+    "options.departments.business": {
+      "sourceHash": "76f68a75f01ed76f5a02ada71a3765a38ef2c45ba99106ee5a4bd5678d7bbdd0",
+      "value": "Affaires"
+    },
+    "options.departments.technical": {
+      "sourceHash": "e851504f43bf3c8211004193e5de258134159ac0c863cd002e58828725a8d112",
+      "value": "Technique"
+    },
+    "options.departments.computing": {
+      "sourceHash": "f035532aaeffefa2090a16e92cbfc0538a7726f523ee46ff544410e141de51db",
+      "value": "Informatique"
+    },
+    "options.departments.sports": {
+      "sourceHash": "9b1f5daf0a3d610e5a819b6c7664ffde2ea2f299fb1cacedfc6d1b68bed5e351",
+      "value": "Sports"
+    },
+    "options.departments.administration": {
+      "sourceHash": "4b42c6690ebeb867e96784025c16e1b109cf5b688cadce26dd9355a22cc3ad7d",
+      "value": "Administration"
+    },
+    "options.religions.christian": {
+      "sourceHash": "67e0082893e848c8706431c32dea6c3ca86c488ae24ee6b0661489cb8b3bb78a",
+      "value": "Christian"
+    },
+    "options.religions.muslim": {
+      "sourceHash": "8992ef9d0ddc1dd512463e9d6526a9b0a4cd635e704a96e72131caef683adc60",
+      "value": "musulman"
+    },
+    "options.religions.hindu": {
+      "sourceHash": "60d5126e0cb363fae4e316df41727366adeed73f61dca1a6183fcf7d18e76cd0",
+      "value": "hindou"
+    },
+    "options.religions.buddhist": {
+      "sourceHash": "bfc53babdc2de5c26cbf71f9b9bb05b36f1acda8565834074a3b419826143081",
+      "value": "bouddhiste"
+    },
+    "options.religions.jewish": {
+      "sourceHash": "24c22477e62eebee20d0fe36e5b9d68f40908d3456ff90588cef4e399d995cf6",
+      "value": "juif"
     }
   },
   "es": {
@@ -17459,12 +17579,12 @@
       "value": "Código postal"
     },
     "settings.schools.form.country": {
-      "sourceHash": "b5bf7a53414612916d460025f950bc70942fc02ce72d0a990db3a079f471ca55",
-      "value": "Código de país"
+      "sourceHash": "701d021d08c54579f23343581e45b65ffb1150b2c99f94352fdac4b7036dbbd5",
+      "value": "País"
     },
     "settings.schools.form.countryHint": {
-      "sourceHash": "92a374f1ab67674f8e00bb43b235ec61e3586433c278e3d0686c6e4458e35342",
-      "value": "Dos letras, por ejemplo, GH."
+      "sourceHash": "d9aa768e6e5fa0a49e1cabe75ba4f33a7b93e0c323c6ce660cb2cd02a37c9775",
+      "value": "Determina cómo se leen los números de teléfono, las regiones y los días festivos."
     },
     "settings.schools.form.status": {
       "sourceHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
@@ -26699,8 +26819,8 @@
       "value": "p. ej., GHA-123456789-0"
     },
     "placeholders.religion": {
-      "sourceHash": "9f6274a48b6c4a00c70e2a7e676f9ff18b58ec62ebef4fc1e8be778fe992d545",
-      "value": "p. ej., Christian"
+      "sourceHash": "3b715e6d093027d4983dbbbd53c1cef607becbd74e75c6f7f23ae13478c8753a",
+      "value": "Selecciona o escribe"
     },
     "placeholders.admissionNumber": {
       "sourceHash": "141d70eca5beaf0e06b9f8d072f260cbf0a3c17f9081cf8cd52974288a2bba7b",
@@ -26749,10 +26869,6 @@
     "placeholders.region": {
       "sourceHash": "a1f74498b639b6614124b4b4c1f310b861d592ff1b1f544073010026e20fda44",
       "value": "p. ej., Gran Accra"
-    },
-    "placeholders.country": {
-      "sourceHash": "a7770c6daaa4bdc22db60e2ad2d61f8a94b14b88e42865a93267469abb4cc365",
-      "value": "GH"
     },
     "placeholders.schoolName": {
       "sourceHash": "bf6c7718d71e78db1330683081507bf34cf5357271a12174a161c5b55586f8c0",
@@ -28538,10 +28654,6 @@
       "sourceHash": "06fb1da5adb6657759b54f232147fcf7c563a8baf359acba73c1b39dfd223a69",
       "value": "Corto y sin espacios. Identifica la entrada, por lo que cada nuevo código añade una nueva entrada."
     },
-    "setup.help.currency": {
-      "sourceHash": "f9f4c1e7a49fa79cdd507478ee430e77311f60ca606b27371f297b3d7c8c2a1a",
-      "value": "Tres letras, como GHS"
-    },
     "setup.help.timezone": {
       "sourceHash": "239e9fc2674dd12fc841f48c6c401162772c0981214ac794774c84a48a60bde8",
       "value": "p. ej., África/Accra"
@@ -29433,6 +29545,134 @@
     "schedule.week.layout.rows": {
       "sourceHash": "af948afe6f5f5daa88f52157796ab7715ff6d06c7abe38c0737206577e85b95c",
       "value": "Días que faltan"
+    },
+    "common.useValue": {
+      "sourceHash": "14315e6b44429cc50133fddca0a2142a50b7b9837c25126d4442057af5ac20f6",
+      "value": "Utiliza «{value}»"
+    },
+    "placeholders.countryChoose": {
+      "sourceHash": "19323e2d92e71dc6c99394bc714a9912d38af964218be630e3bac64f0ca99e3d",
+      "value": "Elige un país"
+    },
+    "placeholders.countrySearch": {
+      "sourceHash": "17766224b03cdc20aca9e8c9cbd1ce58bc2f5fa8575d710e3a763c12e10fff15",
+      "value": "Escribe un nombre o un código, p. ej., GH"
+    },
+    "placeholders.currencySearch": {
+      "sourceHash": "8ce9ee38c7068bca80fc5a27c3eab6f3eda36c396ad2f54b4987d5e79bbfce13",
+      "value": "Escribe un código, un nombre o un país"
+    },
+    "placeholders.chooseOrType": {
+      "sourceHash": "c6317d40096f43333e8e2f095e0207760be76e4f5905124a18e39af2b4c1e073",
+      "value": "Elige una opción o escribe la tuya propia"
+    },
+    "options.titles.mr": {
+      "sourceHash": "7820f1b6fd39bb5b0c5e597637fbdd1c08741651302f45e48116a18fda4b4f75",
+      "value": "Sr."
+    },
+    "options.titles.mrs": {
+      "sourceHash": "d94e462ba29cdf4f9ea4632636b3c1cf0546a0add5fca8bfbb15bd394248f18f",
+      "value": "Sra."
+    },
+    "options.titles.miss": {
+      "sourceHash": "0317c92ad78c13c7887310bac1e747e6c5b6da7f619ab9e7b66481c7cbab86cb",
+      "value": "Señorita"
+    },
+    "options.titles.ms": {
+      "sourceHash": "7887043af41d6abec85ac089d5c4c0499224ad30449b33cceef4a34f83501d06",
+      "value": "Sra."
+    },
+    "options.titles.dr": {
+      "sourceHash": "18da5e45a47fa94496ccb43902957817dbff6cdab09a3cf892249140615ed75c",
+      "value": "Dr."
+    },
+    "options.titles.prof": {
+      "sourceHash": "3f72be4aa269999989b715512d1e2db82d919d574d9b6a55a905e518084bd223",
+      "value": "Prof."
+    },
+    "options.titles.rev": {
+      "sourceHash": "061c0460bdaab2ce6572e031721537dec587f97ce4c1308b6903b76ff5be33e5",
+      "value": "Reverendo"
+    },
+    "options.titles.alhaji": {
+      "sourceHash": "04e0b629840c66e11e3d07bdf7d0d60a47e40c7c30e9be6bcbdc7131a7ab1f8d",
+      "value": "Alhaji"
+    },
+    "options.titles.hajia": {
+      "sourceHash": "76fd18749f0dfc384aed5a39e19f63bd374b94b35cb9967352de18dc34a88331",
+      "value": "Hajia"
+    },
+    "options.titles.nana": {
+      "sourceHash": "e88b2fc6d24e692070793cd7f3a09ea42e11c925c817365cb345440ebc99f1e3",
+      "value": "Nana"
+    },
+    "options.religions.traditional": {
+      "sourceHash": "8aff883a106d9168b70b96ff10116f26054c2b36c9f30c2aeee1f2c3518e26af",
+      "value": "Religión tradicional"
+    },
+    "options.religions.none": {
+      "sourceHash": "aecc5906b0be3ebfa5a6eea2fd3f5c35e8aa7b267e927889acd124d233f201ff",
+      "value": "Sin religión"
+    },
+    "options.departments.languages": {
+      "sourceHash": "318655cea4bd2096fbfad433d7c019bac40750d1a456fc34d366df41fcc77197",
+      "value": "Idiomas"
+    },
+    "options.departments.mathematics": {
+      "sourceHash": "cdba6dc33e22fb468026fce488b4a6dc484e9647345ee03901eb8fc3b0ee1693",
+      "value": "Matemáticas"
+    },
+    "options.departments.science": {
+      "sourceHash": "9d948c73e0ad7a5a213a5e7e00b962531ca6b07992a06bd8c2fc2ac5ae23c51b",
+      "value": "Ciencia"
+    },
+    "options.departments.humanities": {
+      "sourceHash": "a76cc9a36c0708c5943308d79faa934d7d4aecc39c8ff25e0735a160d2368fa6",
+      "value": "Humanidades"
+    },
+    "options.departments.arts": {
+      "sourceHash": "d87c312f3dcc038d0ab0f3bdee2e9573a7704dfe94146d133570b5215b3c48d8",
+      "value": "Artes creativas"
+    },
+    "options.departments.business": {
+      "sourceHash": "76f68a75f01ed76f5a02ada71a3765a38ef2c45ba99106ee5a4bd5678d7bbdd0",
+      "value": "Negocios"
+    },
+    "options.departments.technical": {
+      "sourceHash": "e851504f43bf3c8211004193e5de258134159ac0c863cd002e58828725a8d112",
+      "value": "Técnico"
+    },
+    "options.departments.computing": {
+      "sourceHash": "f035532aaeffefa2090a16e92cbfc0538a7726f523ee46ff544410e141de51db",
+      "value": "Informática"
+    },
+    "options.departments.sports": {
+      "sourceHash": "9b1f5daf0a3d610e5a819b6c7664ffde2ea2f299fb1cacedfc6d1b68bed5e351",
+      "value": "Deportes"
+    },
+    "options.departments.administration": {
+      "sourceHash": "4b42c6690ebeb867e96784025c16e1b109cf5b688cadce26dd9355a22cc3ad7d",
+      "value": "Administración"
+    },
+    "options.religions.christian": {
+      "sourceHash": "67e0082893e848c8706431c32dea6c3ca86c488ae24ee6b0661489cb8b3bb78a",
+      "value": "Cristiano"
+    },
+    "options.religions.muslim": {
+      "sourceHash": "8992ef9d0ddc1dd512463e9d6526a9b0a4cd635e704a96e72131caef683adc60",
+      "value": "musulmán"
+    },
+    "options.religions.hindu": {
+      "sourceHash": "60d5126e0cb363fae4e316df41727366adeed73f61dca1a6183fcf7d18e76cd0",
+      "value": "hindú"
+    },
+    "options.religions.buddhist": {
+      "sourceHash": "bfc53babdc2de5c26cbf71f9b9bb05b36f1acda8565834074a3b419826143081",
+      "value": "budista"
+    },
+    "options.religions.jewish": {
+      "sourceHash": "24c22477e62eebee20d0fe36e5b9d68f40908d3456ff90588cef4e399d995cf6",
+      "value": "judío"
     }
   }
 }

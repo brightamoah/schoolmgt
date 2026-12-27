@@ -44,6 +44,9 @@ const FIXED_LENGTHS: Record<string, number> = {
   234: 10,
 };
 
+/** Countries whose numbers start with a 0 that stays after the country code: `+225 07 …`. */
+const KEEPS_FIRST_ZERO = new Set(["CI", "BJ"]);
+
 export const DEFAULT_PHONE_COUNTRY = "GH";
 
 /** Returns the E.164 form of `input`, or `null` when it cannot be a phone number. */
@@ -51,7 +54,8 @@ export function normalisePhoneNumber(input: string, country: string | null = DEF
   const cleaned = input.trim().replace(/[\s\-().]/g, "");
   if (cleaned.length === 0) return null;
 
-  const callingCode = CALLING_CODES[(country ?? DEFAULT_PHONE_COUNTRY).toUpperCase()];
+  const countryCode = (country ?? DEFAULT_PHONE_COUNTRY).toUpperCase();
+  const callingCode = CALLING_CODES[countryCode];
   let digits: string;
 
   if (cleaned.startsWith("+")) {
@@ -62,7 +66,9 @@ export function normalisePhoneNumber(input: string, country: string | null = DEF
   }
   else if (cleaned.startsWith("0")) {
     if (!callingCode) return null;
-    digits = callingCode + cleaned.slice(1);
+    digits = callingCode + (KEEPS_FIRST_ZERO.has(countryCode)
+      ? cleaned
+      : cleaned.slice(1));
   }
   else if (callingCode && cleaned.startsWith(callingCode) && cleaned.length > 10) {
     digits = cleaned;

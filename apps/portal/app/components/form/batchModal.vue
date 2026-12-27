@@ -260,6 +260,15 @@ function submit() {
                   @keydown.enter="next($event, index)"
                 />
 
+                <FormSuggestInput
+                  v-else-if="field.type === 'suggest'"
+                  v-model="(row.values[field.key] as string)"
+                  :suggestions="field.suggestions ?? []"
+                  :placeholder="field.placeholder"
+                  :maxlength="field.maxlength"
+                  :aria-label="field.label"
+                />
+
                 <UInput
                   v-else
                   v-model="(row.values[field.key] as string)"

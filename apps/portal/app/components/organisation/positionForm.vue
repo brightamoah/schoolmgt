@@ -14,6 +14,7 @@ const emit = defineEmits<{ saved: [] }>();
 const open = defineModel<boolean>("open", { default: false });
 
 const { t } = useI18n();
+const optionWords = useOptionWords();
 const confirmSave = useConfirmSave();
 const { run, pending } = useApiAction();
 const { institutions } = useCurrentInstitution();
@@ -50,6 +51,8 @@ const { data: staffData, status: staffStatus } = useFetch<{ data: StaffOption[] 
 });
 const staffItems = computed<SelectMenuItem[]>(() =>
   (staffData.value?.data ?? []).map(person => ({ label: person.name, value: person.user_id })));
+const departmentItems = computed<string[]>(() =>
+  mergeSuggestions(positions.map(item => item.department), optionWords("departments")));
 const parentItems = computed<SelectMenuItem[]>(() => [
   {
     label: t("organisation.form.top"),
@@ -145,11 +148,11 @@ async function submit() {
         </UFormField>
 
         <UFormField :label="t('organisation.form.department')">
-          <UInput
+          <FormSuggestInput
             v-model="state.department"
+            :suggestions="departmentItems"
             :placeholder="t('placeholders.department')"
             :maxlength="80"
-            class="w-full"
           />
         </UFormField>
 

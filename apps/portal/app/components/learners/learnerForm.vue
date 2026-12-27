@@ -64,6 +64,7 @@ interface LearnerState {
 }
 
 const { t, locale } = useI18n();
+const optionWords = useOptionWords();
 const confirmSave = useConfirmSave();
 const terms = useAcademicTerms();
 const { can } = usePermissions();
@@ -173,16 +174,6 @@ const externalExam = computed<string | null>(() => {
 const showExamIndex = computed<boolean>(() =>
   Boolean(externalExam.value || state.examIndexNumber));
 const showHouses = computed<boolean>(() => houses.length > 0 || boardingOffered.value);
-
-const countryName = computed<string>(() => {
-  if (!/^[A-Z]{2}$/i.test(state.nationality)) return "";
-  try {
-    return new Intl.DisplayNames([locale.value], { type: "region" }).of(state.nationality.toUpperCase()) ?? "";
-  }
-  catch {
-    return "";
-  }
-});
 
 const admissionExample = computed<string>(() =>
   `${institution.code}/${(state.admissionDate || todayIsoDate()).slice(0, 4)}/0001`);
@@ -390,16 +381,8 @@ async function submit() {
               />
             </UFormField>
 
-            <UFormField
-              :label="t('learners.form.nationality')"
-              :hint="countryName"
-            >
-              <UInput
-                v-model="state.nationality"
-                :maxlength="2"
-                placeholder="GH"
-                class="w-full uppercase"
-              />
+            <UFormField :label="t('learners.form.nationality')">
+              <FormCountrySelect v-model="state.nationality" />
             </UFormField>
 
             <UFormField
@@ -416,20 +399,20 @@ async function submit() {
             </UFormField>
 
             <UFormField :label="t('learners.form.homeLanguage')">
-              <UInput
+              <FormSuggestInput
                 v-model="state.homeLanguage"
-                :maxlength="60"
+                :suggestions="languageSuggestions(locale)"
                 :placeholder="t('learners.form.homeLanguageHint')"
-                class="w-full"
+                :maxlength="60"
               />
             </UFormField>
 
             <UFormField :label="t('learners.form.religion')">
-              <UInput
+              <FormSuggestInput
                 v-model="state.religion"
+                :suggestions="optionWords('religions')"
                 :placeholder="t('placeholders.religion')"
                 :maxlength="60"
-                class="w-full"
               />
             </UFormField>
           </div>

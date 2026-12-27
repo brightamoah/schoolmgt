@@ -87,7 +87,8 @@
       "email": "Not an email address"
     },
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "useValue": "Use “{value}”"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -1484,8 +1485,8 @@
         "city": "City or town",
         "region": "Region or state",
         "postalCode": "Postal code",
-        "country": "Country code",
-        "countryHint": "Two letters, for example GH.",
+        "country": "Country",
+        "countryHint": "Decides how phone numbers, regions and public holidays are read.",
         "status": "Status",
         "isMain": "Main campus",
         "isMainHint": "The main campus is used when nothing else is chosen.",
@@ -4825,7 +4826,7 @@
     "moveReason": "e.g. Family moved to another town",
     "houseCode": "e.g. RED",
     "nationalId": "e.g. GHA-123456789-0",
-    "religion": "e.g. Christian",
+    "religion": "Choose or type",
     "admissionNumber": "e.g. 2026-0042",
     "examIndex": "e.g. 0101234567",
     "support": "e.g. Large print, extra time in exams",
@@ -4838,7 +4839,6 @@
     "campusCode": "e.g. ELG",
     "city": "e.g. Accra",
     "region": "e.g. Greater Accra",
-    "country": "GH",
     "schoolName": "e.g. Akoma Learning Centre",
     "schoolCode": "e.g. ALC",
     "registration": "e.g. GES/PR/1234",
@@ -4850,7 +4850,11 @@
     "district": "e.g. Ayawaso West",
     "postalCode": "e.g. GA-123-4567",
     "schoolSlug": "e.g. akoma",
-    "schoolSearch": "e.g. akoma"
+    "schoolSearch": "e.g. akoma",
+    "countryChoose": "Choose a country",
+    "countrySearch": "Type a name or code, e.g. GH",
+    "currencySearch": "Type a code, name or country",
+    "chooseOrType": "Choose, or type your own"
   },
   "confirm": {
     "confirm": {
@@ -5089,7 +5093,6 @@
     },
     "help": {
       "code": "Short and without spaces. It identifies the entry, so a new code adds a new entry.",
-      "currency": "Three letters, such as GHS",
       "timezone": "e.g. Africa/Accra",
       "website": "e.g. https://school.edu.gh",
       "current": "Say Yes for the year that is running now. Later years are made current on the Calendar page."
@@ -5205,5 +5208,40 @@
     "keepOpen": "Keep this page open until it is finished.",
     "failed": "{count} could not be done | {count} could not be done | {count} could not be done",
     "stop": "Stop"
+  },
+  "options": {
+    "titles": {
+      "mr": "Mr",
+      "mrs": "Mrs",
+      "miss": "Miss",
+      "ms": "Ms",
+      "dr": "Dr",
+      "prof": "Prof.",
+      "rev": "Rev.",
+      "alhaji": "Alhaji",
+      "hajia": "Hajia",
+      "nana": "Nana"
+    },
+    "religions": {
+      "traditional": "Traditional religion",
+      "none": "No religion",
+      "christian": "Christian",
+      "muslim": "Muslim",
+      "hindu": "Hindu",
+      "buddhist": "Buddhist",
+      "jewish": "Jewish"
+    },
+    "departments": {
+      "languages": "Languages",
+      "mathematics": "Mathematics",
+      "science": "Science",
+      "humanities": "Humanities",
+      "arts": "Creative arts",
+      "business": "Business",
+      "technical": "Technical",
+      "computing": "Computing",
+      "sports": "Sports",
+      "administration": "Administration"
+    }
   }
 }

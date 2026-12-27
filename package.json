@@ -21,6 +21,7 @@
     "apis": "node scripts/list-apis.mjs",
     "db:generate": "pnpm --filter @athena/database db:generate",
     "db:migrate": "pnpm --filter @athena/database db:migrate",
+    "samples": "pnpm --filter @athena/portal samples",
     "db:seed": "pnpm --filter @athena/database db:seed",
     "db:doctor": "pnpm --filter @athena/database db:doctor",
     "db:rls-check": "pnpm --filter @athena/database db:rls-check",

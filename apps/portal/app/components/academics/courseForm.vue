@@ -4,11 +4,13 @@ import type { SelectMenuItem } from "@nuxt/ui";
 import type { BatchField, BatchValue } from "~/utils/batchRows";
 import { catalogStatusSchema } from "@athena/contracts";
 
-const { institutionId, course = null, codes = [] } = defineProps<{
+const { institutionId, course = null, codes = [], departments = [] } = defineProps<{
   institutionId: string;
   course?: Course | null;
   /** Codes already used. */
   codes?: string[];
+  /** Departments the school has already. */
+  departments?: (string | null)[];
 }>();
 
 const emit = defineEmits<{
@@ -27,6 +29,7 @@ interface CourseState {
 }
 
 const { t } = useI18n();
+const optionWords = useOptionWords();
 const confirmSave = useConfirmSave();
 const terms = useAcademicTerms();
 const { run, pending } = useApiAction();
@@ -73,6 +76,8 @@ async function submit() {
   }
 }
 
+const departmentItems = computed<string[]>(() => mergeSuggestions(departments, optionWords("departments")));
+
 const fields = computed<BatchField[]>(() => [
   {
     key: "code",
@@ -91,6 +96,8 @@ const fields = computed<BatchField[]>(() => [
   },
   {
     key: "department",
+    type: "suggest",
+    suggestions: departmentItems.value,
     label: t("academics.subjects.form.department"),
     placeholder: t("placeholders.department"),
     maxlength: 80,
@@ -187,11 +194,11 @@ async function addAll(rows: Record<string, BatchValue>[]) {
             :label="t('academics.subjects.form.department')"
             name="department"
           >
-            <UInput
+            <FormSuggestInput
               v-model="state.department"
+              :suggestions="departmentItems"
               :placeholder="t('placeholders.department')"
               :maxlength="80"
-              class="w-full"
             />
           </UFormField>
 

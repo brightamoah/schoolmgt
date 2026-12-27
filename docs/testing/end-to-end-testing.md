@@ -1,9 +1,13 @@
 # End-to-end testing guide
 
-> **Status:** Accepted · **Owner:** Engineering · **Updated:** 2026-12-26
+> **Status:** Accepted · **Owner:** Engineering · **Updated:** 2026-12-27
 >
 > A manual run through every built feature, in the order a real school would use them. Each step says
 > what to do and what you should see. Allow about two hours for the whole run.
+
+To test a pre-school, senior high school, university or any other type, continue with
+[Testing each type of school](school-types.md): nine ready-made schools with their Excel files and the results to
+expect.
 
 There is no automated browser suite yet. The unit tests cover the rules (grading, attendance,
 permissions, colours); this guide covers everything between the database and the screen.
@@ -179,6 +183,9 @@ Follow the dashboard checklist; it uses the same order as the menu.
 | 5.1a | Upload a logo (it saves at once) | It appears in the sidebar, and on the sign-in page in a private window |
 | 5.1b | In a private window open `http://akoma.localhost:3000/api/branding/logo` | Not found: the address alone shows nothing |
 | 5.1c | Rename a `.txt` or `.svg` file to `.png` and upload it | Refused |
+| 5.1d | Settings › Schools › Edit: open Currency and type `cedi`, then `kenya` | GHS, then KES, each with its flag |
+| 5.1e | Open Country and type `gh`, then clear it and type `XK` | Ghana comes first; any country is found by name or by its two letters |
+| 5.1f | With Ghana chosen, open Region, then type a name that is not in the list | Ghana's 16 regions; **Use "…"** accepts your own |
 | 5.2 | Under "Your school colour", type `#002147` | "Closest match: Blue", and the portal previews blue |
 | 5.3 | Save, then open the sign-in page in a private window | It uses the school's colour |
 | 5.4 | Settings › Schools › add a school. Choose a basic school with the Ghanaian system | The wizard proposes levels such as Creche, Nursery, KG, Primary and JHS |
@@ -191,6 +198,7 @@ Follow the dashboard checklist; it uses the same order as the menu.
 | 5.8 | Try to add a term that overlaps another, or falls outside the year | Refused, naming the other term or the year and its dates |
 | 5.8a | Delete a term that has lessons on the timetable | Refused: "It is still used by lessons on the timetable" |
 | 5.9 | Academics › Subjects: add Mathematics and English | Both listed |
+| 5.9a | Add another subject and open its department | Departments you used come first, then common ones; you can still type your own |
 | 5.10 | Academics › Classes: add "JHS 1 A" with a capacity of 4 | Class listed for the current year |
 | 5.11 | Academics › Houses: add one house | Available on learner forms |
 
@@ -203,6 +211,7 @@ Do this with a new test school, or save nothing: the preview already shows every
 | 5.12 | School setup › Set up from Excel: download the template | One file: "Start here", a sheet for each list and Learners, filled with what the school has |
 | 5.13 | Add a level "Basic 9 Test" on Levels, then open the level list on Classes | The new level is in the list; a level that does not exist is refused by Excel |
 | 5.13b | On Years, type `26/12/2026` in an empty date cell, then a word in another | The date is kept as day/month/year; Excel refuses the word. Excel online offers a calendar on a double click |
+| 5.13d | On School, open Currency, Country and Time zone | Each is a dropdown; a file from before with `GHS` and `GH` still works |
 | 5.13c | Change a cell that was filled in from Athena, then an empty cell in the same row | Nothing is grey. Excel refuses the first and accepts the second |
 | 5.14 | Add a class of that level, a class with a space in its code, and rename one level. Choose the file | One new level, one updated, one new class; the code with a space needs fixing. Classes with the old level name are fine |
 | 5.15 | Save | A confirmation with the counts, progress, then "Saved" beside each row; the row that needs fixing is left out |
@@ -225,7 +234,7 @@ Do this with a new test school, or save nothing: the preview already shows every
 | 6.7 | As the teacher, type `/settings/institution` in the address bar | Blocked |
 | 6.8 | As the auditor, open Learners and Attendance | Can view; no add, edit or save buttons |
 | 6.9 | Disable the auditor, then reload the auditor's browser | Access ends |
-| 6.10 | Invite two people, one of whom is already a member | One is invited; the other is listed with the reason and stays in the form |
+| 6.9a | Invite two people, one of whom is already a member | One is invited; the other is listed with the reason and stays in the form |
 
 ### Your own roles
 
@@ -346,14 +355,14 @@ Class average: **59.5**. Positions show only if they are turned on in the settin
 | 9.5 | Reopen, change Kofi's exam to 80 with a reason, publish again | Kofi's total is 80 (A1) and the correction is in the history |
 | 9.6 | Edit the grading scheme after publishing | A new version is created; the published card keeps its old grades |
 | 9.7 | As the auditor (re-enable them), open Assessment | Can read, cannot change |
-
 | 9.8 | Results and reports › Print report cards | A new tab with every card of the class; the print preview has one learner per sheet |
-| 9.10 | Results and reports › **Publish several**: choose two classes, one without marks | One is published; the other is listed with the reason |
 | 9.9 | Do the same as the teacher before the results are published | No button, and the page itself says the results are not published |
+| 9.10 | Results and reports › **Publish several**: choose two classes, one without marks | One is published; the other is listed with the reason |
 
 ## 9a. Moving to the next year
 
-Needs a year whose last term has ended, so use a school with last year's calendar. Do this last: it
+Needs a year whose last term has ended. Cedar Grove, one of the [ready-made schools](school-types.md), is
+made for this. Do this last: it
 closes everyone's enrolment in the old year.
 
 | # | Do | Expect |

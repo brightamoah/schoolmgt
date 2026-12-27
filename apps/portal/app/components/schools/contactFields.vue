@@ -4,10 +4,9 @@ import type { SchoolState } from "~/composables/useSchoolForm";
 const state = defineModel<SchoolState>("state", { required: true });
 
 const { t } = useI18n();
-const { timeZones, currencies, localeItems } = useSchoolForm();
+const { timeZones, localeItems } = useSchoolForm();
 
 const zoneItems = computed<string[]>(() => timeZones(state.value.timezone));
-const currencyItems = computed<string[]>(() => currencies(state.value.currency));
 
 const contact = computed(() => [
   {
@@ -81,13 +80,7 @@ const address = computed(() => [
           name="currency"
           required
         >
-          <USelectMenu
-            v-model="state.currency"
-            :placeholder="t('placeholders.choose')"
-            :items="currencyItems"
-            virtualize
-            class="w-full"
-          />
+          <FormCurrencySelect v-model="state.currency" />
         </UFormField>
 
         <UFormField
@@ -147,6 +140,15 @@ const address = computed(() => [
 
       <div class="grid gap-4 sm:grid-cols-2">
         <UFormField
+          :label="t('settings.schools.form.country')"
+          :description="t('settings.schools.form.countryHint')"
+          name="countryCode"
+          class="sm:col-span-2"
+        >
+          <FormCountrySelect v-model="state.countryCode" />
+        </UFormField>
+
+        <UFormField
           :label="t('settings.schools.form.addressLine1')"
           name="addressLine1"
         >
@@ -176,24 +178,11 @@ const address = computed(() => [
           :label="field.label"
           :name="field.name"
         >
-          <UInput
+          <FormSuggestInput
             v-model="state[field.name]"
+            :suggestions="field.name === 'region' ? regionsOf(state.countryCode) : []"
             :placeholder="field.placeholder"
             :maxlength="field.max"
-            class="w-full"
-          />
-        </UFormField>
-
-        <UFormField
-          :label="t('settings.schools.form.country')"
-          :description="t('settings.schools.form.countryHint')"
-          name="countryCode"
-        >
-          <UInput
-            v-model="state.countryCode"
-            :placeholder="t('placeholders.country')"
-            :maxlength="2"
-            class="w-full uppercase sm:w-24"
           />
         </UFormField>
       </div>

@@ -56,7 +56,9 @@ docs/
 │   └── hosting-services.md       run locally, deploy, update, troubleshoot
 ├── testing/                      how we check it
 │   ├── test-strategy.md          levels of tests, gates
-│   └── end-to-end-testing.md     manual run through every feature
+│   ├── end-to-end-testing.md     manual run through every feature
+│   ├── school-types.md           nine ready-made schools, one of each type
+│   └── test-data/                their Excel files and expected results
 └── operations/                   running it in production
     ├── cicd-environments-infrastructure.md
     └── observability-sre-dr.md

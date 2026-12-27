@@ -146,6 +146,8 @@ async function submit() {
 const takenCodes = computed<string[]>(() =>
   classes.filter(item => item.academic_year_id === state.academicYearId).map(item => item.code));
 
+const roomItems = computed<string[]>(() => mergeSuggestions(classes.map(item => item.room)));
+
 const fields = computed<BatchField[]>(() => [
   {
     key: "level",
@@ -181,6 +183,8 @@ const fields = computed<BatchField[]>(() => [
   },
   {
     key: "room",
+    type: "suggest",
+    suggestions: roomItems.value,
     label: t("academics.classes.form.room"),
     placeholder: t("placeholders.room"),
     maxlength: 40,
@@ -377,11 +381,11 @@ async function addAll(rows: Record<string, BatchValue>[]) {
             :label="t('academics.classes.form.room')"
             name="room"
           >
-            <UInput
+            <FormSuggestInput
               v-model="state.room"
+              :suggestions="roomItems"
               :placeholder="t('placeholders.room')"
               :maxlength="40"
-              class="w-full"
             />
           </UFormField>
 

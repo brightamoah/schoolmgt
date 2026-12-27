@@ -299,6 +299,12 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 39. **Long forms keep a draft.** `<FormBatchModal>` and forms that collect several changes use `useDraft()`
     and call its `clear()` after saving. Never put passwords, health notes or codes in a draft.
 
+40. **Nobody types what can be chosen.** Countries use `<FormCountrySelect>`, currencies `<FormCurrencySelect>` (both with
+    flags; never flag emoji, which Windows does not show). A field with usual answers that also accepts others
+    (department, room, award, exam, region, language) uses `<FormSuggestInput>`, or `type: "suggest"` in a
+    `<FormBatchModal>`, with what the school typed before first (`mergeSuggestions()`). The lists are in
+    `app/utils/places.ts` and `useOptionWords()`; the Excel files use the same ones.
+
 ## Hand-drawn illustrations and doodles
 
 1. **Location and naming.** All custom inline SVG illustrations and doodles live in

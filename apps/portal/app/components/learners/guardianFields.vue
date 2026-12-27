@@ -13,7 +13,8 @@ const { country = null, allowLink = true } = defineProps<{
 
 const draft = defineModel<GuardianDraft>({ required: true });
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const optionWords = useOptionWords();
 
 const matches = ref<GuardianMatch[]>([]);
 const checkedPhone = ref<string>("");
@@ -170,11 +171,11 @@ function siblings(match: GuardianMatch): string {
       </UFormField>
 
       <UFormField :label="t('learners.guardian.title')">
-        <UInput
+        <FormSuggestInput
           v-model="draft.title"
-          :maxlength="20"
+          :suggestions="optionWords('titles')"
           :placeholder="t('learners.guardian.titleHint')"
-          class="w-full"
+          :maxlength="20"
         />
       </UFormField>
 
@@ -223,11 +224,11 @@ function siblings(match: GuardianMatch): string {
       </UFormField>
 
       <UFormField :label="t('learners.guardian.preferredLanguage')">
-        <UInput
+        <FormSuggestInput
           v-model="draft.preferredLanguage"
-          :maxlength="40"
+          :suggestions="languageSuggestions(locale)"
           :placeholder="t('learners.guardian.preferredLanguageHint')"
-          class="w-full"
+          :maxlength="40"
         />
       </UFormField>
     </div>

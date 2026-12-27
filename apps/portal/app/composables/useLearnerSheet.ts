@@ -24,42 +24,16 @@ const details: Partial<Record<string, { hint?: string; maxlength?: number; type?
   address: { hint: "placeholders.address", width: 34 },
 };
 
-/** ISO country codes: every pair of letters the browser knows a country name for. */
+/** Codes by country name, in every language a file may use. */
 function countryNames(locales: string[]): Map<string, string> {
-  const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-  const names = new Map<string, string>();
-  for (const locale of locales) {
-    const display = new Intl.DisplayNames([locale], { type: "region", fallback: "none" });
-    for (const first of letters) {
-      for (const second of letters) {
-        const name = display.of(first + second);
-        // Retired codes keep their country's name: `FX` is France too, but only `FR` is a country now.
-        if (name && new Intl.Locale(`und-${first}${second}`).region === first + second) names.set(plainText(name), first + second);
-      }
-    }
-  }
+  const names = new Map(locales.flatMap(locale => countryCodes.map((code): [string, string] => [
+    plainText(countryName(code, locale)),
+    code,
+  ])));
   names.set("ghanaian", "GH");
   names.set("nigerian", "NG");
   return names;
 }
-
-/** Codes the browser has a name for that are not where someone is from. */
-const notCountries = new Set([
-  "EU",
-  "EZ",
-  "UN",
-  "QO",
-  "XA",
-  "XB",
-  "ZZ",
-  "AC",
-  "CP",
-  "CQ",
-  "DG",
-  "EA",
-  "IC",
-  "TA",
-]);
 
 function camelCase(value: string): string {
   return value.replace(/_(\w)/g, (_, letter: string) => letter.toUpperCase());
@@ -106,12 +80,7 @@ export function useLearnerSheet() {
 
   /** Country names in the page's language, from A to Z. */
   function countryChoices(): string[] {
-    const names = new Intl.DisplayNames([locale.value], { type: "region", fallback: "none" });
-    const codes = new Set(countryNames(["en"]).values());
-    return [...codes]
-      .filter(code => !notCountries.has(code))
-      .flatMap(code => names.of(code) ?? [])
-      .sort((a, b) => a.localeCompare(b, locale.value));
+    return countryItems(locale.value).map(item => item.label);
   }
 
   /** The learners sheet: filled with `rows`, or empty for people to fill in. */

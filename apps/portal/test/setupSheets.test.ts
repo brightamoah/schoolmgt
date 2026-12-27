@@ -1,11 +1,14 @@
 import type { SchoolRecords, SetupInput, SetupKey } from "../app/utils/setupSheets";
 import { describe, expect, it } from "vitest";
+import { placeWords } from "../app/utils/places";
 import { planSetup, setupCells, setupKeys, setupSheets } from "../app/utils/setupSheets";
 import en from "../i18n/locales/en.json";
 
 const id = (n: number) => `01900000-0000-7000-8000-0000000000${String(n).padStart(2, "0")}`;
 
 function words(key: string): string {
+  const place = placeWords(key, "en");
+  if (place) return place;
   const value = key.split(".").reduce<unknown>((part, step) => (part as Record<string, unknown> | undefined)?.[step], en);
   return typeof value === "string"
     ? value

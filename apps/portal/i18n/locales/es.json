@@ -87,7 +87,8 @@
       "email": "No es una dirección de correo electrónico"
     },
     "yes": "Sí",
-    "no": "No"
+    "no": "No",
+    "useValue": "Utiliza «{value}»"
   },
   "nav": {
     "dashboard": "Panel",
@@ -1484,8 +1485,8 @@
         "city": "Ciudad o pueblo",
         "region": "Región o estado",
         "postalCode": "Código postal",
-        "country": "Código de país",
-        "countryHint": "Dos letras, por ejemplo, GH.",
+        "country": "País",
+        "countryHint": "Determina cómo se leen los números de teléfono, las regiones y los días festivos.",
         "status": "Estado",
         "isMain": "Campus principal",
         "isMainHint": "Se utiliza el campus principal cuando no se selecciona ninguna otra opción.",
@@ -4825,7 +4826,7 @@
     "moveReason": "Por ejemplo: la familia se mudó a otra ciudad",
     "houseCode": "p. ej., ROJO",
     "nationalId": "p. ej., GHA-123456789-0",
-    "religion": "p. ej., Christian",
+    "religion": "Selecciona o escribe",
     "admissionNumber": "p. ej., 2026-0042",
     "examIndex": "p. ej., 0101234567",
     "support": "Por ejemplo: letra grande, tiempo adicional en los exámenes",
@@ -4838,7 +4839,6 @@
     "campusCode": "p. ej., ELG",
     "city": "p. ej., Accra",
     "region": "p. ej., Gran Accra",
-    "country": "GH",
     "schoolName": "p. ej., Centro de Aprendizaje Akoma",
     "schoolCode": "p. ej., ALC",
     "registration": "p. ej., GES/PR/1234",
@@ -4850,7 +4850,11 @@
     "district": "p. ej., Ayawaso Oeste",
     "postalCode": "p. ej., GA-123-4567",
     "schoolSlug": "p. ej., akoma",
-    "schoolSearch": "p. ej., akoma"
+    "schoolSearch": "p. ej., akoma",
+    "countryChoose": "Elige un país",
+    "countrySearch": "Escribe un nombre o un código, p. ej., GH",
+    "currencySearch": "Escribe un código, un nombre o un país",
+    "chooseOrType": "Elige una opción o escribe la tuya propia"
   },
   "confirm": {
     "confirm": {
@@ -5089,7 +5093,6 @@
     },
     "help": {
       "code": "Corto y sin espacios. Identifica la entrada, por lo que cada nuevo código añade una nueva entrada.",
-      "currency": "Tres letras, como GHS",
       "timezone": "p. ej., África/Accra",
       "website": "Por ejemplo: https://school.edu.gh",
       "current": "Selecciona «Sí» para el año en curso. Los años posteriores se actualizan en la página «Calendario»."
@@ -5205,5 +5208,40 @@
     "keepOpen": "Deja esta página abierta hasta que haya terminado.",
     "failed": "No se ha podido realizar {count} | No se ha podido realizar {count} | No se ha podido realizar {count}",
     "stop": "Alto"
+  },
+  "options": {
+    "titles": {
+      "mr": "Sr.",
+      "mrs": "Sra.",
+      "miss": "Señorita",
+      "ms": "Sra.",
+      "dr": "Dr.",
+      "prof": "Prof.",
+      "rev": "Reverendo",
+      "alhaji": "Alhaji",
+      "hajia": "Hajia",
+      "nana": "Nana"
+    },
+    "religions": {
+      "traditional": "Religión tradicional",
+      "none": "Sin religión",
+      "christian": "Cristiano",
+      "muslim": "musulmán",
+      "hindu": "hindú",
+      "buddhist": "budista",
+      "jewish": "judío"
+    },
+    "departments": {
+      "languages": "Idiomas",
+      "mathematics": "Matemáticas",
+      "science": "Ciencia",
+      "humanities": "Humanidades",
+      "arts": "Artes creativas",
+      "business": "Negocios",
+      "technical": "Técnico",
+      "computing": "Informática",
+      "sports": "Deportes",
+      "administration": "Administración"
+    }
   }
 }

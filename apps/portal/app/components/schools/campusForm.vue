@@ -171,11 +171,11 @@ async function submit() {
             :label="t('settings.schools.form.region')"
             name="region"
           >
-            <UInput
+            <FormSuggestInput
               v-model="state.region"
+              :suggestions="regionsOf(state.countryCode)"
               :placeholder="t('placeholders.region')"
               :maxlength="80"
-              class="w-full"
             />
           </UFormField>
 
@@ -183,12 +183,7 @@ async function submit() {
             :label="t('settings.schools.form.country')"
             name="countryCode"
           >
-            <UInput
-              v-model="state.countryCode"
-              :placeholder="t('placeholders.country')"
-              :maxlength="2"
-              class="w-full uppercase"
-            />
+            <FormCountrySelect v-model="state.countryCode" />
           </UFormField>
         </div>
 

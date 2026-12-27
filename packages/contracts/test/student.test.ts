@@ -39,6 +39,14 @@ describe("guardian input", () => {
     expect(nigerian.phone).toBe("+2348031234567");
   });
 
+  it("keeps the first zero where it belongs to the number", () => {
+    const ivorian = { first_name: "Aya", last_name: "Koné", phone_country: "CI" };
+    for (const phone of ["07 00 00 10 01", "+225 07 00 00 10 01", "00225 0700001001"]) {
+      expect(guardianInputSchema.parse({ ...ivorian, phone }).phone).toBe("+2250700001001");
+    }
+    expect(guardianInputSchema.parse({ ...ivorian, phone_country: "BJ", phone: "01 90 00 10 01" }).phone).toBe("+2290190001001");
+  });
+
   it("reports a bad phone on the phone field", () => {
     const result = guardianInputSchema.safeParse({ first_name: "Kofi", last_name: "Boateng", phone: "12" });
     expect(result.success).toBe(false);

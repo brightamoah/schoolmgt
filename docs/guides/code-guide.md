@@ -331,6 +331,7 @@ classes, staff and learners. `/setup?list=levels` does the same for one list; th
   the other sheet live: `list: { sheet: "levels", column: "name" }`.
 - **Codes identify entries** (a name for years and terms, an email for staff). Nothing is ever deleted.
 - **A new column** goes into `setupSheets` with its label in `en.json`; the file, the preview and saving follow.
+  Then run `pnpm samples`: the test schools in `docs/testing/test-data` are made from the same columns.
 
 ### Import, export and moving to the next year
 
@@ -691,6 +692,7 @@ Every `.env.example` lists its service's variables.
 | `pnpm dev` | all apps and services |
 | `pnpm lint` / `pnpm lint:fix` | ESLint (antfu) across the repo |
 | `pnpm typecheck` / `pnpm test` / `pnpm build` | Turbo pipelines |
+| `pnpm samples` | remake the test schools from `apps/portal/test/sampleSchools/data.ts` |
 | `pnpm db:generate` / `db:migrate` / `db:doctor` / `db:seed` / `db:studio` | database |
 | `pnpm i18n:sync` / `i18n:check` | generate and check fr/es (needs the translation service) |
 | `pnpm apis` | list service APIs |
