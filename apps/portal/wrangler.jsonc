@@ -34,6 +34,13 @@
       "service": "athena-translation-dev"
     }
   ],
+  // Unfinished forms (server/utils/drafts.ts). Without an id, the first deploy creates the KV store and
+  // links it; the deploy token needs "Workers KV Storage: Edit".
+  "kv_namespaces": [
+    {
+      "binding": "DRAFTS"
+    }
+  ],
   // Workers Rate Limiting for auth endpoints: 10 requests per 60 s per key (see server/utils/rateLimit.ts).
   "ratelimits": [
     {
@@ -41,6 +48,14 @@
       "namespace_id": "1001",
       "simple": {
         "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "BULK_RATE_LIMITER",
+      "namespace_id": "1101",
+      "simple": {
+        "limit": 60,
         "period": 60
       }
     }
@@ -89,12 +104,25 @@
           "service": "athena-notification-staging"
         }
       ],
+      "kv_namespaces": [
+        {
+          "binding": "DRAFTS"
+        }
+      ],
       "ratelimits": [
         {
           "name": "AUTH_RATE_LIMITER",
           "namespace_id": "1003",
           "simple": {
             "limit": 10,
+            "period": 60
+          }
+        },
+        {
+          "name": "BULK_RATE_LIMITER",
+          "namespace_id": "1103",
+          "simple": {
+            "limit": 60,
             "period": 60
           }
         }
@@ -133,12 +161,25 @@
           "service": "athena-notification-production"
         }
       ],
+      "kv_namespaces": [
+        {
+          "binding": "DRAFTS"
+        }
+      ],
       "ratelimits": [
         {
           "name": "AUTH_RATE_LIMITER",
           "namespace_id": "1002",
           "simple": {
             "limit": 10,
+            "period": 60
+          }
+        },
+        {
+          "name": "BULK_RATE_LIMITER",
+          "namespace_id": "1102",
+          "simple": {
+            "limit": 60,
             "period": 60
           }
         }

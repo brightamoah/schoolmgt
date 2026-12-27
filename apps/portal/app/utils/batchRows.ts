@@ -7,7 +7,7 @@ export type BatchValue = string | number | null;
 export interface BatchField {
   key: string;
   label: string;
-  type?: "text" | "number" | "select";
+  type?: "text" | "email" | "number" | "select";
   placeholder?: string;
   required?: boolean;
   maxlength?: number;
@@ -26,7 +26,9 @@ export interface BatchRow {
   values: Record<string, BatchValue>;
 }
 
-export type BatchProblem = "required" | "invalid" | "repeated" | "taken";
+export type BatchProblem = "required" | "invalid" | "email" | "repeated" | "taken";
+
+const EMAIL = /^[^\s@]+@[^\s@][^\s.@]*\.[^\s@]+$/;
 
 export function textOf(value: BatchValue | undefined): string {
   return String(value ?? "").trim();
@@ -50,12 +52,22 @@ export function batchProblems(
 ): Record<number, Record<string, BatchProblem>> {
   const used = new Set(taken.map(code => code.toUpperCase()));
   const seen = new Set<string>();
+  const emails = new Set<string>();
   const problems: Record<number, Record<string, BatchProblem>> = {};
 
   for (const row of rows) {
     const found: Record<string, BatchProblem> = {};
     for (const field of fields) {
-      if (field.required && textOf(row.values[field.key]) === "") found[field.key] = "required";
+      const text = textOf(row.values[field.key]);
+      if (field.required && text === "") {
+        found[field.key] = "required";
+      }
+      else if (field.type === "email" && text) {
+        const address = text.toLowerCase();
+        if (!EMAIL.test(address)) found[field.key] = "email";
+        else if (emails.has(address)) found[field.key] = "repeated";
+        emails.add(address);
+      }
     }
     const code = textOf(row.values["code"]).toUpperCase();
     if (code) {

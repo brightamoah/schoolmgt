@@ -72,6 +72,9 @@ export const invoiceExportQuerySchema = z.object({
   learner_id: uuidV7Schema.optional(),
   state: invoiceFilterSchema.default("all"),
   search: z.string().trim().max(120).optional(),
+  class_group_id: uuidV7Schema.optional(),
+  /** Chosen invoices, separated by commas. */
+  ids: z.string().transform(value => value.split(",").filter(Boolean)).pipe(z.array(uuidV7Schema).max(100)).optional(),
   page: z.coerce.number().int().positive().max(10_000).default(1),
 });
 export const invoiceExportWithTenantQuerySchema = invoiceExportQuerySchema.extend({

@@ -9,6 +9,7 @@ import {
   tenantScopeSchema,
   uuidV7Schema,
 } from "../common";
+import { idListSchema } from "../student/audience";
 import { billingContextSchema } from "./fees";
 import { billedLearnerSchema, invoiceDetailSchema } from "./invoices";
 import { minorAmountSchema, positiveMinorAmountSchema } from "./money";
@@ -57,6 +58,8 @@ export const paymentListQuerySchema = paginationQuerySchema.extend({
   method: paymentMethodSchema.optional(),
   from: isoDateSchema.optional(),
   to: isoDateSchema.optional(),
+  /** Chosen payments, separated by commas. */
+  ids: idListSchema.optional(),
 });
 export const paymentListWithTenantQuerySchema = paymentListQuerySchema.extend(tenantScopeSchema.shape);
 export type PaymentListWithTenantQuery = z.infer<typeof paymentListWithTenantQuerySchema>;

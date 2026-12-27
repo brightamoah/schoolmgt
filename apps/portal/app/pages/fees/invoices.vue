@@ -1,7 +1,16 @@
 <script lang="ts" setup>
-import type { Institution, Invoice, InvoiceFilter, InvoiceListResponse } from "@athena/contracts";
+import type {
+  AcademicYearListResponse,
+  BillingSummary,
+  BulkDiscount,
+  ClassGroup,
+  Institution,
+  Invoice,
+  InvoiceFilter,
+  InvoiceListResponse,
+} from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
-import { invoiceFilterSchema } from "@athena/contracts";
+import { invoiceFilterSchema, MAX_BULK_INVOICES } from "@athena/contracts";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
@@ -11,6 +20,13 @@ const route = useRoute();
 const { can } = usePermissions();
 
 const PAGE_SIZE = 25;
+/** Selects cannot hold an empty value. */
+const ALL = "all";
+/** What one print page takes. */
+const MAX_PRINT = 100;
+const terms = useAcademicTerms();
+const { run, pending: changing } = useApiAction();
+const canManage = computed<boolean>(() => can("finance.manage"));
 const search = ref<string>("");
 const page = ref<number>(1);
 const formOpen = ref<boolean>(false);
@@ -19,17 +35,23 @@ const filter = ref<InvoiceFilter>(initial.success
   ? initial.data
   : "all");
 
+const classId = ref<string>(ALL);
+const classFilter = computed<string | undefined>(() => classId.value === ALL
+  ? undefined
+  : classId.value);
+
 const term = useDebounced(search);
-watch([term, filter], () => {
+watch([term, filter, classId], () => {
   page.value = 1;
 });
 
 const { data, status, error, refresh } = useFetch<InvoiceListResponse>("/api/fees/invoices", {
   method: "GET",
-  key: () => `fees-invoices-${institution.id}-${filter.value}-${term.value.trim()}-${page.value}`,
+  key: () => `fees-invoices-${institution.id}-${filter.value}-${classId.value}-${term.value.trim()}-${page.value}`,
   query: {
     institution_id: institution.id,
     state: filter,
+    class_group_id: classFilter,
     search: computed(() => term.value.trim() || undefined),
     page,
     page_size: PAGE_SIZE,
@@ -42,12 +64,92 @@ const total = computed<number>(() => data.value?.meta.total ?? 0);
 const loading = computed<boolean>(() =>
   (status.value === "pending" || status.value === "idle") && !data.value);
 
+const { data: summaryData, refresh: refreshSummary } = useFetch<{ data: BillingSummary }>("/api/fees/summary", {
+  method: "GET",
+  key: () => `fees-summary-${institution.id}`,
+  query: { institution_id: institution.id },
+  lazy: true,
+  getCachedData: getCachedFetchData,
+});
+const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
+  method: "GET",
+  key: () => `academic-years-${institution.id}`,
+  query: { institution_id: institution.id },
+  lazy: true,
+  getCachedData: getCachedFetchData,
+});
+const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
+  method: "GET",
+  key: () => `academic-classes-${institution.id}-all`,
+  query: { institution_id: institution.id },
+  lazy: true,
+  getCachedData: getCachedFetchData,
+});
+const classItems = computed<SelectMenuItem[]>(() => {
+  const years = yearData.value?.data ?? [];
+  const year = years.find(item => item.status === "active") ?? years[0];
+  return [
+    {
+      label: t("learners.filters.any", {
+        name: terms.value.class.toLowerCase(),
+      }),
+      value: ALL,
+    },
+    ...(classData.value?.data ?? [])
+      .filter(item => item.academic_year_id === year?.id)
+      .map(item => ({ label: item.name, value: item.id })),
+  ];
+});
+
+async function reload() {
+  await Promise.all([
+    refresh(),
+    refreshSummary(),
+  ]);
+}
+
+const detailsOpen = ref<boolean>(false);
+const opened = ref<Invoice | null>(null);
+function openInvoice(_event: Event, row: { original: Invoice }) {
+  opened.value = row.original;
+  detailsOpen.value = true;
+}
+
+/** Kept while moving between pages, so invoices from several pages can be handled together. */
+const selection = ref<Record<string, boolean>>({});
+const selectedIds = computed<string[]>(() => Object.keys(selection.value).filter(id => selection.value[id]));
+watch([term, filter, classId], () => {
+  selection.value = {};
+});
+const printSelected = computed(() => localePath({
+  path: "/invoices",
+  query: {
+    school: institution.id,
+    ids: selectedIds.value.join(","),
+  },
+}));
+
+const cancelOpen = ref<boolean>(false);
+const discountOpen = ref<boolean>(false);
+async function changeSelected(kind: "cancel" | "discount", input: { reason: string; discount?: BulkDiscount }) {
+  const result = await run(() => $fetch(`/api/fees/invoices/bulk-${kind}`, {
+    method: "POST",
+    body: { institution_id: institution.id, invoice_ids: selectedIds.value, ...input },
+  }));
+  if (!result) return;
+  cancelOpen.value = false;
+  discountOpen.value = false;
+  selection.value = {};
+  await reload();
+}
+
 /** Exports what the filter and the search show, not only this page. */
 const exportLink = computed(() => localePath({
   path: "/invoices",
   query: {
     school: institution.id,
     state: filter.value,
+    class: classFilter.value,
     search: term.value.trim() || undefined,
   },
 }));
@@ -58,21 +160,27 @@ const filterItems = computed<SelectMenuItem[]>(() =>
     value,
   })));
 const columns = computed<TableColumn<Invoice>[]>(() => [
+  createSelectColumn<Invoice>({
+    all: t("common.table.selectAll"),
+    one: item => t("common.table.selectOne", { name: item.invoice_number }),
+  }),
   {
     id: "learner",
     header: t("fees.learner"),
+    meta: {
+      class: { th: "w-[24%]", td: "" },
+    },
   },
   {
     id: "invoice",
     header: t("fees.invoice.one"),
+    meta: {
+      class: { th: "w-[24%]", td: "" },
+    },
   },
   {
     id: "due",
     header: t("fees.due"),
-  },
-  {
-    id: "total",
-    header: t("fees.total"),
   },
   {
     id: "balance",
@@ -87,6 +195,12 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
 
 <template>
   <div class="space-y-6">
+    <FeesSummary
+      v-if="summaryData && summaryData.data.billed_minor > 0"
+      :summary="summaryData.data"
+      :charts="false"
+    />
+
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex w-full flex-wrap gap-2 sm:w-auto">
         <UInput
@@ -104,6 +218,15 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
           :aria-label="t('common.status')"
           class="w-44"
         />
+
+        <USelectMenu
+          v-if="classItems.length > 1"
+          v-model="classId"
+          :items="classItems"
+          value-key="value"
+          :aria-label="terms.class"
+          class="w-40"
+        />
       </div>
 
       <div class="flex flex-wrap gap-2">
@@ -118,9 +241,9 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
         />
 
         <UButton
-          v-if="can('finance.manage')"
-          :label="t('fees.invoice.create')"
-          icon="i-lucide-plus"
+          v-if="canManage"
+          :label="t('fees.issue.action')"
+          icon="i-lucide-send"
           @click="formOpen = true"
         />
       </div>
@@ -145,11 +268,14 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
         v-else
         key="table"
         v-model:page="page"
+        v-model:row-selection="selection"
         :data="rows"
         :columns="columns"
         :loading="status === 'pending'"
         :total="total"
         :page-size="PAGE_SIZE"
+        :get-row-id="(item: Invoice) => item.id"
+        @select="openInvoice"
       >
         <template #empty>
           <UEmpty
@@ -159,35 +285,30 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
         </template>
 
         <template #learner-cell="{ row }">
-          <ULink
-            :to="localePath(`/fees/accounts/${row.original.learner.id}`)"
-            class="block font-medium text-highlighted"
-          >
-            {{ row.original.learner.name }}
-          </ULink>
+          <span class="block truncate font-medium text-highlighted">{{ row.original.learner.name }}</span>
 
-          <span class="text-muted">
+          <span class="block truncate text-xs text-muted">
             {{ [row.original.learner.admission_number, row.original.learner.class_name].filter(Boolean).join(" · ") }}
           </span>
         </template>
 
         <template #invoice-cell="{ row }">
-          <span class="block text-default">{{ row.original.title }}</span>
+          <span class="block truncate text-default">{{ row.original.title }}</span>
 
-          <span class="text-muted tabular-nums">{{ row.original.invoice_number }}</span>
+          <span class="block truncate text-xs text-muted tabular-nums">{{ row.original.invoice_number }}</span>
         </template>
 
         <template #due-cell="{ row }">
           {{ formatDay(row.original.due_on, locale) }}
         </template>
 
-        <template #total-cell="{ row }">
-          <span class="tabular-nums">{{ formatMoney(row.original.total_minor, row.original.currency, locale) }}</span>
-        </template>
-
         <template #balance-cell="{ row }">
           <span class="font-medium tabular-nums text-highlighted">
             {{ formatMoney(row.original.balance_minor, row.original.currency, locale) }}
+          </span>
+
+          <span class="block text-xs text-muted tabular-nums">
+            {{ t("fees.ofTotal", { amount: formatMoney(row.original.total_minor, row.original.currency, locale) }) }}
           </span>
         </template>
 
@@ -201,10 +322,78 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
       </AppDataTable>
     </div>
 
-    <FeesInvoiceForm
-      v-model:open="formOpen"
+    <AppSelectionBar
+      :count="selectedIds.length"
+      @clear="selection = {}"
+    >
+      <UButton
+        :to="selectedIds.length > MAX_PRINT ? undefined : printSelected"
+        target="_blank"
+        :label="t('fees.details.print')"
+        icon="i-lucide-printer"
+        color="neutral"
+        variant="outline"
+        size="sm"
+        :disabled="selectedIds.length > MAX_PRINT"
+      />
+
+      <template v-if="canManage">
+        <UButton
+          :label="t('fees.discount.action')"
+          icon="i-lucide-badge-percent"
+          color="neutral"
+          variant="outline"
+          size="sm"
+          :disabled="selectedIds.length > MAX_BULK_INVOICES"
+          @click="discountOpen = true"
+        />
+
+        <UButton
+          :label="t('fees.bulk.cancel')"
+          icon="i-lucide-ban"
+          color="error"
+          variant="outline"
+          size="sm"
+          :disabled="selectedIds.length > MAX_BULK_INVOICES"
+          @click="cancelOpen = true"
+        />
+      </template>
+    </AppSelectionBar>
+
+    <FeesInvoiceDetails
+      v-if="opened"
+      :key="opened.id"
+      v-model:open="detailsOpen"
       :institution="institution"
-      @saved="refresh()"
+      :invoice="opened"
+      @changed="reload"
     />
+
+    <template v-if="canManage">
+      <FeesIssueForm
+        v-model:open="formOpen"
+        :institution="institution"
+        @saved="reload"
+      />
+
+      <FeesBulkDiscountForm
+        v-model:open="discountOpen"
+        :count="selectedIds.length"
+        :currency="institution.currency"
+        :pending="changing"
+        @submit="changeSelected('discount', $event)"
+      />
+
+      <FeesReasonForm
+        v-model:open="cancelOpen"
+        :title="t('fees.bulk.cancelTitle', { count: selectedIds.length }, selectedIds.length)"
+        :description="t('fees.cancel.description')"
+        :confirm-label="t('fees.bulk.cancel')"
+        :currency="institution.currency"
+        danger
+        :pending="changing"
+        @submit="changeSelected('cancel', { reason: $event.reason })"
+      />
+    </template>
   </div>
 </template>

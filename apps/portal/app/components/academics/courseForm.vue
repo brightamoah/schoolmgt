@@ -133,6 +133,7 @@ async function addAll(rows: Record<string, BatchValue>[]) {
     v-if="!course"
     v-model:open="open"
     :title="`${t('academics.subjects.add')} · ${terms.courses}`"
+    :draft="`courses:${institutionId}`"
     :fields="fields"
     :taken="codes"
     :pending="pending"

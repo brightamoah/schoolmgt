@@ -5,7 +5,6 @@ import type {
   EducationLevel,
   FeeStructure,
   Institution,
-  IssueFeesResult,
 } from "@athena/contracts";
 import type { DropdownMenuItem, SelectMenuItem } from "@nuxt/ui";
 
@@ -74,41 +73,11 @@ function levelNames(structure: FeeStructure): string {
     : levels.value.filter(level => structure.level_ids.includes(level.id)).map(level => level.name).join(", ");
 }
 
-/** Counts first, so nobody bills a whole school by accident. */
-async function issue(structure: FeeStructure) {
-  const url = `/api/fees/structures/${structure.id}/issue`;
-  const preview = await run(() => $fetch<{ data: IssueFeesResult }>(url, {
-    method: "POST",
-    body: { institution_id: institution.id, dry_run: true },
-  }));
-  if (!preview) return;
-  const { issued, already_billed: billed, total_minor: total } = preview.data;
-  const ok = await confirm({
-    type: issued === 0
-      ? "info"
-      : "warning",
-    icon: "i-lucide-receipt-text",
-    title: issued === 0
-      ? t("fees.issue.nobodyTitle")
-      : t("fees.issue.title", { count: issued }),
-    description: issued === 0
-      ? t("fees.issue.nobody", { billed })
-      : t("fees.issue.description", {
-          name: structure.name,
-          total: money(total),
-          billed,
-        }),
-    confirmLabel: issued === 0
-      ? t("common.close")
-      : t("fees.issue.confirm"),
-    action: issued === 0
-      ? undefined
-      : () => run(() => $fetch(url, {
-          method: "POST",
-          body: { institution_id: institution.id, dry_run: false },
-        })),
-  });
-  if (ok && issued > 0) await refresh();
+const issueOpen = ref<boolean>(false);
+const issuing = ref<FeeStructure | null>(null);
+function issue(structure: FeeStructure) {
+  issuing.value = structure;
+  issueOpen.value = true;
 }
 
 async function remove(structure: FeeStructure) {
@@ -288,6 +257,14 @@ function actions(structure: FeeStructure): DropdownMenuItem[][] {
         </li>
       </ul>
     </div>
+
+    <FeesIssueForm
+      v-if="issuing"
+      v-model:open="issueOpen"
+      :institution="institution"
+      :structure="issuing"
+      @saved="refresh()"
+    />
 
     <FeesStructureForm
       v-model:open="formOpen"

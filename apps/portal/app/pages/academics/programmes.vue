@@ -63,6 +63,11 @@ function openForm(programme: Programme | null) {
   formOpen.value = true;
 }
 
+/** People who can only look keep a plain table. */
+const onSelect = computed(() => canManage.value
+  ? (_event: Event, row: { original: Programme }) => openForm(row.original)
+  : undefined);
+
 async function remove(programme: Programme) {
   const confirmed = await confirm({
     type: "delete",
@@ -154,6 +159,7 @@ function actions(programme: Programme): DropdownMenuItem[][] {
         key="table"
         :data="programmes"
         :columns="columns"
+        :on-select="onSelect"
       >
         <template #name-cell="{ row }">
           <div class="min-w-0">

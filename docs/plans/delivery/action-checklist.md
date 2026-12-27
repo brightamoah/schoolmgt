@@ -225,8 +225,8 @@ tooling, automated session/token invalidation after a PITR restore.
 | --------------------------------- | ---------------- | ------ | ----------------------- |
 | Configure a fee schedule          | Finance admin    | 🟡     | Per term or year, by level |
 | Add fee items and instalments     | Finance admin    | 🟡     | Fee lines for everyone, day learners or boarders; no instalments |
-| Assign fees to a learner/cohort   | Finance admin    | 🟡     | Bulk issue with preview; one-off invoice per learner |
-| Configure discounts/scholarships  | Finance admin    | 🟡     | Discount per invoice with a reason; no scholarship rules |
+| Assign fees to a learner/cohort   | Finance admin    | ✅     | To the school, levels, classes or chosen learners, with a preview; from a fee structure or as a one-off charge |
+| Configure discounts/scholarships  | Finance admin    | 🟡     | Discount on one or many invoices with a reason; no scholarship rules |
 | Issue an invoice                  | Billing officer  | 🟡     | Numbered per school; never issued twice for the same fees |
 | View/print an invoice             | Guardian/learner | ✅     | Exports in the school's own design, for staff and families; PDF through the browser |
 | Issue a credit note               | Finance manager  | ⬜     | No billing API          |

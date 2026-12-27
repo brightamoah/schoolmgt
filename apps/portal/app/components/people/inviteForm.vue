@@ -1,127 +1,109 @@
 <script lang="ts" setup>
-import type { AssignableRole, Invitation } from "@athena/contracts";
-import type { SelectMenuItem } from "@nuxt/ui";
+import type { BatchField, BatchValue } from "~/utils/batchRows";
 import { assignableRoleSchema } from "@athena/contracts";
 
-const emit = defineEmits<{
-  invited: [invitation: Invitation];
-}>();
-
+/** Invites one person or a whole team. Each gets their own email and their own entry in the audit log. */
+const emit = defineEmits<{ invited: [] }>();
 const open = defineModel<boolean>("open", { default: false });
 
-interface InviteState {
-  name: string;
-  email: string;
-  role: AssignableRole;
-}
+type Row = Record<string, BatchValue>;
 
 const { t } = useI18n();
 const { user } = useUserSession();
-const { run, pending } = useApiAction();
+const { show } = useServerToast();
+const bulk = useBulkRun<Row>(row => `${row["name"]} · ${row["email"]}`);
+const form = useTemplateRef<{ keepOnly: (indexes: number[]) => void }>("form");
+const progressOpen = ref<boolean>(false);
 
-const state = reactive<InviteState>({ name: "", email: "", role: "teacher" });
+const fields = computed<BatchField[]>(() => [
+  {
+    key: "name",
+    label: t("people.invitations.form.name"),
+    placeholder: t("placeholders.fullName"),
+    required: true,
+    maxlength: 120,
+  },
+  {
+    key: "email",
+    label: t("people.invitations.form.email"),
+    type: "email",
+    placeholder: t("placeholders.staffEmail"),
+    required: true,
+    maxlength: 254,
+  },
+  {
+    key: "role",
+    label: t("people.invitations.form.role"),
+    type: "select",
+    initial: "teacher",
+    width: "13rem",
+    // Only tenant admins may hand out the tenant admin role; the server enforces the same rule.
+    items: assignableRoleSchema.options
+      .filter(role => role !== "tenant_admin" || user.value?.role === "tenant_admin")
+      .map(role => ({
+        label: t(`roles.${role}`),
+        value: role,
+      })),
+  },
+]);
 
-watch(open, (value) => {
-  if (value) Object.assign(state, { name: "", email: "", role: "teacher" });
-});
-
-/** Only tenant admins may hand out the tenant admin role; the server enforces the same rule. */
-const roleItems = computed<SelectMenuItem[]>(() =>
-  assignableRoleSchema.options
-    .filter(role => role !== "tenant_admin" || user.value?.role === "tenant_admin")
-    .map(role => ({
-      label: t(`roles.${role}`),
-      value: role,
-    })),
-);
-
-async function submit() {
-  const result = await run(() => $fetch<{ data: Invitation }>("/api/people/invitations", {
+async function send(rows: Row[]) {
+  progressOpen.value = true;
+  await bulk.start(rows, row => $fetch("/api/people/invitations", {
     method: "POST",
-    body: { name: state.name, email: state.email, role: state.role },
+    body: { name: row["name"], email: row["email"], role: row["role"] },
   }));
-  if (result) {
-    emit("invited", result.data);
-    open.value = false;
+  emit("invited");
+  const failed = bulk.failures.value.map(failure => rows.indexOf(failure.item));
+  // Stopped half way: those not reached yet stay too.
+  const waiting = rows.map((_, index) => index).filter(index => index >= bulk.done.value);
+  if (failed.length + waiting.length > 0) {
+    form.value?.keepOnly([
+      ...failed,
+      ...waiting,
+    ]);
+    return;
   }
+  progressOpen.value = false;
+  open.value = false;
+  show({
+    kind: "success",
+    title: t("people.invitations.sent.title"),
+    description: t("people.invitations.sent.description", { count: rows.length }, rows.length),
+  });
 }
 </script>
 
 <template>
-  <UModal
-    v-model:open="open"
-    :title="t('people.invitations.form.title')"
-    :description="t('people.invitations.form.description')"
-  >
-    <template #body>
-      <UForm
-        :state="state"
-        class="space-y-5"
-        @submit="submit"
-      >
-        <UFormField
-          :label="t('people.invitations.form.name')"
-          name="name"
-          required
-        >
-          <UInput
-            v-model="state.name"
-            :placeholder="t('placeholders.fullName')"
-            autocomplete="off"
-            :minlength="2"
-            :maxlength="120"
-            required
-            class="w-full"
-          />
-        </UFormField>
+  <div class="contents">
+    <FormBatchModal
+      ref="form"
+      v-model:open="open"
+      draft="invitations"
+      :title="t('people.invitations.invite')"
+      :fields="fields"
+      :pending="bulk.running.value"
+      :submit-label="t('people.invitations.form.submit')"
+      @save="send"
+    />
 
-        <UFormField
-          :label="t('people.invitations.form.email')"
-          name="email"
-          required
-        >
-          <UInput
-            v-model="state.email"
-            :placeholder="t('placeholders.staffEmail')"
-            type="email"
-            autocomplete="off"
-            icon="i-lucide-mail"
-            required
-            class="w-full"
-          />
-        </UFormField>
-
-        <UFormField
-          :label="t('people.invitations.form.role')"
-          :description="t('people.invitations.form.roleHint')"
-          name="role"
-          required
-        >
-          <USelectMenu
-            v-model="state.role"
-            :placeholder="t('placeholders.choose')"
-            :items="roleItems"
-            value-key="value"
-            class="w-full"
-          />
-        </UFormField>
-
-        <div class="flex justify-end gap-2 pt-2">
-          <UButton
-            :label="t('common.cancel')"
-            color="neutral"
-            variant="ghost"
-            @click="open = false"
-          />
-
-          <UButton
-            type="submit"
-            :label="t('people.invitations.form.submit')"
-            icon="i-lucide-send"
-            :loading="pending"
-          />
-        </div>
-      </UForm>
-    </template>
-  </UModal>
+    <UModal
+      v-model:open="progressOpen"
+      :title="t('people.invitations.sending')"
+      :description="t('people.invitations.form.description')"
+      :dismissible="false"
+      :close="false"
+    >
+      <template #body>
+        <AppBulkProgress
+          :done="bulk.done.value"
+          :total="bulk.total.value"
+          :running="bulk.running.value"
+          :failures="bulk.failures.value"
+          @stop="bulk.stop()"
+          @close="progressOpen = false"
+        />
+      </template>
+    </UModal>
+  </div>
 </template>

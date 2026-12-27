@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import type { Institution, Payment } from "@athena/contracts";
 
-const { payment, institution, owedMinor } = defineProps<{
+const { payment, institution, owedMinor = null } = defineProps<{
   payment: Payment;
   institution: Institution;
-  /** What the learner owes now. */
-  owedMinor: number;
+  /** What the learner owes now; left out when several receipts are printed together. */
+  owedMinor?: number | null;
 }>();
 
 const { t, locale } = useI18n();
@@ -105,7 +105,10 @@ const rows = computed(() => [
       </div>
     </dl>
 
-    <p class="flex justify-between text-sm">
+    <p
+      v-if="owedMinor !== null"
+      class="flex justify-between text-sm"
+    >
       <span class="text-muted">{{ t("fees.receipt.owed") }}</span>
 
       <span class="font-medium tabular-nums text-highlighted">{{ money(owedMinor) }}</span>

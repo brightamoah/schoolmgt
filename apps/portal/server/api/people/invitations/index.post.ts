@@ -5,7 +5,7 @@ export default defineHandler(async (event) => {
   const session = await requirePermission(event, "people.manage");
   const input = await readValidatedBody(event, createInvitationRequestSchema.parse);
   // Every invitation sends an email: throttle per admin.
-  await enforceRateLimit(event, "invite", session.user.id);
+  await enforceRateLimit(event, "invite", session.user.id, "bulk");
 
   return callService(
     event,

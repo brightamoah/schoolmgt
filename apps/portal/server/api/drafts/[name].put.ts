@@ -1,0 +1,13 @@
+import type { DraftResponse } from "@athena/contracts";
+import { draftParamsSchema, saveDraftRequestSchema } from "@athena/contracts";
+import { getValidatedRouterParams } from "nitro/h3";
+import { defineHandler, readValidatedBody } from "nuxt/server";
+
+/** Keeps what someone is typing. Runs by itself, so it answers without a toast. */
+export default defineHandler(async (event): Promise<DraftResponse> => {
+  const { name } = await getValidatedRouterParams(event, draftParamsSchema.parse, { decode: true });
+  const draft = await readValidatedBody(event, saveDraftRequestSchema.parse);
+  await writeDraft(event, name, draft);
+  setToast(event, null);
+  return { data: null };
+});

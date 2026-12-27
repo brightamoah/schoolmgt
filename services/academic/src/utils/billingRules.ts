@@ -1,4 +1,4 @@
-import type { FeeAudience, Residency } from "@athena/contracts";
+import type { BulkDiscount, FeeAudience, Residency } from "@athena/contracts";
 
 export type OpenInvoice = { id: string; totalMinor: number; dueOn: string };
 export type OpenPayment = { id: string; amountMinor: number; receivedOn: string };
@@ -46,6 +46,13 @@ export function planAllocations(
 /** The lines of a fee structure that a day or boarding learner pays. */
 export function linesFor<T extends { audience: FeeAudience }>(lines: readonly T[], residency: Residency): T[] {
   return lines.filter(line => line.audience === "all" || line.audience === residency);
+}
+
+/** What a discount takes off one invoice, in whole minor units. */
+export function discountAmount(discount: BulkDiscount, totalMinor: number): number {
+  return discount.kind === "amount"
+    ? discount.amount_minor
+    : Math.round(totalMinor * discount.percent / 100);
 }
 
 export function formatBillingNumber(kind: "invoice" | "receipt", institutionCode: string, year: number, sequence: number) {

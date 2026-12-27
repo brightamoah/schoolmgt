@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 export default defineNuxtConfig({
   compatibilityDate: "latest",
 
@@ -131,6 +133,13 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    // Drafts while developing; deployed code keeps them in Cloudflare KV (server/utils/drafts.ts).
+    devStorage: {
+      drafts: {
+        driver: "fs",
+        base: fileURLToPath(new URL("./.data/drafts", import.meta.url)),
+      },
+    },
     preset: "cloudflare_module",
     // Deploy with wrangler.jsonc and --env. The config Nitro would generate cannot hold environments.
     cloudflare: { deployConfig: false },

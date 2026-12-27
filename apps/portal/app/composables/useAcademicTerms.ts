@@ -12,8 +12,14 @@ export function useAcademicTerms(school?: () => Pick<Institution, "level_term" |
     ? computed(school)
     : useCurrentInstitution().current;
 
-  const levelTerm = computed<LevelTerm>(() => current.value?.level_term ?? "grade");
   const groupTerm = computed<GroupTerm>(() => current.value?.group_term ?? "class");
+  /** Many schools say "Class" for both; two fields with one name would be impossible to tell apart. */
+  const levelTerm = computed<LevelTerm>(() => {
+    const term = current.value?.level_term ?? "grade";
+    return term === groupTerm.value
+      ? "level"
+      : term;
+  });
   const subjectTerm = computed<SubjectTerm>(() => current.value?.subject_term ?? "subject");
 
   return computed(() => ({

@@ -337,6 +337,8 @@ export async function publishClassResults(
 
   const learners = await listClassLearnersInRange(db, tenantId, classGroup.id, period.startsOn, period.endsOn);
   const live = await computeLive(db, tenantId, classGroup, period, learners);
+  // Families would get empty report cards.
+  if (live.outcome.learners.every(learner => learner.average === null)) throw assessmentErrors.noMarks(classGroup.name);
   await savePublication(
     db,
     {

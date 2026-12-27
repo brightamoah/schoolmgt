@@ -179,6 +179,8 @@ const printLink = computed(() => localePath({
   query: { school: institution.id, class: classId.value, term: periodId.value },
 }));
 
+const bulkPublishOpen = ref<boolean>(false);
+
 async function publish() {
   const current = results.value;
   if (!current) return;
@@ -244,6 +246,15 @@ async function reopen() {
         class="flex flex-wrap gap-2"
       >
         <UButton
+          v-if="can('assessment.manage') && classes.length > 1"
+          :label="t('assessment.bulkPublish.action')"
+          icon="i-lucide-list-checks"
+          color="neutral"
+          variant="outline"
+          @click="bulkPublishOpen = true"
+        />
+
+        <UButton
           v-if="graded.length > 0 && (results.status === 'published' || can('assessment.manage'))"
           :label="t('assessment.printAll.action')"
           :to="printLink"
@@ -283,6 +294,15 @@ async function reopen() {
         </template>
       </div>
     </div>
+
+    <AssessmentBulkPublishForm
+      v-if="periodId"
+      v-model:open="bulkPublishOpen"
+      :institution="institution"
+      :classes="classes"
+      :period-id="periodId"
+      @saved="refresh()"
+    />
 
     <div v-auto-animate>
       <SettingsSkeleton
@@ -420,6 +440,7 @@ async function reopen() {
               :data="results.learners"
               :columns="columns"
               wide
+              @select="(_: Event, row: { original: LearnerRow }) => navigateTo(reportLink(row.original.learner_id))"
             >
               <template #learner-cell="{ row }">
                 <div class="min-w-40">

@@ -15,6 +15,7 @@ definePageMeta({
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
+const { current } = useCurrentInstitution();
 
 function param(name: string): string | undefined {
   const value = route.query[name];
@@ -24,6 +25,8 @@ function param(name: string): string | undefined {
 }
 
 const family = computed<boolean>(() => param("view") === "family");
+/** The school in the address, or the one the person last worked in. */
+const schoolId = computed<string | undefined>(() => param("school") ?? current.value?.id);
 const page = computed<number>({
   get: () => Math.max(1, Number(param("page")) || 1),
   set: (value) => {
@@ -39,22 +42,26 @@ const { data, status, error, refresh } = useFetch<{ data: InvoiceExportPage }>(
     : "/api/fees/invoices/export",
   {
     method: "GET",
-    key: () => `invoice-export-${route.fullPath}`,
+    key: () => `invoice-export-${route.fullPath}-${schoolId.value}`,
     query: computed(() => family.value
       ? {
           invoice_id: param("invoice"),
         }
       : {
-          institution_id: param("school"),
+          institution_id: schoolId.value,
           invoice_id: param("invoice"),
           learner_id: param("learner"),
           state: param("state"),
           search: param("search"),
+          class_group_id: param("class"),
+          ids: param("ids"),
           page: page.value,
         }),
     lazy: true,
+    immediate: family.value || Boolean(schoolId.value),
   },
 );
+if (!family.value) useWhenSchoolKnown(schoolId, [refresh]);
 const result = computed<InvoiceExportPage | null>(() => data.value?.data ?? null);
 const loading = computed<boolean>(() => (status.value === "pending" || status.value === "idle") && !result.value);
 

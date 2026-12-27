@@ -3,13 +3,17 @@ import type { BatchField, BatchProblem, BatchRow, BatchValue } from "~/utils/bat
 import { MAX_NEW_ITEMS } from "@athena/contracts";
 
 /** Adds several entries at once, one per row. Nuxt UI has no editable table. */
-const { title, fields, taken = [], pending = false, disabled = false } = defineProps<{
+const { title, fields, draft: draftName, taken = [], pending = false, disabled = false, submitLabel = "" } = defineProps<{
   title: string;
+  /** Where unfinished rows are kept, such as `courses:<school id>`. */
+  draft: string;
   fields: BatchField[];
   /** Codes already used, so a clash shows before saving. */
   taken?: string[];
   pending?: boolean;
   disabled?: boolean;
+  /** The words on the button, when "Add" does not fit. */
+  submitLabel?: string;
 }>();
 
 const emit = defineEmits<{
@@ -60,6 +64,42 @@ const columns = computed<string>(() =>
     ...fields.map(field => field.width ?? "minmax(0,1fr)"),
     "2rem",
   ].join(" "));
+
+/** Rows someone typed and has not saved; they come back when the form opens again. */
+const draft = useDraft<Record<string, BatchValue>[]>({
+  name: () => draftName,
+  enabled: () => open.value,
+  read: () => filled.value.length > 0
+    ? filled.value.map(row => row.values)
+    : null,
+  restore: (values) => {
+    rows.value = [
+      ...values.slice(0, MAX_NEW_ITEMS).map((value) => {
+        const row = newRow();
+        // Only the columns there still are.
+        for (const field of fields) row.values[field.key] = value[field.key] ?? row.values[field.key]!;
+        return row;
+      }),
+      newRow(),
+    ];
+  },
+});
+function startOver() {
+  draft.clear();
+  checked.value = false;
+  rows.value = [
+    newRow(),
+    newRow(),
+    newRow(),
+  ];
+}
+// The page closes the form right after a successful save, and leaves it open after a failed one.
+watch(() => pending, (saving) => {
+  if (saving || !open.value) return;
+  setTimeout(() => {
+    if (!open.value) draft.clear();
+  });
+});
 
 /** A clash shows at once; a missing value only after trying to save. */
 function problem(row: BatchRow, field: BatchField): string | undefined {
@@ -120,6 +160,17 @@ function paste(event: ClipboardEvent, index: number, field: BatchField) {
   });
 }
 
+/** After some were saved and others refused: only the refused ones stay, to correct and send again. */
+function keepOnly(indexes: number[]) {
+  const kept = filled.value.filter((_, index) => indexes.includes(index));
+  rows.value = kept.length > 0
+    ? kept
+    : [
+        newRow(),
+      ];
+}
+defineExpose({ keepOnly });
+
 function submit() {
   checked.value = true;
   if (filled.value.length === 0 || Object.keys(problems.value).length > 0) return;
@@ -128,11 +179,17 @@ function submit() {
 </script>
 
 <template>
+  <FormDraftNotice
+    v-if="!open && draft.stored.value"
+    :title="t('drafts.batch', { count: draft.stored.value.length, title }, draft.stored.value.length)"
+    @resume="open = true"
+    @discard="draft.clear()"
+  />
+
   <UModal
     v-model:open="open"
     :title="title"
     :description="t('common.batch.help')"
-    :dismissible="filled.length === 0"
     :ui="{ content: 'sm:max-w-4xl' }"
   >
     <template #body>
@@ -206,6 +263,7 @@ function submit() {
                 <UInput
                   v-else
                   v-model="(row.values[field.key] as string)"
+                  :type="field.type === 'email' ? 'email' : 'text'"
                   :placeholder="field.placeholder"
                   :maxlength="field.maxlength"
                   :aria-label="field.label"
@@ -238,7 +296,13 @@ function submit() {
           @click="add"
         />
 
-        <div class="flex items-center justify-end gap-2 border-t border-default pt-4">
+        <div class="flex flex-wrap items-center justify-end gap-2 border-t border-default pt-4">
+          <FormDraftStatus
+            :status="draft.status.value"
+            class="me-auto"
+            @discard="startOver"
+          />
+
           <UButton
             :label="t('common.cancel')"
             color="neutral"
@@ -248,7 +312,7 @@ function submit() {
 
           <UButton
             type="submit"
-            :label="filled.length > 1 ? t('common.batch.addMany', { count: filled.length }) : t('common.add')"
+            :label="submitLabel ? submitLabel : filled.length > 1 ? t('common.batch.addMany', { count: filled.length }) : t('common.add')"
             :loading="pending"
             :disabled="disabled || filled.length === 0"
           />

@@ -205,7 +205,7 @@ const guide = computed<string[]>(() => list.value
   : [
       "download",
       "dropdowns",
-      "existing",
+      "locked",
       "check",
     ]);
 </script>

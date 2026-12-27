@@ -13,7 +13,11 @@ export default defineHandler(async (event): Promise<{ data: InvoiceExportPage }>
     {
       method: "GET",
       path: "invoices/export",
-      query: { ...query, today: context.today },
+      query: {
+        ...query,
+        ids: query.ids?.join(","),
+        today: context.today,
+      },
     },
     payload => invoiceExportResponseSchema.parse(payload),
   );

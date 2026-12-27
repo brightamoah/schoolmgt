@@ -263,6 +263,8 @@ export const assessmentErrors = {
     unprocessable("CORRECTION_REASON_REQUIRED", "Give a reason for changing marks of a published assessment."),
   markRemovalNotAllowed: () =>
     unprocessable("MARK_REMOVAL_NOT_ALLOWED", "Marks of a published assessment can be changed but not removed."),
+  noMarks: (className: string) =>
+    conflict("RESULTS_WITHOUT_MARKS", "This class has no marks for this term yet.", { name: className }),
   publishForbidden: () =>
     forbidden("PUBLISH_FORBIDDEN", "Only people who manage assessment can publish or reopen results."),
   headRemarkForbidden: () =>
@@ -278,6 +280,8 @@ export const billingErrors = {
   feesNameTaken: () => conflict("FEES_NAME_TAKEN", "Fees with this name already exist in this year."),
   invoiceNotFound: () => notFound("INVOICE_NOT_FOUND", "The invoice was not found."),
   invoiceCancelled: () => conflict("INVOICE_CANCELLED", "This invoice was cancelled."),
+  audienceTooLarge: () =>
+    unprocessable("AUDIENCE_TOO_LARGE", "That is too many learners at once. Choose some levels or classes instead."),
   dueDatePast: () => unprocessable("DUE_DATE_PAST", "The due date cannot be in the past."),
   discountTooLarge: () => unprocessable("DISCOUNT_TOO_LARGE", "The discount is more than the invoice total."),
   paymentNotFound: () => notFound("PAYMENT_NOT_FOUND", "The payment was not found."),

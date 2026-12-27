@@ -90,13 +90,11 @@ watch(institutionId, clear);
 
 <template>
   <div class="space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="max-w-2xl text-sm text-pretty text-muted">
-        {{ t("learners.import.intro") }}
-      </p>
+    <LearnersSectionTabs />
 
-      <AcademicsSchoolSwitcher />
-    </div>
+    <p class="max-w-2xl text-sm text-pretty text-muted">
+      {{ t("learners.import.intro") }}
+    </p>
 
     <div v-auto-animate>
       <SettingsSkeleton

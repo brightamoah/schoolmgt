@@ -152,24 +152,37 @@ export const timetableWithTenantQuerySchema = z.object({
   academic_period_id: uuidV7Schema,
 });
 
-const lessonFields = {
-  academic_period_id: uuidV7Schema,
-  class_group_id: uuidV7Schema,
+/** Lessons of a class changed at once: a full week fits. */
+export const MAX_LESSON_CHANGES = 100;
+
+const lessonChangeSchema = z.object({
   slot_id: uuidV7Schema,
   weekday: weekdaySchema,
   /** `null` empties the cell. */
   course_id: uuidV7Schema.nullable(),
   teacher_user_id: uuidV7Schema.nullish().transform(value => value ?? null),
   room: optionalTextSchema(60),
+});
+export type LessonChange = z.infer<typeof lessonChangeSchema>;
+
+const lessonFields = {
+  academic_period_id: uuidV7Schema,
+  class_group_id: uuidV7Schema,
+  /** Saved together or not at all. */
+  lessons: z.array(lessonChangeSchema).min(1).max(MAX_LESSON_CHANGES).refine(
+    lessons => new Set(lessons.map(lesson => `${lesson.weekday}:${lesson.slot_id}`)).size === lessons.length,
+    { message: "Each day and time can be used once." },
+  ),
 };
 
-export const setLessonRequestSchema = z.object({ institution_id: uuidV7Schema, ...lessonFields });
-export const setLessonWithTenantRequestSchema = z.object({
+export const setLessonsRequestSchema = z.object({ institution_id: uuidV7Schema, ...lessonFields });
+export const setLessonsWithTenantRequestSchema = z.object({
   ...institutionScopeSchema.shape,
   ...lessonFields,
 });
-export type SetLessonInput = z.infer<typeof setLessonRequestSchema>;
-export const setLessonResponseSchema = apiEnvelopeSchema(timetableEntrySchema.nullable());
+export type SetLessonsInput = z.infer<typeof setLessonsRequestSchema>;
+/** The filled cells; emptied ones are left out. */
+export const setLessonsResponseSchema = apiEnvelopeSchema(z.array(timetableEntrySchema));
 
 const publishFields = {
   academic_period_id: uuidV7Schema,

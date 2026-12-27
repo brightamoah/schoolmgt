@@ -322,8 +322,17 @@ listed. Or check it in the terminal:
 pnpm exec wrangler r2 bucket dev-url get athena-files-production
 ```
 
+### 6.4b Drafts of unfinished forms (KV)
+
+Nothing to create. The portal's `wrangler.jsonc` has a `DRAFTS` KV namespace without an id, and the first
+deploy creates one for each environment (Wrangler 4.45 or later). The API token in section 8 needs
+**Workers KV Storage: Edit**; the **Edit Cloudflare Workers** template includes it. The free plan allows 1,000
+writes a day, and a draft is written each time someone pauses while filling in a form. When the limit is
+reached, forms still work and still save; only the draft stays in the browser tab.
+
 Local development needs no Cloudflare account: logos go to
-`services/tenant/.wrangler/state` and photos to `services/academic/.wrangler/state`.
+`services/tenant/.wrangler/state` and photos to `services/academic/.wrangler/state`; drafts are
+in `apps/portal/.data/drafts`.
 
 ### 6.5 Fill in the Worker settings
 

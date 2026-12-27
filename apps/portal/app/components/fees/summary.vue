@@ -1,7 +1,11 @@
 <script lang="ts" setup>
 import type { BillingSummary } from "@athena/contracts";
 
-const { summary } = defineProps<{ summary: BillingSummary }>();
+const { summary, charts = true } = defineProps<{
+  summary: BillingSummary;
+  /** False shows only the figures. */
+  charts?: boolean;
+}>();
 
 const { t, locale } = useI18n();
 const money = useMoney(() => summary.currency);
@@ -78,7 +82,7 @@ const axis = (value: number) => formatMoneyCompact(value, summary.currency, loca
     </dl>
 
     <div
-      v-if="summary.collected_minor > 0"
+      v-if="charts && summary.collected_minor > 0"
       class="grid gap-4 lg:grid-cols-12"
     >
       <article class="surface space-y-4 p-5 lg:col-span-8">

@@ -6,7 +6,7 @@ import { createError, defineHandler, readValidatedBody } from "nuxt/server";
 export default defineHandler(async (event): Promise<GrantFamilyAccessResponse> => {
   const session = await requirePermission(event, "learners.manage");
   const input = await readValidatedBody(event, grantFamilyAccessRequestSchema.parse);
-  await enforceRateLimit(event, "invite-family", session.user.id);
+  await enforceRateLimit(event, "invite-family", session.user.id, "bulk");
 
   const { data: subject } = await studentRequest(
     event,

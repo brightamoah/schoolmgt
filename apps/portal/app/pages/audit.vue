@@ -108,6 +108,41 @@ function who(event: AuditEvent): string {
   return event.actor_name || t("audit.noActor");
 }
 
+const detailsOpen = ref<boolean>(false);
+const shown = ref<AuditEvent | null>(null);
+function showEvent(event: AuditEvent) {
+  shown.value = event;
+  detailsOpen.value = true;
+}
+const facts = computed(() => shown.value
+  ? [
+      {
+        label: t("audit.columns.when"),
+        value: when(shown.value),
+      },
+      {
+        label: t("audit.columns.who"),
+        value: who(shown.value),
+      },
+      {
+        label: t("audit.columns.record"),
+        value: shown.value.subject_label ?? "–",
+      },
+      {
+        label: t("audit.columns.area"),
+        value: t(`audit.areas.${shown.value.area}`),
+      },
+      {
+        label: t("audit.columns.address"),
+        value: shown.value.ip ?? "–",
+      },
+      {
+        label: t("audit.columns.recordId"),
+        value: shown.value.subject_id ?? "–",
+      },
+    ]
+  : []);
+
 function clearFilters() {
   area.value = ALL;
   actor.value = ALL;
@@ -215,6 +250,7 @@ async function exportCsv() {
       :loading="status === 'pending'"
       :total="total"
       :page-size="PAGE_SIZE"
+      @select="(_: Event, row: { original: AuditEvent }) => showEvent(row.original)"
     >
       <template #empty>
         <UEmpty
@@ -253,5 +289,28 @@ async function exportCsv() {
         <span class="text-xs text-dimmed tabular-nums">{{ row.original.ip ?? "–" }}</span>
       </template>
     </AppDataTable>
+
+    <USlideover
+      v-model:open="detailsOpen"
+      :title="shown ? actionLabel(shown) : ''"
+      :description="t('audit.details')"
+    >
+      <template #body>
+        <dl class="space-y-5">
+          <div
+            v-for="fact in facts"
+            :key="fact.label"
+          >
+            <dt class="text-sm text-muted">
+              {{ fact.label }}
+            </dt>
+
+            <dd class="font-medium break-words text-highlighted">
+              {{ fact.value }}
+            </dd>
+          </div>
+        </dl>
+      </template>
+    </USlideover>
   </div>
 </template>

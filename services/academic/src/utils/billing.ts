@@ -2,12 +2,18 @@ import type {
   BilledLearner,
   BillingContext,
   BillingSummary,
+  BulkDiscount,
+  BulkInvoiceChange,
+  BulkInvoiceRequest,
   CreateInvoiceRequest,
+  FeeCategory,
   FeeStructure,
   Invoice,
   InvoiceDetail,
   IssueFeesResult,
+  IssueRecipient,
   LearnerAccount,
+  LearnerAudience,
   Payment,
   PaymentMethod,
   recordPaymentRequestSchema,
@@ -16,8 +22,8 @@ import type {
 import type { DbClient } from "@athena/database";
 import type { z } from "zod";
 import type { InvoiceRow, PaymentRow } from "../queries/billing/accounts";
-import type { FeeStructureRow } from "../queries/billing/fees";
-import { invoiceState } from "@athena/contracts";
+import type { BillableLearner, FeeStructureRow } from "../queries/billing/fees";
+import { invoiceState, ISSUE_PREVIEW_LIMIT, MAX_AUDIENCE_LEARNERS } from "@athena/contracts";
 import { listLevels } from "../queries/academic/levels";
 import { findYearHeader } from "../queries/academic/years";
 import { findPeriodWithYear } from "../queries/assessment/assessments";
@@ -30,8 +36,10 @@ import {
   insertInvoices,
   insertPayment,
   listBilledLearnerIds,
+  listInvoicesByIds,
   listLearnerInvoices,
   listLearnerPayments,
+  listLearnersInvoicedAs,
   listLearnersWithCredit,
   loadLedger,
   lockAccounts,
@@ -55,10 +63,12 @@ import {
   replaceFeeDetails,
   updateFeeStructure,
 } from "../queries/billing/fees";
-import { formatBillingNumber, lastMonths, linesFor, planAllocations } from "./billingRules";
+import { discountAmount, formatBillingNumber, lastMonths, linesFor, planAllocations } from "./billingRules";
 import { academicErrors, billingErrors, studentErrors } from "./errors";
 
-type LearnerSummaryRow = InvoiceRow["learner"];
+type LearnerSummaryRow = Pick<InvoiceRow["learner"], "id" | "firstName" | "middleName" | "lastName" | "admissionNumber"> & {
+  enrolments: { classGroup: { name: string } }[];
+};
 
 function toBilledLearner(row: LearnerSummaryRow): BilledLearner {
   return {
@@ -213,11 +223,129 @@ export async function removeFeeStructure(db: DbClient, tenantId: string, id: str
   await deleteFeeStructure(db, tenantId, id);
 }
 
+type BillingItem = { learner: BillableLearner; lines: ChargeLine[] };
+type ChargeLine = { category: FeeCategory; description: string; amountMinor: number };
+type BillingBatch = {
+  title: string;
+  currency: string;
+  dueOn: string;
+  feeStructureId?: string;
+  academicYearId?: string;
+};
+
+function sumLines(lines: ChargeLine[]): number {
+  return lines.reduce((sum, line) => sum + line.amountMinor, 0);
+}
+
+function requireAudienceSize(learners: BillableLearner[]) {
+  if (learners.length > MAX_AUDIENCE_LEARNERS) throw billingErrors.audienceTooLarge();
+}
+
+/** Splits an audience into who will be billed, who already was and whom nothing applies to. */
+function planBilling(
+  candidates: BillableLearner[],
+  billed: ReadonlySet<string>,
+  linesOf: (learner: BillableLearner) => ChargeLine[],
+  currency: string,
+  preview: boolean,
+): { due: BillingItem[]; result: IssueFeesResult } {
+  const due: BillingItem[] = [];
+  const recipients: IssueRecipient[] = [];
+  let alreadyBilled = 0;
+  let notApplicable = 0;
+  for (const learner of candidates) {
+    const lines = billed.has(learner.id)
+      ? []
+      : linesOf(learner);
+    const status = billed.has(learner.id)
+      ? "already_billed" as const
+      : lines.length === 0
+        ? "not_applicable" as const
+        : "due" as const;
+    if (status === "due") due.push({ learner, lines });
+    else if (status === "already_billed") alreadyBilled++;
+    else notApplicable++;
+    if (preview && recipients.length < ISSUE_PREVIEW_LIMIT) {
+      const { id, name, admission_number, class_name } = toBilledLearner(learner);
+      recipients.push({
+        id,
+        name,
+        admission_number,
+        class_name,
+        status,
+        total_minor: sumLines(lines),
+      });
+    }
+  }
+  return {
+    due,
+    result: {
+      issued: due.length,
+      already_billed: alreadyBilled,
+      not_applicable: notApplicable,
+      total_minor: due.reduce((sum, item) => sum + sumLines(item.lines), 0),
+      currency,
+      recipients,
+    },
+  };
+}
+
+/** Writes one invoice per learner. The accounts are already locked. */
+async function issueBatch(
+  db: DbClient,
+  due: BillingItem[],
+  batch: BillingBatch,
+  input: BillingContext & { institution_id: string },
+) {
+  if (due.length === 0) return;
+  const tenantId = input.tenant_id;
+  const calendarYear = Number(input.today.slice(0, 4));
+  const first = await reserveNumbers(
+    db,
+    {
+      tenantId,
+      institutionId: input.institution_id,
+      kind: "invoice",
+      year: calendarYear,
+    },
+    due.length,
+  );
+  await insertInvoices(db, due.map((item, index) => ({
+    values: {
+      tenantId,
+      institutionId: input.institution_id,
+      learnerId: item.learner.id,
+      feeStructureId: batch.feeStructureId,
+      academicYearId: batch.academicYearId,
+      invoiceNumber: formatBillingNumber("invoice", input.institution_code, calendarYear, first + index),
+      title: batch.title,
+      currency: batch.currency,
+      issuedOn: input.today,
+      // Learners who join late get until today at the earliest.
+      dueOn: batch.dueOn < input.today
+        ? input.today
+        : batch.dueOn,
+      totalMinor: sumLines(item.lines),
+      issuedBy: input.actor_user_id,
+    },
+    lines: item.lines.map(line => ({
+      tenantId,
+      category: line.category,
+      description: line.description,
+      amountMinor: line.amountMinor,
+      createdBy: input.actor_user_id,
+    })),
+  })));
+  for (const learnerId of await listLearnersWithCredit(db, tenantId, due.map(item => item.learner.id))) {
+    await settle(db, tenantId, learnerId, batch.currency);
+  }
+}
+
 /** Bills every matching learner who has no invoice from these fees yet. Safe to run again. */
 export async function issueFees(
   db: DbClient,
   id: string,
-  input: BillingContext & { institution_id: string; dry_run: boolean },
+  input: BillingContext & { institution_id: string; dry_run: boolean; audience?: LearnerAudience | undefined },
 ): Promise<IssueFeesResult> {
   const tenantId = input.tenant_id;
   await lockFeeStructure(db, tenantId, id);
@@ -230,66 +358,61 @@ export async function issueFees(
     institutionId: fees.institutionId,
     academicYearId: fees.academicYearId,
     levelIds: fees.levels.map(level => level.levelId),
+    ...(input.audience
+      ? { audience: input.audience }
+      : {}),
   });
-  const billed = await listBilledLearnerIds(db, tenantId, id);
-  const pending = candidates
-    .filter(learner => !billed.has(learner.id))
-    .map(learner => ({
-      learner,
-      lines: linesFor(fees.lines, learner.residency),
-    }));
-  const due = pending.filter(item => item.lines.length > 0);
-  const totals = due.map(item => item.lines.reduce((sum, line) => sum + line.amountMinor, 0));
-  const result: IssueFeesResult = {
-    issued: due.length,
-    already_billed: candidates.length - pending.length,
-    not_applicable: pending.length - due.length,
-    total_minor: totals.reduce((sum, value) => sum + value, 0),
-    currency: fees.currency,
-  };
+  requireAudienceSize(candidates);
+  const { due, result } = planBilling(
+    candidates,
+    await listBilledLearnerIds(db, tenantId, id),
+    learner => linesFor(fees.lines, learner.residency),
+    fees.currency,
+    input.dry_run,
+  );
   if (input.dry_run || due.length === 0) return result;
 
-  const learnerIds = due.map(item => item.learner.id);
-  await lockAccounts(db, tenantId, learnerIds);
-  const calendarYear = Number(input.today.slice(0, 4));
-  const first = await reserveNumbers(
-    db,
-    {
-      tenantId,
-      institutionId: fees.institutionId,
-      kind: "invoice",
-      year: calendarYear,
-    },
-    due.length,
+  await lockAccounts(db, tenantId, due.map(item => item.learner.id));
+  await issueBatch(db, due, {
+    title: fees.name,
+    currency: fees.currency,
+    dueOn: fees.dueOn,
+    feeStructureId: fees.id,
+    academicYearId: fees.academicYearId,
+  }, input);
+  return result;
+}
+
+/** The same invoice for everyone in an audience. */
+export async function issueBulkInvoices(db: DbClient, input: BulkInvoiceRequest & BillingContext): Promise<IssueFeesResult> {
+  const tenantId = input.tenant_id;
+  if (input.due_on < input.today) throw billingErrors.dueDatePast();
+  const candidates = await listBillableLearners(db, tenantId, {
+    institutionId: input.institution_id,
+    audience: input.audience,
+  });
+  requireAudienceSize(candidates);
+  const learnerIds = candidates.map(learner => learner.id);
+  // Locked before looking for earlier invoices, so pressing the button twice bills nobody twice.
+  if (!input.dry_run) await lockAccounts(db, tenantId, learnerIds);
+  const billed = input.skip_repeated
+    ? await listLearnersInvoicedAs(db, tenantId, learnerIds, input.title)
+    : new Set<string>();
+  const lines = input.lines.map(line => ({
+    audience: line.audience,
+    category: line.category,
+    description: line.description,
+    amountMinor: line.amount_minor,
+  }));
+  const { due, result } = planBilling(
+    candidates,
+    billed,
+    learner => linesFor(lines, learner.residency),
+    input.currency,
+    input.dry_run,
   );
-  await insertInvoices(db, due.map((item, index) => ({
-    values: {
-      tenantId,
-      institutionId: fees.institutionId,
-      learnerId: item.learner.id,
-      feeStructureId: fees.id,
-      academicYearId: fees.academicYearId,
-      invoiceNumber: formatBillingNumber("invoice", input.institution_code, calendarYear, first + index),
-      title: fees.name,
-      currency: fees.currency,
-      issuedOn: input.today,
-      // Learners who join late get until today at the earliest.
-      dueOn: fees.dueOn < input.today
-        ? input.today
-        : fees.dueOn,
-      totalMinor: totals[index]!,
-      issuedBy: input.actor_user_id,
-    },
-    lines: item.lines.map(line => ({
-      tenantId,
-      category: line.category,
-      description: line.description,
-      amountMinor: line.amountMinor,
-      createdBy: input.actor_user_id,
-    })),
-  })));
-  for (const learnerId of await listLearnersWithCredit(db, tenantId, learnerIds)) {
-    await settle(db, tenantId, learnerId, fees.currency);
+  if (!input.dry_run) {
+    await issueBatch(db, due, { title: input.title, currency: input.currency, dueOn: input.due_on }, input);
   }
   return result;
 }
@@ -425,6 +548,59 @@ export async function discountInvoice(
       [id, invoice.totalMinor - input.amount_minor],
     ]),
   });
+}
+
+/** Locks every account of the invoices, then reads the invoices again so the change works on current amounts. */
+async function lockInvoices(db: DbClient, tenantId: string, institutionId: string, ids: string[]) {
+  const found = await listInvoicesByIds(db, tenantId, institutionId, ids);
+  await lockAccounts(db, tenantId, [
+    ...new Set(found.map(invoice => invoice.learnerId)),
+  ]);
+  const rows = await listInvoicesByIds(db, tenantId, institutionId, ids);
+  return rows.filter(invoice => invoice.status === "issued");
+}
+
+/** Cancels many invoices, for example ones issued by mistake. Those already cancelled are skipped. */
+export async function cancelInvoices(
+  db: DbClient,
+  input: BillingContext & { institution_id: string; invoice_ids: string[]; reason: string },
+): Promise<BulkInvoiceChange> {
+  const tenantId = input.tenant_id;
+  const open = await lockInvoices(db, tenantId, input.institution_id, input.invoice_ids);
+  for (const invoice of open) {
+    await settle(db, tenantId, invoice.learnerId, invoice.currency, { excluded: invoice.id });
+    await markInvoiceCancelled(db, tenantId, invoice.id, input.actor_user_id, input.reason);
+  }
+  return { changed: open.length, skipped: input.invoice_ids.length - open.length };
+}
+
+/** Gives many invoices a discount. One that is smaller than the discount is skipped, never rounded down. */
+export async function discountInvoices(
+  db: DbClient,
+  input: BillingContext & { institution_id: string; invoice_ids: string[]; discount: BulkDiscount; reason: string },
+): Promise<BulkInvoiceChange> {
+  const tenantId = input.tenant_id;
+  let changed = 0;
+  for (const invoice of await lockInvoices(db, tenantId, input.institution_id, input.invoice_ids)) {
+    const amount = discountAmount(input.discount, invoice.totalMinor);
+    if (amount <= 0 || amount > invoice.totalMinor) continue;
+    await insertDiscount(db, {
+      tenantId,
+      invoiceId: invoice.id,
+      kind: "discount",
+      category: "other",
+      description: input.reason,
+      amountMinor: amount,
+      createdBy: input.actor_user_id,
+    });
+    await settle(db, tenantId, invoice.learnerId, invoice.currency, {
+      totals: new Map([
+        [invoice.id, invoice.totalMinor - amount],
+      ]),
+    });
+    changed++;
+  }
+  return { changed, skipped: input.invoice_ids.length - changed };
 }
 
 export async function recordPayment(

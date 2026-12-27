@@ -122,6 +122,12 @@ function registerLink(item: DayClass, session: RegisterSession) {
   });
 }
 
+/** The first register still to submit, else the first of the day. */
+function openRegister(_event: Event, row: { original: DayClass }) {
+  const session = sessions.value.find(item => registerOf(row.original, item)?.status !== "submitted") ?? sessions.value[0];
+  if (session) void navigateTo(registerLink(row.original, session));
+}
+
 type RegisterAction = { label: string; primary: boolean };
 
 function action(item: DayClass, session: RegisterSession): RegisterAction {
@@ -281,6 +287,7 @@ function action(item: DayClass, session: RegisterSession): RegisterAction {
         <AppDataTable
           :data="day.classes"
           :columns="columns"
+          @select="openRegister"
         >
           <template #class-cell="{ row }">
             <div class="min-w-40">

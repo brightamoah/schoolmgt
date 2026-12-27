@@ -56,7 +56,7 @@ export async function loadInvoiceExport(db: DbClient, query: InvoiceExportWithTe
     ...query,
     page_size: INVOICE_EXPORT_PAGE_SIZE,
     // Cancelled invoices are only exported when someone asks for them.
-    skip_cancelled: query.state === "all" && !query.invoice_id,
+    skip_cancelled: query.state === "all" && !query.invoice_id && !query.ids?.length,
   });
   const invoices = rows
     .map(row => toInvoiceDetail(row, query.today))

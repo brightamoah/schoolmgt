@@ -100,6 +100,12 @@ function openRole(member: Member) {
   roleOpen.value = true;
 }
 
+const onSelect = computed(() => canManage.value
+  ? (_event: Event, row: { original: Member }) => {
+      if (actions(row.original).length > 0) openRole(row.original);
+    }
+  : undefined);
+
 async function setStatus(member: Member, next: "active" | "disabled") {
   const confirmed = await confirm(next === "disabled"
     ? {
@@ -239,6 +245,7 @@ function actions(member: Member): DropdownMenuItem[][] {
         :loading="status === 'pending'"
         :total="total"
         :page-size="PAGE_SIZE"
+        :on-select="onSelect"
       >
         <template #empty>
           <UEmpty

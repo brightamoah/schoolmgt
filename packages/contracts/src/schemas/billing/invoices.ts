@@ -7,7 +7,8 @@ import {
   tenantScopeSchema,
   uuidV7Schema,
 } from "../common";
-import { billingContextSchema, feeCategorySchema } from "./fees";
+import { learnerAudienceSchema } from "../student/audience";
+import { billingContextSchema, feeCategorySchema, feeLineSchema } from "./fees";
 import { minorAmountSchema, positiveMinorAmountSchema } from "./money";
 
 /** Worked out from the stored status, the balance and the due date. */
@@ -114,6 +115,20 @@ export const createInvoiceRequestSchema = z.object({
 export type CreateInvoiceRequest = z.infer<typeof createInvoiceRequestSchema>;
 export const createInvoiceWithContextRequestSchema = createInvoiceRequestSchema.extend(billingContextSchema.shape);
 
+/** The same invoice for many learners: a trip, an exam fee, a uniform. */
+export const bulkInvoiceRequestSchema = z.object({
+  institution_id: uuidV7Schema,
+  audience: learnerAudienceSchema,
+  title: z.string().trim().min(2).max(80),
+  due_on: isoDateSchema,
+  lines: z.array(feeLineSchema).min(1).max(40),
+  /** Leaves out learners who already have an open or paid invoice with this title. */
+  skip_repeated: z.boolean().default(true),
+  dry_run: z.boolean().default(false),
+});
+export type BulkInvoiceRequest = z.infer<typeof bulkInvoiceRequestSchema>;
+export const bulkInvoiceWithContextRequestSchema = bulkInvoiceRequestSchema.extend(billingContextSchema.shape);
+
 const reasonSchema = z.string().trim().min(3).max(240);
 
 export const cancelInvoiceRequestSchema = z.object({ institution_id: uuidV7Schema, reason: reasonSchema });
@@ -125,3 +140,42 @@ export const discountInvoiceRequestSchema = z.object({
   reason: reasonSchema.max(120),
 });
 export const discountInvoiceWithContextRequestSchema = discountInvoiceRequestSchema.extend(billingContextSchema.shape);
+
+/** Invoices changed in one request. */
+export const MAX_BULK_INVOICES = 200;
+const invoiceIdsSchema = z.array(uuidV7Schema).min(1).max(MAX_BULK_INVOICES).transform(ids => [
+  ...new Set(ids),
+]);
+
+export const bulkCancelInvoicesRequestSchema = z.object({
+  institution_id: uuidV7Schema,
+  invoice_ids: invoiceIdsSchema,
+  reason: reasonSchema,
+});
+export const bulkCancelInvoicesWithContextRequestSchema = bulkCancelInvoicesRequestSchema.extend(billingContextSchema.shape);
+
+/** The same amount off every invoice, or a share of what each one still charges. */
+export const bulkDiscountInvoicesRequestSchema = z.object({
+  institution_id: uuidV7Schema,
+  invoice_ids: invoiceIdsSchema,
+  discount: z.discriminatedUnion("kind", [
+    z.object({
+      kind: z.literal("amount"),
+      amount_minor: positiveMinorAmountSchema,
+    }),
+    z.object({
+      kind: z.literal("percent"),
+      percent: z.number().min(1).max(100),
+    }),
+  ]),
+  reason: reasonSchema.max(120),
+});
+export type BulkDiscount = z.infer<typeof bulkDiscountInvoicesRequestSchema>["discount"];
+export const bulkDiscountInvoicesWithContextRequestSchema = bulkDiscountInvoicesRequestSchema.extend(billingContextSchema.shape);
+
+export const bulkInvoiceChangeResponseSchema = apiEnvelopeSchema(z.object({
+  changed: z.number().int().nonnegative(),
+  /** Already cancelled, or a discount larger than the invoice. */
+  skipped: z.number().int().nonnegative(),
+}));
+export type BulkInvoiceChange = z.infer<typeof bulkInvoiceChangeResponseSchema>["data"];

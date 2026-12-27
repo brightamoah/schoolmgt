@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { apiEnvelopeSchema, institutionScopeSchema, isoDateSchema, uuidV7Schema } from "../common";
+import { learnerAudienceSchema } from "../student/audience";
 import { positiveMinorAmountSchema } from "./money";
 
 /** Mirrors `billing.fee_category`. */
@@ -88,8 +89,23 @@ export const issueFeesRequestSchema = z.object({
   institution_id: uuidV7Schema,
   /** Counts who would be billed without creating anything. */
   dry_run: z.boolean().default(false),
+  /** Only some of the learners the fees apply to. Everyone when left out. */
+  audience: learnerAudienceSchema.optional(),
 });
 export const issueFeesWithContextRequestSchema = issueFeesRequestSchema.extend(billingContextSchema.shape);
+
+/** Learners listed in a preview; the counts always cover everyone. */
+export const ISSUE_PREVIEW_LIMIT = 500;
+
+export const issueRecipientSchema = z.object({
+  id: uuidV7Schema,
+  name: z.string(),
+  admission_number: z.string(),
+  class_name: z.string().nullable(),
+  status: z.enum(["due", "already_billed", "not_applicable"]),
+  total_minor: z.number().int().nonnegative(),
+});
+export type IssueRecipient = z.infer<typeof issueRecipientSchema>;
 
 export const issueFeesResultSchema = z.object({
   issued: z.number().int().nonnegative(),
@@ -98,6 +114,8 @@ export const issueFeesResultSchema = z.object({
   not_applicable: z.number().int().nonnegative(),
   total_minor: z.number().int().nonnegative(),
   currency: z.string().length(3),
+  /** Only in a preview. */
+  recipients: z.array(issueRecipientSchema).default([]),
 });
 export type IssueFeesResult = z.infer<typeof issueFeesResultSchema>;
 export const issueFeesResponseSchema = apiEnvelopeSchema(issueFeesResultSchema);

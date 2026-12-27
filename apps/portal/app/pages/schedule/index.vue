@@ -86,6 +86,10 @@ const selected = computed<string>({
   },
 });
 
+/** On paper the choice above the week is not printed, so its name goes beside the dates. */
+const selectedName = computed<string>(() =>
+  (items.value as { label: string; value: string }[]).find(item => item.value === selected.value)?.label ?? "");
+
 const viewItems = computed<TabsItem[]>(() => [
   { label: terms.value.class, value: "class" },
   {
@@ -111,13 +115,22 @@ const rangeLabel = computed<string>(() =>
   `${formatDayShort(start.value, locale.value)} – ${formatDay(addDays(start.value, 6), locale.value)}`);
 const isDraft = computed<boolean>(() => Boolean(week.value?.period && !week.value.published));
 
+useHead({
+  style: [
+    {
+      key: "timetable-paper",
+      innerHTML: "@page { size: A4 landscape; margin: 10mm; }",
+      tagPriority: "low",
+    },
+  ],
+});
 function print() {
   window.print();
 }
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="timetable-sheet space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-1">
         <UButton
@@ -130,7 +143,7 @@ function print() {
         />
 
         <h2 class="min-w-48 text-center text-lg font-semibold tracking-tight text-highlighted">
-          {{ rangeLabel }}
+          <span class="hidden print:inline">{{ selectedName }} · </span>{{ rangeLabel }}
         </h2>
 
         <UButton

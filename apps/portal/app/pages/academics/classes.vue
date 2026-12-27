@@ -189,6 +189,14 @@ async function remove(classGroup: ClassGroup) {
   );
 }
 
+/** A row opens what its menu lists first: the learners, or the class itself. */
+const onSelect = computed(() => {
+  if (canViewLearners.value) return (_event: Event, row: { original: ClassGroup }) => openRoster(row.original);
+  return canManage.value && !yearClosed.value
+    ? (_event: Event, row: { original: ClassGroup }) => openForm(row.original)
+    : undefined;
+});
+
 function actions(classGroup: ClassGroup): DropdownMenuItem[][] {
   const learners: DropdownMenuItem[] = canViewLearners.value
     ? [
@@ -304,6 +312,7 @@ function onSaved(academicYearId: string) {
         key="table"
         :data="classes"
         :columns="columns"
+        :on-select="onSelect"
       >
         <template #name-cell="{ row }">
           <div class="min-w-0">

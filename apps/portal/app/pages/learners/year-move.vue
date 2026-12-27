@@ -353,6 +353,8 @@ useUnsavedChanges(() =>
 
 <template>
   <div class="space-y-6">
+    <LearnersSectionTabs />
+
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div
         v-if="fromYear"
@@ -385,8 +387,6 @@ useUnsavedChanges(() =>
       </div>
 
       <div class="ms-auto flex flex-wrap items-center gap-3">
-        <AcademicsSchoolSwitcher />
-
         <UButton
           v-if="waiting.length > 0 && targets.length > 0"
           :label="t('learners.yearMove.moveAll', { count: decided.length }, decided.length)"

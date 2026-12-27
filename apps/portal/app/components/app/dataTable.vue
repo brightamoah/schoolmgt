@@ -1,10 +1,10 @@
 <script lang="ts" setup generic="T extends object">
-import type { TableColumn, TableSlots } from "@nuxt/ui";
+import type { TableColumn, TableRow, TableSlots } from "@nuxt/ui";
 import { getPaginationRowModel } from "@tanstack/vue-table";
 
 // Every list of the portal: a UTable with the same look, sorting and pages. Pass `total` when the
 // server sends one page at a time (with `v-model:page`); otherwise the table pages `data` itself.
-const { data, columns, loading = false, total, pageSize = 10, wide = false } = defineProps<{
+const { data, columns, loading = false, total, pageSize = 10, wide = false, onSelect } = defineProps<{
   data: T[];
   columns: TableColumn<T>[];
   loading?: boolean;
@@ -12,6 +12,8 @@ const { data, columns, loading = false, total, pageSize = 10, wide = false } = d
   pageSize?: number;
   /** For tables with a column per subject: columns take the room they need and the table scrolls. */
   wide?: boolean;
+  /** Opens the row's item: `@select`, or `:on-select` when only some people may. */
+  onSelect?: (event: Event, row: TableRow<T>) => void;
 }>();
 
 defineOptions({ inheritAttrs: false });
@@ -49,11 +51,12 @@ watch(rowCount, (count) => {
       :data="data"
       :columns="columns"
       :loading="loading"
+      :on-select="onSelect"
       :pagination-options="{ getPaginationRowModel: getPaginationRowModel(), autoResetPageIndex: false }"
       :ui="{
         base: wide ? 'w-full border-collapse' : 'w-full min-w-2xl table-fixed border-collapse',
         thead: '[&>tr]:bg-elevated/50 [&>tr]:after:content-none',
-        tbody: attrs.onSelect ? '[&>tr]:cursor-pointer [&>tr:hover]:bg-muted/40 [&>tr]:transition-colors' : '',
+        tbody: onSelect ? '[&>tr]:cursor-pointer [&>tr:hover]:bg-muted/40 [&>tr]:transition-colors' : '',
         th: 'border-b border-muted px-4 py-2.5 text-start text-xs font-semibold text-muted',
         td: 'border-b border-muted/60 px-4 py-3 text-sm whitespace-normal',
       }"

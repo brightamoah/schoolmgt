@@ -12,7 +12,7 @@ import type {
   LearnerListResponse,
   LearnerStatus,
 } from "@athena/contracts";
-import type { DropdownMenuItem, SelectMenuItem, TableColumn } from "@nuxt/ui";
+import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
 import { LEARNER_EXPORT_LIMIT, learnerStatusSchema } from "@athena/contracts";
 
 definePageMeta({
@@ -66,7 +66,10 @@ watch([
 ], () => {
   page.value = 1;
 });
+/** Kept while moving between pages of the list. */
+const selection = ref<Record<string, boolean>>({});
 watch(institutionId, () => {
+  selection.value = {};
   levelFilter.value = ALL;
   classFilter.value = ALL;
   houseFilter.value = ALL;
@@ -208,10 +211,32 @@ const houseItems = computed<SelectMenuItem[]>(() => [
   ...houses.value.map(house => ({ label: house.name, value: house.id })),
 ]);
 
+const selectedIds = computed<string[]>(() => Object.keys(selection.value).filter(id => selection.value[id]));
+/** What fits in one address. */
+const MAX_CARDS = 100;
+const cardsLink = computed(() => localePath({
+  path: "/id-cards",
+  query: {
+    school: institutionId.value,
+    scope: "learners",
+    ids: selectedIds.value.join(","),
+  },
+}));
+const inviteOpen = ref<boolean>(false);
+
 const columns = computed<TableColumn<LearnerListItem>[]>(() => [
+  createSelectColumn<LearnerListItem>({
+    all: t("common.table.selectAll"),
+    one: item => t("common.table.selectOne", {
+      name: learnerFullName(item),
+    }),
+  }),
   {
     accessorKey: "last_name",
     header: t("learners.columns.name"),
+    meta: {
+      class: { th: "w-[32%]", td: "" },
+    },
   },
   {
     accessorKey: "admission_number",
@@ -225,6 +250,9 @@ const columns = computed<TableColumn<LearnerListItem>[]>(() => [
   {
     accessorKey: "status",
     header: t("common.status"),
+    meta: {
+      class: { th: "w-24", td: "" },
+    },
   },
 ]);
 
@@ -293,25 +321,6 @@ async function exportList() {
   }
 }
 
-const listActions = computed<DropdownMenuItem[]>(() => [
-  {
-    label: t("learners.import.action"),
-    icon: "i-lucide-file-spreadsheet",
-    to: localePath("/learners/import"),
-  },
-  {
-    label: t("learners.export.action"),
-    icon: "i-lucide-download",
-    disabled: total.value === 0,
-    onSelect: () => void exportList(),
-  },
-  {
-    label: t("learners.tabs.yearMove"),
-    icon: "i-lucide-arrow-up-right",
-    to: localePath("/learners/year-move"),
-  },
-]);
-
 function placement(learner: LearnerListItem): string {
   const enrolment = learner.current_enrolment;
   if (!enrolment) return t("learners.notPlaced");
@@ -331,6 +340,8 @@ function onSaved(learner: Learner) {
 
 <template>
   <div class="space-y-6">
+    <LearnersSectionTabs />
+
     <div class="flex flex-wrap-reverse items-center justify-between gap-3">
       <div class="flex w-full flex-wrap gap-2 sm:w-auto">
         <UInput
@@ -386,21 +397,25 @@ function onSaved(learner: Learner) {
       </div>
 
       <div class="ms-auto flex flex-wrap items-center gap-3">
-        <AcademicsSchoolSwitcher />
-
-        <UDropdownMenu
+        <UButton
           v-if="canManage && current"
-          :items="listActions"
-          :content="{ align: 'end' }"
-        >
-          <UButton
-            icon="i-lucide-ellipsis"
-            color="neutral"
-            variant="outline"
-            :loading="exporting"
-            :aria-label="t('common.more')"
-          />
-        </UDropdownMenu>
+          :label="t('learners.export.action')"
+          icon="i-lucide-file-down"
+          color="neutral"
+          variant="outline"
+          :loading="exporting"
+          :disabled="total === 0"
+          @click="exportList"
+        />
+
+        <UButton
+          v-if="canManage && current"
+          :label="t('learners.invite.action')"
+          icon="i-lucide-mail-plus"
+          color="neutral"
+          variant="outline"
+          @click="inviteOpen = true"
+        />
 
         <UButton
           v-if="canManage && current"
@@ -457,11 +472,13 @@ function onSaved(learner: Learner) {
         v-else
         key="table"
         v-model:page="page"
+        v-model:row-selection="selection"
         :data="learners"
         :columns="columns"
         :loading="status === 'pending'"
         :total="total"
         :page-size="PAGE_SIZE"
+        :get-row-id="(item: LearnerListItem) => item.id"
         @select="onSelect"
       >
         <template #empty>
@@ -484,7 +501,7 @@ function onSaved(learner: Learner) {
             <div class="min-w-0">
               <ULink
                 :to="localePath(`/learners/${row.original.id}`)"
-                class="block truncate font-medium text-highlighted"
+                class="block font-medium text-highlighted"
                 @click.stop
               >
                 {{ learnerDisplayName(row.original) }}
@@ -515,11 +532,11 @@ function onSaved(learner: Learner) {
             v-if="row.original.primary_guardian"
             class="min-w-0"
           >
-            <p class="truncate text-default">
+            <p class="text-default">
               {{ row.original.primary_guardian.name }}
             </p>
 
-            <p class="truncate text-xs text-muted tabular-nums">
+            <p class="text-xs whitespace-nowrap text-muted tabular-nums">
               {{ formatPhone(row.original.primary_guardian.phone) }}
             </p>
           </div>
@@ -540,6 +557,39 @@ function onSaved(learner: Learner) {
         </template>
       </AppDataTable>
     </div>
+
+    <AppSelectionBar
+      :count="selectedIds.length"
+      @clear="selection = {}"
+    >
+      <UButton
+        :to="selectedIds.length > MAX_CARDS ? undefined : cardsLink"
+        target="_blank"
+        :label="t('learners.idCard.print')"
+        icon="i-lucide-id-card"
+        color="neutral"
+        variant="outline"
+        size="sm"
+        :disabled="selectedIds.length > MAX_CARDS"
+      />
+
+      <UButton
+        v-if="canManage"
+        :label="t('learners.invite.action')"
+        icon="i-lucide-mail-plus"
+        size="sm"
+        :disabled="selectedIds.length > MAX_CARDS"
+        @click="inviteOpen = true"
+      />
+    </AppSelectionBar>
+
+    <LearnersInviteForm
+      v-if="canManage && current"
+      v-model:open="inviteOpen"
+      :institution="current"
+      :learner-ids="selectedIds"
+      @saved="selection = {}"
+    />
 
     <LearnersLearnerForm
       v-if="canManage && current"

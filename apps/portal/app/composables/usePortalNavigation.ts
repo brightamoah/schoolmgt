@@ -211,14 +211,20 @@ export function usePortalNavigation() {
         icon: "i-lucide-users",
         path: "/learners",
       },
-      { key: "import", icon: "i-lucide-file-spreadsheet", path: "/learners/import" },
-      { key: "yearMove", icon: "i-lucide-arrow-up-right", path: "/learners/year-move" },
+      { key: "idCards", icon: "i-lucide-id-card", path: "/learners/id-cards" },
+      ...(can("learners.manage")
+        ? [
+            { key: "import", icon: "i-lucide-file-spreadsheet", path: "/learners/import" },
+            { key: "yearMove", icon: "i-lucide-arrow-up-right", path: "/learners/year-move" },
+          ]
+        : []),
     ].map(link => ({
       label: t(`learners.tabs.${link.key}`),
       icon: link.icon,
       to: localePath(link.path),
       active: link.key === "all"
-        ? isActive("/learners") && !isActive("/learners/import") && !isActive("/learners/year-move")
+        ? isActive("/learners")
+        && !["id-cards", "import", "year-move"].some(page => isActive(`/learners/${page}`))
         : isActive(link.path),
     })));
 
@@ -359,9 +365,7 @@ export function usePortalNavigation() {
               icon: "i-lucide-backpack",
               to: localePath("/learners"),
               active: isActive("/learners"),
-              ...(can("learners.manage")
-                ? { children: learnersLinks.value }
-                : {}),
+              children: learnersLinks.value,
             },
           ]
         : []),
@@ -663,6 +667,7 @@ export function usePortalNavigation() {
     accountLinks,
     settingsLinks,
     academicsLinks,
+    learnersLinks,
     attendanceLinks,
     scheduleLinks,
     feesLinks,

@@ -55,7 +55,26 @@ const filterItems = computed<SelectMenuItem[]>(() => [
     value,
   })),
 ]);
+const selection = ref<Record<string, boolean>>({});
+const selectedIds = computed<string[]>(() => Object.keys(selection.value).filter(id => selection.value[id]));
+/** What fits in one address. */
+const MAX_PRINT = 100;
+const receiptsLink = computed(() => localePath({
+  path: "/receipts",
+  query: {
+    school: institution.id,
+    ids: selectedIds.value.join(","),
+  },
+}));
+function openReceipt(_event: Event, row: { original: Payment }) {
+  void navigateTo(receiptLink(row.original));
+}
+
 const columns = computed<TableColumn<Payment>[]>(() => [
+  createSelectColumn<Payment>({
+    all: t("common.table.selectAll"),
+    one: item => t("common.table.selectOne", { name: item.receipt_number }),
+  }),
   {
     id: "learner",
     header: t("fees.learner"),
@@ -155,11 +174,14 @@ async function onPaid(payment: Payment) {
         v-else
         key="table"
         v-model:page="page"
+        v-model:row-selection="selection"
         :data="rows"
         :columns="columns"
         :loading="status === 'pending'"
         :total="total"
         :page-size="PAGE_SIZE"
+        :get-row-id="(item: Payment) => item.id"
+        @select="openReceipt"
       >
         <template #empty>
           <UEmpty
@@ -219,6 +241,20 @@ async function onPaid(payment: Payment) {
         </template>
       </AppDataTable>
     </div>
+
+    <AppSelectionBar
+      :count="selectedIds.length"
+      @clear="selection = {}"
+    >
+      <UButton
+        :to="selectedIds.length > MAX_PRINT ? undefined : receiptsLink"
+        target="_blank"
+        :label="t('fees.receipt.printMany')"
+        icon="i-lucide-printer"
+        size="sm"
+        :disabled="selectedIds.length > MAX_PRINT"
+      />
+    </AppSelectionBar>
 
     <FeesPaymentForm
       v-model:open="formOpen"

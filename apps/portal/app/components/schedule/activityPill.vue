@@ -24,14 +24,14 @@ const time = computed<string>(() => activity.starts_at
   >
     <UIcon
       :name="activityCategoryUi[activity.category].icon"
-      class="size-3.5 shrink-0 text-tone"
+      class="size-3.5 shrink-0 text-tone-strong"
     />
 
     <span class="min-w-0 flex-1 truncate font-medium text-tone-strong">{{ activity.title }}</span>
 
     <span
       v-if="time"
-      class="shrink-0 font-normal text-toned tabular-nums"
+      class="shrink-0 font-normal text-default tabular-nums"
     >{{ time }}</span>
   </UButton>
 </template>

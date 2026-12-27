@@ -7,6 +7,7 @@ import type {
   FamilySubjectType,
   House,
   HouseListResponse,
+  IdCardPage,
   Institution,
   Learner,
   LearnerGuardian,
@@ -48,7 +49,9 @@ const accessFor = ref<AccessSubject | null>(null);
 const enrolmentOpen = ref<boolean>(false);
 const editingLink = ref<LearnerGuardian | null>(null);
 const enrolmentAction = ref<EnrolmentAction>("enrol");
-const tab = ref<string>("overview");
+const tab = ref<string>(typeof route.query.tab === "string"
+  ? route.query.tab
+  : "overview");
 
 const { data, status, error, refresh } = useFetch<LearnerResponse>(() => `/api/learners/${learnerId.value}`, {
   method: "GET",
@@ -143,6 +146,12 @@ const tabs = computed<TabsItem[]>(() => [
         },
       ]
     : []),
+  {
+    label: t("learners.idCard.tab"),
+    icon: "i-lucide-id-card",
+    value: "id-card",
+    slot: "id-card" as const,
+  },
   ...(can("finance.view")
     ? [
         {
@@ -154,6 +163,74 @@ const tabs = computed<TabsItem[]>(() => [
       ]
     : []),
 ]);
+
+const cardOptions = useIdCardOptions();
+const { data: cardData, status: cardStatus, error: cardError, execute: loadCard } = useFetch<{ data: IdCardPage }>("/api/learners/cards", {
+  method: "GET",
+  key: () => `id-card-${learnerId.value}`,
+  query: computed(() => ({ institution_id: institutionId.value, scope: "learners", ids: learnerId.value })),
+  lazy: true,
+  immediate: false,
+  watch: false,
+});
+const card = computed(() => cardData.value?.data.learners[0] ?? null);
+// The name, class or photo may have changed since the tab was last open.
+watch([tab, institutionId], ([value, school]) => {
+  if (value === "id-card" && school) void loadCard();
+}, { immediate: true });
+const cardLink = computed(() => localePath({
+  path: "/id-cards",
+  query: { school: institutionId.value, scope: "learners", ids: learnerId.value },
+}));
+
+/** What staff look for first, without opening a tab. */
+const glance = computed(() => {
+  const value = learner.value;
+  if (!value) return [];
+  const contact = value.guardians.find(link => link.is_emergency_contact)
+    ?? value.guardians.find(link => link.is_primary)
+    ?? value.guardians[0];
+  return [
+    {
+      key: "class",
+      icon: "i-lucide-users-round",
+      label: terms.value.class,
+      value: value.current_enrolment?.class_name ?? t("learners.notPlaced"),
+      href: undefined,
+    },
+    {
+      key: "age",
+      icon: "i-lucide-cake",
+      label: t("learners.glance.age"),
+      value: value.date_of_birth
+        ? t("learners.profile.age", {
+            age: ageInYears(value.date_of_birth),
+          })
+        : show(null),
+      href: undefined,
+    },
+    {
+      key: "since",
+      icon: "i-lucide-calendar-plus",
+      label: t("learners.glance.since"),
+      value: formatDay(value.admission_date, locale.value),
+      href: undefined,
+    },
+    {
+      key: "contact",
+      icon: "i-lucide-phone",
+      label: contact
+        ? `${contact.guardian.first_name} ${contact.guardian.last_name}`
+        : t("learners.glance.contact"),
+      value: contact
+        ? formatPhone(contact.guardian.phone)
+        : show(null),
+      href: contact
+        ? `tel:${contact.guardian.phone}`
+        : undefined,
+    },
+  ];
+});
 
 function show(value: string | null | undefined): string {
   return value || t("learners.profile.notRecorded");
@@ -592,12 +669,42 @@ function flags(link: LearnerGuardian) {
           </div>
         </header>
 
+        <dl class="surface grid grid-cols-2 overflow-hidden xl:grid-cols-4 xl:divide-x xl:divide-default">
+          <div
+            v-for="item in glance"
+            :key="item.key"
+            class="min-w-0 space-y-1 p-5"
+          >
+            <dt class="flex items-center gap-2 text-sm text-muted">
+              <UIcon
+                :name="item.icon"
+                class="size-4 shrink-0 text-primary"
+              />
+
+              <span class="truncate">{{ item.label }}</span>
+            </dt>
+
+            <dd class="truncate text-base font-semibold tabular-nums text-highlighted">
+              <ULink
+                v-if="item.href"
+                :href="item.href"
+              >
+                {{ item.value }}
+              </ULink>
+
+              <template v-else>
+                {{ item.value }}
+              </template>
+            </dd>
+          </div>
+        </dl>
+
         <UTabs
           v-model="tab"
           :items="tabs"
           variant="link"
           class="w-full"
-          :ui="{ list: 'border-b border-default', content: 'pt-6' }"
+          :ui="{ list: 'overflow-x-auto overflow-y-hidden [scrollbar-width:none] border-b border-default', trigger: 'shrink-0', content: 'pt-6' }"
         >
           <template #overview>
             <div class="grid gap-6 lg:grid-cols-2">
@@ -685,6 +792,65 @@ function flags(link: LearnerGuardian) {
                     </dd>
                   </div>
                 </dl>
+              </section>
+            </div>
+          </template>
+
+          <template #id-card>
+            <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+              <section class="surface space-y-5 p-5 sm:p-6">
+                <USkeleton
+                  v-if="(cardStatus === 'pending' || cardStatus === 'idle') && !card"
+                  class="h-52 w-full"
+                />
+
+                <AppLoadError
+                  v-else-if="cardError"
+                  :title="t('learners.idCard.loadError')"
+                  :error="cardError"
+                  @retry="loadCard()"
+                />
+
+                <div
+                  v-else-if="card && institution"
+                  class="overflow-x-auto"
+                >
+                  <LearnersIdCard
+                    :key="card.photo_version ?? ''"
+                    :learner="card"
+                    :institution="institution"
+                    :options="cardOptions"
+                    :valid-until="cardData?.data.valid_until"
+                    stacked
+                  />
+                </div>
+
+                <UEmpty
+                  v-else
+                  variant="naked"
+                  :title="t('learners.idCard.notActive')"
+                  class="py-10"
+                />
+
+                <div
+                  v-if="card"
+                  class="flex justify-end"
+                >
+                  <UButton
+                    :to="cardLink"
+                    target="_blank"
+                    :label="t('learners.idCard.print')"
+                    icon="i-lucide-printer"
+                  />
+                </div>
+              </section>
+
+              <section class="surface space-y-4 p-5 sm:p-6">
+                <h3 class="text-base font-semibold text-highlighted">
+                  {{ t("learners.idCard.design") }}
+                </h3>
+
+                <LearnersIdCardOptions />
               </section>
             </div>
           </template>

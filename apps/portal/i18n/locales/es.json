@@ -62,9 +62,12 @@
     },
     "table": {
       "range": "Mostrando {from}–{to} de {total}",
-      "selected": "Se ha seleccionado {count} de {total}",
+      "selected": "Se ha elegido {count}",
       "empty": "No hay nada que mostrar",
-      "sort": "Ordenar por {column}"
+      "sort": "Ordenar por {column}",
+      "selectAll": "Selecciona todas las filas de esta página",
+      "selectOne": "Elige {name}",
+      "clearSelection": "Borrar"
     },
     "loadFailed": {
       "offline": "Comprueba tu conexión a Internet y vuelve a intentarlo.",
@@ -80,7 +83,8 @@
       "required": "Obligatorio",
       "invalid": "Prueba con {code} (sin espacios ni símbolos)",
       "repeated": "Se utiliza dos veces aquí",
-      "taken": "Ya utilizado"
+      "taken": "Ya utilizado",
+      "email": "No es una dirección de correo electrónico"
     },
     "yes": "Sí",
     "no": "No"
@@ -1200,7 +1204,9 @@
     "LEARNERS_NOT_IN_CLASS": "Algunos de estos alumnos ya han abandonado la clase. Actualiza la página e inténtalo de nuevo.",
     "YEAR_ORDER": "Los alumnos solo pueden pasar a un curso superior.",
     "NO_CLASSES_TO_COPY": "Todas las clases de ese curso ya existen en el nuevo curso.",
-    "SCHOOL_NO_MATCH": "Ningún colegio se le puede comparar. Comprueba la ortografía o pide a tu colegio que te facilite el enlace."
+    "SCHOOL_NO_MATCH": "Ningún colegio se le puede comparar. Comprueba la ortografía o pide a tu colegio que te facilite el enlace.",
+    "AUDIENCE_TOO_LARGE": "Son más alumnos de los que se pueden admitir de una sola vez. Elige mejor algunos niveles o clases.",
+    "RESULTS_WITHOUT_MARKS": "{name} aún no tiene notas para este semestre. Introduce las notas y, a continuación, publícalas."
   },
   "recordUses": {
     "lessons": "clases del horario",
@@ -2178,7 +2184,12 @@
         "roleHint": "Puedes cambiarlo más adelante.",
         "submit": "Enviar invitación"
       },
-      "loadError": "No se han podido cargar las invitaciones."
+      "loadError": "No se han podido cargar las invitaciones.",
+      "sending": "Envío de invitaciones",
+      "sent": {
+        "title": "Invitaciones enviadas",
+        "description": "{count} persona fue invitada por correo electrónico. | {count} persona fue invitada por correo electrónico. | {count} personas fueron invitadas por correo electrónico."
+      }
     },
     "roles": {
       "customTitle": "Tus funciones",
@@ -2475,7 +2486,8 @@
     "tabs": {
       "all": "Todos los alumnos",
       "import": "Importar",
-      "yearMove": "El año que viene"
+      "yearMove": "El año que viene",
+      "idCards": "Tarjetas de identificación"
     },
     "export": {
       "action": "Exportar esta lista",
@@ -2653,6 +2665,65 @@
         "description": "Copia las clases de este año con sus nombres, número de alumnos y aulas. No se copian los profesores ni los alumnos.",
         "action": "Copia las clases de {year}"
       }
+    },
+    "glance": {
+      "age": "Edad",
+      "contact": "Contacto de emergencia",
+      "since": "Se unió"
+    },
+    "invite": {
+      "action": "Invitar a las familias",
+      "title": "Invitar a las familias",
+      "description": "Los tutores reciben un correo electrónico con un enlace para consultar los resultados, la asistencia y las cuotas.",
+      "find": "Buscar tutores",
+      "facts": {
+        "ready": "Se le puede invitar",
+        "noEmail": "No hay ninguna dirección de correo electrónico registrada",
+        "withAccess": "Ya tengo acceso"
+      },
+      "nobody": "No tengo a nadie a quien invitar",
+      "nobodyHint": "Estos tutores ya tienen acceso o no tienen ninguna dirección de correo electrónico registrada.",
+      "limit": "Solo aparecen los primeros guardianes de {limit}. Invita a los demás por nivel o clase.",
+      "send": "Enviar invitación {count} | Enviar invitación {count} | Enviar invitaciones {count}"
+    },
+    "idCard": {
+      "pageTitle": "Tarjetas de identificación de estudiante",
+      "title": "Tarjeta de estudiante",
+      "description": "Crea e imprime tarjetas de identificación de alumnos con un código QR.",
+      "of": "Tarjeta de identificación de {name}",
+      "qrAlt": "Código QR que abre el registro de {name}",
+      "number": "Número de identificación",
+      "born": "Nacido",
+      "valid": "Válido hasta el {date}",
+      "validUntil": "Válido hasta el",
+      "found": "Si lo encuentra, por favor, devuélvalo a",
+      "emergency": "Contacto de emergencia",
+      "scan": "El personal escanea el código para abrir el expediente.",
+      "layout": "Forma de la tarjeta",
+      "layouts": {
+        "landscape": "Paisaje",
+        "portrait": "Retrato"
+      },
+      "show": {
+        "back": "Imprime el reverso con el código QR",
+        "birthDate": "Fecha de nacimiento",
+        "house": "Casa",
+        "contact": "Número de teléfono de emergencia"
+      },
+      "design": "Diseño de tarjetas",
+      "preview": "Vista previa",
+      "count": "Sin tarjetas | Tarjeta {count} | Tarjetas {count}",
+      "noPhoto": "{count}: el alumno no tiene foto | {count}: el alumno no tiene foto | {count}: los alumnos no tienen foto",
+      "noPhotoHint": "En su lugar, se imprimen sus iniciales. Añade fotos en la página de cada alumno.",
+      "open": "Tarjetas para imprimir",
+      "print": "Imprimir tarjetas de identificación",
+      "printHint": "Tamaño de una tarjeta bancaria. Imprime a escala 100 % y, a continuación, recorta o dobla por el borde.",
+      "batches": "Tarjetas {total}, {size} cada vez. Imprime cada lote por separado.",
+      "empty": "No hay alumnos que se ajusten a esta opción",
+      "choose": "Elige para quién son las tarjetas",
+      "loadError": "No se ha podido cargar la tarjeta de identificación.",
+      "notActive": "Las tarjetas de identificación son solo para los alumnos que están actualmente en el centro.",
+      "tab": "Tarjeta de identificación"
     }
   },
   "attendance": {
@@ -3151,6 +3222,12 @@
         "title": "Los resultados aún no se han publicado",
         "description": "Las notas se podrán imprimir una vez que se publiquen los resultados de esta asignatura."
       }
+    },
+    "bulkPublish": {
+      "action": "Publica varios",
+      "title": "Publicar varias clases",
+      "description": "Las familias de estas clases pueden consultar los resultados y los boletines de notas. Las clases que aún no están preparadas aparecen en la lista junto con el motivo.",
+      "submit": "Publicar la clase {count} | Publicar la clase {count} | Publicar las clases {count}"
     }
   },
   "permissions": {
@@ -3303,12 +3380,8 @@
     },
     "issue": {
       "action": "Emitir facturas",
-      "title": "¿Emitir la factura {count}? | ¿Emitir la factura {count}? | ¿Emitir las facturas {count}?",
-      "description": "{name}: {total} en total. Se omiten los alumnos a los que ya se les ha enviado la factura ({billed}). A partir de ese momento, ya no se podrán modificar las tasas.",
-      "confirm": "Emitir facturas",
       "done": "No se han emitido facturas | Se ha emitido la factura {count} | Se han emitido las facturas {count}",
-      "nobodyTitle": "No hay nadie a quien facturar",
-      "nobody": "A todos los alumnos matriculados a los que se aplican estas tasas ya se les ha emitido la factura ({billed})."
+      "nobodyTitle": "No hay nadie a quien facturar"
     },
     "invoice": {
       "one": "Factura",
@@ -3362,7 +3435,9 @@
       "owed": "Aún pendiente de pago a día de hoy",
       "print": "Imprimir recibo",
       "back": "Volver a la cuenta",
-      "reversed": "Este pago se ha anulado"
+      "reversed": "Este pago se ha anulado",
+      "many": "Recibos",
+      "printMany": "Imprimir recibos"
     },
     "discount": {
       "action": "Ofrecer un descuento",
@@ -3403,7 +3478,49 @@
       "hint": "Para guardar un archivo, selecciona «Guardar como PDF» en la ventana de impresión.",
       "print": "Imprimir o guardar como PDF",
       "batches": "Facturas {total}, en lotes de {size}. Imprime cada lote por separado."
-    }
+    },
+    "issueForm": {
+      "title": "Emitir facturas",
+      "description": "Para un alumno, una clase o todo el colegio. Revisa la lista antes de enviar nada.",
+      "custom": "Otra cosa, como un viaje o un libro",
+      "what": "Cuánto cobrar",
+      "class": "Clase",
+      "locks": "Una vez emitidas, estas tasas ya no se pueden modificar.",
+      "skipRepeated": "Omitir a los alumnos que ya tengan esta factura",
+      "skipRepeatedHint": "Comprueba el título para que a nadie se le cobre dos veces por error.",
+      "check": "Comprueba a quién se le factura",
+      "checkTitle": "Compruébalo antes de emitirlo",
+      "checkDescription": "Desmarca a cualquier persona a la que no se le deba facturar.",
+      "facts": {
+        "count": "Facturas nuevas",
+        "total": "Total",
+        "already": "Ya facturado",
+        "none": "No hay que pagar nada"
+      },
+      "allBilled": "Todas las personas seleccionadas ya disponen de esta factura.",
+      "nobody": "No hay ningún alumno matriculado que se ajuste a esta opción.",
+      "listLimit": "Se muestran los primeros alumnos de {shown}. A los demás también se les factura.",
+      "issue": "Emitir la factura {count} | Emitir la factura {count} | Emitir las facturas {count}"
+    },
+    "details": {
+      "total": "Total",
+      "paid": "Remunerado",
+      "balance": "Aún pendiente de pago",
+      "account": "Abrir la cuenta del alumno",
+      "print": "Imprimir"
+    },
+    "bulk": {
+      "cancel": "Anular facturas",
+      "cancelTitle": "¿Cancelar la factura {count}? | ¿Cancelar la factura {count}? | ¿Cancelar las facturas {count}?",
+      "discountDescription": "Se aplica a la factura seleccionada {count}. | Se aplica a la factura seleccionada {count}. | Se aplica a cada una de las facturas seleccionadas {count}.",
+      "discountKind": "Tipo de descuento",
+      "discountKinds": {
+        "percent": "Porcentaje",
+        "amount": "Importe fijo"
+      },
+      "percent": "Descuento porcentual"
+    },
+    "ofTotal": "de {amount}"
   },
   "applications": {
     "title": "Admisiones",
@@ -3579,6 +3696,14 @@
         "withdrawn": "Esta solicitud fue retirada.",
         "enrolled": "Tu hijo ya está matriculado. ¡Bienvenido!"
       }
+    },
+    "bulk": {
+      "action": "Decididlo juntos",
+      "title": "Elige varias aplicaciones",
+      "description": "Se informa a todas las familias que tengan una dirección de correo electrónico. Se siguen comprobando las plazas disponibles para cada nivel.",
+      "decision": "Decisión",
+      "leftOut": "La aplicación {count} no puede realizar este paso y se omite. | La aplicación {count} no puede realizar este paso y se omite. | Las aplicaciones {count} no pueden realizar este paso y se omiten.",
+      "submit": "Solicitar la convocatoria {count} | Solicitar la convocatoria {count} | Solicitar las convocatorias {count}"
     }
   },
   "family": {
@@ -3648,7 +3773,13 @@
         "manager": "En primer lugar, establece los días lectivos, los periodos y los descansos. A continuación, planifica las clases para cada curso.",
         "action": "Organizar la jornada escolar"
       },
-      "now": "Ahora"
+      "now": "Ahora",
+      "day": "Día",
+      "layout": {
+        "label": "Diseño del horario",
+        "columns": "Días en total",
+        "rows": "Días que faltan"
+      }
     },
     "month": {
       "previous": "Mes anterior",
@@ -3717,7 +3848,10 @@
       "noClass": {
         "title": "Este año no hay clases",
         "description": "Añade primero las clases de este curso académico y, a continuación, planifica sus clases."
-      }
+      },
+      "unsaved": "{count}: el cambio aún no se ha guardado | {count}: el cambio aún no se ha guardado | {count}: los cambios aún no se han guardado",
+      "unsavedBadge": "No guardado",
+      "saveAll": "Guardar cambios"
     },
     "lesson": {
       "subject": "Asunto",
@@ -3727,7 +3861,11 @@
       "busyWith": "Imparto la asignatura {class} en este momento",
       "room": "Habitación",
       "roomUsed": "{class} está utilizando esta sala en este momento.",
-      "clear": "Eliminar lección"
+      "clear": "Eliminar lección",
+      "times": "Días y horarios",
+      "timesHint": "Selecciona todas las veces que se imparta esta asignatura a lo largo de la semana.",
+      "apply": "Añadir al horario",
+      "applyMany": "Añadir lecciones de {count}"
     },
     "day": {
       "title": "Día escolar",
@@ -3865,7 +4003,8 @@
       "what": "¿Qué?",
       "record": "Récord",
       "area": "Área",
-      "address": "Dirección IP"
+      "address": "Dirección IP",
+      "recordId": "ID del registro"
     },
     "areas": {
       "account": "Cuenta",
@@ -3997,7 +4136,7 @@
       "schedule_day_put": "Se ha modificado el horario escolar",
       "schedule_holidays_post": "Se han añadido días festivos",
       "schedule_timetable_copy_post": "He copiado un horario",
-      "schedule_timetable_lesson_put": "He modificado una lección",
+      "schedule_timetable_lesson_put": "Lecciones modificadas",
       "schedule_timetable_publish_post": "Publicar u ocultar un horario",
       "platform_schools_post": "Fundó este colegio",
       "platform_schools_invite_post": "Invitó al director del colegio",
@@ -4005,9 +4144,14 @@
       "academics_classes_copy_post": "He copiado las clases a otro curso",
       "learners_export_get": "Estudiantes exportados",
       "learners_import_post": "Estudiantes procedentes del extranjero",
-      "learners_year_move_post": "He pasado una clase al curso siguiente"
+      "learners_year_move_post": "He pasado una clase al curso siguiente",
+      "fees_invoices_bulk_post": "Facturas emitidas a varios alumnos",
+      "fees_invoices_bulk_cancel_post": "Se han cancelado varias facturas",
+      "fees_invoices_bulk_discount_post": "Apliqué un descuento a varias facturas",
+      "learners_cards_get": "Tarjetas de identificación abiertas para imprimir"
     },
-    "exportLimitTitle": "La exportación está incompleta"
+    "exportLimitTitle": "La exportación está incompleta",
+    "details": "¿Qué se registró en relación con este cambio?"
   },
   "toasts": {
     "done": {
@@ -4476,8 +4620,8 @@
         "description": "Lecciones copiadas: {count}. Revísalas antes de publicarlas."
       },
       "schedule_timetable_lesson_put": {
-        "title": "Lección guardada",
-        "description": "El horario está actualizado."
+        "title": "Horario guardado",
+        "description": "Las lecciones están actualizadas."
       },
       "schedule_timetable_lesson_put_removed": {
         "title": "Lección eliminada",
@@ -4562,6 +4706,18 @@
       "academics_classes_copy_post_many": {
         "title": "Se han copiado las clases {count}",
         "description": "Añade a sus profesores cuando estés listo."
+      },
+      "fees_invoices_bulk_post": {
+        "title": "Facturas emitidas",
+        "description": "Nuevas facturas: {count}."
+      },
+      "fees_invoices_bulk_cancel_post": {
+        "title": "Facturas anuladas",
+        "description": "Cancelados: {changed}. Se mantienen tal y como estaban: {skipped}."
+      },
+      "fees_invoices_bulk_discount_post": {
+        "title": "Descuentos ahorrados",
+        "description": "Modificados: {changed}. Se han dejado tal cual: {skipped}."
       }
     },
     "failed": {
@@ -4756,10 +4912,6 @@
       "title": "¿Se elimina la foto de {name}?",
       "description": "En su lugar, se mostrarán sus iniciales."
     },
-    "lesson": {
-      "title": "¿Quieres eliminar esta lección?",
-      "description": "La clase tendrá una plaza libre a esa hora."
-    },
     "payment": {
       "title": "¿Quieres registrar este pago?",
       "description": "Comprueba el importe. Un pago registrado solo se puede anular, no modificar.",
@@ -4887,7 +5039,8 @@
       "dropdowns": "Las hojas están vinculadas entre sí: un nivel que añadas en la hoja «Niveles» aparece inmediatamente en la lista de la hoja «Clases».",
       "existing": "Las entradas se identifican por su código. Modifica una fila para actualizarla. Las celdas vacías no modifican nada, y omitir una fila no elimina nada.",
       "own": "Tu propia hoja de cálculo también sirve, siempre que la primera fila contenga los encabezados de la plantilla.",
-      "check": "Puedes volver a abrir el mismo archivo tantas veces como quieras. Solo se guardan las novedades o los cambios."
+      "check": "Puedes volver a abrir el mismo archivo tantas veces como quieras. Solo se guardan las novedades o los cambios.",
+      "locked": "Las celdas rellenadas desde Athena están bloqueadas; modifícalas en Athena. Rellena las celdas vacías y añade filas debajo. Si omites algo, no se borra nada."
     },
     "sheets": {
       "school": {
@@ -4953,7 +5106,7 @@
       "steps": {
         "order": "Rellena las hojas de izquierda a derecha. Omite lo que tu centro educativo no utilice.",
         "lists": "Selecciona una opción de la lista en la celda en la que aparezca. Muestra lo que has escrito en las hojas anteriores.",
-        "existing": "Las filas que ya están aquí se pueden modificar. Se identifican por su código, y si se omite una fila, no se borra nada.",
+        "existing": "Las celdas rellenadas desde Athena están bloqueadas; modifícalas en Athena. Las celdas vacías y las nuevas filas las puedes rellenar tú. Pega las celdas copiadas como valores.",
         "upload": "Guarda el archivo y vuelve a la página desde la que lo descargaste. No se guarda nada hasta que lo hayas revisado."
       },
       "required": "Obligatorio",
@@ -5022,5 +5175,35 @@
       "continue": "Continuar con los alumnos",
       "open": "Véase {list}"
     }
+  },
+  "audience": {
+    "title": "¿A quién va dirigido?",
+    "school": "Todo el colegio",
+    "learners": "Estudiantes seleccionados",
+    "searchLearners": "Buscar y seleccionar alumnos",
+    "residency": "Diurno o con internado"
+  },
+  "drafts": {
+    "status": {
+      "saving": "Guardando borrador…",
+      "saved": "Borrador guardado",
+      "failed": "Borrador guardado únicamente en este dispositivo"
+    },
+    "discard": "Descartar borrador",
+    "resume": "Continuar",
+    "notice": "Se guardó como borrador. Sigue donde lo dejaste.",
+    "batch": "{count} fila sin guardar en «{title}» | {count} fila sin guardar en «{title}» | {count} filas sin guardar en «{title}»",
+    "invoices": "Tienes una factura pendiente.",
+    "discardConfirm": {
+      "title": "¿Deseas eliminar este borrador?",
+      "description": "Todo lo que hayas escrito y no hayas guardado se perderá."
+    }
+  },
+  "bulk": {
+    "running": "{done} de {total} completado",
+    "finished": "{count} de {total} completado",
+    "keepOpen": "Deja esta página abierta hasta que haya terminado.",
+    "failed": "No se ha podido realizar {count} | No se ha podido realizar {count} | No se ha podido realizar {count}",
+    "stop": "Alto"
   }
 }

@@ -1,15 +1,15 @@
-import { setLessonResponseSchema, setLessonWithTenantRequestSchema } from "@athena/contracts";
+import { setLessonsResponseSchema, setLessonsWithTenantRequestSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { readValidatedBody } from "nitro/h3";
 import { getDatabase } from "../../../../../utils/db";
-import { setLesson } from "../../../../../utils/schedule";
+import { setLessons } from "../../../../../utils/schedule";
 
 defineRouteMeta({
   openAPI: {
     tags: ["schedule"],
-    summary: "Fill, change or empty one lesson",
-    operationId: "setLesson",
+    summary: "Fill, change or empty lessons of a class, all or none",
+    operationId: "setLessons",
     responses: {
       200: { description: "Success" },
       404: { description: "PERIOD_NOT_FOUND, CLASS_NOT_FOUND or COURSE_NOT_FOUND" },
@@ -19,8 +19,8 @@ defineRouteMeta({
 });
 
 export default defineHandler(async (event) => {
-  const input = await readValidatedBody(event, setLessonWithTenantRequestSchema.parse);
+  const input = await readValidatedBody(event, setLessonsWithTenantRequestSchema.parse);
   const data = await withTenant(getDatabase(event), input.tenant_id, tx =>
-    setLesson(tx, input.tenant_id, input));
-  return setLessonResponseSchema.parse({ data });
+    setLessons(tx, input.tenant_id, input));
+  return setLessonsResponseSchema.parse({ data });
 });

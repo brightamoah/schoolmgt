@@ -4,7 +4,7 @@ import type {
   SaveSchoolDayInput,
   ScheduleWeek,
   SchoolDay,
-  SetLessonInput,
+  SetLessonsInput,
   Timetable,
   TimetableEntry,
 } from "@athena/contracts";
@@ -279,60 +279,67 @@ function rethrowLessonConflict(error: unknown): never {
   throw error;
 }
 
-/** Fills, changes or empties one cell of a class's week. */
-export async function setLesson(db: DbClient, tenantId: string, input: SetLessonInput): Promise<TimetableEntry | null> {
+/** Fills, changes or empties cells of a class's week. Run it in a transaction: one clash undoes all of them. */
+export async function setLessons(db: DbClient, tenantId: string, input: SetLessonsInput): Promise<TimetableEntry[]> {
   const institutionId = input.institution_id;
   const period = await queries.findInstitutionPeriod(db, tenantId, institutionId, input.academic_period_id);
   if (!period) throw academicErrors.periodNotFound();
   if (period.status === "closed") throw scheduleErrors.periodClosed();
-
-  const cell = {
-    academicPeriodId: period.id,
-    classGroupId: input.class_group_id,
-    weekday: input.weekday,
-    slotId: input.slot_id,
-  };
-  if (!input.course_id) {
-    await queries.deleteLesson(db, tenantId, cell);
-    return null;
-  }
-
   const classGroup = await findClass(db, tenantId, input.class_group_id);
   if (!classGroup || classGroup.institutionId !== institutionId || classGroup.academicYearId !== period.academicYearId) {
     throw academicErrors.classNotFound();
   }
   const day = await loadSchoolDay(db, tenantId, institutionId);
-  const slot = day.slots.find(item => item.id === input.slot_id);
-  if (!slot || slot.kind !== "lesson" || !day.weekdays.includes(input.weekday)) throw scheduleErrors.slotNotFound();
-  const courses = await listCourses(db, tenantId, institutionId);
-  if (!courses.some(course => course.id === input.course_id)) throw assessmentErrors.courseNotFound();
+  const courseIds = new Set((await listCourses(db, tenantId, institutionId)).map(course => course.id));
 
-  if (input.teacher_user_id) {
-    // Covers other schools of the tenant too, whose lessons may start at different times.
-    const lessons = await queries.listTeacherLessons(db, tenantId, input.teacher_user_id, input.weekday);
-    const busy = lessons.some(lesson =>
-      !(lesson.classGroupId === cell.classGroupId && lesson.academicPeriodId === period.id && lesson.slotId === slot.id)
-      && lesson.period.startsOn <= period.endsOn
-      && lesson.period.endsOn >= period.startsOn
-      && timesOverlap(slot, {
-        starts_at: clock(lesson.slot.startsAt),
-        ends_at: clock(lesson.slot.endsAt),
-      }));
-    if (busy) throw scheduleErrors.teacherBusy();
+  // Emptied cells first: they may free the teacher or room another change needs.
+  for (const lesson of input.lessons.filter(item => !item.course_id)) {
+    await queries.deleteLesson(db, tenantId, {
+      academicPeriodId: period.id,
+      classGroupId: classGroup.id,
+      weekday: lesson.weekday,
+      slotId: lesson.slot_id,
+    });
   }
 
-  try {
-    return toEntry(await queries.upsertLesson(db, tenantId, {
-      ...cell,
-      institutionId,
-      courseId: input.course_id,
-      teacherUserId: input.teacher_user_id,
-      room: input.room,
-    }));
+  const saved: TimetableEntry[] = [];
+  for (const lesson of input.lessons) {
+    if (!lesson.course_id) continue;
+    const slot = day.slots.find(item => item.id === lesson.slot_id);
+    if (!slot || slot.kind !== "lesson" || !day.weekdays.includes(lesson.weekday)) throw scheduleErrors.slotNotFound();
+    if (!courseIds.has(lesson.course_id)) throw assessmentErrors.courseNotFound();
+
+    if (lesson.teacher_user_id) {
+      // Covers other schools of the tenant too, whose lessons may start at different times.
+      const lessons = await queries.listTeacherLessons(db, tenantId, lesson.teacher_user_id, lesson.weekday);
+      const busy = lessons.some(other =>
+        !(other.classGroupId === classGroup.id && other.academicPeriodId === period.id && other.slotId === slot.id)
+        && other.period.startsOn <= period.endsOn
+        && other.period.endsOn >= period.startsOn
+        && timesOverlap(slot, {
+          starts_at: clock(other.slot.startsAt),
+          ends_at: clock(other.slot.endsAt),
+        }));
+      if (busy) throw scheduleErrors.teacherBusy();
+    }
+
+    try {
+      saved.push(toEntry(await queries.upsertLesson(db, tenantId, {
+        academicPeriodId: period.id,
+        classGroupId: classGroup.id,
+        weekday: lesson.weekday,
+        slotId: slot.id,
+        institutionId,
+        courseId: lesson.course_id,
+        teacherUserId: lesson.teacher_user_id,
+        room: lesson.room,
+      })));
+    }
+    catch (error) {
+      rethrowLessonConflict(error);
+    }
   }
-  catch (error) {
-    return rethrowLessonConflict(error);
-  }
+  return saved;
 }
 
 export async function setTimetablePublished(

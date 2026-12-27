@@ -57,6 +57,11 @@ function openForm(house: House | null) {
   formOpen.value = true;
 }
 
+/** People who can only look keep a plain table. */
+const onSelect = computed(() => canManage.value
+  ? (_event: Event, row: { original: House }) => openForm(row.original)
+  : undefined);
+
 async function remove(house: House) {
   const confirmed = await confirm({
     type: "delete",
@@ -148,6 +153,7 @@ function actions(house: House): DropdownMenuItem[][] {
         key="table"
         :data="houses"
         :columns="columns"
+        :on-select="onSelect"
       >
         <template #name-cell="{ row }">
           <p class="font-medium text-highlighted">

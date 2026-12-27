@@ -7,12 +7,20 @@ type RateLimitBinding = {
 
 type Bucket = { count: number; resetAt: number };
 
-/** Mirrors the `AUTH_RATE_LIMITER` binding in wrangler.jsonc (10 requests / 60 s per key). */
-const DEV_LIMIT = 10;
+/**
+ * Requests per minute and key. Mirrors the bindings in wrangler.jsonc. `bulk` is for signed-in staff
+ * inviting a whole class or team one after the other.
+ */
+const LIMITERS = {
+  auth: { binding: "AUTH_RATE_LIMITER", perMinute: 10 },
+  bulk: { binding: "BULK_RATE_LIMITER", perMinute: 60 },
+} as const;
+type Limiter = keyof typeof LIMITERS;
+
 const DEV_WINDOW_MS = 60_000;
 const devBuckets = new Map<string, Bucket>();
 
-function devLimit(key: string): boolean {
+function devLimit(key: string, perMinute: number): boolean {
   const now = Date.now();
   const bucket = devBuckets.get(key);
 
@@ -23,11 +31,11 @@ function devLimit(key: string): boolean {
   }
 
   bucket.count += 1;
-  return bucket.count <= DEV_LIMIT;
+  return bucket.count <= perMinute;
 }
 
-function getBinding(event: RequestEvent): RateLimitBinding | undefined {
-  const binding = getCloudflareEnv(event)?.["AUTH_RATE_LIMITER"];
+function getBinding(event: RequestEvent, name: string): RateLimitBinding | undefined {
+  const binding = getCloudflareEnv(event)?.[name];
   return binding && typeof binding === "object" && "limit" in binding
     ? (binding as RateLimitBinding)
     : undefined;
@@ -48,24 +56,26 @@ export async function enforceRateLimit(
   event: RequestEvent,
   action: string,
   subject?: string,
+  limiter: Limiter = "auth",
 ): Promise<void> {
+  const { binding: bindingName, perMinute } = LIMITERS[limiter];
   const scope = event.context.systemAddress
     ? "system"
     : (await resolveTenant(event)).id;
   const keys = [`${action}:${scope}:ip:${clientIp(event)}`];
   if (subject) keys.push(`${action}:${scope}:subject:${subject.toLowerCase()}`);
 
-  const binding = getBinding(event);
+  const binding = getBinding(event, bindingName);
 
   if (!binding && !import.meta.dev) {
-    console.error("[portal] AUTH_RATE_LIMITER binding is missing; refusing auth requests.");
+    console.error(`[portal] ${bindingName} binding is missing; refusing the request.`);
     throw createError({ status: 503, statusText: "SERVICE_UNAVAILABLE" });
   }
 
   for (const key of keys) {
     const allowed = binding
       ? (await binding.limit({ key })).success
-      : devLimit(key);
+      : devLimit(key, perMinute);
 
     if (!allowed) {
       event.res.headers.set("retry-after", "60");

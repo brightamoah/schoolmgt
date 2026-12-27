@@ -115,7 +115,7 @@
   --tone-green: #008a17;
   --tone-violet: #6a4ce2;
   --tone-red: #ec4647;
-  --tone-tint: 16%;
+  --tone-tint: 38%;
   /* Grades: darker than `success` and `error`, so the letters on them can be read. */
   --grade-pass: #15803d;
   --grade-fail: #b91c1c;
@@ -130,7 +130,7 @@
   --tone-green: #0aac23;
   --tone-violet: #9887ef;
   --tone-red: #eb6263;
-  --tone-tint: 28%;
+  --tone-tint: 48%;
   --grade-pass: #4ade80;
   --grade-fail: #f87171;
 }
@@ -171,7 +171,7 @@
 
 /* For words: the same colour, dark or light enough to read. */
 @utility text-tone-strong {
-  color: color-mix(in oklab, var(--tone) 50%, var(--ui-text-highlighted));
+  color: color-mix(in oklab, var(--tone) 30%, var(--ui-text-highlighted));
 }
 
 @utility outline-tone {
@@ -541,7 +541,9 @@ h3 {
     background: #fff !important;
   }
 
-  .dark :is(.print-sheet, .report-card) {
+  .dark :is(.print-sheet, .report-card, .timetable-sheet) {
+    --tone-tint: 38%;
+    --ui-bg-muted: var(--ui-color-neutral-100);
     --ui-text-highlighted: var(--ui-color-neutral-900);
     --ui-text: var(--ui-color-neutral-700);
     --ui-text-toned: var(--ui-color-neutral-600);
@@ -549,5 +551,71 @@ h3 {
     --ui-text-dimmed: var(--ui-color-neutral-400);
     --ui-bg: #fff;
     --ui-border: var(--ui-color-neutral-200);
+  }
+}
+
+/* Student ID cards: real card size on screen and on paper, front and back side by side to cut or fold. */
+.id-card {
+  display: flex;
+  width: fit-content;
+  break-inside: avoid;
+}
+
+.id-card-sheet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5mm;
+}
+
+.id-card-side {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 85.6mm;
+  height: 54mm;
+  overflow: hidden;
+  border: 0.2mm solid var(--ui-border-accented);
+  border-radius: 3mm;
+  print-color-adjust: exact;
+}
+
+.id-card[data-layout="portrait"] > .id-card-side {
+  width: 54mm;
+  height: 85.6mm;
+}
+
+/* The days stay in view while a wide timetable scrolls; the same colour as `.surface` around them. */
+.timetable-day {
+  background-color: var(--ui-bg);
+}
+
+.dark .timetable-day {
+  background-color: color-mix(in oklab, var(--ui-bg-elevated) 60%, var(--ui-bg));
+}
+
+/* A printed week: only the timetable, on white paper (turned sideways by pages/schedule/index.vue). */
+@media print {
+  body:has(.timetable-sheet) * {
+    visibility: hidden;
+  }
+
+  .timetable-sheet,
+  .timetable-sheet * {
+    visibility: visible !important;
+  }
+
+  .timetable-sheet {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
+
+  .timetable-sheet :is(.surface, .timetable-day) {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .timetable-sheet .surface {
+    overflow: visible;
   }
 }

@@ -71,7 +71,7 @@ export async function findActiveYear(
 ) {
   const year = await db.query.academicYears.findFirst({
     where: { tenantId, institutionId, status: "active" },
-    columns: { id: true, name: true },
+    columns: { id: true, name: true, endsOn: true },
     with: {
       periods: {
         where: {
@@ -95,6 +95,7 @@ export async function findActiveYear(
   return {
     id: year.id,
     name: year.name,
+    endsOn: year.endsOn,
     periods: current
       ? [current]
       : [],

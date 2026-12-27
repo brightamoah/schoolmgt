@@ -39,6 +39,8 @@ interface SheetBase {
   title: string;
   description: string;
   columns: TemplateColumn[];
+  /** Protects what is filled in already, which looks like any other cell; empty cells can still be filled. */
+  locked?: boolean;
 }
 
 export interface TemplateSheet extends SheetBase {
@@ -98,7 +100,16 @@ const styles = {
   body: 11,
   missing: 12,
   repeated: 13,
+  lockedText: 14,
+  lockedDate: 15,
+  lockedNumber: 16,
 } as const;
+
+const lockedStyles: Partial<Record<number, number>> = {
+  [styles.text]: styles.lockedText,
+  [styles.date]: styles.lockedDate,
+  [styles.number]: styles.lockedNumber,
+};
 
 function xml(value: string): string {
   return value
@@ -143,21 +154,24 @@ function dateSerial(iso: string): number | null {
     : Math.round((time - Date.UTC(1899, 11, 30)) / 86_400_000);
 }
 
-function valueCell(reference: string, value: string, column: TemplateColumn): string {
+function valueCell(reference: string, value: string, column: TemplateColumn, locked = false): string {
+  const style = locked && value !== ""
+    ? lockedStyles[columnStyle(column)]!
+    : columnStyle(column);
   if (column.type === "date") {
     const serial = value
       ? dateSerial(value)
       : null;
     return serial === null
-      ? textCell(reference, value, styles.date)
-      : `<c r="${reference}" s="${styles.date}"><v>${serial}</v></c>`;
+      ? textCell(reference, value, style)
+      : `<c r="${reference}" s="${style}"><v>${serial}</v></c>`;
   }
   if (column.type === "number") {
     return value !== "" && Number.isFinite(Number(value))
-      ? `<c r="${reference}" s="${styles.number}"><v>${Number(value)}</v></c>`
-      : textCell(reference, value, styles.number);
+      ? `<c r="${reference}" s="${style}"><v>${Number(value)}</v></c>`
+      : textCell(reference, value, style);
   }
-  return textCell(reference, value, styles.text);
+  return textCell(reference, value, style);
 }
 
 function heading(reference: string, column: TemplateColumn): string {
@@ -204,7 +218,7 @@ function validation(
     error = messages.list;
   }
   else if (column.type === "date") {
-    // 1 January 1920 to 31 December 2099.
+    // A real date cell, so Excel online shows its calendar. 1 January 1920 to 31 December 2099.
     rule = "type=\"date\" operator=\"between\"";
     formulas = "<formula1>7306</formula1><formula2>73050</formula2>";
     error = messages.date;
@@ -252,23 +266,28 @@ interface SheetParts {
   formatting?: string;
   validations?: string[];
   links?: string;
+  locked?: boolean;
 }
 
-function worksheet({ tab, view, cols, rows, formatting = "", validations = [], links = "" }: SheetParts): string {
+function worksheet({ tab, view, cols, rows, formatting = "", validations = [], links = "", locked = false }: SheetParts): string {
   const rules = validations.filter(Boolean);
   return `${HEADER}<worksheet xmlns="${NAMESPACE}" xmlns:r="${RELATIONS}">`
     + `<sheetPr><tabColor rgb="FF${tab}"/><pageSetUpPr fitToPage="1"/></sheetPr>`
     + `<sheetViews><sheetView showGridLines="0" workbookViewId="0">${view}</sheetView></sheetViews>`
     + `<sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${cols}</cols>`
-    + `<sheetData>${rows.join("")}</sheetData>${formatting}`
-    + `${rules.length > 0
-      ? `<dataValidations count="${rules.length}">${rules.join("")}</dataValidations>`
-      : ""}`
-      + `${links
-        ? `<hyperlinks>${links}</hyperlinks>`
+    + `<sheetData>${rows.join("")}</sheetData>`
+    // Without a password: it prevents mistakes, and the import checks everything again anyway.
+    + `${locked
+      ? "<sheetProtection sheet=\"1\" objects=\"1\" scenarios=\"1\" formatCells=\"0\" formatColumns=\"0\" formatRows=\"0\"/>"
+      : ""}${formatting}`
+      + `${rules.length > 0
+        ? `<dataValidations count="${rules.length}">${rules.join("")}</dataValidations>`
         : ""}`
-        + "<pageMargins left=\"0.5\" right=\"0.5\" top=\"0.5\" bottom=\"0.5\" header=\"0.3\" footer=\"0.3\"/>"
-        + "<pageSetup orientation=\"landscape\" fitToHeight=\"0\"/></worksheet>";
+        + `${links
+          ? `<hyperlinks>${links}</hyperlinks>`
+          : ""}`
+          + "<pageMargins left=\"0.5\" right=\"0.5\" top=\"0.5\" bottom=\"0.5\" header=\"0.3\" footer=\"0.3\"/>"
+          + "<pageSetup orientation=\"landscape\" fitToHeight=\"0\"/></worksheet>";
 }
 
 function stylesheet(color: string): string {
@@ -276,10 +295,12 @@ function stylesheet(color: string): string {
   const colored = (text: string, value: string) => text.replace("COLOR", `<color rgb="FF${value}"/>`);
   const fill = (value: string) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${value}"/><bgColor indexed="64"/></patternFill></fill>`;
   const side = (name: string) => `<${name} style="thin"><color rgb="FFE4E4E7"/></${name}>`;
-  const cell = (fontId: number, fillId: number, borderId: number, numberFormat: number, alignment = "") =>
+  const cell = (fontId: number, fillId: number, borderId: number, numberFormat: number, alignment = "", open = false) =>
     `<xf numFmtId="${numberFormat}" fontId="${fontId}" fillId="${fillId}" borderId="${borderId}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"`
     + `${alignment
-      ? ` applyAlignment="1"><alignment ${alignment}/></xf>`
+      ? ` applyAlignment="1" applyProtection="1"><alignment ${alignment}/>${open
+        ? "<protection locked=\"0\"/>"
+        : ""}</xf>`
       : "/>"}`;
   const TEXT = 49;
   const DATE = 164;
@@ -306,14 +327,17 @@ function stylesheet(color: string): string {
     cell(3, 2, 1, 0, "vertical=\"center\""),
     cell(4, 3, 1, 0, "vertical=\"center\""),
     cell(2, 0, 1, 0, "vertical=\"center\""),
-    cell(0, 0, 1, TEXT, "vertical=\"center\""),
-    cell(0, 0, 1, DATE, "horizontal=\"left\" vertical=\"center\""),
-    cell(0, 0, 1, 0, "horizontal=\"left\" vertical=\"center\""),
+    cell(0, 0, 1, TEXT, "vertical=\"center\"", true),
+    cell(0, 0, 1, DATE, "horizontal=\"left\" vertical=\"center\"", true),
+    cell(0, 0, 1, 0, "horizontal=\"left\" vertical=\"center\"", true),
     cell(2, 0, 0, TEXT),
     cell(5, 0, 1, 0, "vertical=\"center\""),
     cell(0, 0, 0, 0, "vertical=\"center\" wrapText=\"1\""),
     cell(0, 4, 1, 0, "vertical=\"center\""),
     cell(0, 5, 1, 0, "vertical=\"center\""),
+    cell(0, 0, 1, TEXT, "vertical=\"center\""),
+    cell(0, 0, 1, DATE, "horizontal=\"left\" vertical=\"center\""),
+    cell(0, 0, 1, 0, "horizontal=\"left\" vertical=\"center\""),
   ];
   return `${HEADER}<styleSheet xmlns="${NAMESPACE}">`
     + `<numFmts count="1"><numFmt numFmtId="${DATE}" formatCode="dd/mm/yyyy"/></numFmts>`
@@ -404,7 +428,7 @@ export function workbookParts(workbook: TemplateWorkbook): Map<string, string> {
         row(TEMPLATE_KEY_ROW, columns.map((column, index) =>
           textCell(`${letters[index]}${TEMPLATE_KEY_ROW}`, `${sheet.key}.${column.key}`, styles.key)), " hidden=\"1\""),
         ...sheet.rows.map((entry, at) => row(TEMPLATE_FIRST_ROW + at, columns.map((column, index) =>
-          valueCell(`${letters[index]}${TEMPLATE_FIRST_ROW + at}`, entry[column.key] ?? "", column)), " ht=\"18\" customHeight=\"1\"")),
+          valueCell(`${letters[index]}${TEMPLATE_FIRST_ROW + at}`, entry[column.key] ?? "", column, sheet.locked)), " ht=\"18\" customHeight=\"1\"")),
       ],
       formatting: formatting.join(""),
       validations: columns.map((column, index) => validation(
@@ -416,6 +440,7 @@ export function workbookParts(workbook: TemplateWorkbook): Map<string, string> {
           : null,
         messages,
       )),
+      locked: sheet.locked,
     });
   }
 
@@ -435,7 +460,7 @@ export function workbookParts(workbook: TemplateWorkbook): Map<string, string> {
         ...sheet.columns.map((column, index) => row(at(index), [
           textCell(`A${at(index)}`, `${sheet.key}.${column.key}`, styles.key),
           heading(`B${at(index)}`, column),
-          valueCell(`C${at(index)}`, sheet.values[column.key] ?? "", column),
+          valueCell(`C${at(index)}`, sheet.values[column.key] ?? "", column, sheet.locked),
           textCell(`D${at(index)}`, column.hint ?? "", styles.muted),
         ], " ht=\"22\" customHeight=\"1\"")),
       ],
@@ -451,6 +476,7 @@ export function workbookParts(workbook: TemplateWorkbook): Map<string, string> {
           : null,
         messages,
       )),
+      locked: sheet.locked,
     });
   }
 

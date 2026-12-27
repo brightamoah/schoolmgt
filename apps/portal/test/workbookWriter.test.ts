@@ -34,6 +34,7 @@ const workbook: TemplateWorkbook = {
         { code: "B1", name: "Ama & <Co>" },
       ],
       capacity: 10,
+      locked: true,
     },
     {
       layout: "table",
@@ -86,6 +87,26 @@ describe("workbookParts", () => {
     const sheet = parts.get("xl/worksheets/sheet1.xml")!;
     expect(sheet).toContain(">Code *<");
     expect(sheet).toMatch(/<row r="5" hidden="1">.*levels\.code/);
+  });
+});
+
+describe("dates and locked cells", () => {
+  const parts = workbookParts(workbook);
+
+  it("writes real dates in cells that accept only dates", () => {
+    const sheet = parts.get("xl/worksheets/sheet2.xml")!;
+    expect(sheet).toContain("type=\"date\" operator=\"between\"");
+    expect(sheet).toMatch(/<c r="C6" s="7"><v>\d+<\/v><\/c>/);
+    expect(parts.get("xl/styles.xml")).toContain("formatCode=\"dd/mm/yyyy\"");
+  });
+
+  it("locks what was filled in without greying it, and leaves empty cells and other sheets open", () => {
+    const levels = parts.get("xl/worksheets/sheet1.xml")!;
+    expect(levels).toContain("<sheetProtection sheet=\"1\"");
+    expect(levels).toContain("<c r=\"A6\" s=\"14\"");
+    expect(parts.get("xl/styles.xml")).not.toContain("F4F4F5");
+    expect(levels).toMatch(/<col min="1" max="1" [^>]*style="6"/);
+    expect(parts.get("xl/worksheets/sheet2.xml")).not.toContain("sheetProtection");
   });
 });
 

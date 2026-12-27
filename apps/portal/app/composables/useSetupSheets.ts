@@ -80,7 +80,8 @@ export function useSetupSheets() {
     });
   }
 
-  function sheetFor(key: SetupKey, included: SetupKey[], records: SchoolRecords): TemplateSheet | TemplateForm {
+  /** `locked` protects what the school has already, so the file only adds to it. */
+  function sheetFor(key: SetupKey, included: SetupKey[], records: SchoolRecords, locked = false): TemplateSheet | TemplateForm {
     const { name, about, capacity } = setupSheets[key];
     const base = {
       key,
@@ -98,6 +99,8 @@ export function useSetupSheets() {
       return {
         ...base,
         layout: "form",
+        // A new school starts with suggestions, which can be changed.
+        locked: locked && records.institution !== null,
         values: setupCells("school", { ...records, institution: records.institution ?? usual }, words)[0] ?? {},
       };
     }
@@ -108,6 +111,8 @@ export function useSetupSheets() {
     return {
       ...base,
       layout: "table",
+      // Only where there is something to protect: pasting is easier on an open sheet.
+      locked: locked && rows.length > 0,
       rows,
       capacity: Math.max(capacity, rows.length + 50),
       freeze: 2,
@@ -134,7 +139,12 @@ export function useSetupSheets() {
       guide: {
         name: t("setup.guide.name"),
         title: t("setup.guide.title", { school: records.institution?.name ?? t("setup.guide.newSchool") }),
-        steps: (["order", "lists", "existing", "upload"] as const).map(step => t(`setup.guide.steps.${step}`)),
+        steps: ([
+          "order",
+          "lists",
+          "existing",
+          "upload",
+        ] as const).map(step => t(`setup.guide.steps.${step}`)),
         legend: {
           required: `${t("setup.guide.required")} *`,
           optional: t("setup.guide.optional"),
@@ -148,7 +158,7 @@ export function useSetupSheets() {
         ],
       },
       sheets: [
-        ...included.map(key => sheetFor(key, included, records)),
+        ...included.map(key => sheetFor(key, included, records, true)),
         ...(canAddLearners.value
           ? [
               learnerTemplate({

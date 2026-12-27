@@ -195,6 +195,12 @@ watch(sidebarGroupOpenValues, (next, prev) => {
           class="space-y-6 pb-4 sm:pb-6 w-full"
           :class="widthClass"
         >
+          <!-- Filled by the page, such as a form that was left half done. -->
+          <div
+            id="page-notices"
+            class="space-y-3 empty:hidden"
+          />
+
           <slot />
         </div>
       </template>

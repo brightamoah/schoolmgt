@@ -1,42 +1,65 @@
 <script lang="ts" setup>
-import type { StaffOption, TimeSlot, TimetableEntry, TimetablePage } from "@athena/contracts";
+import type { LessonChange, StaffOption, TimeSlot, TimetableEntry, TimetablePage } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
 
-const { institutionId, classId, cell, timetable, staff, usualTeachers } = defineProps<{
-  institutionId: string;
+/** Plans a lesson at one or more times. Nothing is saved here: the page saves every change together. */
+const { classId, cell, timetable, entries, staff, usualTeachers } = defineProps<{
   classId: string;
   cell: { weekday: number; slot: TimeSlot; entry: TimetableEntry | null };
   timetable: TimetablePage;
+  /** The class's week with the changes that are not saved yet. */
+  entries: TimetableEntry[];
   staff: StaffOption[];
   /** Who teaches each subject to this class, from its class record. */
   usualTeachers: Map<string, string>;
 }>();
 
-const emit = defineEmits<{ saved: [entry: TimetableEntry | null] }>();
+const emit = defineEmits<{ change: [changes: LessonChange[]] }>();
 const open = defineModel<boolean>("open", { default: false });
 
 const { t, locale } = useI18n();
-const confirmSave = useConfirmSave();
-const confirm = useConfirm();
-const { run, pending } = useApiAction();
 
 const NOBODY = "none";
-const state = reactive<{ courseId: string; teacherId: string; room: string }>({ courseId: "", teacherId: NOBODY, room: "" });
+const state = reactive<{ courseId: string; teacherId: string; room: string; times: string[] }>({
+  courseId: "",
+  teacherId: NOBODY,
+  room: "",
+  times: [],
+});
+const timeKey = (weekday: number, slotId: string) => `${weekday}:${slotId}`;
 
 watch(open, (value) => {
   if (!value) return;
   state.courseId = cell.entry?.course_id ?? "";
   state.teacherId = cell.entry?.teacher_user_id ?? NOBODY;
   state.room = cell.entry?.room ?? "";
+  state.times = [
+    timeKey(cell.weekday, cell.slot.id),
+  ];
 }, { immediate: true });
 
 const courseItems = computed<SelectMenuItem[]>(() =>
   timetable.courses.map(item => ({ label: item.name, value: item.id })));
 
-/** Lessons of other classes at the same time: they show who and what is taken. */
+/** Free times, and the one that was opened: a subject is usually taught more than once a week. */
+const timeItems = computed<SelectMenuItem[]>(() => timetable.day.weekdays.flatMap(weekday =>
+  timetable.day.slots.filter(slot => slot.kind === "lesson").flatMap((slot) => {
+    const value = timeKey(weekday, slot.id);
+    const free = !entries.some(entry => timeKey(entry.weekday, entry.slot_id) === value);
+    return free || value === timeKey(cell.weekday, cell.slot.id)
+      ? [
+          {
+            label: `${weekdayName(weekday, locale.value, "short")} · ${slot.name}`,
+            value,
+          },
+        ]
+      : [];
+  })));
+
+/** Lessons of other classes at the chosen times: they show who and what is taken. */
 const sameTime = computed<TimetableEntry[]>(() =>
   timetable.entries.filter(entry =>
-    entry.weekday === cell.weekday && entry.slot_id === cell.slot.id && entry.class_group_id !== classId));
+    entry.class_group_id !== classId && state.times.includes(timeKey(entry.weekday, entry.slot_id))));
 function className(id: string): string {
   return timetable.classes.find(item => item.id === id)?.name ?? "";
 }
@@ -77,36 +100,39 @@ function chooseCourse(id: string) {
   if (usual && !sameTime.value.some(entry => entry.teacher_user_id === usual)) state.teacherId = usual;
 }
 
-async function save(courseId: string | null) {
-  if (cell.entry) {
-    const confirmed = courseId
-      ? await confirmSave(cell.slot.name)
-      : await confirm({
-          type: "delete",
-          title: t("confirm.lesson.title"),
-          description: t("confirm.lesson.description"),
-        });
-    if (!confirmed) return;
-  }
-  const result = await run(() => $fetch<{ data: TimetableEntry | null }>("/api/schedule/timetable/lesson", {
-    method: "PUT",
-    body: {
-      institution_id: institutionId,
-      academic_period_id: timetable.period?.id,
-      class_group_id: classId,
-      slot_id: cell.slot.id,
-      weekday: cell.weekday,
+/** Choosing more times can make the teacher busy. */
+const teacherClash = computed<string>(() => {
+  const busy = sameTime.value.find(entry => entry.teacher_user_id === state.teacherId);
+  return busy
+    ? t("schedule.lesson.busyWith", {
+        class: className(busy.class_group_id),
+      })
+    : "";
+});
+
+function apply(courseId: string | null) {
+  emit("change", state.times.map((time) => {
+    const [weekday, slotId] = time.split(":") as [string, string];
+    return {
+      weekday: Number(weekday),
+      slot_id: slotId,
       course_id: courseId,
-      teacher_user_id: state.teacherId === NOBODY
+      teacher_user_id: courseId === null || state.teacherId === NOBODY
         ? null
         : state.teacherId,
-      room: state.room,
-    },
+      room: courseId === null
+        ? null
+        : state.room.trim() || null,
+    };
   }));
-  if (result) {
-    emit("saved", result.data);
-    open.value = false;
-  }
+  open.value = false;
+}
+
+function clear() {
+  state.times = [
+    timeKey(cell.weekday, cell.slot.id),
+  ];
+  apply(null);
 }
 </script>
 
@@ -120,7 +146,7 @@ async function save(courseId: string | null) {
       <UForm
         :state="state"
         class="space-y-4"
-        @submit="save(state.courseId)"
+        @submit="apply(state.courseId)"
       >
         <UFormField
           :label="t('schedule.lesson.subject')"
@@ -136,7 +162,25 @@ async function save(courseId: string | null) {
           />
         </UFormField>
 
-        <UFormField :label="t('schedule.lesson.teacher')">
+        <UFormField
+          :label="t('schedule.lesson.times')"
+          :description="t('schedule.lesson.timesHint')"
+          required
+        >
+          <USelectMenu
+            v-model="state.times"
+            :items="timeItems"
+            value-key="value"
+            multiple
+            :placeholder="t('placeholders.choose')"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('schedule.lesson.teacher')"
+          :error="teacherClash || undefined"
+        >
           <USelectMenu
             v-model="state.teacherId"
             :items="teacherItems"
@@ -165,8 +209,7 @@ async function save(courseId: string | null) {
             color="error"
             variant="ghost"
             class="me-auto"
-            :disabled="pending"
-            @click="save(null)"
+            @click="clear"
           />
 
           <UButton
@@ -178,9 +221,8 @@ async function save(courseId: string | null) {
 
           <UButton
             type="submit"
-            :label="t('common.save')"
-            :loading="pending"
-            :disabled="!state.courseId || Boolean(roomClash)"
+            :label="state.times.length > 1 ? t('schedule.lesson.applyMany', { count: state.times.length }) : t('schedule.lesson.apply')"
+            :disabled="!state.courseId || state.times.length === 0 || Boolean(roomClash || teacherClash)"
           />
         </div>
       </UForm>

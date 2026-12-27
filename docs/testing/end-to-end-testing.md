@@ -202,6 +202,8 @@ Do this with a new test school, or save nothing: the preview already shows every
 |---|---|---|
 | 5.12 | School setup › Set up from Excel: download the template | One file: "Start here", a sheet for each list and Learners, filled with what the school has |
 | 5.13 | Add a level "Basic 9 Test" on Levels, then open the level list on Classes | The new level is in the list; a level that does not exist is refused by Excel |
+| 5.13b | On Years, type `26/12/2026` in an empty date cell, then a word in another | The date is kept as day/month/year; Excel refuses the word. Excel online offers a calendar on a double click |
+| 5.13c | Change a cell that was filled in from Athena, then an empty cell in the same row | Nothing is grey. Excel refuses the first and accepts the second |
 | 5.14 | Add a class of that level, a class with a space in its code, and rename one level. Choose the file | One new level, one updated, one new class; the code with a space needs fixing. Classes with the old level name are fine |
 | 5.15 | Save | A confirmation with the counts, progress, then "Saved" beside each row; the row that needs fixing is left out |
 | 5.16 | Choose the same file again | "No changes" for everything that was saved |
@@ -214,7 +216,7 @@ Do this with a new test school, or save nothing: the preview already shows every
 
 | # | Do | Expect |
 |---|---|---|
-| 6.1 | People › Invitations: invite the registrar, teacher and auditor | Three pending invitations and three emails in the terminal |
+| 6.1 | People › Invitations › Invite people: fill three rows (registrar, teacher, auditor) and send them together | A progress bar, then three pending invitations and three emails in the terminal |
 | 6.2 | Open each link in its own browser and set a password | Each person reaches a dashboard with only their menus |
 | 6.3 | Open a used link again | Refused |
 | 6.4 | Invite someone, revoke it, then open the link | Refused |
@@ -223,6 +225,7 @@ Do this with a new test school, or save nothing: the preview already shows every
 | 6.7 | As the teacher, type `/settings/institution` in the address bar | Blocked |
 | 6.8 | As the auditor, open Learners and Attendance | Can view; no add, edit or save buttons |
 | 6.9 | Disable the auditor, then reload the auditor's browser | Access ends |
+| 6.10 | Invite two people, one of whom is already a member | One is invited; the other is listed with the reason and stays in the form |
 
 ### Your own roles
 
@@ -280,8 +283,20 @@ Use a class other than JHS 1 A, so section 9 still finds four learners there.
 | 7.17a | Give another learner a number that is in use | "A different learner already has this admission number." |
 | 7.18 | Copy rows with their headings from Excel and paste them | Same preview |
 | 7.19 | Choose a PDF renamed to `.xlsx` | Refused with a clear message |
-| 7.20 | Learners › ⋯ › Export this list, with a filter on | An Excel file of the filtered learners with their guardians, without health notes; "Exported learners" in the audit log |
+| 7.20 | Learners › Export this list, with a filter on | An Excel file of the filtered learners with their guardians, without health notes; "Exported learners" in the audit log |
 | 7.21 | As the teacher, open `/learners/import` | Sent back to the dashboard |
+
+### ID cards and inviting families
+
+| # | Do | Expect |
+|---|---|---|
+| 7.22 | Learners › ID cards: choose a class, switch between landscape and portrait, turn details off | The preview follows, and the choices are still there after a reload |
+| 7.23 | **Open cards to print**, then print at 100% on A4 | Each card is 85.6 × 54 mm; learners without a photo show initials |
+| 7.24 | Scan a QR code while signed in as staff, then in a private window | The learner's record; the sign-in page |
+| 7.25 | Tick a few learners in the list and choose **Print ID cards** | Only their cards |
+| 7.26 | A learner's page › ID card | The same card, with the learner's current photo |
+| 7.27 | Learners › **Invite families**: choose a class | How many guardians can be invited, have no email, or already have access. Each guardian is listed once |
+| 7.28 | Send them | A progress bar; those refused are listed with the reason, the others are sent |
 
 ## 8. Attendance
 
@@ -333,6 +348,7 @@ Class average: **59.5**. Positions show only if they are turned on in the settin
 | 9.7 | As the auditor (re-enable them), open Assessment | Can read, cannot change |
 
 | 9.8 | Results and reports › Print report cards | A new tab with every card of the class; the print preview has one learner per sheet |
+| 9.10 | Results and reports › **Publish several**: choose two classes, one without marks | One is published; the other is listed with the reason |
 | 9.9 | Do the same as the teacher before the results are published | No button, and the page itself says the results are not published |
 
 ## 9a. Moving to the next year
@@ -372,6 +388,19 @@ Sign in as the **administrator** (or a bursar).
 | 10.14 | Choose **Use the default design** and save | Exports look like step 10.10 again |
 | 10.15 | Print a receipt and a report card in dark mode | Dark text on white paper |
 
+### Many at once
+
+| # | Do | Expect |
+|---|---|---|
+| 10.16 | Fees › Invoices › **Issue invoices**: the whole school, then a level, two classes and chosen learners | The number of learners and the total are shown before anything is saved |
+| 10.17 | Untick one learner and issue | Everyone else is invoiced |
+| 10.18 | Issue the same again | Nobody is invoiced twice |
+| 10.19 | Issue a one-off charge such as "Trip, 50" to one class | One invoice each with that line |
+| 10.20 | Click an invoice | Its lines, with print, discount, cancel and record payment |
+| 10.21 | Tick several invoices: print, discount, cancel | A confirmation first. Invoices that were paid or cancelled are left out, with the reason |
+| 10.22 | Fees › Payments: tick several and **Print receipts** | One receipt per page |
+| 10.23 | Open `/invoices` without anything after it | The invoices of the current school, not an error |
+
 ## 11. Admissions
 
 | # | Do | Expect |
@@ -385,6 +414,7 @@ Sign in as the **administrator** (or a bursar).
 | 11.7 | On the private page, accept the offer | Status becomes **Accepted** |
 | 11.8 | As staff, choose **Enrol as learner** and pick JHS 1 A | A learner with an admission number, guardian and class |
 | 11.9 | Open `/admissions/track` without the part after `#`, or change one letter of it | No application is shown |
+| 11.9a | Tick several applications, **Decide together**, offer a place | Those that cannot be offered one are left out; a full level is refused with the reason |
 | 11.10 | Close the intake | The public form says applications are closed |
 
 ## 12. Family access
@@ -409,6 +439,9 @@ Sign in as the **administrator** (or a bursar).
 | 12a.1 | Schedule › School day: choose **Start with a common day**, adjust and save | Periods and breaks in time order |
 | 12a.2 | Make two periods overlap | An error under the period; you cannot save |
 | 12a.3 | Timetables: pick a term and class, click a cell and add a subject, teacher and room | The lesson shows in the grid |
+| 12a.3a | Choose several days and times for one subject, then add another subject | Each lesson is marked "Not saved" and a bar counts the changes |
+| 12a.3b | Reload, then **Save changes** | The changes are still there after the reload; all are saved together, or none with the clash named |
+| 12a.3c | Choose **Days down**, then reload and open Week and Family › Schedule | Days are rows and periods run across the top, everywhere and after the reload. Adding a lesson works the same. **Days across** switches back; phones always show one day |
 | 12a.4 | Give the same teacher (then the same room) a lesson in another class at that time | Refused, naming the clash |
 | 12a.5 | Look at Schedule as that teacher before and after you **publish** | Nothing at first, then the lessons |
 | 12a.6 | Activities: add one for staff only, one for families, and one that repeats weekly | Each shows on the right days |
@@ -484,6 +517,10 @@ Page tools:
 | 13.T9a | Type a code with a space, such as `KG1 A` | "Try KG1-A (no spaces or symbols)" under it; nothing is sent until it is corrected |
 | 13.T10 | Copy two columns (code, name) from a spreadsheet and paste into the first code field | One row per line, both columns filled |
 | 13.T11 | Repeat with levels, classes, programmes and houses | The same form; classes share one year |
+| 13.T11a | Fill two rows, wait for "Draft saved", and reload the page | A notice offers to continue or discard; **Continue** brings both rows back |
+| 13.T11b | Sign in as the same person in another browser | The same draft is offered. Another person does not see it |
+| 13.T11c | Save the rows | The notice is gone |
+| 13.T11d | Click a row in each list (subjects, classes, people, payments, audit log) | Its details or its form open; the row's checkbox and menu still work |
 
 ### Sender addresses
 

@@ -62,9 +62,12 @@
     },
     "table": {
       "range": "Showing {from}–{to} of {total}",
-      "selected": "{count} of {total} selected",
+      "selected": "{count} chosen",
       "empty": "Nothing to show",
-      "sort": "Sort by {column}"
+      "sort": "Sort by {column}",
+      "selectAll": "Choose every row on this page",
+      "selectOne": "Choose {name}",
+      "clearSelection": "Clear"
     },
     "loadFailed": {
       "offline": "Check your internet connection, then try again.",
@@ -80,7 +83,8 @@
       "required": "Required",
       "invalid": "Try {code} (no spaces or symbols)",
       "repeated": "Used twice here",
-      "taken": "Already used"
+      "taken": "Already used",
+      "email": "Not an email address"
     },
     "yes": "Yes",
     "no": "No"
@@ -1200,7 +1204,9 @@
     "LEARNERS_NOT_IN_CLASS": "Some of these learners already left the class. Reload the page and try again.",
     "YEAR_ORDER": "Learners can only move to a later academic year.",
     "NO_CLASSES_TO_COPY": "Every class of that year already exists in the new year.",
-    "SCHOOL_NO_MATCH": "No school matches that. Check the spelling, or ask your school for its link."
+    "SCHOOL_NO_MATCH": "No school matches that. Check the spelling, or ask your school for its link.",
+    "AUDIENCE_TOO_LARGE": "That is more learners than one go can take. Choose some levels or classes instead.",
+    "RESULTS_WITHOUT_MARKS": "{name} has no marks for this term yet. Enter marks, then publish."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -2178,7 +2184,12 @@
         "roleHint": "You can change it later.",
         "submit": "Send invitation"
       },
-      "loadError": "Invitations could not be loaded."
+      "loadError": "Invitations could not be loaded.",
+      "sending": "Sending invitations",
+      "sent": {
+        "title": "Invitations sent",
+        "description": "{count} person was invited by email. | {count} person was invited by email. | {count} people were invited by email."
+      }
     },
     "roles": {
       "customTitle": "Your roles",
@@ -2475,7 +2486,8 @@
     "tabs": {
       "all": "All learners",
       "import": "Import",
-      "yearMove": "Next year"
+      "yearMove": "Next year",
+      "idCards": "ID cards"
     },
     "export": {
       "action": "Export this list",
@@ -2653,6 +2665,65 @@
         "description": "Copy this year's classes with their names, sizes and rooms. Teachers and learners are not copied.",
         "action": "Copy the classes of {year}"
       }
+    },
+    "glance": {
+      "age": "Age",
+      "contact": "Emergency contact",
+      "since": "Joined"
+    },
+    "invite": {
+      "action": "Invite families",
+      "title": "Invite families",
+      "description": "Guardians get an email with a link to see results, attendance and fees.",
+      "find": "Find guardians",
+      "facts": {
+        "ready": "Can be invited",
+        "noEmail": "No email on file",
+        "withAccess": "Already have access"
+      },
+      "nobody": "Nobody to invite",
+      "nobodyHint": "These guardians already have access, or have no email address on file.",
+      "limit": "Only the first {limit} guardians are listed. Invite the others by level or class.",
+      "send": "Send {count} invitation | Send {count} invitation | Send {count} invitations"
+    },
+    "idCard": {
+      "pageTitle": "Student ID cards",
+      "title": "Student ID card",
+      "description": "Make and print student ID cards with a QR code.",
+      "of": "ID card of {name}",
+      "qrAlt": "QR code that opens the record of {name}",
+      "number": "ID number",
+      "born": "Born",
+      "valid": "Valid until {date}",
+      "validUntil": "Valid until",
+      "found": "If found, please return to",
+      "emergency": "Emergency contact",
+      "scan": "Staff scan the code to open the record.",
+      "layout": "Card shape",
+      "layouts": {
+        "landscape": "Landscape",
+        "portrait": "Portrait"
+      },
+      "show": {
+        "back": "Print the back with the QR code",
+        "birthDate": "Date of birth",
+        "house": "House",
+        "contact": "Emergency phone number"
+      },
+      "design": "Card design",
+      "preview": "Preview",
+      "count": "No cards | {count} card | {count} cards",
+      "noPhoto": "{count} learner has no photo | {count} learner has no photo | {count} learners have no photo",
+      "noPhotoHint": "Their initials are printed instead. Add photos on each learner's page.",
+      "open": "Open cards to print",
+      "print": "Print ID cards",
+      "printHint": "Bank card size. Print at 100% scale, then cut or fold along the edge.",
+      "batches": "{total} cards, {size} at a time. Print each batch separately.",
+      "empty": "No learners match this choice",
+      "choose": "Choose who the cards are for",
+      "loadError": "The ID card could not be loaded.",
+      "notActive": "ID cards are only for learners who are at the school now",
+      "tab": "ID card"
     }
   },
   "attendance": {
@@ -3151,6 +3222,12 @@
         "title": "Results not published yet",
         "description": "The report cards can be printed once the results of this class are published."
       }
+    },
+    "bulkPublish": {
+      "action": "Publish several",
+      "title": "Publish several classes",
+      "description": "Families of these classes can see the results and report cards. A class that is not ready is listed with the reason.",
+      "submit": "Publish {count} class | Publish {count} class | Publish {count} classes"
     }
   },
   "permissions": {
@@ -3303,12 +3380,8 @@
     },
     "issue": {
       "action": "Issue invoices",
-      "title": "Issue {count} invoice? | Issue {count} invoice? | Issue {count} invoices?",
-      "description": "{name}: {total} in total. Learners already invoiced ({billed}) are skipped. After this the fees can no longer be changed.",
-      "confirm": "Issue invoices",
       "done": "No invoices issued | {count} invoice issued | {count} invoices issued",
-      "nobodyTitle": "Nobody to invoice",
-      "nobody": "Every enrolled learner these fees apply to is already invoiced ({billed})."
+      "nobodyTitle": "Nobody to invoice"
     },
     "invoice": {
       "one": "Invoice",
@@ -3362,7 +3435,9 @@
       "owed": "Still owed today",
       "print": "Print receipt",
       "back": "Back to the account",
-      "reversed": "This payment was reversed"
+      "reversed": "This payment was reversed",
+      "many": "Receipts",
+      "printMany": "Print receipts"
     },
     "discount": {
       "action": "Give a discount",
@@ -3403,7 +3478,49 @@
       "hint": "To keep a file, choose “Save as PDF” in the print window.",
       "print": "Print or save as PDF",
       "batches": "{total} invoices, in batches of {size}. Print each batch separately."
-    }
+    },
+    "issueForm": {
+      "title": "Issue invoices",
+      "description": "For one learner, a class or the whole school. You check the list before anything is sent out.",
+      "custom": "Something else, such as a trip or a book",
+      "what": "What to charge",
+      "class": "Class",
+      "locks": "These fees can no longer be changed once issued.",
+      "skipRepeated": "Skip learners who already have this invoice",
+      "skipRepeatedHint": "Compares the title, so nobody is billed twice by mistake.",
+      "check": "Check who is billed",
+      "checkTitle": "Check before issuing",
+      "checkDescription": "Untick anyone who should not be billed.",
+      "facts": {
+        "count": "New invoices",
+        "total": "Total",
+        "already": "Already invoiced",
+        "none": "Nothing to pay"
+      },
+      "allBilled": "Everyone chosen already has this invoice.",
+      "nobody": "No enrolled learner matches this choice.",
+      "listLimit": "The first {shown} learners are listed. The others are billed too.",
+      "issue": "Issue {count} invoice | Issue {count} invoice | Issue {count} invoices"
+    },
+    "details": {
+      "total": "Total",
+      "paid": "Paid",
+      "balance": "Still owed",
+      "account": "Open the learner's account",
+      "print": "Print"
+    },
+    "bulk": {
+      "cancel": "Cancel invoices",
+      "cancelTitle": "Cancel {count} invoice? | Cancel {count} invoice? | Cancel {count} invoices?",
+      "discountDescription": "Applies to {count} chosen invoice. | Applies to {count} chosen invoice. | Applies to each of the {count} chosen invoices.",
+      "discountKind": "Kind of discount",
+      "discountKinds": {
+        "percent": "Percentage",
+        "amount": "Fixed amount"
+      },
+      "percent": "Percentage off"
+    },
+    "ofTotal": "of {amount}"
   },
   "applications": {
     "title": "Admissions",
@@ -3579,6 +3696,14 @@
         "withdrawn": "This application was withdrawn.",
         "enrolled": "Your child is enrolled. Welcome!"
       }
+    },
+    "bulk": {
+      "action": "Decide together",
+      "title": "Decide on several applications",
+      "description": "Every family with an email address is told. Places are still checked for each level.",
+      "decision": "Decision",
+      "leftOut": "{count} application cannot take this step and is left out. | {count} application cannot take this step and is left out. | {count} applications cannot take this step and are left out.",
+      "submit": "Apply to {count} application | Apply to {count} application | Apply to {count} applications"
     }
   },
   "family": {
@@ -3648,7 +3773,13 @@
         "manager": "Set the school days, periods and breaks first. Then plan lessons for each class.",
         "action": "Set up the school day"
       },
-      "now": "Now"
+      "now": "Now",
+      "day": "Day",
+      "layout": {
+        "label": "Timetable layout",
+        "columns": "Days across",
+        "rows": "Days down"
+      }
     },
     "month": {
       "previous": "Previous month",
@@ -3717,7 +3848,10 @@
       "noClass": {
         "title": "No classes in this year",
         "description": "Add the classes of this academic year first, then plan their lessons."
-      }
+      },
+      "unsaved": "{count} change not saved yet | {count} change not saved yet | {count} changes not saved yet",
+      "unsavedBadge": "Not saved",
+      "saveAll": "Save changes"
     },
     "lesson": {
       "subject": "Subject",
@@ -3727,7 +3861,11 @@
       "busyWith": "Teaching {class} at this time",
       "room": "Room",
       "roomUsed": "{class} uses this room at this time.",
-      "clear": "Remove lesson"
+      "clear": "Remove lesson",
+      "times": "Days and times",
+      "timesHint": "Choose every time this subject is taught in the week.",
+      "apply": "Add to timetable",
+      "applyMany": "Add {count} lessons"
     },
     "day": {
       "title": "School day",
@@ -3865,7 +4003,8 @@
       "what": "What",
       "record": "Record",
       "area": "Area",
-      "address": "IP address"
+      "address": "IP address",
+      "recordId": "Record ID"
     },
     "areas": {
       "account": "Account",
@@ -3997,7 +4136,7 @@
       "schedule_day_put": "Changed the school day",
       "schedule_holidays_post": "Added public holidays",
       "schedule_timetable_copy_post": "Copied a timetable",
-      "schedule_timetable_lesson_put": "Changed a lesson",
+      "schedule_timetable_lesson_put": "Changed lessons",
       "schedule_timetable_publish_post": "Published or hid a timetable",
       "platform_schools_post": "Created this school",
       "platform_schools_invite_post": "Invited the school's administrator",
@@ -4005,9 +4144,14 @@
       "academics_classes_copy_post": "Copied classes to another year",
       "learners_export_get": "Exported learners",
       "learners_import_post": "Imported learners",
-      "learners_year_move_post": "Moved a class to the next year"
+      "learners_year_move_post": "Moved a class to the next year",
+      "fees_invoices_bulk_post": "Issued invoices to several learners",
+      "fees_invoices_bulk_cancel_post": "Cancelled several invoices",
+      "fees_invoices_bulk_discount_post": "Gave several invoices a discount",
+      "learners_cards_get": "Opened ID cards to print"
     },
-    "exportLimitTitle": "The export is incomplete"
+    "exportLimitTitle": "The export is incomplete",
+    "details": "What was recorded for this change."
   },
   "toasts": {
     "done": {
@@ -4476,8 +4620,8 @@
         "description": "Lessons copied: {count}. Check them before you publish."
       },
       "schedule_timetable_lesson_put": {
-        "title": "Lesson saved",
-        "description": "The timetable is up to date."
+        "title": "Timetable saved",
+        "description": "The lessons are up to date."
       },
       "schedule_timetable_lesson_put_removed": {
         "title": "Lesson removed",
@@ -4562,6 +4706,18 @@
       "academics_classes_copy_post_many": {
         "title": "{count} classes copied",
         "description": "Add their teachers when you are ready."
+      },
+      "fees_invoices_bulk_post": {
+        "title": "Invoices issued",
+        "description": "New invoices: {count}."
+      },
+      "fees_invoices_bulk_cancel_post": {
+        "title": "Invoices cancelled",
+        "description": "Cancelled: {changed}. Left as they were: {skipped}."
+      },
+      "fees_invoices_bulk_discount_post": {
+        "title": "Discounts saved",
+        "description": "Changed: {changed}. Left as they were: {skipped}."
       }
     },
     "failed": {
@@ -4756,10 +4912,6 @@
       "title": "Remove the photo of {name}?",
       "description": "Their initials will be shown instead."
     },
-    "lesson": {
-      "title": "Remove this lesson?",
-      "description": "The class will have a free slot at this time."
-    },
     "payment": {
       "title": "Record this payment?",
       "description": "Check the amount. A recorded payment can only be reversed, not edited.",
@@ -4887,7 +5039,8 @@
       "dropdowns": "Sheets know each other: a level you add on the Levels sheet is at once in the list on the Classes sheet.",
       "existing": "Entries are recognised by their code. Change a row to update it. Empty cells change nothing, and leaving a row out deletes nothing.",
       "own": "Your own spreadsheet works too, if its first row has the headings of the template.",
-      "check": "You can bring the same file back as often as you like. Only what is new or different is saved."
+      "check": "You can bring the same file back as often as you like. Only what is new or different is saved.",
+      "locked": "Cells filled in from Athena are locked; change them in Athena. Fill in empty cells and add rows below. Leaving something out deletes nothing."
     },
     "sheets": {
       "school": {
@@ -4953,7 +5106,7 @@
       "steps": {
         "order": "Fill in the sheets from left to right. Skip what your school does not use.",
         "lists": "Choose from the list in a cell where there is one. It shows what you typed on the earlier sheets.",
-        "existing": "Rows that are already here can be changed. Their code identifies them, and leaving a row out deletes nothing.",
+        "existing": "Cells filled in from Athena are locked; change them in Athena. Empty cells and new rows are yours to fill in. Paste copied cells as values.",
         "upload": "Save the file and bring it back to the page you downloaded it from. Nothing is saved before you have checked it."
       },
       "required": "Required",
@@ -5022,5 +5175,35 @@
       "continue": "Continue with learners",
       "open": "See {list}"
     }
+  },
+  "audience": {
+    "title": "Who is it for?",
+    "school": "Whole school",
+    "learners": "Chosen learners",
+    "searchLearners": "Search and choose learners",
+    "residency": "Day or boarding"
+  },
+  "drafts": {
+    "status": {
+      "saving": "Saving draft…",
+      "saved": "Draft saved",
+      "failed": "Draft kept on this device only"
+    },
+    "discard": "Discard draft",
+    "resume": "Continue",
+    "notice": "It was kept as a draft. Continue where you left off.",
+    "batch": "{count} unsaved row in “{title}” | {count} unsaved row in “{title}” | {count} unsaved rows in “{title}”",
+    "invoices": "You have an unfinished invoice",
+    "discardConfirm": {
+      "title": "Discard this draft?",
+      "description": "What you typed and did not save will be gone."
+    }
+  },
+  "bulk": {
+    "running": "{done} of {total} done",
+    "finished": "{count} of {total} done",
+    "keepOpen": "Keep this page open until it is finished.",
+    "failed": "{count} could not be done | {count} could not be done | {count} could not be done",
+    "stop": "Stop"
   }
 }

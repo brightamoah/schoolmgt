@@ -322,7 +322,7 @@ classes, staff and learners. `/setup?list=levels` does the same for one list; th
 | Piece | Where |
 |---|---|
 | Sheets and rules | `app/utils/setupSheets.ts`: `setupSheets` (columns), `setupCells()` (what the school has), `planSetup()` (new, changed, same or needs fixing). Tested |
-| Writing `.xlsx` | `app/utils/workbookWriter.ts` (no package): required headings in the school's colour, dropdowns, red and yellow checks |
+| Writing `.xlsx` | `app/utils/workbookWriter.ts` (no package): required headings in the school's colour, dropdowns, red and yellow checks. Dates are real date cells (`dd/mm/yyyy`), so Excel online shows its calendar. `locked` protects filled cells without greying them (only in the all-in-one file, without a password) |
 | Finding a sheet in a file | `app/utils/sheetTable.ts`; the hidden row 5 holds `sheet.column`, so headings may be renamed or translated |
 | Saving | `app/composables/useSetupImport.ts`, through the same routes as the pages, so permissions and the audit log apply. Tested |
 | What the school has | `server/api/setup/index.get.ts`, one request |
@@ -512,6 +512,33 @@ date fields day first. Exported files keep `2026-12-26`.
 | Tables | `app/components/app/dataTable.vue`, `tablePagination.vue`; column helpers in `app/utils/table.ts` |
 | Data that failed to load | `app/components/app/loadError.vue` |
 
+### Drafts of unfinished forms
+
+| What | Where |
+|---|---|
+| Saving and restoring | `app/composables/useDraft.ts`: saves 2.5 seconds after the last change, and at once in this tab |
+| Words on the form and on the page | `app/components/form/draftStatus.vue`, `draftNotice.vue` (shown in `#page-notices` of the dashboard layout) |
+| Routes | `server/api/drafts/[name].{get,put,delete}.ts`, `server/utils/drafts.ts`; rules in `packages/contracts/src/schemas/portal/drafts.ts` |
+| Storage | Workers KV, binding `DRAFTS`; on your computer, files in `apps/portal/.data/drafts` |
+
+A draft belongs to one person in one school and is deleted after 30 days. `<FormBatchModal>` needs a
+`draft` name, so every add-many form has one.
+
+### The same action for many
+
+| What | Where |
+|---|---|
+| Choosing people | `app/components/learners/audiencePicker.vue`; the choice is `learnerAudienceSchema` or, in an address, `audienceQuerySchema` (`packages/contracts/src/schemas/student/audience.ts`) |
+| Invoices | One request, one transaction: `billing/invoices/bulk*.post.ts` in the academic service |
+| Invitations, decisions, publishing results | `app/composables/useBulkRun.ts` calls the single route once each, so every one is checked and in the audit log; `components/app/bulkProgress.vue` lists those refused |
+| Chosen rows | `createSelectColumn()` in `app/utils/table.ts` and `<AppSelectionBar>` |
+| Limits | `BULK_RATE_LIMITER`: 60 invitations a minute for one person; the runner waits when it is reached |
+
+### ID cards
+
+`components/learners/{idCard,qrCode,idCardOptions}.vue`, printed by `pages/id-cards.vue` (60 a page). The QR code
+holds only the address of the learner's record, which needs a sign-in and `learners.view`.
+
 ### Toasts
 
 | What | Where |
@@ -537,6 +564,8 @@ record) come from the service as `data.params` and are written in the reader's l
 | Service | academic: `utils/schedule.ts`, `queries/scheduling/*`, routes `internal/v1/schedule/**` |
 | Portal | `pages/schedule/{index,activities,timetable,day}.vue`, `components/schedule/`, `components/family/schedule.vue` |
 
+- `components/schedule/weekGrid.vue` draws both layouts (`useTimetableLayout()`, a cookie); `lessonCell.vue` is one
+  square of either. The strength of the colours is `--tone-tint` in `main.css`.
 - Subjects take one of eight colours in the order they were created (`tone`, set by the service), so a
   subject looks the same in every view. The colours are `--tone-*` in `main.css`.
 - Anyone with `academics.view` sees the week and activities; `schedule.manage` edits them.

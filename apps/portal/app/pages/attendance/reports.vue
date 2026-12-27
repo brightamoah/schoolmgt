@@ -20,6 +20,14 @@ type RangePreset = "term" | "year" | "last30" | "custom";
 const { t, locale } = useI18n();
 const terms = useAcademicTerms();
 const { can } = usePermissions();
+const localePath = useLocalePath();
+const openLearner = computed(() => can("learners.view")
+  ? (_event: Event, row: { original: { learner_id: string } }) =>
+      void navigateTo(localePath({
+        path: `/learners/${row.original.learner_id}`,
+        query: { tab: "attendance" },
+      }))
+  : undefined);
 const { user } = useUserSession();
 
 const today = localDate(institution.timezone);
@@ -472,6 +480,7 @@ function exportCsv() {
         <AppDataTable
           :data="report.learners"
           :columns="columns"
+          :on-select="openLearner"
         >
           <template #learner-cell="{ row }">
             <div>

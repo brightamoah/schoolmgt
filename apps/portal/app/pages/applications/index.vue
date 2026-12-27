@@ -82,7 +82,45 @@ const statusItems = computed<SelectMenuItem[]>(() => {
     })),
   ];
 });
+/** Whole rows are kept, so applications chosen on another page can still be decided. */
+const chosen = ref<Record<string, ApplicationSummary>>({});
+const selection = computed<Record<string, boolean>>({
+  get: () => Object.fromEntries(Object.keys(chosen.value).map(id => [id, true])),
+  set: (value) => {
+    const known = {
+      ...chosen.value,
+      ...Object.fromEntries(rows.value.map(row => [row.id, row])),
+    };
+    chosen.value = Object.fromEntries(Object.keys(value).flatMap(id => value[id] && known[id]
+      ? [
+          [id, known[id]],
+        ]
+      : []));
+  },
+});
+const bulkOpen = ref<boolean>(false);
+function openApplication(_event: Event, row: { original: ApplicationSummary }) {
+  void navigateTo(localePath(`/applications/${row.original.id}`));
+}
+/** Stays the same while the job runs, though the choice is emptied when it is done. */
+const bulkApplications = ref<ApplicationSummary[]>([]);
+watch(bulkOpen, (value) => {
+  if (value) bulkApplications.value = Object.values(chosen.value);
+});
+async function onDecided() {
+  chosen.value = {};
+  await refresh();
+}
+
 const columns = computed<TableColumn<ApplicationSummary>[]>(() => [
+  ...(can("admissions.manage")
+    ? [
+        createSelectColumn<ApplicationSummary>({
+          all: t("common.table.selectAll"),
+          one: item => t("common.table.selectOne", { name: `${item.first_name} ${item.last_name}` }),
+        }),
+      ]
+    : []),
   {
     id: "child",
     header: t("applications.list.child"),
@@ -190,11 +228,14 @@ async function add(input: SubmitApplicationInput) {
         v-else
         key="table"
         v-model:page="page"
+        v-model:row-selection="selection"
         :data="rows"
         :columns="columns"
         :loading="status === 'pending'"
         :total="total"
         :page-size="PAGE_SIZE"
+        :get-row-id="(item: ApplicationSummary) => item.id"
+        @select="openApplication"
       >
         <template #empty>
           <UEmpty
@@ -239,6 +280,25 @@ async function add(input: SubmitApplicationInput) {
         </template>
       </AppDataTable>
     </div>
+
+    <AppSelectionBar
+      :count="Object.keys(chosen).length"
+      @clear="chosen = {}"
+    >
+      <UButton
+        :label="t('applications.bulk.action')"
+        icon="i-lucide-send"
+        size="sm"
+        @click="bulkOpen = true"
+      />
+    </AppSelectionBar>
+
+    <ApplicationsBulkDecisionForm
+      v-model:open="bulkOpen"
+      :applications="bulkApplications"
+      :institution="institution"
+      @saved="onDecided"
+    />
 
     <UModal
       v-model:open="formOpen"

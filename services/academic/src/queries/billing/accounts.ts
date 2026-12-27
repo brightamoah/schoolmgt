@@ -92,6 +92,40 @@ export async function listBilledLearnerIds(db: DbClient, tenantId: string, feeSt
   return new Set(rows.map(row => row.learnerId));
 }
 
+/** Learners (of `learnerIds`) who already have an invoice with this title that was not cancelled. */
+export async function listLearnersInvoicedAs(db: DbClient, tenantId: string, learnerIds: string[], title: string) {
+  if (learnerIds.length === 0) return new Set<string>();
+  const rows = await db
+    .selectDistinct({ learnerId: invoices.learnerId })
+    .from(invoices)
+    .where(and(
+      eq(invoices.tenantId, tenantId),
+      inArray(invoices.learnerId, learnerIds),
+      eq(invoices.status, "issued"),
+      eq(sql`lower(${invoices.title})`, title.toLowerCase()),
+    ));
+  return new Set(rows.map(row => row.learnerId));
+}
+
+/** Who and how much, for a change to many invoices. */
+export async function listInvoicesByIds(db: DbClient, tenantId: string, institutionId: string, ids: string[]) {
+  return db.query.invoices.findMany({
+    where: {
+      tenantId,
+      institutionId,
+      id: { in: ids },
+    },
+    columns: {
+      id: true,
+      learnerId: true,
+      currency: true,
+      status: true,
+      totalMinor: true,
+    },
+    orderBy: { learnerId: "asc", id: "asc" },
+  });
+}
+
 type NewLine = typeof invoiceLines.$inferInsert;
 export type NewInvoice = { values: typeof invoices.$inferInsert; lines: Omit<NewLine, "invoiceId">[] };
 
@@ -334,6 +368,7 @@ export async function pageInvoices(
   query: InvoiceListWithTenantQuery & {
     invoice_id?: string | undefined;
     learner_id?: string | undefined;
+    ids?: string[] | undefined;
     skip_cancelled?: boolean;
   },
 ) {
@@ -346,6 +381,9 @@ export async function pageInvoices(
       : undefined,
     query.invoice_id
       ? eq(invoices.id, query.invoice_id)
+      : undefined,
+    query.ids?.length
+      ? inArray(invoices.id, query.ids)
       : undefined,
     query.learner_id
       ? eq(invoices.learnerId, query.learner_id)
@@ -413,6 +451,9 @@ export async function pagePayments(db: DbClient, query: PaymentListWithTenantQue
       : undefined,
     query.to
       ? lte(payments.receivedOn, query.to)
+      : undefined,
+    query.ids
+      ? inArray(payments.id, query.ids)
       : undefined,
     query.search && pattern
       ? or(learnerMatches(query.search), ilike(payments.receiptNumber, pattern), ilike(payments.reference, pattern))

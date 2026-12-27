@@ -1,11 +1,12 @@
 import type { ButtonProps, DropdownMenuItem, TableColumn } from "@nuxt/ui";
 import type { Column, HeaderContext } from "@tanstack/vue-table";
 import type { Component } from "vue";
-import { UButton, UDropdownMenu } from "#components";
+import { UButton, UCheckbox, UDropdownMenu } from "#components";
 
 // Their full prop types include every route of the app, which is too much for `h()` to work out.
 const Button = UButton as unknown as Component;
 const DropdownMenu = UDropdownMenu as unknown as Component;
+const Checkbox = UCheckbox as unknown as Component;
 
 /**
  * A column header that sorts its column. Only for tables that hold all their rows: with pages from
@@ -28,6 +29,30 @@ export function createSortableHeader<T>(label: string, button: object, props: Pi
       "aria-label": useNuxtApp().$i18n.t("common.table.sort", { column: label }),
       "onClick": () => column.toggleSorting(sorted === "asc"),
     });
+  };
+}
+
+/** The first column: a box to choose rows with `v-model:row-selection`. Pass `:get-row-id` as well. */
+export function createSelectColumn<T>(labels: { all: string; one: (row: T) => string }): TableColumn<T> {
+  return {
+    id: "select",
+    enableSorting: false,
+    meta: {
+      class: { th: "w-12", td: "w-12" },
+    },
+    header: ({ table }) => h(Checkbox, {
+      "modelValue": table.getIsSomePageRowsSelected()
+        ? "indeterminate"
+        : table.getIsAllPageRowsSelected(),
+      "aria-label": labels.all,
+      "onUpdate:modelValue": (value: boolean | "indeterminate") => table.toggleAllPageRowsSelected(Boolean(value)),
+    }),
+    cell: ({ row }) => h(Checkbox, {
+      "modelValue": row.getIsSelected(),
+      "disabled": !row.getCanSelect(),
+      "aria-label": labels.one(row.original),
+      "onUpdate:modelValue": (value: boolean | "indeterminate") => row.toggleSelected(Boolean(value)),
+    }),
   };
 }
 

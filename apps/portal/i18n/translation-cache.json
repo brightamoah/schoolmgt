@@ -8072,18 +8072,6 @@
       "sourceHash": "50775ae78f5651188d0bca6443e7ba30c2603ba79da151ae7df951b06d7fd6da",
       "value": "Émettre des factures"
     },
-    "fees.issue.title": {
-      "sourceHash": "abbcc026bb8acdb1f706e6b2584fe7013760ddb6ccd134d9643ff88502377541",
-      "value": "Émettre la facture {count} ? | Émettre la facture {count} ? | Émettre les factures {count} ?"
-    },
-    "fees.issue.description": {
-      "sourceHash": "ecfbfc2f56b365e8b38ca67ffd2cf9fb86dc7a3c6b972d2d12c4fc3dfa7b7b18",
-      "value": "{name} : {total} au total. Les apprenants déjà facturés ({billed}) sont ignorés. Passé ce délai, les frais ne peuvent plus être modifiés."
-    },
-    "fees.issue.confirm": {
-      "sourceHash": "50775ae78f5651188d0bca6443e7ba30c2603ba79da151ae7df951b06d7fd6da",
-      "value": "Émettre des factures"
-    },
     "fees.issue.done": {
       "sourceHash": "d96f07f0f26583fa6763abded99fa1cc800eb8bfee6d55f30a7a3c8d2673b9be",
       "value": "Aucune facture émise | {count} facture émise | {count} factures émises"
@@ -8091,10 +8079,6 @@
     "fees.issue.nobodyTitle": {
       "sourceHash": "aa2e98af0964df109e0cc1e71638db4511b0e74e748ec3fa6d01aff480cd2da7",
       "value": "Personne à facturer"
-    },
-    "fees.issue.nobody": {
-      "sourceHash": "529b0ec9f565db5437a7a2dc0e3be17cce409b60622b0d77118897dfa9320917",
-      "value": "Chaque apprenant inscrit concerné par ces frais a déjà reçu une facture ({billed})."
     },
     "fees.invoice.one": {
       "sourceHash": "b832002da297545ff2c6cc36303a5f9b9779a2d7e47ba81c07ef86aca92181c0",
@@ -10657,8 +10641,8 @@
       "value": "J'ai copié un emploi du temps"
     },
     "audit.actions.schedule_timetable_lesson_put": {
-      "sourceHash": "8eb1213faa3c2f53512e593305f19c656118f09c62d5683729ef89f33813e2eb",
-      "value": "Modification d'un cours"
+      "sourceHash": "274f0a21d00bbbe2dba1ddcefd6e6e2c4657069c6b78dc51a649f6bd9550e43d",
+      "value": "Modifications apportées aux cours"
     },
     "audit.actions.schedule_timetable_publish_post": {
       "sourceHash": "2073d751bae36926fee16ae5bb9b06694b722f2bc07df34f92b027bce22403e6",
@@ -11601,12 +11585,12 @@
       "value": "Leçons copiées : {count}. Vérifiez-les avant de les publier."
     },
     "toasts.done.schedule_timetable_lesson_put.title": {
-      "sourceHash": "6000105ba525d2aa1914675c5f63c706548d1738fa508cae6fdd444daaceeea0",
-      "value": "Leçon enregistrée"
+      "sourceHash": "c302146a45293c3a7e444f11a3eb51672587b2611eefdd75e3265a1d34ce4e4f",
+      "value": "Horaire enregistré"
     },
     "toasts.done.schedule_timetable_lesson_put.description": {
-      "sourceHash": "920e2eee7c4f27f7b6a485200bb57c474d92acda9ea9ed2f8354d9f04a6ccef7",
-      "value": "Les horaires sont à jour."
+      "sourceHash": "c522ab12b632bfeb9d2fd9437579855a80181039d23fc4786a52077fb83f2ef1",
+      "value": "Les cours sont à jour."
     },
     "toasts.done.schedule_timetable_lesson_put_removed.title": {
       "sourceHash": "5e280a941af2fd3b4ee34e33fddfbd342cb167b489c4c678534e5b0af3c36a5d",
@@ -12224,14 +12208,6 @@
       "sourceHash": "1cabd6c1a5b1643fc1a0ac069b84d572e12ca3aea91890827c1c2b72d768ae8f",
       "value": "Leurs initiales s'afficheront à la place."
     },
-    "confirm.lesson.title": {
-      "sourceHash": "e136d57877602f21e973f208900cb9c8191a4e93ca6157da4458fcf796197763",
-      "value": "Supprimer cette leçon ?"
-    },
-    "confirm.lesson.description": {
-      "sourceHash": "27a42167b3803ebdc19b4bf69e71a799c739da6f46773522163ead95d9d22d10",
-      "value": "Il y aura une place disponible dans cette classe à ce moment-là."
-    },
     "confirm.payment.title": {
       "sourceHash": "a4192158c44b651ee5bb53f10742075f88f40d40c9310daa7e266836084eff14",
       "value": "Enregistrer ce paiement ?"
@@ -12345,8 +12321,8 @@
       "value": "Affichage de {from} – {to} sur {total}"
     },
     "common.table.selected": {
-      "sourceHash": "30ae395b1b4c7b5c96b411d907cf016ff00ed359298112e715b426034d63ff5c",
-      "value": "{count}, parmi {total}, a été sélectionné"
+      "sourceHash": "087d8c7f8f4adba6dbbf3e07c0ec5eaa837de6962aae3b8780b8a53f89c44319",
+      "value": "{count} sélectionné"
     },
     "common.table.empty": {
       "sourceHash": "bf083e34bc669d86161f3146a8e99073a16bebeea3ecbf199fdecefe5561b8e9",
@@ -13893,8 +13869,8 @@
       "value": "Sélectionnez un élément dans la liste figurant dans une cellule, le cas échéant. Elle affiche ce que vous avez saisi dans les feuilles précédentes."
     },
     "setup.guide.steps.existing": {
-      "sourceHash": "0f1ec04b1e61d8d973ec0cbe2daae8cb732d7e8a3baf445c1146105590a98399",
-      "value": "Les lignes déjà présentes peuvent être modifiées. Elles sont identifiées par leur code, et le fait de ne pas inclure une ligne n'entraîne aucune suppression."
+      "sourceHash": "00ba3b54fcb6957a2d387fc2883998b85610f9e55ce816ee0943d83f119c0463",
+      "value": "Les cellules renseignées depuis Athena sont verrouillées ; modifiez-les dans Athena. Vous pouvez remplir les cellules vides et les nouvelles lignes. Collez les cellules copiées en tant que valeurs."
     },
     "setup.guide.steps.upload": {
       "sourceHash": "bfcaec1397e24015b40195d9bffdbc966dced40d85c3678530ee041d409994a0",
@@ -14159,6 +14135,586 @@
     "placeholders.schoolSearch": {
       "sourceHash": "10d6f2cbf6ac1e2b7c56bc1d03910336d716c761b0b333f9ee41bd211af7e636",
       "value": "par exemple : akoma"
+    },
+    "setup.tips.locked": {
+      "sourceHash": "66ecf115c9e92c4395070226b2fb7059d403526aa4a4bd2e49cfca6f7c5d9bd4",
+      "value": "Les cellules renseignées depuis Athena sont verrouillées ; modifiez-les dans Athena. Remplissez les cellules vides et ajoutez des lignes en dessous. Le fait de ne pas remplir une cellule n'entraîne aucune suppression."
+    },
+    "common.table.selectAll": {
+      "sourceHash": "0b4a5085cdd3334dd2395d1dca5b428c1e1f13d76f86ebf9d19ed10c5aee372b",
+      "value": "Sélectionner toutes les lignes de cette page"
+    },
+    "common.table.selectOne": {
+      "sourceHash": "2dba4c8b4fe7032049ab845aaf37c28870990e91a61c68004b3dc7be4f3757b6",
+      "value": "Choisissez {name}"
+    },
+    "common.table.clearSelection": {
+      "sourceHash": "83b12c2216efb4fdc924e1deb5182e905e4926ed0c1c324d467107f46d5a26a9",
+      "value": "Effacer"
+    },
+    "common.batch.email": {
+      "sourceHash": "cba0e7cedda3f888021766e6aa3d74c97b9943330ab00e02ae54b403cd6bb85f",
+      "value": "Ce n'est pas une adresse e-mail"
+    },
+    "apiErrors.AUDIENCE_TOO_LARGE": {
+      "sourceHash": "95948c25d10f28f2091e5beccb199960847bbdf25138b213b611249180d58e92",
+      "value": "C'est plus d'apprenants qu'on ne peut en gérer en une seule fois. Choisis plutôt quelques niveaux ou quelques classes."
+    },
+    "people.invitations.sending": {
+      "sourceHash": "9c775d3fc3cd68b9271748f15049c7c2c8b5642eff32f865ac1d1ca29a8313f8",
+      "value": "Envoi d'invitations"
+    },
+    "people.invitations.sent.title": {
+      "sourceHash": "3bdf27241a00bed1978cc739d9387fe62d96de70cac0145713142ee1d214703a",
+      "value": "Invitations envoyées"
+    },
+    "people.invitations.sent.description": {
+      "sourceHash": "2ade2d20eee8dc0cee69e6cd0c402dbb5dd55fd98389ac492e12f5a017782a3a",
+      "value": "{count} personne a été invitée par e-mail. | {count} personne a été invitée par e-mail. | {count} personnes ont été invitées par e-mail."
+    },
+    "learners.tabs.idCards": {
+      "sourceHash": "470da91bde89d6eb980cc881ca8a87b92ffc0ed86c39b7a76478cc1614f61f6e",
+      "value": "Cartes d'identité"
+    },
+    "learners.glance.age": {
+      "sourceHash": "39b7370f30a361390476a93a9e57c0654e35aefeda4c0c866aa1fd0dc05cdf19",
+      "value": "Âge"
+    },
+    "learners.glance.since": {
+      "sourceHash": "69318b0c6a928e7e61624740d7382f513070ab28aa832b1da1d5e16995ae6a8b",
+      "value": "Date d'inscription"
+    },
+    "learners.glance.contact": {
+      "sourceHash": "9e04489f8099f7f5e0f4f134cad4eee8c882a10e99b6ff841791e56da048b46b",
+      "value": "Contact en cas d'urgence"
+    },
+    "learners.invite.action": {
+      "sourceHash": "f26d20ba85501c00abe9c6d096370012112b068689112c58c8eeeb36e9576ce4",
+      "value": "Inviter les familles"
+    },
+    "learners.invite.title": {
+      "sourceHash": "f26d20ba85501c00abe9c6d096370012112b068689112c58c8eeeb36e9576ce4",
+      "value": "Inviter les familles"
+    },
+    "learners.invite.description": {
+      "sourceHash": "f7d1fe5c84cd650c813e1295401418e7142cdd132fa2fd24d8a4d751a9827c18",
+      "value": "Les tuteurs reçoivent un e-mail contenant un lien leur permettant de consulter les résultats, les présences et les frais."
+    },
+    "learners.invite.find": {
+      "sourceHash": "b24e8d04f95069f3b591cdf67f9dfda4d001c2966d8c3be21943e9b5f28d32f7",
+      "value": "Trouver des tuteurs"
+    },
+    "learners.invite.facts.ready": {
+      "sourceHash": "90961096a6c7ae468c0a8aeb84c941d8f9af3bed7ee5785e98f9aa489d034716",
+      "value": "Peut être invité"
+    },
+    "learners.invite.facts.noEmail": {
+      "sourceHash": "7a9c758889a9530c0c943bf5156cb29c72c8cae3d0e8051618aca8b5aad56692",
+      "value": "Aucune adresse e-mail enregistrée"
+    },
+    "learners.invite.facts.withAccess": {
+      "sourceHash": "2bfa861da9f1e1cff683042a550ee2a3e2ad2f7fa35d96372af5cac764cad24f",
+      "value": "Vous disposez déjà d'un accès"
+    },
+    "learners.invite.nobody": {
+      "sourceHash": "0652b24d2c917568d68272ce94f34ae5e08c5c11b7af4a7f9ddf0c819047b29a",
+      "value": "Personne à inviter"
+    },
+    "learners.invite.nobodyHint": {
+      "sourceHash": "44769834cb4b1f5b17ef4cb19cbcdd0c4f037749184467329a82e5af2924b43c",
+      "value": "Ces tuteurs ont déjà un accès, ou n'ont pas d'adresse e-mail enregistrée dans nos fichiers."
+    },
+    "learners.invite.limit": {
+      "sourceHash": "e88456515f9df8e9599eb2e96b0249c671ad7cd9889dc65b8db0d67872e1be5c",
+      "value": "Seuls les premiers gardiens {limit} sont répertoriés. Invitez les autres par niveau ou par classe."
+    },
+    "learners.invite.send": {
+      "sourceHash": "c2bc29422e54544b82d4ea6dd5b0d327a5d2e58df242da7319a46d17cd095107",
+      "value": "Envoyer l'invitation {count} | Envoyer l'invitation {count} | Envoyer les invitations {count}"
+    },
+    "learners.idCard.pageTitle": {
+      "sourceHash": "e974594ce630a20f6f15e684febbbbae3545bfb165a79281bc81d930c27dd0af",
+      "value": "Cartes d'étudiant"
+    },
+    "learners.idCard.title": {
+      "sourceHash": "9682d356e8a6796be3669ddcd03fadba52bd1f4b57cb0eb20ccbbc3c7a3ce73a",
+      "value": "Carte d'étudiant"
+    },
+    "learners.idCard.description": {
+      "sourceHash": "f0b8dd550b44fc3e48c9cbdaca5549905678bd6abd87a729ee8f648c1cb98cd6",
+      "value": "Créer et imprimer des cartes d'étudiant comportant un code QR."
+    },
+    "learners.idCard.of": {
+      "sourceHash": "88c983891f520b408163e8f49d77d6439f57e40e209d4ca20060c6a696aa4c7e",
+      "value": "Carte d'identité de {name}"
+    },
+    "learners.idCard.qrAlt": {
+      "sourceHash": "d0e49dc517b9d164d85febc5281e65b86e0dfbd4895cc901c89f7c5be2d3ad04",
+      "value": "Code QR permettant d'accéder à la fiche d'{name}"
+    },
+    "learners.idCard.number": {
+      "sourceHash": "5db4423e7709768330d4c043030edc80d9f4321e1b76ac2c381842ff500639e1",
+      "value": "Numéro d'identification"
+    },
+    "learners.idCard.born": {
+      "sourceHash": "16178f9087b8317716e6c01e25952ec9ee9c79fd503610447266816fc0171d23",
+      "value": "Né"
+    },
+    "learners.idCard.valid": {
+      "sourceHash": "d658db08fa56e69423a9f94b0479bcbb43537ae9fc93ca5baf1a4828f2a723a5",
+      "value": "Valable jusqu'au {date}"
+    },
+    "learners.idCard.validUntil": {
+      "sourceHash": "92cd054da773366b41bf8596d9a80361881a1580d794739b0db5cd1b1ff00fe9",
+      "value": "Valable jusqu'au"
+    },
+    "learners.idCard.found": {
+      "sourceHash": "edcb3051b14c765e613b697bfb66119a172baec1d76d576840ef9f65769b6b47",
+      "value": "Si vous le trouvez, veuillez le rendre à"
+    },
+    "learners.idCard.emergency": {
+      "sourceHash": "9e04489f8099f7f5e0f4f134cad4eee8c882a10e99b6ff841791e56da048b46b",
+      "value": "Contact en cas d'urgence"
+    },
+    "learners.idCard.scan": {
+      "sourceHash": "86a00c50419f032faa286d2871c7a27c2a7cc000ee6a210d667c28bdc78de69d",
+      "value": "Le personnel scanne le code pour ouvrir la fiche."
+    },
+    "learners.idCard.layout": {
+      "sourceHash": "3c86bbcbebf1bcb1f8c9d6d9d3df93d7003ba69abba4ed154530cae7286c01d7",
+      "value": "Forme de la carte"
+    },
+    "learners.idCard.layouts.landscape": {
+      "sourceHash": "e658d3ae034a3dcf77eafffab7e7f78f5734e83eca41c698ed6e5fcc7e146a59",
+      "value": "Paysage"
+    },
+    "learners.idCard.layouts.portrait": {
+      "sourceHash": "f71094c30160d155c9b29fd67e3b6f86ad254003a163da4c24d1f0061b0ed0ad",
+      "value": "Portrait"
+    },
+    "learners.idCard.show.back": {
+      "sourceHash": "9077e3d67e409441d274a43b077675df5ade5e069c36dd82b133ada261f08b3b",
+      "value": "Imprimez le verso avec le code QR"
+    },
+    "learners.idCard.show.birthDate": {
+      "sourceHash": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+      "value": "Date de naissance"
+    },
+    "learners.idCard.show.house": {
+      "sourceHash": "2526c620c18174be05e572dd652ae608cd492325cce3db8976fdc03f5fbd539b",
+      "value": "Maison"
+    },
+    "learners.idCard.show.contact": {
+      "sourceHash": "8a92c0050a5154b7d799968a2b747e3eb39df75c75833e3073bebd7514148e03",
+      "value": "Numéro d'urgence"
+    },
+    "learners.idCard.design": {
+      "sourceHash": "ac212ae16bd665318336d270bd9453a955740ce0829ab0219de04871f40cd1f0",
+      "value": "Conception de cartes"
+    },
+    "learners.idCard.preview": {
+      "sourceHash": "324b134f57c70c729ae3dc4d298bb451656717d70523e942c1ce667b8024ea07",
+      "value": "Aperçu"
+    },
+    "learners.idCard.count": {
+      "sourceHash": "a20f2a3dbe4b3cc6f614bc00b8225358e4e09923d39e50231aa1b29a6535ef55",
+      "value": "Aucune carte | Carte {count} | Cartes {count}"
+    },
+    "learners.idCard.noPhoto": {
+      "sourceHash": "552b04e0376f082030f332e0490904f8b90d841c05170532135d40f9b75c538e",
+      "value": "{count} : l'apprenant n'a pas de photo | {count} : l'apprenant n'a pas de photo | {count} : les apprenants n'ont pas de photo"
+    },
+    "learners.idCard.noPhotoHint": {
+      "sourceHash": "958a82c9f03fe94e2248c5a075cc47bb5cd23ff8364721079bde672ef8fdd5ed",
+      "value": "Leurs initiales sont imprimées à la place. Ajoutez des photos sur la page de chaque élève."
+    },
+    "learners.idCard.open": {
+      "sourceHash": "974ccc00bbb58a7cb87ec74cbcdd6075d6ec47e17df74f849873c16f1612d033",
+      "value": "Cartes à ouvrir pour les imprimer"
+    },
+    "learners.idCard.print": {
+      "sourceHash": "2572ba90f728c55e59ce8fb0fd94a8ed404555f41d44227a88888b989610f2b4",
+      "value": "Imprimer des cartes d'identité"
+    },
+    "learners.idCard.printHint": {
+      "sourceHash": "0338f569f0f00f37438a7f0a20c63d35c20bfe97493e7049bced4217b1273841",
+      "value": "Format carte bancaire. Imprimez à l'échelle 100 %, puis découpez ou pliez le long du bord."
+    },
+    "learners.idCard.batches": {
+      "sourceHash": "33cb8845dfe3ff71e5dd62363244b495e7d28b92b424e158e9071ddb4f14c0a3",
+      "value": "Cartes {total}, {size} à la fois. Imprimez chaque lot séparément."
+    },
+    "learners.idCard.empty": {
+      "sourceHash": "aa1d4a44389832f57acdacc066092e5f5e1ca44be6c8cc39ca5c77c734d8c192",
+      "value": "Aucun apprenant ne correspond à ce choix"
+    },
+    "learners.idCard.choose": {
+      "sourceHash": "3b9a74ca328bff45ad7c18e591c07b87e4c5c77aa44816e69842ffbf7121746c",
+      "value": "Choisissez à qui sont destinées les cartes"
+    },
+    "learners.idCard.loadError": {
+      "sourceHash": "c6753a2788fda33c85eb16e390d9b23cbee8bd3b287e504734c9c1c9544956f1",
+      "value": "La carte d'identité n'a pas pu être lue."
+    },
+    "learners.idCard.notActive": {
+      "sourceHash": "29489daa676e304ffb91f0c555ad6d80af13c824b3f227ed28700fb099d156cc",
+      "value": "Les cartes d'identité sont réservées aux élèves actuellement inscrits à l'établissement."
+    },
+    "assessment.bulkPublish.action": {
+      "sourceHash": "d4d5673edaa5c52f8b804f719c2ac4586712340003be911bf6a718522efeaf80",
+      "value": "Publier plusieurs"
+    },
+    "assessment.bulkPublish.title": {
+      "sourceHash": "a48de1a77374e132aa617d737e74d7326f80dadab76672b7206c59237a4d6a9c",
+      "value": "Publier plusieurs classes"
+    },
+    "assessment.bulkPublish.description": {
+      "sourceHash": "b8b9891fd6c5f6bd936e57bc0399c5d0ef66fb229872a54a636bf03e31c9f1a0",
+      "value": "Les familles des élèves de ces classes peuvent consulter les résultats et les bulletins scolaires. Les classes qui ne sont pas prêtes sont répertoriées avec la raison correspondante."
+    },
+    "assessment.bulkPublish.submit": {
+      "sourceHash": "594a1ae1eb8d983b1862b01366612463bc6cb38ed986ea8b6cd00e0b27e1d554",
+      "value": "Publier la classe {count} | Publier la classe {count} | Publier les classes {count}"
+    },
+    "fees.receipt.many": {
+      "sourceHash": "60a627df404ab04f31238e82b09d8ec375d51ea160d65b1b76a413812dd86a7e",
+      "value": "Reçus"
+    },
+    "fees.receipt.printMany": {
+      "sourceHash": "e9915f3df80e497c061c833cd063a7c781425c3f0549640b110ae49238b697dd",
+      "value": "Imprimer les reçus"
+    },
+    "fees.issueForm.title": {
+      "sourceHash": "50775ae78f5651188d0bca6443e7ba30c2603ba79da151ae7df951b06d7fd6da",
+      "value": "Émettre des factures"
+    },
+    "fees.issueForm.description": {
+      "sourceHash": "ad2ec8e090eb37d8f1c0b8d5255c05a148e6f972faa5f92e4984bf9f5c37f9ee",
+      "value": "Pour un élève, une classe ou l'ensemble de l'établissement. Vous vérifiez la liste avant tout envoi."
+    },
+    "fees.issueForm.custom": {
+      "sourceHash": "5084e6242898bef1ca96f20b9d6a1af337e06b1f89de7d894e831120865d877c",
+      "value": "Autre chose, comme un voyage ou un livre"
+    },
+    "fees.issueForm.what": {
+      "sourceHash": "4b0d631ce93dad92e7c1a59b5e798a94fe3874dde750c4aea2f14afd2fd4afea",
+      "value": "Quel tarif pratiquer ?"
+    },
+    "fees.issueForm.class": {
+      "sourceHash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd",
+      "value": "Classe"
+    },
+    "fees.issueForm.locks": {
+      "sourceHash": "f7caedc2bce770e4636ad7beec8b6fbc808323ac37f07570ebd81eec57d53eb5",
+      "value": "Ces frais ne peuvent plus être modifiés une fois qu'ils ont été facturés."
+    },
+    "fees.issueForm.skipRepeated": {
+      "sourceHash": "b37da190959a1684d2580aae9b56fa20a2eb9932b3e978fe1ddff0e43efe7efd",
+      "value": "Ignorer les apprenants qui ont déjà reçu cette facture"
+    },
+    "fees.issueForm.skipRepeatedHint": {
+      "sourceHash": "764a16b5130a4153d997389d203b83d1093d8b3f18da75263ee3cd91db2966c2",
+      "value": "Compare le titre, afin que personne ne soit facturé deux fois par erreur."
+    },
+    "fees.issueForm.check": {
+      "sourceHash": "6bf33b161e175ccb7820e4cec95689dc23c0dca57b86f037892b56fadbf05bad",
+      "value": "Vérifier à qui la facture est adressée"
+    },
+    "fees.issueForm.checkTitle": {
+      "sourceHash": "fa9466fb39f886b4aabdd4c9a9d26516d1ee9043646cc89f70e4ea896311f393",
+      "value": "Vérifier avant l'émission"
+    },
+    "fees.issueForm.checkDescription": {
+      "sourceHash": "70bc312b391d2bb38bbfcba7d05aab6003e0117f8047408ceb0fa99f2afb50ab",
+      "value": "Décochez toutes les personnes qui ne doivent pas être facturées."
+    },
+    "fees.issueForm.facts.count": {
+      "sourceHash": "2ca515863da40836a0630d23101a41f945eea8bdaf06c198ee1ddbaa634f3265",
+      "value": "Nouvelles factures"
+    },
+    "fees.issueForm.facts.total": {
+      "sourceHash": "c9b3c38247f744e17dd26fda097d6a9ba9332586b6bdaa038bf8f313a863f2b8",
+      "value": "Total"
+    },
+    "fees.issueForm.facts.already": {
+      "sourceHash": "a0df0ecb7772c203187c2c3e92e0e6cffa48781c866ffc002f54598316c8d868",
+      "value": "Déjà facturé"
+    },
+    "fees.issueForm.facts.none": {
+      "sourceHash": "f2a9cf8e2b645866e4412a6ee256b31cbc494174a2e60423104cc4d4e66c90bd",
+      "value": "Rien à payer"
+    },
+    "fees.issueForm.allBilled": {
+      "sourceHash": "a7fa02fdef47a18a70cad71e51e08e9eb95d6a73c0e10da4f83ba43d1007bf27",
+      "value": "Toutes les personnes sélectionnées ont déjà reçu cette facture."
+    },
+    "fees.issueForm.nobody": {
+      "sourceHash": "ceb86d7b83ac21cf5e0354346f7a84958147b1fafc03dad23a15f84a713af514",
+      "value": "Aucun apprenant inscrit ne correspond à ce choix."
+    },
+    "fees.issueForm.listLimit": {
+      "sourceHash": "43a979016acff727e33ee129f3e059a8bd13806e5c4ab162d64fd244e63705dc",
+      "value": "Les premiers apprenants {shown} sont répertoriés. Les autres sont également facturés."
+    },
+    "fees.issueForm.issue": {
+      "sourceHash": "49a168a374d74bd31b14f924ec6b6719116cdc7f328c86d792fd4d20b77c5cb0",
+      "value": "Émettre la facture {count} | Émettre la facture {count} | Émettre les factures {count}"
+    },
+    "fees.details.total": {
+      "sourceHash": "c9b3c38247f744e17dd26fda097d6a9ba9332586b6bdaa038bf8f313a863f2b8",
+      "value": "Total"
+    },
+    "fees.details.paid": {
+      "sourceHash": "fb81b961af456e5e748db7e1b1bff9a5e621b62718234c1937738d1adc317a17",
+      "value": "Rémunéré"
+    },
+    "fees.details.balance": {
+      "sourceHash": "c1cc04c23c370b24feace11a3f8e90c7f45518040d2227b0b6ff6fdacfcc93dc",
+      "value": "Encore dû"
+    },
+    "fees.details.account": {
+      "sourceHash": "31a07ac2d5da5cce05030215102df48cd20767eb161954f54e6226426ef1e16c",
+      "value": "Ouvrir le compte de l'apprenant"
+    },
+    "fees.details.print": {
+      "sourceHash": "df0fe79898ef413ea686b3c25368cff678815b14862c796aa366ca40bdb547c7",
+      "value": "Imprimer"
+    },
+    "fees.bulk.cancel": {
+      "sourceHash": "e7e59cf54e969c075401a82dab102870b5dedc0091152513ae6d88028bb0db9d",
+      "value": "Annuler des factures"
+    },
+    "fees.bulk.cancelTitle": {
+      "sourceHash": "48afd74d6ad3b14dba341ba1cb8fc2eebe981b37658d26400a8fe03e911d74dd",
+      "value": "Annuler la facture {count} ? | Annuler la facture {count} ? | Annuler les factures {count} ?"
+    },
+    "fees.bulk.discountDescription": {
+      "sourceHash": "429098fe0ec49aeb91ca293d3b16dde2917dee97966e89f307f654bc2ad8af15",
+      "value": "S'applique à la facture sélectionnée {count}. | S'applique à la facture sélectionnée {count}. | S'applique à chacune des factures sélectionnées {count}."
+    },
+    "fees.bulk.discountKind": {
+      "sourceHash": "260333698198c8052327e295d989dbee3e4685228800286d3d722d160f88525c",
+      "value": "Type de réduction"
+    },
+    "fees.bulk.discountKinds.percent": {
+      "sourceHash": "379db318f5b44fcd9880981049b2d3988232e52d9efaf01676e7acb2c0298d15",
+      "value": "Pourcentage"
+    },
+    "fees.bulk.discountKinds.amount": {
+      "sourceHash": "a070e25f1d4404780488919cb7783c04866d15cfee5dee0cd675a4e09fad2822",
+      "value": "Montant fixe"
+    },
+    "fees.bulk.percent": {
+      "sourceHash": "c4cd6674aeb8d28be9773395f8d4d476c0ddaf5e28d8f0e0dd37675051398a34",
+      "value": "Pourcentage de réduction"
+    },
+    "fees.ofTotal": {
+      "sourceHash": "961aa4158489e4978d25142149aa815edae40ee13dddb6f4fe16cf461de61414",
+      "value": "de {amount}"
+    },
+    "applications.bulk.action": {
+      "sourceHash": "f247c32c209c35c64ac5f9b34912d4d5879c43309a4f942c7fc51e6ef500dbd3",
+      "value": "Décidez ensemble"
+    },
+    "applications.bulk.title": {
+      "sourceHash": "f402b5ea706f43d01d18b6ab04c9ed8b7d3c637bf8d034c40262e0ab252b7eab",
+      "value": "Choisissez plusieurs applications"
+    },
+    "applications.bulk.description": {
+      "sourceHash": "31870a4bf6ef8d84f47e9b2186a842f50eec54b4ffdcc7f9c8763ed47fe59c4f",
+      "value": "Toutes les familles disposant d'une adresse e-mail en sont informées. Les places sont toujours vérifiées pour chaque niveau."
+    },
+    "applications.bulk.decision": {
+      "sourceHash": "640ae4baf96061fee1798e9181e2b7a5145585233df2c27a501623afb0096ec1",
+      "value": "Décision"
+    },
+    "applications.bulk.leftOut": {
+      "sourceHash": "c32f7546494fa2c62d5a93506dd8e6429257bb200edf66b93ee1f250858441c5",
+      "value": "L'application {count} ne peut pas effectuer cette étape et est donc exclue. | L'application {count} ne peut pas effectuer cette étape et est donc exclue. | Les applications {count} ne peuvent pas effectuer cette étape et sont donc exclues."
+    },
+    "applications.bulk.submit": {
+      "sourceHash": "2eca3859decbeddfc0b6e1e85378e7478204c12b4bf3482d98dc94bc81a05ce5",
+      "value": "Postuler à l'offre {count} | Postuler à l'offre {count} | Postuler aux offres {count}"
+    },
+    "schedule.timetable.unsaved": {
+      "sourceHash": "3c22e2d4723ad802bf15b368c929a0d7cfe6dedd04bd69087da399182bee8728",
+      "value": "{count} : modification non encore enregistrée | {count} : modification non encore enregistrée | {count} : modifications non encore enregistrées"
+    },
+    "schedule.timetable.unsavedBadge": {
+      "sourceHash": "22b3467c1ba90e482b4b2050fd7961d0df4dac18c2d638f3f5dd4a987ca3e8ad",
+      "value": "Non enregistré"
+    },
+    "schedule.timetable.saveAll": {
+      "sourceHash": "dd0ae7a5cbcf233968657563dce34639e681861e2df6d3f845c08d49981c0999",
+      "value": "Enregistrer les modifications"
+    },
+    "schedule.lesson.times": {
+      "sourceHash": "871f513b20faf626792ad3fd4a81a1ebc8f9aa6744fcd75c8001f435d905b54c",
+      "value": "Jours et horaires"
+    },
+    "schedule.lesson.timesHint": {
+      "sourceHash": "d1af5d187383047f00bbb4e12841ae2911c1b268e2996b86132488b9e61fc91a",
+      "value": "Sélectionnez toutes les fois où cette matière est enseignée au cours de la semaine."
+    },
+    "schedule.lesson.apply": {
+      "sourceHash": "0d130019d7ad216efc78c55bb40d3474418643ac878349512a162aabb49d6b3d",
+      "value": "Ajouter à l'emploi du temps"
+    },
+    "schedule.lesson.applyMany": {
+      "sourceHash": "882a71e32b812d0c6a3c22c985da61ae26f6ca3b4aeca0c24296097d6e4cbbeb",
+      "value": "Ajouter les leçons {count}"
+    },
+    "audit.columns.recordId": {
+      "sourceHash": "a36aceadc2e64ca13c88590a3ee434ea54a2724ce4484ff845d4dee9a28ca5ee",
+      "value": "Identifiant de l'enregistrement"
+    },
+    "audit.actions.fees_invoices_bulk_post": {
+      "sourceHash": "d121a0817c598aff78b6a0a88f5147535c35dba754879f96cf922b0be1905d59",
+      "value": "Factures émises à l'intention de plusieurs apprenants"
+    },
+    "audit.actions.fees_invoices_bulk_cancel_post": {
+      "sourceHash": "aa634c5fb2516200c40a23aac215d1b31d880b578ba34f462095b4551e8e5ebc",
+      "value": "Plusieurs factures ont été annulées"
+    },
+    "audit.actions.fees_invoices_bulk_discount_post": {
+      "sourceHash": "aec5f1ad8ef3dce5e520015657e9d2a3f5cc474919b011b81bb9483eae6fc322",
+      "value": "J'ai accordé une remise sur plusieurs factures"
+    },
+    "audit.actions.learners_cards_get": {
+      "sourceHash": "30ac0b7c8fee3a2ca5a22ff8abc35d462b0d8dfd2507397e5544fa47e9f3d66f",
+      "value": "Cartes d'identité prêtes à être imprimées"
+    },
+    "audit.details": {
+      "sourceHash": "cedda432e68e2d019971241a5228deedec90523d2d4f6302d9479fe057b9f984",
+      "value": "Quelles informations ont été consignées concernant cette modification ?"
+    },
+    "toasts.done.fees_invoices_bulk_post.title": {
+      "sourceHash": "d48468adde168a629e333e0aabc80d05b5207bf064d1e72b76aefe5ab124768c",
+      "value": "Factures émises"
+    },
+    "toasts.done.fees_invoices_bulk_post.description": {
+      "sourceHash": "f78b4f61ca4006530828b0e2fd78787c349cc8d352ab5ae45a01b8e856cfff66",
+      "value": "Nouvelles factures : {count}."
+    },
+    "toasts.done.fees_invoices_bulk_cancel_post.title": {
+      "sourceHash": "d8badbc020ba26b1e7ba4a5edacc3c343f901ec95b1797de9935a243b3c1895d",
+      "value": "Factures annulées"
+    },
+    "toasts.done.fees_invoices_bulk_cancel_post.description": {
+      "sourceHash": "58c7b90ca340ace64532c88e92c3732853769198b06e28f049879426a3f10ab3",
+      "value": "Annulés : {changed}. Conservés tels quels : {skipped}."
+    },
+    "toasts.done.fees_invoices_bulk_discount_post.title": {
+      "sourceHash": "911860106e18aaf57c0365be5233e9f73a31c42895fd0abc85e953659811ce8b",
+      "value": "Réductions économisées"
+    },
+    "toasts.done.fees_invoices_bulk_discount_post.description": {
+      "sourceHash": "449d7e654a10ff0c8f3d117ab86bf76fbbbb57b81884563f0c0cb8d8d6ac6b6f",
+      "value": "Modifiés : {changed}. Laissés tels quels : {skipped}."
+    },
+    "audience.title": {
+      "sourceHash": "96ddb8a4c4b32bf765950d94a81f577b05f741d89a932f98ba3ad6223abc87fe",
+      "value": "À qui s'adresse-t-il ?"
+    },
+    "audience.school": {
+      "sourceHash": "50f957f91695faa621a0f58cac52d4b02b0ae41bc2ddd60dabc064e5447393a6",
+      "value": "L'ensemble de l'établissement"
+    },
+    "audience.learners": {
+      "sourceHash": "d0f7d59538970aeef345e8f0b9f25948232103aa63942ef3c04bb76cf121927e",
+      "value": "Apprenants sélectionnés"
+    },
+    "audience.searchLearners": {
+      "sourceHash": "04dde16ec9a03e104bbaa162b6987c4e0da96ee95e24bd578b8c8b41c2925aae",
+      "value": "Rechercher et sélectionner des apprenants"
+    },
+    "audience.residency": {
+      "sourceHash": "0b6981e1cce3fd236dbf76d954312b87695ed8e2958bfa57a3225978c39dbb2e",
+      "value": "En journée ou en internat"
+    },
+    "drafts.status.saving": {
+      "sourceHash": "586a61861f0c57cf2178805fd713b8acc97f0513d182fc7d75540075568c5172",
+      "value": "Enregistrement du brouillon…"
+    },
+    "drafts.status.saved": {
+      "sourceHash": "5ccb8caacdc5383597f882b5c366969ee1cdd1a32b1d122a42b0280a51f9a5a6",
+      "value": "Brouillon enregistré"
+    },
+    "drafts.status.failed": {
+      "sourceHash": "e76b7c9dab39825b4eee8096d320936ebcbf5086324b40a55280ca524abf0b19",
+      "value": "Brouillon conservé uniquement sur cet appareil"
+    },
+    "drafts.discard": {
+      "sourceHash": "cb30147eec19a75829e93b86d1cc01a88fa43a68ecce2bbd2aef06dcfe7b70ea",
+      "value": "Supprimer le brouillon"
+    },
+    "drafts.resume": {
+      "sourceHash": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
+      "value": "Continuer"
+    },
+    "drafts.notice": {
+      "sourceHash": "074c87a5660aabfb59bbeaca25d46944c0c3b6b081932baf705bcc773083f234",
+      "value": "Ce texte a été conservé sous forme de brouillon. Reprenez là où vous vous étiez arrêté."
+    },
+    "drafts.batch": {
+      "sourceHash": "e71414a3bc6daa0d636cb1ff54d438a83f2dfa75a9ac78de49fe12f00372e5a6",
+      "value": "{count} ligne non enregistrée dans « {title} » | {count} ligne non enregistrée dans « {title} » | {count} lignes non enregistrées dans « {title} »"
+    },
+    "drafts.invoices": {
+      "sourceHash": "ad4df01f41d644b1887cb7b44273f386e9218a6e6edcbf70183e7e27f57c435e",
+      "value": "Vous avez une facture en attente"
+    },
+    "drafts.discardConfirm.title": {
+      "sourceHash": "73ac4204acd31495a9c94582cd0249af4b6519d6c32af9e1848773d0c1165d4b",
+      "value": "Supprimer ce brouillon ?"
+    },
+    "drafts.discardConfirm.description": {
+      "sourceHash": "e1c992c8936255078a6126547e9449ea7c52b9bb04d6bf2b40fc62fa2fa9813e",
+      "value": "Tout ce que vous avez saisi et que vous n'avez pas enregistré sera perdu."
+    },
+    "bulk.running": {
+      "sourceHash": "1df05863c938754cda1b8f1ea86ad34d10d6ad81d3322d3941ce2224f3dd97b1",
+      "value": "{done} sur {total} terminé"
+    },
+    "bulk.finished": {
+      "sourceHash": "35674c9832429fac1a6eb09165b1e6c598ef1103859c61286d8fc275e610089e",
+      "value": "{count} sur {total} terminé"
+    },
+    "bulk.keepOpen": {
+      "sourceHash": "d397e0171e640b1f5641850ae993418f5909f9ca8f68c54c3ef51fe89bff9ef3",
+      "value": "Laissez cette page ouverte jusqu'à ce que ce soit terminé."
+    },
+    "bulk.failed": {
+      "sourceHash": "59f8522da5f36311918a97e35e21b0c2b3f4f26df55ae95a1c3d1598891a47c0",
+      "value": "Impossible d'exécuter {count} | Impossible d'exécuter {count} | Impossible d'exécuter {count}"
+    },
+    "bulk.stop": {
+      "sourceHash": "cae7d57bc067a514b8e34c9589631a95c7dc051638ddd2a190773269279a99df",
+      "value": "Arrêt"
+    },
+    "apiErrors.RESULTS_WITHOUT_MARKS": {
+      "sourceHash": "39d8e79512b59c5ad0dbab8ccc476e8b0f29f354abd079c0ef28d36ccfcaca18",
+      "value": "{name} n'a encore reçu aucune note pour ce semestre. Saisissez les notes, puis publiez-les."
+    },
+    "learners.idCard.tab": {
+      "sourceHash": "a9b67b281d22cef04052f2a47222b9f562a141a17c84ae028e1bbf07d9d9545e",
+      "value": "Carte d'identité"
+    },
+    "schedule.week.day": {
+      "sourceHash": "8f2364e11b8be3ff008f32b3dedb54e659362429bcc9e3eb6acb6070de4ffbff",
+      "value": "Jour"
+    },
+    "schedule.week.layout.label": {
+      "sourceHash": "cf72759a9c405e89c7a63ac4e406039afc9c81fec9cd2a74d1c576d9ee3b91e4",
+      "value": "Présentation des horaires"
+    },
+    "schedule.week.layout.columns": {
+      "sourceHash": "4619d5701426e5d2771efb94c0c1260d268cce165ed2008f6969c9af46a9ed37",
+      "value": "Jours en tout"
+    },
+    "schedule.week.layout.rows": {
+      "sourceHash": "af948afe6f5f5daa88f52157796ab7715ff6d06c7abe38c0737206577e85b95c",
+      "value": "Jours restants"
     }
   },
   "es": {
@@ -22234,18 +22790,6 @@
       "sourceHash": "50775ae78f5651188d0bca6443e7ba30c2603ba79da151ae7df951b06d7fd6da",
       "value": "Emitir facturas"
     },
-    "fees.issue.title": {
-      "sourceHash": "abbcc026bb8acdb1f706e6b2584fe7013760ddb6ccd134d9643ff88502377541",
-      "value": "¿Emitir la factura {count}? | ¿Emitir la factura {count}? | ¿Emitir las facturas {count}?"
-    },
-    "fees.issue.description": {
-      "sourceHash": "ecfbfc2f56b365e8b38ca67ffd2cf9fb86dc7a3c6b972d2d12c4fc3dfa7b7b18",
-      "value": "{name}: {total} en total. Se omiten los alumnos a los que ya se les ha enviado la factura ({billed}). A partir de ese momento, ya no se podrán modificar las tasas."
-    },
-    "fees.issue.confirm": {
-      "sourceHash": "50775ae78f5651188d0bca6443e7ba30c2603ba79da151ae7df951b06d7fd6da",
-      "value": "Emitir facturas"
-    },
     "fees.issue.done": {
       "sourceHash": "d96f07f0f26583fa6763abded99fa1cc800eb8bfee6d55f30a7a3c8d2673b9be",
       "value": "No se han emitido facturas | Se ha emitido la factura {count} | Se han emitido las facturas {count}"
@@ -22253,10 +22797,6 @@
     "fees.issue.nobodyTitle": {
       "sourceHash": "aa2e98af0964df109e0cc1e71638db4511b0e74e748ec3fa6d01aff480cd2da7",
       "value": "No hay nadie a quien facturar"
-    },
-    "fees.issue.nobody": {
-      "sourceHash": "529b0ec9f565db5437a7a2dc0e3be17cce409b60622b0d77118897dfa9320917",
-      "value": "A todos los alumnos matriculados a los que se aplican estas tasas ya se les ha emitido la factura ({billed})."
     },
     "fees.invoice.one": {
       "sourceHash": "b832002da297545ff2c6cc36303a5f9b9779a2d7e47ba81c07ef86aca92181c0",
@@ -24819,8 +25359,8 @@
       "value": "He copiado un horario"
     },
     "audit.actions.schedule_timetable_lesson_put": {
-      "sourceHash": "8eb1213faa3c2f53512e593305f19c656118f09c62d5683729ef89f33813e2eb",
-      "value": "He modificado una lección"
+      "sourceHash": "274f0a21d00bbbe2dba1ddcefd6e6e2c4657069c6b78dc51a649f6bd9550e43d",
+      "value": "Lecciones modificadas"
     },
     "audit.actions.schedule_timetable_publish_post": {
       "sourceHash": "2073d751bae36926fee16ae5bb9b06694b722f2bc07df34f92b027bce22403e6",
@@ -25763,12 +26303,12 @@
       "value": "Lecciones copiadas: {count}. Revísalas antes de publicarlas."
     },
     "toasts.done.schedule_timetable_lesson_put.title": {
-      "sourceHash": "6000105ba525d2aa1914675c5f63c706548d1738fa508cae6fdd444daaceeea0",
-      "value": "Lección guardada"
+      "sourceHash": "c302146a45293c3a7e444f11a3eb51672587b2611eefdd75e3265a1d34ce4e4f",
+      "value": "Horario guardado"
     },
     "toasts.done.schedule_timetable_lesson_put.description": {
-      "sourceHash": "920e2eee7c4f27f7b6a485200bb57c474d92acda9ea9ed2f8354d9f04a6ccef7",
-      "value": "El horario está actualizado."
+      "sourceHash": "c522ab12b632bfeb9d2fd9437579855a80181039d23fc4786a52077fb83f2ef1",
+      "value": "Las lecciones están actualizadas."
     },
     "toasts.done.schedule_timetable_lesson_put_removed.title": {
       "sourceHash": "5e280a941af2fd3b4ee34e33fddfbd342cb167b489c4c678534e5b0af3c36a5d",
@@ -26386,14 +26926,6 @@
       "sourceHash": "1cabd6c1a5b1643fc1a0ac069b84d572e12ca3aea91890827c1c2b72d768ae8f",
       "value": "En su lugar, se mostrarán sus iniciales."
     },
-    "confirm.lesson.title": {
-      "sourceHash": "e136d57877602f21e973f208900cb9c8191a4e93ca6157da4458fcf796197763",
-      "value": "¿Quieres eliminar esta lección?"
-    },
-    "confirm.lesson.description": {
-      "sourceHash": "27a42167b3803ebdc19b4bf69e71a799c739da6f46773522163ead95d9d22d10",
-      "value": "La clase tendrá una plaza libre a esa hora."
-    },
     "confirm.payment.title": {
       "sourceHash": "a4192158c44b651ee5bb53f10742075f88f40d40c9310daa7e266836084eff14",
       "value": "¿Quieres registrar este pago?"
@@ -26507,8 +27039,8 @@
       "value": "Mostrando {from}–{to} de {total}"
     },
     "common.table.selected": {
-      "sourceHash": "30ae395b1b4c7b5c96b411d907cf016ff00ed359298112e715b426034d63ff5c",
-      "value": "Se ha seleccionado {count} de {total}"
+      "sourceHash": "087d8c7f8f4adba6dbbf3e07c0ec5eaa837de6962aae3b8780b8a53f89c44319",
+      "value": "Se ha elegido {count}"
     },
     "common.table.empty": {
       "sourceHash": "bf083e34bc669d86161f3146a8e99073a16bebeea3ecbf199fdecefe5561b8e9",
@@ -28055,8 +28587,8 @@
       "value": "Selecciona una opción de la lista en la celda en la que aparezca. Muestra lo que has escrito en las hojas anteriores."
     },
     "setup.guide.steps.existing": {
-      "sourceHash": "0f1ec04b1e61d8d973ec0cbe2daae8cb732d7e8a3baf445c1146105590a98399",
-      "value": "Las filas que ya están aquí se pueden modificar. Se identifican por su código, y si se omite una fila, no se borra nada."
+      "sourceHash": "00ba3b54fcb6957a2d387fc2883998b85610f9e55ce816ee0943d83f119c0463",
+      "value": "Las celdas rellenadas desde Athena están bloqueadas; modifícalas en Athena. Las celdas vacías y las nuevas filas las puedes rellenar tú. Pega las celdas copiadas como valores."
     },
     "setup.guide.steps.upload": {
       "sourceHash": "bfcaec1397e24015b40195d9bffdbc966dced40d85c3678530ee041d409994a0",
@@ -28321,6 +28853,586 @@
     "placeholders.schoolSearch": {
       "sourceHash": "10d6f2cbf6ac1e2b7c56bc1d03910336d716c761b0b333f9ee41bd211af7e636",
       "value": "p. ej., akoma"
+    },
+    "setup.tips.locked": {
+      "sourceHash": "66ecf115c9e92c4395070226b2fb7059d403526aa4a4bd2e49cfca6f7c5d9bd4",
+      "value": "Las celdas rellenadas desde Athena están bloqueadas; modifícalas en Athena. Rellena las celdas vacías y añade filas debajo. Si omites algo, no se borra nada."
+    },
+    "common.table.selectAll": {
+      "sourceHash": "0b4a5085cdd3334dd2395d1dca5b428c1e1f13d76f86ebf9d19ed10c5aee372b",
+      "value": "Selecciona todas las filas de esta página"
+    },
+    "common.table.selectOne": {
+      "sourceHash": "2dba4c8b4fe7032049ab845aaf37c28870990e91a61c68004b3dc7be4f3757b6",
+      "value": "Elige {name}"
+    },
+    "common.table.clearSelection": {
+      "sourceHash": "83b12c2216efb4fdc924e1deb5182e905e4926ed0c1c324d467107f46d5a26a9",
+      "value": "Borrar"
+    },
+    "common.batch.email": {
+      "sourceHash": "cba0e7cedda3f888021766e6aa3d74c97b9943330ab00e02ae54b403cd6bb85f",
+      "value": "No es una dirección de correo electrónico"
+    },
+    "apiErrors.AUDIENCE_TOO_LARGE": {
+      "sourceHash": "95948c25d10f28f2091e5beccb199960847bbdf25138b213b611249180d58e92",
+      "value": "Son más alumnos de los que se pueden admitir de una sola vez. Elige mejor algunos niveles o clases."
+    },
+    "people.invitations.sending": {
+      "sourceHash": "9c775d3fc3cd68b9271748f15049c7c2c8b5642eff32f865ac1d1ca29a8313f8",
+      "value": "Envío de invitaciones"
+    },
+    "people.invitations.sent.title": {
+      "sourceHash": "3bdf27241a00bed1978cc739d9387fe62d96de70cac0145713142ee1d214703a",
+      "value": "Invitaciones enviadas"
+    },
+    "people.invitations.sent.description": {
+      "sourceHash": "2ade2d20eee8dc0cee69e6cd0c402dbb5dd55fd98389ac492e12f5a017782a3a",
+      "value": "{count} persona fue invitada por correo electrónico. | {count} persona fue invitada por correo electrónico. | {count} personas fueron invitadas por correo electrónico."
+    },
+    "learners.tabs.idCards": {
+      "sourceHash": "470da91bde89d6eb980cc881ca8a87b92ffc0ed86c39b7a76478cc1614f61f6e",
+      "value": "Tarjetas de identificación"
+    },
+    "learners.glance.age": {
+      "sourceHash": "39b7370f30a361390476a93a9e57c0654e35aefeda4c0c866aa1fd0dc05cdf19",
+      "value": "Edad"
+    },
+    "learners.glance.since": {
+      "sourceHash": "69318b0c6a928e7e61624740d7382f513070ab28aa832b1da1d5e16995ae6a8b",
+      "value": "Se unió"
+    },
+    "learners.glance.contact": {
+      "sourceHash": "9e04489f8099f7f5e0f4f134cad4eee8c882a10e99b6ff841791e56da048b46b",
+      "value": "Contacto de emergencia"
+    },
+    "learners.invite.action": {
+      "sourceHash": "f26d20ba85501c00abe9c6d096370012112b068689112c58c8eeeb36e9576ce4",
+      "value": "Invitar a las familias"
+    },
+    "learners.invite.title": {
+      "sourceHash": "f26d20ba85501c00abe9c6d096370012112b068689112c58c8eeeb36e9576ce4",
+      "value": "Invitar a las familias"
+    },
+    "learners.invite.description": {
+      "sourceHash": "f7d1fe5c84cd650c813e1295401418e7142cdd132fa2fd24d8a4d751a9827c18",
+      "value": "Los tutores reciben un correo electrónico con un enlace para consultar los resultados, la asistencia y las cuotas."
+    },
+    "learners.invite.find": {
+      "sourceHash": "b24e8d04f95069f3b591cdf67f9dfda4d001c2966d8c3be21943e9b5f28d32f7",
+      "value": "Buscar tutores"
+    },
+    "learners.invite.facts.ready": {
+      "sourceHash": "90961096a6c7ae468c0a8aeb84c941d8f9af3bed7ee5785e98f9aa489d034716",
+      "value": "Se le puede invitar"
+    },
+    "learners.invite.facts.noEmail": {
+      "sourceHash": "7a9c758889a9530c0c943bf5156cb29c72c8cae3d0e8051618aca8b5aad56692",
+      "value": "No hay ninguna dirección de correo electrónico registrada"
+    },
+    "learners.invite.facts.withAccess": {
+      "sourceHash": "2bfa861da9f1e1cff683042a550ee2a3e2ad2f7fa35d96372af5cac764cad24f",
+      "value": "Ya tengo acceso"
+    },
+    "learners.invite.nobody": {
+      "sourceHash": "0652b24d2c917568d68272ce94f34ae5e08c5c11b7af4a7f9ddf0c819047b29a",
+      "value": "No tengo a nadie a quien invitar"
+    },
+    "learners.invite.nobodyHint": {
+      "sourceHash": "44769834cb4b1f5b17ef4cb19cbcdd0c4f037749184467329a82e5af2924b43c",
+      "value": "Estos tutores ya tienen acceso o no tienen ninguna dirección de correo electrónico registrada."
+    },
+    "learners.invite.limit": {
+      "sourceHash": "e88456515f9df8e9599eb2e96b0249c671ad7cd9889dc65b8db0d67872e1be5c",
+      "value": "Solo aparecen los primeros guardianes de {limit}. Invita a los demás por nivel o clase."
+    },
+    "learners.invite.send": {
+      "sourceHash": "c2bc29422e54544b82d4ea6dd5b0d327a5d2e58df242da7319a46d17cd095107",
+      "value": "Enviar invitación {count} | Enviar invitación {count} | Enviar invitaciones {count}"
+    },
+    "learners.idCard.pageTitle": {
+      "sourceHash": "e974594ce630a20f6f15e684febbbbae3545bfb165a79281bc81d930c27dd0af",
+      "value": "Tarjetas de identificación de estudiante"
+    },
+    "learners.idCard.title": {
+      "sourceHash": "9682d356e8a6796be3669ddcd03fadba52bd1f4b57cb0eb20ccbbc3c7a3ce73a",
+      "value": "Tarjeta de estudiante"
+    },
+    "learners.idCard.description": {
+      "sourceHash": "f0b8dd550b44fc3e48c9cbdaca5549905678bd6abd87a729ee8f648c1cb98cd6",
+      "value": "Crea e imprime tarjetas de identificación de alumnos con un código QR."
+    },
+    "learners.idCard.of": {
+      "sourceHash": "88c983891f520b408163e8f49d77d6439f57e40e209d4ca20060c6a696aa4c7e",
+      "value": "Tarjeta de identificación de {name}"
+    },
+    "learners.idCard.qrAlt": {
+      "sourceHash": "d0e49dc517b9d164d85febc5281e65b86e0dfbd4895cc901c89f7c5be2d3ad04",
+      "value": "Código QR que abre el registro de {name}"
+    },
+    "learners.idCard.number": {
+      "sourceHash": "5db4423e7709768330d4c043030edc80d9f4321e1b76ac2c381842ff500639e1",
+      "value": "Número de identificación"
+    },
+    "learners.idCard.born": {
+      "sourceHash": "16178f9087b8317716e6c01e25952ec9ee9c79fd503610447266816fc0171d23",
+      "value": "Nacido"
+    },
+    "learners.idCard.valid": {
+      "sourceHash": "d658db08fa56e69423a9f94b0479bcbb43537ae9fc93ca5baf1a4828f2a723a5",
+      "value": "Válido hasta el {date}"
+    },
+    "learners.idCard.validUntil": {
+      "sourceHash": "92cd054da773366b41bf8596d9a80361881a1580d794739b0db5cd1b1ff00fe9",
+      "value": "Válido hasta el"
+    },
+    "learners.idCard.found": {
+      "sourceHash": "edcb3051b14c765e613b697bfb66119a172baec1d76d576840ef9f65769b6b47",
+      "value": "Si lo encuentra, por favor, devuélvalo a"
+    },
+    "learners.idCard.emergency": {
+      "sourceHash": "9e04489f8099f7f5e0f4f134cad4eee8c882a10e99b6ff841791e56da048b46b",
+      "value": "Contacto de emergencia"
+    },
+    "learners.idCard.scan": {
+      "sourceHash": "86a00c50419f032faa286d2871c7a27c2a7cc000ee6a210d667c28bdc78de69d",
+      "value": "El personal escanea el código para abrir el expediente."
+    },
+    "learners.idCard.layout": {
+      "sourceHash": "3c86bbcbebf1bcb1f8c9d6d9d3df93d7003ba69abba4ed154530cae7286c01d7",
+      "value": "Forma de la tarjeta"
+    },
+    "learners.idCard.layouts.landscape": {
+      "sourceHash": "e658d3ae034a3dcf77eafffab7e7f78f5734e83eca41c698ed6e5fcc7e146a59",
+      "value": "Paisaje"
+    },
+    "learners.idCard.layouts.portrait": {
+      "sourceHash": "f71094c30160d155c9b29fd67e3b6f86ad254003a163da4c24d1f0061b0ed0ad",
+      "value": "Retrato"
+    },
+    "learners.idCard.show.back": {
+      "sourceHash": "9077e3d67e409441d274a43b077675df5ade5e069c36dd82b133ada261f08b3b",
+      "value": "Imprime el reverso con el código QR"
+    },
+    "learners.idCard.show.birthDate": {
+      "sourceHash": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+      "value": "Fecha de nacimiento"
+    },
+    "learners.idCard.show.house": {
+      "sourceHash": "2526c620c18174be05e572dd652ae608cd492325cce3db8976fdc03f5fbd539b",
+      "value": "Casa"
+    },
+    "learners.idCard.show.contact": {
+      "sourceHash": "8a92c0050a5154b7d799968a2b747e3eb39df75c75833e3073bebd7514148e03",
+      "value": "Número de teléfono de emergencia"
+    },
+    "learners.idCard.design": {
+      "sourceHash": "ac212ae16bd665318336d270bd9453a955740ce0829ab0219de04871f40cd1f0",
+      "value": "Diseño de tarjetas"
+    },
+    "learners.idCard.preview": {
+      "sourceHash": "324b134f57c70c729ae3dc4d298bb451656717d70523e942c1ce667b8024ea07",
+      "value": "Vista previa"
+    },
+    "learners.idCard.count": {
+      "sourceHash": "a20f2a3dbe4b3cc6f614bc00b8225358e4e09923d39e50231aa1b29a6535ef55",
+      "value": "Sin tarjetas | Tarjeta {count} | Tarjetas {count}"
+    },
+    "learners.idCard.noPhoto": {
+      "sourceHash": "552b04e0376f082030f332e0490904f8b90d841c05170532135d40f9b75c538e",
+      "value": "{count}: el alumno no tiene foto | {count}: el alumno no tiene foto | {count}: los alumnos no tienen foto"
+    },
+    "learners.idCard.noPhotoHint": {
+      "sourceHash": "958a82c9f03fe94e2248c5a075cc47bb5cd23ff8364721079bde672ef8fdd5ed",
+      "value": "En su lugar, se imprimen sus iniciales. Añade fotos en la página de cada alumno."
+    },
+    "learners.idCard.open": {
+      "sourceHash": "974ccc00bbb58a7cb87ec74cbcdd6075d6ec47e17df74f849873c16f1612d033",
+      "value": "Tarjetas para imprimir"
+    },
+    "learners.idCard.print": {
+      "sourceHash": "2572ba90f728c55e59ce8fb0fd94a8ed404555f41d44227a88888b989610f2b4",
+      "value": "Imprimir tarjetas de identificación"
+    },
+    "learners.idCard.printHint": {
+      "sourceHash": "0338f569f0f00f37438a7f0a20c63d35c20bfe97493e7049bced4217b1273841",
+      "value": "Tamaño de una tarjeta bancaria. Imprime a escala 100 % y, a continuación, recorta o dobla por el borde."
+    },
+    "learners.idCard.batches": {
+      "sourceHash": "33cb8845dfe3ff71e5dd62363244b495e7d28b92b424e158e9071ddb4f14c0a3",
+      "value": "Tarjetas {total}, {size} cada vez. Imprime cada lote por separado."
+    },
+    "learners.idCard.empty": {
+      "sourceHash": "aa1d4a44389832f57acdacc066092e5f5e1ca44be6c8cc39ca5c77c734d8c192",
+      "value": "No hay alumnos que se ajusten a esta opción"
+    },
+    "learners.idCard.choose": {
+      "sourceHash": "3b9a74ca328bff45ad7c18e591c07b87e4c5c77aa44816e69842ffbf7121746c",
+      "value": "Elige para quién son las tarjetas"
+    },
+    "learners.idCard.loadError": {
+      "sourceHash": "c6753a2788fda33c85eb16e390d9b23cbee8bd3b287e504734c9c1c9544956f1",
+      "value": "No se ha podido cargar la tarjeta de identificación."
+    },
+    "learners.idCard.notActive": {
+      "sourceHash": "29489daa676e304ffb91f0c555ad6d80af13c824b3f227ed28700fb099d156cc",
+      "value": "Las tarjetas de identificación son solo para los alumnos que están actualmente en el centro."
+    },
+    "assessment.bulkPublish.action": {
+      "sourceHash": "d4d5673edaa5c52f8b804f719c2ac4586712340003be911bf6a718522efeaf80",
+      "value": "Publica varios"
+    },
+    "assessment.bulkPublish.title": {
+      "sourceHash": "a48de1a77374e132aa617d737e74d7326f80dadab76672b7206c59237a4d6a9c",
+      "value": "Publicar varias clases"
+    },
+    "assessment.bulkPublish.description": {
+      "sourceHash": "b8b9891fd6c5f6bd936e57bc0399c5d0ef66fb229872a54a636bf03e31c9f1a0",
+      "value": "Las familias de estas clases pueden consultar los resultados y los boletines de notas. Las clases que aún no están preparadas aparecen en la lista junto con el motivo."
+    },
+    "assessment.bulkPublish.submit": {
+      "sourceHash": "594a1ae1eb8d983b1862b01366612463bc6cb38ed986ea8b6cd00e0b27e1d554",
+      "value": "Publicar la clase {count} | Publicar la clase {count} | Publicar las clases {count}"
+    },
+    "fees.receipt.many": {
+      "sourceHash": "60a627df404ab04f31238e82b09d8ec375d51ea160d65b1b76a413812dd86a7e",
+      "value": "Recibos"
+    },
+    "fees.receipt.printMany": {
+      "sourceHash": "e9915f3df80e497c061c833cd063a7c781425c3f0549640b110ae49238b697dd",
+      "value": "Imprimir recibos"
+    },
+    "fees.issueForm.title": {
+      "sourceHash": "50775ae78f5651188d0bca6443e7ba30c2603ba79da151ae7df951b06d7fd6da",
+      "value": "Emitir facturas"
+    },
+    "fees.issueForm.description": {
+      "sourceHash": "ad2ec8e090eb37d8f1c0b8d5255c05a148e6f972faa5f92e4984bf9f5c37f9ee",
+      "value": "Para un alumno, una clase o todo el colegio. Revisa la lista antes de enviar nada."
+    },
+    "fees.issueForm.custom": {
+      "sourceHash": "5084e6242898bef1ca96f20b9d6a1af337e06b1f89de7d894e831120865d877c",
+      "value": "Otra cosa, como un viaje o un libro"
+    },
+    "fees.issueForm.what": {
+      "sourceHash": "4b0d631ce93dad92e7c1a59b5e798a94fe3874dde750c4aea2f14afd2fd4afea",
+      "value": "Cuánto cobrar"
+    },
+    "fees.issueForm.class": {
+      "sourceHash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd",
+      "value": "Clase"
+    },
+    "fees.issueForm.locks": {
+      "sourceHash": "f7caedc2bce770e4636ad7beec8b6fbc808323ac37f07570ebd81eec57d53eb5",
+      "value": "Una vez emitidas, estas tasas ya no se pueden modificar."
+    },
+    "fees.issueForm.skipRepeated": {
+      "sourceHash": "b37da190959a1684d2580aae9b56fa20a2eb9932b3e978fe1ddff0e43efe7efd",
+      "value": "Omitir a los alumnos que ya tengan esta factura"
+    },
+    "fees.issueForm.skipRepeatedHint": {
+      "sourceHash": "764a16b5130a4153d997389d203b83d1093d8b3f18da75263ee3cd91db2966c2",
+      "value": "Comprueba el título para que a nadie se le cobre dos veces por error."
+    },
+    "fees.issueForm.check": {
+      "sourceHash": "6bf33b161e175ccb7820e4cec95689dc23c0dca57b86f037892b56fadbf05bad",
+      "value": "Comprueba a quién se le factura"
+    },
+    "fees.issueForm.checkTitle": {
+      "sourceHash": "fa9466fb39f886b4aabdd4c9a9d26516d1ee9043646cc89f70e4ea896311f393",
+      "value": "Compruébalo antes de emitirlo"
+    },
+    "fees.issueForm.checkDescription": {
+      "sourceHash": "70bc312b391d2bb38bbfcba7d05aab6003e0117f8047408ceb0fa99f2afb50ab",
+      "value": "Desmarca a cualquier persona a la que no se le deba facturar."
+    },
+    "fees.issueForm.facts.count": {
+      "sourceHash": "2ca515863da40836a0630d23101a41f945eea8bdaf06c198ee1ddbaa634f3265",
+      "value": "Facturas nuevas"
+    },
+    "fees.issueForm.facts.total": {
+      "sourceHash": "c9b3c38247f744e17dd26fda097d6a9ba9332586b6bdaa038bf8f313a863f2b8",
+      "value": "Total"
+    },
+    "fees.issueForm.facts.already": {
+      "sourceHash": "a0df0ecb7772c203187c2c3e92e0e6cffa48781c866ffc002f54598316c8d868",
+      "value": "Ya facturado"
+    },
+    "fees.issueForm.facts.none": {
+      "sourceHash": "f2a9cf8e2b645866e4412a6ee256b31cbc494174a2e60423104cc4d4e66c90bd",
+      "value": "No hay que pagar nada"
+    },
+    "fees.issueForm.allBilled": {
+      "sourceHash": "a7fa02fdef47a18a70cad71e51e08e9eb95d6a73c0e10da4f83ba43d1007bf27",
+      "value": "Todas las personas seleccionadas ya disponen de esta factura."
+    },
+    "fees.issueForm.nobody": {
+      "sourceHash": "ceb86d7b83ac21cf5e0354346f7a84958147b1fafc03dad23a15f84a713af514",
+      "value": "No hay ningún alumno matriculado que se ajuste a esta opción."
+    },
+    "fees.issueForm.listLimit": {
+      "sourceHash": "43a979016acff727e33ee129f3e059a8bd13806e5c4ab162d64fd244e63705dc",
+      "value": "Se muestran los primeros alumnos de {shown}. A los demás también se les factura."
+    },
+    "fees.issueForm.issue": {
+      "sourceHash": "49a168a374d74bd31b14f924ec6b6719116cdc7f328c86d792fd4d20b77c5cb0",
+      "value": "Emitir la factura {count} | Emitir la factura {count} | Emitir las facturas {count}"
+    },
+    "fees.details.total": {
+      "sourceHash": "c9b3c38247f744e17dd26fda097d6a9ba9332586b6bdaa038bf8f313a863f2b8",
+      "value": "Total"
+    },
+    "fees.details.paid": {
+      "sourceHash": "fb81b961af456e5e748db7e1b1bff9a5e621b62718234c1937738d1adc317a17",
+      "value": "Remunerado"
+    },
+    "fees.details.balance": {
+      "sourceHash": "c1cc04c23c370b24feace11a3f8e90c7f45518040d2227b0b6ff6fdacfcc93dc",
+      "value": "Aún pendiente de pago"
+    },
+    "fees.details.account": {
+      "sourceHash": "31a07ac2d5da5cce05030215102df48cd20767eb161954f54e6226426ef1e16c",
+      "value": "Abrir la cuenta del alumno"
+    },
+    "fees.details.print": {
+      "sourceHash": "df0fe79898ef413ea686b3c25368cff678815b14862c796aa366ca40bdb547c7",
+      "value": "Imprimir"
+    },
+    "fees.bulk.cancel": {
+      "sourceHash": "e7e59cf54e969c075401a82dab102870b5dedc0091152513ae6d88028bb0db9d",
+      "value": "Anular facturas"
+    },
+    "fees.bulk.cancelTitle": {
+      "sourceHash": "48afd74d6ad3b14dba341ba1cb8fc2eebe981b37658d26400a8fe03e911d74dd",
+      "value": "¿Cancelar la factura {count}? | ¿Cancelar la factura {count}? | ¿Cancelar las facturas {count}?"
+    },
+    "fees.bulk.discountDescription": {
+      "sourceHash": "429098fe0ec49aeb91ca293d3b16dde2917dee97966e89f307f654bc2ad8af15",
+      "value": "Se aplica a la factura seleccionada {count}. | Se aplica a la factura seleccionada {count}. | Se aplica a cada una de las facturas seleccionadas {count}."
+    },
+    "fees.bulk.discountKind": {
+      "sourceHash": "260333698198c8052327e295d989dbee3e4685228800286d3d722d160f88525c",
+      "value": "Tipo de descuento"
+    },
+    "fees.bulk.discountKinds.percent": {
+      "sourceHash": "379db318f5b44fcd9880981049b2d3988232e52d9efaf01676e7acb2c0298d15",
+      "value": "Porcentaje"
+    },
+    "fees.bulk.discountKinds.amount": {
+      "sourceHash": "a070e25f1d4404780488919cb7783c04866d15cfee5dee0cd675a4e09fad2822",
+      "value": "Importe fijo"
+    },
+    "fees.bulk.percent": {
+      "sourceHash": "c4cd6674aeb8d28be9773395f8d4d476c0ddaf5e28d8f0e0dd37675051398a34",
+      "value": "Descuento porcentual"
+    },
+    "fees.ofTotal": {
+      "sourceHash": "961aa4158489e4978d25142149aa815edae40ee13dddb6f4fe16cf461de61414",
+      "value": "de {amount}"
+    },
+    "applications.bulk.action": {
+      "sourceHash": "f247c32c209c35c64ac5f9b34912d4d5879c43309a4f942c7fc51e6ef500dbd3",
+      "value": "Decididlo juntos"
+    },
+    "applications.bulk.title": {
+      "sourceHash": "f402b5ea706f43d01d18b6ab04c9ed8b7d3c637bf8d034c40262e0ab252b7eab",
+      "value": "Elige varias aplicaciones"
+    },
+    "applications.bulk.description": {
+      "sourceHash": "31870a4bf6ef8d84f47e9b2186a842f50eec54b4ffdcc7f9c8763ed47fe59c4f",
+      "value": "Se informa a todas las familias que tengan una dirección de correo electrónico. Se siguen comprobando las plazas disponibles para cada nivel."
+    },
+    "applications.bulk.decision": {
+      "sourceHash": "640ae4baf96061fee1798e9181e2b7a5145585233df2c27a501623afb0096ec1",
+      "value": "Decisión"
+    },
+    "applications.bulk.leftOut": {
+      "sourceHash": "c32f7546494fa2c62d5a93506dd8e6429257bb200edf66b93ee1f250858441c5",
+      "value": "La aplicación {count} no puede realizar este paso y se omite. | La aplicación {count} no puede realizar este paso y se omite. | Las aplicaciones {count} no pueden realizar este paso y se omiten."
+    },
+    "applications.bulk.submit": {
+      "sourceHash": "2eca3859decbeddfc0b6e1e85378e7478204c12b4bf3482d98dc94bc81a05ce5",
+      "value": "Solicitar la convocatoria {count} | Solicitar la convocatoria {count} | Solicitar las convocatorias {count}"
+    },
+    "schedule.timetable.unsaved": {
+      "sourceHash": "3c22e2d4723ad802bf15b368c929a0d7cfe6dedd04bd69087da399182bee8728",
+      "value": "{count}: el cambio aún no se ha guardado | {count}: el cambio aún no se ha guardado | {count}: los cambios aún no se han guardado"
+    },
+    "schedule.timetable.unsavedBadge": {
+      "sourceHash": "22b3467c1ba90e482b4b2050fd7961d0df4dac18c2d638f3f5dd4a987ca3e8ad",
+      "value": "No guardado"
+    },
+    "schedule.timetable.saveAll": {
+      "sourceHash": "dd0ae7a5cbcf233968657563dce34639e681861e2df6d3f845c08d49981c0999",
+      "value": "Guardar cambios"
+    },
+    "schedule.lesson.times": {
+      "sourceHash": "871f513b20faf626792ad3fd4a81a1ebc8f9aa6744fcd75c8001f435d905b54c",
+      "value": "Días y horarios"
+    },
+    "schedule.lesson.timesHint": {
+      "sourceHash": "d1af5d187383047f00bbb4e12841ae2911c1b268e2996b86132488b9e61fc91a",
+      "value": "Selecciona todas las veces que se imparta esta asignatura a lo largo de la semana."
+    },
+    "schedule.lesson.apply": {
+      "sourceHash": "0d130019d7ad216efc78c55bb40d3474418643ac878349512a162aabb49d6b3d",
+      "value": "Añadir al horario"
+    },
+    "schedule.lesson.applyMany": {
+      "sourceHash": "882a71e32b812d0c6a3c22c985da61ae26f6ca3b4aeca0c24296097d6e4cbbeb",
+      "value": "Añadir lecciones de {count}"
+    },
+    "audit.columns.recordId": {
+      "sourceHash": "a36aceadc2e64ca13c88590a3ee434ea54a2724ce4484ff845d4dee9a28ca5ee",
+      "value": "ID del registro"
+    },
+    "audit.actions.fees_invoices_bulk_post": {
+      "sourceHash": "d121a0817c598aff78b6a0a88f5147535c35dba754879f96cf922b0be1905d59",
+      "value": "Facturas emitidas a varios alumnos"
+    },
+    "audit.actions.fees_invoices_bulk_cancel_post": {
+      "sourceHash": "aa634c5fb2516200c40a23aac215d1b31d880b578ba34f462095b4551e8e5ebc",
+      "value": "Se han cancelado varias facturas"
+    },
+    "audit.actions.fees_invoices_bulk_discount_post": {
+      "sourceHash": "aec5f1ad8ef3dce5e520015657e9d2a3f5cc474919b011b81bb9483eae6fc322",
+      "value": "Apliqué un descuento a varias facturas"
+    },
+    "audit.actions.learners_cards_get": {
+      "sourceHash": "30ac0b7c8fee3a2ca5a22ff8abc35d462b0d8dfd2507397e5544fa47e9f3d66f",
+      "value": "Tarjetas de identificación abiertas para imprimir"
+    },
+    "audit.details": {
+      "sourceHash": "cedda432e68e2d019971241a5228deedec90523d2d4f6302d9479fe057b9f984",
+      "value": "¿Qué se registró en relación con este cambio?"
+    },
+    "toasts.done.fees_invoices_bulk_post.title": {
+      "sourceHash": "d48468adde168a629e333e0aabc80d05b5207bf064d1e72b76aefe5ab124768c",
+      "value": "Facturas emitidas"
+    },
+    "toasts.done.fees_invoices_bulk_post.description": {
+      "sourceHash": "f78b4f61ca4006530828b0e2fd78787c349cc8d352ab5ae45a01b8e856cfff66",
+      "value": "Nuevas facturas: {count}."
+    },
+    "toasts.done.fees_invoices_bulk_cancel_post.title": {
+      "sourceHash": "d8badbc020ba26b1e7ba4a5edacc3c343f901ec95b1797de9935a243b3c1895d",
+      "value": "Facturas anuladas"
+    },
+    "toasts.done.fees_invoices_bulk_cancel_post.description": {
+      "sourceHash": "58c7b90ca340ace64532c88e92c3732853769198b06e28f049879426a3f10ab3",
+      "value": "Cancelados: {changed}. Se mantienen tal y como estaban: {skipped}."
+    },
+    "toasts.done.fees_invoices_bulk_discount_post.title": {
+      "sourceHash": "911860106e18aaf57c0365be5233e9f73a31c42895fd0abc85e953659811ce8b",
+      "value": "Descuentos ahorrados"
+    },
+    "toasts.done.fees_invoices_bulk_discount_post.description": {
+      "sourceHash": "449d7e654a10ff0c8f3d117ab86bf76fbbbb57b81884563f0c0cb8d8d6ac6b6f",
+      "value": "Modificados: {changed}. Se han dejado tal cual: {skipped}."
+    },
+    "audience.title": {
+      "sourceHash": "96ddb8a4c4b32bf765950d94a81f577b05f741d89a932f98ba3ad6223abc87fe",
+      "value": "¿A quién va dirigido?"
+    },
+    "audience.school": {
+      "sourceHash": "50f957f91695faa621a0f58cac52d4b02b0ae41bc2ddd60dabc064e5447393a6",
+      "value": "Todo el colegio"
+    },
+    "audience.learners": {
+      "sourceHash": "d0f7d59538970aeef345e8f0b9f25948232103aa63942ef3c04bb76cf121927e",
+      "value": "Estudiantes seleccionados"
+    },
+    "audience.searchLearners": {
+      "sourceHash": "04dde16ec9a03e104bbaa162b6987c4e0da96ee95e24bd578b8c8b41c2925aae",
+      "value": "Buscar y seleccionar alumnos"
+    },
+    "audience.residency": {
+      "sourceHash": "0b6981e1cce3fd236dbf76d954312b87695ed8e2958bfa57a3225978c39dbb2e",
+      "value": "Diurno o con internado"
+    },
+    "drafts.status.saving": {
+      "sourceHash": "586a61861f0c57cf2178805fd713b8acc97f0513d182fc7d75540075568c5172",
+      "value": "Guardando borrador…"
+    },
+    "drafts.status.saved": {
+      "sourceHash": "5ccb8caacdc5383597f882b5c366969ee1cdd1a32b1d122a42b0280a51f9a5a6",
+      "value": "Borrador guardado"
+    },
+    "drafts.status.failed": {
+      "sourceHash": "e76b7c9dab39825b4eee8096d320936ebcbf5086324b40a55280ca524abf0b19",
+      "value": "Borrador guardado únicamente en este dispositivo"
+    },
+    "drafts.discard": {
+      "sourceHash": "cb30147eec19a75829e93b86d1cc01a88fa43a68ecce2bbd2aef06dcfe7b70ea",
+      "value": "Descartar borrador"
+    },
+    "drafts.resume": {
+      "sourceHash": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
+      "value": "Continuar"
+    },
+    "drafts.notice": {
+      "sourceHash": "074c87a5660aabfb59bbeaca25d46944c0c3b6b081932baf705bcc773083f234",
+      "value": "Se guardó como borrador. Sigue donde lo dejaste."
+    },
+    "drafts.batch": {
+      "sourceHash": "e71414a3bc6daa0d636cb1ff54d438a83f2dfa75a9ac78de49fe12f00372e5a6",
+      "value": "{count} fila sin guardar en «{title}» | {count} fila sin guardar en «{title}» | {count} filas sin guardar en «{title}»"
+    },
+    "drafts.invoices": {
+      "sourceHash": "ad4df01f41d644b1887cb7b44273f386e9218a6e6edcbf70183e7e27f57c435e",
+      "value": "Tienes una factura pendiente."
+    },
+    "drafts.discardConfirm.title": {
+      "sourceHash": "73ac4204acd31495a9c94582cd0249af4b6519d6c32af9e1848773d0c1165d4b",
+      "value": "¿Deseas eliminar este borrador?"
+    },
+    "drafts.discardConfirm.description": {
+      "sourceHash": "e1c992c8936255078a6126547e9449ea7c52b9bb04d6bf2b40fc62fa2fa9813e",
+      "value": "Todo lo que hayas escrito y no hayas guardado se perderá."
+    },
+    "bulk.running": {
+      "sourceHash": "1df05863c938754cda1b8f1ea86ad34d10d6ad81d3322d3941ce2224f3dd97b1",
+      "value": "{done} de {total} completado"
+    },
+    "bulk.finished": {
+      "sourceHash": "35674c9832429fac1a6eb09165b1e6c598ef1103859c61286d8fc275e610089e",
+      "value": "{count} de {total} completado"
+    },
+    "bulk.keepOpen": {
+      "sourceHash": "d397e0171e640b1f5641850ae993418f5909f9ca8f68c54c3ef51fe89bff9ef3",
+      "value": "Deja esta página abierta hasta que haya terminado."
+    },
+    "bulk.failed": {
+      "sourceHash": "59f8522da5f36311918a97e35e21b0c2b3f4f26df55ae95a1c3d1598891a47c0",
+      "value": "No se ha podido realizar {count} | No se ha podido realizar {count} | No se ha podido realizar {count}"
+    },
+    "bulk.stop": {
+      "sourceHash": "cae7d57bc067a514b8e34c9589631a95c7dc051638ddd2a190773269279a99df",
+      "value": "Alto"
+    },
+    "apiErrors.RESULTS_WITHOUT_MARKS": {
+      "sourceHash": "39d8e79512b59c5ad0dbab8ccc476e8b0f29f354abd079c0ef28d36ccfcaca18",
+      "value": "{name} aún no tiene notas para este semestre. Introduce las notas y, a continuación, publícalas."
+    },
+    "learners.idCard.tab": {
+      "sourceHash": "a9b67b281d22cef04052f2a47222b9f562a141a17c84ae028e1bbf07d9d9545e",
+      "value": "Tarjeta de identificación"
+    },
+    "schedule.week.day": {
+      "sourceHash": "8f2364e11b8be3ff008f32b3dedb54e659362429bcc9e3eb6acb6070de4ffbff",
+      "value": "Día"
+    },
+    "schedule.week.layout.label": {
+      "sourceHash": "cf72759a9c405e89c7a63ac4e406039afc9c81fec9cd2a74d1c576d9ee3b91e4",
+      "value": "Diseño del horario"
+    },
+    "schedule.week.layout.columns": {
+      "sourceHash": "4619d5701426e5d2771efb94c0c1260d268cce165ed2008f6969c9af46a9ed37",
+      "value": "Días en total"
+    },
+    "schedule.week.layout.rows": {
+      "sourceHash": "af948afe6f5f5daa88f52157796ab7715ff6d06c7abe38c0737206577e85b95c",
+      "value": "Días que faltan"
     }
   }
 }

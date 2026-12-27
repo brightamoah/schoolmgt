@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 // Nuxt UI has no timetable; this is a plain table on wide screens and one day at a time on phones.
 import type { Activity, NamedItem, ScheduledCourse, SchoolDay, TimeSlot, TimetableEntry } from "@athena/contracts";
+import type { TabsItem } from "@nuxt/ui";
 import { activityOccurrences, addDays, isoWeekday, isSchoolHoliday } from "@athena/contracts";
-import { UButton } from "#components";
 
 const {
   day,
@@ -17,6 +17,7 @@ const {
   today,
   timeZone,
   editable = false,
+  unsaved = [],
 } = defineProps<{
   day: SchoolDay;
   entries: TimetableEntry[];
@@ -33,6 +34,8 @@ const {
   /** With `today`, marks the period going on at the school right now. */
   timeZone?: string;
   editable?: boolean;
+  /** `weekday:slot` of lessons with changes that are not saved yet. */
+  unsaved?: string[];
 }>();
 
 const emit = defineEmits<{
@@ -133,6 +136,40 @@ function rowCells(shown: readonly GridDay[], slot: TimeSlot, index: number): Gri
   return cells;
 }
 
+const orientation = useTimetableLayout();
+const orientationItems = computed<TabsItem[]>(() => [
+  {
+    label: t("schedule.week.layout.columns"),
+    icon: "i-lucide-columns-3",
+    value: "columns",
+  },
+  {
+    label: t("schedule.week.layout.rows"),
+    icon: "i-lucide-rows-3",
+    value: "rows",
+  },
+]);
+const hasActivities = computed<boolean>(() => days.value.some(item => item.activities.length > 0));
+
+/** With a day per row: the days' names, their activities, then a column per period. */
+const rowsWidth = computed<string>(() => {
+  const slots = day.slots.reduce((sum, slot) => sum + (slot.kind === "lesson"
+    ? 7.5
+    : 5.5), 0);
+  return `${7 + (hasActivities.value
+    ? 9
+    : 0) + slots}rem`;
+});
+
+/** With a day per row, a break is one band down each run of open days. 0: an earlier day drew it. */
+function bandSpan(index: number): number {
+  if (index > 0 && !days.value[index - 1]?.closure) return 0;
+  const end = days.value.findIndex((item, at) => at > index && item.closure);
+  return (end === -1
+    ? days.value.length
+    : end) - index;
+}
+
 const phoneDay = ref<number>(today
   ? isoWeekday(today)
   : 1);
@@ -142,6 +179,16 @@ const phoneDays = computed(() => {
     ? [chosen]
     : [];
 });
+
+/** Phones always show one day at a time; there the orientation makes no difference. */
+const gridLayouts = computed<{ key: "phone" | "wide"; days: GridDay[] }[]>(() => [
+  { key: "phone", days: phoneDays.value },
+  ...(orientation.value === "columns"
+    ? [
+        { key: "wide" as const, days: days.value },
+      ]
+    : []),
+]);
 
 /** Only known in the browser: the server's answer would already be old when it arrives. */
 const clock = ref<string>("");
@@ -162,7 +209,6 @@ function lesson(weekday: number, slot: TimeSlot) {
   const entry = byCell.value.get(`${weekday}:${slot.id}`);
   if (!entry) return null;
   return {
-    entry,
     title: names.value.course.get(entry.course_id)?.name ?? "–",
     style: subjectTone(names.value.course.get(entry.course_id)?.tone ?? 0),
     details: [
@@ -186,7 +232,7 @@ function pick(weekday: number, slot: TimeSlot) {
 
 <template>
   <div>
-    <div class="mb-3 flex gap-1 md:hidden">
+    <div class="mb-3 flex gap-1 md:hidden print:hidden">
       <UButton
         v-for="item in days"
         :key="item.weekday"
@@ -212,14 +258,178 @@ function pick(weekday: number, slot: TimeSlot) {
       </UButton>
     </div>
 
+    <UTabs
+      v-model="orientation"
+      :items="orientationItems"
+      :content="false"
+      :aria-label="t('schedule.week.layout.label')"
+      color="neutral"
+      size="xs"
+      class="mb-3 ms-auto hidden w-fit md:flex print:hidden"
+    />
+
     <div
-      v-for="layout in ([{ key: 'phone', days: phoneDays }, { key: 'wide', days }] as const)"
-      :key="layout.key"
-      class="overflow-x-auto surface"
-      :class="layout.key === 'phone' ? 'md:hidden' : 'hidden md:block'"
+      v-if="orientation === 'rows'"
+      class="hidden overflow-x-auto surface md:block print:block"
     >
       <table
-        class="w-full table-fixed border-collapse text-sm"
+        class="w-full table-fixed border-collapse text-sm print:min-w-0!"
+        :style="{ minWidth: rowsWidth }"
+      >
+        <colgroup>
+          <col class="w-28 print:w-18">
+
+          <col
+            v-if="hasActivities"
+            class="w-36 print:w-24"
+          >
+
+          <col
+            v-for="slot in day.slots"
+            :key="slot.id"
+            :class="slot.kind === 'lesson' ? '' : 'w-22 print:w-15'"
+          >
+        </colgroup>
+
+        <thead>
+          <tr class="border-b border-default">
+            <th
+              scope="col"
+              class="timetable-day sticky start-0 z-1"
+            >
+              <span class="sr-only">{{ t("schedule.week.day") }}</span>
+            </th>
+
+            <th
+              v-if="hasActivities"
+              scope="col"
+              class="px-3 py-3 text-start align-top text-xs font-medium text-muted"
+            >
+              {{ t("schedule.week.activities") }}
+            </th>
+
+            <th
+              v-for="slot in day.slots"
+              :key="slot.id"
+              scope="col"
+              class="px-2.5 py-3 text-start align-top font-normal print:px-1.5 print:text-[0.6875rem]"
+            >
+              <span
+                class="block truncate font-medium"
+                :class="slot.id === currentSlotId ? 'text-primary' : 'text-default'"
+              >{{ slot.name }}</span>
+
+              <span class="block text-xs text-muted tabular-nums print:text-[0.5625rem]">
+                {{ formatClockRange(slot.starts_at, slot.ends_at, locale) }}
+              </span>
+
+              <UBadge
+                v-if="slot.id === currentSlotId"
+                :label="t('schedule.week.now')"
+                size="sm"
+              />
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            v-for="(item, index) in days"
+            :key="item.weekday"
+            :class="item.isToday ? 'bg-primary/5' : ''"
+          >
+            <th
+              scope="row"
+              class="timetable-day sticky start-0 z-1 px-3 py-2 text-start align-top"
+              :aria-current="item.isToday ? 'date' : undefined"
+            >
+              <span
+                class="block truncate text-sm font-medium print:text-[0.625rem]"
+                :class="item.isToday ? 'text-primary' : 'text-default'"
+              >{{ item.name }}</span>
+
+              <span
+                v-if="item.dayNumber"
+                class="block text-xl font-semibold tracking-tight tabular-nums"
+                :class="item.isToday ? 'text-primary' : item.closure ? 'text-dimmed' : 'text-highlighted'"
+              >{{ item.dayNumber }}</span>
+            </th>
+
+            <td
+              v-if="hasActivities"
+              class="space-y-1 p-1 align-top"
+            >
+              <ScheduleActivityPill
+                v-for="activity in item.activities"
+                :key="activity.id"
+                :activity="activity"
+                @click="emit('activity', activity)"
+              />
+            </td>
+
+            <td
+              v-if="item.closure"
+              :colspan="day.slots.length"
+              class="p-1"
+            >
+              <p
+                class="flex min-h-12 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium"
+                :class="item.closure === 'holiday' ? 'bg-tone text-tone-strong' : 'bg-muted text-muted'"
+                :style="item.closure === 'holiday' ? activityCategoryUi.holiday.style : undefined"
+              >
+                <UIcon
+                  :name="dayClosureIcon[item.closure]"
+                  class="size-5"
+                />
+                {{ item.closureLabel }}
+              </p>
+            </td>
+
+            <template
+              v-for="slot in day.slots"
+              v-else
+              :key="slot.id"
+            >
+              <td
+                v-if="slot.kind === 'lesson'"
+                class="h-19 p-1 align-top"
+              >
+                <ScheduleLessonCell
+                  :lesson="lesson(item.weekday, slot)"
+                  :label="`${item.name}, ${slot.name}`"
+                  :editable="editable"
+                  :unsaved="unsaved.includes(`${item.weekday}:${slot.id}`)"
+                  :now="item.isToday && slot.id === currentSlotId"
+                  @pick="pick(item.weekday, slot)"
+                />
+              </td>
+
+              <td
+                v-else-if="bandSpan(index) > 0"
+                :rowspan="bandSpan(index)"
+                class="relative p-0"
+              >
+                <p
+                  class="absolute inset-1 flex items-center justify-center rounded-md bg-tone text-center text-xs font-medium text-tone-strong print:text-[0.625rem]"
+                  :style="slotKindStyle[slot.kind]"
+                >
+                  {{ t(`schedule.day.kinds.${slot.kind}`) }}
+                </p>
+              </td>
+            </template>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div
+      v-for="layout in gridLayouts"
+      :key="layout.key"
+      class="overflow-x-auto surface"
+      :class="layout.key === 'phone' ? 'md:hidden print:hidden' : 'hidden md:block print:block'"
+    >
+      <table
+        class="w-full table-fixed border-collapse text-sm print:min-w-0!"
         :style="layout.key === 'wide' ? { minWidth: gridWidth(layout.days) } : undefined"
       >
         <colgroup>
@@ -311,7 +521,7 @@ function pick(weekday: number, slot: TimeSlot) {
                 />
               </span>
 
-              <span class="block text-xs text-muted tabular-nums">
+              <span class="block text-xs text-muted tabular-nums print:text-[0.5625rem]">
                 {{ formatClockRange(slot.starts_at, slot.ends_at, locale) }}
               </span>
             </th>
@@ -334,7 +544,7 @@ function pick(weekday: number, slot: TimeSlot) {
                     v-if="cell.day.closure"
                     :name="dayClosureIcon[cell.day.closure]"
                     class="size-6"
-                    :class="cell.day.closure === 'holiday' ? 'text-tone' : 'text-dimmed'"
+                    :class="cell.day.closure === 'holiday' ? 'text-tone-strong' : 'text-dimmed'"
                   />
 
                   <span
@@ -362,43 +572,14 @@ function pick(weekday: number, slot: TimeSlot) {
                 class="h-19 p-1 align-top"
                 :class="cell.day.isToday ? 'bg-primary/5' : ''"
               >
-                <template
-                  v-for="found in [lesson(cell.day.weekday, slot)]"
-                  :key="found?.entry.id ?? 'free'"
-                >
-                  <component
-                    :is="editable ? UButton : 'div'"
-                    v-if="found || editable"
-                    v-bind="editable
-                      ? {
-                        'color': 'neutral',
-                        'variant': 'link',
-                        'block': true,
-                        'aria-label': [cell.day.name, slot.name, found?.title ?? t('schedule.timetable.addLesson'), found?.details].filter(Boolean).join(', '),
-                        'onClick': () => pick(cell.day.weekday, slot),
-                      }
-                      : { title: [found?.title, found?.details].filter(Boolean).join(' · ') }"
-                    class="flex h-full min-h-17 flex-col items-start justify-start gap-0.5 rounded-md px-2.5 py-2 text-start"
-                    :class="[
-                      found ? 'bg-tone' : 'border border-dashed border-accented text-dimmed hover:bg-elevated hover:text-default',
-                      found && editable ? 'hover-tone' : '',
-                      found && cell.day.isToday && slot.id === currentSlotId ? 'outline-tone' : '',
-                    ]"
-                    :style="found?.style"
-                  >
-                    <template v-if="found">
-                      <span class="line-clamp-2 w-full leading-snug font-semibold text-tone-strong">{{ found.title }}</span>
-
-                      <span class="w-full truncate text-xs font-normal text-toned">{{ found.details }}</span>
-                    </template>
-
-                    <UIcon
-                      v-else
-                      name="i-lucide-plus"
-                      class="m-auto size-4"
-                    />
-                  </component>
-                </template>
+                <ScheduleLessonCell
+                  :lesson="lesson(cell.day.weekday, slot)"
+                  :label="`${cell.day.name}, ${slot.name}`"
+                  :editable="editable"
+                  :unsaved="unsaved.includes(`${cell.day.weekday}:${slot.id}`)"
+                  :now="cell.day.isToday && slot.id === currentSlotId"
+                  @pick="pick(cell.day.weekday, slot)"
+                />
               </td>
             </template>
           </tr>

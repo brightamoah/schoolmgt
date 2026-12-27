@@ -425,6 +425,7 @@ function rowActions(item: AssessmentSummary) {
           v-else
           :data="assessments"
           :columns="columns"
+          @select="(_: Event, row: { original: AssessmentSummary }) => navigateTo(sheetLink(row.original))"
         >
           <template #title-cell="{ row }">
             <ULink

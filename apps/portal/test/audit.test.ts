@@ -44,6 +44,7 @@ describe("audit coverage", () => {
     const elsewhere = new Set([
       "audit_export_get",
       "fees_invoices_export_get",
+      "learners_cards_get",
       "learners_export_get",
       "auth_login_failed",
       "auth_second_step_failed",
@@ -68,6 +69,7 @@ describe("toasts", () => {
     "auth_reset_password_post",
     "auth_second_step_failed",
     "fees_invoices_export_get",
+    "learners_cards_get",
     "learners_export_get",
     "learners_import_post",
   ]);

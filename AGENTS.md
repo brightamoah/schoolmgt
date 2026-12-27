@@ -291,6 +291,14 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     route takes `items` (`newItemsSchema`), saves all or none, names used codes with `assertCodesFree()` and
     calls `announceCreated()`. Editing stays one at a time.
 
+37. **A row opens its item.** Give `<AppDataTable>` `@select` (or `:on-select` when only some people may) and
+    open the details, or the form when there are none. Links and buttons in the row keep working.
+38. **Whatever is issued to one can be issued to many.** Choose people with `<LearnersAudiencePicker>` or with
+    `createSelectColumn()` and `<AppSelectionBar>`, and show who and how much before saving. Money goes through
+    one bulk route in one transaction; anything else may use `useBulkRun()`, which lists what was refused.
+39. **Long forms keep a draft.** `<FormBatchModal>` and forms that collect several changes use `useDraft()`
+    and call its `clear()` after saving. Never put passwords, health notes or codes in a draft.
+
 ## Hand-drawn illustrations and doodles
 
 1. **Location and naming.** All custom inline SVG illustrations and doodles live in

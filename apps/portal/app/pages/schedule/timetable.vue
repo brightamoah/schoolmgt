@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ClassGroup, Institution, StaffOption, TimeSlot, TimetableEntry, TimetablePage } from "@athena/contracts";
+import type { ClassGroup, Institution, LessonChange, StaffOption, TimeSlot, TimetableEntry, TimetablePage } from "@athena/contracts";
 import type { DropdownMenuItem, SelectMenuItem } from "@nuxt/ui";
 
 const { institution } = defineProps<{ institution: Institution }>();
@@ -77,8 +77,90 @@ const classItems = computed<SelectMenuItem[]>(() => (timetable.value?.classes ??
     description: t("schedule.timetable.lessons", { count: lessons }, lessons),
   };
 }));
-const entries = computed<TimetableEntry[]>(() =>
+const savedEntries = computed<TimetableEntry[]>(() =>
   (timetable.value?.entries ?? []).filter(entry => entry.class_group_id === classId.value));
+
+/** Changes to this class's week that are not saved yet, by day and time. */
+const changes = ref<Record<string, LessonChange>>({});
+const cellKey = (item: { weekday: number; slot_id: string }) => `${item.weekday}:${item.slot_id}`;
+const changeCount = computed<number>(() => Object.keys(changes.value).length);
+
+/** The week as it will be once the changes are saved. */
+const entries = computed<TimetableEntry[]>(() => [
+  ...savedEntries.value.filter(entry => !(cellKey(entry) in changes.value)),
+  ...Object.values(changes.value).flatMap(change => change.course_id
+    ? [
+        {
+          id: `new-${cellKey(change)}`,
+          class_group_id: classId.value,
+          slot_id: change.slot_id,
+          weekday: change.weekday,
+          course_id: change.course_id,
+          teacher_user_id: change.teacher_user_id,
+          room: change.room,
+        },
+      ]
+    : []),
+]);
+
+function sameLesson(change: LessonChange, saved: TimetableEntry | undefined): boolean {
+  return change.course_id === (saved?.course_id ?? null)
+    && change.teacher_user_id === (saved?.teacher_user_id ?? null)
+    && change.room === (saved?.room ?? null);
+}
+
+/** Changing something back is no change. */
+function change(items: LessonChange[]) {
+  const next = { ...changes.value };
+  for (const item of items) {
+    const key = cellKey(item);
+    if (sameLesson(item, savedEntries.value.find(entry => cellKey(entry) === key))) delete next[key];
+    else next[key] = item;
+  }
+  changes.value = next;
+}
+
+const draft = useDraft<LessonChange[]>({
+  name: () => termId.value && classId.value
+    ? `timetable:${termId.value}:${classId.value}`
+    : null,
+  enabled: () => timetable.value !== null,
+  read: () => changeCount.value > 0
+    ? Object.values(changes.value)
+    : null,
+  restore: (kept) => {
+    // Times and subjects may have been removed since.
+    const page = timetable.value;
+    change(kept.filter(item =>
+      page?.day.weekdays.includes(item.weekday)
+      && page.day.slots.some(slot => slot.id === item.slot_id && slot.kind === "lesson")
+      && (item.course_id === null || page.courses.some(course => course.id === item.course_id))));
+  },
+});
+// Each class and term keeps its own changes.
+watch([termId, classId], () => {
+  changes.value = {};
+}, { flush: "sync" });
+
+function discard() {
+  draft.clear();
+  changes.value = {};
+}
+
+async function saveAll() {
+  const result = await run(() => $fetch("/api/schedule/timetable/lesson", {
+    method: "PUT",
+    body: {
+      institution_id: institution.id,
+      academic_period_id: termId.value,
+      class_group_id: classId.value,
+      lessons: Object.values(changes.value),
+    },
+  }));
+  if (!result) return;
+  await refresh();
+  discard();
+}
 const usualTeachers = computed(() => new Map(
   (classData.value?.data.find(item => item.id === classId.value)?.subject_teachers ?? [])
     .map(item => [item.course_id, item.user_id]),
@@ -92,31 +174,17 @@ function edit(target: { weekday: number; slot: TimeSlot; entry: TimetableEntry |
   formOpen.value = true;
 }
 
-/** Puts the saved lesson into the page's data, so the grid does not have to reload. */
-function replaceLesson(entry: TimetableEntry | null) {
-  const page = timetable.value;
-  const target = cell.value;
-  if (!page || !target) return;
-  const person = staffData.value?.data.find(item => item.user_id === entry?.teacher_user_id);
-  data.value = {
-    data: {
-      ...page,
-      entries: [
-        ...page.entries.filter(item =>
-          !(item.class_group_id === classId.value && item.weekday === target.weekday && item.slot_id === target.slot.id)),
-        ...(entry
-          ? [entry]
-          : []),
-      ],
-      teachers: person && !page.teachers.some(item => item.id === person.user_id)
-        ? [
-            ...page.teachers,
-            { id: person.user_id, name: person.name },
-          ]
-        : page.teachers,
-    },
-  };
-}
+/** Names of teachers who are only in the changes so far. */
+const teachers = computed(() => {
+  const known = timetable.value?.teachers ?? [];
+  const added = new Set(Object.values(changes.value).flatMap(item => item.teacher_user_id ?? []));
+  return [
+    ...known,
+    ...(staffData.value?.data ?? [])
+      .filter(person => added.has(person.user_id) && !known.some(item => item.id === person.user_id))
+      .map(person => ({ id: person.user_id, name: person.name })),
+  ];
+});
 
 async function setPublished(published: boolean) {
   const confirmed = await confirm(published
@@ -214,7 +282,7 @@ async function copy(fromId: string) {
           :color="timetable.published ? 'neutral' : 'primary'"
           :variant="timetable.published ? 'outline' : 'solid'"
           :loading="pending"
-          :disabled="!timetable.published && timetable.entries.length === 0"
+          :disabled="changeCount > 0 || (!timetable.published && timetable.entries.length === 0)"
           @click="setPublished(!timetable.published)"
         />
       </div>
@@ -279,24 +347,48 @@ async function copy(fromId: string) {
           :entries="entries"
           :classes="timetable.classes"
           :courses="timetable.courses"
-          :teachers="timetable.teachers"
+          :teachers="teachers"
+          :unsaved="Object.keys(changes)"
           show="class"
           :editable="!closed"
           @pick="edit"
         />
+
+        <div
+          v-if="changeCount > 0"
+          class="sticky bottom-4 z-10 flex flex-wrap items-center justify-end gap-3 surface px-4 py-3 animate-rise"
+        >
+          <div class="me-auto space-y-0.5">
+            <p class="text-sm font-medium text-highlighted">
+              {{ t("schedule.timetable.unsaved", { count: changeCount }, changeCount) }}
+            </p>
+
+            <FormDraftStatus
+              :status="draft.status.value"
+              @discard="discard"
+            />
+          </div>
+
+          <UButton
+            :label="t('schedule.timetable.saveAll')"
+            icon="i-lucide-check"
+            :loading="pending"
+            @click="saveAll"
+          />
+        </div>
       </div>
     </div>
 
     <ScheduleLessonForm
       v-if="cell && timetable"
       v-model:open="formOpen"
-      :institution-id="institution.id"
       :class-id="classId"
       :cell="cell"
       :timetable="timetable"
+      :entries="entries"
       :staff="staffData?.data ?? []"
       :usual-teachers="usualTeachers"
-      @saved="replaceLesson"
+      @change="change"
     />
   </div>
 </template>

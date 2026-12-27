@@ -11,7 +11,10 @@ export default defineHandler(async (event) => {
     {
       method: "GET",
       path: "payments",
-      query,
+      query: {
+        ...query,
+        ids: query.ids?.join(","),
+      },
     },
     payload => paymentListResponseSchema.parse(payload),
   );

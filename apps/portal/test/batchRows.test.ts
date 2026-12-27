@@ -71,4 +71,29 @@ describe("adding several entries", () => {
     ]);
     expect(pastedCells("Core Mathematics")).toBeNull();
   });
+
+  it("checks email addresses, and finds one used twice", () => {
+    const people: BatchField[] = [
+      {
+        key: "email",
+        label: "Email",
+        type: "email",
+        required: true,
+      },
+    ];
+    const person = (key: number, email: string): BatchRow => ({
+      key,
+      values: { email },
+    });
+    expect(batchProblems([
+      person(1, "ama@school.test"),
+      person(2, "AMA@school.test "),
+      person(3, "ama"),
+      person(4, ""),
+    ], people, [])).toEqual({
+      2: { email: "repeated" },
+      3: { email: "email" },
+      4: { email: "required" },
+    });
+  });
 });
