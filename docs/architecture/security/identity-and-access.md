@@ -77,8 +77,9 @@ Rules:
   development; a missing binding outside development fails closed with `503`.
 - `identity-service` additionally throttles forgot-password, resend-verification and
   complete-signup mail to **3 per user and purpose per 15 minutes**.
-- Not yet implemented: account lockout/exponential backoff beyond rate limits, Turnstile, MFA and
-  audit events for auth actions. These are release gates for GA (see §4 and the roadmap).
+- Turnstile guards sign-up, password reset and applications once both keys are set. Each token is bound to
+  its form and to the school's address (`server/utils/humanCheck.ts`).
+- Not yet implemented: audit events for auth actions. These are release gates for GA (see §4 and the roadmap).
 
 ### 2.1.1 Implemented account lifecycle
 

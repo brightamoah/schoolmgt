@@ -5,7 +5,7 @@ export default defineHandler(async (event) => {
   const tenant = await resolveTenant(event);
   const input = await readValidatedBody(event, forgotPasswordRequestSchema.parse);
   await enforceRateLimit(event, "forgot-password", input.email);
-  await requireHumanCheck(event);
+  await requireHumanCheck(event, "forgot-password");
 
   return callService(
     event,

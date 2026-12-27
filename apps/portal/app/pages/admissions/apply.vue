@@ -153,7 +153,10 @@ async function submit(input: SubmitApplicationInput) {
           @submit="submit"
         />
 
-        <FormHumanCheck ref="humanCheck" />
+        <FormHumanCheck
+          ref="humanCheck"
+          action="application"
+        />
 
         <UAlert
           v-if="failure"

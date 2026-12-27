@@ -400,12 +400,20 @@ used because `$` characters in passwords are changed in the other format.
 ### 6.7 Optional: ask visitors to prove they are human
 
 Cloudflare Turnstile protects sign-up, forgotten passwords and online applications. It stays off until both
-keys are set; the portal refuses to start with only one.
+keys are set; with only one, the portal writes "The human check is OFF" to its log and works without it.
 
 1. In the Cloudflare dashboard open **Turnstile**, add a widget and enter the base domain, such as
    `kayanest.app`. It covers every school below it.
-2. Put the site key in `NUXT_PUBLIC_TURNSTILE_SITE_KEY` and the secret key in `NUXT_TURNSTILE_SECRET_KEY`,
-   as portal secrets like those above.
+2. Put the site key in `NUXT_PUBLIC_TURNSTILE_SITE_KEY` under `vars` in `apps/portal/wrangler.jsonc`. It is
+   public, so it can be committed. Staging already has one; give production its own widget.
+3. In the dashboard open the portal's Worker (`athena-portal-staging`), then **Settings → Variables and
+   Secrets → Add**. Choose **Secret**, name it `NUXT_TURNSTILE_SECRET_KEY` and paste the secret key. Never put
+   it in a file that is committed.
+4. After the next deploy, send a password reset on a school's address. In the dashboard the widget's
+   analytics should show one solved check. If the form answers "We could not confirm that you are a
+   person", the address is missing from the widget or the secret belongs to another widget.
+
+On your own computer, use Cloudflare's test keys from `apps/portal/.env.example`, not the real ones.
 
 Nothing needs setting up for the other protections: the content security policy, HSTS (production only) and
 the `DRAFT_RATE_LIMITER` binding are part of the code and `apps/portal/wrangler.jsonc`.

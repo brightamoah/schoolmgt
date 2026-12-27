@@ -91,7 +91,10 @@ async function submit() {
           />
         </UFormField>
 
-        <FormHumanCheck ref="humanCheck" />
+        <FormHumanCheck
+          ref="humanCheck"
+          action="forgot-password"
+        />
 
         <UButton
           type="submit"

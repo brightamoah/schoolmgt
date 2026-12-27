@@ -73,7 +73,7 @@ so it fails until the migrations are applied.
 | --- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | 1   | Hyperdrive + app role in every environment | Hyperdrive configs with caching disabled, runtime as `athena_app`, `db:doctor` clean in dev/staging/prod         |
 | 2   | Tenant provisioning                       | Built: system owners create a school, its address and its administrator's invitation in one step; audited. Left: suspending and closing a school |
-| 3   | Identity hardening                        | MFA for staff, Turnstile, lockout/backoff, auth audit events, DO/KV revocation, self-signup role decision         |
+| 3   | Identity hardening                        | Auth audit events, DO/KV revocation, self-signup role decision         |
 | 4   | Authorization PDP                         | Permission catalog; Cedar/ReBAC decision endpoint; deny-by-default tests                                          |
 | 5   | Internal auth phase 2                     | Dual-token rotation, then per-caller signed tokens ([ADR-0013](../../adr/0013-internal-service-authentication.md)); gateway bindings with timeout/circuit breaker |
 | 6   | Audit pipeline                            | Outbox → Queue → audit sink; hash chain; tamper-evident archive path                                              |
@@ -90,7 +90,7 @@ so it fails until the migrations are applied.
 
 ## 5. Not yet implemented / known limitations
 
-- Audit events for auth actions; MFA; Turnstile/CAPTCHA; account lockout/backoff beyond rate limits.
+- Audit events for auth actions. Turnstile: staging has its site key and waits for the secret; production needs its own widget.
 - Hyperdrive binding configuration (services use `NITRO_DATABASE_URL`).
 - SPF/DKIM verification of tenant From domains; DNS-rebinding/private-IP checks for SMTP hosts.
 - Argon2id; internal token rotation tooling (dual-token window); per-caller signed service tokens.

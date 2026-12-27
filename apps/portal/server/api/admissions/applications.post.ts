@@ -5,7 +5,7 @@ import { createError, defineHandler, readValidatedBody } from "nuxt/server";
 export default defineHandler(async (event) => {
   const tenant = await resolveTenant(event);
   await enforceRateLimit(event, "apply");
-  await requireHumanCheck(event);
+  await requireHumanCheck(event, "application");
   const input = await readValidatedBody(event, submitApplicationRequestSchema.parse);
 
   const { data: intakes } = await admissionsRequest(

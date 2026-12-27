@@ -58,7 +58,7 @@ flowchart LR
 | **WAF**               | Cloudflare managed rules + custom rules for Athena paths; OWASP Top 10; block known bad user agents |
 | **DDoS**              | Always-on L3/4 and L7 protection; adaptive rules for attack signatures                              |
 | **Bot Management**    | Score-based challenges on login, application, payment and password reset                            |
-| **Turnstile**         | Public forms, admissions, login, password reset; invisible/managed mode — **not yet implemented**   |
+| **Turnstile**         | Sign-up, password reset and applications; on once both keys are set. Sign-in uses a pause instead |
 | **API Shield**        | OpenAPI schema validation, JWT validation, mTLS for partner APIs, sequence mitigation               |
 | **Rate limiting**     | Edge rules planned. Implemented today in the portal: Workers Rate Limiting binding `AUTH_RATE_LIMITER`, 10 req / 60 s per IP and per subject (email/user) per tenant on all auth endpoints and the admin mail test; fails closed (503) when the binding is missing outside dev; approximate, per location |
 | **Waiting Room**      | Registration/results-day spikes; fair queue; bypass for staff/emergency                             |
@@ -117,7 +117,7 @@ See [Identity & access](identity-and-access.md) for the full model. Summary:
 - Portal re-validates every request with `identity-service` (30 s cache): revocation, suspension
   and role changes apply within 30 s.
 - Rate limits on every auth endpoint (see §3); identity throttles reset/verification mail.
-- Not yet implemented: MFA, Turnstile, lockout/backoff, audit events for auth actions.
+- Not yet implemented: audit events for auth actions.
 - Step-up authentication for money, roles, transcripts, bulk export.
 - SCIM provisioning/deprovisioning.
 - Break-glass with ticket, MFA, time bound, audit.

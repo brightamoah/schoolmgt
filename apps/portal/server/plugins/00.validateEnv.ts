@@ -15,7 +15,8 @@ export default definePlugin(() => {
   }
 
   if (Boolean(config.turnstileSecretKey) !== Boolean(config.public.turnstileSiteKey)) {
-    throw new Error("Set both NUXT_TURNSTILE_SECRET_KEY and NUXT_PUBLIC_TURNSTILE_SITE_KEY, or neither.");
+    // Not fatal: the site key arrives with a deploy and the secret separately, so one is always first.
+    console.error("[portal] The human check is OFF: set both NUXT_TURNSTILE_SECRET_KEY and NUXT_PUBLIC_TURNSTILE_SITE_KEY.");
   }
 
   for (const [key, value] of [

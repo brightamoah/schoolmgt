@@ -272,7 +272,10 @@ async function resend() {
           />
         </UFormField>
 
-        <FormHumanCheck ref="humanCheck" />
+        <FormHumanCheck
+          ref="humanCheck"
+          action="signup"
+        />
 
         <div class="pt-1">
           <UButton

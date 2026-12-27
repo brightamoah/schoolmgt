@@ -1,15 +1,19 @@
 <script lang="ts" setup>
+import type { HumanCheckAction } from "@athena/contracts";
 import { until } from "@vueuse/core";
 
 // Cloudflare Turnstile: Nuxt UI has nothing for this. Shows itself only when Cloudflare is in doubt, and not
 // at all until the site key is set. Send `headers()` with the form's request.
 type TurnstileOptions = {
   "sitekey": string;
+  "action": HumanCheckAction;
   "appearance": "interaction-only";
   "language": string;
   "theme": "light" | "dark";
   "callback": (token: string) => void;
   "expired-callback": () => void;
+  "before-interactive-callback": () => void;
+  "after-interactive-callback": () => void;
 };
 type Turnstile = {
   render: (element: HTMLElement, options: TurnstileOptions) => string;
@@ -17,9 +21,13 @@ type Turnstile = {
   remove: (id: string) => void;
 };
 
+const { action } = defineProps<{ action: HumanCheckAction }>();
+
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 /** How long a form waits for the check before it is sent without one, and refused with a clear message. */
-const WAIT_MS = 10_000;
+const WAIT_MS = 20_000;
+/** Longer once Cloudflare shows its checkbox, so people have time to tick it. */
+const CHECKBOX_WAIT_MS = 120_000;
 
 const siteKey = useRuntimeConfig().public.turnstileSiteKey;
 const { locale } = useI18n();
@@ -27,13 +35,17 @@ const colorMode = useColorMode();
 const box = useTemplateRef<HTMLElement>("box");
 
 const token = ref<string>("");
+const checkboxShown = ref<boolean>(false);
 let widget: string | undefined;
+/** A token works once: the next request needs a new one. */
+let used = false;
 const turnstile = () => (window as { turnstile?: Turnstile }).turnstile;
 
 function render() {
   if (!box.value || widget) return;
   widget = turnstile()?.render(box.value, {
     "sitekey": siteKey,
+    action,
     "appearance": "interaction-only",
     "language": locale.value,
     "theme": colorMode.value === "dark"
@@ -41,6 +53,8 @@ function render() {
       : "light",
     "callback": value => (token.value = value),
     "expired-callback": () => (token.value = ""),
+    "before-interactive-callback": () => (checkboxShown.value = true),
+    "after-interactive-callback": () => (checkboxShown.value = false),
   });
 }
 
@@ -59,15 +73,19 @@ onBeforeUnmount(() => {
   if (widget) turnstile()?.remove(widget);
 });
 
-/** The proof for one request; a token works once, so the next one is fetched right away. */
+/** The proof for one request. A retry asks for a new one first. */
 async function headers(): Promise<Record<string, string>> {
   if (!siteKey) return {};
-  if (!token.value) await until(token).toBeTruthy({ timeout: WAIT_MS });
-  const value = token.value;
-  token.value = "";
-  if (widget) turnstile()?.reset(widget);
-  return value
-    ? { "x-human-check": value }
+  if (used && widget) {
+    token.value = "";
+    checkboxShown.value = false;
+    turnstile()?.reset(widget);
+  }
+  await until(() => Boolean(token.value) || checkboxShown.value).toBe(true, { timeout: WAIT_MS });
+  if (checkboxShown.value) await until(token).toBeTruthy({ timeout: CHECKBOX_WAIT_MS });
+  used = Boolean(token.value);
+  return token.value
+    ? { "x-human-check": token.value }
     : {};
 }
 defineExpose({ headers });
