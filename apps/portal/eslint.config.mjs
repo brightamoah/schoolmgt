@@ -14,7 +14,6 @@ export default withNuxt(
           allowDefaultProject: [
             "drizzle.config.ts",
             "eslint.config.mjs",
-            "test/*.test.ts",
             "vitest.config.ts",
           ],
           defaultProject: "tsconfig.json",
