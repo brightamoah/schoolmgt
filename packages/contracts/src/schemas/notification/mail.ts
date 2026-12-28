@@ -85,7 +85,9 @@ export const queueMailRequestSchema = z.object({
   })).min(1).max(MAIL_QUEUE_LIMIT),
 });
 export type QueueMailRequest = z.input<typeof queueMailRequestSchema>;
-export const queueMailResponseSchema = apiEnvelopeSchema(z.object({ queued: z.number().int().nonnegative() }));
+export const queueMailResponseSchema = apiEnvelopeSchema(z.object({
+  queued: z.number().int().nonnegative(),
+}));
 
 /** What a queue message holds: ids only, never an address or a link. */
 export const mailJobSchema = z.object({
@@ -114,14 +116,18 @@ export const mailMessageSchema = z.object({
   sent_at: z.iso.datetime().nullable(),
 });
 export type MailMessage = z.infer<typeof mailMessageSchema>;
-export const mailMessageListQuerySchema = paginationQuerySchema.extend({ status: mailMessageStatusSchema.optional() });
+export const mailMessageListQuerySchema = paginationQuerySchema.extend({
+  status: mailMessageStatusSchema.optional(),
+});
 export const mailMessageListWithTenantQuerySchema = mailMessageListQuerySchema.extend({ tenant_id: uuidV7Schema });
 export const mailMessageListResponseSchema = paginatedSchema(mailMessageSchema);
 export type MailMessageListResponse = z.infer<typeof mailMessageListResponseSchema>;
 export const retryMailRequestSchema = z.object({ tenant_id: uuidV7Schema });
 
 /** `email` names the message in the toast and the audit log. */
-export const retryMailResponseSchema = apiEnvelopeSchema(z.object({ email: z.string() }));
+export const retryMailResponseSchema = apiEnvelopeSchema(z.object({
+  email: z.string(),
+}));
 
 /** How far the emails of one batch are. */
 export const mailBatchCountsSchema = z.object({

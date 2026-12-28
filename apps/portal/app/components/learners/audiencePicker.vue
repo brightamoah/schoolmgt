@@ -66,7 +66,11 @@ const names = reactive(new Map<string, string>());
 const photos = new Map<string, string | undefined>();
 function learnerItem(id: string): SelectMenuItem {
   const name = names.get(id) ?? "–";
-  return { label: name, value: id, avatar: personAvatar(id, name, photos.get(id)) };
+  return {
+    label: name,
+    value: id,
+    avatar: personAvatar(id, name, photos.get(id)),
+  };
 }
 watch(() => known, (items) => {
   for (const item of items) names.set(item.id, item.name);

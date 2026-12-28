@@ -95,4 +95,6 @@ export const emailAnnouncementResponseSchema = apiEnvelopeSchema(z.object({
 export const emailAnnouncementStepRequestSchema = emailAnnouncementWithTenantRequestSchema.extend({
   after: z.string().max(254).nullable(),
 });
-export const emailAnnouncementStepResponseSchema = apiEnvelopeSchema(z.object({ next: z.string().nullable() }));
+export const emailAnnouncementStepResponseSchema = apiEnvelopeSchema(z.object({
+  next: z.string().nullable(),
+}));

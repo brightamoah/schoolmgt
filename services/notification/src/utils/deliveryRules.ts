@@ -1,7 +1,13 @@
 import type { MailTemplate } from "@athena/contracts";
 
 /** Seconds to wait after each failed try. When they run out, the email has failed. */
-const RETRY_DELAYS = [60, 5 * 60, 20 * 60, 60 * 60, 3 * 60 * 60];
+const RETRY_DELAYS = [
+  60,
+  5 * 60,
+  20 * 60,
+  60 * 60,
+  3 * 60 * 60,
+];
 /** Emails that make no sense later: their link runs out, or they are about something that just happened. */
 const SHORT_LIVED = new Set<MailTemplate>([
   "verify_email",

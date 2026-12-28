@@ -750,7 +750,10 @@ export async function loadBillingOverview(
   const categories = await sumInvoicesByCategory(db, tenantId, institutionId, currency);
   const open = await summariseOpenInvoices(db, tenantId, institutionId, currency, today);
   const overdue = await listLongestOverdue(db, tenantId, institutionId, today, LONGEST_OVERDUE);
-  const billedIn = new Map(billed.map(row => [row.month, Number(row.amount ?? 0)]));
+  const billedIn = new Map(billed.map(row => [
+    row.month,
+    Number(row.amount ?? 0),
+  ]));
 
   return {
     summary,

@@ -39,7 +39,10 @@ export async function queueMail(event: H3Event, input: Required<Pick<QueueMailRe
   const keyring = getMailKeyring();
   const values = await Promise.all(input.messages.map(async (message): Promise<NewMailMessage> => {
     const data = message.data ?? {};
-    const { ciphertext } = await encryptSecret(JSON.stringify(data), { keyring, context: messageContext(tenantId) });
+    const { ciphertext } = await encryptSecret(JSON.stringify(data), {
+      keyring,
+      context: messageContext(tenantId),
+    });
     return {
       tenantId,
       template: message.template,
@@ -51,7 +54,9 @@ export async function queueMail(event: H3Event, input: Required<Pick<QueueMailRe
     };
   }));
   const ids = await withTenant(db, tenantId, tx => insertMailMessages(tx, values));
-  await dispatchMail(event, [{ tenantId, ids }]);
+  await dispatchMail(event, [
+    { tenantId, ids },
+  ]);
   return ids.length;
 }
 
@@ -70,7 +75,10 @@ export async function dispatchMail(event: H3Event, groups: { tenantId: string; i
         await queue.sendBatch(part.map(body => ({ body })));
       }
       catch (error) {
-        console.error("[notification] the queue refused messages", { jobs: part.length, error: describeError(error) });
+        console.error("[notification] the queue refused messages", {
+          jobs: part.length,
+          error: describeError(error),
+        });
         refused.push(...part);
       }
     }
@@ -90,7 +98,10 @@ async function deliverHere(db: Database, jobs: MailJob[]): Promise<void> {
       }
     }
     catch (error) {
-      console.error("[notification] delivery failed", { tenantId: job.tenant_id, error: describeError(error) });
+      console.error("[notification] delivery failed", {
+        tenantId: job.tenant_id,
+        error: describeError(error),
+      });
     }
   }
 }
@@ -103,7 +114,9 @@ export async function deliverMail(db: Database, { tenant_id: tenantId, ids }: Ma
   const errors = new Map<string, string>();
   const sent: string[] = [];
   // Each kind of email can have its own sender, so its own connection.
-  const purposes = [...new Set(claimed.map(row => mailPurposeOf[row.template]))];
+  const purposes = [
+    ...new Set(claimed.map(row => mailPurposeOf[row.template])),
+  ];
   for (const purpose of purposes) {
     const rows = claimed.filter(row => mailPurposeOf[row.template] === purpose);
     try {
@@ -115,9 +128,15 @@ export async function deliverMail(db: Database, { tenant_id: tenantId, ids }: Ma
       const keyring = getMailKeyring();
       const mails = await Promise.all(rows.map(async (row) => {
         const data = mailTemplateDataSchema.parse(JSON.parse(
-          await decryptSecret(row.dataCiphertext ?? "", { keyring, context: messageContext(tenantId) }),
+          await decryptSecret(row.dataCiphertext ?? "", {
+            keyring,
+            context: messageContext(tenantId),
+          }),
         ));
-        return { to: row.recipient, ...renderMail(row.template, data, color) };
+        return {
+          to: row.recipient,
+          ...renderMail(row.template, data, color),
+        };
       }));
       const results = await sendSmtpMails(resolved.smtp, mails);
       results.forEach((result, index) => {

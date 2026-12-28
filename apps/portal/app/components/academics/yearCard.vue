@@ -353,9 +353,7 @@ function periodActions(period: AcademicPeriod): DropdownMenuItem[][] {
         </li>
       </template>
 
-      <li
-        v-if="year.periods.length === 0"
-      >
+      <li v-if="year.periods.length === 0">
         <AppEmpty
           size="sm"
           icon="i-lucide-calendar-plus"

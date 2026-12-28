@@ -38,7 +38,12 @@ export default defineHandler(async (event) => {
   if (!message) {
     throw new HTTPError({ status: 409, statusText: "MAIL_NOT_FAILED", message: "This email did not fail." });
   }
-  await dispatchMail(event, [{ tenantId, ids: [id] }]);
+  await dispatchMail(event, [
+    {
+      tenantId,
+      ids: [id],
+    },
+  ]);
   return retryMailResponseSchema.parse({
     data: { email: message.recipient },
   });

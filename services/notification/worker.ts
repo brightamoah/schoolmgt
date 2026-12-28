@@ -1,5 +1,5 @@
-import type { ExecutionContext, MessageBatch, ScheduledController } from "@cloudflare/workers-types";
 import type { MailJob } from "@athena/contracts";
+import type { ExecutionContext, MessageBatch, ScheduledController } from "@cloudflare/workers-types";
 import app from "./.output/server/index.mjs";
 
 /**

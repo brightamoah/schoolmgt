@@ -41,7 +41,9 @@ async function queueOrSend(event: H3Event, input: NotifyInput): Promise<void> {
   if (!input.tenantId) return sendTenantMail(event, input);
   const body: QueueMailRequest = {
     tenant_id: input.tenantId,
-    messages: [{ to: input.to, template: input.template, data: input.data ?? {} }],
+    messages: [
+      { to: input.to, template: input.template, data: input.data ?? {} },
+    ],
   };
   await callNotification(event, "/internal/v1/mail/queue", body);
 }

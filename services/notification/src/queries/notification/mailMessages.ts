@@ -38,7 +38,13 @@ export async function markMailSent(db: DbClient, tenantId: string, ids: string[]
   if (ids.length === 0) return;
   await db
     .update(mailMessages)
-    .set({ status: "sent", sentAt: now, dataCiphertext: null, lastError: null, claimedAt: null })
+    .set({
+      status: "sent",
+      sentAt: now,
+      dataCiphertext: null,
+      lastError: null,
+      claimedAt: null,
+    })
     .where(and(eq(mailMessages.tenantId, tenantId), inArray(mailMessages.id, ids)));
 }
 
@@ -124,7 +130,11 @@ export async function countMailBatches(
   batchIds: string[],
 ): Promise<Record<string, MailBatchCounts>> {
   const rows = await db
-    .select({ batchId: mailMessages.batchId, status: mailMessages.status, total: count() })
+    .select({
+      batchId: mailMessages.batchId,
+      status: mailMessages.status,
+      total: count(),
+    })
     .from(mailMessages)
     .where(and(eq(mailMessages.tenantId, tenantId), inArray(mailMessages.batchId, batchIds)))
     .groupBy(mailMessages.batchId, mailMessages.status);

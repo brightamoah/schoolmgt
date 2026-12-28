@@ -31,7 +31,12 @@ export default defineHandler(async (event) => {
   });
 
   const groups = new Map<string, string[]>();
-  for (const { id, tenantId } of overdue) groups.set(tenantId, [...groups.get(tenantId) ?? [], id]);
+  for (const { id, tenantId } of overdue) {
+    groups.set(tenantId, [
+      ...groups.get(tenantId) ?? [],
+      id,
+    ]);
+  }
   await dispatchMail(event, [...groups].map(([tenantId, ids]) => ({ tenantId, ids })));
   return {
     data: { queued: overdue.length, deleted },

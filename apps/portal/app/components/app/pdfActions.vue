@@ -20,7 +20,9 @@ const busy = ref<"save" | "print" | null>(null);
 const progress = ref<string>("");
 
 async function create(): Promise<Blob | null> {
-  const found = [...document.querySelectorAll<HTMLElement>(sheets)];
+  const found = [
+    ...document.querySelectorAll<HTMLElement>(sheets),
+  ];
   if (found.length === 0) return null;
   const { createPdf } = await import("~/lib/pdf");
   return createPdf(found, {

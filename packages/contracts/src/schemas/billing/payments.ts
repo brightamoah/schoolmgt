@@ -129,7 +129,12 @@ export type BillingSummary = z.infer<typeof billingSummarySchema>;
 export const billingSummaryResponseSchema = apiEnvelopeSchema(billingSummarySchema);
 
 /** How long money has been waiting for: not due yet, or days after the due date. */
-export const owedAgeSchema = z.enum(["not_due", "up_to_30", "up_to_60", "over_60"]);
+export const owedAgeSchema = z.enum([
+  "not_due",
+  "up_to_30",
+  "up_to_60",
+  "over_60",
+]);
 export type OwedAge = z.infer<typeof owedAgeSchema>;
 
 /** Everything the fees overview shows, in one answer. */

@@ -11,13 +11,29 @@ describe("retries", () => {
   });
 
   it("stops early for links that run out", () => {
-    expect(nextRetry({ template: "reset_password", attempts: 2, createdAt: minutesAgo(2) }, now)).toBe(300);
-    expect(nextRetry({ template: "reset_password", attempts: 3, createdAt: minutesAgo(50) }, now)).toBeNull();
-    expect(nextRetry({ template: "invitation", attempts: 3, createdAt: minutesAgo(50) }, now)).toBe(1200);
+    expect(nextRetry({
+      template: "reset_password",
+      attempts: 2,
+      createdAt: minutesAgo(2),
+    }, now)).toBe(300);
+    expect(nextRetry({
+      template: "reset_password",
+      attempts: 3,
+      createdAt: minutesAgo(50),
+    }, now)).toBeNull();
+    expect(nextRetry({
+      template: "invitation",
+      attempts: 3,
+      createdAt: minutesAgo(50),
+    }, now)).toBe(1200);
   });
 });
 
 it("splits a list into parts", () => {
-  expect(chunk([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
+  expect(chunk([1, 2, 3, 4, 5], 2)).toEqual([
+    [1, 2],
+    [3, 4],
+    [5],
+  ]);
   expect(chunk([], 2)).toEqual([]);
 });

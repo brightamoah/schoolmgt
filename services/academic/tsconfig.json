@@ -4,5 +4,5 @@
     "types": ["@cloudflare/workers-types", "node"],
     "noEmit": true
   },
-  "include": ["vitest.config.ts", "src/**/*.ts", "test/**/*.ts", "nitro.config.ts"]
+  "include": ["vitest.config.ts", "worker.ts", "output.d.ts", "src/**/*.ts", "test/**/*.ts", "nitro.config.ts"]
 }
