@@ -225,10 +225,12 @@ Do this with a new test school, or save nothing: the preview already shows every
 
 | # | Do | Expect |
 |---|---|---|
-| 6.1 | People › Invitations › Invite people: fill three rows (registrar, teacher, auditor) and send them together | A progress bar, then three pending invitations and three emails in the terminal |
+| 6.1 | People › Invitations › Invite people: fill three rows (registrar, teacher, auditor) and send them together | The form closes at once with one message; three pending invitations, and three emails in the terminal shortly after |
 | 6.2 | Open each link in its own browser and set a password | Each person reaches a dashboard with only their menus |
 | 6.3 | Open a used link again | Refused |
 | 6.4 | Invite someone, revoke it, then open the link | Refused |
+| 6.4a | Invite someone with a wrong email address, then choose **Edit** in the invitation's menu and correct it | A new email goes to the corrected address and its link works. The link in the first email is refused; "Show accepted and revoked" lists the first invitation as revoked |
+| 6.4b | Edit an invitation and use the address of a member | Refused with the reason; the invitation stays as it was |
 | 6.5 | As admin, try to change your own role | Not possible |
 | 6.6 | Academics › Classes: assign the teacher to JHS 1 A | Teacher shown on the class |
 | 6.7 | As the teacher, type `/settings/institution` in the address bar | Blocked |
@@ -305,7 +307,7 @@ Use a class other than JHS 1 A, so section 9 still finds four learners there.
 | 7.25 | Tick a few learners in the list and choose **Print ID cards** | Only their cards |
 | 7.26 | A learner's page › ID card | The same card, with the learner's current photo |
 | 7.27 | Learners › **Invite families**: choose a class | How many guardians can be invited, have no email, or already have access. Each guardian is listed once |
-| 7.28 | Send them | A progress bar; those refused are listed with the reason, the others are sent |
+| 7.28 | Send them | The answer comes at once, however many there are. Those refused are listed with the reason; the others get their email shortly after |
 
 ## 8. Attendance
 
@@ -513,6 +515,10 @@ Use addresses you own: these steps send real emails when mail is set up.
 | 12d.7 | Settings › Attendance: turn on "Tell guardians about absences", then submit a register with an absent learner | The main contact gets one email |
 | 12d.8 | Add a holiday for today in Schedule, then open another class's register | It cannot be taken, and the page says it is a holiday |
 | 12d.9 | Fees › Invoices: choose unpaid invoices, Send reminder, then again | Emails arrive once; the second time says no reminders were sent |
+| 12d.9a | Fees › Invoices: open an invoice, choose **Email**, add a message and send | First how many emails go out. The guardian's email lists every line, the total, what is paid and what is left |
+| 12d.9b | Tick several invoices and choose **Email**; then clear them, filter by class and choose **Email all** | Only the ticked ones, then everything the filter finds. Cancelled invoices are never sent |
+| 12d.9c | The same with a learner whose guardians have no email address | The learner is named before sending and left out |
+| 12d.9d | Open the email of a guardian without portal access, then one with it | Only the second has a button that opens the invoice |
 | 12d.10 | Mark sheet › Import marks: download the class list, fill it in and choose it | The marks are filled in but not saved until you save |
 | 12d.11 | Settings › Email › Sent emails | The emails above with their status; click one for its details |
 | 12d.12 | After hosting: save a wrong mail server password, invite somebody, then open Sent emails | The invitation is **Waiting** with the reason. Correct the password: it is sent at the next try |
@@ -531,7 +537,10 @@ Use addresses you own: these steps send real emails when mail is set up.
 | # | Do | Expect |
 |---|---|---|
 | 13.1 | Open the dashboard with the browser's Network tab filtered on `/api/` | One `/api/dashboard` request; all sections appear together |
-| 13.2 | Compare the charts with sections 7–8 | 4 learners by level, today's attendance by class |
+| 13.2 | Compare the charts with sections 7–8 | 4 learners by level, today's attendance by class. Donuts and pies list each part with its value and percentage |
+| 13.2a | Click a bar of learners by level, then a part of learners by sex | The learner list opens with that filter and as many learners as the chart says |
+| 13.2b | Fees › Overview: click a part of each chart | A panel lists the invoices or payments; its total is the value in the chart |
+| 13.2c | Attendance › Reports: click a part of the donut | The learners with those marks, the most first |
 | 13.3 | Stop only the academic service, then reload | Its sections show an error; the rest of the page still works |
 | 13.4 | Switch to French and Spanish | Menus, forms and errors are translated |
 | 13.5 | Try dark mode and a phone-sized window | Nothing overlaps; the menu becomes a drawer |

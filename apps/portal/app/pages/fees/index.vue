@@ -86,6 +86,7 @@ async function onPaid(payment: Payment) {
         <FeesOverviewCharts
           v-if="summary.billed_minor > 0"
           :overview="overview"
+          :institution="institution"
         />
 
         <section

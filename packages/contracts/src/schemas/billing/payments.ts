@@ -144,6 +144,7 @@ export const billingOverviewSchema = z.object({
   billed_by_month: billingSummarySchema.shape.by_month,
   /** Null level: learners without a class now. In the order of the levels. */
   by_level: z.array(z.object({
+    level_id: uuidV7Schema.nullable(),
     level: z.string().nullable(),
     paid_minor: minorAmountSchema,
     owed_minor: minorAmountSchema,

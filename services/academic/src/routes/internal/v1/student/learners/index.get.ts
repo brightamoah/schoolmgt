@@ -26,6 +26,7 @@ export default defineHandler(async (event): Promise<LearnerListResponse> => {
   const filters = {
     search: query.search,
     status: query.status,
+    sex: query.sex,
     houseId: query.house_id,
     academicYearId: query.academic_year_id,
     levelId: query.level_id,

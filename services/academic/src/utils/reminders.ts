@@ -3,11 +3,30 @@ import type { DbClient } from "@athena/database";
 import { REMINDER_PAUSE_DAYS } from "@athena/contracts";
 import { listInvoiceLearnerIds, listOpenInvoices, listRemindedSince } from "../queries/billing/reminders";
 
+/**
+ * Who gets mail about a learner's fees: the guardians who pay, else the primary contact, else anyone with an
+ * address, so a family is only left out when nobody can be reached. One email per address.
+ */
+export function whoPays<T extends { isPrimary: boolean; isFeePayer: boolean; guardian: { email: string | null } }>(links: T[]): T[] {
+  const reachable = [
+    ...new Map(links.filter(link => link.guardian.email).map(link => [
+      link.guardian.email!.toLowerCase(),
+      link,
+    ])).values(),
+  ];
+  const payers = reachable.filter(link => link.isFeePayer);
+  if (payers.length > 0) return payers;
+  const primary = reachable.filter(link => link.isPrimary);
+  return primary.length > 0
+    ? primary
+    : reachable;
+}
+
 type Scope = { tenantId: string; institutionId: string; currency: string };
 
 /**
  * One reminder per learner behind the chosen invoices, for the whole balance. Goes to the guardians who
- * pay, or else the primary contact.
+ * pay, see `whoPays`.
  */
 export async function prepareReminders(db: DbClient, { tenantId, institutionId, currency }: Scope, invoiceIds: string[]) {
   const learnerIds = await listInvoiceLearnerIds(db, tenantId, institutionId, invoiceIds);
@@ -24,11 +43,7 @@ export async function prepareReminders(db: DbClient, { tenantId, institutionId, 
       if (row.dueOn < known.due_on) known.due_on = row.dueOn;
       continue;
     }
-    const links = row.learner.guardianLinks.filter(link => link.guardian.email);
-    const payers = links.filter(link => link.isFeePayer);
-    const chosen = payers.length > 0
-      ? payers
-      : links.filter(link => link.isPrimary);
+    const chosen = whoPays(row.learner.guardianLinks);
     byLearner.set(row.learnerId, {
       learner_id: row.learnerId,
       learner_name: `${row.learner.firstName} ${row.learner.lastName}`,

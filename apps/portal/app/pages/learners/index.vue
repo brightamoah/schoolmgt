@@ -10,10 +10,11 @@ import type {
   LearnerExportResponse,
   LearnerListItem,
   LearnerListResponse,
-  LearnerStatus,
+  LearnerSexFilter,
+  LearnerStatusFilter,
 } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
-import { LEARNER_EXPORT_LIMIT, learnerStatusSchema } from "@athena/contracts";
+import { LEARNER_EXPORT_LIMIT, learnerSexFilterSchema, learnerStatusFilterSchema, learnerStatusSchema, uuidV7Schema } from "@athena/contracts";
 
 definePageMeta({
   layout: "dashboard",
@@ -32,20 +33,33 @@ const { can } = usePermissions();
 
 /** Filters use "all" because Reka UI selects cannot hold an empty value. */
 const ALL = "all";
+const NO_LEVEL = "none";
 
 const canManage = computed<boolean>(() => can("learners.manage"));
 const institutionId = computed(() => current.value?.id);
 
-const statusFilter = ref<LearnerStatus | typeof ALL>("active");
-const levelFilter = ref<string>(ALL);
+// Charts link here with the learners behind one of their parts.
+const { query: asked } = useRoute();
+const askedStatus = learnerStatusFilterSchema.safeParse(asked.status);
+const askedLevel = uuidV7Schema.safeParse(asked.level);
+const askedSex = learnerSexFilterSchema.safeParse(asked.sex);
+const statusFilter = ref<LearnerStatusFilter | typeof ALL>(asked.status === ALL
+  ? ALL
+  : askedStatus.data ?? "active");
+const levelFilter = ref<string>(asked.level === NO_LEVEL
+  ? NO_LEVEL
+  : askedLevel.data ?? ALL);
+const sexFilter = ref<LearnerSexFilter | typeof ALL>(askedSex.data ?? ALL);
 const classFilter = ref<string>(ALL);
 const houseFilter = ref<string>(ALL);
 const formOpen = ref<boolean>(false);
 
 /** Kept while moving between pages of the list. */
 const selection = ref<Record<string, boolean>>({});
-watch(institutionId, () => {
+watch(institutionId, (_, previous) => {
   selection.value = {};
+  // The first school becoming known is not a change of school.
+  if (!previous) return;
   levelFilter.value = ALL;
   classFilter.value = ALL;
   houseFilter.value = ALL;
@@ -109,6 +123,7 @@ function filterValue(value: string): string | undefined {
 
 const listFilters = computed(() => ({
   status: filterValue(statusFilter.value),
+  sex: filterValue(sexFilter.value),
   level_id: filterValue(levelFilter.value),
   class_group_id: filterValue(classFilter.value),
   house_id: filterValue(houseFilter.value),
@@ -147,6 +162,7 @@ const filtered = computed<boolean>(() =>
   || levelFilter.value !== ALL
   || classFilter.value !== ALL
   || houseFilter.value !== ALL
+  || sexFilter.value !== ALL
   || statusFilter.value !== "active");
 
 useWhenSchoolKnown(institutionId, [
@@ -163,8 +179,24 @@ const statusItems = computed<SelectMenuItem[]>(() => [
     label: t("learners.filters.anyStatus"),
     value: ALL,
   },
+  {
+    label: t("learners.filters.current"),
+    value: "current",
+  },
   ...learnerStatusSchema.options.map(value => ({
     label: t(`learners.statuses.${value}`),
+    value,
+  })),
+]);
+const sexItems = computed<SelectMenuItem[]>(() => [
+  {
+    label: t("learners.filters.anySex"),
+    value: ALL,
+  },
+  ...learnerSexFilterSchema.options.map(value => ({
+    label: value === "unknown"
+      ? t("admin.dashboard.analytics.notRecorded")
+      : t(`learners.sex.${value}`),
     value,
   })),
 ]);
@@ -176,6 +208,10 @@ const levelItems = computed<SelectMenuItem[]>(() => [
     value: ALL,
   },
   ...levels.value.map(level => ({ label: level.name, value: level.id })),
+  {
+    label: t("admin.dashboard.analytics.noLevel"),
+    value: NO_LEVEL,
+  },
 ]);
 const classItems = computed<SelectMenuItem[]>(() => [
   {
@@ -250,6 +286,7 @@ function clearFilters() {
   levelFilter.value = ALL;
   classFilter.value = ALL;
   houseFilter.value = ALL;
+  sexFilter.value = ALL;
 }
 
 const { run, pending: exporting } = useApiAction();
@@ -372,6 +409,14 @@ function onSaved(learner: Learner) {
           value-key="value"
           :aria-label="t('learners.form.house')"
           class="min-w-36 flex-1 sm:w-40 sm:flex-none"
+        />
+
+        <USelectMenu
+          v-model="sexFilter"
+          :items="sexItems"
+          value-key="value"
+          :aria-label="t('learners.form.sex')"
+          class="min-w-36 flex-1 sm:w-36 sm:flex-none"
         />
 
         <UButton

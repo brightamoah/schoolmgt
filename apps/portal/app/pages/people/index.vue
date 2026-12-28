@@ -11,7 +11,11 @@ const { run } = useApiAction();
 
 const canManage = computed<boolean>(() => can("people.manage"));
 
-const group = ref<MemberGroup>("all");
+/** The dashboard links here with a group. */
+const asked = String(useRoute().query.group ?? "");
+const group = ref<MemberGroup>(["staff", "guardians", "learners"].includes(asked)
+  ? asked as MemberGroup
+  : "all");
 const inviteOpen = ref<boolean>(false);
 const roleOpen = ref<boolean>(false);
 const editing = ref<Member | null>(null);

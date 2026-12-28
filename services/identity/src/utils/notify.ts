@@ -1,6 +1,6 @@
 import type { MailTemplate, QueueMailRequest } from "@athena/contracts";
 import type { H3Event } from "nitro/h3";
-import { sendMailRequestSchema } from "@athena/contracts";
+import { MAIL_QUEUE_LIMIT, sendMailRequestSchema } from "@athena/contracts";
 import { postToService } from "@athena/platform";
 import { useRuntimeConfig } from "nitro/runtime-config";
 import { getBindings } from "./bindings";
@@ -75,6 +75,36 @@ async function deliver(event: H3Event, input: NotifyInput): Promise<void> {
         ? error.message
         : String(error),
     });
+  }
+}
+
+/** One tenant's emails, handed to the queue in as few requests as possible. Also sent after the answer. */
+export function sendAuthMails(event: H3Event, tenantId: string, messages: QueueMailRequest["messages"]): void {
+  if (messages.length === 0) return;
+  void event.req.waitUntil?.(deliverMany(event, tenantId, messages));
+}
+
+async function deliverMany(event: H3Event, tenantId: string, messages: QueueMailRequest["messages"]): Promise<void> {
+  for (let start = 0; start < messages.length; start += MAIL_QUEUE_LIMIT) {
+    const part: QueueMailRequest = {
+      tenant_id: tenantId,
+      messages: messages.slice(start, start + MAIL_QUEUE_LIMIT),
+    };
+    try {
+      await callNotification(event, "/internal/v1/mail/queue", part).catch(async () => {
+        await new Promise(resolve => setTimeout(resolve, RETRY_AFTER_MS));
+        await callNotification(event, "/internal/v1/mail/queue", part);
+      });
+    }
+    catch (error) {
+      console.error("[identity] emails could not be queued", {
+        tenantId,
+        emails: part.messages.length,
+        error: error instanceof Error
+          ? error.message
+          : String(error),
+      });
+    }
   }
 }
 

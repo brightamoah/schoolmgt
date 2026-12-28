@@ -15,6 +15,22 @@ export async function findUserByEmail(db: DbClient, email: string) {
   });
 }
 
+/** Users of these addresses, with their membership in the tenant. */
+export async function listUsersByEmail(db: DbClient, tenantId: string, emails: string[]) {
+  return db.query.users.findMany({
+    where: {
+      email: { in: emails },
+    },
+    columns: { id: true, email: true, emailVerifiedAt: true },
+    with: {
+      memberships: {
+        where: { tenantId },
+        columns: { status: true },
+      },
+    },
+  });
+}
+
 export async function findUserById(db: DbClient, userId: string) {
   return db.query.users.findFirst({
     where: { id: userId },

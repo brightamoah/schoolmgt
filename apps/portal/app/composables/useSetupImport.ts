@@ -1,4 +1,4 @@
-import type { AcademicYear, Institution, PeriodKind } from "@athena/contracts";
+import type { AcademicYear, Institution, InvitePeopleResponse, PeriodKind } from "@athena/contracts";
 import type { PlannedTerm, SchoolRecords, SetupEntry, SetupKey } from "~/utils/setupSheets";
 import { hasBreak, MAX_NEW_ITEMS } from "@athena/contracts";
 
@@ -267,7 +267,10 @@ export function useSetupImport() {
       }
 
       // ── Invitations last: they reach people, and may have to wait ──
-      for (const entry of of("staff")) await invite(entry);
+      const staff = of("staff");
+      for (let start = 0; start < staff.length; start += MAX_NEW_ITEMS) {
+        await invite(staff.slice(start, start + MAX_NEW_ITEMS));
+      }
       return institutionId;
     }
     finally {
@@ -276,17 +279,27 @@ export function useSetupImport() {
     }
   }
 
-  async function invite(entry: SetupEntry) {
+  /** One request for all of them; whoever is refused is kept with the reason. */
+  async function invite(entries: SetupEntry[]) {
     for (let tries = 1; ; tries++) {
       try {
-        await $fetch("/api/people/invitations", { method: "POST", body: entry.body });
-        settle([entry]);
+        const { data } = await $fetch<InvitePeopleResponse>("/api/people/invitations", {
+          method: "POST",
+          body: {
+            items: entries.map(entry => entry.body),
+          },
+        });
+        const reasons = new Map(data.refused.map(item => [
+          item.index,
+          t(`apiErrors.${item.code}`),
+        ]));
+        for (const [index, entry] of entries.entries()) settle([entry], reasons.get(index));
         return;
       }
       catch (error) {
         const limited = (error as { status?: number } | null)?.status === 429;
         if (!limited || tries === INVITE_TRIES) {
-          settle([entry], describeError(error).description);
+          settle(entries, describeError(error).description);
           return;
         }
         waiting.value = true;

@@ -11,6 +11,12 @@ const { run } = useApiAction();
 const canManage = computed<boolean>(() => can("people.manage"));
 const showClosed = ref<boolean>(false);
 const inviteOpen = ref<boolean>(false);
+const editOpen = ref<boolean>(false);
+const editing = ref<Invitation | null>(null);
+function edit(invitation: Invitation) {
+  editing.value = invitation;
+  editOpen.value = true;
+}
 
 const { data, status, error, refresh } = useFetch<InvitationListResponse>("/api/people/invitations", {
   method: "GET",
@@ -63,6 +69,11 @@ function actions(invitation: Invitation): DropdownMenuItem[][] {
   if (invitation.status !== "pending" && invitation.status !== "expired") return [];
   return [
     [
+      {
+        label: t("common.edit"),
+        icon: "i-lucide-pencil",
+        onSelect: () => edit(invitation),
+      },
       {
         label: t("people.invitations.resend"),
         icon: "i-lucide-send",
@@ -196,6 +207,14 @@ function actions(invitation: Invitation): DropdownMenuItem[][] {
       v-if="canManage"
       v-model:open="inviteOpen"
       @invited="refresh()"
+    />
+
+    <PeopleEditInvitationForm
+      v-if="canManage && editing"
+      :key="editing.id"
+      v-model:open="editOpen"
+      :invitation="editing"
+      @saved="refresh()"
     />
   </div>
 </template>

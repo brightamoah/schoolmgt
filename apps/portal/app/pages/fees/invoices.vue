@@ -8,9 +8,10 @@ import type {
   Invoice,
   InvoiceFilter,
   InvoiceListResponse,
+  InvoiceSelection,
 } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
-import { invoiceFilterSchema, MAX_BULK_INVOICES, MAX_REMINDER_INVOICES } from "@athena/contracts";
+import { invoiceFilterSchema, MAX_BULK_INVOICES, MAX_EMAIL_INVOICES, MAX_REMINDER_INVOICES } from "@athena/contracts";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
@@ -161,6 +162,21 @@ async function remind() {
   if (result) selection.value = {};
 }
 
+const emailOpen = ref<boolean>(false);
+const emailed = ref<InvoiceSelection>({ kind: "matching" });
+/** The chosen invoices, or everything the filter and the search show. */
+function email(kind: "chosen" | "matching") {
+  emailed.value = kind === "chosen"
+    ? { kind, invoice_ids: selectedIds.value }
+    : {
+        kind,
+        state: filter.value,
+        search: term.value.trim() || undefined,
+        class_group_id: classFilter.value,
+      };
+  emailOpen.value = true;
+}
+
 /** Exports what the filter and the search show, not only this page. */
 const exportLink = computed(() => localePath({
   path: "/invoices",
@@ -265,6 +281,16 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
 
         <UButton
           v-if="canManage"
+          :label="t('fees.email.all')"
+          icon="i-lucide-mail"
+          color="neutral"
+          variant="outline"
+          :disabled="total === 0"
+          @click="email('matching')"
+        />
+
+        <UButton
+          v-if="canManage"
           :label="t('fees.issue.action')"
           icon="i-lucide-send"
           @click="formOpen = true"
@@ -364,8 +390,18 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
 
       <template v-if="canManage">
         <UButton
-          :label="t('fees.remind.action')"
+          :label="t('fees.email.action')"
           icon="i-lucide-mail"
+          color="neutral"
+          variant="outline"
+          size="sm"
+          :disabled="selectedIds.length > MAX_EMAIL_INVOICES"
+          @click="email('chosen')"
+        />
+
+        <UButton
+          :label="t('fees.remind.action')"
+          icon="i-lucide-bell"
           color="neutral"
           variant="outline"
           size="sm"
@@ -406,6 +442,13 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
     />
 
     <template v-if="canManage">
+      <FeesEmailForm
+        v-model:open="emailOpen"
+        :institution="institution"
+        :selection="emailed"
+        @sent="selection = {}"
+      />
+
       <FeesIssueForm
         v-model:open="formOpen"
         :institution="institution"

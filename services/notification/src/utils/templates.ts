@@ -26,6 +26,32 @@ function value(data: TemplateData, key: string, fallback: string): string {
     : fallback;
 }
 
+/** `label<tab>value` per line, as a table in the email's own words. */
+function readPairs(text: string): [string, string][] {
+  return text.split("\n").filter(Boolean).map((line) => {
+    const [label = "", ...rest] = line.split("\t");
+    return [
+      label,
+      rest.join(" "),
+    ];
+  });
+}
+
+function pairTable(rows: [string, string][], totals: [string, string][]): string {
+  if (rows.length + totals.length === 0) return "";
+  const row = ([label, text]: [string, string], isTotal: boolean) => {
+    const weight = isTotal
+      ? "font-weight:600;color:#1f2328"
+      : "color:#57606a";
+    return `<tr><td style="padding:8px 12px 8px 0;border-top:1px solid #d8dee4;${weight}">${escapeHtml(label)}</td>`
+      + `<td align="right" style="padding:8px 0;border-top:1px solid #d8dee4;white-space:nowrap;${isTotal
+        ? "font-weight:600"
+        : ""}">${escapeHtml(text)}</td></tr>`;
+  };
+  return `<table width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 0;font-size:14px;line-height:1.5;border-bottom:1px solid #d8dee4">${
+    rows.map(item => row(item, false)).join("")}${totals.map(item => row(item, true)).join("")}</table>`;
+}
+
 interface PageOptions {
   tenantName: string;
   heading: string;
@@ -285,6 +311,8 @@ export function renderMail(template: MailTemplate, data: TemplateData, color: Th
 
     case "notice": {
       const message = value(data, "message", "");
+      const rows = readPairs(value(data, "rows", ""));
+      const totals = readPairs(value(data, "totals", ""));
       const heading = value(data, "heading", `News from ${tenantName}`);
       const footnote = value(data, "footnote", `You receive this because ${tenantName} has you as a guardian.`);
       return {
@@ -294,6 +322,15 @@ export function renderMail(template: MailTemplate, data: TemplateData, color: Th
           `Hello ${recipient},`,
           "",
           message,
+          ...(rows.length + totals.length > 0
+            ? [
+                "",
+                ...[
+                  ...rows,
+                  ...totals,
+                ].map(([label, text]) => `${label}: ${text}`),
+              ]
+            : []),
           ...(actionUrl
             ? ["", actionUrl]
             : []),
@@ -304,7 +341,8 @@ export function renderMail(template: MailTemplate, data: TemplateData, color: Th
           tenantName,
           heading,
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
-                 <p style="margin:0;white-space:pre-line">${escapeHtml(message)}</p>`,
+                 <p style="margin:0;white-space:pre-line">${escapeHtml(message)}</p>
+                 ${pairTable(rows, totals)}`,
           actionLabel: value(data, "action_label", "Open Athena"),
           actionUrl,
           footnote: escapeHtml(footnote),

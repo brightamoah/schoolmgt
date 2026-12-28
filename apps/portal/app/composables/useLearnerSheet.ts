@@ -41,6 +41,7 @@ function camelCase(value: string): string {
 
 /** The headings and words of the learner spreadsheet in the page's language. */
 export function useLearnerSheet() {
+  const optionWords = useOptionWords();
   const { t, locale } = useI18n();
 
   const labels = computed<Record<SheetColumn, string>>(() => Object.fromEntries(sheetColumns.map((column) => {
@@ -96,6 +97,11 @@ export function useLearnerSheet() {
     const lists: Partial<Record<string, TemplateList>> = {
       sex: {
         values: learnerSexSchema.options.map(value => choiceLabel("sex", value)),
+      },
+      // Schools use other titles too, so the list only suggests.
+      title: {
+        values: optionWords("titles"),
+        open: true,
       },
       residency: {
         values: residencySchema.options.map(value => choiceLabel("residency", value)),

@@ -1,9 +1,9 @@
 import type { AssignableRole, FamilySubjectType } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { invitations } from "@athena/database";
-import { and, eq, gt, isNull, lte } from "drizzle-orm";
+import { and, eq, gt, inArray, isNull, lte } from "drizzle-orm";
 
-type CreateInvitationInput = {
+export type CreateInvitationInput = {
   tenantId: string;
   email: string;
   name: string;
@@ -60,6 +60,25 @@ export async function findOpenInvitationByEmail(db: DbClient, tenantId: string, 
   return invitation ?? null;
 }
 
+/** Open invitations (expired ones included) for any of these addresses. */
+export async function listOpenInvitationsByEmail(db: DbClient, tenantId: string, emails: string[]) {
+  return db.query.invitations.findMany({
+    where: {
+      tenantId,
+      email: { in: emails },
+      acceptedAt: { isNull: true },
+      revokedAt: { isNull: true },
+    },
+    columns: {
+      id: true,
+      email: true,
+      subjectType: true,
+      subjectId: true,
+      lastSentAt: true,
+    },
+  });
+}
+
 /** A pending (open and unexpired) invitation by the hash of its emailed token. */
 export async function findPendingInvitationByTokenHash(
   db: DbClient,
@@ -84,6 +103,32 @@ export async function findPendingInvitationByTokenHash(
 export async function createInvitation(db: DbClient, input: CreateInvitationInput) {
   const [invitation] = await db.insert(invitations).values(input).returning();
   return invitation ?? null;
+}
+
+/** Saves many together. An address that got an open invitation in the meantime is left out of the answer. */
+export async function createInvitations(db: DbClient, values: CreateInvitationInput[]) {
+  if (values.length === 0) return [];
+  return db.insert(invitations).values(values).onConflictDoNothing().returning();
+}
+
+/** Revokes open invitations and returns the ids of those that were still open. */
+export async function revokeInvitations(db: DbClient, tenantId: string, ids: string[]): Promise<Set<string>> {
+  if (ids.length === 0) return new Set();
+  const revoked = await db
+    .update(invitations)
+    .set({
+      revokedAt: new Date(),
+    })
+    .where(
+      and(
+        inArray(invitations.id, ids),
+        eq(invitations.tenantId, tenantId),
+        isNull(invitations.acceptedAt),
+        isNull(invitations.revokedAt),
+      ),
+    )
+    .returning({ id: invitations.id });
+  return new Set(revoked.map(row => row.id));
 }
 
 /**

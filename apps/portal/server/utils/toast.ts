@@ -83,6 +83,24 @@ export function announceCreated(event: RequestEvent, items: { name: string }[]):
   });
 }
 
+/** The same for invitations, some of which may have been refused. */
+export function announceInvitations(event: RequestEvent, names: string[], refused: number): void {
+  event.context.auditLabel = names.join(", ").slice(0, 200);
+  if (names.length === 0) event.context.auditSkip = true;
+  setToast(event, refused > 0
+    ? names.length === 0
+      ? "nobody"
+      : "some"
+    : names.length === 1
+      ? "one"
+      : "many", {
+    params: { name: names[0], count: names.length, refused },
+    kind: refused > 0
+      ? "warning"
+      : "success",
+  });
+}
+
 const NOT_A_DELETION = new Set([
   "account_sessions_delete",
   "people_members_two_factor_delete",

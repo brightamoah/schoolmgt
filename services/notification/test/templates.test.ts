@@ -36,3 +36,28 @@ describe("invitation template", () => {
     expect(mail.text).toContain("You have been invited to join Akoma");
   });
 });
+
+describe("notice with an invoice", () => {
+  const data = {
+    subject: "Invoice INV-1",
+    message: "Here is the invoice.",
+    tenant_name: "Akoma Learning Centre",
+    rows: "Tuition <b>\tGH₵100.00\nBooks\tGH₵20.00",
+    totals: "To pay\tGH₵120.00",
+  };
+
+  it("lists the lines in both versions, escaped", () => {
+    const mail = renderMail("notice", data, "brand");
+    expect(mail.text).toContain("Books: GH₵20.00");
+    expect(mail.text).toContain("To pay: GH₵120.00");
+    expect(mail.html).toContain("GH₵120.00");
+    expect(mail.html).toContain("Tuition &lt;b&gt;");
+    expect(mail.html).not.toContain("<b>");
+  });
+
+  it("has no table without lines, and no button without a link", () => {
+    const mail = renderMail("notice", { subject: "Hi", message: "Hello" }, "brand");
+    expect(mail.html).not.toContain("white-space:nowrap");
+    expect(mail.html).not.toContain("href=");
+  });
+});

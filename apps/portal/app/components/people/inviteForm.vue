@@ -1,8 +1,9 @@
 <script lang="ts" setup>
+import type { InvitePeopleResponse } from "@athena/contracts";
 import type { BatchField, BatchValue } from "~/utils/batchRows";
 import { assignableRoleSchema } from "@athena/contracts";
 
-/** Invites one person or a whole team. Each gets their own email and their own entry in the audit log. */
+/** Invites one person or a whole team in one request; the emails follow on their own. */
 const emit = defineEmits<{ invited: [] }>();
 const open = defineModel<boolean>("open", { default: false });
 
@@ -10,10 +11,13 @@ type Row = Record<string, BatchValue>;
 
 const { t } = useI18n();
 const { user } = useUserSession();
-const { show } = useServerToast();
-const bulk = useBulkRun<Row>(row => `${row["name"]} · ${row["email"]}`);
+const { run, pending } = useApiAction();
 const form = useTemplateRef<{ keepOnly: (indexes: number[]) => void }>("form");
-const progressOpen = ref<boolean>(false);
+/** Who was not invited, with the reason; their rows stay in the form. */
+const refused = ref<InvitePeopleResponse["data"]["refused"]>([]);
+watch(open, () => {
+  refused.value = [];
+});
 
 const fields = computed<BatchField[]>(() => [
   {
@@ -48,62 +52,37 @@ const fields = computed<BatchField[]>(() => [
 ]);
 
 async function send(rows: Row[]) {
-  progressOpen.value = true;
-  await bulk.start(rows, row => $fetch("/api/people/invitations", {
+  refused.value = [];
+  const result = await run(() => $fetch<InvitePeopleResponse>("/api/people/invitations", {
     method: "POST",
-    body: { name: row["name"], email: row["email"], role: row["role"] },
+    body: {
+      items: rows.map(row => ({ name: row["name"], email: row["email"], role: row["role"] })),
+    },
   }));
-  emit("invited");
-  const failed = bulk.failures.value.map(failure => rows.indexOf(failure.item));
-  // Stopped half way: those not reached yet stay too.
-  const waiting = rows.map((_, index) => index).filter(index => index >= bulk.done.value);
-  if (failed.length + waiting.length > 0) {
-    form.value?.keepOnly([
-      ...failed,
-      ...waiting,
-    ]);
-    return;
-  }
-  progressOpen.value = false;
-  open.value = false;
-  show({
-    kind: "success",
-    title: t("people.invitations.sent.title"),
-    description: t("people.invitations.sent.description", { count: rows.length }, rows.length),
-  });
+  if (!result) return;
+  if (result.data.invited > 0) emit("invited");
+  refused.value = result.data.refused;
+  if (refused.value.length === 0) open.value = false;
+  else form.value?.keepOnly(refused.value.map(item => item.index));
 }
 </script>
 
 <template>
-  <div class="contents">
-    <FormBatchModal
-      ref="form"
-      v-model:open="open"
-      draft="invitations"
-      :title="t('people.invitations.invite')"
-      :fields="fields"
-      :pending="bulk.running.value"
-      :submit-label="t('people.invitations.form.submit')"
-      @save="send"
-    />
-
-    <UModal
-      v-model:open="progressOpen"
-      :title="t('people.invitations.sending')"
-      :description="t('people.invitations.form.description')"
-      :dismissible="false"
-      :close="false"
-    >
-      <template #body>
-        <AppBulkProgress
-          :done="bulk.done.value"
-          :total="bulk.total.value"
-          :running="bulk.running.value"
-          :failures="bulk.failures.value"
-          @stop="bulk.stop()"
-          @close="progressOpen = false"
-        />
-      </template>
-    </UModal>
-  </div>
+  <FormBatchModal
+    ref="form"
+    v-model:open="open"
+    draft="invitations"
+    :title="t('people.invitations.invite')"
+    :fields="fields"
+    :pending="pending"
+    :submit-label="t('people.invitations.form.submit')"
+    @save="send"
+  >
+    <template #shared>
+      <InviteRefusals
+        v-if="refused.length > 0"
+        :refused="refused"
+      />
+    </template>
+  </FormBatchModal>
 </template>

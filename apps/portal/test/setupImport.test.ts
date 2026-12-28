@@ -23,6 +23,16 @@ async function serve(path: string, options: { method: string; body: Record<strin
   const problem = refuse(request);
   if (problem) throw problem;
   const { body } = request;
+  if (path === "/api/people/invitations") {
+    const refused = body.items.flatMap((item: { name: string; email: string }, index: number) => item.email.startsWith("taken")
+      ? [
+          { index, name: item.name, code: "ALREADY_MEMBER" },
+        ]
+      : []);
+    return {
+      data: { invited: body.items.length - refused.length, refused },
+    };
+  }
   if (path === "/api/admin/institutions") {
     return {
       data: {
@@ -205,6 +215,21 @@ describe("saving a new school", () => {
       subjects: Array.from({ length: 120 }, (_, index) => ({ code: `S${index}`, name: `Subject ${index}` })),
     }), empty, "term");
     expect(requests.filter(({ path }) => path === "/api/academics/courses").map(({ body }) => body.items.length)).toEqual([50, 50, 20]);
+  });
+
+  it("invites everyone in one request and says who was refused", async () => {
+    const { save, outcomes } = await load();
+    const [person] = file.staff!;
+    await save(plan({
+      ...file,
+      staff: [
+        person!,
+        { ...person!, email: "taken@akoma.localhost" },
+      ],
+    }), empty, "term");
+    expect(requests.filter(({ path }) => path === "/api/people/invitations").map(({ body }) => body.items.length)).toEqual([2]);
+    expect(outcomes.value.get("staff:6")).toBe("");
+    expect(outcomes.value.get("staff:7")).toBe(en.apiErrors.ALREADY_MEMBER);
   });
 
   it("waits when invitations go too fast, then sends the same one again", async () => {

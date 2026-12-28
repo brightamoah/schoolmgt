@@ -8,11 +8,21 @@ export type Notice = {
   subject: string;
   heading: string;
   message: string;
-  actionLabel: string;
+  /** Name and value pairs under the message, such as the lines of an invoice. */
+  rows?: [label: string, value: string][];
+  /** The same, in bold below them. */
+  totals?: [label: string, value: string][];
+  /** The button, which leads to `path`. */
+  actionLabel?: string;
   /** A page of the portal, such as `/family`. */
-  path: string;
+  path?: string;
   footnote?: string;
 };
+
+/** One pair per line, with a tab between; the notification service turns them into a table. */
+function pairs(rows: [string, string][]): string {
+  return rows.map(row => row.map(cell => cell.replace(/\s+/g, " ").trim()).join("\t")).join("\n");
+}
 
 /**
  * Queues an email for each notice and says which ones were accepted. They are sent in the background and tried
@@ -37,8 +47,22 @@ export async function sendNotices(event: RequestEvent, notices: Notice[]): Promi
             subject: notice.subject,
             heading: notice.heading,
             message: notice.message,
-            action_label: notice.actionLabel,
-            action_url: `${appUrl}${notice.path}`,
+            ...(notice.rows
+              ? {
+                  rows: pairs(notice.rows),
+                }
+              : {}),
+            ...(notice.totals
+              ? {
+                  totals: pairs(notice.totals),
+                }
+              : {}),
+            ...(notice.path
+              ? {
+                  action_label: notice.actionLabel ?? "Open Athena",
+                  action_url: `${appUrl}${notice.path}`,
+                }
+              : {}),
             ...(notice.footnote
               ? { footnote: notice.footnote }
               : {}),

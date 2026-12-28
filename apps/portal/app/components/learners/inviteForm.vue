@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Institution, InvitableGuardian, LearnerAudienceInput } from "@athena/contracts";
+import type { Institution, InvitableGuardian, InviteGuardiansResponse, LearnerAudienceInput } from "@athena/contracts";
 import type { TableColumn } from "@nuxt/ui";
 import { INVITABLE_LIMIT } from "@athena/contracts";
 
@@ -15,15 +15,16 @@ const open = defineModel<boolean>("open", { default: false });
 
 const { t } = useI18n();
 const { run, pending } = useApiAction();
-const bulk = useBulkRun<InvitableGuardian>(item => item.name);
 
 const audience = ref<LearnerAudienceInput>({ scope: "school" });
 const guardians = ref<InvitableGuardian[] | null>(null);
 const selection = ref<Record<string, boolean>>({});
+/** Who was not invited, after sending. */
+const refused = ref<InviteGuardiansResponse["data"]["refused"]>([]);
 
 watch(open, (value) => {
   if (!value) return;
-  bulk.reset();
+  refused.value = [];
   guardians.value = null;
   audience.value = {
     scope: learnerIds.length > 0
@@ -76,11 +77,17 @@ async function find() {
 }
 
 async function send() {
-  await bulk.start(chosen.value, item => $fetch("/api/learners/access", {
+  const result = await run(() => $fetch<InviteGuardiansResponse>("/api/learners/access/bulk", {
     method: "POST",
-    body: { subject_type: "guardian", subject_id: item.id, email: item.email },
+    body: {
+      institution_id: institution.id,
+      guardian_ids: chosen.value.map(item => item.id),
+    },
   }));
+  if (!result) return;
   emit("saved");
+  refused.value = result.data.refused;
+  if (refused.value.length === 0) open.value = false;
 }
 </script>
 
@@ -89,20 +96,24 @@ async function send() {
     v-model:open="open"
     :title="t('learners.invite.title')"
     :description="t('learners.invite.description')"
-    :dismissible="!bulk.running.value"
-    :close="!bulk.running.value"
     :ui="{ content: 'sm:max-w-2xl' }"
   >
     <template #body>
-      <AppBulkProgress
-        v-if="bulk.started.value"
-        :done="bulk.done.value"
-        :total="bulk.total.value"
-        :running="bulk.running.value"
-        :failures="bulk.failures.value"
-        @stop="bulk.stop()"
-        @close="open = false"
-      />
+      <div
+        v-if="refused.length > 0"
+        class="space-y-5"
+      >
+        <InviteRefusals :refused="refused" />
+
+        <div class="flex justify-end">
+          <UButton
+            :label="t('common.close')"
+            color="neutral"
+            variant="outline"
+            @click="open = false"
+          />
+        </div>
+      </div>
 
       <UForm
         v-else-if="!guardians"
@@ -200,6 +211,7 @@ async function send() {
             v-if="ready.length > 0"
             :label="t('learners.invite.send', { count: chosen.length }, chosen.length)"
             icon="i-lucide-send"
+            :loading="pending"
             :disabled="chosen.length === 0"
             @click="send"
           />

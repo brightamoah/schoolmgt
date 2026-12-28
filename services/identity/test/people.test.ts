@@ -60,6 +60,7 @@ describe("invitationStatus", () => {
       expiresAt: future,
       lastSentAt: past,
       createdAt: past,
+      subjectId: null,
     };
     expect(toInvitation(row, "Kofi Boateng", now)).toMatchObject({
       status: "pending",

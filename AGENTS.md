@@ -225,7 +225,9 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     `UInputDate` + `UCalendar` adapter for ISO `YYYY-MM-DD` strings), never `<input type="date">`;
     colours use `UColorPicker`; charts use `UChart` (`line`, `area`, `bar`, `donut`) with theme
     colours (`primary`, `success`, `warning`, `error`, `info`) or the default `--ui-chart-*`
-    series colours. Never native `<input>`, `<button>`, `<select>` or `<textarea>`.
+    series colours. Shares of a whole use `<ChartShare>` (never a bare donut): a `donut` when the total matters, a
+    `pie` otherwise, always with names, values and percentages. A part of a chart opens what is behind it wherever
+    that can be listed, and the list adds up to the value shown. Never native `<input>`, `<button>`, `<select>` or `<textarea>`.
     **Dates on screen are day first, `26/12/2026`**, always through `formatDay`, `formatDayShort`,
     `formatDate` or `formatDateTime` (`shared/utils/dates.ts`). Exported files keep `2026-12-26`, which
     every spreadsheet reads the same way.
@@ -304,6 +306,8 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 38. **Whatever is issued to one can be issued to many.** Choose people with `<LearnersAudiencePicker>` or with
     `createSelectColumn()` and `<AppSelectionBar>`, and show who and how much before saving. Money goes through
     one bulk route in one transaction; anything else may use `useBulkRun()`, which lists what was refused.
+    Nobody waits for emails: sending many is one request that answers with `invited`/`refused` or counts, and the queue
+    does the rest.
 39. **Long forms keep a draft.** `<FormBatchModal>` and forms that collect several changes use `useDraft()`
     and call its `clear()` after saving. Never put passwords, health notes or codes in a draft.
 

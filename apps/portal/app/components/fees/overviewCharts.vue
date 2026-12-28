@@ -1,8 +1,12 @@
 <script lang="ts" setup>
-import type { BillingOverview } from "@athena/contracts";
+import type { BillingOverview, BillingPart, Institution } from "@athena/contracts";
+import type { ShareItem } from "~/components/chart/share.vue";
 
 /** The fees overview in charts. Each one shows as soon as it has something to show, before any payment too. */
-const { overview } = defineProps<{ overview: BillingOverview }>();
+const { overview, institution } = defineProps<{
+  overview: BillingOverview;
+  institution: Institution;
+}>();
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
@@ -12,6 +16,7 @@ const terms = useAcademicTerms();
 const currency = computed<string>(() => overview.summary.currency);
 const amount = (minor: number): number => fromMinorUnits(minor, currency.value);
 const axis = (value: number): string => formatMoneyCompact(value, currency.value, locale.value);
+const exact = (value: number): string => formatMoney(toMinorUnits(value, currency.value), currency.value, locale.value);
 const whole = (value: number): string => new Intl.NumberFormat(locale.value).format(value);
 
 const months = computed(() => {
@@ -30,41 +35,110 @@ const levels = computed(() => overview.by_level.map(row => ({
   owed: amount(row.owed_minor),
 })));
 
-/** A ring stays readable with a few slices; the smallest kinds are added together. */
+/** A pie stays readable with a few slices; the smallest kinds are added together. */
 const MAX_SLICES = 5;
-const categories = computed(() => {
+const categories = computed<ShareItem[]>(() => {
   const rows = overview.by_category.map(row => ({
+    key: row.category as string,
     label: t(`fees.categories.${row.category}`),
-    amount: amount(row.amount_minor),
+    value: amount(row.amount_minor),
   }));
   if (rows.length <= MAX_SLICES + 1) return rows;
-  const rest = rows.slice(MAX_SLICES).reduce((sum, row) => sum + row.amount, 0);
+  const rest = rows.slice(MAX_SLICES);
   return [
     ...rows.slice(0, MAX_SLICES),
     {
+      key: rest.map(row => row.key).join(","),
       label: t("fees.overview.otherKinds"),
-      amount: rest,
+      value: rest.reduce((sum, row) => sum + row.value, 0),
     },
   ];
 });
 
 const stateColors = { paid: "success", part_paid: "warning", unpaid: "error" } as const;
-const states = computed(() => (["paid", "part_paid", "unpaid"] as const).map(state => ({
-  state,
+const states = computed<ShareItem[]>(() => (["paid", "part_paid", "unpaid"] as const).map(state => ({
+  key: state,
   label: t(`fees.states.${state}`),
-  count: overview.by_state.find(row => row.state === state)?.count ?? 0,
-})));
-const invoiceCount = computed<number>(() => states.value.reduce((sum, row) => sum + row.count, 0));
+  value: overview.by_state.find(row => row.state === state)?.count ?? 0,
+  color: stateColors[state],
+})).filter(row => row.value > 0));
+const invoiceCount = computed<number>(() => states.value.reduce((sum, row) => sum + row.value, 0));
 
 const ages = computed(() => overview.by_age.map(row => ({
   age: t(`fees.overview.ages.${row.age}`),
   amount: amount(row.amount_minor),
 })));
 
-const methods = computed(() => overview.summary.by_method.map(row => ({
+const methods = computed<ShareItem[]>(() => overview.summary.by_method.map(row => ({
+  key: row.method,
   label: t(`fees.methods.${row.method}`),
-  amount: amount(row.amount_minor),
+  value: amount(row.amount_minor),
 })));
+
+// ── What is behind a part of a chart ──
+const part = ref<BillingPart | null>(null);
+const partTitle = ref<string>("");
+const partOpen = ref<boolean>(false);
+function openPart(next: BillingPart, ...title: string[]) {
+  part.value = next;
+  partTitle.value = title.join(" · ");
+  partOpen.value = true;
+}
+function openShare(kind: "state" | "category" | "method", items: ShareItem[], key: string) {
+  openPart({ kind, value: key } as BillingPart, items.find(item => item.key === key)?.label ?? "");
+}
+
+type BarPoint = { datum: unknown } | null;
+/** The bar someone chose: which group along the axis, and which series. */
+function chosenBar(point: BarPoint, labels: string[]) {
+  const datum = point?.datum as { x?: unknown; category?: unknown; value?: unknown } | undefined;
+  const index = labels.indexOf(String(datum?.x));
+  return index === -1 || !datum?.value
+    ? null
+    : {
+        index,
+        series: String(datum.category),
+        label: labels[index]!,
+      };
+}
+function openMonth(point: BarPoint) {
+  const bar = chosenBar(point, months.value.map(row => row.month));
+  if (!bar) return;
+  const billed = bar.series === "billed";
+  openPart(
+    {
+      kind: billed
+        ? "billed_month"
+        : "collected_month",
+      value: overview.billed_by_month[bar.index]!.month,
+    },
+    bar.label,
+    t(billed
+      ? "fees.stats.billed"
+      : "fees.stats.collected"),
+  );
+}
+function openLevel(point: BarPoint) {
+  const bar = chosenBar(point, levels.value.map(row => row.level));
+  if (!bar) return;
+  const paid = bar.series === "paid";
+  openPart(
+    {
+      kind: paid
+        ? "level_paid"
+        : "level_owed",
+      value: overview.by_level[bar.index]!.level_id ?? "none",
+    },
+    bar.label,
+    t(paid
+      ? "fees.states.paid"
+      : "fees.stats.owed"),
+  );
+}
+function openAge(point: BarPoint) {
+  const bar = chosenBar(point, ages.value.map(row => row.age));
+  if (bar) openPart({ kind: "age", value: overview.by_age[bar.index]!.age }, bar.label);
+}
 </script>
 
 <template>
@@ -77,6 +151,7 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
       <UChart
         v-if="hasMonths"
         type="bar"
+        class="cursor-pointer"
         :data="months"
         index="month"
         :categories="[
@@ -86,6 +161,7 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
         :format="axis"
         :height="250"
         :aria-label="t('fees.overview.billedAndReceived')"
+        @select="openMonth"
       />
 
       <AppEmpty
@@ -103,23 +179,15 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
         {{ t("fees.overview.byState") }}
       </h3>
 
-      <UChart
-        type="donut"
-        :data="states"
-        index="label"
-        :categories="[{ key: 'count', label: t('fees.tabs.invoices') }]"
-        :colors="states.map(row => stateColors[row.state])"
+      <ChartShare
+        :items="states"
         :format="whole"
-        :height="230"
-        :thickness="20"
-        :aria-label="t('fees.overview.byState')"
-      >
-        <template #center>
-          <span class="text-2xl font-semibold tabular-nums text-highlighted">{{ whole(invoiceCount) }}</span>
-
-          <span class="text-xs text-muted">{{ t("fees.tabs.invoices") }}</span>
-        </template>
-      </UChart>
+        :total="whole(invoiceCount)"
+        :total-label="t('fees.tabs.invoices')"
+        :label="t('fees.overview.byState')"
+        selectable
+        @select="openShare('state', states, $event)"
+      />
     </article>
 
     <article class="surface space-y-4 p-5 lg:col-span-8">
@@ -130,6 +198,7 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
       <UChart
         type="bar"
         stacked
+        class="cursor-pointer"
         :data="levels"
         index="level"
         :categories="[
@@ -139,6 +208,7 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
         :format="axis"
         :height="250"
         :aria-label="t('fees.overview.byLevel', { level: terms.level.toLowerCase() })"
+        @select="openLevel"
       />
     </article>
 
@@ -147,16 +217,14 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
         {{ t("fees.overview.byCategory") }}
       </h3>
 
-      <UChart
+      <ChartShare
         v-if="categories.length > 0"
-        type="donut"
-        :data="categories"
-        index="label"
-        :categories="[{ key: 'amount', label: t('fees.stats.billed') }]"
-        :format="axis"
-        :height="230"
-        :thickness="20"
-        :aria-label="t('fees.overview.byCategory')"
+        variant="pie"
+        :items="categories"
+        :format="exact"
+        :label="t('fees.overview.byCategory')"
+        selectable
+        @select="openShare('category', categories, $event)"
       />
     </article>
 
@@ -168,6 +236,7 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
       <UChart
         v-if="overview.summary.owed_minor > 0"
         type="bar"
+        class="cursor-pointer"
         :data="ages"
         index="age"
         :categories="[{ key: 'amount', label: t('fees.stats.owed'), color: 'warning' }]"
@@ -175,6 +244,7 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
         :height="220"
         :legend="false"
         :aria-label="t('fees.overview.byAge')"
+        @select="openAge"
       />
 
       <AppEmpty
@@ -192,16 +262,15 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
         {{ t("fees.overview.byMethod") }}
       </h3>
 
-      <UChart
+      <ChartShare
         v-if="methods.length > 0"
-        type="donut"
-        :data="methods"
-        index="label"
-        :categories="[{ key: 'amount', label: t('fees.stats.collected') }]"
-        :format="axis"
-        :height="220"
-        :thickness="20"
-        :aria-label="t('fees.overview.byMethod')"
+        :items="methods"
+        :format="exact"
+        :total="axis(amount(overview.summary.collected_minor))"
+        :total-label="t('fees.stats.collected')"
+        :label="t('fees.overview.byMethod')"
+        selectable
+        @select="openShare('method', methods, $event)"
       />
 
       <AppEmpty
@@ -222,5 +291,13 @@ const methods = computed(() => overview.summary.by_method.map(row => ({
         class="min-h-52 justify-center py-8"
       />
     </article>
+
+    <FeesBreakdown
+      v-if="part"
+      v-model:open="partOpen"
+      :institution="institution"
+      :part="part"
+      :title="partTitle"
+    />
   </div>
 </template>

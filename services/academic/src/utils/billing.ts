@@ -76,7 +76,7 @@ type LearnerSummaryRow = Pick<InvoiceRow["learner"], "id" | "firstName" | "middl
   enrolments: { classGroup: { name: string } }[];
 };
 
-function toBilledLearner(row: LearnerSummaryRow): BilledLearner {
+export function toBilledLearner(row: LearnerSummaryRow): BilledLearner {
   return {
     id: row.id,
     name: [row.firstName, row.middleName, row.lastName].filter(Boolean).join(" "),
@@ -759,6 +759,7 @@ export async function loadBillingOverview(
     summary,
     billed_by_month: months.map(month => ({ month, amount_minor: billedIn.get(month) ?? 0 })),
     by_level: levels.map(row => ({
+      level_id: row.levelId,
       level: row.level,
       paid_minor: Number(row.paid ?? 0),
       owed_minor: Number(row.owed ?? 0),

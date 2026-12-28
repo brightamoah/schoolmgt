@@ -1,8 +1,8 @@
-import type { LearnerSex, LearnerStatus, Residency } from "@athena/contracts";
+import type { LearnerSex, LearnerSexFilter, LearnerStatus, LearnerStatusFilter, Residency } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import type { SQL } from "drizzle-orm";
 import { admissionCounters, enrolments, learners } from "@athena/database";
-import { and, count, eq, exists, ilike, inArray, notExists, or, sql } from "drizzle-orm";
+import { and, count, eq, exists, ilike, inArray, isNull, notExists, or, sql } from "drizzle-orm";
 
 export type LearnerValues = {
   admissionNumber: string;
@@ -27,7 +27,8 @@ export type LearnerValues = {
 
 export type LearnerFilters = {
   search?: string | undefined;
-  status?: LearnerStatus | undefined;
+  status?: LearnerStatusFilter | undefined;
+  sex?: LearnerSexFilter | undefined;
   houseId?: string | undefined;
   academicYearId?: string | undefined;
   levelId?: string | undefined;
@@ -61,7 +62,16 @@ function listCondition(
     eq(table.tenantId, tenantId),
     eq(table.institutionId, institutionId),
   ];
-  if (filters.status) conditions.push(eq(table.status, filters.status));
+  if (filters.status) {
+    conditions.push(filters.status === "current"
+      ? inArray(table.status, ["active", "suspended"])
+      : eq(table.status, filters.status));
+  }
+  if (filters.sex) {
+    conditions.push(filters.sex === "unknown"
+      ? isNull(table.sex)
+      : eq(table.sex, filters.sex));
+  }
   if (filters.houseId) conditions.push(eq(table.houseId, filters.houseId));
 
   for (const token of searchTokens(filters.search)) {
@@ -91,9 +101,11 @@ function listCondition(
               filters.academicYearId
                 ? eq(enrolments.academicYearId, filters.academicYearId)
                 : undefined,
-              filters.levelId
-                ? eq(enrolments.educationLevelId, filters.levelId)
-                : undefined,
+              filters.levelId === "none"
+                ? isNull(enrolments.educationLevelId)
+                : filters.levelId
+                  ? eq(enrolments.educationLevelId, filters.levelId)
+                  : undefined,
               filters.classGroupId
                 ? eq(enrolments.classGroupId, filters.classGroupId)
                 : undefined,

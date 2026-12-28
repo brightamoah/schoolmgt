@@ -1116,7 +1116,8 @@
     "MEMBER_PENDING": "This person hasn't finished signing up yet.",
     "MEMBER_NOT_FOUND": "That person could not be found.",
     "ALREADY_MEMBER": "This person already has access to this institution.",
-    "INVITATION_EXISTS": "There is already a pending invitation for this email. Resend it instead.",
+    "INVITATION_EXISTS": "There is already a pending invitation for this email. Resend or edit it instead.",
+    "GUARDIAN_NO_EMAIL": "This guardian has no email address on file.",
     "INVITATION_CLOSED": "This invitation was already accepted or revoked.",
     "RESEND_TOO_SOON": "The invitation was just sent. Wait a minute before sending it again.",
     "INVITATION_INVALID": "This invitation can't be used. Ask your administrator for a new one.",
@@ -2258,10 +2259,12 @@
         "submit": "Send invitation"
       },
       "loadError": "Invitations could not be loaded.",
-      "sending": "Sending invitations",
-      "sent": {
-        "title": "Invitations sent",
-        "description": "{count} person was invited by email. | {count} person was invited by email. | {count} people were invited by email."
+      "refused": "{count} person was not invited | {count} person was not invited | {count} people were not invited",
+      "edit": {
+        "title": "Edit the invitation",
+        "description": "A new link is sent to this address. The link in the earlier email stops working.",
+        "sendTo": "Send to",
+        "submit": "Save and send"
       }
     },
     "roles": {
@@ -2322,7 +2325,9 @@
       "any": "Any {name}",
       "anyStatus": "Any status",
       "anyHouse": "Any house",
-      "clear": "Clear filters"
+      "clear": "Clear filters",
+      "current": "At the school now",
+      "anySex": "Any sex"
     },
     "empty": {
       "title": "No learners yet",
@@ -2947,7 +2952,8 @@
         "marks": "Marks",
         "learnersEyebrow": "By learner",
         "learnersTitle": "Attendance by learner",
-        "lowestFirst": "Lowest first (up to 12)"
+        "lowestFirst": "Lowest first (up to 12)",
+        "behind": "Learners with these marks, the most first."
       }
     },
     "settings": {
@@ -3680,6 +3686,29 @@
       "action": "Send reminder",
       "title": "Remind these families?",
       "description": "Whoever pays gets one email per learner with the whole balance. Families reminded in the last 3 days are left out."
+    },
+    "email": {
+      "action": "Email",
+      "all": "Email all",
+      "title": "Email invoices to guardians",
+      "description": "Each invoice goes to the guardians who pay, or to the main contact when nobody is marked.",
+      "facts": {
+        "invoices": "Invoices",
+        "emails": "Emails",
+        "unreachable": "No email on file"
+      },
+      "unreachable": "No guardian of these learners has an email address",
+      "limit": "Only the first {limit} invoices are sent. {count} more match: send them class by class.",
+      "note": "Message",
+      "send": "Send {count} email | Send {count} email | Send {count} emails"
+    },
+    "breakdown": {
+      "invoices": "The invoices behind this part of the chart.",
+      "payments": "The payments behind this part of the chart.",
+      "payment": "Payment",
+      "total": "Total",
+      "received": "Received {date}",
+      "due": "Due {date}"
     }
   },
   "applications": {
@@ -4270,6 +4299,7 @@
       "fees_structures_post": "Created a fee structure",
       "fees_structures_put": "Changed a fee structure",
       "learners_access_delete": "Removed portal access from a learner or guardian",
+      "learners_access_bulk_post": "Invited guardians to the portal",
       "learners_access_post": "Gave a learner or guardian portal access",
       "learners_enrol_post": "Enrolled learners into a class",
       "learners_enrolments_end_post": "Ended an enrolment",
@@ -4292,6 +4322,7 @@
       "organisation_positions_put": "Changed a position",
       "organisation_positions_starter_post": "Added the starter organogram",
       "people_invitations_post": "Invited someone",
+      "people_invitations_put": "Corrected an invitation",
       "people_invitations_resend_post": "Sent an invitation again",
       "people_invitations_revoke_post": "Cancelled an invitation",
       "people_members_put": "Changed someone's access",
@@ -4319,6 +4350,7 @@
       "fees_invoices_bulk_post": "Issued invoices to several learners",
       "fees_invoices_bulk_cancel_post": "Cancelled several invoices",
       "fees_invoices_bulk_discount_post": "Gave several invoices a discount",
+      "fees_invoices_email_post": "Emailed invoices to guardians",
       "learners_cards_get": "Opened ID cards to print",
       "auth_login_paused": "Sign-in paused after wrong passwords",
       "announcements_delete": "Deleted an announcement",
@@ -4653,6 +4685,22 @@
         "title": "Portal access removed",
         "description": "They no longer see this learner's information."
       },
+      "learners_access_bulk_post_one": {
+        "title": "Invitation sent",
+        "description": "{name} gets portal access."
+      },
+      "learners_access_bulk_post_many": {
+        "title": "Invitations sent",
+        "description": "{count} guardians get portal access."
+      },
+      "learners_access_bulk_post_some": {
+        "title": "Some were not invited",
+        "description": "Invited: {count}. Not invited: {refused}."
+      },
+      "learners_access_bulk_post_nobody": {
+        "title": "Nobody was invited",
+        "description": "The reasons are listed in the form."
+      },
       "learners_enrol_post": {
         "title": "Learners enrolled",
         "description": "Added to the class: {count}."
@@ -4721,9 +4769,25 @@
         "title": "Starter structure added",
         "description": "Rename the positions and choose who holds them."
       },
-      "people_invitations_post": {
+      "people_invitations_post_one": {
         "title": "Invitation sent",
         "description": "{name} gets an email with a link to join."
+      },
+      "people_invitations_post_many": {
+        "title": "Invitations sent",
+        "description": "{count} people get an email with a link."
+      },
+      "people_invitations_post_some": {
+        "title": "Some were not invited",
+        "description": "Invited: {count}. Not invited: {refused}."
+      },
+      "people_invitations_post_nobody": {
+        "title": "Nobody was invited",
+        "description": "The reasons are listed in the form."
+      },
+      "people_invitations_put": {
+        "title": "New invitation sent",
+        "description": "{email} gets a new link. The earlier link no longer works."
       },
       "people_invitations_resend_post": {
         "title": "Invitation sent again",
@@ -4900,6 +4964,18 @@
       "fees_invoices_bulk_discount_post": {
         "title": "Discounts saved",
         "description": "Changed: {changed}. Left as they were: {skipped}."
+      },
+      "fees_invoices_email_post_sent": {
+        "title": "Invoices on their way",
+        "description": "Invoices: {sent}. Emails to guardians: {emails}."
+      },
+      "fees_invoices_email_post_nobody": {
+        "title": "No invoice was sent",
+        "description": "None of these learners has a guardian with an email address."
+      },
+      "fees_invoices_email_post_failed": {
+        "title": "Some invoices were not sent",
+        "description": "Sent: {sent}. Not sent: {failed}. Try those again."
       },
       "announcements_delete": {
         "title": "Announcement deleted",
@@ -5138,7 +5214,8 @@
     "absenceNote": "e.g. Has a hospital appointment",
     "pasteMarks": "Admission number and mark",
     "declineReason": "e.g. We could not confirm that you work at this school",
-    "schoolRequestNote": "e.g. How many learners you have, and when you want to start"
+    "schoolRequestNote": "e.g. How many learners you have, and when you want to start",
+    "invoiceNote": "e.g. The office is open until 4 pm for payments."
   },
   "confirm": {
     "confirm": {
@@ -5706,5 +5783,8 @@
       "error": "This link is not valid. Send a new request.",
       "again": "Send a new request"
     }
+  },
+  "charts": {
+    "open": "Show what is behind {name}"
   }
 }

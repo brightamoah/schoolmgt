@@ -251,13 +251,21 @@ export const changeLearnerStatusWithTenantRequestSchema = z.object({
   ...statusFields,
 });
 
+/** A status, or everyone at the school now: active and suspended learners. */
+export const learnerStatusFilterSchema = z.enum([...learnerStatusSchema.options, "current"]);
+export type LearnerStatusFilter = z.infer<typeof learnerStatusFilterSchema>;
+export const learnerSexFilterSchema = z.enum([...learnerSexSchema.options, "unknown"]);
+export type LearnerSexFilter = z.infer<typeof learnerSexFilterSchema>;
+
 export const learnerListFilters = {
   institution_id: uuidV7Schema,
   search: z.string().trim().max(80).optional().transform(value => value || undefined),
-  status: learnerStatusSchema.optional(),
+  status: learnerStatusFilterSchema.optional(),
+  sex: learnerSexFilterSchema.optional(),
   house_id: uuidV7Schema.optional(),
   academic_year_id: uuidV7Schema.optional(),
-  level_id: uuidV7Schema.optional(),
+  /** `none`: enrolled in a class without a level. */
+  level_id: uuidV7Schema.or(z.literal("none")).optional(),
   class_group_id: uuidV7Schema.optional(),
   /** Learners without an active enrolment in this year (the enrol picker). */
   not_enrolled_in_year_id: uuidV7Schema.optional(),

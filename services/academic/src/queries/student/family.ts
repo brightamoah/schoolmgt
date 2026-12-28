@@ -1,7 +1,7 @@
 import type { FamilySubjectType } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { guardians, learners } from "@athena/database";
-import { and, eq, isNull, or } from "drizzle-orm";
+import { and, eq, isNull, or, sql } from "drizzle-orm";
 
 /** Columns families may see. Health, identity numbers and staff notes are never read here. */
 const familyLearner = {
@@ -100,4 +100,30 @@ export async function listLearnerClassIds(db: DbClient, tenantId: string, learne
     columns: { classGroupId: true },
   });
   return rows.map(row => row.classGroupId);
+}
+
+/** Names and addresses of these guardians. */
+export async function listGuardianContacts(db: DbClient, tenantId: string, ids: string[]) {
+  return db.query.guardians.findMany({
+    where: {
+      tenantId,
+      id: { in: ids },
+    },
+    columns: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      email: true,
+      userId: true,
+    },
+    orderBy: { lastName: "asc", firstName: "asc", id: "asc" },
+  });
+}
+
+/** Changes a guardian's address, but only when it still is the wrong one. */
+export async function correctGuardianEmail(db: DbClient, tenantId: string, id: string, from: string, to: string) {
+  await db
+    .update(guardians)
+    .set({ email: to })
+    .where(and(eq(guardians.tenantId, tenantId), eq(guardians.id, id), eq(sql`lower(${guardians.email})`, from)));
 }

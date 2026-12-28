@@ -2565,8 +2565,8 @@
       "value": "Cette personne a déjà accès à cet établissement."
     },
     "apiErrors.INVITATION_EXISTS": {
-      "sourceHash": "ae2165f9478fdbad170b9d2ac0df8cec90f81c3dca0899f575de03dabe668b03",
-      "value": "Une invitation est déjà en attente pour cette adresse e-mail. Veuillez plutôt la renvoyer."
+      "sourceHash": "58251a9036ef843efcf1a4200da6ad35cb4550499a6233d6d9e21e77ded2779a",
+      "value": "Une invitation correspondant à cette adresse e-mail est déjà en attente. Veuillez plutôt la renvoyer ou la modifier."
     },
     "apiErrors.INVITATION_CLOSED": {
       "sourceHash": "6e0e45d31b2d94121fc7735a6bbda56a65ce7cc775f7b95bf3d8258bf5d54760",
@@ -11432,14 +11432,6 @@
       "sourceHash": "b67fc2b2a03e45939fb82fa698b89e615ebe24754a809bd4641c0b4a7a9d3da9",
       "value": "Renommez les postes et désignez les personnes qui les occuperont."
     },
-    "toasts.done.people_invitations_post.title": {
-      "sourceHash": "fa5dcca034245f73dd3bd4c31b43c170bbdd1e26ce0f8e397e9d8b335ee4adfe",
-      "value": "Invitation envoyée"
-    },
-    "toasts.done.people_invitations_post.description": {
-      "sourceHash": "aea836c1730b5a87b0e38479703c6214a804cc04f76ccdb26fdbcc409290878a",
-      "value": "{name} reçoit un e-mail contenant un lien pour rejoindre le groupe."
-    },
     "toasts.done.people_invitations_resend_post.title": {
       "sourceHash": "31ffca7711bb55bcac77fa938512356a4986e02d8eb3a1c2f9cc82a6247ac476",
       "value": "Invitation renvoyée"
@@ -14120,18 +14112,6 @@
       "sourceHash": "95948c25d10f28f2091e5beccb199960847bbdf25138b213b611249180d58e92",
       "value": "C'est plus d'apprenants qu'on ne peut en gérer en une seule fois. Choisis plutôt quelques niveaux ou quelques classes."
     },
-    "people.invitations.sending": {
-      "sourceHash": "9c775d3fc3cd68b9271748f15049c7c2c8b5642eff32f865ac1d1ca29a8313f8",
-      "value": "Envoi d'invitations"
-    },
-    "people.invitations.sent.title": {
-      "sourceHash": "3bdf27241a00bed1978cc739d9387fe62d96de70cac0145713142ee1d214703a",
-      "value": "Invitations envoyées"
-    },
-    "people.invitations.sent.description": {
-      "sourceHash": "2ade2d20eee8dc0cee69e6cd0c402dbb5dd55fd98389ac492e12f5a017782a3a",
-      "value": "{count} personne a été invitée par e-mail. | {count} personne a été invitée par e-mail. | {count} personnes ont été invitées par e-mail."
-    },
     "learners.tabs.idCards": {
       "sourceHash": "470da91bde89d6eb980cc881ca8a87b92ffc0ed86c39b7a76478cc1614f61f6e",
       "value": "Cartes d'identité"
@@ -16159,6 +16139,226 @@
     "announcements.emailedPartly": {
       "sourceHash": "20314d5618f68d99ed0c3d3333edb2eb45f53b56cf9025d2d7495ac34f3d7562",
       "value": "Envoi par e-mail de {date} à {sent} ; échec pour {failed}"
+    },
+    "apiErrors.GUARDIAN_NO_EMAIL": {
+      "sourceHash": "e996387344f0ddb908e75d68c74c0871c4b89bb6356a22f10e2e01b045640c43",
+      "value": "Aucune adresse e-mail n'est enregistrée pour ce tuteur."
+    },
+    "people.invitations.refused": {
+      "sourceHash": "147227c42604b324c0e6fabaa2dbaff93dfcc8f4f55b5bc4878dfad3e9c9a020",
+      "value": "{count} personne n'a pas été invitée | {count} personne n'a pas été invitée | {count} personnes n'ont pas été invitées"
+    },
+    "people.invitations.edit.title": {
+      "sourceHash": "7eefdf40dcc37356e5a508de3de0efbc5130cd0393a905408e1805625b32e36c",
+      "value": "Modifier l'invitation"
+    },
+    "people.invitations.edit.description": {
+      "sourceHash": "738e8c6448dd4db8dda5f711ab8bfd54168ad05c833d342956933ceb17e3879a",
+      "value": "Un nouveau lien est envoyé à cette adresse. Le lien figurant dans l'e-mail précédent ne fonctionne plus."
+    },
+    "people.invitations.edit.sendTo": {
+      "sourceHash": "9bcbb3bc11e28c336a117a7dc8f19cf10af18deff70cea40d3defac51602b490",
+      "value": "Envoyer à"
+    },
+    "people.invitations.edit.submit": {
+      "sourceHash": "bcec9a3daddaf105a16a8dd7729a32019dd25742cb0cca3c325a1b54a35f953b",
+      "value": "Enregistrer et envoyer"
+    },
+    "learners.filters.current": {
+      "sourceHash": "f45367dcd0587a4c1e0676ffe4ad89cab8c93737dda975fe6529e991ff9d9fa6",
+      "value": "À l'école, en ce moment"
+    },
+    "learners.filters.anySex": {
+      "sourceHash": "b54dc7aece481f7d710e6e2d3bf98db9995b45c7d62047111f7149c653a9044f",
+      "value": "Tout type de relation sexuelle"
+    },
+    "attendance.reports.charts.behind": {
+      "sourceHash": "b4186cccfd50514acc4b6b47b569bb28f2fcb58b41b3f77587c20829bda2e15b",
+      "value": "Les apprenants ayant obtenu ces notes, en premier lieu."
+    },
+    "fees.email.action": {
+      "sourceHash": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "value": "E-mail"
+    },
+    "fees.email.all": {
+      "sourceHash": "db8dfdda7fb28d2dcbe03f6373b912bf6ed3007a85fd5259e2c532b67c20ae59",
+      "value": "Envoyer un e-mail à tous"
+    },
+    "fees.email.title": {
+      "sourceHash": "ac92779db0b86aa01f859399214532713bff0d851c2dd1717db52217949589d5",
+      "value": "Envoyer les factures par e-mail aux tuteurs"
+    },
+    "fees.email.description": {
+      "sourceHash": "c7a523b880df0d3d6d4850a879c5435898a820d18034bd976f167f757b9171f4",
+      "value": "Chaque facture est envoyée aux tuteurs qui se chargent du paiement, ou à la personne de contact principale si personne n'est désigné."
+    },
+    "fees.email.facts.invoices": {
+      "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
+      "value": "Factures"
+    },
+    "fees.email.facts.emails": {
+      "sourceHash": "373197624e9dd57819641599726081cb4c7ba6389c176616690684218688035d",
+      "value": "E-mails"
+    },
+    "fees.email.facts.unreachable": {
+      "sourceHash": "7a9c758889a9530c0c943bf5156cb29c72c8cae3d0e8051618aca8b5aad56692",
+      "value": "Aucune adresse e-mail enregistrée"
+    },
+    "fees.email.unreachable": {
+      "sourceHash": "f1507a3b84c7b7ec95876cb6a85251181e29c239a348bf2bcb8675cf60c93b28",
+      "value": "Aucun tuteur de ces élèves ne dispose d'une adresse e-mail"
+    },
+    "fees.email.limit": {
+      "sourceHash": "913b55bbf31b1072c6db4e60382396000ad339dcbbc286d59c879541ea2df760",
+      "value": "Seules les premières factures {limit} sont envoyées. Il y en a {count} d'autres qui correspondent : envoyez-les classe par classe."
+    },
+    "fees.email.note": {
+      "sourceHash": "2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91",
+      "value": "Message"
+    },
+    "fees.email.send": {
+      "sourceHash": "27523da6ac8ed0d6cebd9cea4b65fe13b93ca6886290dc265cb57e8993544429",
+      "value": "Envoyer un e-mail à {count} | Envoyer un e-mail à {count} | Envoyer des e-mails à {count}"
+    },
+    "fees.breakdown.invoices": {
+      "sourceHash": "8c89af2b74e3eab6d037224c6709dd5bdae5d2b721e6ff583baa94f6a91b6790",
+      "value": "Les factures correspondant à cette partie du tableau."
+    },
+    "fees.breakdown.payments": {
+      "sourceHash": "0aa6cf5fc863c146c26970e1681043d0b2e4a29bcdb74b526eff7e7fbc543e20",
+      "value": "Les paiements correspondant à cette partie du graphique."
+    },
+    "fees.breakdown.payment": {
+      "sourceHash": "7048f38b33f135df36b3d9d382f167d45cfdda857b616899c9d8c9acd2751f64",
+      "value": "Paiement"
+    },
+    "fees.breakdown.total": {
+      "sourceHash": "c9b3c38247f744e17dd26fda097d6a9ba9332586b6bdaa038bf8f313a863f2b8",
+      "value": "Total"
+    },
+    "fees.breakdown.received": {
+      "sourceHash": "7c812acaf14f766d87a981be466c0805a4fffb3f608e4957bbcbb8fd4e7d7e16",
+      "value": "Reçu {date}"
+    },
+    "fees.breakdown.due": {
+      "sourceHash": "48986e1336190d0aa3e9ac1cc838e1f530716ffbfaaa0426392065287690a7f2",
+      "value": "À rendre le {date}"
+    },
+    "audit.actions.learners_access_bulk_post": {
+      "sourceHash": "55aa9412d9501ee94e5f55450437903670213bc02405080fdfa83c65917e9ec3",
+      "value": "A invité les tuteurs à rejoindre le portail"
+    },
+    "audit.actions.people_invitations_put": {
+      "sourceHash": "51303215fe1ebb97cbbe7a6b6fa7935c2af58963d89e7b8c3483aa2d6d79b5fc",
+      "value": "Correction d'une invitation"
+    },
+    "audit.actions.fees_invoices_email_post": {
+      "sourceHash": "9f44d28cf039e22a7c56b41c12155b62b8c42226c6ad6c2afbba854d38ce82c0",
+      "value": "Factures envoyées par e-mail aux tuteurs"
+    },
+    "toasts.done.learners_access_bulk_post_one.title": {
+      "sourceHash": "fa5dcca034245f73dd3bd4c31b43c170bbdd1e26ce0f8e397e9d8b335ee4adfe",
+      "value": "Invitation envoyée"
+    },
+    "toasts.done.learners_access_bulk_post_one.description": {
+      "sourceHash": "b8024e3ccb8a2ca3230150f48615f100eee1037823845f9a35879136695d1282",
+      "value": "{name} obtient un accès au portail."
+    },
+    "toasts.done.learners_access_bulk_post_many.title": {
+      "sourceHash": "3bdf27241a00bed1978cc739d9387fe62d96de70cac0145713142ee1d214703a",
+      "value": "Invitations envoyées"
+    },
+    "toasts.done.learners_access_bulk_post_many.description": {
+      "sourceHash": "d20d6167d30da45f4fe8cbf248e634aa0d87a0c47c1f9cb8f50a1f5d06e26a6f",
+      "value": "{count} Les gardiens ont accès au portail."
+    },
+    "toasts.done.learners_access_bulk_post_some.title": {
+      "sourceHash": "f366ab5c8518e3af76d71b3529306ae89360ed39d893c582dafc46cd7435023c",
+      "value": "Certains n'ont pas été invités"
+    },
+    "toasts.done.learners_access_bulk_post_some.description": {
+      "sourceHash": "ab7fbde0715be921b00154f11be175db1900a11f8ba18ebc9ba1e1ce5f0fff9f",
+      "value": "Invité : {count}. Non invité : {refused}."
+    },
+    "toasts.done.learners_access_bulk_post_nobody.title": {
+      "sourceHash": "40c430e2ffb75dcc6126729c6e5111e6e7bd4f695ca27790712d9238c2eb349e",
+      "value": "Personne n'a été invité"
+    },
+    "toasts.done.learners_access_bulk_post_nobody.description": {
+      "sourceHash": "64e6a03e1dad5def550c989ca78f8b9c7fd5fe3cb653a72347dcb1ee3c98016c",
+      "value": "Les raisons sont indiquées dans le formulaire."
+    },
+    "toasts.done.people_invitations_post_one.title": {
+      "sourceHash": "fa5dcca034245f73dd3bd4c31b43c170bbdd1e26ce0f8e397e9d8b335ee4adfe",
+      "value": "Invitation envoyée"
+    },
+    "toasts.done.people_invitations_post_one.description": {
+      "sourceHash": "aea836c1730b5a87b0e38479703c6214a804cc04f76ccdb26fdbcc409290878a",
+      "value": "{name} reçoit un e-mail contenant un lien pour rejoindre le groupe."
+    },
+    "toasts.done.people_invitations_post_many.title": {
+      "sourceHash": "3bdf27241a00bed1978cc739d9387fe62d96de70cac0145713142ee1d214703a",
+      "value": "Invitations envoyées"
+    },
+    "toasts.done.people_invitations_post_many.description": {
+      "sourceHash": "016ac894ddda644af3a030b5cce58e0fc7724ac2c578a66faeccb318e79ad85f",
+      "value": "{count} Les destinataires reçoivent un e-mail contenant un lien."
+    },
+    "toasts.done.people_invitations_post_some.title": {
+      "sourceHash": "f366ab5c8518e3af76d71b3529306ae89360ed39d893c582dafc46cd7435023c",
+      "value": "Certains n'ont pas été invités"
+    },
+    "toasts.done.people_invitations_post_some.description": {
+      "sourceHash": "ab7fbde0715be921b00154f11be175db1900a11f8ba18ebc9ba1e1ce5f0fff9f",
+      "value": "Invité : {count}. Non invité : {refused}."
+    },
+    "toasts.done.people_invitations_post_nobody.title": {
+      "sourceHash": "40c430e2ffb75dcc6126729c6e5111e6e7bd4f695ca27790712d9238c2eb349e",
+      "value": "Personne n'a été invité"
+    },
+    "toasts.done.people_invitations_post_nobody.description": {
+      "sourceHash": "64e6a03e1dad5def550c989ca78f8b9c7fd5fe3cb653a72347dcb1ee3c98016c",
+      "value": "Les raisons sont indiquées dans le formulaire."
+    },
+    "toasts.done.people_invitations_put.title": {
+      "sourceHash": "c58a12c51ae4453b77a2e31c8c78668d37ea2ef79de3b7193294a5db15b87b3e",
+      "value": "Une nouvelle invitation a été envoyée"
+    },
+    "toasts.done.people_invitations_put.description": {
+      "sourceHash": "b84365e3aeff83c9e39e0add7fde8d2912c39f628d70ae81b59844aa2edb8816",
+      "value": "{email} dispose désormais d'un nouveau lien. L'ancien lien ne fonctionne plus."
+    },
+    "toasts.done.fees_invoices_email_post_sent.title": {
+      "sourceHash": "0530a17f23d8c0abd827bb5cd6f5cbf26c6895a64214bd87f7b67438979861e8",
+      "value": "Les factures sont en cours d'envoi"
+    },
+    "toasts.done.fees_invoices_email_post_sent.description": {
+      "sourceHash": "93d573f1b8dab49c90051114301145857a23d4ccd4b6bd0ad0e8a32ae8280b37",
+      "value": "Factures : {sent}. E-mails aux tuteurs : {emails}."
+    },
+    "toasts.done.fees_invoices_email_post_nobody.title": {
+      "sourceHash": "db0efe7fc6101ef1b000d2f2a22041683bc0b5f6479e53b0673b2008140909ab",
+      "value": "Aucune facture n'a été envoyée"
+    },
+    "toasts.done.fees_invoices_email_post_nobody.description": {
+      "sourceHash": "e7fe98441ce238467447efaea6b656163b7fedfbe914e66d744bfe22596f6171",
+      "value": "Aucun de ces apprenants n'a de tuteur disposant d'une adresse e-mail."
+    },
+    "toasts.done.fees_invoices_email_post_failed.title": {
+      "sourceHash": "a90da3bf7be18c6fb2272781a8298b322761a4bbc3a93e1cfbf3c9c1157f8eec",
+      "value": "Certaines factures n'ont pas été envoyées"
+    },
+    "toasts.done.fees_invoices_email_post_failed.description": {
+      "sourceHash": "5d0bd1c9e57dee1827ada46a320cdcbd22f9ae9f3ecaef7a1ffaabec8c58b44c",
+      "value": "Envoyé : {sent}. Non envoyé : {failed}. Réessayez."
+    },
+    "placeholders.invoiceNote": {
+      "sourceHash": "99f2d2d2f7c5041fc77cedde21668a8823b89e0c5623f7eea36b98b410a504c6",
+      "value": "Par exemple : le bureau est ouvert jusqu'à 16 h pour les paiements."
+    },
+    "charts.open": {
+      "sourceHash": "4ce4be089b7fa798012497dd5326529f8c3ff61f0e1452d158eb02aaee744af3",
+      "value": "Afficher ce qui se cache derrière {name}"
     }
   },
   "es": {
@@ -18727,8 +18927,8 @@
       "value": "Esta persona ya tiene acceso a esta institución."
     },
     "apiErrors.INVITATION_EXISTS": {
-      "sourceHash": "ae2165f9478fdbad170b9d2ac0df8cec90f81c3dca0899f575de03dabe668b03",
-      "value": "Ya hay una invitación pendiente para esta dirección de correo electrónico. Envíala de nuevo."
+      "sourceHash": "58251a9036ef843efcf1a4200da6ad35cb4550499a6233d6d9e21e77ded2779a",
+      "value": "Ya hay una invitación pendiente para esta dirección de correo electrónico. Envíala de nuevo o edítala."
     },
     "apiErrors.INVITATION_CLOSED": {
       "sourceHash": "6e0e45d31b2d94121fc7735a6bbda56a65ce7cc775f7b95bf3d8258bf5d54760",
@@ -27594,14 +27794,6 @@
       "sourceHash": "b67fc2b2a03e45939fb82fa698b89e615ebe24754a809bd4641c0b4a7a9d3da9",
       "value": "Cambia el nombre de los puestos y elige quién los ocupará."
     },
-    "toasts.done.people_invitations_post.title": {
-      "sourceHash": "fa5dcca034245f73dd3bd4c31b43c170bbdd1e26ce0f8e397e9d8b335ee4adfe",
-      "value": "Invitación enviada"
-    },
-    "toasts.done.people_invitations_post.description": {
-      "sourceHash": "aea836c1730b5a87b0e38479703c6214a804cc04f76ccdb26fdbcc409290878a",
-      "value": "{name} recibe un correo electrónico con un enlace para unirse."
-    },
     "toasts.done.people_invitations_resend_post.title": {
       "sourceHash": "31ffca7711bb55bcac77fa938512356a4986e02d8eb3a1c2f9cc82a6247ac476",
       "value": "Se ha vuelto a enviar la invitación"
@@ -30282,18 +30474,6 @@
       "sourceHash": "95948c25d10f28f2091e5beccb199960847bbdf25138b213b611249180d58e92",
       "value": "Son más alumnos de los que se pueden admitir de una sola vez. Elige mejor algunos niveles o clases."
     },
-    "people.invitations.sending": {
-      "sourceHash": "9c775d3fc3cd68b9271748f15049c7c2c8b5642eff32f865ac1d1ca29a8313f8",
-      "value": "Envío de invitaciones"
-    },
-    "people.invitations.sent.title": {
-      "sourceHash": "3bdf27241a00bed1978cc739d9387fe62d96de70cac0145713142ee1d214703a",
-      "value": "Invitaciones enviadas"
-    },
-    "people.invitations.sent.description": {
-      "sourceHash": "2ade2d20eee8dc0cee69e6cd0c402dbb5dd55fd98389ac492e12f5a017782a3a",
-      "value": "{count} persona fue invitada por correo electrónico. | {count} persona fue invitada por correo electrónico. | {count} personas fueron invitadas por correo electrónico."
-    },
     "learners.tabs.idCards": {
       "sourceHash": "470da91bde89d6eb980cc881ca8a87b92ffc0ed86c39b7a76478cc1614f61f6e",
       "value": "Tarjetas de identificación"
@@ -32321,6 +32501,226 @@
     "announcements.emailedPartly": {
       "sourceHash": "20314d5618f68d99ed0c3d3333edb2eb45f53b56cf9025d2d7495ac34f3d7562",
       "value": "Se ha enviado por correo electrónico {date} a {sent}; {failed} ha fallado"
+    },
+    "apiErrors.GUARDIAN_NO_EMAIL": {
+      "sourceHash": "e996387344f0ddb908e75d68c74c0871c4b89bb6356a22f10e2e01b045640c43",
+      "value": "Este tutor no tiene ninguna dirección de correo electrónico registrada."
+    },
+    "people.invitations.refused": {
+      "sourceHash": "147227c42604b324c0e6fabaa2dbaff93dfcc8f4f55b5bc4878dfad3e9c9a020",
+      "value": "{count} persona no fue invitada | {count} persona no fue invitada | {count} personas no fueron invitadas"
+    },
+    "people.invitations.edit.title": {
+      "sourceHash": "7eefdf40dcc37356e5a508de3de0efbc5130cd0393a905408e1805625b32e36c",
+      "value": "Editar la invitación"
+    },
+    "people.invitations.edit.description": {
+      "sourceHash": "738e8c6448dd4db8dda5f711ab8bfd54168ad05c833d342956933ceb17e3879a",
+      "value": "Se envía un nuevo enlace a esta dirección. El enlace del correo electrónico anterior deja de funcionar."
+    },
+    "people.invitations.edit.sendTo": {
+      "sourceHash": "9bcbb3bc11e28c336a117a7dc8f19cf10af18deff70cea40d3defac51602b490",
+      "value": "Enviar a"
+    },
+    "people.invitations.edit.submit": {
+      "sourceHash": "bcec9a3daddaf105a16a8dd7729a32019dd25742cb0cca3c325a1b54a35f953b",
+      "value": "Guardar y enviar"
+    },
+    "learners.filters.current": {
+      "sourceHash": "f45367dcd0587a4c1e0676ffe4ad89cab8c93737dda975fe6529e991ff9d9fa6",
+      "value": "Ahora estoy en el colegio"
+    },
+    "learners.filters.anySex": {
+      "sourceHash": "b54dc7aece481f7d710e6e2d3bf98db9995b45c7d62047111f7149c653a9044f",
+      "value": "Cualquier sexo"
+    },
+    "attendance.reports.charts.behind": {
+      "sourceHash": "b4186cccfd50514acc4b6b47b569bb28f2fcb58b41b3f77587c20829bda2e15b",
+      "value": "Los alumnos con estas notas, los primeros."
+    },
+    "fees.email.action": {
+      "sourceHash": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "value": "Correo electrónico"
+    },
+    "fees.email.all": {
+      "sourceHash": "db8dfdda7fb28d2dcbe03f6373b912bf6ed3007a85fd5259e2c532b67c20ae59",
+      "value": "Enviar un correo electrónico a todos"
+    },
+    "fees.email.title": {
+      "sourceHash": "ac92779db0b86aa01f859399214532713bff0d851c2dd1717db52217949589d5",
+      "value": "Enviar las facturas por correo electrónico a los tutores"
+    },
+    "fees.email.description": {
+      "sourceHash": "c7a523b880df0d3d6d4850a879c5435898a820d18034bd976f167f757b9171f4",
+      "value": "Cada factura se envía a los tutores, que son quienes la pagan, o a la persona de contacto principal cuando no se ha indicado a nadie."
+    },
+    "fees.email.facts.invoices": {
+      "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
+      "value": "Facturas"
+    },
+    "fees.email.facts.emails": {
+      "sourceHash": "373197624e9dd57819641599726081cb4c7ba6389c176616690684218688035d",
+      "value": "Correos electrónicos"
+    },
+    "fees.email.facts.unreachable": {
+      "sourceHash": "7a9c758889a9530c0c943bf5156cb29c72c8cae3d0e8051618aca8b5aad56692",
+      "value": "No hay ninguna dirección de correo electrónico registrada"
+    },
+    "fees.email.unreachable": {
+      "sourceHash": "f1507a3b84c7b7ec95876cb6a85251181e29c239a348bf2bcb8675cf60c93b28",
+      "value": "Ningún tutor de estos alumnos tiene dirección de correo electrónico"
+    },
+    "fees.email.limit": {
+      "sourceHash": "913b55bbf31b1072c6db4e60382396000ad339dcbbc286d59c879541ea2df760",
+      "value": "Solo se envían las primeras facturas {limit}. Si hay {count} más que coincidan, envíalas clase por clase."
+    },
+    "fees.email.note": {
+      "sourceHash": "2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91",
+      "value": "Mensaje"
+    },
+    "fees.email.send": {
+      "sourceHash": "27523da6ac8ed0d6cebd9cea4b65fe13b93ca6886290dc265cb57e8993544429",
+      "value": "Enviar un correo electrónico a {count} | Enviar un correo electrónico a {count} | Enviar correos electrónicos a {count}"
+    },
+    "fees.breakdown.invoices": {
+      "sourceHash": "8c89af2b74e3eab6d037224c6709dd5bdae5d2b721e6ff583baa94f6a91b6790",
+      "value": "Las facturas correspondientes a esta parte del gráfico."
+    },
+    "fees.breakdown.payments": {
+      "sourceHash": "0aa6cf5fc863c146c26970e1681043d0b2e4a29bcdb74b526eff7e7fbc543e20",
+      "value": "Los pagos que se reflejan en esta parte del gráfico."
+    },
+    "fees.breakdown.payment": {
+      "sourceHash": "7048f38b33f135df36b3d9d382f167d45cfdda857b616899c9d8c9acd2751f64",
+      "value": "Pago"
+    },
+    "fees.breakdown.total": {
+      "sourceHash": "c9b3c38247f744e17dd26fda097d6a9ba9332586b6bdaa038bf8f313a863f2b8",
+      "value": "Total"
+    },
+    "fees.breakdown.received": {
+      "sourceHash": "7c812acaf14f766d87a981be466c0805a4fffb3f608e4957bbcbb8fd4e7d7e16",
+      "value": "Recibido {date}"
+    },
+    "fees.breakdown.due": {
+      "sourceHash": "48986e1336190d0aa3e9ac1cc838e1f530716ffbfaaa0426392065287690a7f2",
+      "value": "Vence el {date}"
+    },
+    "audit.actions.learners_access_bulk_post": {
+      "sourceHash": "55aa9412d9501ee94e5f55450437903670213bc02405080fdfa83c65917e9ec3",
+      "value": "Se invitó a los tutores a acceder al portal"
+    },
+    "audit.actions.people_invitations_put": {
+      "sourceHash": "51303215fe1ebb97cbbe7a6b6fa7935c2af58963d89e7b8c3483aa2d6d79b5fc",
+      "value": "Se ha corregido una invitación"
+    },
+    "audit.actions.fees_invoices_email_post": {
+      "sourceHash": "9f44d28cf039e22a7c56b41c12155b62b8c42226c6ad6c2afbba854d38ce82c0",
+      "value": "Facturas enviadas por correo electrónico a los tutores"
+    },
+    "toasts.done.learners_access_bulk_post_one.title": {
+      "sourceHash": "fa5dcca034245f73dd3bd4c31b43c170bbdd1e26ce0f8e397e9d8b335ee4adfe",
+      "value": "Invitación enviada"
+    },
+    "toasts.done.learners_access_bulk_post_one.description": {
+      "sourceHash": "b8024e3ccb8a2ca3230150f48615f100eee1037823845f9a35879136695d1282",
+      "value": "{name} obtiene acceso al portal."
+    },
+    "toasts.done.learners_access_bulk_post_many.title": {
+      "sourceHash": "3bdf27241a00bed1978cc739d9387fe62d96de70cac0145713142ee1d214703a",
+      "value": "Invitaciones enviadas"
+    },
+    "toasts.done.learners_access_bulk_post_many.description": {
+      "sourceHash": "d20d6167d30da45f4fe8cbf248e634aa0d87a0c47c1f9cb8f50a1f5d06e26a6f",
+      "value": "Los guardianes de {count} tienen acceso al portal."
+    },
+    "toasts.done.learners_access_bulk_post_some.title": {
+      "sourceHash": "f366ab5c8518e3af76d71b3529306ae89360ed39d893c582dafc46cd7435023c",
+      "value": "A algunos no se les invitó"
+    },
+    "toasts.done.learners_access_bulk_post_some.description": {
+      "sourceHash": "ab7fbde0715be921b00154f11be175db1900a11f8ba18ebc9ba1e1ce5f0fff9f",
+      "value": "Invitado: {count}. No invitado: {refused}."
+    },
+    "toasts.done.learners_access_bulk_post_nobody.title": {
+      "sourceHash": "40c430e2ffb75dcc6126729c6e5111e6e7bd4f695ca27790712d9238c2eb349e",
+      "value": "No se invitó a nadie"
+    },
+    "toasts.done.learners_access_bulk_post_nobody.description": {
+      "sourceHash": "64e6a03e1dad5def550c989ca78f8b9c7fd5fe3cb653a72347dcb1ee3c98016c",
+      "value": "Los motivos se indican en el formulario."
+    },
+    "toasts.done.people_invitations_post_one.title": {
+      "sourceHash": "fa5dcca034245f73dd3bd4c31b43c170bbdd1e26ce0f8e397e9d8b335ee4adfe",
+      "value": "Invitación enviada"
+    },
+    "toasts.done.people_invitations_post_one.description": {
+      "sourceHash": "aea836c1730b5a87b0e38479703c6214a804cc04f76ccdb26fdbcc409290878a",
+      "value": "{name} recibe un correo electrónico con un enlace para unirse."
+    },
+    "toasts.done.people_invitations_post_many.title": {
+      "sourceHash": "3bdf27241a00bed1978cc739d9387fe62d96de70cac0145713142ee1d214703a",
+      "value": "Invitaciones enviadas"
+    },
+    "toasts.done.people_invitations_post_many.description": {
+      "sourceHash": "016ac894ddda644af3a030b5cce58e0fc7724ac2c578a66faeccb318e79ad85f",
+      "value": "{count}: las personas reciben un correo electrónico con un enlace."
+    },
+    "toasts.done.people_invitations_post_some.title": {
+      "sourceHash": "f366ab5c8518e3af76d71b3529306ae89360ed39d893c582dafc46cd7435023c",
+      "value": "A algunos no se les invitó"
+    },
+    "toasts.done.people_invitations_post_some.description": {
+      "sourceHash": "ab7fbde0715be921b00154f11be175db1900a11f8ba18ebc9ba1e1ce5f0fff9f",
+      "value": "Invitado: {count}. No invitado: {refused}."
+    },
+    "toasts.done.people_invitations_post_nobody.title": {
+      "sourceHash": "40c430e2ffb75dcc6126729c6e5111e6e7bd4f695ca27790712d9238c2eb349e",
+      "value": "No se invitó a nadie"
+    },
+    "toasts.done.people_invitations_post_nobody.description": {
+      "sourceHash": "64e6a03e1dad5def550c989ca78f8b9c7fd5fe3cb653a72347dcb1ee3c98016c",
+      "value": "Los motivos se indican en el formulario."
+    },
+    "toasts.done.people_invitations_put.title": {
+      "sourceHash": "c58a12c51ae4453b77a2e31c8c78668d37ea2ef79de3b7193294a5db15b87b3e",
+      "value": "Se ha enviado una nueva invitación"
+    },
+    "toasts.done.people_invitations_put.description": {
+      "sourceHash": "b84365e3aeff83c9e39e0add7fde8d2912c39f628d70ae81b59844aa2edb8816",
+      "value": "{email} tiene un nuevo enlace. El enlace anterior ya no funciona."
+    },
+    "toasts.done.fees_invoices_email_post_sent.title": {
+      "sourceHash": "0530a17f23d8c0abd827bb5cd6f5cbf26c6895a64214bd87f7b67438979861e8",
+      "value": "Las facturas están en camino"
+    },
+    "toasts.done.fees_invoices_email_post_sent.description": {
+      "sourceHash": "93d573f1b8dab49c90051114301145857a23d4ccd4b6bd0ad0e8a32ae8280b37",
+      "value": "Facturas: {sent}. Correos electrónicos a los tutores: {emails}."
+    },
+    "toasts.done.fees_invoices_email_post_nobody.title": {
+      "sourceHash": "db0efe7fc6101ef1b000d2f2a22041683bc0b5f6479e53b0673b2008140909ab",
+      "value": "No se ha enviado ninguna factura"
+    },
+    "toasts.done.fees_invoices_email_post_nobody.description": {
+      "sourceHash": "e7fe98441ce238467447efaea6b656163b7fedfbe914e66d744bfe22596f6171",
+      "value": "Ninguno de estos alumnos tiene un tutor con dirección de correo electrónico."
+    },
+    "toasts.done.fees_invoices_email_post_failed.title": {
+      "sourceHash": "a90da3bf7be18c6fb2272781a8298b322761a4bbc3a93e1cfbf3c9c1157f8eec",
+      "value": "No se enviaron algunas facturas"
+    },
+    "toasts.done.fees_invoices_email_post_failed.description": {
+      "sourceHash": "5d0bd1c9e57dee1827ada46a320cdcbd22f9ae9f3ecaef7a1ffaabec8c58b44c",
+      "value": "Enviado: {sent}. No enviado: {failed}. Inténtalo de nuevo."
+    },
+    "placeholders.invoiceNote": {
+      "sourceHash": "99f2d2d2f7c5041fc77cedde21668a8823b89e0c5623f7eea36b98b410a504c6",
+      "value": "Por ejemplo: La oficina está abierta hasta las 16:00 h para realizar pagos."
+    },
+    "charts.open": {
+      "sourceHash": "4ce4be089b7fa798012497dd5326529f8c3ff61f0e1452d158eb02aaee744af3",
+      "value": "Mostrar lo que hay detrás de {name}"
     }
   }
 }

@@ -95,6 +95,7 @@ async function change(input: { reason: string; amount_minor: number | null }) {
   await refresh();
 }
 
+const emailOpen = ref<boolean>(false);
 const paymentOpen = ref<boolean>(false);
 function paid() {
   emit("changed");
@@ -224,6 +225,13 @@ function paid() {
         @submit="change"
       />
 
+      <FeesEmailForm
+        v-if="can('finance.manage')"
+        v-model:open="emailOpen"
+        :institution="institution"
+        :selection="{ kind: 'chosen', invoice_ids: [invoice.id] }"
+      />
+
       <FeesPaymentForm
         v-model:open="paymentOpen"
         :institution="institution"
@@ -251,6 +259,14 @@ function paid() {
             color="neutral"
             variant="outline"
             @click="start('discount')"
+          />
+
+          <UButton
+            :label="t('fees.email.action')"
+            icon="i-lucide-mail"
+            color="neutral"
+            variant="outline"
+            @click="emailOpen = true"
           />
         </template>
 

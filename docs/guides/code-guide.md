@@ -311,7 +311,12 @@ the services **in parallel**, one call each, asking only for what the member may
 A failing service blanks only its section and is listed in `failed`; the page shows a warning
 with a retry. On the client, `pages/dashboard.vue` calls `provideDashboard()` and every widget in
 `components/dashboard/` reads the same result with `useDashboard()` — widgets never fetch, so the
-whole page renders in one step. Charts use Nuxt UI's `UChart` (`analyticsOverview.vue`).
+whole page renders in one step. Charts use Nuxt UI's `UChart`
+(`analyticsOverview.vue`). Donuts and pies go through `components/chart/share.vue`, which adds the legend with values.
+
+A part of a chart opens what is behind it: learners and people open their list with the filter in the address
+(`/learners?level=…&sex=…&status=…`, `/people?group=…`), a class its register, and fees `<FeesBreakdown>`
+(`GET billing/breakdown`, `pageBreakdown()`), whose entries add up to the value in the chart.
 
 ### Setting up a school from Excel
 
@@ -538,9 +543,10 @@ A draft belongs to one person in one school and is deleted after 30 days. `<Form
 |---|---|
 | Choosing people | `app/components/learners/audiencePicker.vue`; the choice is `learnerAudienceSchema` or, in an address, `audienceQuerySchema` (`packages/contracts/src/schemas/student/audience.ts`) |
 | Invoices | One request, one transaction: `billing/invoices/bulk*.post.ts` in the academic service |
-| Invitations, decisions, publishing results | `app/composables/useBulkRun.ts` calls the single route once each, so every one is checked and in the audit log; `components/app/bulkProgress.vue` lists those refused |
+| Invitations | One request, one transaction: `inviteMany()` in `services/identity/src/utils/invitations.ts`, for staff (`POST people/invitations`) and guardians (`POST people/family-access-bulk`). It answers who was refused; `sendAuthMails()` queues the emails after the answer |
+| Decisions, publishing results | `app/composables/useBulkRun.ts` calls the single route once each, so every one is checked and in the audit log; `components/app/bulkProgress.vue` lists those refused |
 | Chosen rows | `createSelectColumn()` in `app/utils/table.ts` and `<AppSelectionBar>` |
-| Limits | `BULK_RATE_LIMITER`: 60 invitations a minute for one person; the runner waits when it is reached |
+| Limits | 50 staff or 1,000 guardians in one request; `BULK_RATE_LIMITER` for routes the runner calls once each |
 
 ### ID cards
 
@@ -660,6 +666,8 @@ record) come from the service as `data.params` and are written in the reader's l
 | Absence requests | `utils/absences.ts`, `components/family/absences.vue`, `pages/attendance/absences.vue` |
 | Absence alerts | `saveClassRegister()` answers `absentIds`; `register.put.ts` in the portal sends the emails and never passes addresses on |
 | Fee reminders | `utils/reminders.ts`, `server/api/fees/reminders.post.ts` |
+| Invoices by email | `utils/invoiceMail.ts` (academic-service) finds the guardians, `server/utils/invoiceMail.ts` writes the email with every line in it, `server/api/fees/invoices/email/` previews and sends |
+| Who gets mail about fees | `whoPays()` in `utils/reminders.ts`: fee payers, else the primary contact, else any guardian with an address |
 | Sending | `sendNotices()` in `server/utils/notices.ts` hands them to the mail queue (section 7) |
 | Emailing an announcement | `utils/announcementEmails.ts` and `worker.ts` (academic-service) |
 

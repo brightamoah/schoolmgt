@@ -8,6 +8,7 @@ import type {
   Institution,
 } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
+import type { ShareItem } from "~/components/chart/share.vue";
 import { addDays, localDate } from "@athena/contracts";
 import { UButton } from "#components";
 
@@ -154,28 +155,58 @@ const loading = computed<boolean>(() =>
   classStatus.value === "pending" || (status.value === "pending" && !report.value));
 const lowCount = computed<number>(() => report.value?.learners.filter(learner => learner.low).length ?? 0);
 
-const mixChartData = computed(() => {
-  const current = report.value;
-  if (!current) return [];
-  return [
-    {
-      status: t("attendance.statuses.present"),
-      count: current.totals.counts.present + current.totals.counts.remote,
-    },
-    {
-      status: t("attendance.statuses.late"),
-      count: current.totals.counts.late,
-    },
-    {
-      status: t("attendance.reports.authorised"),
-      count: current.totals.authorised,
-    },
-    {
-      status: t("attendance.reports.unauthorised"),
-      count: current.totals.unauthorised,
-    },
-  ].filter(item => item.count > 0);
+type MarkKind = "present" | "late" | "authorised" | "unauthorised";
+const markLabels = computed<Record<MarkKind, string>>(() => ({
+  present: t("attendance.statuses.present"),
+  late: t("attendance.statuses.late"),
+  authorised: t("attendance.reports.authorised"),
+  unauthorised: t("attendance.reports.unauthorised"),
+}));
+const markColors = {
+  present: "success",
+  late: "warning",
+  authorised: "info",
+  unauthorised: "error",
+} as const;
+function countMarks(totals: ClassReport["totals"], kind: MarkKind): number {
+  if (kind === "present") return totals.counts.present + totals.counts.remote;
+  return kind === "late"
+    ? totals.counts.late
+    : totals[kind];
+}
+
+const mixChartData = computed<ShareItem[]>(() => {
+  const totals = report.value?.totals;
+  if (!totals) return [];
+  return (Object.keys(markColors) as MarkKind[])
+    .map(kind => ({
+      key: kind,
+      label: markLabels.value[kind],
+      value: countMarks(totals, kind),
+      color: markColors[kind],
+    }))
+    .filter(item => item.value > 0);
 });
+const whole = (value: number) => new Intl.NumberFormat(locale.value).format(value);
+
+/** Whose marks make up a part of the chart, the most first. */
+const openMark = ref<MarkKind | null>(null);
+const markOpen = ref<boolean>(false);
+const markLearners = computed(() => {
+  const kind = openMark.value;
+  if (!kind) return [];
+  return (report.value?.learners ?? [])
+    .map(learner => ({
+      learner,
+      count: countMarks(learner.totals, kind),
+    }))
+    .filter(row => row.count > 0)
+    .sort((a, b) => b.count - a.count);
+});
+function showMark(kind: string) {
+  openMark.value = kind as MarkKind;
+  markOpen.value = true;
+}
 
 const learnerRateData = computed(() => {
   const current = report.value;
@@ -185,10 +216,21 @@ const learnerRateData = computed(() => {
     .sort((a, b) => (a.totals.rate ?? 0) - (b.totals.rate ?? 0))
     .slice(0, 12)
     .map(learner => ({
+      id: learner.learner_id,
       learner: learnerDisplayName(learner).split(/\s+/)[0] || learner.admission_number,
       rate: Math.round((learner.totals.rate ?? 0) * 10) / 10,
     }));
 });
+
+function openRate(point: { datum: unknown } | null) {
+  const name = (point?.datum as { x?: unknown } | undefined)?.x;
+  const row = learnerRateData.value.find(item => item.learner === name);
+  if (row) {
+    openLearner.value?.(new Event("select"), {
+      original: { learner_id: row.id },
+    });
+  }
+}
 
 function formatPercent(value: number): string {
   return `${Math.round(value)}%`;
@@ -439,29 +481,16 @@ function exportCsv() {
               </h3>
             </header>
 
-            <UChart
+            <ChartShare
               v-if="mixChartData.length > 0"
-              type="donut"
-              :data="mixChartData"
-              index="status"
-              :categories="[{ key: 'count', label: t('attendance.reports.charts.marks') }]"
-              :colors="['primary', 'warning', 'info', 'error']"
-              :height="220"
-              :thickness="20"
-              :aria-label="t('attendance.reports.charts.mixTitle')"
-            >
-              <template #center>
-                <div class="text-center">
-                  <p class="text-2xl font-semibold tracking-tight tabular-nums text-highlighted">
-                    {{ formatRate(report.totals.rate) }}
-                  </p>
-
-                  <p class="text-xs text-muted">
-                    {{ t("attendance.reports.rate") }}
-                  </p>
-                </div>
-              </template>
-            </UChart>
+              :items="mixChartData"
+              :format="whole"
+              :total="formatRate(report.totals.rate)"
+              :total-label="t('attendance.reports.rate')"
+              :label="t('attendance.reports.charts.mixTitle')"
+              selectable
+              @select="showMark"
+            />
           </section>
 
           <section class="surface space-y-4 p-5 lg:col-span-7">
@@ -485,6 +514,8 @@ function exportCsv() {
               :height="220"
               :legend="false"
               :aria-label="t('attendance.reports.charts.learnersTitle')"
+              :class="openLearner ? 'cursor-pointer' : ''"
+              @select="openRate"
             />
           </section>
         </div>
@@ -554,5 +585,37 @@ function exportCsv() {
         </p>
       </div>
     </div>
+
+    <USlideover
+      v-if="openMark"
+      v-model:open="markOpen"
+      :title="markLabels[openMark]"
+      :description="t('attendance.reports.charts.behind')"
+    >
+      <template #body>
+        <ul class="divide-y divide-default">
+          <li
+            v-for="row in markLearners"
+            :key="row.learner.learner_id"
+          >
+            <component
+              :is="openLearner ? 'button' : 'div'"
+              :type="openLearner ? 'button' : undefined"
+              class="flex w-full items-center gap-3 px-2 py-3 text-start text-sm"
+              :class="openLearner ? 'cursor-pointer hover:bg-elevated/50' : ''"
+              @click="openLearner?.($event, { original: row.learner })"
+            >
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-medium text-highlighted">{{ learnerDisplayName(row.learner) }}</span>
+
+                <span class="block truncate text-xs text-muted">{{ row.learner.admission_number }}</span>
+              </span>
+
+              <span class="font-medium tabular-nums text-highlighted">{{ whole(row.count) }}</span>
+            </component>
+          </li>
+        </ul>
+      </template>
+    </USlideover>
   </div>
 </template>

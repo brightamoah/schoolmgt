@@ -13,8 +13,10 @@ import {
   uuidV7Schema,
 } from "../common";
 import { accountSessionSchema } from "../identity/account";
+import { invitationRefusalSchema } from "../identity/people";
 import { institutionSchema } from "../tenant/institutions";
 import { guardianRelationshipSchema } from "./guardians";
+import { INVITABLE_LIMIT } from "./invitable";
 
 /** Mirrors `identity.family_subject`: whose record an account is linked to. */
 export const familySubjectTypeSchema = z.enum(["guardian", "learner"]);
@@ -47,6 +49,63 @@ export const familySubjectStateResponseSchema = apiEnvelopeSchema(z.object({
   name: z.string(),
   user_id: uuidV7Schema.nullable(),
 }));
+
+const guardianIdsSchema = z.array(uuidV7Schema).min(1).max(INVITABLE_LIMIT).transform(ids => [
+  ...new Set(ids),
+]);
+
+/** Invites many guardians together, each at the email address on their record. */
+export const inviteGuardiansRequestSchema = z.object({
+  institution_id: uuidV7Schema,
+  guardian_ids: guardianIdsSchema,
+});
+
+/** Academic: the names and addresses behind these guardians. */
+export const guardianContactsRequestSchema = tenantScopeSchema.extend({ guardian_ids: guardianIdsSchema });
+export const guardianContactsResponseSchema = apiEnvelopeSchema(z.array(z.object({
+  id: uuidV7Schema,
+  name: z.string(),
+  email: z.string().nullable(),
+  user_id: uuidV7Schema.nullable(),
+})));
+
+export const inviteGuardiansWithSessionRequestSchema = z.object({
+  ...accountSessionSchema.shape,
+  app_url: appUrlSchema,
+  items: z.array(z.object({
+    subject_id: uuidV7Schema,
+    name: z.string().trim().min(1).max(200),
+    email: emailSchema,
+  })).min(1).max(INVITABLE_LIMIT),
+});
+const guardianRefusalsSchema = z.array(z.object({
+  subject_id: uuidV7Schema,
+  name: z.string(),
+  code: invitationRefusalSchema,
+}));
+export const inviteGuardiansIdentityResponseSchema = apiEnvelopeSchema(z.object({
+  invited: z.number().int().nonnegative(),
+  /** People who have an account here already and only need to be linked. */
+  linked: z.array(z.object({ subject_id: uuidV7Schema, user_id: uuidV7Schema })),
+  refused: guardianRefusalsSchema,
+}));
+export const inviteGuardiansResponseSchema = apiEnvelopeSchema(z.object({
+  invited: z.number().int().nonnegative(),
+  linked: z.number().int().nonnegative(),
+  refused: guardianRefusalsSchema,
+}));
+export type InviteGuardiansResponse = z.infer<typeof inviteGuardiansResponseSchema>;
+
+export const linkGuardianAccountsRequestSchema = tenantScopeSchema.extend({
+  items: z.array(z.object({ subject_id: uuidV7Schema, user_id: uuidV7Schema })).min(1).max(INVITABLE_LIMIT),
+});
+
+/** Academic: a wrong address was corrected on the invitation, so the guardian's record follows. */
+export const correctGuardianEmailRequestSchema = tenantScopeSchema.extend({
+  guardian_id: uuidV7Schema,
+  from: emailSchema,
+  to: emailSchema,
+});
 
 /** Academic: links the record to an account, or unlinks it with `null`. */
 export const linkFamilyAccountRequestSchema = familySubjectWithTenantQuerySchema.extend({

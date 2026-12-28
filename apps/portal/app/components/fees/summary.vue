@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { BillingSummary } from "@athena/contracts";
+import type { ShareItem } from "~/components/chart/share.vue";
 
 const { summary, charts = true } = defineProps<{
   summary: BillingSummary;
@@ -44,10 +45,12 @@ const months = computed(() => {
     amount: fromMinorUnits(row.amount_minor, summary.currency),
   }));
 });
-const methods = computed(() => summary.by_method.map(row => ({
-  method: t(`fees.methods.${row.method}`),
-  amount: fromMinorUnits(row.amount_minor, summary.currency),
+const methods = computed<ShareItem[]>(() => summary.by_method.map(row => ({
+  key: row.method,
+  label: t(`fees.methods.${row.method}`),
+  value: fromMinorUnits(row.amount_minor, summary.currency),
 })));
+const exact = (value: number) => money(toMinorUnits(value, summary.currency));
 const axis = (value: number) => formatMoneyCompact(value, summary.currency, locale.value);
 </script>
 
@@ -107,15 +110,12 @@ const axis = (value: number) => formatMoneyCompact(value, summary.currency, loca
           {{ t("fees.overview.byMethod") }}
         </h3>
 
-        <UChart
-          type="donut"
-          :data="methods"
-          index="method"
-          :categories="[{ key: 'amount', label: t('fees.stats.collected') }]"
-          :format="axis"
-          :height="220"
-          :thickness="20"
-          :aria-label="t('fees.overview.byMethod')"
+        <ChartShare
+          :items="methods"
+          :format="exact"
+          :total="axis(fromMinorUnits(summary.collected_minor, summary.currency))"
+          :total-label="t('fees.stats.collected')"
+          :label="t('fees.overview.byMethod')"
         />
       </article>
     </div>

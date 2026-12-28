@@ -67,3 +67,28 @@ export async function listRemindedSince(db: DbClient, tenantId: string, learnerI
 export async function insertReminders(db: DbClient, rows: (typeof feeReminders.$inferInsert)[]) {
   await db.insert(feeReminders).values(rows);
 }
+
+/** Everyone who looks after these learners and has an email address. */
+export async function listGuardiansOf(db: DbClient, tenantId: string, learnerIds: string[]) {
+  if (learnerIds.length === 0) return [];
+  return db.query.learnerGuardians.findMany({
+    where: {
+      tenantId,
+      learnerId: { in: learnerIds },
+      guardian: {
+        email: { isNotNull: true },
+      },
+    },
+    columns: { learnerId: true, isPrimary: true, isFeePayer: true },
+    with: {
+      guardian: {
+        columns: {
+          email: true,
+          firstName: true,
+          lastName: true,
+          userId: true,
+        },
+      },
+    },
+  });
+}

@@ -9,9 +9,13 @@ export const TEMPLATE_KEY_ROW = 5;
 export const TEMPLATE_FIRST_ROW = TEMPLATE_KEY_ROW + 1;
 
 export type TemplateList
-  = | { values: string[] }
+  = | {
+    values: string[];
+    /** Suggestions: something else may be typed too. */
+    open?: boolean;
+  }
     /** Whatever is filled in under this column of another sheet of the same workbook. */
-    | { sheet: string; column: string };
+  | { sheet: string; column: string };
 
 export interface TemplateColumn {
   key: string;
@@ -246,7 +250,10 @@ function validation(
   const blank = listName
     ? "0"
     : "1";
-  return `<dataValidation ${rule} allowBlank="${blank}" showInputMessage="1" showErrorMessage="1"`
+  const strict = column.list && "values" in column.list && column.list.open
+    ? "0"
+    : "1";
+  return `<dataValidation ${rule} allowBlank="${blank}" showInputMessage="1" showErrorMessage="${strict}"`
     + ` errorTitle="${attribute(messages.invalid, 32)}" error="${attribute(error, 225)}"`
     + `${help
       ? ` promptTitle="${attribute(column.label, 32)}" prompt="${attribute(help, 255)}"`

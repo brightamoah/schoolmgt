@@ -1116,7 +1116,8 @@
     "MEMBER_PENDING": "Esta persona aún no ha completado el proceso de registro.",
     "MEMBER_NOT_FOUND": "No se ha podido localizar a esa persona.",
     "ALREADY_MEMBER": "Esta persona ya tiene acceso a esta institución.",
-    "INVITATION_EXISTS": "Ya hay una invitación pendiente para esta dirección de correo electrónico. Envíala de nuevo.",
+    "INVITATION_EXISTS": "Ya hay una invitación pendiente para esta dirección de correo electrónico. Envíala de nuevo o edítala.",
+    "GUARDIAN_NO_EMAIL": "Este tutor no tiene ninguna dirección de correo electrónico registrada.",
     "INVITATION_CLOSED": "Esta invitación ya ha sido aceptada o rechazada.",
     "RESEND_TOO_SOON": "La invitación acaba de enviarse. Espera un momento antes de volver a enviarla.",
     "INVITATION_INVALID": "Esta invitación no se puede utilizar. Pide una nueva a tu administrador.",
@@ -2258,10 +2259,12 @@
         "submit": "Enviar invitación"
       },
       "loadError": "No se han podido cargar las invitaciones.",
-      "sending": "Envío de invitaciones",
-      "sent": {
-        "title": "Invitaciones enviadas",
-        "description": "{count} persona fue invitada por correo electrónico. | {count} persona fue invitada por correo electrónico. | {count} personas fueron invitadas por correo electrónico."
+      "refused": "{count} persona no fue invitada | {count} persona no fue invitada | {count} personas no fueron invitadas",
+      "edit": {
+        "title": "Editar la invitación",
+        "description": "Se envía un nuevo enlace a esta dirección. El enlace del correo electrónico anterior deja de funcionar.",
+        "sendTo": "Enviar a",
+        "submit": "Guardar y enviar"
       }
     },
     "roles": {
@@ -2322,7 +2325,9 @@
       "any": "Cualquier {name}",
       "anyStatus": "Cualquier estado",
       "anyHouse": "Cualquier casa",
-      "clear": "Borrar filtros"
+      "clear": "Borrar filtros",
+      "current": "Ahora estoy en el colegio",
+      "anySex": "Cualquier sexo"
     },
     "empty": {
       "title": "Aún no hay alumnos",
@@ -2947,7 +2952,8 @@
         "marks": "Puntuaciones",
         "learnersEyebrow": "Por el alumno",
         "learnersTitle": "Asistencia por alumno",
-        "lowestFirst": "De menor a mayor (hasta 12)"
+        "lowestFirst": "De menor a mayor (hasta 12)",
+        "behind": "Los alumnos con estas notas, los primeros."
       }
     },
     "settings": {
@@ -3680,6 +3686,29 @@
       "action": "Enviar recordatorio",
       "title": "¿Se lo recordamos a estas familias?",
       "description": "Quien pague recibirá un correo electrónico por alumno con el importe total. Las familias a las que se les haya recordado el pago en los últimos tres días quedan excluidas."
+    },
+    "email": {
+      "action": "Correo electrónico",
+      "all": "Enviar un correo electrónico a todos",
+      "title": "Enviar las facturas por correo electrónico a los tutores",
+      "description": "Cada factura se envía a los tutores, que son quienes la pagan, o a la persona de contacto principal cuando no se ha indicado a nadie.",
+      "facts": {
+        "invoices": "Facturas",
+        "emails": "Correos electrónicos",
+        "unreachable": "No hay ninguna dirección de correo electrónico registrada"
+      },
+      "unreachable": "Ningún tutor de estos alumnos tiene dirección de correo electrónico",
+      "limit": "Solo se envían las primeras facturas {limit}. Si hay {count} más que coincidan, envíalas clase por clase.",
+      "note": "Mensaje",
+      "send": "Enviar un correo electrónico a {count} | Enviar un correo electrónico a {count} | Enviar correos electrónicos a {count}"
+    },
+    "breakdown": {
+      "invoices": "Las facturas correspondientes a esta parte del gráfico.",
+      "payments": "Los pagos que se reflejan en esta parte del gráfico.",
+      "payment": "Pago",
+      "total": "Total",
+      "received": "Recibido {date}",
+      "due": "Vence el {date}"
     }
   },
   "applications": {
@@ -4270,6 +4299,7 @@
       "fees_structures_post": "Se ha creado una estructura de tarifas",
       "fees_structures_put": "Se ha modificado la estructura de tarifas",
       "learners_access_delete": "Se ha eliminado el acceso al portal a un alumno o tutor",
+      "learners_access_bulk_post": "Se invitó a los tutores a acceder al portal",
       "learners_access_post": "Se ha concedido acceso al portal a un alumno o a un tutor",
       "learners_enrol_post": "Alumnos matriculados en una clase",
       "learners_enrolments_end_post": "Se ha dado por finalizada una matrícula",
@@ -4292,6 +4322,7 @@
       "organisation_positions_put": "He cambiado de puesto",
       "organisation_positions_starter_post": "Se ha añadido el organigrama inicial",
       "people_invitations_post": "He invitado a alguien",
+      "people_invitations_put": "Se ha corregido una invitación",
       "people_invitations_resend_post": "He vuelto a enviar una invitación",
       "people_invitations_revoke_post": "He cancelado una invitación",
       "people_members_put": "Se ha modificado el acceso de una persona",
@@ -4319,6 +4350,7 @@
       "fees_invoices_bulk_post": "Facturas emitidas a varios alumnos",
       "fees_invoices_bulk_cancel_post": "Se han cancelado varias facturas",
       "fees_invoices_bulk_discount_post": "Apliqué un descuento a varias facturas",
+      "fees_invoices_email_post": "Facturas enviadas por correo electrónico a los tutores",
       "learners_cards_get": "Tarjetas de identificación abiertas para imprimir",
       "auth_login_paused": "El inicio de sesión se ha suspendido tras introducir contraseñas incorrectas",
       "announcements_delete": "Se ha eliminado un anuncio",
@@ -4653,6 +4685,22 @@
         "title": "Se ha desactivado el acceso al portal",
         "description": "Ya no pueden ver la información de este alumno."
       },
+      "learners_access_bulk_post_one": {
+        "title": "Invitación enviada",
+        "description": "{name} obtiene acceso al portal."
+      },
+      "learners_access_bulk_post_many": {
+        "title": "Invitaciones enviadas",
+        "description": "Los guardianes de {count} tienen acceso al portal."
+      },
+      "learners_access_bulk_post_some": {
+        "title": "A algunos no se les invitó",
+        "description": "Invitado: {count}. No invitado: {refused}."
+      },
+      "learners_access_bulk_post_nobody": {
+        "title": "No se invitó a nadie",
+        "description": "Los motivos se indican en el formulario."
+      },
       "learners_enrol_post": {
         "title": "Alumnos matriculados",
         "description": "Se ha añadido a la clase: {count}."
@@ -4721,9 +4769,25 @@
         "title": "Se ha añadido la estructura inicial",
         "description": "Cambia el nombre de los puestos y elige quién los ocupará."
       },
-      "people_invitations_post": {
+      "people_invitations_post_one": {
         "title": "Invitación enviada",
         "description": "{name} recibe un correo electrónico con un enlace para unirse."
+      },
+      "people_invitations_post_many": {
+        "title": "Invitaciones enviadas",
+        "description": "{count}: las personas reciben un correo electrónico con un enlace."
+      },
+      "people_invitations_post_some": {
+        "title": "A algunos no se les invitó",
+        "description": "Invitado: {count}. No invitado: {refused}."
+      },
+      "people_invitations_post_nobody": {
+        "title": "No se invitó a nadie",
+        "description": "Los motivos se indican en el formulario."
+      },
+      "people_invitations_put": {
+        "title": "Se ha enviado una nueva invitación",
+        "description": "{email} tiene un nuevo enlace. El enlace anterior ya no funciona."
       },
       "people_invitations_resend_post": {
         "title": "Se ha vuelto a enviar la invitación",
@@ -4900,6 +4964,18 @@
       "fees_invoices_bulk_discount_post": {
         "title": "Descuentos ahorrados",
         "description": "Modificados: {changed}. Se han dejado tal cual: {skipped}."
+      },
+      "fees_invoices_email_post_sent": {
+        "title": "Las facturas están en camino",
+        "description": "Facturas: {sent}. Correos electrónicos a los tutores: {emails}."
+      },
+      "fees_invoices_email_post_nobody": {
+        "title": "No se ha enviado ninguna factura",
+        "description": "Ninguno de estos alumnos tiene un tutor con dirección de correo electrónico."
+      },
+      "fees_invoices_email_post_failed": {
+        "title": "No se enviaron algunas facturas",
+        "description": "Enviado: {sent}. No enviado: {failed}. Inténtalo de nuevo."
       },
       "announcements_delete": {
         "title": "Anuncio eliminado",
@@ -5138,7 +5214,8 @@
     "absenceNote": "Por ejemplo: tiene una cita en el hospital",
     "pasteMarks": "Número de matrícula y nota",
     "declineReason": "Por ejemplo: No hemos podido confirmar que trabajes en este colegio.",
-    "schoolRequestNote": "Por ejemplo: cuántos alumnos tienes y cuándo quieres empezar"
+    "schoolRequestNote": "Por ejemplo: cuántos alumnos tienes y cuándo quieres empezar",
+    "invoiceNote": "Por ejemplo: La oficina está abierta hasta las 16:00 h para realizar pagos."
   },
   "confirm": {
     "confirm": {
@@ -5706,5 +5783,8 @@
       "error": "Este enlace no es válido. Envía una nueva solicitud.",
       "again": "Enviar una nueva solicitud"
     }
+  },
+  "charts": {
+    "open": "Mostrar lo que hay detrás de {name}"
   }
 }

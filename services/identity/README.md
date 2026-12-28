@@ -42,7 +42,9 @@ live session (`requireSessionUser`) and checked with `hasPermission` from `@athe
 | `GET people/staff` | `people.view`, `academics.manage`, `schedule.manage`, `organisation.manage` or `audit.view` | `FORBIDDEN` |
 | `PUT people/members/[user_id]` | `people.manage` | `FORBIDDEN`, `ROLE_NOT_ALLOWED`, `SELF_CHANGE`, `MEMBER_PENDING`, `LAST_ADMIN`, `MEMBER_NOT_FOUND` |
 | `GET people/invitations` | `people.view` | `FORBIDDEN` |
-| `POST people/invitations` | `people.manage` | `FORBIDDEN`, `ROLE_NOT_ALLOWED`, `ALREADY_MEMBER`, `INVITATION_EXISTS`, `APP_URL_INVALID` |
+| `POST people/invitations` | `people.manage` | `FORBIDDEN`, `APP_URL_INVALID`; per person in `refused`: `ROLE_NOT_ALLOWED`, `ALREADY_MEMBER`, `INVITATION_EXISTS` |
+| `PUT people/invitations/[id]` | `people.manage` | `FORBIDDEN`, `ROLE_NOT_ALLOWED`, `INVITATION_NOT_FOUND`, `INVITATION_CLOSED`, `ALREADY_MEMBER`, `ACCOUNT_DISABLED`, `INVITATION_EXISTS` |
+| `POST people/family-access-bulk` | `learners.manage` | `FORBIDDEN`, `APP_URL_INVALID`; per person in `refused`: `ACCOUNT_DISABLED`, `INVITATION_EXISTS`, `RESEND_TOO_SOON` |
 | `POST people/invitations/[id]/resend` | `people.manage` | `FORBIDDEN`, `ROLE_NOT_ALLOWED`, `INVITATION_NOT_FOUND`, `INVITATION_CLOSED`, `RESEND_TOO_SOON` |
 | `POST people/invitations/[id]/revoke` | `people.manage` | `FORBIDDEN`, `INVITATION_NOT_FOUND`, `INVITATION_CLOSED` |
 | `POST people/invitations/preview` | invitation token | `INVITATION_INVALID` |
@@ -56,6 +58,8 @@ Rules:
 - Disabling a member revokes their sessions in the tenant in the same transaction.
 - Invitations store only the SHA-256 hash of the emailed token, expire after 7 days and can be
   resent once a minute (resend rotates the token). One open invitation per address and tenant.
+- Correcting an invitation revokes it and creates a new one in the same transaction, so the old link stops working
+  exactly when the new one exists. A refusal leaves the old one open.
 - Accepting consumes the invitation with a conditional update. A new address gets a verified
   account; an unverified account must choose a password (it replaces any password set before the
   inbox was proven, and all its sessions and tokens are revoked); a verified account keeps its

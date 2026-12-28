@@ -140,6 +140,7 @@ type InvitationRow = InvitationTimestamps & {
   role: MembershipRole;
   lastSentAt: Date;
   createdAt: Date;
+  subjectId: string | null;
 };
 
 export function toInvitation(row: InvitationRow, inviterName: string | null, now: Date = new Date()): Invitation {
@@ -153,6 +154,7 @@ export function toInvitation(row: InvitationRow, inviterName: string | null, now
     expires_at: row.expiresAt.toISOString(),
     last_sent_at: row.lastSentAt.toISOString(),
     created_at: row.createdAt.toISOString(),
+    family: row.subjectId !== null,
   };
 }
 

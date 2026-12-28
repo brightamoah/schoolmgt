@@ -1,13 +1,14 @@
-import { createInvitationRequestSchema, invitationResponseSchema } from "@athena/contracts";
+import type { InvitePeopleResponse } from "@athena/contracts";
+import { invitePeopleRequestSchema, invitePeopleResponseSchema } from "@athena/contracts";
 import { defineHandler, readValidatedBody } from "nuxt/server";
 
-export default defineHandler(async (event) => {
+/** Invites one person or a whole team in one request. The emails go to the queue, so nobody waits for them. */
+export default defineHandler(async (event): Promise<InvitePeopleResponse> => {
   const session = await requirePermission(event, "people.manage");
-  const input = await readValidatedBody(event, createInvitationRequestSchema.parse);
-  // Every invitation sends an email: throttle per admin.
-  await enforceRateLimit(event, "invite", session.user.id, "bulk");
+  const input = await readValidatedBody(event, invitePeopleRequestSchema.parse);
+  await enforceRateLimit(event, "invite", session.user.id);
 
-  return callService(
+  const result = await callService(
     event,
     "IDENTITY",
     "/internal/v1/people/invitations",
@@ -20,6 +21,9 @@ export default defineHandler(async (event) => {
         app_url: getTenantAppUrl(event, await resolveTenant(event)),
       },
     },
-    payload => invitationResponseSchema.parse(payload),
+    payload => invitePeopleResponseSchema.parse(payload),
   );
+  const refused = new Set(result.data.refused.map(item => item.index));
+  announceInvitations(event, input.items.filter((_, index) => !refused.has(index)).map(item => item.name), refused.size);
+  return result;
 });

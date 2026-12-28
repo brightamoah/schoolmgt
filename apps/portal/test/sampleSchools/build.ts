@@ -58,6 +58,8 @@ export async function emptyTemplate(): Promise<TemplateWorkbook> {
   })) {
     vi.stubGlobal(name, value);
   }
+  const { useOptionWords } = await import("../../app/composables/useOptionWords");
+  vi.stubGlobal("useOptionWords", useOptionWords);
   const { useLearnerSheet } = await import("../../app/composables/useLearnerSheet");
   vi.stubGlobal("useLearnerSheet", useLearnerSheet);
   const { useSetupSheets } = await import("../../app/composables/useSetupSheets");

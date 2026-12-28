@@ -81,7 +81,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Reset password / recover account          | All                | 🟡     | Forgot/reset/change implemented; revokes sessions in all tenants; audited     |
 | Switch tenant/institution                 | Multi-tenant user  | ⬜     | No session/tenant context                                                     |
 | Update own profile                        | All                | 🟡     | Settings › Profile: name |
-| Invite user / resend invite / revoke      | Admin              | 🟡     | Identity + People pages |
+| Invite user / resend invite / revoke      | Admin              | ✅     | One or many in one request; edit sends a new link and revokes the old one |
 | Assign/remove roles and scopes            | Admin              | 🟡     | Default roles can be changed, own roles created, several per person; no per-school scopes yet |
 | Delegate administration to a head teacher | Tenant admin       | 🟡     | Own role with chosen permissions; applies to every school of the tenant |
 | Provision/deprovision users via SCIM      | IT admin           | ⬜     | Optional enterprise SCIM; not implemented                                     |
@@ -148,7 +148,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Generate/assign a student number       | Registrar          | 🟡     | `<school code>/<year>/<0001>` from an atomic per-school, per-year counter, or typed by the school |
 | Link a guardian to a learner           | Registrar          | 🟡     | New or existing guardian (found by phone, shared by siblings); relationship, primary, emergency, fee payer, pick-up, lives with |
 | Verify guardian relationship           | Registrar          | ⬜     | No verification flow    |
-| Invite guardian to the portal          | Registrar          | 🟡     | From the learner profile; learners can have accounts too |
+| Invite guardian to the portal          | Registrar          | 🟡     | From the learner profile, or many at once by class, level or school; learners can have accounts too |
 | Manage authorised pick-up persons      | Guardian/registrar | ⬜     | No student API          |
 | Record consent (medical, media, trips) | Guardian           | ⬜     | No consent API          |
 | Create/manage a support plan/IEP       | SEN lead           | ⬜     | No student API          |
@@ -227,6 +227,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Assign fees to a learner/cohort   | Finance admin    | ✅     | To the school, levels, classes or chosen learners, with a preview; from a fee structure or as a one-off charge |
 | Configure discounts/scholarships  | Finance admin    | 🟡     | Discount on one or many invoices with a reason; no scholarship rules |
 | Issue an invoice                  | Billing officer  | 🟡     | Numbered per school; never issued twice for the same fees |
+| Email an invoice                  | Finance          | ✅     | One, several or all that match a filter, to the guardians who pay |
 | View/print an invoice             | Guardian/learner | ✅     | Exports in the school's own design, for staff and families; downloads as PDF |
 | Issue a credit note               | Finance manager  | ⬜     | No billing API          |
 | Send a statement/dunning reminder | Finance          | 🟡     | Fees › Invoices: email reminders for chosen invoices; not automatic, no statements |

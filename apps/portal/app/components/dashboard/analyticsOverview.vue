@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import type { ShareItem } from "~/components/chart/share.vue";
+
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const { can } = usePermissions();
@@ -60,45 +62,87 @@ const byLevel = computed(() =>
     learners: row.count,
   })));
 
-const bySex = computed(() => {
+const bySex = computed<ShareItem[]>(() => {
   const counts = learners.value?.by_sex;
   if (!counts) return [];
   return [
     {
+      key: "female",
       label: t("learners.sex.female"),
-      count: counts.female,
+      value: counts.female,
     },
     {
+      key: "male",
       label: t("learners.sex.male"),
-      count: counts.male,
+      value: counts.male,
     },
     {
+      key: "unknown",
       label: t("admin.dashboard.analytics.notRecorded"),
-      count: counts.unknown,
+      value: counts.unknown,
     },
-  ].filter(row => row.count > 0);
+  ].filter(row => row.value > 0);
 });
 
-const community = computed(() => {
+const community = computed<ShareItem[]>(() => {
   const value = people.value;
   if (!value) return [];
   return [
     {
+      key: "staff",
       label: t("admin.dashboard.people.staff"),
-      count: value.staff,
+      value: value.staff,
     },
     {
+      key: "guardians",
       label: t("admin.dashboard.people.guardians"),
-      count: value.guardians,
+      value: value.guardians,
     },
     {
+      key: "learners",
       label: t("admin.dashboard.analytics.learnerAccounts"),
-      count: value.learners,
+      value: value.learners,
     },
-  ].filter(row => row.count > 0);
+  ].filter(row => row.value > 0);
 });
 
-const communityTotal = computed<number>(() => community.value.reduce((sum, row) => sum + row.count, 0));
+const communityTotal = computed<number>(() => community.value.reduce((sum, row) => sum + row.value, 0));
+const whole = (value: number) => new Intl.NumberFormat(locale.value).format(value);
+
+// ── A part of a chart opens the list behind it ──
+type BarPoint = { datum: unknown } | null;
+const barName = (point: BarPoint) => String((point?.datum as { x?: unknown } | undefined)?.x ?? "");
+
+function openLevel(point: BarPoint) {
+  const level = learners.value?.by_level.find(row =>
+    (row.name ?? t("admin.dashboard.analytics.noLevel")) === barName(point));
+  if (!level) return;
+  void navigateTo(localePath({
+    path: "/learners",
+    query: { level: level.level_id ?? "none", status: "all" },
+  }));
+}
+function openSex(sex: string) {
+  void navigateTo(localePath({
+    path: "/learners",
+    query: { sex, status: "current" },
+  }));
+}
+function openGroup(group: string) {
+  void navigateTo(localePath({
+    path: "/people",
+    query: { group },
+  }));
+}
+function openClass(point: BarPoint) {
+  const item = attendance.value?.day.classes.find(row => row.name === barName(point));
+  const register = item?.registers.find(row => row.marked > 0);
+  if (!item || !register) return;
+  void navigateTo(localePath({
+    path: "/attendance/register",
+    query: { class: item.class_group_id, date: attendance.value!.day.date, session: register.session },
+  }));
+}
 
 const showAttendance = computed<boolean>(() => canUseAttendance.value && Boolean(attendance.value?.day.year));
 const showLearners = computed<boolean>(() => canViewLearners.value && Boolean(learners.value));
@@ -210,22 +254,16 @@ const visible = computed<boolean>(() =>
           class="mx-auto size-48 rounded-full"
         />
 
-        <UChart
+        <ChartShare
           v-else-if="communityTotal > 0"
-          type="donut"
-          :data="community"
-          index="label"
-          :categories="[{ key: 'count', label: t('admin.dashboard.analytics.series.people') }]"
-          :height="220"
-          :thickness="20"
-          :aria-label="t('admin.dashboard.analytics.mixCommunityTitle')"
-        >
-          <template #center>
-            <span class="text-2xl font-semibold tabular-nums text-highlighted">{{ communityTotal }}</span>
-
-            <span class="text-xs text-muted">{{ t("admin.dashboard.analytics.series.people") }}</span>
-          </template>
-        </UChart>
+          :items="community"
+          :format="whole"
+          :total="whole(communityTotal)"
+          :total-label="t('admin.dashboard.analytics.series.people')"
+          :label="t('admin.dashboard.analytics.mixCommunityTitle')"
+          selectable
+          @select="openGroup"
+        />
 
         <AppEmpty
           v-else
@@ -271,6 +309,8 @@ const visible = computed<boolean>(() =>
           stacked
           :height="260"
           :aria-label="t('admin.dashboard.analytics.attendanceTitle')"
+          class="cursor-pointer"
+          @select="openClass"
         />
 
         <AppEmpty
@@ -315,6 +355,8 @@ const visible = computed<boolean>(() =>
           :height="224"
           :legend="false"
           :aria-label="t('admin.dashboard.analytics.levelsTitle')"
+          class="cursor-pointer"
+          @select="openLevel"
         />
 
         <AppEmpty
@@ -352,22 +394,16 @@ const visible = computed<boolean>(() =>
           class="mx-auto size-44 rounded-full"
         />
 
-        <UChart
+        <ChartShare
           v-else-if="bySex.length > 0"
-          type="donut"
-          :data="bySex"
-          index="label"
-          :categories="[{ key: 'count', label: t('admin.dashboard.analytics.series.learners') }]"
-          :height="200"
-          :thickness="20"
-          :aria-label="t('admin.dashboard.analytics.sexTitle')"
-        >
-          <template #center>
-            <span class="text-2xl font-semibold tabular-nums text-highlighted">{{ learners?.active ?? 0 }}</span>
-
-            <span class="text-xs text-muted">{{ t("admin.dashboard.analytics.series.learners") }}</span>
-          </template>
-        </UChart>
+          variant="pie"
+          :items="bySex"
+          :format="whole"
+          :height="190"
+          :label="t('admin.dashboard.analytics.sexTitle')"
+          selectable
+          @select="openSex"
+        />
 
         <AppEmpty
           v-else

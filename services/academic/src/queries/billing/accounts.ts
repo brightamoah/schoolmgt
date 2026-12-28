@@ -1,4 +1,4 @@
-import type { InvoiceFilter, InvoiceListWithTenantQuery, PaymentListWithTenantQuery } from "@athena/contracts";
+import type { BillingBreakdownWithTenantQuery, InvoiceFilter, InvoiceListWithTenantQuery, PaymentListWithTenantQuery } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import type { SQL } from "drizzle-orm";
 import type { Allocation } from "../../utils/billingRules";
@@ -13,7 +13,7 @@ import {
   paymentAllocations,
   payments,
 } from "@athena/database";
-import { and, count, countDistinct, desc, eq, exists, gt, gte, ilike, inArray, lt, lte, or, sql, sum } from "drizzle-orm";
+import { and, count, countDistinct, desc, eq, exists, gt, gte, ilike, inArray, lt, lte, ne, or, sql, sum } from "drizzle-orm";
 
 const learnerSummary = {
   columns: {
@@ -552,11 +552,12 @@ export async function sumBilledByMonth(db: DbClient, tenantId: string, instituti
     .groupBy(sql`1`);
 }
 
-/** Paid and owed per level, by the class each learner was placed in last. */
-export async function sumInvoicesByLevel(db: DbClient, tenantId: string, institutionId: string, currency: string) {
-  const placed = db
+/** The level of the class each learner was placed in last. */
+function placedLevels(db: DbClient, tenantId: string) {
+  return db
     .selectDistinctOn([enrolments.learnerId], {
       learnerId: enrolments.learnerId,
+      levelId: sql<string>`${educationLevels.id}`.as("placed_level_id"),
       level: sql<string>`${educationLevels.name}`.as("level_name"),
       sequence: sql<number>`${educationLevels.sequence}`.as("level_sequence"),
     })
@@ -566,8 +567,14 @@ export async function sumInvoicesByLevel(db: DbClient, tenantId: string, institu
     .where(and(eq(enrolments.tenantId, tenantId), eq(enrolments.status, "active")))
     .orderBy(enrolments.learnerId, desc(enrolments.id))
     .as("placed");
+}
+
+/** Paid and owed per level, by the class each learner was placed in last. */
+export async function sumInvoicesByLevel(db: DbClient, tenantId: string, institutionId: string, currency: string) {
+  const placed = placedLevels(db, tenantId);
   return db
     .select({
+      levelId: sql<string | null>`${placed.levelId}`,
       level: sql<string | null>`${placed.level}`,
       paid: sum(invoices.paidMinor),
       owed: sum(invoices.balanceMinor),
@@ -575,7 +582,7 @@ export async function sumInvoicesByLevel(db: DbClient, tenantId: string, institu
     .from(invoices)
     .leftJoin(placed, eq(placed.learnerId, invoices.learnerId))
     .where(issuedInvoices(tenantId, institutionId, currency))
-    .groupBy(placed.level, placed.sequence)
+    .groupBy(placed.levelId, placed.level, placed.sequence)
     .orderBy(sql`${placed.sequence} asc nulls last`, placed.level);
 }
 
@@ -625,5 +632,159 @@ export async function listLongestOverdue(db: DbClient, tenantId: string, institu
     with: { learner: learnerSummary },
     orderBy: { dueOn: "asc", id: "asc" },
     limit,
+  });
+}
+
+type BreakdownRow = { id: string; amount: number };
+export type BreakdownPage = { rows: BreakdownRow[]; total: number; totalMinor: number };
+
+/** Which invoices make up a part of a chart, and what each adds to it. */
+function invoicePart(db: DbClient, query: BillingBreakdownWithTenantQuery): { amount: SQL<number>; where: SQL | undefined } {
+  const placed = placedLevels(db, query.tenant_id);
+  const inLevel = (value: string) => {
+    const learnerIds = db.select({ learnerId: placed.learnerId }).from(placed);
+    return value === "none"
+      ? sql`${invoices.learnerId} not in ${learnerIds}`
+      : inArray(invoices.learnerId, learnerIds.where(eq(placed.levelId, value)));
+  };
+  const late = sql`(${query.today}::date - ${invoices.dueOn})`;
+  const balance = sql<number>`${invoices.balanceMinor}`;
+  const total = sql<number>`${invoices.totalMinor}`;
+
+  switch (query.kind) {
+    case "state":
+      return {
+        amount: total,
+        where: query.value === "paid"
+          ? eq(invoices.balanceMinor, 0)
+          : and(gt(invoices.balanceMinor, 0), query.value === "unpaid"
+              ? eq(invoices.paidMinor, 0)
+              : gt(invoices.paidMinor, 0)),
+      };
+    case "category": {
+      const charged = db
+        .select({
+          amount: sql<number>`coalesce(sum(case when ${invoiceLines.kind} = 'discount' then -${invoiceLines.amountMinor} else ${invoiceLines.amountMinor} end), 0)`,
+        })
+        .from(invoiceLines)
+        .where(and(eq(invoiceLines.invoiceId, invoices.id), inArray(invoiceLines.category, query.value)));
+      return {
+        amount: sql<number>`(${charged})`,
+        where: ne(sql`(${charged})`, 0),
+      };
+    }
+    case "level_paid":
+      return {
+        amount: sql<number>`${invoices.paidMinor}`,
+        where: and(gt(invoices.paidMinor, 0), inLevel(query.value)),
+      };
+    case "level_owed":
+      return {
+        amount: balance,
+        where: and(gt(invoices.balanceMinor, 0), inLevel(query.value)),
+      };
+    case "age":
+      return {
+        amount: balance,
+        where: and(gt(invoices.balanceMinor, 0), {
+          not_due: sql`${late} <= 0`,
+          up_to_30: sql`${late} between 1 and 30`,
+          up_to_60: sql`${late} between 31 and 60`,
+          over_60: sql`${late} > 60`,
+        }[query.value]),
+      };
+    default:
+      return {
+        amount: total,
+        where: eq(sql`to_char(${invoices.issuedOn}, 'YYYY-MM')`, query.value),
+      };
+  }
+}
+
+/** The invoices or payments behind one part of a chart, the largest first. */
+export async function pageBreakdown(db: DbClient, query: BillingBreakdownWithTenantQuery): Promise<BreakdownPage> {
+  const paid = query.kind === "method" || query.kind === "collected_month";
+  const table = paid
+    ? payments
+    : invoices;
+  const { amount, where } = paid
+    ? {
+        amount: sql<number>`${payments.amountMinor}`,
+        where: and(
+          eq(payments.tenantId, query.tenant_id),
+          eq(payments.institutionId, query.institution_id),
+          eq(payments.currency, query.currency),
+          eq(payments.status, "recorded"),
+          query.kind === "method"
+            ? eq(payments.method, query.value)
+            : eq(sql`to_char(${payments.receivedOn}, 'YYYY-MM')`, query.value),
+        ),
+      }
+    : (() => {
+        const part = invoicePart(db, query);
+        return {
+          amount: part.amount,
+          where: and(issuedInvoices(query.tenant_id, query.institution_id, query.currency), part.where),
+        };
+      })();
+
+  // The join keeps column names qualified inside the subqueries above.
+  const entries = db
+    .select({
+      id: sql<string>`${table.id}`.as("entry_id"),
+      amount: sql<number>`(${amount})::bigint`.as("entry_amount"),
+    })
+    .from(table)
+    .innerJoin(learners, eq(learners.id, table.learnerId))
+    .where(where)
+    .as("entries");
+  const [totals] = await db.select({
+    total: count(),
+    totalMinor: sum(entries.amount),
+  }).from(entries);
+  const rows = await db
+    .select({ id: entries.id, amount: entries.amount })
+    .from(entries)
+    .orderBy(sql`${entries.amount} desc, ${entries.id} desc`)
+    .limit(query.page_size)
+    .offset((query.page - 1) * query.page_size);
+  return {
+    rows: rows.map(row => ({
+      id: row.id,
+      amount: Number(row.amount),
+    })),
+    total: totals?.total ?? 0,
+    totalMinor: Math.max(0, Number(totals?.totalMinor ?? 0)),
+  };
+}
+
+const breakdownInvoiceColumns = {
+  id: true,
+  invoiceNumber: true,
+  title: true,
+  dueOn: true,
+} as const;
+
+export async function listBreakdownInvoices(db: DbClient, tenantId: string, ids: string[]) {
+  if (ids.length === 0) return [];
+  return db.query.invoices.findMany({
+    where: {
+      tenantId,
+      id: { in: ids },
+    },
+    columns: breakdownInvoiceColumns,
+    with: { learner: learnerSummary },
+  });
+}
+
+export async function listBreakdownPayments(db: DbClient, tenantId: string, ids: string[]) {
+  if (ids.length === 0) return [];
+  return db.query.payments.findMany({
+    where: {
+      tenantId,
+      id: { in: ids },
+    },
+    columns: { id: true, receiptNumber: true, receivedOn: true },
+    with: { learner: learnerSummary },
   });
 }
