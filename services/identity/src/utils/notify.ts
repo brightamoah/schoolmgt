@@ -10,7 +10,8 @@ type ServiceBinding = {
 };
 
 type NotifyInput = {
-  tenantId: string;
+  /** Null for the system's own mail. */
+  tenantId: string | null;
   to: string;
   template: MailTemplate;
   data?: Record<string, string>;
@@ -114,7 +115,7 @@ async function deliver(event: H3Event, input: NotifyInput): Promise<void> {
   }
 }
 
-/** `origin` must come from `requireTenantOrigin`. */
+/** `origin` must come from `requireTenantOrigin`, or from the portal's settings for the system's own mail. */
 export function buildAuthLink(origin: string, path: string, token?: string): string {
   const url = new URL(path, origin);
   if (token) url.searchParams.set("token", token);

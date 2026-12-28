@@ -107,10 +107,10 @@ async function submit(input: SubmitApplicationInput) {
       />
     </section>
 
-    <UEmpty
+    <AppEmpty
       v-else-if="intakes.length === 0"
       key="closed"
-      variant="naked"
+      icon="i-lucide-users-round"
       :title="t('applications.public.closed.title')"
       :description="t('applications.public.closed.description')"
       :actions="[{ label: t('nav.help'), to: localePath('/help'), color: 'neutral', variant: 'outline' }]"

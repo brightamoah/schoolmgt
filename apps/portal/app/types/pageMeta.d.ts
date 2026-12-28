@@ -9,6 +9,8 @@ declare module "#app" {
     pageHeading?: boolean;
     /** Required permission (or any one of a list), checked by the `permission` middleware. */
     permission?: Permission | readonly Permission[];
+    /** A page of the owner console that only its owners may open. */
+    consoleOwner?: boolean;
   }
 }
 
@@ -21,6 +23,8 @@ declare module "vue-router" {
     pageHeading?: boolean;
     /** Required permission (or any one of a list), checked by the `permission` middleware. */
     permission?: Permission | readonly Permission[];
+    /** A page of the owner console that only its owners may open. */
+    consoleOwner?: boolean;
   }
 }
 

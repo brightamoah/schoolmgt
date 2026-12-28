@@ -60,7 +60,8 @@ export const mailSendersWithTenantRequestSchema = mailSendersSchema.extend({ ten
 export const mailTemplateDataSchema = z.record(z.string(), z.string().max(2048));
 
 export const sendMailRequestSchema = z.object({
-  tenant_id: uuidV7Schema,
+  /** Null for the system's own mail (the owner console), which always uses the application's server. */
+  tenant_id: uuidV7Schema.nullable(),
   to: emailSchema,
   template: mailTemplateSchema,
   data: mailTemplateDataSchema.default({}),

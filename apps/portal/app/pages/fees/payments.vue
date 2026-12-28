@@ -9,41 +9,41 @@ const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const { can } = usePermissions();
 
-const PAGE_SIZE = 25;
-const search = ref<string>("");
-const page = ref<number>(1);
 const formOpen = ref<boolean>(false);
 const ANY = "any";
 const filter = ref<PaymentMethod | typeof ANY>(ANY);
 const from = ref<string>("");
 const to = ref<string>("");
 
-const term = useDebounced(search);
-watch([term, filter, from, to], () => {
-  page.value = 1;
-});
-
-const { data, status, error, refresh } = useFetch<PaymentListResponse>("/api/fees/payments", {
-  method: "GET",
-  key: () => `fees-payments-${institution.id}-${filter.value}-${from.value}-${to.value}-${term.value.trim()}-${page.value}`,
-  query: {
+const {
+  rows,
+  total,
+  error,
+  refresh,
+  loading,
+  updating,
+  search,
+  page,
+  sorting,
+  header,
+} = usePagedList<PaymentListResponse>("/api/fees/payments", {
+  name: "fees-payments",
+  filters: () => ({
     institution_id: institution.id,
-    method: computed(() => filter.value === ANY
+    method: filter.value === ANY
       ? undefined
-      : filter.value),
-    from: computed(() => from.value || undefined),
-    to: computed(() => to.value || undefined),
-    search: computed(() => term.value.trim() || undefined),
-    page,
-    page_size: PAGE_SIZE,
-  },
-  lazy: true,
-  getCachedData: getCachedFetchData,
+      : filter.value,
+    from: from.value || undefined,
+    to: to.value || undefined,
+  }),
+  searchIn: payment => [
+    payment.learner.name,
+    payment.learner.admission_number,
+    payment.receipt_number,
+    payment.reference,
+  ],
+  id: payment => payment.id,
 });
-const rows = computed<Payment[]>(() => data.value?.data ?? []);
-const total = computed<number>(() => data.value?.meta.total ?? 0);
-const loading = computed<boolean>(() =>
-  (status.value === "pending" || status.value === "idle") && !data.value);
 
 const filterItems = computed<SelectMenuItem[]>(() => [
   {
@@ -77,23 +77,28 @@ const columns = computed<TableColumn<Payment>[]>(() => [
   }),
   {
     id: "learner",
-    header: t("fees.learner"),
+    accessorFn: item => item.learner.name,
+    header: header(t("fees.learner")),
   },
   {
     id: "receipt",
-    header: t("fees.payment.receipt"),
+    accessorFn: item => item.receipt_number,
+    header: header(t("fees.payment.receipt")),
   },
   {
     id: "date",
-    header: t("fees.payment.receivedOn"),
+    accessorFn: item => item.received_on,
+    header: header(t("fees.payment.receivedOn")),
   },
   {
     id: "method",
-    header: t("fees.payment.method"),
+    accessorFn: item => t(`fees.methods.${item.method}`),
+    header: header(t("fees.payment.method")),
   },
   {
     id: "amount",
-    header: t("fees.amount"),
+    accessorFn: item => item.amount_minor,
+    header: header(t("fees.amount")),
   },
 ]);
 
@@ -174,18 +179,20 @@ async function onPaid(payment: Payment) {
         v-else
         key="table"
         v-model:page="page"
+        v-model:sorting="sorting"
         v-model:row-selection="selection"
         :data="rows"
         :columns="columns"
-        :loading="status === 'pending'"
+        :loading="updating"
         :total="total"
-        :page-size="PAGE_SIZE"
+        loaded
+        :page-size="LIST_PAGE"
         :get-row-id="(item: Payment) => item.id"
         @select="openReceipt"
       >
         <template #empty>
-          <UEmpty
-            variant="naked"
+          <AppEmpty
+            icon="i-lucide-banknote"
             :title="t('fees.payment.empty')"
           />
         </template>

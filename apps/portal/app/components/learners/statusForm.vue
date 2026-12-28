@@ -29,7 +29,7 @@ watch(open, (value) => {
   effectiveOn.value = todayIsoDate();
   reason.value = "";
   errorMessage.value = "";
-});
+}, { immediate: true });
 
 const statusItems = computed<SelectMenuItem[]>(() =>
   learnerStatusSchema.options

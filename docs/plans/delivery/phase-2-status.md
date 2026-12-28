@@ -72,7 +72,7 @@ so it fails until the migrations are applied.
 | #   | Increment                                 | Exit criteria                                                                                                     |
 | --- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | 1   | Hyperdrive + app role in every environment | Hyperdrive configs with caching disabled, runtime as `athena_app`, `db:doctor` clean in dev/staging/prod         |
-| 2   | Tenant provisioning                       | Built: system owners create a school, its address and its administrator's invitation in one step; audited. Left: suspending and closing a school |
+| 2   | Tenant provisioning                       | Built: a separate owner console (own accounts, address and team), school requests with approval, creating, suspending and reopening schools; audited. Left: closing a school for good |
 | 3   | Identity hardening                        | Auth audit events, DO/KV revocation, self-signup role decision         |
 | 4   | Authorization PDP                         | Permission catalog; Cedar/ReBAC decision endpoint; deny-by-default tests                                          |
 | 5   | Internal auth phase 2                     | Dual-token rotation, then per-caller signed tokens ([ADR-0013](../../adr/0013-internal-service-authentication.md)); gateway bindings with timeout/circuit breaker |

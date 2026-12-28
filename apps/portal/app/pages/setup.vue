@@ -199,15 +199,6 @@ async function onSaved(id: string) {
   await refresh();
   compared.value = records.value;
 }
-
-const guide = computed<string[]>(() => list.value
-  ? ["download", "existing", "own"]
-  : [
-      "download",
-      "dropdowns",
-      "locked",
-      "check",
-    ]);
 </script>
 
 <template>
@@ -238,11 +229,11 @@ const guide = computed<string[]>(() => list.value
       <div
         v-else-if="step === 'file'"
         key="file"
-        class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]"
+        class="mx-auto max-w-3xl"
       >
         <section class="surface divide-y divide-default">
-          <div class="space-y-4 p-5 sm:p-6">
-            <div>
+          <div class="flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
+            <div class="min-w-0 space-y-1">
               <h2 class="type-card-title">
                 {{ t("setup.download.title") }}
               </h2>
@@ -252,37 +243,11 @@ const guide = computed<string[]>(() => list.value
               </p>
             </div>
 
-            <ul
-              v-if="!list"
-              class="flex flex-wrap gap-x-5 gap-y-2.5 text-sm text-toned"
-            >
-              <li
-                v-for="key in allowed"
-                :key="key"
-                class="flex items-center gap-2"
-              >
-                <UIcon
-                  :name="setupSheets[key].icon"
-                  class="size-4 text-primary"
-                />
-                {{ t(setupSheets[key].name) }}
-              </li>
-
-              <li
-                v-if="canAddLearners"
-                class="flex items-center gap-2"
-              >
-                <UIcon
-                  name="i-lucide-backpack"
-                  class="size-4 text-primary"
-                />
-                {{ t("nav.learners") }}
-              </li>
-            </ul>
-
             <UButton
               :label="t('setup.download.action')"
               icon="i-lucide-download"
+              color="neutral"
+              variant="outline"
               :disabled="status === 'pending'"
               loading-auto
               @click="list ? downloadList(list, records) : downloadAll(records)"
@@ -294,16 +259,12 @@ const guide = computed<string[]>(() => list.value
               {{ t("setup.upload.title") }}
             </h2>
 
-            <UFileUpload
+            <FormFileDropzone
               v-model="file"
               accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
               :label="t('learners.import.drop')"
               :description="t('setup.upload.help')"
-              icon="i-lucide-file-spreadsheet"
-              :preview="false"
               :disabled="reading"
-              :ui="{ avatar: 'bg-transparent text-primary', base: 'min-h-44' }"
-              class="w-full"
             />
 
             <UAlert
@@ -315,26 +276,6 @@ const guide = computed<string[]>(() => list.value
             />
           </div>
         </section>
-
-        <aside class="space-y-4">
-          <h2 class="type-card-title">
-            {{ t("learners.import.guide.title") }}
-          </h2>
-
-          <ul class="space-y-3 text-sm text-toned">
-            <li
-              v-for="item in guide"
-              :key="item"
-              class="flex gap-2.5"
-            >
-              <UIcon
-                name="i-lucide-check"
-                class="mt-0.5 size-4 shrink-0 text-primary"
-              />
-              {{ t(`setup.tips.${item}`) }}
-            </li>
-          </ul>
-        </aside>
       </div>
 
       <SetupReview

@@ -297,10 +297,10 @@ async function copy(fromId: string) {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="!loadingTerms && !termId"
         key="no-term"
-        variant="naked"
+        icon="i-lucide-calendar-range"
         :title="t('schedule.timetable.noTerm.title')"
         :description="t('schedule.timetable.noTerm.description')"
         :actions="[{ label: t('schedule.timetable.noTerm.action'), to: localePath('/academics'), icon: 'i-lucide-calendar-range' }]"
@@ -313,20 +313,20 @@ async function copy(fromId: string) {
         :rows="6"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="timetable.day.slots.length === 0"
         key="no-day"
-        variant="naked"
+        icon="i-lucide-clock"
         :title="t('schedule.week.noDay.title')"
         :description="t('schedule.week.noDay.manager')"
         :actions="[{ label: t('schedule.week.noDay.action'), to: localePath('/schedule/day'), icon: 'i-lucide-clock' }]"
         class="surface py-16"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="timetable.classes.length === 0"
         key="no-class"
-        variant="naked"
+        icon="i-lucide-calendar-days"
         :title="t('schedule.timetable.noClass.title')"
         :description="t('schedule.timetable.noClass.description')"
         :actions="[{ label: terms.classes, to: localePath('/academics/classes'), icon: 'i-lucide-users-round' }]"

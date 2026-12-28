@@ -22,7 +22,7 @@ const state = ref(defaults(institution));
 
 watch(open, (value) => {
   if (value) state.value = defaults(institution);
-});
+}, { immediate: true });
 
 const stageItems = computed(() => {
   const offered: EducationStage[] = state.value.system === "custom"

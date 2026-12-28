@@ -373,10 +373,10 @@ onBeforeRouteLeave(async () => {
     />
 
     <div v-auto-animate>
-      <UEmpty
+      <AppEmpty
         v-if="!classId"
         key="no-class"
-        variant="naked"
+        icon="i-lucide-clipboard-check"
         :title="t('attendance.register.noClass')"
         class="surface py-16"
       />
@@ -456,9 +456,9 @@ onBeforeRouteLeave(async () => {
           />
         </div>
 
-        <UEmpty
+        <AppEmpty
           v-if="learners.length === 0"
-          variant="naked"
+          icon="i-lucide-clipboard-check"
           :title="t('attendance.register.empty.title', { class: terms.class.toLowerCase() })"
           :description="t('attendance.register.empty.description')"
           class="surface py-16"

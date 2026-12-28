@@ -138,10 +138,10 @@ function actions(house: House): DropdownMenuItem[][] {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="houses.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-flag"
         :title="t('learners.houses.empty.title')"
         :description="t('learners.houses.empty.description')"
         :actions="canManage ? [{ label: t('learners.houses.add'), icon: 'i-lucide-plus', onClick: () => openForm(null) }] : []"

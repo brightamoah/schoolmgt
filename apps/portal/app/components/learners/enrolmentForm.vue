@@ -49,7 +49,7 @@ watch(open, (value) => {
   overrideCapacity.value = false;
   fullClass.value = false;
   errorMessage.value = "";
-});
+}, { immediate: true });
 
 const openYears = computed<Map<string, string>>(() =>
   new Map(years.filter(year => year.status !== "closed").map(year => [year.id, year.name])));

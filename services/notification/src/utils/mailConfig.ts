@@ -37,7 +37,8 @@ export function toMailSenders(saved: MailSenderOverrides): MailSenders {
   };
 }
 
-function defaultSmtpConfig(purpose?: MailPurpose): SmtpConfig {
+/** The application's own mail server, with the sender for this purpose. */
+export function defaultSmtpConfig(purpose?: MailPurpose): SmtpConfig {
   const config = useRuntimeConfig();
   const host = String(config["defaultSmtpHost"] ?? "");
   const username = String(config["defaultSmtpUser"] ?? "");

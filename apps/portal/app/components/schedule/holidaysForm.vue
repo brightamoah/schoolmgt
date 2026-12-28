@@ -85,9 +85,9 @@ async function submit() {
         :rows="6"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="!year"
-        variant="naked"
+        icon="i-lucide-calendar-range"
         :title="t('schedule.holidays.noYear.title')"
         :description="t('schedule.holidays.noYear.description')"
       />

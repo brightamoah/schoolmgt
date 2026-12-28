@@ -87,6 +87,8 @@ describe("toasts", () => {
     const actions: string[] = [
       "fallback",
       ...auditActionSchema.options,
+      // Changes in the owner console have their own log.
+      ...Object.keys(auditSkipped).filter(key => key.startsWith("platform_")),
     ];
     expect(messages.filter(key => !actions.some(action => key === action || key.startsWith(`${action}_`)))).toEqual([]);
   });

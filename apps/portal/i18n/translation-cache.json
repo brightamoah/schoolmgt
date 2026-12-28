@@ -12592,18 +12592,6 @@
       "sourceHash": "0aa4cd8ddb1fccf9e2dd411c42d8fb8af0fad85e764a17d45859e2a5aed43952",
       "value": "Ces jours fériés sont déjà inscrits au calendrier."
     },
-    "nav.groups.platform": {
-      "sourceHash": "6725e7bbcd28f3a8a586fa34bf191fd72dde8b61756932cd3237c17a6f196f1a",
-      "value": "Système"
-    },
-    "nav.schools": {
-      "sourceHash": "3e18096e571effdd23af7c2c83c82acee443c1d499379ceb614181da47919bd7",
-      "value": "Toutes les écoles"
-    },
-    "apiErrors.PLATFORM_TWO_FACTOR_REQUIRED": {
-      "sourceHash": "b4aa769c313508a0beefa0c3440f846bfee3ab9a12d9a320ce8244a568f1d4f0",
-      "value": "Activez la connexion en deux étapes avant de gérer des établissements scolaires."
-    },
     "apiErrors.SCHOOL_SLUG_TAKEN": {
       "sourceHash": "1b074b17e89531ebdeba0dfcae65b955e400a353f8784221ecd8997bf378a9c9",
       "value": "Une autre école utilise déjà le nom abrégé {slug}. Choisissez-en un autre."
@@ -12715,18 +12703,6 @@
     "platform.schools.columns.created": {
       "sourceHash": "d70b9e24bca26b409b9458ceca6c9e5c2b5c3171c37ff050c6f6a0d7a4420d2a",
       "value": "Créé"
-    },
-    "platform.schools.twoFactor.title": {
-      "sourceHash": "642bb4d42448fe3c3e38efffb2312080b1d3385ee885104f06b00f2abe3d90e7",
-      "value": "Commencez par activer la connexion en deux étapes"
-    },
-    "platform.schools.twoFactor.description": {
-      "sourceHash": "8c32f9c8f3066d9009a37a9b7eecd75b22ee4b20b38b232fa93a26382db3ec74",
-      "value": "Cette page est accessible à toutes les écoles ; votre mot de passe ne suffit donc pas à lui seul pour y accéder."
-    },
-    "platform.schools.twoFactor.action": {
-      "sourceHash": "92ceebb5bdb9939406e315a1460b45d197e8c00811c3ce907050215889b57a16",
-      "value": "Paramètres de sécurité"
     },
     "platform.schools.form.title": {
       "sourceHash": "72e426018ec60379da35a77e0b2aa14d5f1acf0e89271bbdc32f0db4610e882f",
@@ -13037,20 +13013,20 @@
       "value": "Importer une feuille de calcul"
     },
     "learners.import.intro": {
-      "sourceHash": "db300ab2398426d3e14f94c774d47920bc7a7b13bac7a5acb7eb6a41d5bdb738",
-      "value": "Ajoutez tous les élèves de votre établissement à partir d'une seule feuille de calcul, ou modifiez les informations de plusieurs élèves à la fois. Vous pouvez consulter chaque ligne avant d'enregistrer quoi que ce soit."
+      "sourceHash": "90d0234146415671ee86f91bae62ceb579eeb2046eda9316c1188fb07db1a391",
+      "value": "Importez les données relatives aux apprenants et aux tuteurs à partir d'un fichier Excel, CSV ou de lignes collées."
     },
     "learners.import.loadError": {
       "sourceHash": "fdd35cc14f3a896b6001db3112ea83430985095aa431f1c91847f1120b238e2d",
       "value": "Vos classes et vos maisons n'ont pas pu être chargées."
     },
     "learners.import.drop": {
-      "sourceHash": "53101cd88a42bd41a8ee846c42d3d00681d682316d728abf777d77280850d793",
-      "value": "Déposez votre feuille de calcul ici, ou cliquez pour la sélectionner"
+      "sourceHash": "1857c5d18dba12ce4f3f10c26f587ed4e80dd117c3cfabdee20a7b3a3db35263",
+      "value": "Déposez votre fichier Excel ou CSV ici"
     },
     "learners.import.dropHelp": {
-      "sourceHash": "66d9cc7433e6f4e72d189afb95e33fab4fbebb69c6ea11ae3b155328902a1812",
-      "value": "Excel (.xlsx) ou CSV, jusqu'à 2 000 apprenants et 5 Mo"
+      "sourceHash": "7a2d2c60af7501bfa7f91473f7e48fbcef3407c5925e2b56effb88abb05ee55f",
+      "value": ".xlsx ou .csv, jusqu'à 5 Mo"
     },
     "learners.import.or": {
       "sourceHash": "7175517a370b5cd2e664e3fd29c4ea9db5ce17058eb9772fe090a5485e49dad6",
@@ -13669,8 +13645,8 @@
       "value": "Importer depuis Excel"
     },
     "setup.intro": {
-      "sourceHash": "22b4ee40c6d1b5fc96056235a2a2be8812b365182703e016badcc2a45a044f9c",
-      "value": "Ajoutez votre établissement, votre calendrier, vos niveaux, vos matières, vos classes, votre personnel et vos élèves à partir d'un seul fichier Excel. Vous pouvez visualiser chaque ligne avant d'enregistrer quoi que ce soit."
+      "sourceHash": "a505cc2dda4ea3fcff932aef7e480509fae01c54d3ccd7614365dfdd16bb1d77",
+      "value": "Importez les paramètres de votre établissement à partir d'un fichier Excel et vérifiez chaque ligne avant d'enregistrer."
     },
     "setup.introList": {
       "sourceHash": "fd588f35770b354e4c1a4c6622378b55874c0c65c8e0c16143192f69fb787b79",
@@ -13685,8 +13661,8 @@
       "value": "1. Remplissez le modèle"
     },
     "setup.download.description": {
-      "sourceHash": "c04a0bd2704b680e8d67c0fab8eb18a3053afb5c5598ff9fe958209c7186ddc6",
-      "value": "Un dossier contenant une fiche pour chacun d'entre eux. Les informations dont dispose déjà votre établissement sont déjà renseignées."
+      "sourceHash": "fe2771207dd6613424634b3e5b59e70d94638d5f87578f77126feb18786597f4",
+      "value": "Comprend des fiches pour votre établissement, le calendrier, les niveaux, les matières, les classes, le personnel et les élèves."
     },
     "setup.download.action": {
       "sourceHash": "332b74013ffeb0d2e768c69cf688e73a7b6e7bfba2650774bf84d541c180fdf2",
@@ -13697,8 +13673,8 @@
       "value": "2. Ramène-le"
     },
     "setup.upload.help": {
-      "sourceHash": "e53007080b07bff2a526c044de98a779e21c349bce5be02d1aa4f4b5ba16e830",
-      "value": "Le modèle rempli (.xlsx), d'une taille maximale de 5 Mo"
+      "sourceHash": "7a2d2c60af7501bfa7f91473f7e48fbcef3407c5925e2b56effb88abb05ee55f",
+      "value": ".xlsx ou .csv, jusqu'à 5 Mo"
     },
     "setup.tips.download": {
       "sourceHash": "446a72db4a0295ebe78bb5d11d43edd7fda51c5c56dfb207ab4949c99d9f7a54",
@@ -14900,10 +14876,6 @@
       "sourceHash": "579866c11cc6bb8a1e37863d96811bb54fcf98111c89ab127f7363206be60655",
       "value": "Ce jour-là se situe entre deux trimestres, il n'y a donc pas d'appel."
     },
-    "apiErrors.SCHOOL_IS_YOURS": {
-      "sourceHash": "7d0e6b77f2c9deb7777a9faa02e80bcd386b5edc16a792d6f4bdf51abfaf92fa",
-      "value": "Vous êtes connecté(e) à cet établissement, vous ne pouvez donc pas suspendre votre inscription."
-    },
     "apiErrors.SCHOOL_STATUS_UNCHANGED": {
       "sourceHash": "37dad62c814bf65e59746546ca8b2626125fdf9bcbb5f1c3e7bbb06c2cc05b6a",
       "value": "Le statut de l'établissement a changé entre-temps. Veuillez actualiser la page."
@@ -15049,16 +15021,16 @@
       "value": "Importer des repères"
     },
     "assessment.import.description": {
-      "sourceHash": "98a48584786ce7155672e8c7139262095d7b78b2b79217353faf9f7a617d9329",
-      "value": "Utilisez un fichier ou copiez-collez depuis Excel. Les élèves sont identifiés par leur numéro d'inscription, et la dernière colonne contenant des chiffres correspond aux notes."
+      "sourceHash": "d37818ee3706c4b4511865f69210f972ae72a60067a550bd9dbde3f56670062c",
+      "value": "Importez une feuille de calcul ou collez des lignes contenant les numéros d'admission et les notes."
     },
     "assessment.import.download": {
       "sourceHash": "9b3e89e12dd89121534abc47a0f3a7568487f0ff0628102af95ca3ecde984133",
       "value": "Télécharger la liste des élèves"
     },
     "assessment.import.file": {
-      "sourceHash": "1ce83aadd9259f27a351d10102c8202aa83452df98b801fb3bd083729595c7c5",
-      "value": "Sélectionnez un fichier Excel ou CSV"
+      "sourceHash": "1857c5d18dba12ce4f3f10c26f587ed4e80dd117c3cfabdee20a7b3a3db35263",
+      "value": "Déposez votre fichier Excel ou CSV ici"
     },
     "assessment.import.paste": {
       "sourceHash": "61e29ba6bcc33a5ea7ef5e762ad79843a3f53065c2c39fca94508728e4dd74e2",
@@ -15483,6 +15455,510 @@
     "announcements.emailConfirm.description": {
       "sourceHash": "e7a968ae2e2abe5a153c2cf7566f8b05858adf4dde7d3bda13574dffd9034f7d",
       "value": "Chaque tuteur disposant d'une adresse e-mail la reçoit une seule fois. Elle ne peut pas être réclamée une seconde fois."
+    },
+    "error.accessTitle": {
+      "sourceHash": "f3e3d554f662f9b8923ac8e2f51502678f113bc0c3d72bb6e3ef2d67958554f7",
+      "value": "Accès requis"
+    },
+    "error.accessText": {
+      "sourceHash": "cc022edd29187407933d11d9d6c9c2f284d51d3833013fb33f742e8871da0027",
+      "value": "Cette adresse est réservée aux personnes autorisées. Ouvrez-la à nouveau et connectez-vous via Cloudflare Access."
+    },
+    "apiErrors.CONSOLE_SESSION_INVALID": {
+      "sourceHash": "c4b76fd239704f509355abda2b213449fb0f68ea8c76a040221e2fed3a894f29",
+      "value": "Votre session sur la console a pris fin. Veuillez vous reconnecter."
+    },
+    "apiErrors.TOKEN_INVALID": {
+      "sourceHash": "285bafa98c36fe604321e613379eca4f838565817caa3fd3fad5a1df49b4cda0",
+      "value": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau."
+    },
+    "apiErrors.TEAM_MEMBER_EXISTS": {
+      "sourceHash": "f1e6b2a295dc17dd88f26771e371c5b9ee1c53596cb9522875616da46b8ad842",
+      "value": "Cette personne dispose déjà d'un accès."
+    },
+    "apiErrors.TEAM_MEMBER_JOINED": {
+      "sourceHash": "48cd6ed19041e869ee6a484c977f84d43259033f645add7423e8e1963814e7c8",
+      "value": "Cette personne a déjà choisi un mot de passe. Elle peut utiliser la page « Mot de passe oublié »."
+    },
+    "apiErrors.TEAM_MEMBER_NOT_FOUND": {
+      "sourceHash": "103355e15ce67db2ec51ed773eb16d8e6662f0c19df4098498702e500f97afc0",
+      "value": "Cette personne n'a plus accès. Actualisez la page."
+    },
+    "apiErrors.TEAM_SELF_CHANGE": {
+      "sourceHash": "675a5f36a12582f6dd6d53303fe31628966185704118a027f67cbc9fe436e949",
+      "value": "Vous ne pouvez pas modifier vos propres droits d'accès. Adressez-vous à un autre propriétaire."
+    },
+    "apiErrors.SCHOOL_REQUEST_DECIDED": {
+      "sourceHash": "81a337ce417a71d437c7e55ca71678610beeb9893da2d58ff2ed0089a0dba558",
+      "value": "Cette demande a déjà été traitée. Actualisez la page."
+    },
+    "apiErrors.SCHOOL_REQUEST_LIMIT": {
+      "sourceHash": "dd1cadcded4406c2b95a5eb8b9d0ea3bd2e42d7312ae82c0776edca7c2853de6",
+      "value": "Cette adresse e-mail a déjà envoyé plusieurs demandes aujourd'hui. Veuillez réessayer demain."
+    },
+    "apiErrors.SCHOOL_REQUEST_NOT_SENT": {
+      "sourceHash": "1e20a859221f91d0a11ea01b4795788562aa8770ad172c241c55275a380b57d4",
+      "value": "Nous n'avons pas pu envoyer l'e-mail de confirmation. Vérifiez l'adresse et réessayez."
+    },
+    "toasts.done.platform_requests_approve_post_sent.title": {
+      "sourceHash": "50f5eb0933c69ffe6a32def1191034f60fa9bc17d758a8b89207f45e9d860f43",
+      "value": "École créée"
+    },
+    "toasts.done.platform_requests_approve_post_sent.description": {
+      "sourceHash": "439bd11eeda089f9e5128644f928f8f44ff0a7ff6149c1a90a0a4d2d03d2ed56",
+      "value": "{email} : cliquez sur ce lien pour le configurer."
+    },
+    "toasts.done.platform_requests_approve_post_unsent.title": {
+      "sourceHash": "497eced72279c270f02edcfa5322f253efb36e5560292a1ee46ac8ef4fbe8bb1",
+      "value": "École créée, e-mail non envoyé"
+    },
+    "toasts.done.platform_requests_approve_post_unsent.description": {
+      "sourceHash": "fb041c5e898516bc02393e0d6d4a3b72711e320f6900305dfffdfcfb178e7ffd",
+      "value": "Ouvrez l'école et renvoyez l'invitation."
+    },
+    "toasts.done.platform_requests_decline_post.title": {
+      "sourceHash": "1df48b2da038a8590b47b3202e6bbad0a620607550d8af9630ce801097e527b4",
+      "value": "Demande refusée"
+    },
+    "toasts.done.platform_requests_decline_post.description": {
+      "sourceHash": "a9bd252fb00cac39f009ac35ac0121399e0d47c1248185408772323fb3689fbe",
+      "value": "La personne qui a posé la question recevra votre explication par e-mail."
+    },
+    "toasts.done.platform_team_post_sent.title": {
+      "sourceHash": "e460705a57d6b933ed23fca4e5a77413a47d151a942feda4df6cc97da99826bf",
+      "value": "Accès accordé"
+    },
+    "toasts.done.platform_team_post_sent.description": {
+      "sourceHash": "98005d1f1a2ab0b8877fc8d4727ad1c888d9346347ac2a650cd37a3fc4932a91",
+      "value": "{email} reçoit un lien lui permettant de choisir un mot de passe."
+    },
+    "toasts.done.platform_team_post_unsent.title": {
+      "sourceHash": "7acb55af5ab7f47291c6f21c9383344b20c4b1f21cf2369c2591193872d6a77c",
+      "value": "Accès accordé, e-mail non envoyé"
+    },
+    "toasts.done.platform_team_post_unsent.description": {
+      "sourceHash": "364c18775ad6166898e09f7ee5042a42de885bf3d541b902c2cf851ca2496a72",
+      "value": "Renvoyez l'invitation à partir de la liste."
+    },
+    "toasts.done.platform_team_invite_post_sent.title": {
+      "sourceHash": "fa5dcca034245f73dd3bd4c31b43c170bbdd1e26ce0f8e397e9d8b335ee4adfe",
+      "value": "Invitation envoyée"
+    },
+    "toasts.done.platform_team_invite_post_sent.description": {
+      "sourceHash": "d8584c6479252fe5a6aa13a3c19ed1c1129d3d2b1fda036bc22054a9318a7778",
+      "value": "{email} bénéficie d'un nouveau lien. Les liens précédents ne fonctionnent plus."
+    },
+    "toasts.done.platform_team_invite_post_unsent.title": {
+      "sourceHash": "5835c47855f8537b2820fb688b40a98c73d039bf1d81d8d84ee0b3f2ea710e77",
+      "value": "L'e-mail n'a pas été envoyé"
+    },
+    "toasts.done.platform_team_invite_post_unsent.description": {
+      "sourceHash": "6a903079d72649594144ea4518306e53fc79cce19d4bde2183a35424a710c3c9",
+      "value": "Le serveur de messagerie l'a refusé. Vérifiez l'adresse et réessayez."
+    },
+    "toasts.done.platform_team_put.title": {
+      "sourceHash": "c309ea0f05af3fbac0bc5fdda11ebcc4a85e80404f1d9abe405bb264534acd34",
+      "value": "Modification des droits d'accès"
+    },
+    "toasts.done.platform_team_put.description": {
+      "sourceHash": "8e9d85a0aeae9d97adeeb692870cedd3a08f9a2433d4810289aec4ffd2a183c4",
+      "value": "Cela fonctionne immédiatement pour {name}."
+    },
+    "toasts.done.platform_team_delete.title": {
+      "sourceHash": "dcdce51f07eba2b5e9d845b56b2d27436c2238855827a1312ed51ceddc362bca",
+      "value": "Accès supprimé"
+    },
+    "toasts.done.platform_team_delete.description": {
+      "sourceHash": "8e62b9b5ea0f8a26e8dde270b62db7fd324ce424ff157feae5b277bfbafe00e4",
+      "value": "{name} ne parvient plus à ouvrir la console."
+    },
+    "placeholders.declineReason": {
+      "sourceHash": "a68bf03e50e4323ff7f7cff2aaea2192ebd1794a4e3d85113a5a9bed57df7c23",
+      "value": "Par exemple : nous n'avons pas pu confirmer que vous travaillez dans cet établissement."
+    },
+    "placeholders.schoolRequestNote": {
+      "sourceHash": "039d7ddb386ebbfbbadcc044e8b2a1121e2bc17cfc338a98e6ec1325b3f6659e",
+      "value": "Par exemple : combien d'apprenants vous avez et quand vous souhaitez commencer"
+    },
+    "platform.schools.approve.title": {
+      "sourceHash": "b9fa08bfe02efd7fa2dc8da55c6a2cdb5924116dc9c9717d2cce5db8b55dba89",
+      "value": "Valider cette école"
+    },
+    "platform.schools.approve.description": {
+      "sourceHash": "68419bd73a31187d7d45c770df5c15920e602af62a46a47fa644b4d09f50c8be",
+      "value": "Corrigez tout ce qui ne va pas. L'établissement est créé et son administrateur reçoit un e-mail l'invitant à s'inscrire."
+    },
+    "platform.schools.approve.action": {
+      "sourceHash": "f8c1b7c8ad23488e148298db92525367f06a06ca4f34b4b5fea4e88a6171a5b2",
+      "value": "Valider et créer"
+    },
+    "platform.schools.approve.review": {
+      "sourceHash": "29bbb3551e6527edd28305a399c171a24f12314e1a9b0e1fc192889a82e3f4a7",
+      "value": "Examiner et approuver"
+    },
+    "console.name": {
+      "sourceHash": "518777572725d55bfd2cf433624eab46547e577f29a93daad97875f9cca36b9e",
+      "value": "Console Athena"
+    },
+    "console.nav.requests": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Demandes"
+    },
+    "console.nav.schools": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Écoles"
+    },
+    "console.nav.team": {
+      "sourceHash": "5985039f106df054b43c3529139613bf7c2372937539f344c7c5ee47d00a0d63",
+      "value": "Équipe"
+    },
+    "console.nav.activity": {
+      "sourceHash": "38da1505ca8373288489495101b14f24ac95078f520ad64df18272aa6054f750",
+      "value": "Activité"
+    },
+    "console.roles.owner": {
+      "sourceHash": "4b1b8aa3608a26da451ae0630d75b60ab1bc2dd229c41a80838fc7993e835c46",
+      "value": "Propriétaire"
+    },
+    "console.roles.member": {
+      "sourceHash": "7c968fb71f50e335442b35062a35620a508bbd0bd3ee7888deff2490636a5311",
+      "value": "Membre"
+    },
+    "console.roleHelp.owner": {
+      "sourceHash": "660f7f4dd63711b06d85d1f02c7b0904b2d5ebffcb7da7355624d76fab092fc5",
+      "value": "Peut tout faire, y compris décider qui a accès."
+    },
+    "console.roleHelp.member": {
+      "sourceHash": "5062b9763422d1feb2872fd7338a65363b7c236c5d7c15a2e3705b6b6dc74924",
+      "value": "Il peut gérer les établissements scolaires et les demandes, mais pas l'équipe."
+    },
+    "console.login.title": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Se connecter"
+    },
+    "console.login.description": {
+      "sourceHash": "2b39b42b9397ca9362aff854a5c88a976ba7155c28ac136aba3848efd39d23c0",
+      "value": "À l'attention des responsables d'Athena. Les comptes scolaires ne fonctionnent pas ici."
+    },
+    "console.login.continue": {
+      "sourceHash": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
+      "value": "Continuer"
+    },
+    "console.login.forgot": {
+      "sourceHash": "472906ffa929bbaf9720420711dc7a648b770d3fb6450d58ca76449735665a31",
+      "value": "C'est votre première visite, ou vous avez oublié votre mot de passe ?"
+    },
+    "console.login.setupTitle": {
+      "sourceHash": "c5338ccf8fa155b073501051ca0c63eff4658b908aa21c91fe4e39f2fdefec9a",
+      "value": "Configurez votre application d'authentification"
+    },
+    "console.forgot.title": {
+      "sourceHash": "4e4e525998f32dfc1cef452f1fe006cb49fd12accead39e5c338fea8cc21cdc5",
+      "value": "Recevoir un lien pour réinitialiser le mot de passe"
+    },
+    "console.forgot.description": {
+      "sourceHash": "c84ced2a1843860bb21689155de5d10f16fba6d73bf84879dd73f25afd9b3bd6",
+      "value": "Saisissez l'adresse e-mail à laquelle l'accès a été accordé. Nous vous enverrons un lien pour choisir un mot de passe."
+    },
+    "console.setPassword.title": {
+      "sourceHash": "6a97c8601a0aa71fd76a743fe3c5357b5be144f05590cd34f5c757c940317946",
+      "value": "Choisissez votre mot de passe"
+    },
+    "console.setPassword.description": {
+      "sourceHash": "f583f738ec2a2691a9457662d6a52ca98275c88a0c08c7cbc9dcd4dd31a176cf",
+      "value": "Vous vous connectez à l'aide de ce identifiant et d'un code généré par votre application d'authentification."
+    },
+    "console.requests.title": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Demandes"
+    },
+    "console.requests.description": {
+      "sourceHash": "332c6759ce94a7faf1b3c7afcb94570d8e37056fc1648142b78239020802c503",
+      "value": "Les établissements scolaires qui souhaitent adhérer."
+    },
+    "console.requests.sent": {
+      "sourceHash": "c16bc82bf1f04ede04d1bc0bdf714b1a2e523ac5fa06fee7b9466c6d2d54af1e",
+      "value": "Envoyé"
+    },
+    "console.requests.decidedBy": {
+      "sourceHash": "33a2ab84fc8c59eae608a66fb3e8277c7c086f23dd2e9907668d67e5143e37c8",
+      "value": "Décidé par"
+    },
+    "console.requests.decidedAt": {
+      "sourceHash": "867889d8d670311a981cce7a60cf17116ce3da3d2079624aa68f7def59c712c9",
+      "value": "Décision prise concernant"
+    },
+    "console.requests.decline": {
+      "sourceHash": "a2d285b352873457207a34a015267524bb4613c3e8c961c8998da4e08e0d5745",
+      "value": "Baisse"
+    },
+    "console.requests.reason": {
+      "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+      "value": "Raison"
+    },
+    "console.requests.reasonHelp": {
+      "sourceHash": "88b82699e1a82ac1b0baccf11dc5be8593e04dd613f2374da2fecca06a8fdbf8",
+      "value": "La personne qui a posé la question recevra cette réponse par e-mail."
+    },
+    "console.requests.loadError": {
+      "sourceHash": "4a4cd15601fb012971fa38163f1c93119d3fcee0b6fe55066180e4dcd0e307c8",
+      "value": "Impossible de charger les requêtes"
+    },
+    "console.requests.statuses.pending": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "En attente"
+    },
+    "console.requests.statuses.approved": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Approuvé"
+    },
+    "console.requests.statuses.declined": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Refusé"
+    },
+    "console.requests.empty.pending": {
+      "sourceHash": "d0d4028dd9a77345853b926f1510e6230021c9de22dddfea785639605e754e8c",
+      "value": "Aucune école n'attend"
+    },
+    "console.requests.empty.approved": {
+      "sourceHash": "d0e977fbfc9a5f2ec9e5afdcf160883a7c4591578435ff7bb9184bc44ebbb6cf",
+      "value": "Aucune demande n'a encore été approuvée"
+    },
+    "console.requests.empty.declined": {
+      "sourceHash": "ca93b6385b61b1592cc632b9ce7fb3892232993cc2917388c267c56145b43d9c",
+      "value": "Aucune demande rejetée"
+    },
+    "console.team.title": {
+      "sourceHash": "5985039f106df054b43c3529139613bf7c2372937539f344c7c5ee47d00a0d63",
+      "value": "Équipe"
+    },
+    "console.team.hint": {
+      "sourceHash": "afb6c4bf041b3de7f8ac462bbb0a380d623928ac59316127ca90aae322e14a9e",
+      "value": "Seules ces personnes peuvent ouvrir cette console."
+    },
+    "console.team.role": {
+      "sourceHash": "ec5ba0abb717da87aab2655bd4b4a40f93f2a591a0ade63611c42925c49c17e9",
+      "value": "Accès"
+    },
+    "console.team.code": {
+      "sourceHash": "ac361bc70a1b0ccc2429d1fd053e1a7ede374426d1ae972b79ed0873e0935d33",
+      "value": "Votre code d'authentification"
+    },
+    "console.team.lastSignIn": {
+      "sourceHash": "0b70af7a2636e97fea891d9cde1cbc798f1739fcc41e61085b486820e42badb3",
+      "value": "Dernière connexion"
+    },
+    "console.team.never": {
+      "sourceHash": "6300ef800bb884295b0b4b35682b75cecd7cc550d202db56d04a0643b8fb873f",
+      "value": "Jamais"
+    },
+    "console.team.invited": {
+      "sourceHash": "2e7dc517d7fab45e3b2fbf06e48b84a077465c01af2266c72c831fded1591d82",
+      "value": "Invité, mais pas encore prêt"
+    },
+    "console.team.resend": {
+      "sourceHash": "80fa95a708d7a69977add64b5bf08bc85c62e7e36a0a7d4d4c3c896a9b8849c8",
+      "value": "Renvoyer l'invitation"
+    },
+    "console.team.loadError": {
+      "sourceHash": "18071136979d2abe7050b76f78a38d222a732bb3b69f3084949c9a1a621be771",
+      "value": "Impossible de charger l'équipe"
+    },
+    "console.team.add.title": {
+      "sourceHash": "a2f5cf055a4a0013b6a1a8bb0bfb2e972f754f64b34cb915a3f2776b02eaeba7",
+      "value": "Accorder un accès à quelqu'un"
+    },
+    "console.team.add.description": {
+      "sourceHash": "2c3054873ca6056b7918f86d256ce2cf2f841bde5ee6dc116911efcb9ce0a4d3",
+      "value": "Ils reçoivent un e-mail leur demandant de choisir un mot de passe, puis de configurer une application d'authentification."
+    },
+    "console.team.add.action": {
+      "sourceHash": "66848b5361f4fbc04582d4b7a4202d966847642d4af7129e7ca0af9f800115ae",
+      "value": "Ajouter une personne"
+    },
+    "console.team.edit.title": {
+      "sourceHash": "63c83a34df42935ebc782b0b2d43aa6e0e15a836d0ad6de60e98e039e5c3e97b",
+      "value": "Modifier les droits d'accès pour {name}"
+    },
+    "console.team.edit.description": {
+      "sourceHash": "d60cee189f80d0d5b9080c74f0781c7679a0d8f7a0b000233122bebebc6b6247",
+      "value": "La modification prend effet immédiatement."
+    },
+    "console.team.edit.action": {
+      "sourceHash": "0d6c171bedc2781ffa56e2dab5f02ada0bb3aa09daad5fa3fea7e2f7a12291ec",
+      "value": "Modifier les droits d'accès"
+    },
+    "console.team.remove.title": {
+      "sourceHash": "01c1f0250884f59318b310f94ab575cdbf6fc21434dcc27756f349a6526b2bde",
+      "value": "Supprimer {name} ?"
+    },
+    "console.team.remove.description": {
+      "sourceHash": "48b92c20e549f953bc93a9c0c217fe30decb593a859a6044321b4ceae5db41b5",
+      "value": "Ils sont immédiatement déconnectés et ne peuvent plus ouvrir la console."
+    },
+    "console.team.remove.action": {
+      "sourceHash": "bb349bfe675073ccbb8f283aac9e834bb1abe09b15f51ec9525db718467fa3b1",
+      "value": "Supprimer l'accès"
+    },
+    "console.activity.title": {
+      "sourceHash": "38da1505ca8373288489495101b14f24ac95078f520ad64df18272aa6054f750",
+      "value": "Activité"
+    },
+    "console.activity.description": {
+      "sourceHash": "278edbd18e9658f78644e5aae205a85c9943ac8022d3d94a34761142671e4340",
+      "value": "Que s'est-il passé sur cette console ?"
+    },
+    "console.activity.about": {
+      "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+      "value": "À propos"
+    },
+    "console.activity.loadError": {
+      "sourceHash": "a2b2c7e281dd3d5b1fdfbaf3487729ccbf9928620fed4062a716f77b9d29d33f",
+      "value": "Impossible de charger l'activité"
+    },
+    "console.actions.signed_in": {
+      "sourceHash": "ca566c8968e7e881d55617e7caaf0c126924ab1cb64ca80edb2f37ef386492d8",
+      "value": "Connecté"
+    },
+    "console.actions.sign_in_refused": {
+      "sourceHash": "7c6307c71377e2c2a7b3e0c667b32f6ee9b2a6faf0ad0c964a835a2de0c0b810",
+      "value": "Adresse e-mail ou mot de passe incorrect(e)"
+    },
+    "console.actions.code_refused": {
+      "sourceHash": "5a1792c4642d4dd7dd957529c8d5aad7e18ebe5f2cdaa6402d8d25b4e40aafd1",
+      "value": "Code incorrect"
+    },
+    "console.actions.password_set": {
+      "sourceHash": "8d43a752805e9bd76c5f910677962336d9e8c9b66261f8f6c3744e7b052657be",
+      "value": "Choisissez un mot de passe"
+    },
+    "console.actions.member_invited": {
+      "sourceHash": "fb9fd1e22c14048785c8c9d240a83f2c371f2cbfc3fd1c2561cb5ef62548c905",
+      "value": "A accordé l'accès"
+    },
+    "console.actions.member_role_changed": {
+      "sourceHash": "64def8819e55bc0d890547259d81e8b501915992a2bace668dfbcf38281b14a4",
+      "value": "Modification des conditions d'accès"
+    },
+    "console.actions.member_removed": {
+      "sourceHash": "bd0ce88e2d0befcd3aa461d2826e18a5335609229c5651f7b298f8a1bbeca0e8",
+      "value": "Accès supprimé"
+    },
+    "console.actions.school_created": {
+      "sourceHash": "76c301f8a98c0b539747c59ecf28055f5061c262e298529993c7b3f63b9e6db2",
+      "value": "A fondé une école"
+    },
+    "console.actions.school_invited": {
+      "sourceHash": "3bed6684ea6d9f90f934c325d04ce4cce65c16224c1411b6cf879a3953d803eb",
+      "value": "J'ai invité un administrateur"
+    },
+    "console.actions.school_suspended": {
+      "sourceHash": "efde851c45f0ef110885e1acafc59f4bf853a651f6e494e7989ab8fe4ff7cc9a",
+      "value": "Exclusion d'un établissement scolaire"
+    },
+    "console.actions.school_reopened": {
+      "sourceHash": "e02dfab2b9fae335bdbde52ab0be533684f2ede32cf8c01a73d3bd029f89ba04",
+      "value": "Réouverture d'une école"
+    },
+    "console.actions.request_approved": {
+      "sourceHash": "8d41968bfc95e2845096fe27fa7212a0eb9f3a7ac2bcfe7c8e6eaadeabf472ea",
+      "value": "A approuvé une demande"
+    },
+    "console.actions.request_declined": {
+      "sourceHash": "eed4bac1f7525fe46f03e795c22d191bcf723ef9c40919ff89744751528da254",
+      "value": "A rejeté une demande"
+    },
+    "requestSchool.title": {
+      "sourceHash": "bf289880e14dbd30016029eb99a41908c907922d5bd252fbf3591f56fabe322c",
+      "value": "Venez découvrir Athena avec votre établissement scolaire"
+    },
+    "requestSchool.description": {
+      "sourceHash": "602fd739496e52c9680422d07bd33fc8c425077f3458db6e40a8a6b470fc0173",
+      "value": "Parlez-nous de votre établissement. Nous examinons chaque demande avant de créer un établissement."
+    },
+    "requestSchool.country": {
+      "sourceHash": "701d021d08c54579f23343581e45b65ffb1150b2c99f94352fdac4b7036dbbd5",
+      "value": "Pays"
+    },
+    "requestSchool.phone": {
+      "sourceHash": "306f1bb20677a622fc38185239e89a940f6c1727e440a2b359d7d0e1bf600644",
+      "value": "Numéro de téléphone"
+    },
+    "requestSchool.note": {
+      "sourceHash": "c8dd5a0eaa9533ef55dd231cd64752e9041cf2bd5c0ff04d78d489cc43940d37",
+      "value": "Y a-t-il quelque chose que nous devrions savoir ?"
+    },
+    "requestSchool.submit": {
+      "sourceHash": "3a69f897298e727ee81cec46020a2433330da23414dd406a7d1d083383912724",
+      "value": "Envoyer une demande"
+    },
+    "requestSchool.error": {
+      "sourceHash": "813ca0a66d301aff7d06e6e67c09ca6759020de7d6f9d406132ee86d8d38321d",
+      "value": "La demande n'a pas pu être envoyée. Veuillez réessayer."
+    },
+    "requestSchool.sentTitle": {
+      "sourceHash": "4ee2c02184f0fe62e92bd90d1c57a1b0f1c37ab431e7bd0ce6d8ed910d621552",
+      "value": "Consultez votre boîte de réception"
+    },
+    "requestSchool.sent": {
+      "sourceHash": "eeee2380ba8f188841a0c6b064374ebf3d3a59293ea2ae39d79212efb5f45d5c",
+      "value": "Nous vous avons envoyé un lien vers {email}. Cliquez dessus pour valider votre demande. Il est valable pendant 3 jours."
+    },
+    "requestSchool.haveOne": {
+      "sourceHash": "649ef0c23342740acc7cfc0fabb8b6fb65a1432c8dad383ea181e5d2954dda97",
+      "value": "Mon établissement utilise déjà Athena"
+    },
+    "requestSchool.newHere": {
+      "sourceHash": "baad7cc346017ff55d2cf4a508591ec95a53b41f1ce99a81c17ccfeadebb6676",
+      "value": "Votre établissement n'est-il pas encore sur Athena ?"
+    },
+    "requestSchool.ask": {
+      "sourceHash": "461bd7c6f19e3f8e5b016e4dce3cd9626479596b6597f6d5fef9a0cbbed59e2a",
+      "value": "Demander à rejoindre le groupe"
+    },
+    "requestSchool.confirm.title": {
+      "sourceHash": "c48d54132aad72df0cd9042f2ed5957adeca4b16fcfbfe8a418de98de1abde53",
+      "value": "Confirmez votre demande"
+    },
+    "requestSchool.confirm.text": {
+      "sourceHash": "df7bff1358554313a632c9f84867e8824bc8c17845e48940bef3bce757c21861",
+      "value": "Cela nous permet de vérifier que cette adresse e-mail vous appartient. Nous examinons ensuite votre demande."
+    },
+    "requestSchool.confirm.action": {
+      "sourceHash": "57f7e15c98f11dedb1850362a2627f346aacc4758a488d7b57c070b520dab586",
+      "value": "Confirmer la demande"
+    },
+    "requestSchool.confirm.doneTitle": {
+      "sourceHash": "469bddd0980a3e9f2bed901b11ad6d0696d79c612f0665338f00f2cdedfc1edb",
+      "value": "Demande confirmée"
+    },
+    "requestSchool.confirm.done": {
+      "sourceHash": "02d576b8533f6ba7c6036fc1b734c1e7171046bbd68915a8dcc3c61dc6ff1ce7",
+      "value": "Nous examinerons la demande concernant {name} et vous enverrons notre réponse par e-mail."
+    },
+    "requestSchool.confirm.error": {
+      "sourceHash": "37f96478823420cc43a51c380d04830df48f0c92c96134b70119385391b9389d",
+      "value": "Ce lien n'est pas valide. Veuillez envoyer une nouvelle demande."
+    },
+    "requestSchool.confirm.again": {
+      "sourceHash": "0dadab928b54c501d526683a785a22d26d7e5fd4d1c91b1043a34ff09375f0a4",
+      "value": "Envoyer une nouvelle demande"
+    },
+    "common.browseFiles": {
+      "sourceHash": "c8bb105f01017ced7bd39ba3dd2e7a2d276f16f202f5c29a2c2e51ff0eb31fc3",
+      "value": "Parcourir les fichiers"
+    },
+    "learners.import.columns.column": {
+      "sourceHash": "3fdc9a587693f9e63574b30ec55c2b947a7fb4ba5fd11f0cf213072f53d91bdd",
+      "value": "Chronique"
+    },
+    "learners.import.pasteToggle": {
+      "sourceHash": "111f681f1530914e93da3cd2ed4ae68284eebceb23fd742f9699c06947b135bb",
+      "value": "Ou coller des lignes à partir d'une feuille de calcul"
+    },
+    "common.loadFailed.signedOut": {
+      "sourceHash": "9fb3b3066a1b7130ac2f4be7c3fee2d5c17718edccb2a016d0f347096225fbde",
+      "value": "Vous avez été déconnecté. Connectez-vous à nouveau pour voir ce contenu."
     }
   },
   "es": {
@@ -28078,18 +28554,6 @@
       "sourceHash": "0aa4cd8ddb1fccf9e2dd411c42d8fb8af0fad85e764a17d45859e2a5aed43952",
       "value": "Estas fiestas ya están apuntadas en el calendario."
     },
-    "nav.groups.platform": {
-      "sourceHash": "6725e7bbcd28f3a8a586fa34bf191fd72dde8b61756932cd3237c17a6f196f1a",
-      "value": "Sistema"
-    },
-    "nav.schools": {
-      "sourceHash": "3e18096e571effdd23af7c2c83c82acee443c1d499379ceb614181da47919bd7",
-      "value": "Todos los colegios"
-    },
-    "apiErrors.PLATFORM_TWO_FACTOR_REQUIRED": {
-      "sourceHash": "b4aa769c313508a0beefa0c3440f846bfee3ab9a12d9a320ce8244a568f1d4f0",
-      "value": "Activa el inicio de sesión en dos pasos antes de gestionar centros educativos."
-    },
     "apiErrors.SCHOOL_SLUG_TAKEN": {
       "sourceHash": "1b074b17e89531ebdeba0dfcae65b955e400a353f8784221ecd8997bf378a9c9",
       "value": "Ya hay otro colegio que utiliza el nombre abreviado {slug}. Elige otro."
@@ -28201,18 +28665,6 @@
     "platform.schools.columns.created": {
       "sourceHash": "d70b9e24bca26b409b9458ceca6c9e5c2b5c3171c37ff050c6f6a0d7a4420d2a",
       "value": "Creado"
-    },
-    "platform.schools.twoFactor.title": {
-      "sourceHash": "642bb4d42448fe3c3e38efffb2312080b1d3385ee885104f06b00f2abe3d90e7",
-      "value": "Activa primero el inicio de sesión en dos pasos"
-    },
-    "platform.schools.twoFactor.description": {
-      "sourceHash": "8c32f9c8f3066d9009a37a9b7eecd75b22ee4b20b38b232fa93a26382db3ec74",
-      "value": "Esta página es accesible desde todos los colegios, por lo que tu contraseña por sí sola no basta para abrirla."
-    },
-    "platform.schools.twoFactor.action": {
-      "sourceHash": "92ceebb5bdb9939406e315a1460b45d197e8c00811c3ce907050215889b57a16",
-      "value": "Configuración de seguridad"
     },
     "platform.schools.form.title": {
       "sourceHash": "72e426018ec60379da35a77e0b2aa14d5f1acf0e89271bbdc32f0db4610e882f",
@@ -28523,20 +28975,20 @@
       "value": "Importar hoja de cálculo"
     },
     "learners.import.intro": {
-      "sourceHash": "db300ab2398426d3e14f94c774d47920bc7a7b13bac7a5acb7eb6a41d5bdb738",
-      "value": "Añade a todo el centro educativo desde una hoja de cálculo o modifica los datos de varios alumnos a la vez. Podrás ver cada fila antes de guardar los cambios."
+      "sourceHash": "90d0234146415671ee86f91bae62ceb579eeb2046eda9316c1188fb07db1a391",
+      "value": "Importa alumnos y tutores desde Excel, CSV o filas pegadas."
     },
     "learners.import.loadError": {
       "sourceHash": "fdd35cc14f3a896b6001db3112ea83430985095aa431f1c91847f1120b238e2d",
       "value": "No se han podido cargar tus clases y residencias."
     },
     "learners.import.drop": {
-      "sourceHash": "53101cd88a42bd41a8ee846c42d3d00681d682316d728abf777d77280850d793",
-      "value": "Suelta aquí tu hoja de cálculo o haz clic para seleccionarla"
+      "sourceHash": "1857c5d18dba12ce4f3f10c26f587ed4e80dd117c3cfabdee20a7b3a3db35263",
+      "value": "Suelta aquí tu archivo de Excel o CSV"
     },
     "learners.import.dropHelp": {
-      "sourceHash": "66d9cc7433e6f4e72d189afb95e33fab4fbebb69c6ea11ae3b155328902a1812",
-      "value": "Excel (.xlsx) o CSV, hasta 2.000 alumnos y 5 MB"
+      "sourceHash": "7a2d2c60af7501bfa7f91473f7e48fbcef3407c5925e2b56effb88abb05ee55f",
+      "value": ".xlsx o .csv, hasta 5 MB"
     },
     "learners.import.or": {
       "sourceHash": "7175517a370b5cd2e664e3fd29c4ea9db5ce17058eb9772fe090a5485e49dad6",
@@ -29155,8 +29607,8 @@
       "value": "Importar desde Excel"
     },
     "setup.intro": {
-      "sourceHash": "22b4ee40c6d1b5fc96056235a2a2be8812b365182703e016badcc2a45a044f9c",
-      "value": "Añade tu centro educativo, calendario, niveles, asignaturas, clases, personal y alumnos desde un único archivo de Excel. Podrás ver todas las filas antes de guardar nada."
+      "sourceHash": "a505cc2dda4ea3fcff932aef7e480509fae01c54d3ccd7614365dfdd16bb1d77",
+      "value": "Importa la configuración de tu centro educativo desde un archivo de Excel y comprueba cada fila antes de guardar."
     },
     "setup.introList": {
       "sourceHash": "fd588f35770b354e4c1a4c6622378b55874c0c65c8e0c16143192f69fb787b79",
@@ -29171,8 +29623,8 @@
       "value": "1. Rellena la plantilla"
     },
     "setup.download.description": {
-      "sourceHash": "c04a0bd2704b680e8d67c0fab8eb18a3053afb5c5598ff9fe958209c7186ddc6",
-      "value": "Un archivo con una hoja para cada uno de ellos. Lo que ya tiene tu colegio está rellenado."
+      "sourceHash": "fe2771207dd6613424634b3e5b59e70d94638d5f87578f77126feb18786597f4",
+      "value": "Incluye hojas para tu centro educativo, el calendario, los niveles, las asignaturas, las clases, el personal y los alumnos."
     },
     "setup.download.action": {
       "sourceHash": "332b74013ffeb0d2e768c69cf688e73a7b6e7bfba2650774bf84d541c180fdf2",
@@ -29183,8 +29635,8 @@
       "value": "2. Devuélvelo"
     },
     "setup.upload.help": {
-      "sourceHash": "e53007080b07bff2a526c044de98a779e21c349bce5be02d1aa4f4b5ba16e830",
-      "value": "La plantilla cumplimentada (.xlsx), de hasta 5 MB"
+      "sourceHash": "7a2d2c60af7501bfa7f91473f7e48fbcef3407c5925e2b56effb88abb05ee55f",
+      "value": ".xlsx o .csv, hasta 5 MB"
     },
     "setup.tips.download": {
       "sourceHash": "446a72db4a0295ebe78bb5d11d43edd7fda51c5c56dfb207ab4949c99d9f7a54",
@@ -30386,10 +30838,6 @@
       "sourceHash": "579866c11cc6bb8a1e37863d96811bb54fcf98111c89ab127f7363206be60655",
       "value": "Hoy es un día entre dos trimestres, por lo que no hay lista de asistencia."
     },
-    "apiErrors.SCHOOL_IS_YOURS": {
-      "sourceHash": "7d0e6b77f2c9deb7777a9faa02e80bcd386b5edc16a792d6f4bdf51abfaf92fa",
-      "value": "Estás matriculado en este centro, por lo que no puedes darlo de baja."
-    },
     "apiErrors.SCHOOL_STATUS_UNCHANGED": {
       "sourceHash": "37dad62c814bf65e59746546ca8b2626125fdf9bcbb5f1c3e7bbb06c2cc05b6a",
       "value": "Mientras tanto, el estado de la escuela ha cambiado. Actualiza la página."
@@ -30535,16 +30983,16 @@
       "value": "Importar marcas"
     },
     "assessment.import.description": {
-      "sourceHash": "98a48584786ce7155672e8c7139262095d7b78b2b79217353faf9f7a617d9329",
-      "value": "Utiliza un archivo o pega los datos desde Excel. Los alumnos se identifican por su número de matrícula, y la última columna, que contiene números, corresponde a la nota."
+      "sourceHash": "d37818ee3706c4b4511865f69210f972ae72a60067a550bd9dbde3f56670062c",
+      "value": "Sube una hoja de cálculo o pega las filas con los números de admisión y las puntuaciones."
     },
     "assessment.import.download": {
       "sourceHash": "9b3e89e12dd89121534abc47a0f3a7568487f0ff0628102af95ca3ecde984133",
       "value": "Descargar la lista de alumnos"
     },
     "assessment.import.file": {
-      "sourceHash": "1ce83aadd9259f27a351d10102c8202aa83452df98b801fb3bd083729595c7c5",
-      "value": "Elige un archivo Excel o CSV"
+      "sourceHash": "1857c5d18dba12ce4f3f10c26f587ed4e80dd117c3cfabdee20a7b3a3db35263",
+      "value": "Suelta aquí tu archivo de Excel o CSV"
     },
     "assessment.import.paste": {
       "sourceHash": "61e29ba6bcc33a5ea7ef5e762ad79843a3f53065c2c39fca94508728e4dd74e2",
@@ -30969,6 +31417,510 @@
     "announcements.emailConfirm.description": {
       "sourceHash": "e7a968ae2e2abe5a153c2cf7566f8b05858adf4dde7d3bda13574dffd9034f7d",
       "value": "Todos los tutores que tengan una dirección de correo electrónico la reciben una vez. No se puede retirar."
+    },
+    "error.accessTitle": {
+      "sourceHash": "f3e3d554f662f9b8923ac8e2f51502678f113bc0c3d72bb6e3ef2d67958554f7",
+      "value": "Se requiere acceso"
+    },
+    "error.accessText": {
+      "sourceHash": "cc022edd29187407933d11d9d6c9c2f284d51d3833013fb33f742e8871da0027",
+      "value": "Esta dirección es solo para las personas a las que se les ha concedido acceso. Ábrela de nuevo e inicia sesión con Cloudflare Access."
+    },
+    "apiErrors.CONSOLE_SESSION_INVALID": {
+      "sourceHash": "c4b76fd239704f509355abda2b213449fb0f68ea8c76a040221e2fed3a894f29",
+      "value": "Tu sesión de consola ha finalizado. Vuelve a iniciar sesión."
+    },
+    "apiErrors.TOKEN_INVALID": {
+      "sourceHash": "285bafa98c36fe604321e613379eca4f838565817caa3fd3fad5a1df49b4cda0",
+      "value": "Este enlace ha caducado o ya se ha utilizado. Solicita uno nuevo."
+    },
+    "apiErrors.TEAM_MEMBER_EXISTS": {
+      "sourceHash": "f1e6b2a295dc17dd88f26771e371c5b9ee1c53596cb9522875616da46b8ad842",
+      "value": "Esta persona ya tiene acceso."
+    },
+    "apiErrors.TEAM_MEMBER_JOINED": {
+      "sourceHash": "48cd6ed19041e869ee6a484c977f84d43259033f645add7423e8e1963814e7c8",
+      "value": "Esta persona ya ha elegido una contraseña. Puede utilizar la página de recuperación de contraseña."
+    },
+    "apiErrors.TEAM_MEMBER_NOT_FOUND": {
+      "sourceHash": "103355e15ce67db2ec51ed773eb16d8e6662f0c19df4098498702e500f97afc0",
+      "value": "Esta persona ya no tiene acceso. Actualiza la página."
+    },
+    "apiErrors.TEAM_SELF_CHANGE": {
+      "sourceHash": "675a5f36a12582f6dd6d53303fe31628966185704118a027f67cbc9fe436e949",
+      "value": "No puedes modificar tu propio acceso. Pídeselo a otro propietario."
+    },
+    "apiErrors.SCHOOL_REQUEST_DECIDED": {
+      "sourceHash": "81a337ce417a71d437c7e55ca71678610beeb9893da2d58ff2ed0089a0dba558",
+      "value": "Alguien ya ha resuelto esta solicitud. Actualiza la página."
+    },
+    "apiErrors.SCHOOL_REQUEST_LIMIT": {
+      "sourceHash": "dd1cadcded4406c2b95a5eb8b9d0ea3bd2e42d7312ae82c0776edca7c2853de6",
+      "value": "Desde esta dirección de correo electrónico ya se han enviado varias solicitudes hoy. Inténtalo de nuevo mañana."
+    },
+    "apiErrors.SCHOOL_REQUEST_NOT_SENT": {
+      "sourceHash": "1e20a859221f91d0a11ea01b4795788562aa8770ad172c241c55275a380b57d4",
+      "value": "No hemos podido enviar el correo electrónico de confirmación. Comprueba la dirección e inténtalo de nuevo."
+    },
+    "toasts.done.platform_requests_approve_post_sent.title": {
+      "sourceHash": "50f5eb0933c69ffe6a32def1191034f60fa9bc17d758a8b89207f45e9d860f43",
+      "value": "Se ha creado un colegio"
+    },
+    "toasts.done.platform_requests_approve_post_sent.description": {
+      "sourceHash": "439bd11eeda089f9e5128644f928f8f44ff0a7ff6149c1a90a0a4d2d03d2ed56",
+      "value": "{email}: aquí tienes un enlace para configurarlo."
+    },
+    "toasts.done.platform_requests_approve_post_unsent.title": {
+      "sourceHash": "497eced72279c270f02edcfa5322f253efb36e5560292a1ee46ac8ef4fbe8bb1",
+      "value": "Se ha creado la escuela, pero no se ha enviado el correo electrónico"
+    },
+    "toasts.done.platform_requests_approve_post_unsent.description": {
+      "sourceHash": "fb041c5e898516bc02393e0d6d4a3b72711e320f6900305dfffdfcfb178e7ffd",
+      "value": "Abre la escuela y vuelve a enviar la invitación."
+    },
+    "toasts.done.platform_requests_decline_post.title": {
+      "sourceHash": "1df48b2da038a8590b47b3202e6bbad0a620607550d8af9630ce801097e527b4",
+      "value": "Solicitud rechazada"
+    },
+    "toasts.done.platform_requests_decline_post.description": {
+      "sourceHash": "a9bd252fb00cac39f009ac35ac0121399e0d47c1248185408772323fb3689fbe",
+      "value": "La persona que ha hecho la pregunta recibirá tu explicación por correo electrónico."
+    },
+    "toasts.done.platform_team_post_sent.title": {
+      "sourceHash": "e460705a57d6b933ed23fca4e5a77413a47d151a942feda4df6cc97da99826bf",
+      "value": "Acceso concedido"
+    },
+    "toasts.done.platform_team_post_sent.description": {
+      "sourceHash": "98005d1f1a2ab0b8877fc8d4727ad1c888d9346347ac2a650cd37a3fc4932a91",
+      "value": "{email} recibe un enlace para elegir una contraseña."
+    },
+    "toasts.done.platform_team_post_unsent.title": {
+      "sourceHash": "7acb55af5ab7f47291c6f21c9383344b20c4b1f21cf2369c2591193872d6a77c",
+      "value": "Se ha concedido el acceso, pero no se ha enviado el correo electrónico"
+    },
+    "toasts.done.platform_team_post_unsent.description": {
+      "sourceHash": "364c18775ad6166898e09f7ee5042a42de885bf3d541b902c2cf851ca2496a72",
+      "value": "Vuelve a enviar la invitación desde la lista."
+    },
+    "toasts.done.platform_team_invite_post_sent.title": {
+      "sourceHash": "fa5dcca034245f73dd3bd4c31b43c170bbdd1e26ce0f8e397e9d8b335ee4adfe",
+      "value": "Invitación enviada"
+    },
+    "toasts.done.platform_team_invite_post_sent.description": {
+      "sourceHash": "d8584c6479252fe5a6aa13a3c19ed1c1129d3d2b1fda036bc22054a9318a7778",
+      "value": "{email} tiene un nuevo enlace. Los enlaces anteriores dejan de funcionar."
+    },
+    "toasts.done.platform_team_invite_post_unsent.title": {
+      "sourceHash": "5835c47855f8537b2820fb688b40a98c73d039bf1d81d8d84ee0b3f2ea710e77",
+      "value": "El correo electrónico no se ha enviado"
+    },
+    "toasts.done.platform_team_invite_post_unsent.description": {
+      "sourceHash": "6a903079d72649594144ea4518306e53fc79cce19d4bde2183a35424a710c3c9",
+      "value": "El servidor de correo lo ha rechazado. Comprueba la dirección e inténtalo de nuevo."
+    },
+    "toasts.done.platform_team_put.title": {
+      "sourceHash": "c309ea0f05af3fbac0bc5fdda11ebcc4a85e80404f1d9abe405bb264534acd34",
+      "value": "Se ha modificado el acceso"
+    },
+    "toasts.done.platform_team_put.description": {
+      "sourceHash": "8e9d85a0aeae9d97adeeb692870cedd3a08f9a2433d4810289aec4ffd2a183c4",
+      "value": "Funciona de inmediato para {name}."
+    },
+    "toasts.done.platform_team_delete.title": {
+      "sourceHash": "dcdce51f07eba2b5e9d845b56b2d27436c2238855827a1312ed51ceddc362bca",
+      "value": "Acceso eliminado"
+    },
+    "toasts.done.platform_team_delete.description": {
+      "sourceHash": "8e62b9b5ea0f8a26e8dde270b62db7fd324ce424ff157feae5b277bfbafe00e4",
+      "value": "{name} ya no puede abrir la consola."
+    },
+    "placeholders.declineReason": {
+      "sourceHash": "a68bf03e50e4323ff7f7cff2aaea2192ebd1794a4e3d85113a5a9bed57df7c23",
+      "value": "Por ejemplo: No hemos podido confirmar que trabajes en este colegio."
+    },
+    "placeholders.schoolRequestNote": {
+      "sourceHash": "039d7ddb386ebbfbbadcc044e8b2a1121e2bc17cfc338a98e6ec1325b3f6659e",
+      "value": "Por ejemplo: cuántos alumnos tienes y cuándo quieres empezar"
+    },
+    "platform.schools.approve.title": {
+      "sourceHash": "b9fa08bfe02efd7fa2dc8da55c6a2cdb5924116dc9c9717d2cce5db8b55dba89",
+      "value": "Aprobar este centro educativo"
+    },
+    "platform.schools.approve.description": {
+      "sourceHash": "68419bd73a31187d7d45c770df5c15920e602af62a46a47fa644b4d09f50c8be",
+      "value": "Corrige cualquier error que haya. Se crea el centro educativo y su administrador recibe un correo electrónico para darse de alta."
+    },
+    "platform.schools.approve.action": {
+      "sourceHash": "f8c1b7c8ad23488e148298db92525367f06a06ca4f34b4b5fea4e88a6171a5b2",
+      "value": "Aprobar y crear"
+    },
+    "platform.schools.approve.review": {
+      "sourceHash": "29bbb3551e6527edd28305a399c171a24f12314e1a9b0e1fc192889a82e3f4a7",
+      "value": "Revisar y aprobar"
+    },
+    "console.name": {
+      "sourceHash": "518777572725d55bfd2cf433624eab46547e577f29a93daad97875f9cca36b9e",
+      "value": "Consola Athena"
+    },
+    "console.nav.requests": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Solicitudes"
+    },
+    "console.nav.schools": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Centros educativos"
+    },
+    "console.nav.team": {
+      "sourceHash": "5985039f106df054b43c3529139613bf7c2372937539f344c7c5ee47d00a0d63",
+      "value": "Equipo"
+    },
+    "console.nav.activity": {
+      "sourceHash": "38da1505ca8373288489495101b14f24ac95078f520ad64df18272aa6054f750",
+      "value": "Actividad"
+    },
+    "console.roles.owner": {
+      "sourceHash": "4b1b8aa3608a26da451ae0630d75b60ab1bc2dd229c41a80838fc7993e835c46",
+      "value": "Propietario"
+    },
+    "console.roles.member": {
+      "sourceHash": "7c968fb71f50e335442b35062a35620a508bbd0bd3ee7888deff2490636a5311",
+      "value": "Miembro"
+    },
+    "console.roleHelp.owner": {
+      "sourceHash": "660f7f4dd63711b06d85d1f02c7b0904b2d5ebffcb7da7355624d76fab092fc5",
+      "value": "Puede hacer de todo, incluso decidir quién tiene acceso."
+    },
+    "console.roleHelp.member": {
+      "sourceHash": "5062b9763422d1feb2872fd7338a65363b7c236c5d7c15a2e3705b6b6dc74924",
+      "value": "Puede gestionar los centros y las solicitudes, pero no el equipo."
+    },
+    "console.login.title": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Iniciar sesión"
+    },
+    "console.login.description": {
+      "sourceHash": "2b39b42b9397ca9362aff854a5c88a976ba7155c28ac136aba3848efd39d23c0",
+      "value": "Para los responsables de Athena. Las cuentas escolares no funcionan aquí."
+    },
+    "console.login.continue": {
+      "sourceHash": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
+      "value": "Continuar"
+    },
+    "console.login.forgot": {
+      "sourceHash": "472906ffa929bbaf9720420711dc7a648b770d3fb6450d58ca76449735665a31",
+      "value": "¿Es la primera vez que entras o has olvidado tu contraseña?"
+    },
+    "console.login.setupTitle": {
+      "sourceHash": "c5338ccf8fa155b073501051ca0c63eff4658b908aa21c91fe4e39f2fdefec9a",
+      "value": "Configura tu aplicación de autenticación"
+    },
+    "console.forgot.title": {
+      "sourceHash": "4e4e525998f32dfc1cef452f1fe006cb49fd12accead39e5c338fea8cc21cdc5",
+      "value": "Solicitar un enlace para recuperar la contraseña"
+    },
+    "console.forgot.description": {
+      "sourceHash": "c84ced2a1843860bb21689155de5d10f16fba6d73bf84879dd73f25afd9b3bd6",
+      "value": "Introduce la dirección de correo electrónico a la que se le ha concedido acceso. Te enviaremos un enlace para que elijas una contraseña."
+    },
+    "console.setPassword.title": {
+      "sourceHash": "6a97c8601a0aa71fd76a743fe3c5357b5be144f05590cd34f5c757c940317946",
+      "value": "Elige tu contraseña"
+    },
+    "console.setPassword.description": {
+      "sourceHash": "f583f738ec2a2691a9457662d6a52ca98275c88a0c08c7cbc9dcd4dd31a176cf",
+      "value": "Inicias sesión con ella y con un código de tu aplicación de autenticación."
+    },
+    "console.requests.title": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Solicitudes"
+    },
+    "console.requests.description": {
+      "sourceHash": "332c6759ce94a7faf1b3c7afcb94570d8e37056fc1648142b78239020802c503",
+      "value": "Centros educativos que solicitan su incorporación."
+    },
+    "console.requests.sent": {
+      "sourceHash": "c16bc82bf1f04ede04d1bc0bdf714b1a2e523ac5fa06fee7b9466c6d2d54af1e",
+      "value": "Enviado"
+    },
+    "console.requests.decidedBy": {
+      "sourceHash": "33a2ab84fc8c59eae608a66fb3e8277c7c086f23dd2e9907668d67e5143e37c8",
+      "value": "Decidido por"
+    },
+    "console.requests.decidedAt": {
+      "sourceHash": "867889d8d670311a981cce7a60cf17116ce3da3d2079624aa68f7def59c712c9",
+      "value": "Se ha decidido"
+    },
+    "console.requests.decline": {
+      "sourceHash": "a2d285b352873457207a34a015267524bb4613c3e8c961c8998da4e08e0d5745",
+      "value": "Descenso"
+    },
+    "console.requests.reason": {
+      "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+      "value": "Motivo"
+    },
+    "console.requests.reasonHelp": {
+      "sourceHash": "88b82699e1a82ac1b0baccf11dc5be8593e04dd613f2374da2fecca06a8fdbf8",
+      "value": "La persona que ha hecho la pregunta recibirá esto por correo electrónico."
+    },
+    "console.requests.loadError": {
+      "sourceHash": "4a4cd15601fb012971fa38163f1c93119d3fcee0b6fe55066180e4dcd0e307c8",
+      "value": "No se han podido cargar las solicitudes"
+    },
+    "console.requests.statuses.pending": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "Esperando"
+    },
+    "console.requests.statuses.approved": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Aprobado"
+    },
+    "console.requests.statuses.declined": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Rechazado"
+    },
+    "console.requests.empty.pending": {
+      "sourceHash": "d0d4028dd9a77345853b926f1510e6230021c9de22dddfea785639605e754e8c",
+      "value": "Ningún colegio espera"
+    },
+    "console.requests.empty.approved": {
+      "sourceHash": "d0e977fbfc9a5f2ec9e5afdcf160883a7c4591578435ff7bb9184bc44ebbb6cf",
+      "value": "Aún no hay solicitudes aprobadas"
+    },
+    "console.requests.empty.declined": {
+      "sourceHash": "ca93b6385b61b1592cc632b9ce7fb3892232993cc2917388c267c56145b43d9c",
+      "value": "No hay solicitudes rechazadas"
+    },
+    "console.team.title": {
+      "sourceHash": "5985039f106df054b43c3529139613bf7c2372937539f344c7c5ee47d00a0d63",
+      "value": "Equipo"
+    },
+    "console.team.hint": {
+      "sourceHash": "afb6c4bf041b3de7f8ac462bbb0a380d623928ac59316127ca90aae322e14a9e",
+      "value": "Solo estas personas pueden abrir esta consola."
+    },
+    "console.team.role": {
+      "sourceHash": "ec5ba0abb717da87aab2655bd4b4a40f93f2a591a0ade63611c42925c49c17e9",
+      "value": "Acceso"
+    },
+    "console.team.code": {
+      "sourceHash": "ac361bc70a1b0ccc2429d1fd053e1a7ede374426d1ae972b79ed0873e0935d33",
+      "value": "Tu código de autenticación"
+    },
+    "console.team.lastSignIn": {
+      "sourceHash": "0b70af7a2636e97fea891d9cde1cbc798f1739fcc41e61085b486820e42badb3",
+      "value": "Último inicio de sesión"
+    },
+    "console.team.never": {
+      "sourceHash": "6300ef800bb884295b0b4b35682b75cecd7cc550d202db56d04a0643b8fb873f",
+      "value": "Nunca"
+    },
+    "console.team.invited": {
+      "sourceHash": "2e7dc517d7fab45e3b2fbf06e48b84a077465c01af2266c72c831fded1591d82",
+      "value": "Me han invitado, pero aún no estoy preparado"
+    },
+    "console.team.resend": {
+      "sourceHash": "80fa95a708d7a69977add64b5bf08bc85c62e7e36a0a7d4d4c3c896a9b8849c8",
+      "value": "Vuelve a enviar la invitación"
+    },
+    "console.team.loadError": {
+      "sourceHash": "18071136979d2abe7050b76f78a38d222a732bb3b69f3084949c9a1a621be771",
+      "value": "No se ha podido cargar el equipo"
+    },
+    "console.team.add.title": {
+      "sourceHash": "a2f5cf055a4a0013b6a1a8bb0bfb2e972f754f64b34cb915a3f2776b02eaeba7",
+      "value": "Conceder acceso a alguien"
+    },
+    "console.team.add.description": {
+      "sourceHash": "2c3054873ca6056b7918f86d256ce2cf2f841bde5ee6dc116911efcb9ce0a4d3",
+      "value": "Reciben un correo electrónico para elegir una contraseña y, a continuación, configuran una aplicación de autenticación."
+    },
+    "console.team.add.action": {
+      "sourceHash": "66848b5361f4fbc04582d4b7a4202d966847642d4af7129e7ca0af9f800115ae",
+      "value": "Añadir persona"
+    },
+    "console.team.edit.title": {
+      "sourceHash": "63c83a34df42935ebc782b0b2d43aa6e0e15a836d0ad6de60e98e039e5c3e97b",
+      "value": "Modificar el acceso a {name}"
+    },
+    "console.team.edit.description": {
+      "sourceHash": "d60cee189f80d0d5b9080c74f0781c7679a0d8f7a0b000233122bebebc6b6247",
+      "value": "El cambio surte efecto de inmediato."
+    },
+    "console.team.edit.action": {
+      "sourceHash": "0d6c171bedc2781ffa56e2dab5f02ada0bb3aa09daad5fa3fea7e2f7a12291ec",
+      "value": "Modificar el acceso"
+    },
+    "console.team.remove.title": {
+      "sourceHash": "01c1f0250884f59318b310f94ab575cdbf6fc21434dcc27756f349a6526b2bde",
+      "value": "¿Eliminar {name}?"
+    },
+    "console.team.remove.description": {
+      "sourceHash": "48b92c20e549f953bc93a9c0c217fe30decb593a859a6044321b4ceae5db41b5",
+      "value": "Se les desconecta inmediatamente y ya no pueden abrir la consola."
+    },
+    "console.team.remove.action": {
+      "sourceHash": "bb349bfe675073ccbb8f283aac9e834bb1abe09b15f51ec9525db718467fa3b1",
+      "value": "Retirar el acceso"
+    },
+    "console.activity.title": {
+      "sourceHash": "38da1505ca8373288489495101b14f24ac95078f520ad64df18272aa6054f750",
+      "value": "Actividad"
+    },
+    "console.activity.description": {
+      "sourceHash": "278edbd18e9658f78644e5aae205a85c9943ac8022d3d94a34761142671e4340",
+      "value": "¿Qué ha pasado en esta consola?"
+    },
+    "console.activity.about": {
+      "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+      "value": "Acerca de"
+    },
+    "console.activity.loadError": {
+      "sourceHash": "a2b2c7e281dd3d5b1fdfbaf3487729ccbf9928620fed4062a716f77b9d29d33f",
+      "value": "No se ha podido cargar la actividad"
+    },
+    "console.actions.signed_in": {
+      "sourceHash": "ca566c8968e7e881d55617e7caaf0c126924ab1cb64ca80edb2f37ef386492d8",
+      "value": "He iniciado sesión"
+    },
+    "console.actions.sign_in_refused": {
+      "sourceHash": "7c6307c71377e2c2a7b3e0c667b32f6ee9b2a6faf0ad0c964a835a2de0c0b810",
+      "value": "Correo electrónico o contraseña incorrectos"
+    },
+    "console.actions.code_refused": {
+      "sourceHash": "5a1792c4642d4dd7dd957529c8d5aad7e18ebe5f2cdaa6402d8d25b4e40aafd1",
+      "value": "Código incorrecto"
+    },
+    "console.actions.password_set": {
+      "sourceHash": "8d43a752805e9bd76c5f910677962336d9e8c9b66261f8f6c3744e7b052657be",
+      "value": "Elige una contraseña"
+    },
+    "console.actions.member_invited": {
+      "sourceHash": "fb9fd1e22c14048785c8c9d240a83f2c371f2cbfc3fd1c2561cb5ef62548c905",
+      "value": "Concedió acceso"
+    },
+    "console.actions.member_role_changed": {
+      "sourceHash": "64def8819e55bc0d890547259d81e8b501915992a2bace668dfbcf38281b14a4",
+      "value": "Acceso modificado"
+    },
+    "console.actions.member_removed": {
+      "sourceHash": "bd0ce88e2d0befcd3aa461d2826e18a5335609229c5651f7b298f8a1bbeca0e8",
+      "value": "Acceso eliminado"
+    },
+    "console.actions.school_created": {
+      "sourceHash": "76c301f8a98c0b539747c59ecf28055f5061c262e298529993c7b3f63b9e6db2",
+      "value": "Fundó una escuela"
+    },
+    "console.actions.school_invited": {
+      "sourceHash": "3bed6684ea6d9f90f934c325d04ce4cce65c16224c1411b6cf879a3953d803eb",
+      "value": "He invitado a un administrador"
+    },
+    "console.actions.school_suspended": {
+      "sourceHash": "efde851c45f0ef110885e1acafc59f4bf853a651f6e494e7989ab8fe4ff7cc9a",
+      "value": "Se ha suspendido el funcionamiento de un colegio"
+    },
+    "console.actions.school_reopened": {
+      "sourceHash": "e02dfab2b9fae335bdbde52ab0be533684f2ede32cf8c01a73d3bd029f89ba04",
+      "value": "Ha vuelto a abrir una escuela"
+    },
+    "console.actions.request_approved": {
+      "sourceHash": "8d41968bfc95e2845096fe27fa7212a0eb9f3a7ac2bcfe7c8e6eaadeabf472ea",
+      "value": "Se ha aprobado una solicitud"
+    },
+    "console.actions.request_declined": {
+      "sourceHash": "eed4bac1f7525fe46f03e795c22d191bcf723ef9c40919ff89744751528da254",
+      "value": "Rechazó una solicitud"
+    },
+    "requestSchool.title": {
+      "sourceHash": "bf289880e14dbd30016029eb99a41908c907922d5bd252fbf3591f56fabe322c",
+      "value": "Trae a tu colegio a Athena"
+    },
+    "requestSchool.description": {
+      "sourceHash": "602fd739496e52c9680422d07bd33fc8c425077f3458db6e40a8a6b470fc0173",
+      "value": "Cuéntanos algo sobre tu colegio. Analizamos cada solicitud antes de crear un colegio."
+    },
+    "requestSchool.country": {
+      "sourceHash": "701d021d08c54579f23343581e45b65ffb1150b2c99f94352fdac4b7036dbbd5",
+      "value": "País"
+    },
+    "requestSchool.phone": {
+      "sourceHash": "306f1bb20677a622fc38185239e89a940f6c1727e440a2b359d7d0e1bf600644",
+      "value": "Número de teléfono"
+    },
+    "requestSchool.note": {
+      "sourceHash": "c8dd5a0eaa9533ef55dd231cd64752e9041cf2bd5c0ff04d78d489cc43940d37",
+      "value": "¿Hay algo que debamos saber?"
+    },
+    "requestSchool.submit": {
+      "sourceHash": "3a69f897298e727ee81cec46020a2433330da23414dd406a7d1d083383912724",
+      "value": "Enviar solicitud"
+    },
+    "requestSchool.error": {
+      "sourceHash": "813ca0a66d301aff7d06e6e67c09ca6759020de7d6f9d406132ee86d8d38321d",
+      "value": "No se ha podido enviar la solicitud. Inténtalo de nuevo."
+    },
+    "requestSchool.sentTitle": {
+      "sourceHash": "4ee2c02184f0fe62e92bd90d1c57a1b0f1c37ab431e7bd0ce6d8ed910d621552",
+      "value": "Revisa tu bandeja de entrada"
+    },
+    "requestSchool.sent": {
+      "sourceHash": "eeee2380ba8f188841a0c6b064374ebf3d3a59293ea2ae39d79212efb5f45d5c",
+      "value": "Te hemos enviado un enlace a {email}. Ábrelo para confirmar tu solicitud. Tiene una validez de 3 días."
+    },
+    "requestSchool.haveOne": {
+      "sourceHash": "649ef0c23342740acc7cfc0fabb8b6fb65a1432c8dad383ea181e5d2954dda97",
+      "value": "En mi colegio ya utilizamos Athena"
+    },
+    "requestSchool.newHere": {
+      "sourceHash": "baad7cc346017ff55d2cf4a508591ec95a53b41f1ce99a81c17ccfeadebb6676",
+      "value": "¿Tu centro educativo aún no figura en Athena?"
+    },
+    "requestSchool.ask": {
+      "sourceHash": "461bd7c6f19e3f8e5b016e4dce3cd9626479596b6597f6d5fef9a0cbbed59e2a",
+      "value": "Pide que te admitan"
+    },
+    "requestSchool.confirm.title": {
+      "sourceHash": "c48d54132aad72df0cd9042f2ed5957adeca4b16fcfbfe8a418de98de1abde53",
+      "value": "Confirma tu solicitud"
+    },
+    "requestSchool.confirm.text": {
+      "sourceHash": "df7bff1358554313a632c9f84867e8824bc8c17845e48940bef3bce757c21861",
+      "value": "Esto nos indica que la dirección de correo electrónico es la tuya. A continuación, revisamos tu solicitud."
+    },
+    "requestSchool.confirm.action": {
+      "sourceHash": "57f7e15c98f11dedb1850362a2627f346aacc4758a488d7b57c070b520dab586",
+      "value": "Confirmar solicitud"
+    },
+    "requestSchool.confirm.doneTitle": {
+      "sourceHash": "469bddd0980a3e9f2bed901b11ad6d0696d79c612f0665338f00f2cdedfc1edb",
+      "value": "Solicitud confirmada"
+    },
+    "requestSchool.confirm.done": {
+      "sourceHash": "02d576b8533f6ba7c6036fc1b734c1e7171046bbd68915a8dcc3c61dc6ff1ce7",
+      "value": "Analizaremos la solicitud relativa a {name} y te enviaremos nuestra respuesta por correo electrónico."
+    },
+    "requestSchool.confirm.error": {
+      "sourceHash": "37f96478823420cc43a51c380d04830df48f0c92c96134b70119385391b9389d",
+      "value": "Este enlace no es válido. Envía una nueva solicitud."
+    },
+    "requestSchool.confirm.again": {
+      "sourceHash": "0dadab928b54c501d526683a785a22d26d7e5fd4d1c91b1043a34ff09375f0a4",
+      "value": "Enviar una nueva solicitud"
+    },
+    "common.browseFiles": {
+      "sourceHash": "c8bb105f01017ced7bd39ba3dd2e7a2d276f16f202f5c29a2c2e51ff0eb31fc3",
+      "value": "Explorar archivos"
+    },
+    "learners.import.columns.column": {
+      "sourceHash": "3fdc9a587693f9e63574b30ec55c2b947a7fb4ba5fd11f0cf213072f53d91bdd",
+      "value": "Columna"
+    },
+    "learners.import.pasteToggle": {
+      "sourceHash": "111f681f1530914e93da3cd2ed4ae68284eebceb23fd742f9699c06947b135bb",
+      "value": "O bien, pega filas de una hoja de cálculo"
+    },
+    "common.loadFailed.signedOut": {
+      "sourceHash": "9fb3b3066a1b7130ac2f4be7c3fee2d5c17718edccb2a016d0f347096225fbde",
+      "value": "Se te ha desconectado. Vuelve a iniciar sesión para ver esto."
     }
   }
 }

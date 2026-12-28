@@ -124,10 +124,10 @@ function print() {
       :rows="5"
     />
 
-    <UEmpty
+    <AppEmpty
       v-else-if="learners.length === 0"
       key="empty"
-      variant="naked"
+      icon="i-lucide-users-round"
       :title="t('family.empty.title')"
       :description="t('family.empty.description')"
       class="surface py-16"
@@ -227,9 +227,9 @@ function print() {
               :institution="page.institution"
             />
 
-            <UEmpty
+            <AppEmpty
               v-else
-              variant="naked"
+              icon="i-lucide-bar-chart-3"
               :title="t('family.noResults.title')"
               :description="t('family.noResults.description')"
               class="surface py-16"

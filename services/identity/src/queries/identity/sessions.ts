@@ -51,9 +51,6 @@ export async function findActiveSession(db: DbClient, sessionId: string, tenantI
     with: {
       user: {
         with: {
-          platformAdmin: {
-            columns: { id: true },
-          },
           memberships: {
             where: { tenantId },
             with: membershipAccess,

@@ -8,11 +8,11 @@ import type {
   LearnerImportCompareResponse,
   LearnerImportProblem,
 } from "@athena/contracts";
-import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
+import type { TableColumn } from "@nuxt/ui";
 import type { DateOrder, SheetColumn, SheetRow } from "~/utils/learnerSheet";
 import { blocksImport, LEARNER_IMPORT_BATCH } from "@athena/contracts";
 
-/** The preview of a learner spreadsheet: who is new, what changes, what needs fixing, and saving it in batches. */
+/** The preview of a learner spreadsheet: collapsible status groups with row/column details only for issues. */
 const { institutionId, columns, dateOrder, rows, classes, houses } = defineProps<{
   institutionId: string;
   columns: (SheetColumn | null)[];
@@ -27,13 +27,17 @@ const emit = defineEmits<{
 }>();
 
 type State = "unchecked" | "ready" | "update" | "blocked" | "existing" | "added" | "updated";
+interface RowIssue {
+  column: string;
+  message: string;
+}
 type Reviewed = SheetRow & {
   className: string;
   problems: string[];
+  issueList: RowIssue[];
   notes: string[];
   state: State;
 };
-type View = "all" | "ready" | "update" | "blocked" | "existing";
 
 const { t } = useI18n();
 const localePath = useLocalePath();
@@ -41,7 +45,6 @@ const confirm = useConfirm();
 const { showError } = useServerToast();
 const { labels, learnerTemplate, download } = useLearnerSheet();
 
-const view = ref<View>("all");
 const allowDuplicates = ref<boolean>(false);
 const overrideCapacity = ref<boolean>(false);
 const saved = ref<Map<number, "added" | "updated">>(new Map());
@@ -150,6 +153,19 @@ function changeLabel(change: LearnerImportChange): string {
     : labels.value[change];
 }
 
+function serverIssueColumn(problem: LearnerImportProblem): string {
+  if (problem === "admission_number_taken" || problem === "admission_number_repeated") {
+    return labels.value.admission_number;
+  }
+  if (problem === "class_unavailable" || problem === "class_full") {
+    return labels.value.class;
+  }
+  if (problem === "house_unavailable") {
+    return labels.value.house;
+  }
+  return "";
+}
+
 function stateOf(row: SheetRow, blocked: boolean): State {
   const done = saved.value.get(row.row);
   if (done) return done;
@@ -165,16 +181,27 @@ const reviewed = computed<Reviewed[]>(() => rows.map((row) => {
   const server = found.value.get(row.row) ?? [];
   const blocking = server.filter(problem => blocksImport(problem, choices.value));
   const state = stateOf(row, blocking.length > 0);
+  const issueList: RowIssue[] = [
+    ...row.issues.map((issue) => {
+      const column = labels.value[issue.column];
+      return {
+        column,
+        message: t(`learners.import.issues.${issue.problem}`, {
+          column,
+          number: issue.column.replace(/\D/g, ""),
+        }),
+      };
+    }),
+    ...blocking.map(problem => ({
+      column: serverIssueColumn(problem),
+      message: t(`learners.import.issues.${problem}`),
+    })),
+  ];
   return {
     ...row,
     className: classNames.value.get(row.classId ?? "") ?? "",
-    problems: [
-      ...row.issues.map(issue => t(`learners.import.issues.${issue.problem}`, {
-        column: labels.value[issue.column],
-        number: issue.column.replace(/\D/g, ""),
-      })),
-      ...blocking.map(problem => t(`learners.import.issues.${problem}`)),
-    ],
+    issueList,
+    problems: issueList.map(item => item.message),
     notes: [
       ...(state === "update" || state === "updated"
         ? [
@@ -200,20 +227,6 @@ function hasProblem(problem: LearnerImportProblem) {
 const finished = computed<boolean>(() => !saving.value && !checking.value && !checkError.value && pendingRows.value.length === 0
   && (saved.value.size > 0 || (count("existing") > 0 && blocked.value.length === 0)));
 
-const shown = computed<Reviewed[]>(() => view.value === "all"
-  ? reviewed.value
-  : byState.value[view.value] ?? []);
-const viewItems = computed<SelectMenuItem[]>(() => ([
-  "all",
-  "ready",
-  "update",
-  "existing",
-  "blocked",
-] as const).map(value => ({
-  label: t(`learners.import.view.${value}`),
-  value,
-})));
-
 const looks: Record<State, { icon: string; color: string }> = {
   unchecked: { icon: "i-lucide-clock", color: "text-muted" },
   ready: { icon: "i-lucide-user-plus", color: "text-success" },
@@ -234,7 +247,62 @@ const stats = computed(() => ([
   ...looks[key],
 })));
 
-const tableColumns = computed<TableColumn<Reviewed>[]>(() => [
+const groups = computed(() => {
+  const savedRows = [
+    ...(byState.value.added ?? []),
+    ...(byState.value.updated ?? []),
+  ];
+  return [
+    {
+      value: "blocked",
+      label: t("learners.import.stats.blocked"),
+      rows: blocked.value,
+      hasProblems: true,
+      ...looks.blocked,
+    },
+    {
+      value: "update",
+      label: t("learners.import.stats.update"),
+      rows: byState.value.update ?? [],
+      hasProblems: false,
+      ...looks.update,
+    },
+    {
+      value: "ready",
+      label: t("learners.import.stats.ready"),
+      rows: byState.value.ready ?? [],
+      hasProblems: false,
+      ...looks.ready,
+    },
+    {
+      value: "existing",
+      label: t("learners.import.stats.existing"),
+      rows: byState.value.existing ?? [],
+      hasProblems: false,
+      ...looks.existing,
+    },
+    {
+      value: "saved",
+      label: t("setup.states.saved"),
+      rows: savedRows,
+      hasProblems: false,
+      ...looks.added,
+    },
+  ].filter(group => group.rows.length > 0);
+});
+
+const openGroups = ref<string[]>([]);
+watch(
+  () => [checked.value, blocked.value.length] as const,
+  ([isChecked, blockedCount]) => {
+    if (isChecked && blockedCount > 0 && !openGroups.value.includes("blocked")) {
+      openGroups.value = ["blocked"];
+    }
+  },
+  { immediate: true },
+);
+
+const problemColumns = computed<TableColumn<Reviewed>[]>(() => [
   {
     accessorKey: "row",
     header: t("learners.import.columns.row"),
@@ -242,6 +310,27 @@ const tableColumns = computed<TableColumn<Reviewed>[]>(() => [
       class: { th: "w-20", td: "text-muted tabular-nums" },
     },
   },
+  {
+    id: "column",
+    header: t("learners.import.columns.column"),
+    meta: {
+      class: { th: "w-44" },
+    },
+  },
+  {
+    accessorKey: "name",
+    header: t("learners.columns.name"),
+  },
+  {
+    id: "result",
+    header: t("learners.import.columns.result"),
+    meta: {
+      class: { th: "w-2/5" },
+    },
+  },
+]);
+
+const cleanColumns = computed<TableColumn<Reviewed>[]>(() => [
   {
     accessorKey: "name",
     header: t("learners.columns.name"),
@@ -259,6 +348,12 @@ const tableColumns = computed<TableColumn<Reviewed>[]>(() => [
     },
   },
 ]);
+
+function issueColumns(row: Reviewed): string[] {
+  return [
+    ...new Set(row.issueList.map(issue => issue.column).filter(Boolean)),
+  ];
+}
 
 async function save() {
   const queue = pendingRows.value;
@@ -342,23 +437,23 @@ useUnsavedChanges(() => saving.value || (saved.value.size === 0 && rows.length >
 </script>
 
 <template>
-  <div class="space-y-6">
-    <dl class="surface grid divide-y divide-default overflow-hidden sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+  <div class="space-y-5">
+    <dl class="surface grid grid-cols-2 divide-y divide-default overflow-hidden sm:grid-cols-4 sm:divide-x sm:divide-y-0">
       <div
         v-for="stat in stats"
         :key="stat.key"
-        class="space-y-1 p-5"
+        class="space-y-1 p-4 sm:p-5"
       >
-        <dt class="flex items-center gap-2 text-sm text-muted">
+        <dt class="flex items-center gap-2 text-xs text-muted sm:text-sm">
           <UIcon
             :name="stat.icon"
-            class="size-4"
+            class="size-4 shrink-0"
             :class="[stat.color]"
           />
           {{ t(`learners.import.stats.${stat.key}`) }}
         </dt>
 
-        <dd class="text-2xl font-semibold tracking-tight text-highlighted tabular-nums">
+        <dd class="text-xl font-semibold tracking-tight text-highlighted tabular-nums sm:text-2xl">
           <USkeleton
             v-if="!checked && checking"
             class="my-1 h-6 w-14"
@@ -456,14 +551,6 @@ useUnsavedChanges(() => saving.value || (saved.value.size === 0 && rows.length >
         class="flex flex-wrap items-center justify-between gap-4"
       >
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <USelectMenu
-            v-model="view"
-            :items="viewItems"
-            value-key="value"
-            :aria-label="t('learners.import.view.label')"
-            class="w-48"
-          />
-
           <USwitch
             v-if="hasProblem('possible_duplicate')"
             v-model="allowDuplicates"
@@ -499,62 +586,118 @@ useUnsavedChanges(() => saving.value || (saved.value.size === 0 && rows.length >
       </section>
     </div>
 
-    <AppDataTable
-      :data="shown"
-      :columns="tableColumns"
-      :loading="checking"
-      :page-size="20"
+    <!-- Collapsible status sections: issues open immediately with Row + Column; valid groups stay clean -->
+    <section
+      v-if="groups.length > 0"
+      class="surface overflow-hidden"
     >
-      <template #empty>
-        <p class="py-8 text-center text-sm text-muted">
-          {{ t("learners.import.view.empty") }}
-        </p>
-      </template>
+      <UAccordion
+        v-model="openGroups"
+        :items="groups"
+        type="multiple"
+        :ui="{
+          item: 'border-b border-default last:border-b-0',
+          trigger: 'px-4 py-3.5 sm:px-5 hover:bg-muted/35 transition-colors',
+          body: 'px-4 pb-4 pt-1 sm:px-5',
+        }"
+      >
+        <template #leading="{ item }">
+          <UIcon
+            :name="item.icon"
+            class="size-4.5 shrink-0"
+            :class="item.color"
+          />
+        </template>
 
-      <template #name-cell="{ row }">
-        <span class="font-medium text-highlighted">{{ row.original.name || "—" }}</span>
-      </template>
+        <template #default="{ item }">
+          <span class="flex items-center justify-between gap-3 pe-2 text-start">
+            <span class="font-medium text-highlighted">{{ item.label }}</span>
 
-      <template #result-cell="{ row }">
-        <ul
-          v-if="row.original.state === 'blocked'"
-          class="space-y-1"
-        >
-          <li
-            v-for="item in row.original.problems"
-            :key="item"
-            class="flex gap-2 text-default"
-          >
-            <UIcon
-              name="i-lucide-triangle-alert"
-              class="mt-0.5 size-4 shrink-0 text-warning"
+            <UBadge
+              :label="String(item.rows.length)"
+              :color="item.hasProblems ? 'warning' : 'neutral'"
+              variant="subtle"
+              size="sm"
             />
-            {{ item }}
-          </li>
-        </ul>
+          </span>
+        </template>
 
-        <div
-          v-else
-          class="space-y-1"
-        >
-          <p class="flex items-center gap-2 text-toned">
-            <UIcon
-              :name="looks[row.original.state].icon"
-              class="size-4 shrink-0"
-              :class="looks[row.original.state].color"
-            />
-            {{ t(`learners.import.state.${row.original.state}`) }}
-          </p>
-
-          <p
-            v-for="item in row.original.notes"
-            :key="item"
-            class="text-xs text-muted"
+        <template #body="{ item }">
+          <AppDataTable
+            :data="item.rows"
+            :columns="item.hasProblems ? problemColumns : cleanColumns"
+            :loading="checking"
+            :page-size="15"
           >
-            {{ item }}
-          </p>
-        </div>
-      </template>
-    </AppDataTable>
+            <template #column-cell="{ row }">
+              <div
+                v-if="issueColumns(row.original).length > 0"
+                class="flex flex-wrap gap-1"
+              >
+                <UBadge
+                  v-for="col in issueColumns(row.original)"
+                  :key="col"
+                  :label="col"
+                  color="warning"
+                  variant="subtle"
+                  size="sm"
+                />
+              </div>
+
+              <span
+                v-else
+                class="text-dimmed"
+              >—</span>
+            </template>
+
+            <template #name-cell="{ row }">
+              <span class="font-medium text-highlighted">{{ row.original.name || "—" }}</span>
+            </template>
+
+            <template #result-cell="{ row }">
+              <ul
+                v-if="row.original.state === 'blocked'"
+                class="space-y-1"
+              >
+                <li
+                  v-for="problem in row.original.issueList"
+                  :key="`${problem.column}:${problem.message}`"
+                  class="flex gap-2 text-default"
+                >
+                  <UIcon
+                    name="i-lucide-triangle-alert"
+                    class="mt-0.5 size-4 shrink-0 text-warning"
+                  />
+
+                  <span>{{ problem.message }}</span>
+                </li>
+              </ul>
+
+              <div
+                v-else
+                class="space-y-1"
+              >
+                <p class="flex items-center gap-2 text-toned">
+                  <UIcon
+                    :name="looks[row.original.state].icon"
+                    class="size-4 shrink-0"
+                    :class="looks[row.original.state].color"
+                  />
+                  {{ t(`learners.import.state.${row.original.state}`) }}
+                </p>
+
+                <p
+                  v-for="note in row.original.notes"
+                  :key="note"
+                  class="text-xs text-muted"
+                >
+                  {{ note }}
+                </p>
+              </div>
+            </template>
+          </AppDataTable>
+        </template>
+      </UAccordion>
+    </section>
   </div>
 </template>

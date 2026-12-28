@@ -39,7 +39,7 @@ https://api.athena.example/v1/{resource}          # platform/public API
 | Actions as sub-resources | `/v1/invoices/{id}/void`, `/v1/transcripts/{id}/issue`    |
 | No verbs for CRUD        | `POST /v1/students`, not `/createStudent`                 |
 | Tenant from token        | Never `/v1/tenants/{tenant_id}/students` for tenant users |
-| Platform admin           | `/v1/platform/tenants/{id}` (separate scope, audited)     |
+| Owner console            | `/v1/platform/**` (own accounts and address, audited)     |
 
 Status codes:
 

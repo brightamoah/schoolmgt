@@ -1,11 +1,17 @@
-import type { ServerToastKind, TenantSummary } from "@athena/contracts";
+import type { Operator, ServerToastKind, TenantSummary } from "@athena/contracts";
 
 type PortalContext = {
   tenant?: TenantSummary;
   /** The system's own address, which belongs to no school. */
   systemAddress?: boolean;
+  /** The owner console's address; `systemAddress` is true as well. */
+  console?: boolean;
+  /** Who is signed in to the owner console, checked for this request. */
+  operator?: Operator & { sessionId: string };
   /** Why this address cannot be shown; the page renders it instead of answering with JSON. */
   addressError?: { status: number; statusText: string; message: string };
+  /** Cloudflare bindings, passed on to the API calls a page makes while it renders. */
+  cloudflareEnv?: Record<string, unknown>;
   /** Who made the request, for the audit log. */
   auditActor?: { id: string; name: string };
   /** The request only previewed a change, so there is nothing to record. */

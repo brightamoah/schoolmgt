@@ -268,9 +268,9 @@ function newDate(): string {
           {{ t("schedule.month.list") }}
         </h3>
 
-        <UEmpty
+        <AppEmpty
           v-if="agenda.length === 0"
-          variant="naked"
+          icon="i-lucide-calendar-heart"
           :title="t('schedule.month.empty.title')"
           :description="canManage ? t('schedule.month.empty.manager') : t('schedule.month.empty.description')"
           class="surface py-12"

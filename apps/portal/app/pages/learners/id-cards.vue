@@ -64,9 +64,9 @@ const printLink = computed(() => localePath({
       @retry="refreshSchools()"
     />
 
-    <UEmpty
+    <AppEmpty
       v-else-if="!current"
-      variant="naked"
+      icon="i-lucide-school"
       :title="t('academics.noSchool.title')"
       :description="t('academics.noSchool.description')"
       class="surface py-16"
@@ -145,9 +145,9 @@ const printLink = computed(() => localePath({
           </div>
         </template>
 
-        <UEmpty
+        <AppEmpty
           v-else
-          variant="naked"
+          icon="i-lucide-id-card"
           :title="t(ready ? 'learners.idCard.empty' : 'learners.idCard.choose')"
           class="py-10"
         />

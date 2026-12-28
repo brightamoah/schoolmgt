@@ -188,10 +188,10 @@ async function useStarter() {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="positions.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-network"
         :title="t('organisation.empty.title')"
         :description="canManage ? t('organisation.empty.manager') : t('organisation.empty.description')"
         :actions="canManage
@@ -203,10 +203,10 @@ async function useStarter() {
         class="surface py-16"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="found.length === 0"
         key="no-match"
-        variant="naked"
+        icon="i-lucide-users-round"
         :title="t('organisation.noMatch')"
         class="surface py-16"
       />

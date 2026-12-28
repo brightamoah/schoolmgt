@@ -117,10 +117,10 @@ function actions(invitation: Invitation): DropdownMenuItem[][] {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="invitations.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-mail"
         :title="t('people.invitations.empty.title')"
         :description="t('people.invitations.empty.description')"
         :actions="canManage ? [{ label: t('people.invitations.invite'), icon: 'i-lucide-user-plus', onClick: () => (inviteOpen = true) }] : []"

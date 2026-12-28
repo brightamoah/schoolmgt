@@ -840,9 +840,9 @@ function flags(link: LearnerGuardian) {
                   />
                 </div>
 
-                <UEmpty
+                <AppEmpty
                   v-else
-                  variant="naked"
+                  icon="i-lucide-id-card"
                   :title="t('learners.idCard.notActive')"
                   class="py-10"
                 />
@@ -884,10 +884,10 @@ function flags(link: LearnerGuardian) {
               </div>
 
               <div v-auto-animate>
-                <UEmpty
+                <AppEmpty
                   v-if="learner.guardians.length === 0"
                   key="empty"
-                  variant="naked"
+                  icon="i-lucide-users"
                   :title="t('learners.guardian.none.title')"
                   :description="t('learners.guardian.none.description')"
                   :actions="canManage ? [{ label: t('learners.guardian.add'), icon: 'i-lucide-plus', onClick: () => openGuardian(null) }] : []"
@@ -1014,9 +1014,9 @@ function flags(link: LearnerGuardian) {
                 />
               </div>
 
-              <UEmpty
+              <AppEmpty
                 v-if="learner.enrolments.length === 0"
-                variant="naked"
+                icon="i-lucide-users-round"
                 :title="t('learners.enrolment.none.title', { class: terms.class.toLowerCase() })"
                 :description="t('learners.enrolment.none.description')"
                 class="surface py-12"

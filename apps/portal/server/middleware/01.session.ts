@@ -19,11 +19,18 @@ const SETUP_PATHS = [
 export default defineHandler(async (event) => {
   if (isPublicAssetPath(event.url.pathname)) return;
 
-  const session = await getUserSession(event);
-  if (!session.user) return;
-
   // The error page needs no session, and must not sign anyone out.
   if (event.context.addressError) return;
+
+  const session = await getUserSession(event);
+  if (event.context.console) return checkConsoleSession(event, session);
+
+  // A console session is worth nothing anywhere else.
+  if (session.operator) {
+    await clearUserSession(event);
+    return;
+  }
+  if (!session.user) return;
 
   // Nobody is signed in on the system's own address.
   if (event.context.systemAddress) {
@@ -50,16 +57,14 @@ export default defineHandler(async (event) => {
   event.context.auditActor = { id: session.user.id, name: session.user.name };
 
   const permissionsChanged = check.permissions.join() !== (session.user.permissions ?? []).join();
-  const platformChanged = check.is_platform_admin !== Boolean(session.user.platformAdmin);
   const setupChanged = check.two_factor_setup_required !== Boolean(session.user.twoFactorSetup);
-  if (check.role !== session.user.role || permissionsChanged || platformChanged || setupChanged) {
+  if (check.role !== session.user.role || permissionsChanged || setupChanged) {
     await replaceUserSession(event, {
       ...session,
       user: {
         ...session.user,
         role: check.role,
         permissions: check.permissions,
-        platformAdmin: check.is_platform_admin,
         twoFactorSetup: check.two_factor_setup_required,
       },
     });

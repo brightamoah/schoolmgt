@@ -22,6 +22,13 @@ const shown = computed<Partial<NuxtError>>(() => {
       message: t("error.noSchoolText"),
     };
   }
+  if (error.statusText === "CONSOLE_ACCESS_REQUIRED") {
+    return {
+      status: 403,
+      statusText: t("error.accessTitle"),
+      message: t("error.accessText"),
+    };
+  }
   if (/^[A-Z]+(?:_[A-Z]+)+$/.test(error.statusText ?? "")) {
     return {
       status: error.status,
@@ -31,6 +38,10 @@ const shown = computed<Partial<NuxtError>>(() => {
   }
   return error;
 });
+
+// The console shows nothing of the public site, not even its menu.
+const onConsole = useConsoleAddress();
+const bare = computed<boolean>(() => noSchool.value || onConsole.value);
 
 useHead({
   title: () => `${shown.value.statusText || shown.value.message || error.status} · ${t("app.name")}`,
@@ -50,7 +61,7 @@ const findSchoolUrl = computed<string>(() => {
 <template>
   <UApp>
     <div class="flex min-h-screen flex-col bg-default">
-      <AppHeader v-if="!noSchool" />
+      <AppHeader v-if="!bare" />
 
       <UMain class="flex-1">
         <UError
@@ -82,7 +93,7 @@ const findSchoolUrl = computed<string>(() => {
         </UError>
       </UMain>
 
-      <AppFooter v-if="!noSchool" />
+      <AppFooter v-if="!bare" />
     </div>
   </UApp>
 </template>

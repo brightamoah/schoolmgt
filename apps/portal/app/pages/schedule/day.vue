@@ -210,9 +210,9 @@ async function save() {
           />
         </UFormField>
 
-        <UEmpty
+        <AppEmpty
           v-if="slots.length === 0"
-          variant="naked"
+          icon="i-lucide-clock"
           :title="t('schedule.day.empty.title')"
           :description="t('schedule.day.empty.description')"
           :actions="[

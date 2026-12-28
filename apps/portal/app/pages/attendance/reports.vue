@@ -350,10 +350,10 @@ function exportCsv() {
         :rows="5"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="classes.length === 0"
         key="no-classes"
-        variant="naked"
+        icon="i-lucide-clipboard-check"
         :title="seesAll
           ? t('attendance.day.noClasses.title', { classes: terms.classes.toLowerCase() })
           : t('attendance.day.notAssigned.title', { classes: terms.classes.toLowerCase() })"

@@ -4,13 +4,15 @@ import type { RowSelectionState } from "@tanstack/vue-table";
 import { getPaginationRowModel } from "@tanstack/vue-table";
 
 // Every list of the portal: a UTable on wider screens and touch-friendly cards on mobile (< md).
-// Pass `total` when the server sends one page at a time (with `v-model:page`); otherwise the table
-// pages `data` itself.
+// Lists from the server use `usePagedList()` and pass `loaded` and `total`: `data` holds the rows from the first
+// one on, and the table pages, sorts and searches them itself. `total` alone means that `data` is one page from
+// the server. Without either, `data` is everything.
 const {
   data,
   columns,
   loading = false,
   total,
+  loaded = false,
   pageSize = 10,
   wide = false,
   mobileCards = true,
@@ -22,6 +24,8 @@ const {
   columns: TableColumn<T>[];
   loading?: boolean;
   total?: number;
+  /** `data` starts at the first row, though more rows may still be on their way. */
+  loaded?: boolean;
   pageSize?: number;
   /** For tables with a column per subject: columns take the room they need and the table scrolls. */
   wide?: boolean;
@@ -45,7 +49,7 @@ const rowSelection = defineModel<RowSelectionState>("rowSelection");
 const attrs = useAttrs();
 const { isMobile, mounted } = useScreen();
 
-const fromServer = computed<boolean>(() => total !== undefined);
+const fromServer = computed<boolean>(() => total !== undefined && !loaded);
 const rowCount = computed<number>(() => total ?? data.length);
 const showMobileCards = computed<boolean>(() => mobileCards && isMobile.value);
 

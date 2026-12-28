@@ -1,6 +1,6 @@
 import type { PlatformSchoolChangedResponse } from "@athena/contracts";
 import { idParamsSchema, inviteSchoolAdminWithSessionRequestSchema, isTenantOpen } from "@athena/contracts";
-import { withTenant } from "@athena/database";
+import { setConsoleContext, withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { createInvitation, revokeOpenAdminInvitations } from "../../../../../../queries/identity/invitations";
@@ -8,10 +8,10 @@ import { hasActiveTenantAdmin } from "../../../../../../queries/identity/members
 import { findSchool, lockSchool } from "../../../../../../queries/tenant/schools";
 import { recordAudit } from "../../../../../../utils/audit";
 import { createInvitationToken, INVITATION_TTL_MS } from "../../../../../../utils/authTokens";
+import { recordConsoleEvent, requireOperator } from "../../../../../../utils/console";
 import { getDatabase } from "../../../../../../utils/db";
 import { isUniqueViolation } from "../../../../../../utils/people";
 import {
-  requirePlatformAdmin,
   schoolNotFound,
   schoolOrigin,
   sendSchoolInvitation,
@@ -28,7 +28,7 @@ defineRouteMeta({
     operationId: "inviteSchoolAdmin",
     responses: {
       200: { description: "Invited; `invitation_sent` says whether the email left" },
-      403: { description: "FORBIDDEN or PLATFORM_TWO_FACTOR_REQUIRED" },
+      401: { description: "CONSOLE_SESSION_INVALID" },
       404: { description: "SCHOOL_NOT_FOUND" },
       409: { description: "SCHOOL_HAS_ADMIN, SCHOOL_CLOSED or INVITATION_EXISTS" },
     },
@@ -39,8 +39,7 @@ export default defineHandler(async (event): Promise<PlatformSchoolChangedRespons
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
   const input = await readValidatedBody(event, inviteSchoolAdminWithSessionRequestSchema.parse);
   const db = getDatabase(event);
-  const actor = await withTenant(db, input.tenant_id, tx =>
-    requirePlatformAdmin(tx, input.session_id, input.tenant_id));
+  const actor = await requireOperator(db, input.session_id);
   const { token, tokenHash } = await createInvitationToken();
 
   const { details, host } = await withTenant(db, id, async (tx) => {
@@ -72,7 +71,7 @@ export default defineHandler(async (event): Promise<PlatformSchoolChangedRespons
         email: input.admin_email,
         name: input.admin_name,
         role: "tenant_admin",
-        invitedByUserId: actor.id,
+        invitedByUserId: null,
         tokenHash,
         expiresAt: new Date(Date.now() + INVITATION_TTL_MS),
       });
@@ -93,6 +92,8 @@ export default defineHandler(async (event): Promise<PlatformSchoolChangedRespons
       subjectId: id,
       subjectLabel: input.admin_email,
     });
+    await setConsoleContext(tx);
+    await recordConsoleEvent(event, tx, "school_invited", actor, `${school.name}: ${input.admin_email}`);
     return { details: await toSchoolDetails(tx, school), host };
   });
 

@@ -8,9 +8,9 @@ import {
   paginationQuerySchema,
   uuidV7Schema,
 } from "../common";
-import { accountSessionSchema } from "../identity/account";
 import { invitationStatusSchema } from "../identity/people";
 import { tenantStatusSchema } from "../tenant/tenants";
+import { consoleSessionSchema } from "./operators";
 
 /** Short names that would read as a part of the system, or take an address it needs. */
 const RESERVED_SLUGS = new Set([
@@ -23,6 +23,7 @@ const RESERVED_SLUGS = new Set([
   "auth",
   "blog",
   "cdn",
+  "console",
   "docs",
   "ftp",
   "help",
@@ -90,7 +91,7 @@ export type PlatformSchool = z.infer<typeof platformSchoolSchema>;
 export const platformSchoolListQuerySchema = paginationQuerySchema.extend({
   search: z.string().trim().max(120).optional(),
 });
-export const platformSchoolListWithSessionQuerySchema = platformSchoolListQuerySchema.extend(accountSessionSchema.shape);
+export const platformSchoolListWithSessionQuerySchema = platformSchoolListQuerySchema.extend(consoleSessionSchema.shape);
 
 export const platformSchoolListResponseSchema = paginatedSchema(platformSchoolSchema).extend({
   /** What the system adds after the short name, for the form's preview. */
@@ -121,7 +122,7 @@ export type CreateSchoolRequest = z.infer<typeof createSchoolRequestSchema>;
 
 /** `app_url` only supplies the port in development; the link's host is the new school's own. */
 export const createSchoolWithSessionRequestSchema = createSchoolRequestSchema.extend({
-  ...accountSessionSchema.shape,
+  ...consoleSessionSchema.shape,
   app_url: appUrlSchema,
 });
 
@@ -129,7 +130,7 @@ export const createSchoolWithSessionRequestSchema = createSchoolRequestSchema.ex
 export const inviteSchoolAdminRequestSchema = z.object(administratorFields);
 export type InviteSchoolAdminRequest = z.infer<typeof inviteSchoolAdminRequestSchema>;
 export const inviteSchoolAdminWithSessionRequestSchema = inviteSchoolAdminRequestSchema.extend({
-  ...accountSessionSchema.shape,
+  ...consoleSessionSchema.shape,
   app_url: appUrlSchema,
 });
 
@@ -137,7 +138,7 @@ export const inviteSchoolAdminWithSessionRequestSchema = inviteSchoolAdminReques
 export const setSchoolStatusRequestSchema = z.object({
   status: z.enum(["active", "suspended"]),
 });
-export const setSchoolStatusWithSessionRequestSchema = setSchoolStatusRequestSchema.extend(accountSessionSchema.shape);
+export const setSchoolStatusWithSessionRequestSchema = setSchoolStatusRequestSchema.extend(consoleSessionSchema.shape);
 
 export const platformSchoolDetailsSchema = platformSchoolSchema.extend({
   /** True once somebody can sign in as the school's administrator. */

@@ -111,7 +111,7 @@ export function successToast(event: RequestEvent, routePattern: string, name: st
 }
 
 function failure(method: string, status: number, code: string | undefined): string {
-  if (status === 401 && code?.startsWith("SESSION_")) return "signIn";
+  if (status === 401 && code && /^(?:CONSOLE_)?SESSION_/.test(code)) return "signIn";
   if (status === 403) return "forbidden";
   if (status === 429) return "tooMany";
   if (status >= 500) return "server";

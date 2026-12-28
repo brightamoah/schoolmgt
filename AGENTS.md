@@ -99,7 +99,8 @@ These rules are mandatory for all code in this repository. They are also reflect
    fails in production.
 7. **`pnpm dev` runs in Node** (`devServer.runner: "node-worker"`), so requests share one database pool;
    deployed code runs on Workers, where **nothing opened by one request may be reused by another**. Get the
-   database from `getDatabase(event)` only. A service with an R2 bucket adds `src/dev/bindings.ts`,
+   database from `getDatabase(event)` only. In the portal, bindings come from `getCloudflareEnv(event)` only:
+   while a page renders, its API calls are new requests that find the bindings in `event.context`. A service with an R2 bucket adds `src/dev/bindings.ts`,
    which uses `@athena/platform/dev`. Never load Wrangler in the service itself: it blocks every request.
 
 ## Seed data
@@ -164,7 +165,8 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 7. **Never put an icon on a background.** Icons show their own colour:
    `<UIcon name="…" class="size-5 text-primary" />`. Never wrap an icon in a filled, tinted,
    rounded or bordered box, circle or "icon chip", and do not use components that do so (for
-   example `UEmpty`'s `icon` avatar) — use `AuthResult` or a bare `UIcon` instead.
+   example `UEmpty`'s `icon` avatar) — use `AuthResult` or a bare `UIcon` instead. Empty states use
+   `<AppEmpty icon title description>` and file pickers `<FormFileDropzone>`.
 8. **No unnecessary visual noise.** Avoid cards inside cards, deep tag nesting, stacked shadows and
    decorative containers. Prefer spacing, typography and a single border where separation is needed.
 9. **Type every ref**: `ref<string>("")`, `ref<boolean>(false)`, `computed<boolean>(...)`.
@@ -271,11 +273,17 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     per section; supporting facts are `text-sm text-muted`.
 30. **Every table is `<AppDataTable>`** (a `UTable` with one look, sorting and pages), with typed
     `TableColumn<T>[]` columns. Headers use `createSortableHeader(label, UButton, { size: "sm" })`, row menus
-    `createActionsColumn(label, row => items)`, simple cells `h()` and richer ones slots. When the server
-    sends one page at a time, pass `total`, `page-size` and `v-model:page`, and use plain text headers:
-    sorting would only sort the page on screen. A computed column needs `accessorFn` to be sortable.
+    `createActionsColumn(label, row => items)`, simple cells `h()` and richer ones slots. Lists that
+    can grow use `usePagedList()`: 200 rows per request, 20 per page, the next 200 loaded ahead, and search and
+    sorting in the browser. Pass its `rows`, `total`, `page`, `sorting` and `updating` with `loaded`, use its
+    `header()`, and give `searchIn` the same fields as the server's search. Only endless logs (audit) ask for one
+    page at a time, with `total` and plain text headers. A computed column needs `accessorFn` to be sortable.
     Printed documents and the timetable grid are the only plain `<table>`s.
 31. **Data that fails to load shows `<AppLoadError :title :error @retry>`**, never a red alert.
+    **Cached data refreshes itself.** `getCachedFetchData` shows what was loaded before and loads it again in the
+    background after anything was saved, or after a minute. Never clear or refresh other pages' data by hand.
+    **A form fills itself when it opens** with `watch(open, …, { immediate: true })`: a form created already open
+    otherwise shows its default values.
 32. **Say why something was refused, in plain words.** A service answers with
     `conflict(code, message, params)`; `apiErrors.<CODE>` in `en.json` uses the params (`{name}`,
     `{start}`, `{uses}`). A delete that other records block answers `IN_USE` with what uses it
@@ -379,6 +387,9 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
    `packages/contracts/src/schemas/audit/events.ts`, a label under `audit.actions` in `en.json`,
    and its toast under `toasts.done`; `apps/portal/test/audit.test.ts` fails otherwise. Never put
    passwords, codes or tokens in an event.
+5. **The owner console is separate from every school.** Its routes live under `/api/platform` and call
+   `requireOperator` in identity; its tables (schema `platform`) are read and written only inside
+   `withConsole(db, tx => …)`. A school's account, role or page never leads there.
 
 ## Tests
 

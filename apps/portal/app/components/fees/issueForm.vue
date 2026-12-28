@@ -67,7 +67,7 @@ watch(open, (value) => {
   if (!value) return;
   Object.assign(state, defaults());
   preview.value = null;
-});
+}, { immediate: true });
 
 const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
   method: "GET",
@@ -384,9 +384,9 @@ async function issue() {
           </div>
         </dl>
 
-        <UEmpty
+        <AppEmpty
           v-if="preview.issued === 0"
-          variant="naked"
+          icon="i-lucide-wallet"
           :title="t('fees.issue.nobodyTitle')"
           :description="t(preview.already_billed > 0 ? 'fees.issueForm.allBilled' : 'fees.issueForm.nobody')"
           class="py-8"

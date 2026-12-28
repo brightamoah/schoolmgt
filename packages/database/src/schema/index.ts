@@ -7,6 +7,7 @@ export * from "./billing";
 export * from "./communication";
 export * from "./identity";
 export * from "./notification";
+export * from "./platform";
 export * from "./scheduling";
 export * from "./student";
 export * from "./tenant";

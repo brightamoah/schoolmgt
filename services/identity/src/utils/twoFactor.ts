@@ -54,7 +54,8 @@ export function isTwoFactorAvailable(): boolean {
   return encryptionKey() !== null;
 }
 
-function secretOptions(userId: string) {
+/** `context` binds the ciphertext to its owner, so a copied row cannot be read for somebody else. */
+export function secretOptions(context: string) {
   const key = encryptionKey();
   if (!key) {
     // Fails closed: an account with two-step sign-in cannot fall back to its password alone.
@@ -66,12 +67,14 @@ function secretOptions(userId: string) {
   }
   return {
     keyring: { 1: key },
-    context: `identity.two_factor:${userId}`,
+    context,
   };
 }
 
+const userContext = (userId: string) => secretOptions(`identity.two_factor:${userId}`);
+
 export async function encryptTotpSecret(userId: string, secret: string): Promise<string> {
-  return (await encryptSecret(secret, secretOptions(userId))).ciphertext;
+  return (await encryptSecret(secret, userContext(userId))).ciphertext;
 }
 
 function hashRecoveryCode(userId: string, code: string): Promise<string> {
@@ -90,18 +93,27 @@ export async function spendSignInCode(
 
   if (code.length !== 6) return options.confirmed && useRecoveryCode(tx, userId, await hashRecoveryCode(userId, code));
 
-  const secret = await decryptSecret(row.secretCiphertext, secretOptions(userId));
+  const secret = await decryptSecret(row.secretCiphertext, userContext(userId));
   const step = await matchingTotpStep(secret, code);
   return step !== null && useTwoFactorStep(tx, userId, step);
 }
 
-/** Replaces the recovery codes and returns the new ones, the only time they can be read. */
-export async function issueRecoveryCodes(tx: DbClient, userId: string): Promise<string[]> {
-  const codes = Array.from({ length: RECOVERY_CODE_COUNT }, () =>
+/** Ten new codes: `plain` to hash, `readable` to show once. */
+export function createRecoveryCodes() {
+  const plain = Array.from({ length: RECOVERY_CODE_COUNT }, () =>
     Array.from(
       crypto.getRandomValues(new Uint8Array(RECOVERY_CODE_LENGTH)),
       byte => RECOVERY_ALPHABET[byte % RECOVERY_ALPHABET.length],
     ).join(""));
-  await replaceRecoveryCodes(tx, userId, await Promise.all(codes.map(code => hashRecoveryCode(userId, code))));
-  return codes.map(code => `${code.slice(0, 5)}-${code.slice(5)}`);
+  return {
+    plain,
+    readable: plain.map(code => `${code.slice(0, 5)}-${code.slice(5)}`),
+  };
+}
+
+/** Replaces the recovery codes and returns the new ones, the only time they can be read. */
+export async function issueRecoveryCodes(tx: DbClient, userId: string): Promise<string[]> {
+  const { plain, readable } = createRecoveryCodes();
+  await replaceRecoveryCodes(tx, userId, await Promise.all(plain.map(code => hashRecoveryCode(userId, code))));
+  return readable;
 }

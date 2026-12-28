@@ -99,10 +99,10 @@ async function remove(intake: Intake) {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="intakes.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-users-round"
         :title="t('applications.intakes.empty.title')"
         :description="t('applications.intakes.empty.description')"
         class="surface py-16"

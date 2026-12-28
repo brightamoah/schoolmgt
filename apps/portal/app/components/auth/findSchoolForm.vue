@@ -69,5 +69,16 @@ onMounted(open);
       size="lg"
       block
     />
+
+    <p class="text-sm text-muted">
+      {{ t("requestSchool.newHere") }}
+
+      <ULink
+        :to="localePath('/request-school')"
+        class="font-medium text-primary"
+      >
+        {{ t("requestSchool.ask") }}
+      </ULink>
+    </p>
   </UForm>
 </template>

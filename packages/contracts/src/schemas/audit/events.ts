@@ -190,9 +190,22 @@ export const auditSkipped: Readonly<Record<string, string>> = {
   drafts_put: "A draft is private and nothing in the school changes.",
   learners_import_check_post: "Only reads.",
   learners_import_compare_post: "Only reads.",
+  platform_auth_forgot_password_post: "Anyone can ask for a link; the new password is in the console's own log.",
+  platform_auth_login_post: "Belongs to no school: identity-service keeps the console's own log.",
+  platform_auth_logout_post: "Belongs to no school, and changes nothing.",
+  platform_auth_reset_password_post: "Belongs to no school: identity-service keeps the console's own log.",
+  platform_auth_verify_post: "Belongs to no school: identity-service keeps the console's own log.",
+  platform_requests_approve_post: "Recorded by identity-service in the new school's log and the console's own.",
+  platform_requests_decline_post: "Belongs to no school: identity-service keeps the console's own log.",
+  platform_team_delete: "Belongs to no school: identity-service keeps the console's own log.",
+  platform_team_invite_post: "Belongs to no school: identity-service keeps the console's own log.",
+  platform_team_post: "Belongs to no school: identity-service keeps the console's own log.",
+  platform_team_put: "Belongs to no school: identity-service keeps the console's own log.",
   platform_schools_invite_post: "Recorded by identity-service in that school's own log.",
   platform_schools_status_put: "Recorded by identity-service in that school's own log.",
   platform_schools_post: "Recorded by identity-service in the new school's own log.",
+  school_requests_confirm_post: "No school exists yet.",
+  school_requests_post: "No school exists yet.",
 };
 
 /** `POST`, `/api/fees/invoices/:id/cancel` → `fees_invoices_cancel_post`. */

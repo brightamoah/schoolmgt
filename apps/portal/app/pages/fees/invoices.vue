@@ -19,7 +19,6 @@ const localePath = useLocalePath();
 const route = useRoute();
 const { can } = usePermissions();
 
-const PAGE_SIZE = 25;
 /** Selects cannot hold an empty value. */
 const ALL = "all";
 /** What one print page takes. */
@@ -27,8 +26,6 @@ const MAX_PRINT = 100;
 const terms = useAcademicTerms();
 const { run, pending: changing } = useApiAction();
 const canManage = computed<boolean>(() => can("finance.manage"));
-const search = ref<string>("");
-const page = ref<number>(1);
 const formOpen = ref<boolean>(false);
 const initial = invoiceFilterSchema.safeParse(route.query.state);
 const filter = ref<InvoiceFilter>(initial.success
@@ -40,29 +37,28 @@ const classFilter = computed<string | undefined>(() => classId.value === ALL
   ? undefined
   : classId.value);
 
-const term = useDebounced(search);
-watch([term, filter, classId], () => {
-  page.value = 1;
-});
-
-const { data, status, error, refresh } = useFetch<InvoiceListResponse>("/api/fees/invoices", {
-  method: "GET",
-  key: () => `fees-invoices-${institution.id}-${filter.value}-${classId.value}-${term.value.trim()}-${page.value}`,
-  query: {
+const {
+  rows,
+  total,
+  error,
+  refresh,
+  loading,
+  updating,
+  search,
+  term,
+  page,
+  sorting,
+  header,
+} = usePagedList<InvoiceListResponse>("/api/fees/invoices", {
+  name: "fees-invoices",
+  filters: () => ({
     institution_id: institution.id,
-    state: filter,
-    class_group_id: classFilter,
-    search: computed(() => term.value.trim() || undefined),
-    page,
-    page_size: PAGE_SIZE,
-  },
-  lazy: true,
-  getCachedData: getCachedFetchData,
+    state: filter.value,
+    class_group_id: classFilter.value,
+  }),
+  searchIn: invoice => [invoice.learner.name, invoice.learner.admission_number, invoice.invoice_number],
+  id: invoice => invoice.id,
 });
-const rows = computed<Invoice[]>(() => data.value?.data ?? []);
-const total = computed<number>(() => data.value?.meta.total ?? 0);
-const loading = computed<boolean>(() =>
-  (status.value === "pending" || status.value === "idle") && !data.value);
 
 const { data: summaryData, refresh: refreshSummary } = useFetch<{ data: BillingSummary }>("/api/fees/summary", {
   method: "GET",
@@ -115,10 +111,10 @@ function openInvoice(_event: Event, row: { original: Invoice }) {
   detailsOpen.value = true;
 }
 
-/** Kept while moving between pages, so invoices from several pages can be handled together. */
+/** Kept while searching and moving between pages, so invoices from several pages can be handled together. */
 const selection = ref<Record<string, boolean>>({});
 const selectedIds = computed<string[]>(() => Object.keys(selection.value).filter(id => selection.value[id]));
-watch([term, filter, classId], () => {
+watch([filter, classId], () => {
   selection.value = {};
 });
 const printSelected = computed(() => localePath({
@@ -188,29 +184,34 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
   }),
   {
     id: "learner",
-    header: t("fees.learner"),
+    accessorFn: item => item.learner.name,
+    header: header(t("fees.learner")),
     meta: {
       class: { th: "w-[24%]", td: "" },
     },
   },
   {
     id: "invoice",
-    header: t("fees.invoice.one"),
+    accessorFn: item => item.invoice_number,
+    header: header(t("fees.invoice.one")),
     meta: {
       class: { th: "w-[24%]", td: "" },
     },
   },
   {
     id: "due",
-    header: t("fees.due"),
+    accessorFn: item => item.due_on,
+    header: header(t("fees.due")),
   },
   {
     id: "balance",
-    header: t("fees.balance"),
+    accessorFn: item => item.balance_minor,
+    header: header(t("fees.balance")),
   },
   {
     id: "state",
-    header: t("common.status"),
+    accessorFn: item => t(`fees.states.${item.state}`),
+    header: header(t("common.status")),
   },
 ]);
 </script>
@@ -290,18 +291,20 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
         v-else
         key="table"
         v-model:page="page"
+        v-model:sorting="sorting"
         v-model:row-selection="selection"
         :data="rows"
         :columns="columns"
-        :loading="status === 'pending'"
+        :loading="updating"
         :total="total"
-        :page-size="PAGE_SIZE"
+        loaded
+        :page-size="LIST_PAGE"
         :get-row-id="(item: Invoice) => item.id"
         @select="openInvoice"
       >
         <template #empty>
-          <UEmpty
-            variant="naked"
+          <AppEmpty
+            icon="i-lucide-file-text"
             :title="t('fees.invoice.empty')"
           />
         </template>

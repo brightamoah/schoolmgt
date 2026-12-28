@@ -321,7 +321,7 @@ The catalog is code (reviewed); roles are data (tenant-configurable within allow
 
 | Role                 | Scope       | Notes                                                                      |
 | -------------------- | ----------- | -------------------------------------------------------------------------- |
-| `platform_admin`     | platform    | Not a role: a row in `identity.platform_admins`, which the app can only read. Creates schools; needs two-step sign-in |
+| `platform_admin`     | platform    | Not a role: an account of its own in `platform.operators`, with its own address, short sessions and a compulsory authenticator code. School accounts never work there. Owners manage the team; members only schools and requests |
 | `tenant_admin`       | tenant      | Manages tenant settings, roles, billing; no health/safeguarding by default |
 | `institution_admin`  | institution | Manages one school/campus                                                  |
 | `principal`          | institution | Academic oversight, approvals                                              |

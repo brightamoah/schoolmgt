@@ -515,21 +515,6 @@ export function usePortalNavigation() {
             : []),
         ],
       },
-      {
-        key: "platform",
-        label: t("nav.groups.platform"),
-        items: user.value?.platformAdmin
-          ? [
-              {
-                value: "platform-schools",
-                label: t("nav.schools"),
-                icon: "i-lucide-school",
-                to: localePath("/platform/schools"),
-                active: isActive("/platform/schools"),
-              },
-            ]
-          : [],
-      },
     ];
 
     return groups.filter(group => group.items.length > 0);

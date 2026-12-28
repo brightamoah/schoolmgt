@@ -253,8 +253,8 @@ async function exportCsv() {
       @select="(_: Event, row: { original: AuditEvent }) => showEvent(row.original)"
     >
       <template #empty>
-        <UEmpty
-          variant="naked"
+        <AppEmpty
+          icon="i-lucide-scroll-text"
           :title="filtered ? t('audit.noMatch') : t('audit.empty')"
           :actions="filtered ? [{ label: t('audit.clearFilters'), color: 'neutral', variant: 'outline', onClick: clearFilters }] : []"
         />

@@ -3,10 +3,12 @@ import type {
   AcademicYear,
   AcademicYearListResponse,
   EducationLevel,
+  FeeAudience,
   FeeStructure,
   Institution,
 } from "@athena/contracts";
-import type { DropdownMenuItem, SelectMenuItem } from "@nuxt/ui";
+import type { DropdownMenuItem, SelectMenuItem, TableColumn } from "@nuxt/ui";
+import { UButton } from "#components";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
@@ -67,10 +69,40 @@ function openForm(structure: FeeStructure | null, copy = false) {
   formOpen.value = true;
 }
 
+const detailsOpen = ref<boolean>(false);
+const viewedId = ref<string | null>(null);
+const viewed = computed<FeeStructure | null>(() =>
+  structures.value.find(item => item.id === viewedId.value) ?? null);
+
+function openDetails(_event: Event, row: { original: FeeStructure }) {
+  viewedId.value = row.original.id;
+  detailsOpen.value = true;
+}
+
 function levelNames(structure: FeeStructure): string {
   return structure.level_ids.length === 0
     ? t("fees.structures.allLevels")
     : levels.value.filter(level => structure.level_ids.includes(level.id)).map(level => level.name).join(", ");
+}
+
+function sumByAudience(structure: FeeStructure, audiences: FeeAudience[]): number {
+  return structure.lines
+    .filter(line => audiences.includes(line.audience))
+    .reduce((total, line) => total + line.amount_minor, 0);
+}
+
+function totalAmount(structure: FeeStructure): number {
+  return sumByAudience(structure, ["all", "day", "boarding"]);
+}
+
+function formatTotal(structure: FeeStructure): string {
+  if (!structure.lines.some(line => line.audience !== "all")) {
+    return money(totalAmount(structure));
+  }
+  const day = sumByAudience(structure, ["all", "day"]);
+  const boarding = sumByAudience(structure, ["all", "boarding"]);
+  if (day === boarding) return money(day);
+  return `${money(Math.min(day, boarding))} – ${money(Math.max(day, boarding))}`;
 }
 
 const issueOpen = ref<boolean>(false);
@@ -92,11 +124,22 @@ async function remove(structure: FeeStructure) {
     method: "DELETE",
     query: { institution_id: institution.id },
   }));
-  if (result) await refresh();
+  if (result) {
+    if (viewedId.value === structure.id) detailsOpen.value = false;
+    await refresh();
+  }
 }
 
 function actions(structure: FeeStructure): DropdownMenuItem[][] {
+  if (!canManage.value) return [];
   return [
+    [
+      {
+        label: t("fees.issue.action"),
+        icon: "i-lucide-send",
+        onSelect: () => issue(structure),
+      },
+    ],
     [
       {
         label: t("common.edit"),
@@ -121,6 +164,35 @@ function actions(structure: FeeStructure): DropdownMenuItem[][] {
     ],
   ];
 }
+
+const columns = computed<TableColumn<FeeStructure>[]>(() => [
+  {
+    accessorKey: "name",
+    header: createSortableHeader(t("common.name"), UButton, { size: "sm" }),
+    meta: {
+      class: { th: "w-[36%]", td: "" },
+    },
+  },
+  {
+    id: "total",
+    // What one learner pays at most, like the amounts on screen; not day and boarding fees added up.
+    accessorFn: row => Math.max(sumByAudience(row, ["all", "day"]), sumByAudience(row, ["all", "boarding"])),
+    header: createSortableHeader(t("fees.total"), UButton, { size: "sm" }),
+  },
+  {
+    accessorKey: "due_on",
+    header: createSortableHeader(t("fees.due"), UButton, { size: "sm" }),
+  },
+  {
+    accessorKey: "invoice_count",
+    header: createSortableHeader(t("fees.tabs.invoices"), UButton, { size: "sm" }),
+  },
+  ...(canManage.value
+    ? [
+        createActionsColumn<FeeStructure>(t("common.more"), row => actions(row)),
+      ]
+    : []),
+]);
 </script>
 
 <template>
@@ -159,10 +231,10 @@ function actions(structure: FeeStructure): DropdownMenuItem[][] {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="years.length === 0 && yearData"
         key="no-year"
-        variant="naked"
+        icon="i-lucide-calendar-range"
         :title="t('fees.structures.noYear.title')"
         :description="t('fees.structures.noYear.description')"
         :actions="can('academics.manage')
@@ -171,92 +243,123 @@ function actions(structure: FeeStructure): DropdownMenuItem[][] {
         class="surface py-16"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="structures.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-wallet"
         :title="t('fees.structures.empty.title')"
         :description="t('fees.structures.empty.description')"
         class="surface py-16"
       />
 
-      <ul
+      <AppDataTable
         v-else
-        key="list"
-        v-auto-animate
-        class="grid gap-4 lg:grid-cols-2"
+        key="table"
+        :data="structures"
+        :columns="columns"
+        @select="openDetails"
       >
-        <li
-          v-for="structure in structures"
-          :key="structure.id"
-          class="surface flex flex-col gap-4 p-5"
-        >
-          <header class="flex items-start justify-between gap-3">
-            <div class="min-w-0 space-y-1">
-              <h3 class="font-semibold text-highlighted">
-                {{ structure.name }}
-              </h3>
+        <template #mobile-card="{ row }">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-medium text-highlighted">
+                  {{ row.original.name }}
+                </p>
 
-              <p class="text-sm text-muted">
-                {{ structure.period_name ?? t("fees.structures.wholeYear") }} · {{ levelNames(structure) }}
-              </p>
+                <p class="truncate text-xs text-muted">
+                  {{ row.original.period_name ?? t("fees.structures.wholeYear") }} · {{ levelNames(row.original) }}
+                </p>
+              </div>
 
-              <p class="text-sm text-muted">
-                {{ t("fees.dueOn", { date: formatDay(structure.due_on, locale) }) }}
-              </p>
+              <div class="flex shrink-0 items-center gap-1">
+                <span class="text-sm font-semibold tabular-nums text-highlighted">
+                  {{ formatTotal(row.original) }}
+                </span>
+
+                <UDropdownMenu
+                  v-if="canManage"
+                  :items="actions(row.original)"
+                  arrow
+                  size="sm"
+                  :content="{ align: 'end' }"
+                >
+                  <UButton
+                    icon="i-lucide-ellipsis-vertical"
+                    color="neutral"
+                    variant="ghost"
+                    size="sm"
+                    :aria-label="t('common.more')"
+                    class="-me-1.5"
+                    @click.stop
+                  />
+                </UDropdownMenu>
+              </div>
             </div>
 
-            <UDropdownMenu
-              v-if="canManage"
-              :items="actions(structure)"
-            >
-              <UButton
-                icon="i-lucide-ellipsis"
-                color="neutral"
-                variant="ghost"
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+              <span class="tabular-nums">
+                {{ t("fees.dueOn", { date: formatDay(row.original.due_on, locale) }) }}
+              </span>
+
+              <UBadge
+                :label="t('fees.structures.issued', { count: row.original.invoice_count })"
+                :color="row.original.invoice_count > 0 ? 'primary' : 'neutral'"
+                variant="subtle"
                 size="sm"
-                :aria-label="t('common.more')"
               />
-            </UDropdownMenu>
-          </header>
-
-          <dl class="flex-1 divide-y divide-default border-y border-default text-sm">
-            <div
-              v-for="(line, index) in structure.lines"
-              :key="index"
-              class="flex justify-between gap-4 py-2"
-            >
-              <dt class="text-default">
-                {{ line.description }}
-                <span
-                  v-if="line.audience !== 'all'"
-                  class="text-muted"
-                >· {{ t(`fees.audiences.${line.audience}`) }}</span>
-              </dt>
-
-              <dd class="tabular-nums text-highlighted">
-                {{ money(line.amount_minor) }}
-              </dd>
             </div>
-          </dl>
+          </div>
+        </template>
 
-          <footer class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-sm text-muted">
-              {{ t("fees.structures.issued", { count: structure.invoice_count }) }}
+        <template #name-cell="{ row }">
+          <div class="min-w-0">
+            <p class="truncate font-medium text-highlighted">
+              {{ row.original.name }}
             </p>
 
-            <UButton
-              v-if="canManage"
-              :label="t('fees.issue.action')"
-              icon="i-lucide-send"
-              variant="soft"
-              size="sm"
-              @click="issue(structure)"
-            />
-          </footer>
-        </li>
-      </ul>
+            <p class="truncate text-xs text-muted">
+              {{ row.original.period_name ?? t("fees.structures.wholeYear") }} · {{ levelNames(row.original) }}
+            </p>
+          </div>
+        </template>
+
+        <template #total-cell="{ row }">
+          <span class="font-medium tabular-nums text-highlighted">
+            {{ formatTotal(row.original) }}
+          </span>
+        </template>
+
+        <template #due_on-cell="{ row }">
+          <span class="tabular-nums text-default">
+            {{ formatDay(row.original.due_on, locale) }}
+          </span>
+        </template>
+
+        <template #invoice_count-cell="{ row }">
+          <UBadge
+            :label="t('fees.structures.issued', { count: row.original.invoice_count })"
+            :color="row.original.invoice_count > 0 ? 'primary' : 'neutral'"
+            variant="subtle"
+            size="sm"
+          />
+        </template>
+      </AppDataTable>
     </div>
+
+    <FeesStructureDetails
+      v-if="viewed"
+      :key="viewed.id"
+      v-model:open="detailsOpen"
+      :structure="viewed"
+      :institution="institution"
+      :levels="levelNames(viewed)"
+      :can-manage="canManage"
+      @issue="issue(viewed)"
+      @edit="openForm(viewed)"
+      @copy="openForm(viewed, true)"
+      @remove="void remove(viewed)"
+    />
 
     <FeesIssueForm
       v-if="issuing"

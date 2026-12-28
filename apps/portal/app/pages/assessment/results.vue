@@ -319,10 +319,10 @@ async function reopen() {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="!selected || classes.length === 0"
         key="no-class"
-        variant="naked"
+        icon="i-lucide-bar-chart-3"
         :title="t('assessment.results.noClass.title', { classes: terms.classes.toLowerCase() })"
         :description="t('assessment.results.noClass.description')"
         class="surface py-16"
@@ -378,9 +378,9 @@ async function reopen() {
           </div>
         </dl>
 
-        <UEmpty
+        <AppEmpty
           v-if="results.subjects.length === 0"
-          variant="naked"
+          icon="i-lucide-bar-chart-3"
           :title="t('assessment.results.empty.title')"
           :description="t('assessment.results.empty.description')"
           class="surface py-16"

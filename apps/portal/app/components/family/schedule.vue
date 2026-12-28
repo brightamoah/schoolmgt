@@ -67,9 +67,9 @@ function show(item: Activity) {
       :rows="5"
     />
 
-    <UEmpty
+    <AppEmpty
       v-else-if="week.entries.length === 0 && week.activities.length === 0"
-      variant="naked"
+      icon="i-lucide-calendar-heart"
       :title="t('family.noSchedule.title')"
       :description="t('family.noSchedule.description')"
       class="surface py-14"

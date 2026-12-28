@@ -1,6 +1,8 @@
 <script lang="ts" setup>
-const { token } = defineProps<{
+const { token, console: forConsole = false } = defineProps<{
   token: string;
+  /** For the owner console, whose accounts belong to no school. */
+  console?: boolean;
 }>();
 
 interface ResetState {
@@ -40,7 +42,9 @@ async function submit() {
   pending.value = true;
 
   try {
-    await $fetch("/api/auth/reset-password", {
+    await $fetch(forConsole
+      ? "/api/platform/auth/reset-password"
+      : "/api/auth/reset-password", {
       method: "POST",
       body: {
         token,
@@ -81,7 +85,7 @@ async function submit() {
     >
       <UButton
         :label="t('auth.reset.signInAgain')"
-        :to="localePath('/auth/login')"
+        :to="localePath(forConsole ? '/console/login' : '/auth/login')"
         trailing-icon="i-lucide-arrow-right"
       />
     </AuthResult>
@@ -135,7 +139,7 @@ async function submit() {
 
       <UButton
         :label="t('common.requestNewLink')"
-        :to="localePath('/auth/forgot-password')"
+        :to="localePath(forConsole ? '/console/forgot-password' : '/auth/forgot-password')"
         icon="i-lucide-rotate-ccw"
         color="neutral"
         variant="link"

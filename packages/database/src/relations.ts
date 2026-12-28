@@ -274,10 +274,12 @@ export const relations = defineRelations(schema, r => ({
       from: r.users.id,
       to: r.authTokens.userId,
     }),
-    platformAdmin: r.one.platformAdmins({
-      from: r.users.id,
-      to: r.platformAdmins.userId,
-      optional: true,
+  },
+  operatorSessions: {
+    operator: r.one.operators({
+      from: r.operatorSessions.operatorId,
+      to: r.operators.id,
+      optional: false,
     }),
   },
   memberships: {

@@ -127,9 +127,9 @@ function print() {
       @retry="refresh()"
     />
 
-    <UEmpty
+    <AppEmpty
       v-else-if="!result || result.invoices.length === 0"
-      variant="naked"
+      icon="i-lucide-file-text"
       :title="t('fees.invoice.empty')"
       class="mx-auto max-w-4xl py-16"
     />

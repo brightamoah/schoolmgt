@@ -89,6 +89,12 @@ export default defineNuxtConfig({
     internalServiceToken: "",
     // Cloudflare Turnstile on public forms; off while empty (NUXT_TURNSTILE_SECRET_KEY).
     turnstileSecretKey: "",
+    // The owner console's own address (NUXT_CONSOLE_URL). Development uses http://console.localhost.
+    consoleUrl: "",
+    // Cloudflare Access in front of the console; the portal checks its signature once both are set
+    // (NUXT_CLOUDFLARE_ACCESS_TEAM, NUXT_CLOUDFLARE_ACCESS_AUDIENCE).
+    cloudflareAccessTeam: "",
+    cloudflareAccessAudience: "",
     tenantServiceUrl: "http://localhost:3002",
     identityServiceUrl: "http://localhost:3003",
     academicServiceUrl: "http://localhost:3008",

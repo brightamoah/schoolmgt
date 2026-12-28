@@ -80,10 +80,10 @@ function onUpdated(year: AcademicYear) {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="years.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-calendar-range"
         :title="t('academics.years.empty.title')"
         :description="t('academics.years.empty.description')"
         :actions="canManage ? [{ label: t('academics.years.add'), icon: 'i-lucide-plus', onClick: () => openForm(null) }] : []"

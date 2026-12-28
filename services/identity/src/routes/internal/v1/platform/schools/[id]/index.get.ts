@@ -1,10 +1,11 @@
-import { accountSessionQuerySchema, idParamsSchema } from "@athena/contracts";
+import { consoleSessionSchema, idParamsSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { getValidatedQuery, getValidatedRouterParams } from "nitro/h3";
 import { findSchool } from "../../../../../../queries/tenant/schools";
+import { requireOperator } from "../../../../../../utils/console";
 import { getDatabase } from "../../../../../../utils/db";
-import { requirePlatformAdmin, schoolNotFound, toSchoolDetails } from "../../../../../../utils/platform";
+import { schoolNotFound, toSchoolDetails } from "../../../../../../utils/platform";
 
 defineRouteMeta({
   openAPI: {
@@ -13,7 +14,7 @@ defineRouteMeta({
     operationId: "getSchool",
     responses: {
       200: { description: "Success" },
-      403: { description: "FORBIDDEN or PLATFORM_TWO_FACTOR_REQUIRED" },
+      401: { description: "CONSOLE_SESSION_INVALID" },
       404: { description: "SCHOOL_NOT_FOUND" },
     },
   },
@@ -21,9 +22,9 @@ defineRouteMeta({
 
 export default defineHandler(async (event) => {
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
-  const query = await getValidatedQuery(event, accountSessionQuerySchema.parse);
+  const query = await getValidatedQuery(event, consoleSessionSchema.parse);
   const db = getDatabase(event);
-  await withTenant(db, query.tenant_id, tx => requirePlatformAdmin(tx, query.session_id, query.tenant_id));
+  await requireOperator(db, query.session_id);
 
   const data = await withTenant(db, id, async (tx) => {
     const school = await findSchool(tx, id);

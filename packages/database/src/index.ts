@@ -1,4 +1,4 @@
-export { createDatabase, resolveDatabase, setUserContext, withTenant } from "./client";
+export { createDatabase, resolveDatabase, setConsoleContext, setUserContext, withConsole, withTenant } from "./client";
 export type {
   CreateDatabaseOptions,
   Database,

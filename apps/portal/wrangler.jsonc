@@ -93,6 +93,8 @@
         "SERVICE_NAME": "portal",
         "ENVIRONMENT": "staging",
         "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-staging.kayanest.app",
+        // The owner console. Never use this address for a school; Cloudflare Access can go in front (hosting guide 6.8).
+        "NUXT_CONSOLE_URL": "https://console-athena-staging.kayanest.app",
         // Turnstile, public by design. Works once the secret NUXT_TURNSTILE_SECRET_KEY is saved on this Worker.
         "NUXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAHETZrRwCjq8ffE7"
       },
@@ -159,7 +161,8 @@
       "vars": {
         "SERVICE_NAME": "portal",
         "ENVIRONMENT": "production",
-        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-prod.kayanest.app"
+        "NUXT_PUBLIC_I18N_BASE_URL": "https://athena-prod.kayanest.app",
+        "NUXT_CONSOLE_URL": "https://console-athena-prod.kayanest.app"
         // TODO(production): add NUXT_PUBLIC_TURNSTILE_SITE_KEY with production's own widget.
       },
       "services": [

@@ -3,7 +3,6 @@ import { setUserContext, withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { getValidatedQuery, getValidatedRouterParams } from "nitro/h3";
 import { findMember, hasOtherTenants } from "../../../../../../queries/identity/memberships";
-import { isPlatformAdmin } from "../../../../../../queries/identity/platformAdmins";
 import { revokeUserTenantSessions } from "../../../../../../queries/identity/sessions";
 import { deleteTwoFactor } from "../../../../../../queries/identity/twoFactor";
 import { memberPermissions } from "../../../../../../utils/access";
@@ -47,9 +46,6 @@ export default defineHandler(async (event) => {
       currentStatus: current.status,
     });
     if (denial) throw memberDenied(denial);
-
-    // Two-step sign-in guards the account that can reach every school; no school may switch it off.
-    if (await isPlatformAdmin(tx, target.id)) throw memberDenied("ROLE_NOT_ALLOWED");
 
     // The setting is account-wide: one institution must not weaken access to another.
     await setUserContext(tx, target.id);

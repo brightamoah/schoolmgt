@@ -135,6 +135,10 @@ create role athena_app login password '<secret>' nosuperuser nobypassrls;
 grant usage on schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling, communication to athena_app;
 grant select, insert, update, delete on all tables in schema
   tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling, communication to athena_app;
+-- The owner console's own tables. Its log can be read and added to, never changed.
+grant usage on schema platform to athena_app;
+grant select, insert, update, delete on all tables in schema platform to athena_app;
+revoke update, delete on platform.events from athena_app;
 -- The audit log can be read and added to, never changed.
 grant usage on schema audit to athena_app;
 grant select, insert on all tables in schema audit to athena_app;
@@ -216,8 +220,8 @@ Commands are for Git Bash, from the repository root.
 
 ### 6.2 Create the first school
 
-The first school needs SQL, because nobody can sign in yet. Every later school is created on a screen
-(7.8). Run this in the Neon SQL editor, with the five values at the top changed.
+The first school can be created with SQL, before anything is online. Every other school is created in the
+owner console (7.8), and so can this one if you prefer. Run this in the Neon SQL editor, with the five values at the top changed.
 
 ```sql
 do $$
@@ -253,19 +257,24 @@ No password is set: `'!'` can never match one. After the site is live, the admin
 password with **Forgot password**, which also proves that email works. Self sign-up is off for the new
 school unless its administrator turns it on.
 
-**Make yourself the system owner.** Only system owners see **System → All schools**, and nothing in the
-app can make someone one: the services may read `identity.platform_admins` but not change it. Run this
-as the database owner, with your own email:
+**Make yourself the owner of the system.** Schools are created and approved in the **owner console**, which has
+its own address and its own accounts. School accounts do not work there. If you were a system owner before the
+console existed, the migration has already moved you, and you can skip this. Otherwise run it once, as the
+database owner, with a real inbox:
 
 ```sql
-insert into identity.platform_admins (user_id)
-select id from identity.users where email = 'you@school.example'
-on conflict (user_id) do nothing
-returning user_id;
+begin;
+select set_config('app.console', 'on', true);
+insert into platform.operators (email, name, role)
+values ('you@school.example', 'Your Name', 'owner')   -- lowercase email
+on conflict (email) do nothing
+returning id, email, role;
+commit;
 ```
 
-It must return one row. To take it away, delete that row. The screen also requires two-step sign-in, and
-no school's administrator can switch that off for a system owner.
+No password is set. You choose one through an emailed link (7.5). Everyone else is added on the console's
+**Team** page. To start over after losing both the phone and the recovery codes, delete your row (with the same
+`set_config` line) and add it again.
 
 ### 6.3 Check isolation
 
@@ -351,6 +360,8 @@ Worker names, bindings and rate limits. Replace the placeholders:
 - **`NUXT_PUBLIC_I18N_BASE_URL` is the system's own address.** It shows Athena without a school, and "Sign in"
   there asks for the school's short name. Do not give this address to a school in `tenant.domains`: the school
   would take it over.
+- **`NUXT_CONSOLE_URL` is the owner console's address** (`https://console-athena-staging.kayanest.app`). No school can use
+  it, and `console` cannot be a school's short name. Without this setting there is no console.
 - **Links that open a school from the system's address:** `?tid=` followed by the school's ID, short name or
   address, such as `https://athena.example/?tid=akoma`. The page stays the same: `/auth/login?tid=akoma` opens
   that school's sign-in page.
@@ -417,6 +428,54 @@ On your own computer, use Cloudflare's test keys from `apps/portal/.env.example`
 
 Nothing needs setting up for the other protections: the content security policy, HSTS (production only) and
 the `DRAFT_RATE_LIMITER` binding are part of the code and `apps/portal/wrangler.jsonc`.
+
+### 6.8 Put Cloudflare Access in front of the owner console
+
+The console already needs its own account, a password and an authenticator code. Access adds a check by
+Cloudflare before anyone even sees the sign-in page. Do this after the console opens online (7.4), first for staging
+and then for production. Cloudflare's names for menus change sometimes; these are from December 2026.
+
+**Once per Cloudflare account**
+
+1. In the Cloudflare dashboard select **Zero Trust**. Choose a team name, such as `athena-team`, and the **Free** plan.
+   It covers 50 people. Cloudflare asks for a payment method there too, but does not charge it.
+2. Open **Zero Trust → Integrations → Identity providers → Add new identity provider** and choose
+   **One-time PIN**. People then prove who they are with a code sent to their email. New accounts do not have this
+   turned on, and without it your team needs Cloudflare accounts.
+
+**For each console address**
+
+3. Open **Zero Trust → Access controls → Applications → Create new application → Self-hosted and private → Add
+   public hostname**. Enter the console's address: `console-athena-staging` on `kayanest.app`. Leave the path empty, so
+   every page is covered. **Never enter `*`**: that would lock every school out.
+4. Create a policy for it: action **Allow**, rule **Include**, selector **Emails**, and your own email address. Everyone
+   not listed is refused.
+5. Choose **One-time PIN** as the login method and a **Session Duration** of 24 hours or less, then **Create**.
+6. Open the console in a private window. Cloudflare's page should ask for your email first. An address that is not
+   allowed also reads "A code has been emailed to you", but gets no email.
+
+**Make the portal check it too**
+
+Without this, only Cloudflare's settings stand in the way. With it, the portal refuses every request that did not come
+through Access, even if someone removes the application by mistake.
+
+7. Copy the **Application Audience (AUD) Tag**: **Access controls → Applications → Edit → Additional settings**. The team
+   name is under **Zero Trust → Settings**.
+8. Add both to `vars` of that environment in `apps/portal/wrangler.jsonc`, and deploy. Neither is a secret:
+
+   ```jsonc
+   "NUXT_CLOUDFLARE_ACCESS_TEAM": "athena-team",
+   "NUXT_CLOUDFLARE_ACCESS_AUDIENCE": "the AUD tag"
+   ```
+
+   Set both or neither: with only one, the console stays closed. Staging and production have different AUD tags.
+
+**Give a colleague access:** add their email to the policy in step 4, **then** add them in the console under
+**Team → Add person**. They need both. A **member** handles schools and requests; an **owner** also manages the team
+and sees the activity log.
+**Take it away:** remove them under **Team**, which signs them out at once, then from the policy.
+
+**Locked out?** Remove the two settings from step 8 and deploy. The console's own sign-in still protects it.
 
 ## 7. Host it: the first deployment
 
@@ -493,6 +552,9 @@ Open [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages**.
 
 ### 7.4 Point the domain at the portal
 
+The owner console needs a record too. `*` covers it; without `*`, add `console-athena-staging` (and
+`console-athena-prod`) the same way as in step 1.
+
 1. In the dashboard open your domain → **DNS** → **Records** and add: type `AAAA`, name `*`, address
    `100::`, **Proxied**. The address is a placeholder; the portal's route receives the traffic.
    **On `kayanest.app`, or any domain with other sites,** `*` also answers for names that don't exist, which then
@@ -509,6 +571,14 @@ Open [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages**.
 2. Open the link in the email, choose a password, and sign in.
 3. Follow the setup checklist on the dashboard.
 4. Run the smoke test in section 10.
+
+**The owner console, the first time:**
+
+1. Open the console's address (`NUXT_CONSOLE_URL`) and choose **First time here, or forgot your password?**
+2. Enter the email from 6.2, open the link in the email and choose a password of at least 12 characters.
+3. Sign in, scan the code with an authenticator app and enter the six digits.
+4. Save the recovery codes in your password manager. They are shown once.
+5. Put Cloudflare Access in front of it (6.8).
 
 ### 7.6 Change a secret later
 
@@ -541,9 +611,13 @@ deploy the notification service.
 
 ### 7.8 Add another school
 
-1. Sign in as a system owner (6.2) and open **System → All schools → Create school**. The school, its address
-   and an invitation for its administrator are created together; no deployment is needed. If the email could
-   not be sent or went to a wrong address, open the school there and send it again.
+1. **It asks:** the school fills in the form at `/request-school` on the system's own address, which **Find your
+   school** links to, and confirms its email. You get an email. In the console open **Requests**, check the details
+   and choose **Review and approve** or **Decline**. One email address can send 3 requests
+   a day, and Turnstile (6.7) protects the form.
+   **Or you add it:** in the console open **Schools → Create school**.
+   Either way the school, its address and its administrator's invitation are created together; no deployment is
+   needed. If that email could not be sent or went to a wrong address, open the school there and send it again.
    The address is the short name plus `NITRO_SCHOOL_HOST_SUFFIX` in `services/identity/wrangler.jsonc`. It works
    when the portal's route and a DNS record cover it: one `*` record covers every school (7.4).
 2. For a school that wants its **own domain** (`portal.school.edu.gh`), set up
@@ -728,6 +802,8 @@ curl -sI https://akoma.athena.example/auth/login
 - [ ] The dashboard loads in a few seconds at most. If not, check that the database region is close and that
       the Hyperdrive binding is in use.
 - [ ] An address with no school (`https://nothing.athena.example`) does not show a school.
+- [ ] `/console/login` and `/api/platform/schools` on a school's address return `404`.
+- [ ] The console's address asks for Cloudflare Access before it shows anything (6.8).
 - [ ] In the Cloudflare dashboard, only the portal has a public address; the four services have no
       `workers.dev` or preview URL.
 - [ ] The session cookie is `Secure` and `HttpOnly` and has no `Domain`.

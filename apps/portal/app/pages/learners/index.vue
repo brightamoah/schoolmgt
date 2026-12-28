@@ -32,40 +32,16 @@ const { can } = usePermissions();
 
 /** Filters use "all" because Reka UI selects cannot hold an empty value. */
 const ALL = "all";
-const PAGE_SIZE = 25;
 
 const canManage = computed<boolean>(() => can("learners.manage"));
 const institutionId = computed(() => current.value?.id);
 
-const search = ref<string>("");
-const debouncedSearch = ref<string>("");
 const statusFilter = ref<LearnerStatus | typeof ALL>("active");
 const levelFilter = ref<string>(ALL);
 const classFilter = ref<string>(ALL);
 const houseFilter = ref<string>(ALL);
-const page = ref<number>(1);
 const formOpen = ref<boolean>(false);
-let searchTimer: ReturnType<typeof setTimeout> | undefined;
 
-// Wait for a pause in typing before asking the server.
-watch(search, (value) => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => {
-    debouncedSearch.value = value;
-  }, 300);
-});
-onBeforeUnmount(() => clearTimeout(searchTimer));
-
-watch([
-  debouncedSearch,
-  statusFilter,
-  levelFilter,
-  classFilter,
-  houseFilter,
-  institutionId,
-], () => {
-  page.value = 1;
-});
 /** Kept while moving between pages of the list. */
 const selection = ref<Record<string, boolean>>({});
 watch(institutionId, () => {
@@ -131,15 +107,7 @@ function filterValue(value: string): string | undefined {
     : value;
 }
 
-const filtered = computed<boolean>(() =>
-  Boolean(debouncedSearch.value.trim())
-  || levelFilter.value !== ALL
-  || classFilter.value !== ALL
-  || houseFilter.value !== ALL
-  || statusFilter.value !== "active");
-
 const listFilters = computed(() => ({
-  search: debouncedSearch.value.trim() || undefined,
   status: filterValue(statusFilter.value),
   level_id: filterValue(levelFilter.value),
   class_group_id: filterValue(classFilter.value),
@@ -149,31 +117,46 @@ const listFilters = computed(() => ({
     : undefined,
 }));
 
-const { data, status, error, refresh } = useFetch<LearnerListResponse>("/api/learners", {
-  method: "GET",
-  key: () => `learners-${institutionId.value}-${statusFilter.value}-${levelFilter.value}-${classFilter.value}-${houseFilter.value}-${debouncedSearch.value.trim()}-${page.value}`,
-  query: computed(() => ({
-    institution_id: institutionId.value,
-    ...listFilters.value,
-    page: page.value,
-    page_size: PAGE_SIZE,
-  })),
-  lazy: true,
-  getCachedData: getCachedFetchData,
-  immediate: Boolean(institutionId.value),
+const {
+  rows: learners,
+  total,
+  error,
+  refresh,
+  loading: listLoading,
+  updating,
+  search,
+  term,
+  page,
+  sorting,
+  header,
+} = usePagedList<LearnerListResponse>("/api/learners", {
+  name: "learners",
+  filters: () => ({ institution_id: institutionId.value, ...listFilters.value }),
+  searchIn: learner => [
+    learner.first_name,
+    learner.middle_name,
+    learner.last_name,
+    learner.preferred_name,
+    learner.admission_number,
+  ],
+  id: learner => learner.id,
+  ready: () => Boolean(institutionId.value),
 });
+const filtered = computed<boolean>(() =>
+  Boolean(search.value.trim())
+  || levelFilter.value !== ALL
+  || classFilter.value !== ALL
+  || houseFilter.value !== ALL
+  || statusFilter.value !== "active");
 
 useWhenSchoolKnown(institutionId, [
   loadYears,
   loadLevels,
   loadClasses,
   loadHouses,
-  refresh,
 ]);
 
-const learners = computed<LearnerListItem[]>(() => data.value?.data ?? []);
-const total = computed<number>(() => data.value?.meta.total ?? 0);
-const loading = computed<boolean>(() => schoolLoading.value || (status.value === "pending" && !data.value));
+const loading = computed<boolean>(() => schoolLoading.value || (Boolean(institutionId.value) && listLoading.value));
 
 const statusItems = computed<SelectMenuItem[]>(() => [
   {
@@ -233,19 +216,24 @@ const columns = computed<TableColumn<LearnerListItem>[]>(() => [
   }),
   {
     accessorKey: "last_name",
-    header: t("learners.columns.name"),
+    header: header(t("learners.columns.name")),
     meta: {
       class: { th: "w-[32%]", td: "" },
     },
   },
   {
     accessorKey: "admission_number",
-    header: t("learners.columns.admissionNumber"),
+    header: header(t("learners.columns.admissionNumber")),
   },
-  { id: "class", header: `${terms.value.level} · ${terms.value.class}` },
+  {
+    id: "class",
+    accessorFn: item => [item.current_enrolment?.level_name, item.current_enrolment?.class_name].filter(Boolean).join(" "),
+    header: header(`${terms.value.level} · ${terms.value.class}`),
+  },
   {
     id: "guardian",
-    header: t("learners.columns.guardian"),
+    accessorFn: item => item.primary_guardian?.name ?? "",
+    header: header(t("learners.columns.guardian")),
   },
   {
     accessorKey: "status",
@@ -258,7 +246,6 @@ const columns = computed<TableColumn<LearnerListItem>[]>(() => [
 
 function clearFilters() {
   search.value = "";
-  debouncedSearch.value = "";
   statusFilter.value = "active";
   levelFilter.value = ALL;
   classFilter.value = ALL;
@@ -272,7 +259,7 @@ const { choiceLabel, learnerTemplate, download } = useLearnerSheet();
 /** Everyone the filters find, in the columns an import reads. */
 async function exportList() {
   const result = await run(() => $fetch<LearnerExportResponse>("/api/learners/export", {
-    query: { institution_id: institutionId.value, ...listFilters.value },
+    query: { institution_id: institutionId.value, ...listFilters.value, search: term.value.trim() || undefined },
   }));
   if (!result) return;
 
@@ -441,10 +428,10 @@ function onSaved(learner: Learner) {
         @retry="refreshSchools(); refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="!current"
         key="no-school"
-        variant="naked"
+        icon="i-lucide-school"
         :title="t('academics.noSchool.title')"
         :description="t('academics.noSchool.description')"
         :actions="can('settings.manage')
@@ -453,10 +440,10 @@ function onSaved(learner: Learner) {
         class="surface py-16"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="total === 0 && !filtered"
         key="empty"
-        variant="naked"
+        icon="i-lucide-backpack"
         :title="t('learners.empty.title')"
         :description="t('learners.empty.description')"
         :actions="canManage
@@ -472,18 +459,20 @@ function onSaved(learner: Learner) {
         v-else
         key="table"
         v-model:page="page"
+        v-model:sorting="sorting"
         v-model:row-selection="selection"
         :data="learners"
         :columns="columns"
-        :loading="status === 'pending'"
+        :loading="updating"
         :total="total"
-        :page-size="PAGE_SIZE"
+        loaded
+        :page-size="LIST_PAGE"
         :get-row-id="(item: LearnerListItem) => item.id"
         @select="onSelect"
       >
         <template #empty>
-          <UEmpty
-            variant="naked"
+          <AppEmpty
+            icon="i-lucide-backpack"
             :title="t('learners.empty.filteredTitle')"
             :description="t('learners.empty.filteredDescription')"
             :actions="[{ label: t('learners.filters.clear'), color: 'neutral', variant: 'outline', onClick: clearFilters }]"

@@ -92,10 +92,6 @@ watch(institutionId, clear);
   <div class="space-y-6">
     <LearnersSectionTabs />
 
-    <p class="max-w-2xl text-sm text-pretty text-muted">
-      {{ t("learners.import.intro") }}
-    </p>
-
     <div v-auto-animate>
       <SettingsSkeleton
         v-if="loading"
@@ -111,10 +107,10 @@ watch(institutionId, clear);
         @retry="refresh"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="!current"
         key="no-school"
-        variant="naked"
+        icon="i-lucide-school"
         :title="t('academics.noSchool.title')"
         :description="t('academics.noSchool.description')"
         class="surface py-16"
@@ -123,78 +119,75 @@ watch(institutionId, clear);
       <div
         v-else-if="!table"
         key="file"
-        class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]"
+        class="mx-auto max-w-3xl"
       >
-        <section class="surface space-y-6 p-5 sm:p-6">
-          <UFileUpload
-            v-model="file"
-            accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            :label="t('learners.import.drop')"
-            :description="t('learners.import.dropHelp')"
-            icon="i-lucide-file-spreadsheet"
-            :preview="false"
-            :disabled="reading"
-            :ui="{ avatar: 'bg-transparent text-primary', base: 'min-h-44' }"
-            class="w-full"
-          />
-
-          <USeparator :label="t('learners.import.or')" />
-
-          <div class="space-y-3">
-            <UFormField :label="t('learners.import.paste')">
-              <UTextarea
-                v-model="pasted"
-                :rows="4"
-                :placeholder="t('learners.import.pastePlaceholder')"
-                class="w-full"
-              />
-            </UFormField>
+        <section class="surface divide-y divide-default">
+          <div class="flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
+            <p class="max-w-xl text-sm text-muted">
+              {{ t("learners.import.intro") }}
+            </p>
 
             <UButton
-              :label="t('learners.import.readPasted')"
+              :label="t('learners.import.template')"
+              icon="i-lucide-download"
               color="neutral"
               variant="outline"
-              :disabled="!pasted.trim()"
-              @click="readPasted"
+              @click="downloadTemplate"
             />
           </div>
 
-          <UAlert
-            v-if="problem"
-            color="error"
-            variant="subtle"
-            icon="i-lucide-circle-alert"
-            :title="problem"
-          />
-        </section>
+          <div class="space-y-4 p-5 sm:p-6">
+            <FormFileDropzone
+              v-model="file"
+              accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              :label="t('learners.import.drop')"
+              :description="t('learners.import.dropHelp')"
+              :disabled="reading"
+            />
 
-        <aside class="space-y-4">
-          <h2 class="type-card-title">
-            {{ t("learners.import.guide.title") }}
-          </h2>
-
-          <ul class="space-y-3 text-sm text-toned">
-            <li
-              v-for="item in ['columns', 'classes', 'numbers', 'guardians']"
-              :key="item"
-              class="flex gap-2.5"
-            >
-              <UIcon
-                name="i-lucide-check"
-                class="mt-0.5 size-4 shrink-0 text-primary"
+            <UCollapsible class="space-y-3">
+              <UButton
+                :label="t('learners.import.pasteToggle')"
+                icon="i-lucide-clipboard-paste"
+                trailing-icon="i-lucide-chevron-down"
+                color="neutral"
+                variant="ghost"
+                size="sm"
+                class="group -ms-2"
+                :ui="{ trailingIcon: 'transition-transform duration-200 group-data-[state=open]:rotate-180' }"
               />
-              {{ t(`learners.import.guide.${item}`) }}
-            </li>
-          </ul>
 
-          <UButton
-            :label="t('learners.import.template')"
-            icon="i-lucide-download"
-            color="neutral"
-            variant="outline"
-            @click="downloadTemplate"
-          />
-        </aside>
+              <template #content>
+                <div class="space-y-3 pt-1">
+                  <UTextarea
+                    v-model="pasted"
+                    :rows="4"
+                    :placeholder="t('learners.import.pastePlaceholder')"
+                    :aria-label="t('learners.import.paste')"
+                    class="w-full"
+                  />
+
+                  <UButton
+                    :label="t('learners.import.readPasted')"
+                    color="neutral"
+                    variant="outline"
+                    size="sm"
+                    :disabled="!pasted.trim()"
+                    @click="readPasted"
+                  />
+                </div>
+              </template>
+            </UCollapsible>
+
+            <UAlert
+              v-if="problem"
+              color="error"
+              variant="subtle"
+              icon="i-lucide-circle-alert"
+              :title="problem"
+            />
+          </div>
+        </section>
       </div>
 
       <LearnersImportTable

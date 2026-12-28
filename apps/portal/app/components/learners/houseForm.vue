@@ -26,7 +26,7 @@ watch(open, (value) => {
   state.code = house?.code ?? "";
   state.name = house?.name ?? "";
   state.isActive = house?.is_active ?? true;
-});
+}, { immediate: true });
 
 async function submit() {
   if (!house || !(await confirmSave(house.name))) return;

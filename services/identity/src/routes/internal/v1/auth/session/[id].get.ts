@@ -59,7 +59,6 @@ export default defineHandler(async (event) => {
       user_id: session.userId,
       role: session.role,
       permissions: session.permissions,
-      is_platform_admin: Boolean(session.user?.platformAdmin),
       two_factor_setup_required: session.twoFactorSetupRequired,
       expires_at: session.expiresAt.toISOString(),
     },

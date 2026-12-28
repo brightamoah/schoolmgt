@@ -383,9 +383,9 @@ onBeforeRouteLeave(async () => {
           />
         </div>
 
-        <UEmpty
+        <AppEmpty
           v-if="learners.length === 0"
-          variant="naked"
+          icon="i-lucide-clipboard-list"
           :title="t('assessment.sheet.empty.title', { class: terms.class.toLowerCase() })"
           :description="t('assessment.sheet.empty.description')"
           class="surface py-16"

@@ -73,10 +73,10 @@ function print() {
         :owed-minor="account.owed_minor"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else
         key="missing"
-        variant="naked"
+        icon="i-lucide-receipt"
         :title="t('apiErrors.PAYMENT_NOT_FOUND')"
         class="surface py-16"
       />

@@ -56,6 +56,19 @@ export async function withTenant<T>(
   });
 }
 
+/** Opens the owner console's own tables for the rest of the transaction. */
+export async function setConsoleContext(tx: DatabaseTransaction): Promise<void> {
+  await tx.execute(sql`select set_config('app.console', 'on', true)`);
+}
+
+/** Runs a transaction for the owner console, which belongs to no school. Never use it for a school's request. */
+export async function withConsole<T>(db: Database, fn: (tx: DatabaseTransaction) => Promise<T>): Promise<T> {
+  return db.transaction(async (tx) => {
+    await setConsoleContext(tx);
+    return fn(tx);
+  });
+}
+
 type DatabaseCache = Map<string, Database>;
 const processDatabases: DatabaseCache = new Map();
 

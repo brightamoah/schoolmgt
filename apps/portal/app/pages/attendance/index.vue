@@ -221,10 +221,10 @@ function action(item: DayClass, session: RegisterSession): RegisterAction {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="day && !day.year"
         key="no-year"
-        variant="naked"
+        icon="i-lucide-calendar-range"
         :title="t('attendance.day.noYear.title')"
         :description="t('attendance.day.noYear.description')"
         :actions="can('academics.manage')
@@ -233,10 +233,10 @@ function action(item: DayClass, session: RegisterSession): RegisterAction {
         class="surface py-16"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="day && day.classes.length === 0"
         key="no-classes"
-        variant="naked"
+        icon="i-lucide-clipboard-check"
         :title="seesAll
           ? t('attendance.day.noClasses.title', { classes: terms.classes.toLowerCase() })
           : t('attendance.day.notAssigned.title', { classes: terms.classes.toLowerCase() })"

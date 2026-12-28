@@ -1,6 +1,10 @@
 <script lang="ts" setup>
 /** The second step of signing in, once the password was right. */
-const { challenge } = defineProps<{ challenge: string }>();
+const { challenge, url = "/api/auth/two-factor" } = defineProps<{
+  challenge: string;
+  /** The owner console checks its codes elsewhere. */
+  url?: string;
+}>();
 const emit = defineEmits<{
   done: [];
   /** The sign-in ran out of time or tries: start again with the password. */
@@ -25,7 +29,7 @@ async function submit() {
   pending.value = true;
   errorMessage.value = "";
   try {
-    await $fetch("/api/auth/two-factor", {
+    await $fetch(url, {
       method: "POST",
       body: { challenge, code: code.value },
     });

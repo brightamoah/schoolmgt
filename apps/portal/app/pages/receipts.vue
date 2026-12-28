@@ -90,9 +90,9 @@ function print() {
       @retry="refresh()"
     />
 
-    <UEmpty
+    <AppEmpty
       v-else-if="payments.length === 0 || !institution"
-      variant="naked"
+      icon="i-lucide-receipt"
       :title="t('fees.payment.empty')"
       class="surface py-16"
     />

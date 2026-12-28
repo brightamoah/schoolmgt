@@ -153,9 +153,9 @@ async function send() {
           </div>
         </dl>
 
-        <UEmpty
+        <AppEmpty
           v-if="ready.length === 0"
-          variant="naked"
+          icon="i-lucide-users-round"
           :title="t('learners.invite.nobody')"
           :description="t('learners.invite.nobodyHint')"
           class="py-8"

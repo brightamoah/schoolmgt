@@ -179,8 +179,9 @@ function summary(permissions: Permission[]): string {
           />
         </UPageCard>
 
-        <UEmpty
+        <AppEmpty
           v-if="custom.length === 0"
+          icon="i-lucide-shield"
           variant="outline"
           :title="t('people.roles.empty.title')"
           :description="t('people.roles.empty.description')"

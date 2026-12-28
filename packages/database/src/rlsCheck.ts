@@ -75,6 +75,19 @@ try {
   for (const table of tables) {
     report(table.enabled && table.forced, `RLS on ${table.name}`, `enabled=${table.enabled}, forced=${table.forced}`);
   }
+  // The owner console's tables belong to no school: without `app.console` nobody sees a row.
+  const consoleTables = await sql<{ name: string; enabled: boolean; forced: boolean }[]>`
+    select n.nspname || '.' || c.relname as name, c.relrowsecurity as enabled, c.relforcerowsecurity as forced
+    from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where c.relkind = 'r' and n.nspname = 'platform'
+    order by 1
+  `;
+  for (const table of consoleTables) {
+    report(table.enabled && table.forced, `RLS on ${table.name}`, `enabled=${table.enabled}, forced=${table.forced}`);
+  }
+  const [operators] = await sql<{ visible: number }[]>`select count(*)::int as visible from platform.operators`;
+  report(operators?.visible === 0, "console accounts are hidden outside the console", `visible=${operators?.visible}`);
+
   if (tables.length < EXPECTED_TENANT_TABLES) {
     report(
       false,

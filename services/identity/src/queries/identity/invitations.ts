@@ -8,7 +8,8 @@ type CreateInvitationInput = {
   email: string;
   name: string;
   role: AssignableRole;
-  invitedByUserId: string;
+  /** Null when the owner console sent it: its people have no school account. */
+  invitedByUserId: string | null;
   tokenHash: string;
   expiresAt: Date;
   subjectType?: FamilySubjectType;

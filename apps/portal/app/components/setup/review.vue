@@ -4,7 +4,7 @@ import type { SchoolRecords, SetupEntry, SetupKey, SetupState } from "~/utils/se
 import { defaultPeriodPlan } from "@athena/contracts";
 import { entryKey } from "~/composables/useSetupImport";
 
-/** Every row of a setup file by sheet: what is new, what changes, what needs fixing, and saving it. */
+/** Every row of a setup file by sheet: collapsible panels with row/column details only when needed. */
 const { entries, records, learnerRows = [], fileName, single = false } = defineProps<{
   entries: SetupEntry[];
   records: SchoolRecords;
@@ -22,12 +22,16 @@ const emit = defineEmits<{
 }>();
 
 type SheetId = SetupKey | "learners";
+interface RowIssue {
+  column: string;
+  message: string;
+}
 interface ReviewRow {
   key: string;
   row: number;
   name: string;
   state: SetupState | "saved" | "failed";
-  problems: string[];
+  issues: RowIssue[];
   notes: string[];
 }
 
@@ -39,7 +43,6 @@ const { saving, waiting, done, total, outcomes, confirmBreaks, save: saveSetup }
 
 const invitePeople = ref<boolean>(true);
 const onlyProblems = ref<boolean>(false);
-const chosenSheet = ref<SheetId | null>(null);
 
 function columnLabel(sheet: SetupKey, key: string | null): string {
   const column = setupSheets[sheet].columns.find(item => item.key === key);
@@ -60,11 +63,17 @@ function setupRow(entry: SetupEntry): ReviewRow {
       : outcome
         ? "failed"
         : entry.state,
-    problems: outcome
-      ? [outcome]
-      : entry.issues.map(issue => t(`setup.issues.${issue.problem}`, {
-          column: columnLabel(entry.sheet, issue.column),
-        })),
+    issues: outcome
+      ? [
+          { column: "", message: outcome },
+        ]
+      : entry.issues.map((issue) => {
+          const column = columnLabel(entry.sheet, issue.column);
+          return {
+            column,
+            message: t(`setup.issues.${issue.problem}`, { column }),
+          };
+        }),
     notes: [
       ...(entry.changes.length > 0
         ? [
@@ -88,10 +97,16 @@ function learnerRow(row: SheetRow): ReviewRow {
     state: row.issues.length > 0
       ? "blocked"
       : "new",
-    problems: row.issues.map(issue => t(`learners.import.issues.${issue.problem}`, {
-      column: learnerLabels.value[issue.column],
-      number: issue.column.replace(/\D/g, ""),
-    })),
+    issues: row.issues.map((issue) => {
+      const column = learnerLabels.value[issue.column];
+      return {
+        column,
+        message: t(`learners.import.issues.${issue.problem}`, {
+          column,
+          number: issue.column.replace(/\D/g, ""),
+        }),
+      };
+    }),
     notes: [],
   };
 }
@@ -108,21 +123,28 @@ const looks: Record<ReviewRow["state"], { icon: string; color: string }> = {
 const sheets = computed(() => [
   ...setupKeys.map(key => ({
     key: key as SheetId,
-    name: t(setupSheets[key].name),
+    value: key as SheetId,
+    label: t(setupSheets[key].name),
     icon: setupSheets[key].icon,
     rows: entries.filter(entry => entry.sheet === key).map(setupRow),
   })),
   {
     key: "learners" as SheetId,
-    name: t("nav.learners"),
+    value: "learners" as SheetId,
+    label: t("nav.learners"),
     icon: "i-lucide-backpack",
     rows: learnerRows.map(learnerRow),
   },
 ].filter(sheet => sheet.rows.length > 0).map((sheet) => {
   const counts = Object.groupBy(sheet.rows, row => row.state);
+  const problems = (counts.blocked?.length ?? 0) + (counts.failed?.length ?? 0);
+  const sortedRows = problems > 0
+    ? [...sheet.rows].sort((a, b) => Number(b.issues.length > 0) - Number(a.issues.length > 0) || a.row - b.row)
+    : sheet.rows;
   return {
     ...sheet,
-    problems: (counts.blocked?.length ?? 0) + (counts.failed?.length ?? 0),
+    problems,
+    rows: sortedRows,
     counts: ([
       "saved",
       "new",
@@ -138,13 +160,22 @@ const sheets = computed(() => [
         : []),
   };
 }));
-/** Opens on the first sheet that needs attention. */
-const sheet = computed(() => sheets.value.find(item => item.key === chosenSheet.value)
-  ?? sheets.value.find(item => item.problems > 0)
-  ?? sheets.value[0]);
-const shown = computed<ReviewRow[]>(() => (sheet.value?.rows ?? []).filter(row =>
-  !onlyProblems.value || row.state === "blocked" || row.state === "failed"));
 
+const visibleSheets = computed(() => (onlyProblems.value
+  ? sheets.value.filter(item => item.problems > 0)
+  : sheets.value));
+
+const openSheets = ref<string[]>([]);
+watch(
+  () => sheets.value.filter(item => item.problems > 0).map(item => item.value).join(","),
+  () => {
+    const withProblems = sheets.value.filter(item => item.problems > 0).map(item => item.value);
+    if (withProblems.length > 0) openSheets.value = withProblems;
+  },
+  { immediate: true },
+);
+
+const firstSheet = computed(() => sheets.value[0]);
 const pending = computed<SetupEntry[]>(() => entries.filter(entry =>
   (entry.state === "new" || entry.state === "changed")
   && (invitePeople.value || entry.sheet !== "staff")
@@ -158,7 +189,7 @@ const savedCount = computed<number>(() => [
 ].filter(reason => !reason).length);
 const finished = computed<boolean>(() => !saving.value && pending.value.length === 0 && Boolean(records.institution));
 
-const tableColumns = computed<TableColumn<ReviewRow>[]>(() => [
+const problemColumns = computed<TableColumn<ReviewRow>[]>(() => [
   {
     accessorKey: "row",
     header: t("learners.import.columns.row"),
@@ -166,6 +197,27 @@ const tableColumns = computed<TableColumn<ReviewRow>[]>(() => [
       class: { th: "w-20", td: "text-muted tabular-nums" },
     },
   },
+  {
+    id: "column",
+    header: t("learners.import.columns.column"),
+    meta: {
+      class: { th: "w-44" },
+    },
+  },
+  {
+    accessorKey: "name",
+    header: t("common.name"),
+  },
+  {
+    id: "result",
+    header: t("learners.import.columns.result"),
+    meta: {
+      class: { th: "w-2/5" },
+    },
+  },
+]);
+
+const cleanColumns = computed<TableColumn<ReviewRow>[]>(() => [
   {
     accessorKey: "name",
     header: t("common.name"),
@@ -178,6 +230,18 @@ const tableColumns = computed<TableColumn<ReviewRow>[]>(() => [
     },
   },
 ]);
+
+function rowsForSheet(sheetRows: ReviewRow[]): ReviewRow[] {
+  return onlyProblems.value
+    ? sheetRows.filter(row => row.state === "blocked" || row.state === "failed")
+    : sheetRows;
+}
+
+function issueColumns(row: ReviewRow): string[] {
+  return [
+    ...new Set(row.issues.map(issue => issue.column).filter(Boolean)),
+  ];
+}
 
 async function save() {
   const work = pending.value;
@@ -234,64 +298,8 @@ useUnsavedChanges(() => saving.value || pending.value.length > 0);
 </script>
 
 <template>
-  <div class="space-y-6">
-    <section class="surface overflow-hidden">
-      <header class="flex flex-wrap items-center justify-between gap-3 border-b border-default px-5 py-4">
-        <div class="flex min-w-0 items-center gap-2.5">
-          <UIcon
-            name="i-lucide-file-spreadsheet"
-            class="size-5 shrink-0 text-primary"
-          />
-
-          <h2 class="type-card-title truncate">
-            {{ fileName }}
-          </h2>
-        </div>
-
-        <UButton
-          :label="t('learners.import.another')"
-          icon="i-lucide-rotate-ccw"
-          color="neutral"
-          variant="ghost"
-          :disabled="saving"
-          @click="emit('restart')"
-        />
-      </header>
-
-      <ul class="divide-y divide-default">
-        <li
-          v-for="item in sheets"
-          :key="item.key"
-        >
-          <UButton
-            color="neutral"
-            variant="ghost"
-            block
-            :icon="item.icon"
-            :aria-current="item.key === sheet?.key"
-            class="flex-wrap justify-start gap-x-3 rounded-none px-5 py-3"
-            :class="item.key === sheet?.key ? 'bg-elevated/60' : ''"
-            @click="chosenSheet = item.key"
-          >
-            <span class="min-w-40 flex-1 text-start font-medium text-highlighted">{{ item.name }}</span>
-
-            <span
-              v-for="count in item.counts"
-              :key="count.state"
-              class="flex items-center gap-1.5 text-sm font-normal text-toned tabular-nums"
-            >
-              <UIcon
-                :name="count.icon"
-                class="size-4"
-                :class="count.color"
-              />
-              {{ count.count }} {{ t(`setup.states.${count.state}`).toLowerCase() }}
-            </span>
-          </UButton>
-        </li>
-      </ul>
-    </section>
-
+  <div class="space-y-5">
+    <!-- Top bar: file info + save actions without scrolling -->
     <div v-auto-animate>
       <section
         v-if="saving"
@@ -349,9 +357,9 @@ useUnsavedChanges(() => saving.value || pending.value.length > 0);
         />
 
         <UButton
-          v-else-if="sheet && sheet.key !== 'learners'"
-          :label="single ? t('setup.finished.open', { list: sheet.name }) : t('nav.dashboard')"
-          :to="localePath(single ? setupSheets[sheet.key].path : '/dashboard')"
+          v-else-if="firstSheet && firstSheet.key !== 'learners'"
+          :label="single ? t('setup.finished.open', { list: firstSheet.label }) : t('nav.dashboard')"
+          :to="localePath(single ? setupSheets[firstSheet.key].path : '/dashboard')"
           trailing-icon="i-lucide-arrow-right"
         />
       </section>
@@ -359,9 +367,20 @@ useUnsavedChanges(() => saving.value || pending.value.length > 0);
       <section
         v-else
         key="actions"
-        class="flex flex-wrap items-center justify-between gap-4"
+        class="surface flex flex-wrap items-center justify-between gap-4 px-5 py-4"
       >
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <UIcon
+            name="i-lucide-file-spreadsheet"
+            class="size-5 shrink-0 text-primary"
+          />
+
+          <h2 class="type-card-title truncate">
+            {{ fileName }}
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
           <USwitch
             v-if="needFixing > 0"
             v-model="onlyProblems"
@@ -373,14 +392,23 @@ useUnsavedChanges(() => saving.value || pending.value.length > 0);
             v-model="invitePeople"
             :label="t('setup.invite', { count: invitations }, invitations)"
           />
-        </div>
 
-        <UButton
-          :label="t('setup.save', { count: pending.length }, pending.length)"
-          icon="i-lucide-save"
-          :disabled="pending.length === 0 || schoolBlocked"
-          @click="save"
-        />
+          <UButton
+            :label="t('learners.import.another')"
+            icon="i-lucide-rotate-ccw"
+            color="neutral"
+            variant="ghost"
+            size="sm"
+            @click="emit('restart')"
+          />
+
+          <UButton
+            :label="t('setup.save', { count: pending.length }, pending.length)"
+            icon="i-lucide-save"
+            :disabled="pending.length === 0 || schoolBlocked"
+            @click="save"
+          />
+        </div>
       </section>
     </div>
 
@@ -393,67 +421,117 @@ useUnsavedChanges(() => saving.value || pending.value.length > 0);
       :description="t('setup.schoolFirst.description')"
     />
 
-    <section
-      v-if="sheet"
-      class="space-y-3"
-    >
-      <h2 class="type-card-title">
-        {{ sheet.name }}
-      </h2>
-
-      <AppDataTable
-        :key="sheet.key"
-        :data="shown"
-        :columns="tableColumns"
-        :page-size="20"
+    <!-- Collapsible per-sheet review: expands in place, auto-opens sheets with problems -->
+    <section class="surface overflow-hidden">
+      <UAccordion
+        v-model="openSheets"
+        :items="visibleSheets"
+        type="multiple"
+        :ui="{
+          item: 'border-b border-default last:border-b-0',
+          trigger: 'px-4 py-3.5 sm:px-5 hover:bg-muted/35 transition-colors',
+          leadingIcon: 'size-4.5 text-primary',
+          body: 'px-4 pb-4 pt-1 sm:px-5',
+        }"
       >
-        <template #empty>
-          <p class="py-8 text-center text-sm text-muted">
-            {{ t("learners.import.view.empty") }}
-          </p>
+        <template #default="{ item }">
+          <span class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pe-2 text-start">
+            <span class="font-medium text-highlighted">{{ item.label }}</span>
+
+            <span class="flex flex-wrap items-center gap-3">
+              <span
+                v-for="count in item.counts"
+                :key="count.state"
+                class="flex items-center gap-1.5 text-xs font-normal text-toned tabular-nums sm:text-sm"
+              >
+                <UIcon
+                  :name="count.icon"
+                  class="size-3.5 sm:size-4"
+                  :class="count.color"
+                />
+                {{ count.count }} {{ t(`setup.states.${count.state}`).toLowerCase() }}
+              </span>
+            </span>
+          </span>
         </template>
 
-        <template #name-cell="{ row }">
-          <span class="font-medium text-highlighted">{{ row.original.name || "—" }}</span>
+        <template #body="{ item }">
+          <AppDataTable
+            :data="rowsForSheet(item.rows)"
+            :columns="item.problems > 0 ? problemColumns : cleanColumns"
+            :page-size="15"
+          >
+            <template #empty>
+              <p class="py-6 text-center text-sm text-muted">
+                {{ t("learners.import.view.empty") }}
+              </p>
+            </template>
+
+            <template #column-cell="{ row }">
+              <div
+                v-if="issueColumns(row.original).length > 0"
+                class="flex flex-wrap gap-1"
+              >
+                <UBadge
+                  v-for="col in issueColumns(row.original)"
+                  :key="col"
+                  :label="col"
+                  color="warning"
+                  variant="subtle"
+                  size="sm"
+                />
+              </div>
+
+              <span
+                v-else
+                class="text-dimmed"
+              >—</span>
+            </template>
+
+            <template #name-cell="{ row }">
+              <span class="font-medium text-highlighted">{{ row.original.name || "—" }}</span>
+            </template>
+
+            <template #result-cell="{ row }">
+              <div class="space-y-1">
+                <p
+                  v-if="row.original.issues.length === 0"
+                  class="flex items-center gap-2 text-toned"
+                >
+                  <UIcon
+                    :name="looks[row.original.state].icon"
+                    class="size-4 shrink-0"
+                    :class="looks[row.original.state].color"
+                  />
+                  {{ t(`setup.states.${row.original.state}`) }}
+                </p>
+
+                <p
+                  v-for="issue in row.original.issues"
+                  :key="`${issue.column}:${issue.message}`"
+                  class="flex gap-2 text-default"
+                >
+                  <UIcon
+                    :name="looks[row.original.state].icon"
+                    class="mt-0.5 size-4 shrink-0"
+                    :class="looks[row.original.state].color"
+                  />
+
+                  <span>{{ issue.message }}</span>
+                </p>
+
+                <p
+                  v-for="note in row.original.notes"
+                  :key="note"
+                  class="text-xs text-muted"
+                >
+                  {{ note }}
+                </p>
+              </div>
+            </template>
+          </AppDataTable>
         </template>
-
-        <template #result-cell="{ row }">
-          <div class="space-y-1">
-            <p
-              v-if="row.original.problems.length === 0"
-              class="flex items-center gap-2 text-toned"
-            >
-              <UIcon
-                :name="looks[row.original.state].icon"
-                class="size-4 shrink-0"
-                :class="looks[row.original.state].color"
-              />
-              {{ t(`setup.states.${row.original.state}`) }}
-            </p>
-
-            <p
-              v-for="problem in row.original.problems"
-              :key="problem"
-              class="flex gap-2 text-default"
-            >
-              <UIcon
-                :name="looks[row.original.state].icon"
-                class="mt-0.5 size-4 shrink-0"
-                :class="looks[row.original.state].color"
-              />
-              {{ problem }}
-            </p>
-
-            <p
-              v-for="note in row.original.notes"
-              :key="note"
-              class="text-xs text-muted"
-            >
-              {{ note }}
-            </p>
-          </div>
-        </template>
-      </AppDataTable>
+      </UAccordion>
     </section>
   </div>
 </template>

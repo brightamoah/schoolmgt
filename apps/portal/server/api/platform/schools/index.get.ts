@@ -2,13 +2,13 @@ import { platformSchoolListQuerySchema, platformSchoolListResponseSchema } from 
 import { defineHandler, getValidatedQuery } from "nuxt/server";
 
 export default defineHandler(async (event) => {
-  const session = await requirePlatformAdmin(event);
+  const operator = requireOperator(event);
   const query = await getValidatedQuery(event, platformSchoolListQuerySchema.parse);
 
-  return identityRequest(
+  return consoleRequest(
     event,
-    session,
-    { method: "GET", path: "platform/schools", query },
+    operator.sessionId,
+    { method: "GET", path: "schools", query },
     payload => platformSchoolListResponseSchema.parse(payload),
   );
 });

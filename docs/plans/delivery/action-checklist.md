@@ -48,7 +48,7 @@
 | CI                              | ✅     | i18n check, lint, typecheck, test, build, Wrangler dry-run, Postgres 18 RLS job                |
 | PostgreSQL / Hyperdrive / RLS   | 🟡     | RLS migration + doctor + CI; Hyperdrive not configured; dev DB migration pending              |
 | Authorization PDP / Cedar       | ⬜     | Roles and permissions are tenant data; no policy engine                                                    |
-| Tenant provisioning             | 🟡     | System owners create, suspend and reopen schools on a screen; no removal yet |
+| Tenant provisioning             | 🟡     | Separate owner console; schools ask and an owner approves; create, suspend and reopen; no removal yet |
 | Audit outbox / Queue            | 🟡     | Append-only `audit.events`, written after each change (best effort); no outbox, queue or hash chain |
 | Terraform / preview envs        | ⬜     | Not created                                                                                     |
 | Observability / SLOs / DR       | ⬜     | Not created                                                                                     |
@@ -98,7 +98,7 @@ tooling, automated session/token invalidation after a PITR restore.
 
 | Action                                           | Persona           | Status | Notes                        |
 | ------------------------------------------------ | ----------------- | ------ | ---------------------------- |
-| Create a tenant (provision)                      | Platform operator | ✅     | School, address and administrator invitation in one step |
+| Create a tenant (provision)                      | Platform operator | ✅     | School, address and administrator invitation in one step, from the console or an approved request |
 | Configure plan, entitlements and region          | Platform operator | ⬜     | No tenant API                |
 | Create an institution (school/college/campus)    | Tenant admin      | 🟡     | Built (setup foundation) |
 | Create a campus and address                      | Tenant admin      | 🟡     | Built (setup foundation) |

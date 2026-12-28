@@ -4,14 +4,14 @@ import { defineHandler, readValidatedBody } from "nuxt/server";
 
 /** Other running copies of the portal notice within a minute (`resolveTenant` caches that long). */
 export default defineHandler(async (event) => {
-  const session = await requirePlatformAdmin(event);
+  const operator = requireOperator(event);
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
   const input = await readValidatedBody(event, setSchoolStatusRequestSchema.parse);
 
-  const result = await identityRequest(
+  const result = await consoleRequest(
     event,
-    session,
-    { method: "PUT", path: `platform/schools/${encodeURIComponent(id)}/status`, body: input },
+    operator.sessionId,
+    { method: "PUT", path: `schools/${encodeURIComponent(id)}/status`, body: input },
     payload => platformSchoolDetailsResponseSchema.parse(payload),
   );
   forgetTenant(id);

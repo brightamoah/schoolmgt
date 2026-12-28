@@ -61,7 +61,9 @@ function layout(options: PageOptions, colors: EmailColors): string {
               </td>
             </tr>
           </table>
-          <p style="font-size:12px;color:#8b949e;margin:16px 0 0">Sent by Athena for ${tenant}.</p>
+          <p style="font-size:12px;color:#8b949e;margin:16px 0 0">${tenant === "Athena"
+            ? "Sent by Athena."
+            : `Sent by Athena for ${tenant}.`}</p>
         </td>
       </tr>
     </table>

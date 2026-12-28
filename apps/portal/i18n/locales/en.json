@@ -71,6 +71,7 @@
     },
     "loadFailed": {
       "offline": "Check your internet connection, then try again.",
+      "signedOut": "You have been signed out. Sign in again to see this.",
       "forbidden": "Your account does not have access to this. Ask an administrator if you need it.",
       "missing": "It may have been deleted or moved.",
       "server": "This is a problem on our side. Wait a moment, then try again."
@@ -88,7 +89,8 @@
     },
     "yes": "Yes",
     "no": "No",
-    "useValue": "Use “{value}”"
+    "useValue": "Use “{value}”",
+    "browseFiles": "Browse files"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -111,8 +113,7 @@
       "setup": "School setup",
       "learners": "Learners",
       "teaching": "Teaching",
-      "finance": "Finance",
-      "platform": "System"
+      "finance": "Finance"
     },
     "settings": "Settings",
     "academics": "Academics",
@@ -128,7 +129,6 @@
     "schedule": "Schedule",
     "organisation": "Organogram",
     "audit": "Audit log",
-    "schools": "All schools",
     "setup": "Excel setup",
     "announcements": "Announcements"
   },
@@ -1030,7 +1030,9 @@
     "noSchoolText": "Check the address for typing mistakes, or find your school by its short name.",
     "findSchool": "Find your school",
     "unavailableTitle": "Something went wrong",
-    "unavailableText": "This page could not be opened right now. Please try again in a moment."
+    "unavailableText": "This page could not be opened right now. Please try again in a moment.",
+    "accessTitle": "Access needed",
+    "accessText": "This address is only for people who were given access. Open it again and sign in with Cloudflare Access."
   },
   "apiErrors": {
     "CATALOG_CODE_INVALID": "A code can only have letters, digits, dots, dashes and underscores. Use a dash instead of a space, like KG1-A.",
@@ -1194,7 +1196,6 @@
     "IN_USE": "It is still used by {uses}. Remove those first, then try again.",
     "YEAR_STARTED": "{name} is current or closed, so it is kept for your records. Only a planned year can be deleted.",
     "PERIOD_STARTED": "{name} is current or closed, so it is kept for your records. Only a planned term can be deleted.",
-    "PLATFORM_TWO_FACTOR_REQUIRED": "Turn on two-step sign-in before you manage schools.",
     "SCHOOL_SLUG_TAKEN": "Another school already uses the short name {slug}. Choose another one.",
     "SCHOOL_ADDRESS_TAKEN": "Another school already uses {host}. Choose another short name.",
     "SCHOOL_ADDRESS_NOT_SET": "The system has no address for new schools yet. Set NITRO_SCHOOL_HOST_SUFFIX.",
@@ -1226,8 +1227,16 @@
     "ANNOUNCEMENT_STAFF_ONLY": "Announcements for staff are not emailed.",
     "REGISTER_ON_HOLIDAY": "This day is a school holiday, so there is no register.",
     "REGISTER_BETWEEN_TERMS": "This day is between two terms, so there is no register.",
-    "SCHOOL_IS_YOURS": "You are signed in to this school, so you cannot suspend it.",
-    "SCHOOL_STATUS_UNCHANGED": "The school's status changed in the meantime. Reload the page."
+    "SCHOOL_STATUS_UNCHANGED": "The school's status changed in the meantime. Reload the page.",
+    "CONSOLE_SESSION_INVALID": "Your console session has ended. Sign in again.",
+    "TOKEN_INVALID": "This link has expired or was already used. Ask for a new one.",
+    "TEAM_MEMBER_EXISTS": "This person already has access.",
+    "TEAM_MEMBER_JOINED": "This person already chose a password. They can use the forgotten password page.",
+    "TEAM_MEMBER_NOT_FOUND": "This person no longer has access. Reload the page.",
+    "TEAM_SELF_CHANGE": "You cannot change your own access. Ask another owner.",
+    "SCHOOL_REQUEST_DECIDED": "Somebody already decided this request. Reload the page.",
+    "SCHOOL_REQUEST_LIMIT": "This email address already sent several requests today. Try again tomorrow.",
+    "SCHOOL_REQUEST_NOT_SENT": "We could not send the confirmation email. Check the address and try again."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -2528,10 +2537,10 @@
       "title": "Import learners",
       "description": "Add or update many learners and their guardians from a spreadsheet.",
       "action": "Import spreadsheet",
-      "intro": "Add your whole school from one spreadsheet, or change many learners at once. You see every row before anything is saved.",
+      "intro": "Import learners and guardians from Excel, CSV or pasted rows.",
       "loadError": "Your classes and houses could not be loaded.",
-      "drop": "Drop your spreadsheet here, or click to choose it",
-      "dropHelp": "Excel (.xlsx) or CSV, up to 2,000 learners and 5 MB",
+      "drop": "Drop your Excel or CSV file here",
+      "dropHelp": ".xlsx or .csv, up to 5 MB",
       "or": "or",
       "paste": "Paste rows from Excel or Google Sheets",
       "pastePlaceholder": "Copy the rows with their headings, then paste them here",
@@ -2577,7 +2586,8 @@
       },
       "columns": {
         "row": "Row",
-        "result": "Result"
+        "result": "Result",
+        "column": "Column"
       },
       "view": {
         "label": "Rows to show",
@@ -2635,7 +2645,8 @@
         "admissionNumber": "Leave it empty for a new learner to have one made. It identifies a learner who is already here and never changes.",
         "guardian": "Needed once you fill in anything about this guardian."
       },
-      "checking": "Checking every row"
+      "checking": "Checking every row",
+      "pasteToggle": "Or paste rows from a spreadsheet"
     },
     "yearMove": {
       "title": "Next year",
@@ -3296,9 +3307,9 @@
     "import": {
       "action": "Import marks",
       "title": "Import marks",
-      "description": "Use a file or paste from Excel. Learners are found by admission number, and the last column with numbers is the mark.",
+      "description": "Upload a spreadsheet or paste rows with admission numbers and scores.",
       "download": "Download the class list",
-      "file": "Choose an Excel or CSV file",
+      "file": "Drop your Excel or CSV file here",
       "paste": "Or paste here",
       "score": "Mark",
       "ready": "{count} mark ready | {count} marks ready",
@@ -4888,6 +4899,42 @@
       "platform_schools_status_put_suspended": {
         "title": "School suspended",
         "description": "{name} closes within a minute."
+      },
+      "platform_requests_approve_post_sent": {
+        "title": "School created",
+        "description": "{email} gets a link to set it up."
+      },
+      "platform_requests_approve_post_unsent": {
+        "title": "School created, email not sent",
+        "description": "Open the school and send the invitation again."
+      },
+      "platform_requests_decline_post": {
+        "title": "Request declined",
+        "description": "The person who asked gets your reason by email."
+      },
+      "platform_team_post_sent": {
+        "title": "Access given",
+        "description": "{email} gets a link to choose a password."
+      },
+      "platform_team_post_unsent": {
+        "title": "Access given, email not sent",
+        "description": "Send the invitation again from the list."
+      },
+      "platform_team_invite_post_sent": {
+        "title": "Invitation sent",
+        "description": "{email} gets a new link. Earlier links stop working."
+      },
+      "platform_team_invite_post_unsent": {
+        "title": "Email not sent",
+        "description": "The mail server refused it. Check the address and try again."
+      },
+      "platform_team_put": {
+        "title": "Access changed",
+        "description": "It works at once for {name}."
+      },
+      "platform_team_delete": {
+        "title": "Access removed",
+        "description": "{name} can no longer open the console."
       }
     },
     "failed": {
@@ -5028,7 +5075,9 @@
     "announcementBody": "What should people know?",
     "absenceAnswer": "e.g. Get well soon",
     "absenceNote": "e.g. Has a hospital appointment",
-    "pasteMarks": "Admission number and mark"
+    "pasteMarks": "Admission number and mark",
+    "declineReason": "e.g. We could not confirm that you work at this school",
+    "schoolRequestNote": "e.g. How many learners you have, and when you want to start"
   },
   "confirm": {
     "confirm": {
@@ -5153,11 +5202,6 @@
         "address": "Address",
         "created": "Created"
       },
-      "twoFactor": {
-        "title": "Turn on two-step sign-in first",
-        "description": "This page reaches every school, so your password alone is not enough to open it.",
-        "action": "Security settings"
-      },
       "form": {
         "title": "Create a school",
         "description": "The school gets its own address, and its administrator gets an email to join.",
@@ -5194,6 +5238,12 @@
         "title": "Open {name} again?",
         "description": "Everyone can sign in as before.",
         "hint": "The school is suspended: nobody can open it."
+      },
+      "approve": {
+        "title": "Approve this school",
+        "description": "Correct anything that is wrong. The school is created and its administrator gets an email to join.",
+        "action": "Approve and create",
+        "review": "Review and approve"
       }
     }
   },
@@ -5213,17 +5263,17 @@
     "description": "Fill in one Excel file and add your whole school at once.",
     "action": "Import from Excel",
     "checklist": "Import from Excel",
-    "intro": "Add your school, calendar, levels, subjects, classes, staff and learners from one Excel file. You see every row before anything is saved.",
+    "intro": "Import your school setup from one Excel file and check every row before saving.",
     "introList": "Add or change many entries at once: {list}. You see every row before anything is saved.",
     "loadError": "Your school's records could not be loaded.",
     "download": {
       "title": "1. Fill in the template",
-      "description": "One file with a sheet for each of these. What your school already has is filled in.",
+      "description": "Includes sheets for your school, calendar, levels, subjects, classes, staff and learners.",
       "action": "Download template"
     },
     "upload": {
       "title": "2. Bring it back",
-      "help": "The filled-in template (.xlsx), up to 5 MB"
+      "help": ".xlsx or .csv, up to 5 MB"
     },
     "tips": {
       "download": "Coloured headings are required. Missing answers turn red and repeated codes turn yellow while you type.",
@@ -5468,6 +5518,129 @@
     "emailConfirm": {
       "title": "Email this to guardians?",
       "description": "Every guardian with an email address gets it once. It cannot be called back."
+    }
+  },
+  "console": {
+    "name": "Athena Console",
+    "nav": {
+      "requests": "Requests",
+      "schools": "Schools",
+      "team": "Team",
+      "activity": "Activity"
+    },
+    "roles": {
+      "owner": "Owner",
+      "member": "Member"
+    },
+    "roleHelp": {
+      "owner": "Can do everything, including deciding who has access.",
+      "member": "Can manage schools and requests, but not the team."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "For the people who run Athena. School accounts do not work here.",
+      "continue": "Continue",
+      "forgot": "First time here, or forgot your password?",
+      "setupTitle": "Set up your authenticator app"
+    },
+    "forgot": {
+      "title": "Get a password link",
+      "description": "Enter the email address that was given access. We send a link to choose a password."
+    },
+    "setPassword": {
+      "title": "Choose your password",
+      "description": "You sign in with it and a code from your authenticator app."
+    },
+    "requests": {
+      "title": "Requests",
+      "description": "Schools that ask to join.",
+      "sent": "Sent",
+      "decidedBy": "Decided by",
+      "decidedAt": "Decided on",
+      "decline": "Decline",
+      "reason": "Reason",
+      "reasonHelp": "The person who asked gets this by email.",
+      "loadError": "Could not load the requests",
+      "statuses": {
+        "pending": "Waiting",
+        "approved": "Approved",
+        "declined": "Declined"
+      },
+      "empty": {
+        "pending": "No school is waiting",
+        "approved": "No approved requests yet",
+        "declined": "No declined requests"
+      }
+    },
+    "team": {
+      "title": "Team",
+      "hint": "Only these people can open this console.",
+      "role": "Access",
+      "code": "Your authenticator code",
+      "lastSignIn": "Last sign-in",
+      "never": "Never",
+      "invited": "Invited, not ready yet",
+      "resend": "Send the invitation again",
+      "loadError": "Could not load the team",
+      "add": {
+        "title": "Give someone access",
+        "description": "They get an email to choose a password, then set up an authenticator app.",
+        "action": "Add person"
+      },
+      "edit": {
+        "title": "Change access for {name}",
+        "description": "The change works at once.",
+        "action": "Change access"
+      },
+      "remove": {
+        "title": "Remove {name}?",
+        "description": "They are signed out at once and can no longer open the console.",
+        "action": "Remove access"
+      }
+    },
+    "activity": {
+      "title": "Activity",
+      "description": "What happened in this console.",
+      "about": "About",
+      "loadError": "Could not load the activity"
+    },
+    "actions": {
+      "signed_in": "Signed in",
+      "sign_in_refused": "Wrong email or password",
+      "code_refused": "Wrong code",
+      "password_set": "Chose a password",
+      "member_invited": "Gave access",
+      "member_role_changed": "Changed access",
+      "member_removed": "Removed access",
+      "school_created": "Created a school",
+      "school_invited": "Invited an administrator",
+      "school_suspended": "Suspended a school",
+      "school_reopened": "Opened a school again",
+      "request_approved": "Approved a request",
+      "request_declined": "Declined a request"
+    }
+  },
+  "requestSchool": {
+    "title": "Bring your school to Athena",
+    "description": "Tell us about your school. We look at every request before a school is created.",
+    "country": "Country",
+    "phone": "Phone number",
+    "note": "Anything we should know",
+    "submit": "Send request",
+    "error": "The request could not be sent. Please try again.",
+    "sentTitle": "Check your inbox",
+    "sent": "We sent a link to {email}. Open it to confirm your request. It works for 3 days.",
+    "haveOne": "My school already uses Athena",
+    "newHere": "Is your school not on Athena yet?",
+    "ask": "Ask to join",
+    "confirm": {
+      "title": "Confirm your request",
+      "text": "This tells us that the email address is yours. We then look at your request.",
+      "action": "Confirm request",
+      "doneTitle": "Request confirmed",
+      "done": "We will look at the request for {name} and email you our answer.",
+      "error": "This link is not valid. Send a new request.",
+      "again": "Send a new request"
     }
   }
 }

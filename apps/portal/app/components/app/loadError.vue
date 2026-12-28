@@ -8,17 +8,19 @@ const emit = defineEmits<{ retry: [] }>();
 
 const { t } = useI18n();
 
-type Reason = "offline" | "forbidden" | "missing" | "server";
+type Reason = "offline" | "signedOut" | "forbidden" | "missing" | "server";
 const reason = computed<Reason>(() => {
   const status = (error as { status?: number } | null)?.status;
   if (!status) return "offline";
-  if (status === 401 || status === 403) return "forbidden";
+  if (status === 401) return "signedOut";
+  if (status === 403) return "forbidden";
   return status === 404
     ? "missing"
     : "server";
 });
 const icons: Record<Reason, string> = {
   offline: "i-lucide-wifi-off",
+  signedOut: "i-lucide-log-in",
   forbidden: "i-lucide-lock-keyhole",
   missing: "i-lucide-file-question",
   server: "i-lucide-cloud-off",

@@ -1,6 +1,12 @@
 <script lang="ts" setup>
+/** `console` is for the owner console, whose accounts belong to no school. */
+const { console: forConsole = false } = defineProps<{ console?: boolean }>();
+
 const { t } = useI18n();
 const localePath = useLocalePath();
+const loginPath = computed<string>(() => localePath(forConsole
+  ? "/console/login"
+  : "/auth/login"));
 
 const state = reactive<{ email: string }>({
   email: "",
@@ -16,7 +22,9 @@ async function submit() {
   errorMessage.value = "";
 
   try {
-    await $fetch("/api/auth/forgot-password", {
+    await $fetch(forConsole
+      ? "/api/platform/auth/forgot-password"
+      : "/api/auth/forgot-password", {
       method: "POST",
       headers: await humanCheck.value?.headers() ?? {},
       body: { email: state.email },
@@ -54,7 +62,7 @@ async function submit() {
     >
       <UButton
         :label="t('common.backToSignIn')"
-        :to="localePath('/auth/login')"
+        :to="loginPath"
         icon="i-lucide-arrow-left"
         color="neutral"
         variant="outline"
@@ -92,6 +100,7 @@ async function submit() {
         </UFormField>
 
         <FormHumanCheck
+          v-if="!forConsole"
           ref="humanCheck"
           action="forgot-password"
         />
@@ -107,7 +116,7 @@ async function submit() {
 
       <UButton
         :label="t('common.backToSignIn')"
-        :to="localePath('/auth/login')"
+        :to="loginPath"
         icon="i-lucide-arrow-left"
         color="neutral"
         variant="link"

@@ -135,9 +135,9 @@ async function print() {
       @retry="refresh()"
     />
 
-    <UEmpty
+    <AppEmpty
       v-else-if="!cards || cards.learners.length === 0 || !institution"
-      variant="naked"
+      icon="i-lucide-id-card"
       :title="t('learners.idCard.empty')"
       class="surface py-16"
     />

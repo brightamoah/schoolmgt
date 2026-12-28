@@ -359,10 +359,10 @@ function rowActions(item: AssessmentSummary) {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="!selected"
         key="no-term"
-        variant="naked"
+        icon="i-lucide-calendar-range"
         :title="t('assessment.list.noTerm.title')"
         :description="t('assessment.list.noTerm.description')"
         :actions="can('academics.manage')
@@ -410,9 +410,9 @@ function rowActions(item: AssessmentSummary) {
           </div>
         </dl>
 
-        <UEmpty
+        <AppEmpty
           v-if="assessments.length === 0"
-          variant="naked"
+          icon="i-lucide-clipboard-list"
           :title="t('assessment.list.empty.title')"
           :description="canCreate ? t('assessment.list.empty.description') : t('assessment.list.empty.readOnly')"
           :actions="canCreate && writableClasses.length > 0

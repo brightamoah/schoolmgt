@@ -124,10 +124,10 @@ function print() {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="card && (card.status === 'not_published' || card.status === 'no_class')"
         key="unavailable"
-        variant="naked"
+        icon="i-lucide-award"
         :title="t(`assessment.report.unavailable.${card.status}.title`)"
         :description="t(`assessment.report.unavailable.${card.status}.description`)"
         class="surface py-16"

@@ -53,7 +53,7 @@ const state = reactive<CampusState>(defaults());
 
 watch(open, (value) => {
   if (value) Object.assign(state, defaults());
-});
+}, { immediate: true });
 
 const statusItems = computed<SelectMenuItem[]>(() =>
   campusStatusSchema.options.map(value => ({

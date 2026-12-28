@@ -1,43 +1,18 @@
-import type { InvitationStatus, PlatformSchool, PlatformSchoolDetails } from "@athena/contracts";
-import type { DatabaseTransaction } from "@athena/database";
+import type { CreateSchoolRequest, InvitationStatus, PlatformSchool, PlatformSchoolChangedResponse, PlatformSchoolDetails } from "@athena/contracts";
+import type { Database, DatabaseTransaction, Operator } from "@athena/database";
 import type { H3Event } from "nitro/h3";
-import { setUserContext } from "@athena/database";
+import { schoolHost } from "@athena/contracts";
+import { setConsoleContext, withTenant } from "@athena/database";
+import { uuidv7 } from "@athena/domain-kit";
 import { HTTPError } from "nitro";
 import { useRuntimeConfig } from "nitro/runtime-config";
-import { findLatestAdminInvitation } from "../queries/identity/invitations";
+import { createInvitation, findLatestAdminInvitation } from "../queries/identity/invitations";
 import { hasActiveTenantAdmin } from "../queries/identity/memberships";
-import { isPlatformAdmin } from "../queries/identity/platformAdmins";
-import { findTwoFactor } from "../queries/identity/twoFactor";
-import { requireSessionUser } from "./accountSession";
-import { INVITATION_EXPIRES_IN } from "./authTokens";
+import { addSchoolAddress, createSchool, findSchool } from "../queries/tenant/schools";
+import { recordAudit } from "./audit";
+import { createInvitationToken, INVITATION_EXPIRES_IN, INVITATION_TTL_MS } from "./authTokens";
 import { buildAuthLink, sendTenantMail } from "./notify";
 import { invitationStatus } from "./people";
-
-/**
- * Resolves the signed-in person and requires them to run the whole system, with two-step sign-in on:
- * a stolen password alone must never reach every school. Run inside `withTenant` of the school they
- * are signed in to.
- */
-export async function requirePlatformAdmin(tx: DatabaseTransaction, sessionId: string, tenantId: string) {
-  const { user } = await requireSessionUser(tx, sessionId, tenantId);
-  if (!await isPlatformAdmin(tx, user.id)) {
-    throw new HTTPError({
-      status: 403,
-      statusText: "FORBIDDEN",
-      message: "You do not have permission to do this.",
-    });
-  }
-
-  await setUserContext(tx, user.id);
-  if (!(await findTwoFactor(tx, user.id))?.confirmedAt) {
-    throw new HTTPError({
-      status: 403,
-      statusText: "PLATFORM_TWO_FACTOR_REQUIRED",
-      message: "Turn on two-step sign-in before you manage schools.",
-    });
-  }
-  return user;
-}
 
 export function schoolNotFound() {
   return new HTTPError({
@@ -147,4 +122,90 @@ export async function sendSchoolInvitation(event: H3Event, input: SchoolInvitati
     });
     return false;
   }
+}
+
+type Provision = {
+  school: CreateSchoolRequest & { app_url: string };
+  operator: Pick<Operator, "id" | "name">;
+};
+
+/**
+ * Creates a school, its address and the invitation for its first administrator, then emails it.
+ * `alsoSave` runs in the same transaction, so what it records stands or falls with the school.
+ */
+export async function provisionSchool(
+  event: H3Event,
+  db: Database,
+  { school, operator }: Provision,
+  alsoSave: (tx: DatabaseTransaction, schoolId: string) => Promise<void>,
+): Promise<PlatformSchoolChangedResponse> {
+  const host = schoolHost(school.slug, requireSchoolHostSuffix());
+  const schoolId = uuidv7();
+  const { token, tokenHash } = await createInvitationToken();
+
+  // Under the new school's own context: its invitation and audit event belong to it.
+  const details = await withTenant(db, schoolId, async (tx) => {
+    const isNew = await createSchool(tx, {
+      id: schoolId,
+      name: school.name,
+      slug: school.slug,
+      timezone: school.timezone,
+      defaultLocale: school.default_locale,
+    });
+    if (!isNew) {
+      throw new HTTPError({
+        status: 409,
+        statusText: "SCHOOL_SLUG_TAKEN",
+        message: "Another school already uses this short name.",
+        data: {
+          params: { slug: school.slug },
+        },
+      });
+    }
+    if (!await addSchoolAddress(tx, schoolId, host)) {
+      throw new HTTPError({
+        status: 409,
+        statusText: "SCHOOL_ADDRESS_TAKEN",
+        message: "Another school already uses this address.",
+        data: {
+          params: { host },
+        },
+      });
+    }
+
+    await createInvitation(tx, {
+      tenantId: schoolId,
+      email: school.admin_email,
+      name: school.admin_name,
+      role: "tenant_admin",
+      invitedByUserId: null,
+      tokenHash,
+      expiresAt: new Date(Date.now() + INVITATION_TTL_MS),
+    });
+    await recordAudit(event, tx, {
+      tenantId: schoolId,
+      action: "platform_schools_post",
+      actor: operator,
+      subjectId: schoolId,
+      subjectLabel: school.name,
+    });
+
+    await setConsoleContext(tx);
+    await alsoSave(tx, schoolId);
+
+    const created = await findSchool(tx, schoolId);
+    if (!created) throw new Error("School insert returned no row.");
+    return toSchoolDetails(tx, created);
+  });
+
+  // After the commit: the notification service has to find the school.
+  const sent = await sendSchoolInvitation(event, {
+    school: details,
+    origin: schoolOrigin(host, school.app_url),
+    token,
+    name: school.admin_name,
+    email: school.admin_email,
+    inviterName: operator.name,
+  });
+  return { data: details, invitation_sent: sent };
 }

@@ -72,6 +72,14 @@ export async function fetchService(
   options: CallServiceOptions,
 ): Promise<Response> {
   const binding = getBinding(event, name);
+  if (!binding && !import.meta.dev && getCloudflareEnv(event)) {
+    console.error(`[portal] the ${name} service binding is missing`);
+    throw createError({
+      status: 503,
+      statusText: "SERVICE_UNAVAILABLE",
+      message: "The service is temporarily unavailable. Please try again.",
+    });
+  }
   const url = binding
     ? `https://${name.toLowerCase()}.internal${path}`
     : `${getServiceUrl(event, name)}${path}`;

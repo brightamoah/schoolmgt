@@ -3,13 +3,13 @@ import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler } from "nuxt/server";
 
 export default defineHandler(async (event) => {
-  const session = await requirePlatformAdmin(event);
+  const operator = requireOperator(event);
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
 
-  return identityRequest(
+  return consoleRequest(
     event,
-    session,
-    { method: "GET", path: `platform/schools/${encodeURIComponent(id)}` },
+    operator.sessionId,
+    { method: "GET", path: `schools/${encodeURIComponent(id)}` },
     payload => platformSchoolDetailsResponseSchema.parse(payload),
   );
 });

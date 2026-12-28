@@ -83,9 +83,9 @@ function print() {
       @retry="refresh()"
     />
 
-    <UEmpty
+    <AppEmpty
       v-else-if="!result || result.cards.length === 0"
-      variant="naked"
+      icon="i-lucide-award"
       :title="t(`assessment.printAll.${result?.visible === false ? 'hidden' : 'empty'}.title`)"
       :description="t(`assessment.printAll.${result?.visible === false ? 'hidden' : 'empty'}.description`)"
       class="surface py-16"

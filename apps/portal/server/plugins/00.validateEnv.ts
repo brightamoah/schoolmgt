@@ -19,6 +19,10 @@ export default definePlugin(() => {
     console.error("[portal] The human check is OFF: set both NUXT_TURNSTILE_SECRET_KEY and NUXT_PUBLIC_TURNSTILE_SITE_KEY.");
   }
 
+  if (Boolean(config.cloudflareAccessTeam) !== Boolean(config.cloudflareAccessAudience)) {
+    console.error("[portal] The owner console is CLOSED: set both NUXT_CLOUDFLARE_ACCESS_TEAM and NUXT_CLOUDFLARE_ACCESS_AUDIENCE, or neither.");
+  }
+
   for (const [key, value] of [
     ["tenantServiceUrl", config.tenantServiceUrl],
     ["identityServiceUrl", config.identityServiceUrl],

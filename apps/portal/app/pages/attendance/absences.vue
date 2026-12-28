@@ -9,26 +9,23 @@ const { t, locale } = useI18n();
 const { can } = usePermissions();
 const { run, pending } = useApiAction();
 
-const PAGE_SIZE = 20;
 const canDecide = computed<boolean>(() => can("attendance.take") || can("attendance.manage"));
 const filter = ref<AbsenceFilter>("pending");
-const page = ref<number>(1);
-watch(filter, () => {
-  page.value = 1;
+const {
+  rows,
+  total,
+  error,
+  refresh,
+  loading,
+  updating,
+  page,
+  sorting,
+  header,
+} = usePagedList<AbsenceListResponse>("/api/attendance/absences", {
+  name: "attendance-absences",
+  filters: () => ({ institution_id: institution.id, status: filter.value }),
+  id: item => item.id,
 });
-
-const { data, status, error, refresh } = useFetch<AbsenceListResponse>("/api/attendance/absences", {
-  method: "GET",
-  key: () => `attendance-absences-${institution.id}-${filter.value}-${page.value}`,
-  query: {
-    institution_id: institution.id,
-    status: filter,
-    page,
-    page_size: PAGE_SIZE,
-  },
-  lazy: true,
-});
-const rows = computed<AbsenceRequest[]>(() => data.value?.data ?? []);
 
 const filterItems = computed<SelectMenuItem[]>(() =>
   absenceFilterSchema.options.map(value => ({
@@ -38,7 +35,7 @@ const filterItems = computed<SelectMenuItem[]>(() =>
 const columns = computed<TableColumn<AbsenceRequest>[]>(() => [
   {
     accessorKey: "learner_name",
-    header: t("attendance.absences.learner"),
+    header: header(t("attendance.absences.learner")),
   },
   {
     id: "days",
@@ -95,23 +92,25 @@ async function decide(decision: "approved" | "declined") {
     />
 
     <SettingsSkeleton
-      v-else-if="!data"
+      v-else-if="loading"
       :rows="4"
     />
 
     <AppDataTable
       v-else
       v-model:page="page"
+      v-model:sorting="sorting"
       :data="rows"
       :columns="columns"
-      :loading="status === 'pending'"
-      :total="data.meta.total"
-      :page-size="PAGE_SIZE"
+      :loading="updating"
+      :total="total"
+      loaded
+      :page-size="LIST_PAGE"
       @select="show"
     >
       <template #empty>
-        <UEmpty
-          variant="naked"
+        <AppEmpty
+          icon="i-lucide-calendar-off"
           :title="t('attendance.absences.empty.title')"
           :description="t('attendance.absences.empty.description')"
         />

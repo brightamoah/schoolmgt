@@ -1,11 +1,12 @@
 import { idParamsSchema, isTenantOpen, platformSchoolDetailsResponseSchema, setSchoolStatusWithSessionRequestSchema } from "@athena/contracts";
-import { withTenant } from "@athena/database";
+import { setConsoleContext, withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { findSchool, lockSchool, setSchoolStatus } from "../../../../../../queries/tenant/schools";
 import { recordAudit } from "../../../../../../utils/audit";
+import { recordConsoleEvent, requireOperator } from "../../../../../../utils/console";
 import { getDatabase } from "../../../../../../utils/db";
-import { requirePlatformAdmin, schoolNotFound, toSchoolDetails } from "../../../../../../utils/platform";
+import { schoolNotFound, toSchoolDetails } from "../../../../../../utils/platform";
 
 defineRouteMeta({
   openAPI: {
@@ -15,9 +16,9 @@ defineRouteMeta({
     operationId: "setSchoolStatus",
     responses: {
       200: { description: "Changed" },
-      403: { description: "FORBIDDEN or PLATFORM_TWO_FACTOR_REQUIRED" },
+      401: { description: "CONSOLE_SESSION_INVALID" },
       404: { description: "SCHOOL_NOT_FOUND" },
-      409: { description: "SCHOOL_IS_YOURS or SCHOOL_STATUS_UNCHANGED" },
+      409: { description: "SCHOOL_STATUS_UNCHANGED" },
     },
   },
 });
@@ -26,15 +27,7 @@ export default defineHandler(async (event) => {
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
   const input = await readValidatedBody(event, setSchoolStatusWithSessionRequestSchema.parse);
   const db = getDatabase(event);
-  const actor = await withTenant(db, input.tenant_id, tx =>
-    requirePlatformAdmin(tx, input.session_id, input.tenant_id));
-  if (id === input.tenant_id) {
-    throw new HTTPError({
-      status: 409,
-      statusText: "SCHOOL_IS_YOURS",
-      message: "You are signed in to this school, so you cannot suspend it.",
-    });
-  }
+  const actor = await requireOperator(db, input.session_id);
 
   const data = await withTenant(db, id, async (tx) => {
     await lockSchool(tx, id);
@@ -60,6 +53,10 @@ export default defineHandler(async (event) => {
         ? "Suspended"
         : "Opened again",
     });
+    await setConsoleContext(tx);
+    await recordConsoleEvent(event, tx, input.status === "suspended"
+      ? "school_suspended"
+      : "school_reopened", actor, school.name);
     return toSchoolDetails(tx, { ...school, status: input.status });
   });
   return platformSchoolDetailsResponseSchema.parse({ data });

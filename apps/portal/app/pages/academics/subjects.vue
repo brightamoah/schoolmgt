@@ -159,10 +159,10 @@ function actions(course: Course): DropdownMenuItem[][] {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="courses.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-book-open"
         :title="t('academics.subjects.empty.title')"
         :description="t('academics.subjects.empty.description')"
         :actions="canManage ? [{ label: t('academics.subjects.add'), icon: 'i-lucide-plus', onClick: () => openForm(null) }] : []"

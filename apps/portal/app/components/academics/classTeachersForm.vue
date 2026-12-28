@@ -71,7 +71,7 @@ function reset() {
 
 watch(open, (value) => {
   if (value) reset();
-});
+}, { immediate: true });
 
 const roleItems = computed<SelectMenuItem[]>(() =>
   classTeacherRoleSchema.options.map(value => ({

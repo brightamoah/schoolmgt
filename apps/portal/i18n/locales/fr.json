@@ -71,6 +71,7 @@
     },
     "loadFailed": {
       "offline": "Vérifiez votre connexion Internet, puis réessayez.",
+      "signedOut": "Vous avez été déconnecté. Connectez-vous à nouveau pour voir ce contenu.",
       "forbidden": "Votre compte ne dispose pas d'un accès à cette fonctionnalité. Adressez-vous à un administrateur si vous en avez besoin.",
       "missing": "Il a peut-être été supprimé ou déplacé.",
       "server": "Il s'agit d'un problème de notre côté. Veuillez patienter un instant, puis réessayez."
@@ -88,7 +89,8 @@
     },
     "yes": "Oui",
     "no": "Non",
-    "useValue": "Utilisez « {value} »"
+    "useValue": "Utilisez « {value} »",
+    "browseFiles": "Parcourir les fichiers"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -111,8 +113,7 @@
       "setup": "Organisation scolaire",
       "learners": "Apprenants",
       "teaching": "Enseignement",
-      "finance": "Finance",
-      "platform": "Système"
+      "finance": "Finance"
     },
     "settings": "Paramètres",
     "academics": "Enseignement supérieur",
@@ -128,7 +129,6 @@
     "schedule": "Calendrier",
     "organisation": "Organigramme",
     "audit": "Journal d'audit",
-    "schools": "Toutes les écoles",
     "setup": "Configuration d'Excel",
     "announcements": "Annonces"
   },
@@ -1030,7 +1030,9 @@
     "noSchoolText": "Vérifiez qu'il n'y a pas de fautes de frappe dans l'adresse, ou recherchez votre établissement par son nom abrégé.",
     "findSchool": "Trouvez votre établissement scolaire",
     "unavailableTitle": "Une erreur s'est produite",
-    "unavailableText": "Cette page n'a pas pu être ouverte pour le moment. Veuillez réessayer dans quelques instants."
+    "unavailableText": "Cette page n'a pas pu être ouverte pour le moment. Veuillez réessayer dans quelques instants.",
+    "accessTitle": "Accès requis",
+    "accessText": "Cette adresse est réservée aux personnes autorisées. Ouvrez-la à nouveau et connectez-vous via Cloudflare Access."
   },
   "apiErrors": {
     "CATALOG_CODE_INVALID": "Un code ne peut contenir que des lettres, des chiffres, des points, des tirets et des traits de soulignement. Utilisez un tiret à la place d'un espace, par exemple KG1-A.",
@@ -1194,7 +1196,6 @@
     "IN_USE": "Il est toujours utilisé par {uses}. Supprimez-les d'abord, puis réessayez.",
     "YEAR_STARTED": "{name} est en cours ou clôturée ; elle est donc conservée à titre d'archive. Seule une année prévisionnelle peut être supprimée.",
     "PERIOD_STARTED": "{name} est en cours ou clôturé ; il est donc conservé à titre d'archive. Seul un mandat prévu peut être supprimé.",
-    "PLATFORM_TWO_FACTOR_REQUIRED": "Activez la connexion en deux étapes avant de gérer des établissements scolaires.",
     "SCHOOL_SLUG_TAKEN": "Une autre école utilise déjà le nom abrégé {slug}. Choisissez-en un autre.",
     "SCHOOL_ADDRESS_TAKEN": "Une autre école utilise déjà {host}. Choisissez un autre nom court.",
     "SCHOOL_ADDRESS_NOT_SET": "Le système ne dispose pas encore d'adresse pour les nouvelles écoles. Définissez la variable NITRO_SCHOOL_HOST_SUFFIX.",
@@ -1226,8 +1227,16 @@
     "ANNOUNCEMENT_STAFF_ONLY": "Les annonces destinées au personnel ne sont pas envoyées par e-mail.",
     "REGISTER_ON_HOLIDAY": "C'est un jour de vacances scolaires, il n'y a donc pas d'appel.",
     "REGISTER_BETWEEN_TERMS": "Ce jour-là se situe entre deux trimestres, il n'y a donc pas d'appel.",
-    "SCHOOL_IS_YOURS": "Vous êtes connecté(e) à cet établissement, vous ne pouvez donc pas suspendre votre inscription.",
-    "SCHOOL_STATUS_UNCHANGED": "Le statut de l'établissement a changé entre-temps. Veuillez actualiser la page."
+    "SCHOOL_STATUS_UNCHANGED": "Le statut de l'établissement a changé entre-temps. Veuillez actualiser la page.",
+    "CONSOLE_SESSION_INVALID": "Votre session sur la console a pris fin. Veuillez vous reconnecter.",
+    "TOKEN_INVALID": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
+    "TEAM_MEMBER_EXISTS": "Cette personne dispose déjà d'un accès.",
+    "TEAM_MEMBER_JOINED": "Cette personne a déjà choisi un mot de passe. Elle peut utiliser la page « Mot de passe oublié ».",
+    "TEAM_MEMBER_NOT_FOUND": "Cette personne n'a plus accès. Actualisez la page.",
+    "TEAM_SELF_CHANGE": "Vous ne pouvez pas modifier vos propres droits d'accès. Adressez-vous à un autre propriétaire.",
+    "SCHOOL_REQUEST_DECIDED": "Cette demande a déjà été traitée. Actualisez la page.",
+    "SCHOOL_REQUEST_LIMIT": "Cette adresse e-mail a déjà envoyé plusieurs demandes aujourd'hui. Veuillez réessayer demain.",
+    "SCHOOL_REQUEST_NOT_SENT": "Nous n'avons pas pu envoyer l'e-mail de confirmation. Vérifiez l'adresse et réessayez."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -2528,10 +2537,10 @@
       "title": "Importer des apprenants",
       "description": "Ajoutez ou modifiez les données de nombreux élèves et de leurs tuteurs à partir d'un tableur.",
       "action": "Importer une feuille de calcul",
-      "intro": "Ajoutez tous les élèves de votre établissement à partir d'une seule feuille de calcul, ou modifiez les informations de plusieurs élèves à la fois. Vous pouvez consulter chaque ligne avant d'enregistrer quoi que ce soit.",
+      "intro": "Importez les données relatives aux apprenants et aux tuteurs à partir d'un fichier Excel, CSV ou de lignes collées.",
       "loadError": "Vos classes et vos maisons n'ont pas pu être chargées.",
-      "drop": "Déposez votre feuille de calcul ici, ou cliquez pour la sélectionner",
-      "dropHelp": "Excel (.xlsx) ou CSV, jusqu'à 2 000 apprenants et 5 Mo",
+      "drop": "Déposez votre fichier Excel ou CSV ici",
+      "dropHelp": ".xlsx ou .csv, jusqu'à 5 Mo",
       "or": "ou",
       "paste": "Coller des lignes depuis Excel ou Google Sheets",
       "pastePlaceholder": "Copiez les lignes avec leurs en-têtes, puis collez-les ici",
@@ -2577,7 +2586,8 @@
       },
       "columns": {
         "row": "Ligne",
-        "result": "Résultat"
+        "result": "Résultat",
+        "column": "Chronique"
       },
       "view": {
         "label": "Nombre de lignes à afficher",
@@ -2635,7 +2645,8 @@
         "admissionNumber": "Laissez ce champ vide pour qu'un nouvel élève puisse en créer un. Il identifie un élève déjà inscrit et ne change jamais.",
         "guardian": "À remplir dès que vous aurez saisi des informations concernant ce tuteur."
       },
-      "checking": "Vérification de chaque ligne"
+      "checking": "Vérification de chaque ligne",
+      "pasteToggle": "Ou coller des lignes à partir d'une feuille de calcul"
     },
     "yearMove": {
       "title": "L'année prochaine",
@@ -3296,9 +3307,9 @@
     "import": {
       "action": "Importer des repères",
       "title": "Importer des repères",
-      "description": "Utilisez un fichier ou copiez-collez depuis Excel. Les élèves sont identifiés par leur numéro d'inscription, et la dernière colonne contenant des chiffres correspond aux notes.",
+      "description": "Importez une feuille de calcul ou collez des lignes contenant les numéros d'admission et les notes.",
       "download": "Télécharger la liste des élèves",
-      "file": "Sélectionnez un fichier Excel ou CSV",
+      "file": "Déposez votre fichier Excel ou CSV ici",
       "paste": "Ou collez-le ici",
       "score": "Mark",
       "ready": "{count}, marque prête | {count}, marques prêtes",
@@ -4888,6 +4899,42 @@
       "platform_schools_status_put_suspended": {
         "title": "Suspension des cours",
         "description": "{name} se termine dans une minute."
+      },
+      "platform_requests_approve_post_sent": {
+        "title": "École créée",
+        "description": "{email} : cliquez sur ce lien pour le configurer."
+      },
+      "platform_requests_approve_post_unsent": {
+        "title": "École créée, e-mail non envoyé",
+        "description": "Ouvrez l'école et renvoyez l'invitation."
+      },
+      "platform_requests_decline_post": {
+        "title": "Demande refusée",
+        "description": "La personne qui a posé la question recevra votre explication par e-mail."
+      },
+      "platform_team_post_sent": {
+        "title": "Accès accordé",
+        "description": "{email} reçoit un lien lui permettant de choisir un mot de passe."
+      },
+      "platform_team_post_unsent": {
+        "title": "Accès accordé, e-mail non envoyé",
+        "description": "Renvoyez l'invitation à partir de la liste."
+      },
+      "platform_team_invite_post_sent": {
+        "title": "Invitation envoyée",
+        "description": "{email} bénéficie d'un nouveau lien. Les liens précédents ne fonctionnent plus."
+      },
+      "platform_team_invite_post_unsent": {
+        "title": "L'e-mail n'a pas été envoyé",
+        "description": "Le serveur de messagerie l'a refusé. Vérifiez l'adresse et réessayez."
+      },
+      "platform_team_put": {
+        "title": "Modification des droits d'accès",
+        "description": "Cela fonctionne immédiatement pour {name}."
+      },
+      "platform_team_delete": {
+        "title": "Accès supprimé",
+        "description": "{name} ne parvient plus à ouvrir la console."
       }
     },
     "failed": {
@@ -5028,7 +5075,9 @@
     "announcementBody": "Que faut-il savoir ?",
     "absenceAnswer": "par exemple : « Bon rétablissement »",
     "absenceNote": "par exemple : a un rendez-vous à l'hôpital",
-    "pasteMarks": "Numéro d'inscription et note"
+    "pasteMarks": "Numéro d'inscription et note",
+    "declineReason": "Par exemple : nous n'avons pas pu confirmer que vous travaillez dans cet établissement.",
+    "schoolRequestNote": "Par exemple : combien d'apprenants vous avez et quand vous souhaitez commencer"
   },
   "confirm": {
     "confirm": {
@@ -5153,11 +5202,6 @@
         "address": "Adresse",
         "created": "Créé"
       },
-      "twoFactor": {
-        "title": "Commencez par activer la connexion en deux étapes",
-        "description": "Cette page est accessible à toutes les écoles ; votre mot de passe ne suffit donc pas à lui seul pour y accéder.",
-        "action": "Paramètres de sécurité"
-      },
       "form": {
         "title": "Créer une école",
         "description": "L'établissement dispose de sa propre adresse, et son administrateur reçoit un e-mail l'invitant à s'inscrire.",
@@ -5194,6 +5238,12 @@
         "title": "Rouvrir {name} ?",
         "description": "Tout le monde peut se connecter comme avant.",
         "hint": "L'école est fermée : personne ne peut l'ouvrir."
+      },
+      "approve": {
+        "title": "Valider cette école",
+        "description": "Corrigez tout ce qui ne va pas. L'établissement est créé et son administrateur reçoit un e-mail l'invitant à s'inscrire.",
+        "action": "Valider et créer",
+        "review": "Examiner et approuver"
       }
     }
   },
@@ -5213,17 +5263,17 @@
     "description": "Remplissez un seul fichier Excel et ajoutez l'ensemble de votre établissement en une seule fois.",
     "action": "Importer depuis Excel",
     "checklist": "Importer depuis Excel",
-    "intro": "Ajoutez votre établissement, votre calendrier, vos niveaux, vos matières, vos classes, votre personnel et vos élèves à partir d'un seul fichier Excel. Vous pouvez visualiser chaque ligne avant d'enregistrer quoi que ce soit.",
+    "intro": "Importez les paramètres de votre établissement à partir d'un fichier Excel et vérifiez chaque ligne avant d'enregistrer.",
     "introList": "Ajouter ou modifier plusieurs entrées à la fois : {list}. Vous pouvez visualiser chaque ligne avant que les modifications ne soient enregistrées.",
     "loadError": "Les données de votre établissement n'ont pas pu être chargées.",
     "download": {
       "title": "1. Remplissez le modèle",
-      "description": "Un dossier contenant une fiche pour chacun d'entre eux. Les informations dont dispose déjà votre établissement sont déjà renseignées.",
+      "description": "Comprend des fiches pour votre établissement, le calendrier, les niveaux, les matières, les classes, le personnel et les élèves.",
       "action": "Télécharger le modèle"
     },
     "upload": {
       "title": "2. Ramène-le",
-      "help": "Le modèle rempli (.xlsx), d'une taille maximale de 5 Mo"
+      "help": ".xlsx ou .csv, jusqu'à 5 Mo"
     },
     "tips": {
       "download": "Les titres en couleur sont obligatoires. Les réponses manquantes s'affichent en rouge et les codes en double s'affichent en jaune au fur et à mesure que vous tapez.",
@@ -5468,6 +5518,129 @@
     "emailConfirm": {
       "title": "Envoyer cet e-mail aux tuteurs ?",
       "description": "Chaque tuteur disposant d'une adresse e-mail la reçoit une seule fois. Elle ne peut pas être réclamée une seconde fois."
+    }
+  },
+  "console": {
+    "name": "Console Athena",
+    "nav": {
+      "requests": "Demandes",
+      "schools": "Écoles",
+      "team": "Équipe",
+      "activity": "Activité"
+    },
+    "roles": {
+      "owner": "Propriétaire",
+      "member": "Membre"
+    },
+    "roleHelp": {
+      "owner": "Peut tout faire, y compris décider qui a accès.",
+      "member": "Il peut gérer les établissements scolaires et les demandes, mais pas l'équipe."
+    },
+    "login": {
+      "title": "Se connecter",
+      "description": "À l'attention des responsables d'Athena. Les comptes scolaires ne fonctionnent pas ici.",
+      "continue": "Continuer",
+      "forgot": "C'est votre première visite, ou vous avez oublié votre mot de passe ?",
+      "setupTitle": "Configurez votre application d'authentification"
+    },
+    "forgot": {
+      "title": "Recevoir un lien pour réinitialiser le mot de passe",
+      "description": "Saisissez l'adresse e-mail à laquelle l'accès a été accordé. Nous vous enverrons un lien pour choisir un mot de passe."
+    },
+    "setPassword": {
+      "title": "Choisissez votre mot de passe",
+      "description": "Vous vous connectez à l'aide de ce identifiant et d'un code généré par votre application d'authentification."
+    },
+    "requests": {
+      "title": "Demandes",
+      "description": "Les établissements scolaires qui souhaitent adhérer.",
+      "sent": "Envoyé",
+      "decidedBy": "Décidé par",
+      "decidedAt": "Décision prise concernant",
+      "decline": "Baisse",
+      "reason": "Raison",
+      "reasonHelp": "La personne qui a posé la question recevra cette réponse par e-mail.",
+      "loadError": "Impossible de charger les requêtes",
+      "statuses": {
+        "pending": "En attente",
+        "approved": "Approuvé",
+        "declined": "Refusé"
+      },
+      "empty": {
+        "pending": "Aucune école n'attend",
+        "approved": "Aucune demande n'a encore été approuvée",
+        "declined": "Aucune demande rejetée"
+      }
+    },
+    "team": {
+      "title": "Équipe",
+      "hint": "Seules ces personnes peuvent ouvrir cette console.",
+      "role": "Accès",
+      "code": "Votre code d'authentification",
+      "lastSignIn": "Dernière connexion",
+      "never": "Jamais",
+      "invited": "Invité, mais pas encore prêt",
+      "resend": "Renvoyer l'invitation",
+      "loadError": "Impossible de charger l'équipe",
+      "add": {
+        "title": "Accorder un accès à quelqu'un",
+        "description": "Ils reçoivent un e-mail leur demandant de choisir un mot de passe, puis de configurer une application d'authentification.",
+        "action": "Ajouter une personne"
+      },
+      "edit": {
+        "title": "Modifier les droits d'accès pour {name}",
+        "description": "La modification prend effet immédiatement.",
+        "action": "Modifier les droits d'accès"
+      },
+      "remove": {
+        "title": "Supprimer {name} ?",
+        "description": "Ils sont immédiatement déconnectés et ne peuvent plus ouvrir la console.",
+        "action": "Supprimer l'accès"
+      }
+    },
+    "activity": {
+      "title": "Activité",
+      "description": "Que s'est-il passé sur cette console ?",
+      "about": "À propos",
+      "loadError": "Impossible de charger l'activité"
+    },
+    "actions": {
+      "signed_in": "Connecté",
+      "sign_in_refused": "Adresse e-mail ou mot de passe incorrect(e)",
+      "code_refused": "Code incorrect",
+      "password_set": "Choisissez un mot de passe",
+      "member_invited": "A accordé l'accès",
+      "member_role_changed": "Modification des conditions d'accès",
+      "member_removed": "Accès supprimé",
+      "school_created": "A fondé une école",
+      "school_invited": "J'ai invité un administrateur",
+      "school_suspended": "Exclusion d'un établissement scolaire",
+      "school_reopened": "Réouverture d'une école",
+      "request_approved": "A approuvé une demande",
+      "request_declined": "A rejeté une demande"
+    }
+  },
+  "requestSchool": {
+    "title": "Venez découvrir Athena avec votre établissement scolaire",
+    "description": "Parlez-nous de votre établissement. Nous examinons chaque demande avant de créer un établissement.",
+    "country": "Pays",
+    "phone": "Numéro de téléphone",
+    "note": "Y a-t-il quelque chose que nous devrions savoir ?",
+    "submit": "Envoyer une demande",
+    "error": "La demande n'a pas pu être envoyée. Veuillez réessayer.",
+    "sentTitle": "Consultez votre boîte de réception",
+    "sent": "Nous vous avons envoyé un lien vers {email}. Cliquez dessus pour valider votre demande. Il est valable pendant 3 jours.",
+    "haveOne": "Mon établissement utilise déjà Athena",
+    "newHere": "Votre établissement n'est-il pas encore sur Athena ?",
+    "ask": "Demander à rejoindre le groupe",
+    "confirm": {
+      "title": "Confirmez votre demande",
+      "text": "Cela nous permet de vérifier que cette adresse e-mail vous appartient. Nous examinons ensuite votre demande.",
+      "action": "Confirmer la demande",
+      "doneTitle": "Demande confirmée",
+      "done": "Nous examinerons la demande concernant {name} et vous enverrons notre réponse par e-mail.",
+      "error": "Ce lien n'est pas valide. Veuillez envoyer une nouvelle demande.",
+      "again": "Envoyer une nouvelle demande"
     }
   }
 }

@@ -1,0 +1,2041 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "1311ccb7-e2c9-4801-b411-902be0992c1d",
+  "prevIds": [
+    "37037b76-befa-4d0b-92d2-538adaed4704"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "platform"
+      ],
+      "writes": [
+        "s|sch|platform",
+        "n|sch|platform",
+        "e|sch|platform"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "platform",
+        "console_action"
+      ],
+      "writes": [
+        "s|enum|platform.console_action",
+        "n|enum|platform.console_action",
+        "e|enum|platform.console_action",
+        "n|type|platform.console_action"
+      ],
+      "reads": [
+        "n|sch|platform"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "platform",
+        "operator_role"
+      ],
+      "writes": [
+        "s|enum|platform.operator_role",
+        "n|enum|platform.operator_role",
+        "e|enum|platform.operator_role",
+        "n|type|platform.operator_role"
+      ],
+      "reads": [
+        "n|sch|platform"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "platform",
+        "operator_token_purpose"
+      ],
+      "writes": [
+        "s|enum|platform.operator_token_purpose",
+        "n|enum|platform.operator_token_purpose",
+        "e|enum|platform.operator_token_purpose",
+        "n|type|platform.operator_token_purpose"
+      ],
+      "reads": [
+        "n|sch|platform"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "platform",
+        "school_request_status"
+      ],
+      "writes": [
+        "s|enum|platform.school_request_status",
+        "n|enum|platform.school_request_status",
+        "e|enum|platform.school_request_status",
+        "n|type|platform.school_request_status"
+      ],
+      "reads": [
+        "n|sch|platform"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "platform",
+        "events"
+      ],
+      "writes": [
+        "s|tbl|platform.events",
+        "n|tbl|platform.events",
+        "e|tbl|platform.events",
+        "n|rel|platform.events",
+        "n|type|platform.events",
+        "n|rel|platform.events_pkey"
+      ],
+      "reads": [
+        "n|sch|platform",
+        "n|enum|platform.console_action"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operator_recovery_codes"
+      ],
+      "writes": [
+        "s|tbl|platform.operator_recovery_codes",
+        "n|tbl|platform.operator_recovery_codes",
+        "e|tbl|platform.operator_recovery_codes",
+        "n|rel|platform.operator_recovery_codes",
+        "n|type|platform.operator_recovery_codes",
+        "n|rel|platform.operator_recovery_codes_pkey"
+      ],
+      "reads": [
+        "n|sch|platform"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operator_sessions"
+      ],
+      "writes": [
+        "s|tbl|platform.operator_sessions",
+        "n|tbl|platform.operator_sessions",
+        "e|tbl|platform.operator_sessions",
+        "n|rel|platform.operator_sessions",
+        "n|type|platform.operator_sessions",
+        "n|rel|platform.operator_sessions_pkey"
+      ],
+      "reads": [
+        "n|sch|platform"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operator_tokens"
+      ],
+      "writes": [
+        "s|tbl|platform.operator_tokens",
+        "n|tbl|platform.operator_tokens",
+        "e|tbl|platform.operator_tokens",
+        "n|rel|platform.operator_tokens",
+        "n|type|platform.operator_tokens",
+        "n|rel|platform.operator_tokens_pkey",
+        "n|rel|platform.operator_tokens_token_hash_key"
+      ],
+      "reads": [
+        "n|sch|platform",
+        "n|enum|platform.operator_token_purpose"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operators"
+      ],
+      "writes": [
+        "s|tbl|platform.operators",
+        "n|tbl|platform.operators",
+        "e|tbl|platform.operators",
+        "n|rel|platform.operators",
+        "n|type|platform.operators",
+        "n|rel|platform.operators_pkey",
+        "n|rel|platform.operators_email_key"
+      ],
+      "reads": [
+        "n|sch|platform",
+        "n|enum|platform.operator_role"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "platform",
+        "school_requests"
+      ],
+      "writes": [
+        "s|tbl|platform.school_requests",
+        "n|tbl|platform.school_requests",
+        "e|tbl|platform.school_requests",
+        "n|rel|platform.school_requests",
+        "n|type|platform.school_requests",
+        "n|rel|platform.school_requests_pkey",
+        "n|rel|platform.school_requests_token_hash_key"
+      ],
+      "reads": [
+        "n|sch|platform",
+        "n|enum|platform.school_request_status",
+        "n|enum|tenant.locale"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "platform",
+        "events",
+        "platform_events_time_idx"
+      ],
+      "writes": [
+        "s|idx|platform.platform_events_time_idx",
+        "n|idx|platform.platform_events_time_idx",
+        "e|idx|platform.platform_events_time_idx",
+        "n|rel|platform.platform_events_time_idx"
+      ],
+      "reads": [
+        "n|tbl|platform.events",
+        "n|sch|platform",
+        "n|col|platform.events.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "platform",
+        "operator_recovery_codes",
+        "platform_operator_recovery_codes_operator_idx"
+      ],
+      "writes": [
+        "s|idx|platform.platform_operator_recovery_codes_operator_idx",
+        "n|idx|platform.platform_operator_recovery_codes_operator_idx",
+        "e|idx|platform.platform_operator_recovery_codes_operator_idx",
+        "n|rel|platform.platform_operator_recovery_codes_operator_idx"
+      ],
+      "reads": [
+        "n|tbl|platform.operator_recovery_codes",
+        "n|sch|platform",
+        "n|col|platform.operator_recovery_codes.operator_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "platform",
+        "operator_sessions",
+        "platform_operator_sessions_operator_idx"
+      ],
+      "writes": [
+        "s|idx|platform.platform_operator_sessions_operator_idx",
+        "n|idx|platform.platform_operator_sessions_operator_idx",
+        "e|idx|platform.platform_operator_sessions_operator_idx",
+        "n|rel|platform.platform_operator_sessions_operator_idx"
+      ],
+      "reads": [
+        "n|tbl|platform.operator_sessions",
+        "n|sch|platform",
+        "n|col|platform.operator_sessions.operator_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "platform",
+        "operator_tokens",
+        "platform_operator_tokens_operator_idx"
+      ],
+      "writes": [
+        "s|idx|platform.platform_operator_tokens_operator_idx",
+        "n|idx|platform.platform_operator_tokens_operator_idx",
+        "e|idx|platform.platform_operator_tokens_operator_idx",
+        "n|rel|platform.platform_operator_tokens_operator_idx"
+      ],
+      "reads": [
+        "n|tbl|platform.operator_tokens",
+        "n|sch|platform",
+        "n|col|platform.operator_tokens.operator_id",
+        "n|col|platform.operator_tokens.purpose",
+        "n|col|platform.operator_tokens.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "platform",
+        "school_requests",
+        "platform_school_requests_status_idx"
+      ],
+      "writes": [
+        "s|idx|platform.platform_school_requests_status_idx",
+        "n|idx|platform.platform_school_requests_status_idx",
+        "e|idx|platform.platform_school_requests_status_idx",
+        "n|rel|platform.platform_school_requests_status_idx"
+      ],
+      "reads": [
+        "n|tbl|platform.school_requests",
+        "n|sch|platform",
+        "n|col|platform.school_requests.status",
+        "n|col|platform.school_requests.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "platform",
+        "school_requests",
+        "platform_school_requests_email_idx"
+      ],
+      "writes": [
+        "s|idx|platform.platform_school_requests_email_idx",
+        "n|idx|platform.platform_school_requests_email_idx",
+        "e|idx|platform.platform_school_requests_email_idx",
+        "n|rel|platform.platform_school_requests_email_idx"
+      ],
+      "reads": [
+        "n|tbl|platform.school_requests",
+        "n|sch|platform",
+        "n|col|platform.school_requests.admin_email",
+        "n|col|platform.school_requests.created_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operator_recovery_codes"
+      ],
+      "writes": [
+        "s|fk|platform.operator_recovery_codes.operator_recovery_codes_operator_id_operators_id_fkey",
+        "n|fk|platform.operator_recovery_codes.operator_recovery_codes_operator_id_operators_id_fkey",
+        "e|fk|platform.operator_recovery_codes.operator_recovery_codes_operator_id_operators_id_fkey",
+        "n|con|platform.operator_recovery_codes.operator_recovery_codes_operator_id_operators_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|platform.operator_recovery_codes",
+        "n|sch|platform",
+        "n|tbl|platform.operators",
+        "n|sch|platform",
+        "n|col|platform.operator_recovery_codes.operator_id",
+        "n|col|platform.operators.id",
+        "e|uniqueness|platform.operators.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operator_sessions"
+      ],
+      "writes": [
+        "s|fk|platform.operator_sessions.operator_sessions_operator_id_operators_id_fkey",
+        "n|fk|platform.operator_sessions.operator_sessions_operator_id_operators_id_fkey",
+        "e|fk|platform.operator_sessions.operator_sessions_operator_id_operators_id_fkey",
+        "n|con|platform.operator_sessions.operator_sessions_operator_id_operators_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|platform.operator_sessions",
+        "n|sch|platform",
+        "n|tbl|platform.operators",
+        "n|sch|platform",
+        "n|col|platform.operator_sessions.operator_id",
+        "n|col|platform.operators.id",
+        "e|uniqueness|platform.operators.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operator_tokens"
+      ],
+      "writes": [
+        "s|fk|platform.operator_tokens.operator_tokens_operator_id_operators_id_fkey",
+        "n|fk|platform.operator_tokens.operator_tokens_operator_id_operators_id_fkey",
+        "e|fk|platform.operator_tokens.operator_tokens_operator_id_operators_id_fkey",
+        "n|con|platform.operator_tokens.operator_tokens_operator_id_operators_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|platform.operator_tokens",
+        "n|sch|platform",
+        "n|tbl|platform.operators",
+        "n|sch|platform",
+        "n|col|platform.operator_tokens.operator_id",
+        "n|col|platform.operators.id",
+        "e|uniqueness|platform.operators.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "platform",
+        "school_requests"
+      ],
+      "writes": [
+        "s|fk|platform.school_requests.school_requests_decided_by_operator_id_operators_id_fkey",
+        "n|fk|platform.school_requests.school_requests_decided_by_operator_id_operators_id_fkey",
+        "e|fk|platform.school_requests.school_requests_decided_by_operator_id_operators_id_fkey",
+        "n|con|platform.school_requests.school_requests_decided_by_operator_id_operators_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|platform.school_requests",
+        "n|sch|platform",
+        "n|tbl|platform.operators",
+        "n|sch|platform",
+        "n|col|platform.school_requests.decided_by_operator_id",
+        "n|col|platform.operators.id",
+        "e|uniqueness|platform.operators.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "platform",
+        "events"
+      ],
+      "writes": [
+        "s|pol|platform.events.console_only",
+        "n|pol|platform.events.console_only",
+        "e|pol|platform.events.console_only"
+      ],
+      "reads": [
+        "n|tbl|platform.events",
+        "n|sch|platform",
+        "e|rls|platform.events"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operator_recovery_codes"
+      ],
+      "writes": [
+        "s|pol|platform.operator_recovery_codes.console_only",
+        "n|pol|platform.operator_recovery_codes.console_only",
+        "e|pol|platform.operator_recovery_codes.console_only"
+      ],
+      "reads": [
+        "n|tbl|platform.operator_recovery_codes",
+        "n|sch|platform",
+        "e|rls|platform.operator_recovery_codes"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operator_sessions"
+      ],
+      "writes": [
+        "s|pol|platform.operator_sessions.console_only",
+        "n|pol|platform.operator_sessions.console_only",
+        "e|pol|platform.operator_sessions.console_only"
+      ],
+      "reads": [
+        "n|tbl|platform.operator_sessions",
+        "n|sch|platform",
+        "e|rls|platform.operator_sessions"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operator_tokens"
+      ],
+      "writes": [
+        "s|pol|platform.operator_tokens.console_only",
+        "n|pol|platform.operator_tokens.console_only",
+        "e|pol|platform.operator_tokens.console_only"
+      ],
+      "reads": [
+        "n|tbl|platform.operator_tokens",
+        "n|sch|platform",
+        "e|rls|platform.operator_tokens"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "platform",
+        "operators"
+      ],
+      "writes": [
+        "s|pol|platform.operators.console_only",
+        "n|pol|platform.operators.console_only",
+        "e|pol|platform.operators.console_only"
+      ],
+      "reads": [
+        "n|tbl|platform.operators",
+        "n|sch|platform",
+        "e|rls|platform.operators"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "platform",
+        "school_requests"
+      ],
+      "writes": [
+        "s|pol|platform.school_requests.console_only",
+        "n|pol|platform.school_requests.console_only",
+        "e|pol|platform.school_requests.console_only"
+      ],
+      "reads": [
+        "n|tbl|platform.school_requests",
+        "n|sch|platform",
+        "e|rls|platform.school_requests"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "platform",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "events",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "operator_recovery_codes",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "operator_sessions",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "operator_tokens",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "operators",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "school_requests",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "console_action",
+        "values": [
+          "signed_in",
+          "sign_in_refused",
+          "code_refused",
+          "password_set",
+          "member_invited",
+          "member_role_changed",
+          "member_removed",
+          "school_created",
+          "school_invited",
+          "school_suspended",
+          "school_reopened",
+          "request_approved",
+          "request_declined"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "operator_role",
+        "values": [
+          "owner",
+          "member"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "operator_token_purpose",
+        "values": [
+          "password",
+          "sign_in_challenge"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "name": "school_request_status",
+        "values": [
+          "unconfirmed",
+          "pending",
+          "approved",
+          "declined"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "action",
+        "type": "console_action",
+        "typeSchema": "platform",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "operator_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "operator_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "subject",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "ip",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_recovery_codes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_recovery_codes",
+        "name": "operator_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_recovery_codes",
+        "name": "code_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_recovery_codes",
+        "name": "used_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_recovery_codes",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "operator_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "last_seen_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "ip",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "user_agent",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "operator_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "purpose",
+        "type": "operator_token_purpose",
+        "typeSchema": "platform",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "token_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "attempts",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "used_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "role",
+        "type": "operator_role",
+        "typeSchema": "platform",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'member'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "password_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "totp_secret_ciphertext",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "totp_confirmed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "totp_last_step",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "last_login_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "status",
+        "type": "school_request_status",
+        "typeSchema": "platform",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'unconfirmed'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "slug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "country_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "timezone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "default_locale",
+        "type": "locale",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'en'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "admin_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "admin_email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "token_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "confirmed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "decided_by_operator_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "decided_by_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "decided_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "decline_reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "school_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "platform_events_time_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_recovery_codes",
+        "name": "platform_operator_recovery_codes_operator_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "operator_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "platform_operator_sessions_operator_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "operator_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "platform_operator_tokens_operator_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "operator_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "purpose",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "platform_school_requests_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "platform_school_requests_email_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "admin_email",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_recovery_codes",
+        "name": "operator_recovery_codes_operator_id_operators_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "operator_id"
+        ],
+        "schemaTo": "platform",
+        "tableTo": "operators",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "operator_sessions_operator_id_operators_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "operator_id"
+        ],
+        "schemaTo": "platform",
+        "tableTo": "operators",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "operator_tokens_operator_id_operators_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "operator_id"
+        ],
+        "schemaTo": "platform",
+        "tableTo": "operators",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "school_requests_decided_by_operator_id_operators_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "decided_by_operator_id"
+        ],
+        "schemaTo": "platform",
+        "tableTo": "operators",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "events_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_recovery_codes",
+        "name": "operator_recovery_codes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "operator_sessions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "operator_tokens_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "operators_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "school_requests_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "operator_tokens_token_hash_key",
+        "nameExplicit": false,
+        "columns": [
+          "token_hash"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "operators_email_key",
+        "nameExplicit": false,
+        "columns": [
+          "email"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "school_requests_token_hash_key",
+        "nameExplicit": false,
+        "columns": [
+          "token_hash"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "events",
+        "name": "console_only",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "current_setting('app.console', true) = 'on'",
+        "withCheck": "current_setting('app.console', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_recovery_codes",
+        "name": "console_only",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "current_setting('app.console', true) = 'on'",
+        "withCheck": "current_setting('app.console', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_sessions",
+        "name": "console_only",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "current_setting('app.console', true) = 'on'",
+        "withCheck": "current_setting('app.console', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operator_tokens",
+        "name": "console_only",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "current_setting('app.console', true) = 'on'",
+        "withCheck": "current_setting('app.console', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "operators",
+        "name": "console_only",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "current_setting('app.console', true) = 'on'",
+        "withCheck": "current_setting('app.console', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "platform",
+        "table": "school_requests",
+        "name": "console_only",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "current_setting('app.console', true) = 'on'",
+        "withCheck": "current_setting('app.console', true) = 'on'",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

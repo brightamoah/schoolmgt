@@ -115,15 +115,15 @@ watch(sidebarGroupOpenValues, (next, prev) => {
             tooltip
             popover
             :ui="{
-              list: 'space-y-0.5',
-              linkLeadingIcon: collapsed ? 'size-4.5' : 'size-4',
+              list: 'space-y-1',
+              linkLeadingIcon: collapsed ? 'size-5' : 'size-4.5',
               linkTrailingIcon: 'size-4',
               link: collapsed
-                ? 'rounded-lg px-0 py-2 lg:py-1.5 justify-center transition-[color,background-color,box-shadow,padding] duration-250 ease-out-expo data-active:bg-default data-active:shadow-surface data-active:ring data-active:ring-default dark:data-active:bg-elevated'
-                : 'rounded-lg px-2.5 py-2 lg:py-1.5 text-[13px]/[18px] gap-2 transition-[color,background-color,box-shadow,padding] duration-250 ease-out-expo data-active:bg-default data-active:shadow-surface data-active:ring data-active:ring-default dark:data-active:bg-elevated',
-              childList: 'ms-4 mt-1 mb-1.5 space-y-0.5 border-s border-default/80 ps-2 [&_a]:text-xs/[18px] lg:[&_a]:py-1',
-              childLink: 'rounded-md px-2 py-1.5 lg:py-1 text-xs/[18px]',
-              childLinkIcon: 'size-3.5 mt-0.5',
+                ? 'rounded-lg px-0 py-2.5 lg:py-2 justify-center transition-[color,background-color,box-shadow,padding] duration-250 ease-out-expo data-active:bg-default data-active:shadow-surface data-active:ring data-active:ring-default dark:data-active:bg-elevated'
+                : 'rounded-lg px-3 py-2.5 lg:py-2 text-sm gap-2.5 transition-[color,background-color,box-shadow,padding] duration-250 ease-out-expo data-active:bg-default data-active:shadow-surface data-active:ring data-active:ring-default dark:data-active:bg-elevated',
+              childList: 'ms-4 mt-1 mb-2 space-y-0.5 border-s border-default/80 ps-2.5 [&_a]:text-[13px]/[20px] lg:[&_a]:py-1.5',
+              childLink: 'rounded-md px-2.5 py-2 lg:py-1.5 text-[13px]/[20px]',
+              childLinkIcon: 'size-4 mt-0.5',
             }"
           />
         </div>
@@ -138,12 +138,12 @@ watch(sidebarGroupOpenValues, (next, prev) => {
             orientation="vertical"
             tooltip
             :ui="{
-              list: 'space-y-0.5',
-              linkLeadingIcon: collapsed ? 'size-4.5' : 'size-4',
+              list: 'space-y-1',
+              linkLeadingIcon: collapsed ? 'size-5' : 'size-4.5',
               linkTrailingIcon: 'size-4',
               link: collapsed
-                ? 'rounded-lg px-0 py-2 lg:py-1.5 justify-center transition-[color,background-color,padding] duration-250 ease-out-expo'
-                : 'rounded-lg px-2.5 py-2 lg:py-1.5 text-[13px]/[18px] gap-2 transition-[color,background-color,padding] duration-250 ease-out-expo',
+                ? 'rounded-lg px-0 py-2.5 lg:py-2 justify-center transition-[color,background-color,padding] duration-250 ease-out-expo'
+                : 'rounded-lg px-3 py-2.5 lg:py-2 text-sm gap-2.5 transition-[color,background-color,padding] duration-250 ease-out-expo',
             }"
           />
         </div>

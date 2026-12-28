@@ -103,3 +103,11 @@ export async function addSchoolAddress(db: DbClient, tenantId: string, host: str
     .returning({ id: tenantDomains.id });
   return rows.length > 0;
 }
+
+export async function isSchoolSlugTaken(db: DbClient, slug: string): Promise<boolean> {
+  const school = await db.query.tenants.findFirst({
+    where: { slug },
+    columns: { id: true },
+  });
+  return school !== undefined;
+}

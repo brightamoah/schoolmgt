@@ -47,7 +47,7 @@ watch(open, (value) => {
     roleIds.value = [...currentIds.value];
     void loadRoles();
   }
-});
+}, { immediate: true });
 
 const roleItems = computed<SelectMenuItem[]>(() =>
   assignableRoleSchema.options

@@ -279,10 +279,10 @@ function onSaved(academicYearId: string) {
         :rows="4"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="years.length === 0"
         key="need-year"
-        variant="naked"
+        icon="i-lucide-calendar-range"
         :title="t('academics.classes.needYear.title')"
         :description="t('academics.classes.needYear.description')"
         :actions="[{ label: t('academics.classes.needYear.action'), to: localePath('/academics'), icon: 'i-lucide-calendar-range' }]"
@@ -297,10 +297,10 @@ function onSaved(academicYearId: string) {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="classes.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-users-round"
         :title="t('academics.classes.empty.title')"
         :description="t('academics.classes.empty.description')"
         :actions="canManage && !yearClosed ? [{ label: t('academics.classes.add'), icon: 'i-lucide-plus', onClick: () => openForm(null) }] : []"

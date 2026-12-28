@@ -412,19 +412,19 @@ useUnsavedChanges(() =>
         @retry="retry"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="!current"
         key="no-school"
-        variant="naked"
+        icon="i-lucide-school"
         :title="t('academics.noSchool.title')"
         :description="t('academics.noSchool.description')"
         class="surface py-16"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="!fromYear || !toYear"
         key="no-year"
-        variant="naked"
+        icon="i-lucide-calendar-range"
         :title="t('learners.yearMove.noYear.title')"
         :description="t('learners.yearMove.noYear.description')"
         :actions="can('academics.manage')
@@ -433,10 +433,10 @@ useUnsavedChanges(() =>
         class="surface py-16"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="rows.length === 0"
         key="nobody"
-        variant="naked"
+        icon="i-lucide-users-round"
         :title="t('learners.yearMove.nobody.title', { year: fromYear.name })"
         :description="t('learners.yearMove.nobody.description')"
         class="surface py-16"

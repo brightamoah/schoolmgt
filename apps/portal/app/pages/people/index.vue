@@ -10,46 +10,30 @@ const confirm = useConfirm();
 const { run } = useApiAction();
 
 const canManage = computed<boolean>(() => can("people.manage"));
-const PAGE_SIZE = 25;
 
 const group = ref<MemberGroup>("all");
-const search = ref<string>("");
-const debouncedSearch = ref<string>("");
-let searchTimer: ReturnType<typeof setTimeout> | undefined;
-
-// Wait for a pause in typing before asking the server.
-watch(search, (value) => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => {
-    debouncedSearch.value = value;
-  }, 300);
-});
-onBeforeUnmount(() => clearTimeout(searchTimer));
-const page = ref<number>(1);
 const inviteOpen = ref<boolean>(false);
 const roleOpen = ref<boolean>(false);
 const editing = ref<Member | null>(null);
 
-watch([group, debouncedSearch], () => {
-  page.value = 1;
+const {
+  data,
+  rows: members,
+  total,
+  error,
+  refresh,
+  loading,
+  updating,
+  search,
+  page,
+  sorting,
+  header,
+} = usePagedList<MemberListResponse>("/api/people/members", {
+  name: "people-members",
+  filters: () => ({ group: group.value }),
+  searchIn: member => [member.name, member.email],
+  id: member => member.user_id,
 });
-
-const { data, status, error, refresh } = useFetch<MemberListResponse>("/api/people/members", {
-  method: "GET",
-  key: () => `people-members-${group.value}-${debouncedSearch.value.trim()}-${page.value}`,
-  query: {
-    group,
-    search: computed(() => debouncedSearch.value.trim() || undefined),
-    page,
-    page_size: PAGE_SIZE,
-  },
-  lazy: true,
-  getCachedData: getCachedFetchData,
-});
-
-const members = computed<Member[]>(() => data.value?.data ?? []);
-const total = computed<number>(() => data.value?.meta.total ?? 0);
-const loading = computed<boolean>(() => status.value === "pending" && !data.value);
 
 const STATUS_COLOR: Record<MembershipStatus, BadgeProps["color"]> = {
   invited: "warning",
@@ -72,19 +56,19 @@ const groupItems = computed<TabsItem[]>(() =>
 const columns = computed<TableColumn<Member>[]>(() => [
   {
     accessorKey: "name",
-    header: t("people.members.columns.name"),
+    header: header(t("people.members.columns.name")),
   },
   {
     accessorKey: "role",
-    header: t("people.members.columns.role"),
+    header: header(t("people.members.columns.role")),
   },
   {
     accessorKey: "status",
-    header: t("people.members.columns.status"),
+    header: header(t("people.members.columns.status")),
   },
   {
     accessorKey: "last_login_at",
-    header: t("people.members.columns.lastLogin"),
+    header: header(t("people.members.columns.lastLogin")),
   },
   createActionsColumn(t("common.more"), row => canManage.value
     ? actions(row)
@@ -241,16 +225,18 @@ function actions(member: Member): DropdownMenuItem[][] {
         v-else
         key="table"
         v-model:page="page"
+        v-model:sorting="sorting"
         :data="members"
         :columns="columns"
-        :loading="status === 'pending'"
+        :loading="updating"
         :total="total"
-        :page-size="PAGE_SIZE"
+        loaded
+        :page-size="LIST_PAGE"
         :on-select="onSelect"
       >
         <template #empty>
-          <UEmpty
-            variant="naked"
+          <AppEmpty
+            icon="i-lucide-users"
             :title="t('people.members.empty.title')"
             :description="t('people.members.empty.description')"
           />

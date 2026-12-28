@@ -70,10 +70,10 @@ async function onPaid(payment: Payment) {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="summary && summary.billed_minor === 0 && summary.collected_minor === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-wallet"
         :title="t('fees.overview.empty.title')"
         :description="t('fees.overview.empty.description')"
         :actions="can('finance.manage')

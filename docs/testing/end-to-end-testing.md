@@ -474,6 +474,10 @@ Sign in as the **administrator** (or a bursar).
 | 12a-2.6 | Settings › Assessment | Each scheme is a card with a 0–100 scale; choosing it opens every grade in a side panel |
 | 12a-2.7 | Open a list with more than 10 entries, such as Subjects | "Showing 1–10 of …" with page buttons; clicking a column title sorts |
 | 12a-2.8 | Stop one service and open a page that uses it | A calm message says what could not be loaded, with **Try again** |
+| 12a-2.9 | Learners: type a name in the search | The list narrows at once, without waiting |
+| 12a-2.10 | A school with more than 200 learners: go to page 8, then 11 | Page 11 opens at once; the Network tab shows `page=2` was asked for on page 8 |
+| 12a-2.11 | Open Learners, edit a learner on their page, go back to the list | The list shows the change without a refresh |
+| 12a-2.12 | People › Members: open someone who is not a teacher | The first opening already shows their own role |
 
 ## 12b. Organogram
 
@@ -606,34 +610,35 @@ curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:3008/internal/v1/dash
 curl -s -o /dev/null -w "%{http_code}\n" "http://akoma.localhost:3000/api/dashboard"
 ```
 
-### Creating schools
+### The owner console and new schools
 
-Make the demo administrator a system owner on the **test branch**, as the owner role, in the Neon SQL editor:
-
-```sql
-insert into identity.platform_admins (user_id)
-select id from identity.users where email = 'admin@akoma.localhost'
-on conflict (user_id) do nothing;
-```
+Add yourself as an owner on the **test branch** with the SQL in the hosting guide, 6.2, using an inbox you can open.
+The console is at `http://console.localhost:3000`, and the system's own address is `http://athena.localhost:3000`.
 
 | # | Do | Expect |
 |---|---|---|
-| 14.6 | Sign in as another Akoma account | No **System** group in the menu; `/platform/schools` returns to the dashboard |
-| 14.7 | Sign in as the demo administrator without two-step sign-in and open **System → All schools** | You are asked to turn on two-step sign-in first |
-| 14.8 | Turn it on in **Settings → Security**, then open the page again | Every school is listed |
-| 14.9 | **Create school**: type "Ridge School" | The short name fills in as `ridge-school`, with the address below it |
-| 14.10 | Change the short name to `www`, then to `akoma` and send | Refused as reserved; then "Another school already uses the short name akoma" |
-| 14.11 | Create it with your own email as administrator | "School created"; an email arrives with a link to `ridge-school.localhost:3000` |
-| 14.12 | Open the school in the list, correct the email and send again | The first link no longer works |
-| 14.13 | Accept the new link and sign in | An empty school, and no **System** group |
-| 14.14 | Open the school in the list again | It has an administrator, and the invitation form is gone |
+| 14.6 | Signed in as the Akoma administrator, open `akoma.localhost:3000/console/schools` | "Page not found"; the menu has nothing about other schools |
+| 14.7 | Open the console and sign in with the Akoma administrator's email and password | Refused |
+| 14.8 | Choose **First time here, or forgot your password?** and enter your email | An email with a link; the link opens a page to choose a password |
+| 14.9 | Sign in, scan the code and enter the six digits | Ten recovery codes, then **Requests** |
+| 14.10 | On the system's address open **Find your school**, then ask for a school with your own email | "Check your email"; nothing under **Requests** yet |
+| 14.11 | Open the link in that email and confirm | The request appears under **Requests**, and you get an email about it |
+| 14.12 | Open it, choose **Review and approve**, and change the short name to `akoma` | Refused: another school uses it; the request stays |
+| 14.13 | Approve it with a free short name | "School created"; the invitation arrives. Accept it and sign in: an empty school |
+| 14.14 | Send another request and decline it with a reason | The person gets an email with that reason |
+| 14.15 | **Schools → Create school** with the short name `console`, then a free one | Refused as reserved; then created |
+| 14.16 | **Team → Add person** with a wrong code, then the right one | Refused; then an email goes to the new person |
+| 14.17 | Sign in as that member | Requests and Schools only; `/console/team` returns to Requests |
+| 14.18 | Remove the member while they are signed in | Their next click shows the sign-in page |
+| 14.19 | Leave the console alone for 31 minutes, then click something | You are asked to sign in again |
+| 14.20 | **Activity** | Everything above, with who and when |
 
 ## 15. When something fails
 
 | Symptom | Likely cause |
 |---|---|
 | `relation "assessment…" does not exist` or a 502 on Assessment | The latest migrations are not applied to the database the services use |
-| Every signed-in page fails and the identity log says `platform_admins` does not exist | Run `pnpm db:migrate` as the owner role |
+| Signing in to the console fails and the identity log says `platform.operators` does not exist | Run `pnpm db:migrate` as the owner role |
 | `permission denied for schema …` | Grants in 1.4 are missing |
 | 500 "NITRO_INTERNAL_SERVICE_TOKEN is required" | A `.env` is missing the token, or the service was not restarted |
 | `401 INTERNAL_AUTH_REQUIRED` | The portal's and services' tokens differ |
@@ -655,7 +660,8 @@ These cannot be tested locally. Run them on the hosted staging site first.
 | 16.3 | Repeat 4.3 | Still limited: the Cloudflare rate limiter is working |
 | 16.4 | Check the session cookie in the browser | `Secure`, `HttpOnly`, and no `Domain` value |
 | 16.5 | Repeat section 14 with two real hostnames | Same results |
-| 16.6 | Run `pnpm db:rls-check` with the production runtime role | All `PASS` |
+| 16.6 | Fees › Invoices › **Export**, and Export on a learner's Fees tab | The invoices open in a new tab, also after pressing F5 |
+| 16.7 | Run `pnpm db:rls-check` with the production runtime role | All `PASS` |
 
 ## 17. Not built yet, so not tested here
 

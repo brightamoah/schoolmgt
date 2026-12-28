@@ -133,10 +133,10 @@ async function remove(scheme: GradingScheme) {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="!current"
         key="no-school"
-        variant="naked"
+        icon="i-lucide-school"
         :title="t('academics.noSchool.title')"
         :description="t('academics.noSchool.description')"
         class="surface py-16"

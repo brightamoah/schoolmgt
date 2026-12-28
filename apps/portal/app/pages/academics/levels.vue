@@ -174,10 +174,10 @@ function onSaved() {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="levels.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-layers"
         :title="t('academics.levels.empty.title', { levels: terms.levels.toLowerCase() })"
         :description="t('academics.levels.empty.description')"
         :actions="canManage

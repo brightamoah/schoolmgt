@@ -38,6 +38,7 @@ describe("school short names", () => {
       "admin",
       "ridge-staging",
       "ridge-prod",
+      "console",
     ]) {
       expect(schoolSlugSchema.safeParse(slug).success).toBe(false);
     }

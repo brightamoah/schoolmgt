@@ -208,10 +208,10 @@ function print() {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="week && week.day.slots.length === 0 && week.activities.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-clock"
         :title="t('schedule.week.noDay.title')"
         :description="can('schedule.manage') ? t('schedule.week.noDay.manager') : t('schedule.week.noDay.description')"
         :actions="can('schedule.manage') ? [{ label: t('schedule.week.noDay.action'), to: localePath('/schedule/day'), icon: 'i-lucide-clock' }] : []"

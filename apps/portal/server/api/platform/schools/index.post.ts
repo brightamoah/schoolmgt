@@ -2,20 +2,20 @@ import { createSchoolRequestSchema, platformSchoolChangedResponseSchema } from "
 import { defineHandler, readValidatedBody } from "nuxt/server";
 
 export default defineHandler(async (event) => {
-  const session = await requirePlatformAdmin(event);
+  const operator = requireOperator(event);
   const input = await readValidatedBody(event, createSchoolRequestSchema.parse);
   // Every school sends an email.
-  await enforceRateLimit(event, "platform-school", session.user.id);
+  await enforceRateLimit(event, "platform-school", operator.id);
 
-  return answerSchoolChange(event, await identityRequest(
+  return answerSchoolChange(event, await consoleRequest(
     event,
-    session,
+    operator.sessionId,
     {
       method: "POST",
-      path: "platform/schools",
+      path: "schools",
       body: {
         ...input,
-        app_url: getTenantAppUrl(event, await resolveTenant(event)),
+        app_url: getSystemUrl(event),
       },
     },
     payload => platformSchoolChangedResponseSchema.parse(payload),

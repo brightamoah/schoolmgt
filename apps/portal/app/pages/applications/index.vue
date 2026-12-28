@@ -18,18 +18,10 @@ const terms = useAcademicTerms();
 const { can } = usePermissions();
 const { run, pending } = useApiAction();
 
-const PAGE_SIZE = 25;
 const ALL = "all";
-const search = ref<string>("");
-const term = useDebounced(search);
 const intakeFilter = ref<string>(ALL);
 const statusFilter = ref<ApplicationStatus | typeof ALL>(ALL);
-const page = ref<number>(1);
 const formOpen = ref<boolean>(false);
-
-watch([term, intakeFilter, statusFilter], () => {
-  page.value = 1;
-});
 
 const { data: intakeData } = useFetch<{ data: Intake[] }>("/api/applications/intakes", {
   method: "GET",
@@ -40,27 +32,37 @@ const { data: intakeData } = useFetch<{ data: Intake[] }>("/api/applications/int
 });
 const intakes = computed<Intake[]>(() => intakeData.value?.data ?? []);
 
-const { data, status, error, refresh } = useFetch<ApplicationListResponse>("/api/applications", {
-  method: "GET",
-  key: () => `applications-${institution.id}-${intakeFilter.value}-${statusFilter.value}-${term.value.trim()}-${page.value}`,
-  query: {
+const {
+  data,
+  rows,
+  total,
+  error,
+  refresh,
+  loading,
+  updating,
+  search,
+  page,
+  sorting,
+  header,
+} = usePagedList<ApplicationListResponse>("/api/applications", {
+  name: "applications",
+  filters: () => ({
     institution_id: institution.id,
-    intake_id: computed(() => intakeFilter.value === ALL
+    intake_id: intakeFilter.value === ALL
       ? undefined
-      : intakeFilter.value),
-    status: computed(() => statusFilter.value === ALL
+      : intakeFilter.value,
+    status: statusFilter.value === ALL
       ? undefined
-      : statusFilter.value),
-    search: computed(() => term.value.trim() || undefined),
-    page,
-    page_size: PAGE_SIZE,
-  },
-  lazy: true,
-  getCachedData: getCachedFetchData,
+      : statusFilter.value,
+  }),
+  searchIn: item => [
+    item.first_name,
+    item.last_name,
+    item.reference,
+    item.guardian_phone,
+  ],
+  id: item => item.id,
 });
-const rows = computed<ApplicationSummary[]>(() => data.value?.data ?? []);
-const total = computed<number>(() => data.value?.meta.total ?? 0);
-const loading = computed<boolean>(() => status.value === "pending" && !data.value);
 
 const intakeItems = computed<SelectMenuItem[]>(() => [
   {
@@ -123,20 +125,28 @@ const columns = computed<TableColumn<ApplicationSummary>[]>(() => [
     : []),
   {
     id: "child",
-    header: t("applications.list.child"),
+    accessorFn: item => `${item.first_name} ${item.last_name}`,
+    header: header(t("applications.list.child")),
   },
-  { id: "level", header: terms.value.level },
+  {
+    accessorKey: "level_name",
+    id: "level",
+    header: header(terms.value.level),
+  },
   {
     id: "guardian",
-    header: t("applications.list.guardian"),
+    accessorFn: item => item.guardian_name,
+    header: header(t("applications.list.guardian")),
   },
   {
     id: "received",
-    header: t("applications.list.received"),
+    accessorFn: item => item.submitted_at,
+    header: header(t("applications.list.received")),
   },
   {
     id: "status",
-    header: t("common.status"),
+    accessorFn: item => t(`applications.statuses.${item.status}`),
+    header: header(t("common.status")),
   },
 ]);
 
@@ -212,10 +222,10 @@ async function add(input: SubmitApplicationInput) {
         @retry="refresh()"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="intakeData && intakes.length === 0"
         key="no-intake"
-        variant="naked"
+        icon="i-lucide-users-round"
         :title="t('applications.intakes.empty.title')"
         :description="t('applications.intakes.empty.description')"
         :actions="can('admissions.manage')
@@ -228,18 +238,20 @@ async function add(input: SubmitApplicationInput) {
         v-else
         key="table"
         v-model:page="page"
+        v-model:sorting="sorting"
         v-model:row-selection="selection"
         :data="rows"
         :columns="columns"
-        :loading="status === 'pending'"
+        :loading="updating"
         :total="total"
-        :page-size="PAGE_SIZE"
+        loaded
+        :page-size="LIST_PAGE"
         :get-row-id="(item: ApplicationSummary) => item.id"
         @select="openApplication"
       >
         <template #empty>
-          <UEmpty
-            variant="naked"
+          <AppEmpty
+            icon="i-lucide-inbox"
             :title="t('applications.list.empty')"
           />
         </template>

@@ -162,10 +162,10 @@ function actions(announcement: Announcement): DropdownMenuItem[][] {
         :rows="4"
       />
 
-      <UEmpty
+      <AppEmpty
         v-else-if="items.length === 0"
         key="empty"
-        variant="naked"
+        icon="i-lucide-megaphone"
         :title="t('announcements.empty.title')"
         :description="canManage ? t('announcements.empty.manager') : t('announcements.empty.description')"
         class="surface py-16"

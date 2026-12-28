@@ -488,6 +488,13 @@ routes `student/learners/[id]/photo`, and in the portal `server/utils/photos.ts`
 | Shrinking sidebar logo | `components/app/scrollWatcher.vue`, used in `layouts/dashboard.vue` |
 | Route guards | `middleware/auth.ts`, `guest.ts`, `permission.ts`, `admin.ts`, `familyHome.ts` |
 
+- **Fresh data:** `utils/fetchCache.ts` shows cached data at once. `plugins/freshData.client.ts` notices every
+  successful change sent to `/api`, and `utils/freshness.ts` decides what is out of date: anything loaded before
+  the last change, or more than a minute ago. That is loaded again in the background, never while a form has
+  unsaved changes.
+- **Long lists:** `composables/usePagedList.ts` with `utils/pagedList.ts`. The server sends 200 rows, the table shows
+  20 per page, and page 8 of 10 asks for the next 200. Search and sorting run in the browser. The server is asked
+  when a search starts before every row is loaded; sorting first loads the rest, up to 2,000 rows.
 - The two-minute wait is per page and kept in the `athena-refresh` cookie, so the server already renders
   the button as inactive. It is a courtesy limit in the browser, not a security control.
 - `guest` covers sign-in, sign-up and forgot-password. Reset, verify and invitation pages stay open to
@@ -599,22 +606,31 @@ record) come from the service as `data.params` and are written in the reader's l
 - Portal events are best effort: if saving one fails, the change stands and the failure is logged.
 - It has no hash chain, so a database owner who removes the triggers could still alter it.
 
-## 6n-2. Creating schools (system owners)
+## 6n-2. The owner console and new schools
 
 | Piece | Where |
 |---|---|
-| Who may | `identity.platform_admins`. Its only policy allows reading, so the app cannot add anyone (hosting guide 6.2) |
-| Checks | identity: `requirePlatformAdmin` in `utils/platform.ts` (live session, listed, two-step sign-in on) |
-| Routes | identity: `routes/internal/v1/platform/schools`; portal: `server/api/platform/schools` |
+| Its own address | `NUXT_CONSOLE_URL`; `console.localhost:3000` in development. `apps/portal/server/utils/console.ts` (`guardConsole`) decides what answers there, and hides `/api/platform/**` everywhere else |
+| Accounts, sessions, requests, log | Schema `platform`, opened only by `withConsole()` in `packages/database/src/client.ts` |
+| Checks | identity: `requireOperator` in `utils/console.ts` on every route; portal: `server/utils/console.ts` |
+| Cloudflare Access | `apps/portal/server/utils/cloudflareAccess.ts` (hosting guide 6.8) |
+| Routes | identity: `routes/internal/v1/platform/**`; portal: `server/api/platform/**` |
+| Asking for a school | `pages/request-school/**`, `server/api/school-requests/**` → identity `utils/schoolRequests.ts` |
+| Creating a school | identity `utils/platform.ts` (`provisionSchool`), used by both "Create school" and "Approve" |
 | The system's own address (no school) | `apps/portal/server/utils/systemAddress.ts`, `app/middleware/school.global.ts` (which pages work without a school); `athena.localhost:3000` in development |
 | Finding a school (`/find-school`, `?tid=`) | `apps/portal/server/utils/schoolLink.ts`, `server/api/schools/search.get.ts` → `services/tenant/src/routes/internal/v1/tenants/search.get.ts` |
 | Page for an address without a school | `server/middleware/00.tenant.ts` → `app/plugins/addressError.server.ts` → `app/error.vue` |
 | Short names and addresses | `packages/contracts/src/schemas/platform/schools.ts`, plus `NITRO_SCHOOL_HOST_SUFFIX` in identity |
-| Screens | `pages/platform/schools.vue`, `components/platform`, middleware `platform` |
+| Screens | `pages/console/**`, `components/{console,platform}`, layouts `console` and `consoleSignIn`, middleware `console` |
 
 - The school, its address and the invitation are saved in one transaction, so a refusal leaves nothing behind.
 - Identity writes `tenant.tenants` and `tenant.domains` here, because the invitation must be part of that transaction.
-- Events go to the new school's audit log, not to the one the owner is signed in to.
+- What happens in the console is saved in `platform.events`, which the app can add to but not change. The new
+  school's own audit log gets its creation too.
+- Sessions last four hours, or 30 minutes without use, and are checked in the database on every request. The browser
+  never gets the session's ID outside the sealed cookie.
+- Changes to the team need a fresh authenticator code, and nobody can change their own access.
+- `identity.platform_admins` is no longer used. Drop it in a later migration.
 
 ## 6o. Two-step sign-in
 
@@ -679,6 +695,11 @@ every Worker. A future content security policy without `unsafe-eval` also just m
 - `utils/templates.ts`: HTML and text for every `MailTemplate`.
 - `utils/emailColors.ts`: the school's primary colour as hex for buttons and links. A new colour in
   `themePrimaryColorSchema` needs an entry here.
+
+**When mail is sent.** There is no queue yet. Passwords, verification, invitations and absence notices are sent after
+the answer (`waitUntil`), with one retry for account mail. Announcements, fee reminders and a new school's invitation
+are sent while the person waits, so the answer can say how many were accepted. Mail that fails after that is only
+logged. Queues are planned in [ADR 0004](../adr/0004-queues-workflows-durable-objects.md).
 
 ## 8. Environment variables
 

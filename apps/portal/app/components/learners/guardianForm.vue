@@ -29,7 +29,7 @@ watch(open, (value) => {
     ? draftFromLink(link)
     : newGuardianDraft(learner.guardians.length === 0);
   errorMessage.value = "";
-});
+}, { immediate: true });
 
 async function submit() {
   if (link && !(await confirmSave(`${link.guardian.first_name} ${link.guardian.last_name}`))) return;
