@@ -87,6 +87,7 @@ function staffItems(row: TeacherRow | SubjectRow, list: (TeacherRow | SubjectRow
     .map(person => ({
       label: person.name,
       value: person.user_id,
+      avatar: personAvatar(person.user_id, person.name),
       description: t(`roles.${person.role}`),
     }));
 }
@@ -168,6 +169,7 @@ async function submit() {
             <USelectMenu
               v-model="row.userId"
               :items="staffItems(row, rows)"
+              :avatar="chosenAvatar(staffItems(row, rows), row.userId)"
               value-key="value"
               :placeholder="t('academics.classes.teachers.person')"
               :aria-label="t('academics.classes.teachers.person')"
@@ -192,11 +194,13 @@ async function submit() {
             />
           </li>
 
-          <li
-            v-if="rows.length === 0"
-            class="text-muted text-sm"
-          >
-            {{ t("academics.classes.teachers.empty") }}
+          <li v-if="rows.length === 0">
+            <AppEmpty
+              size="xs"
+              icon="i-lucide-user-round-plus"
+              :title="t('academics.classes.teachers.empty')"
+              class="rounded-lg border border-dashed border-default py-5"
+            />
           </li>
         </ul>
 
@@ -233,6 +237,7 @@ async function submit() {
               <USelectMenu
                 v-model="row.userId"
                 :items="staffItems(row, subjectRows)"
+                :avatar="chosenAvatar(staffItems(row, subjectRows), row.userId)"
                 value-key="value"
                 :placeholder="t('academics.classes.teachers.person')"
                 :aria-label="t('academics.classes.teachers.person')"

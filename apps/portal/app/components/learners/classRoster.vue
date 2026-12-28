@@ -197,12 +197,13 @@ async function enrol() {
             class="w-full"
           />
 
-          <p
+          <AppEmpty
             v-if="candidates.status.value !== 'pending' && available.length === 0"
-            class="py-6 text-center text-sm text-muted"
-          >
-            {{ t("learners.roster.pickEmpty", { class: terms.class.toLowerCase() }) }}
-          </p>
+            size="sm"
+            icon="i-lucide-user-check"
+            :title="t('learners.roster.pickEmpty', { class: terms.class.toLowerCase() })"
+            class="py-8"
+          />
 
           <ul
             v-else

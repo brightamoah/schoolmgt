@@ -50,7 +50,11 @@ const { data: staffData, status: staffStatus } = useFetch<{ data: StaffOption[] 
   lazy: true,
 });
 const staffItems = computed<SelectMenuItem[]>(() =>
-  (staffData.value?.data ?? []).map(person => ({ label: person.name, value: person.user_id })));
+  (staffData.value?.data ?? []).map(person => ({
+    label: person.name,
+    value: person.user_id,
+    avatar: personAvatar(person.user_id, person.name),
+  })));
 const departmentItems = computed<string[]>(() =>
   mergeSuggestions(positions.map(item => item.department), optionWords("departments")));
 const parentItems = computed<SelectMenuItem[]>(() => [

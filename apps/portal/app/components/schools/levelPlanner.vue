@@ -171,13 +171,14 @@ function setExam(level: LevelDraft, value: string) {
       v-auto-animate
       class="space-y-6"
     >
-      <p
+      <AppEmpty
         v-if="selectedStages.length === 0"
         key="empty"
-        class="text-sm text-muted"
-      >
-        {{ t("settings.schools.planner.empty") }}
-      </p>
+        size="sm"
+        icon="i-lucide-layers"
+        :title="t('settings.schools.planner.empty')"
+        class="rounded-lg border border-dashed border-default py-8"
+      />
 
       <section
         v-for="stage in selectedStages"

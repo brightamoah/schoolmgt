@@ -106,6 +106,20 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
 
+      # Only does something the first time. The queue for failed messages is created by the deployment itself.
+      - name: Create the mail queue
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          queue="athena-mail-$TARGET"
+          if ! pnpm exec wrangler queues info "$queue" > /dev/null 2>&1; then
+            pnpm exec wrangler queues create "$queue" || {
+              echo "::error::The queue $queue is missing and could not be created. The API token needs Queues: Edit. See section 6.4c of the hosting guide."
+              exit 1
+            }
+          fi
+
       # A service must be live before another one uses it, so the portal comes last.
       # Secrets already saved on the Workers are kept.
       - name: Deploy the Workers

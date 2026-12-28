@@ -66,15 +66,6 @@ useHead({
     },
   ],
 });
-
-/** Photos must be there before the print window opens. */
-const preparing = ref<boolean>(false);
-async function print() {
-  preparing.value = true;
-  await Promise.allSettled([...document.images].map(image => image.decode()));
-  preparing.value = false;
-  window.print();
-}
 </script>
 
 <template>
@@ -113,12 +104,11 @@ async function print() {
           </template>
         </UPopover>
 
-        <UButton
-          :label="t('fees.export.print')"
-          icon="i-lucide-printer"
-          :loading="preparing"
+        <AppPdfActions
+          sheets=".id-card-sheet"
+          :name="t('learners.idCard.pageTitle')"
+          :options="{ margin: 10 }"
           :disabled="!cards || cards.learners.length === 0"
-          @click="print"
         />
       </div>
     </div>

@@ -77,7 +77,7 @@ so it fails until the migrations are applied.
 | 4   | Authorization PDP                         | Permission catalog; Cedar/ReBAC decision endpoint; deny-by-default tests                                          |
 | 5   | Internal auth phase 2                     | Dual-token rotation, then per-caller signed tokens ([ADR-0013](../../adr/0013-internal-service-authentication.md)); gateway bindings with timeout/circuit breaker |
 | 6   | Audit pipeline                            | Outbox → Queue → audit sink; hash chain; tamper-evident archive path                                              |
-| 7   | Async notification                        | Queue-backed mail delivery; SPF/DKIM verification for tenant From domains; DNS private-range check for SMTP hosts |
+| 7   | Async notification                        | Built: saved emails, Cloudflare Queue with retries, a workflow for announcements, a sent emails list, DNS private-range check for SMTP hosts. Left: SPF/DKIM verification for tenant From domains |
 | 8   | Terraform + preview environments          | Cloudflare account resources, preview Worker names, branch database, cleanup                                      |
 
 ## 4. Decisions blocking the next increment

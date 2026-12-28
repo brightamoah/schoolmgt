@@ -63,7 +63,11 @@ const page = computed<FamilyPage | null>(() => {
 const loading = computed<boolean>(() => loadingLearners.value || (Boolean(selectedId.value) && !page.value && !error.value));
 
 const learnerItems = computed<SelectMenuItem[]>(() =>
-  learners.value.map(item => ({ label: item.name, value: item.id })));
+  learners.value.map(item => ({
+    label: item.name,
+    value: item.id,
+    avatar: personAvatar(item.id, item.name),
+  })));
 const termItems = computed<SelectMenuItem[]>(() =>
   (page.value?.report.periods ?? [])
     .filter(item => item.published)
@@ -102,9 +106,6 @@ const failure = computed(() => learnersError.value ?? error.value);
 function retry() {
   void refreshLearners();
   if (selectedId.value) void refresh();
-}
-function print() {
-  window.print();
 }
 </script>
 
@@ -182,6 +183,7 @@ function print() {
           v-if="learners.length > 1"
           :model-value="page.learner.id"
           :items="learnerItems"
+          :avatar="chosenAvatar(learnerItems, page.learner.id)"
           value-key="value"
           :aria-label="t('family.choose')"
           class="w-full sm:w-56"
@@ -210,14 +212,12 @@ function print() {
                 @update:model-value="termId = String($event)"
               />
 
-              <UButton
+              <AppPdfActions
                 v-if="page.report.status === 'published'"
-                :label="t('common.print')"
-                icon="i-lucide-printer"
-                color="neutral"
-                variant="outline"
+                sheets=".report-card"
+                :options="REPORT_CARD_PDF"
+                :name="[page.learner.name, page.report.period?.name].filter(Boolean).join(' ')"
                 class="ms-auto"
-                @click="print"
               />
             </div>
 

@@ -176,9 +176,9 @@ const visible = computed<boolean>(() =>
           :aria-label="t('admin.dashboard.analytics.trendTitle')"
         />
 
-        <UEmpty
+        <AppEmpty
           v-else
-          variant="naked"
+          icon="i-lucide-trending-up"
           size="sm"
           :title="t('admin.dashboard.analytics.trendEmptyTitle')"
           :description="t('admin.dashboard.analytics.trendEmpty')"
@@ -190,14 +190,7 @@ const visible = computed<boolean>(() =>
             variant: 'outline',
           }]"
           class="min-h-60 justify-center py-8"
-        >
-          <template #leading>
-            <UIcon
-              name="i-lucide-trending-up"
-              class="size-7 text-dimmed"
-            />
-          </template>
-        </UEmpty>
+        />
       </article>
 
       <!-- Community mix -->
@@ -234,9 +227,9 @@ const visible = computed<boolean>(() =>
           </template>
         </UChart>
 
-        <UEmpty
+        <AppEmpty
           v-else
-          variant="naked"
+          icon="i-lucide-users"
           size="sm"
           :title="t('admin.dashboard.analytics.mixEmptyTitle')"
           :description="t('admin.dashboard.analytics.mixEmpty')"
@@ -250,14 +243,7 @@ const visible = computed<boolean>(() =>
             }]
             : []"
           class="min-h-56 justify-center py-8"
-        >
-          <template #leading>
-            <UIcon
-              name="i-lucide-users"
-              class="size-7 text-dimmed"
-            />
-          </template>
-        </UEmpty>
+        />
       </article>
 
       <!-- Today by class -->
@@ -287,9 +273,9 @@ const visible = computed<boolean>(() =>
           :aria-label="t('admin.dashboard.analytics.attendanceTitle')"
         />
 
-        <UEmpty
+        <AppEmpty
           v-else
-          variant="naked"
+          icon="i-lucide-chart-column"
           size="sm"
           :title="t('admin.dashboard.analytics.attendanceEmptyTitle')"
           :description="t('admin.dashboard.analytics.attendanceEmpty')"
@@ -301,14 +287,7 @@ const visible = computed<boolean>(() =>
             variant: 'outline',
           }]"
           class="min-h-48 justify-center py-8"
-        >
-          <template #leading>
-            <UIcon
-              name="i-lucide-chart-column"
-              class="size-7 text-dimmed"
-            />
-          </template>
-        </UEmpty>
+        />
       </article>
 
       <!-- Learners by level -->
@@ -338,9 +317,9 @@ const visible = computed<boolean>(() =>
           :aria-label="t('admin.dashboard.analytics.levelsTitle')"
         />
 
-        <UEmpty
+        <AppEmpty
           v-else
-          variant="naked"
+          icon="i-lucide-layers"
           size="sm"
           :title="t('admin.dashboard.analytics.levelsEmptyTitle')"
           :description="t('admin.dashboard.analytics.structureEmpty')"
@@ -354,14 +333,7 @@ const visible = computed<boolean>(() =>
             }]
             : []"
           class="min-h-56 justify-center py-8"
-        >
-          <template #leading>
-            <UIcon
-              name="i-lucide-layers"
-              class="size-7 text-dimmed"
-            />
-          </template>
-        </UEmpty>
+        />
       </article>
 
       <!-- Learners by sex -->
@@ -397,9 +369,9 @@ const visible = computed<boolean>(() =>
           </template>
         </UChart>
 
-        <UEmpty
+        <AppEmpty
           v-else
-          variant="naked"
+          icon="i-lucide-pie-chart"
           size="sm"
           :title="t('admin.dashboard.analytics.sexEmptyTitle')"
           :description="t('admin.dashboard.analytics.mixEmpty')"
@@ -413,14 +385,7 @@ const visible = computed<boolean>(() =>
             }]
             : []"
           class="min-h-56 justify-center py-8"
-        >
-          <template #leading>
-            <UIcon
-              name="i-lucide-pie-chart"
-              class="size-7 text-dimmed"
-            />
-          </template>
-        </UEmpty>
+        />
       </article>
     </div>
   </section>

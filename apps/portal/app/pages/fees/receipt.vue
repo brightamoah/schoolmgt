@@ -24,10 +24,6 @@ const account = computed<LearnerAccount | null>(() => data.value?.data ?? null);
 const payment = computed<Payment | null>(() =>
   account.value?.payments.find(item => item.id === route.query.payment) ?? null);
 const loading = computed<boolean>(() => (status.value === "pending" || status.value === "idle") && !data.value);
-
-function print() {
-  window.print();
-}
 </script>
 
 <template>
@@ -42,11 +38,10 @@ function print() {
         class="-ms-2.5"
       />
 
-      <UButton
+      <AppPdfActions
         v-if="payment"
-        :label="t('fees.receipt.print')"
-        icon="i-lucide-printer"
-        @click="print"
+        sheets=".print-sheet"
+        :name="`${payment.receipt_number} ${payment.learner.name}`"
       />
     </div>
 

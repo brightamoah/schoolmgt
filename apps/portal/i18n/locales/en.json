@@ -90,7 +90,15 @@
     "yes": "Yes",
     "no": "No",
     "useValue": "Use “{value}”",
-    "browseFiles": "Browse files"
+    "browseFiles": "Browse files",
+    "pdf": {
+      "download": "Download PDF",
+      "progress": "{done} of {total}",
+      "failed": {
+        "title": "PDF not made",
+        "description": "Check your connection and try again."
+      }
+    }
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -821,6 +829,29 @@
           "title": "Admissions",
           "description": "Received applications, offers and decisions sent to families."
         }
+      },
+      "sent": {
+        "title": "Sent emails",
+        "description": "The last 30 days. Failed emails are tried again for a few hours.",
+        "email": "Email",
+        "to": "To",
+        "status": "Status",
+        "when": "Created",
+        "sentAt": "Sent",
+        "tries": "Tries",
+        "reason": "What the mail server said",
+        "allStatuses": "All emails",
+        "statuses": {
+          "queued": "Waiting",
+          "sending": "Sending",
+          "sent": "Sent",
+          "failed": "Failed"
+        },
+        "empty": "No emails yet",
+        "emptyHint": "Invitations, reminders and announcements appear here.",
+        "noMatch": "No emails with this status",
+        "loadError": "The emails could not be loaded",
+        "retry": "Send again"
       }
     }
   },
@@ -1236,7 +1267,11 @@
     "TEAM_SELF_CHANGE": "You cannot change your own access. Ask another owner.",
     "SCHOOL_REQUEST_DECIDED": "Somebody already decided this request. Reload the page.",
     "SCHOOL_REQUEST_LIMIT": "This email address already sent several requests today. Try again tomorrow.",
-    "SCHOOL_REQUEST_NOT_SENT": "We could not send the confirmation email. Check the address and try again."
+    "SCHOOL_REQUEST_NOT_SENT": "We could not send the confirmation email. Check the address and try again.",
+    "ANNOUNCEMENT_EMAIL_NOT_STARTED": "The emails could not be started. Try again in a minute.",
+    "MAIL_NOT_FOUND": "This email is no longer in the list.",
+    "MAIL_TOO_OLD": "The link in this email no longer works. Ask for a new one instead.",
+    "MAIL_NOT_FAILED": "This email did not fail, so it is not sent again."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -1883,7 +1918,8 @@
         "title": "No vacation between {previous} and {next}?",
         "description": "{next} starts right after {previous} ends. Most schools have a vacation in between.",
         "action": "Yes, no break"
-      }
+      },
+      "emptyHint": "Add the terms or semesters of this year."
     },
     "levels": {
       "description": "Listed from first to last. Classes and learners are grouped by these.",
@@ -2758,7 +2794,7 @@
       "open": "Print cards",
       "print": "Print ID cards",
       "printHint": "Bank card size. Print at 100% scale, then cut or fold along the edge.",
-      "batches": "{total} cards, {size} at a time. Print each batch separately.",
+      "batches": "{total} cards, {size} at a time. Each batch is its own file.",
       "empty": "No learners match this choice",
       "choose": "Choose who the cards are for",
       "loadError": "The ID card could not be loaded.",
@@ -3205,7 +3241,8 @@
       "none": "No published report card yet.",
       "openReport": "Open report card",
       "passed": "Subjects passed",
-      "passedValue": "{passed} of {total}"
+      "passedValue": "{passed} of {total}",
+      "noneHint": "It shows here once the results of a term are published."
     },
     "settings": {
       "schemes": {
@@ -3404,7 +3441,28 @@
       "empty": {
         "title": "No fees yet",
         "description": "Set the fees for a term, then issue invoices to every learner at once."
-      }
+      },
+      "billedAndReceived": "Invoiced and received per month",
+      "byState": "Invoices by status",
+      "byLevel": "Paid and owed per {level}",
+      "byCategory": "What families are charged for",
+      "otherKinds": "Everything else",
+      "byAge": "How long money has been owed",
+      "ages": {
+        "not_due": "Not due yet",
+        "up_to_30": "1–30 days late",
+        "up_to_60": "31–60 days late",
+        "over_60": "Over 60 days late"
+      },
+      "noMonths": {
+        "title": "Nothing in the last six months",
+        "description": "Invoices and payments from the last six months show here."
+      },
+      "nothingOwed": {
+        "title": "Nothing is owed",
+        "description": "Every invoice is paid."
+      },
+      "noPayments": "Payments show here, by how families paid, once the first one is recorded."
     },
     "categories": {
       "tuition": "Tuition",
@@ -3515,7 +3573,8 @@
       "search": "Search learner, receipt or reference",
       "empty": "No payments yet",
       "from": "From date",
-      "to": "To date"
+      "to": "To date",
+      "emptyHint": "Payments show here once they are recorded."
     },
     "account": {
       "back": "All invoices",
@@ -3571,9 +3630,9 @@
       "title": "Invoices",
       "action": "Export",
       "one": "Export invoice {number}",
-      "hint": "To keep a file, choose “Save as PDF” in the print window.",
+      "hint": "Download one PDF file, or print it.",
       "print": "Print / PDF",
-      "batches": "{total} invoices, in batches of {size}. Print each batch separately."
+      "batches": "{total} invoices, in batches of {size}. Each batch is its own file."
     },
     "issueForm": {
       "title": "Issue invoices",
@@ -3839,7 +3898,8 @@
       "to": "Last day",
       "send": "Send",
       "withdraw": "Withdraw",
-      "withdrawTitle": "Withdraw this request?"
+      "withdrawTitle": "Withdraw this request?",
+      "emptyHint": "Tell the school when your child cannot come."
     }
   },
   "schedule": {
@@ -4269,7 +4329,8 @@
       "family_learners_absences_delete": "Withdrew an absence request",
       "family_learners_absences_post": "Reported an absence",
       "fees_reminders_post": "Sent fee reminders",
-      "platform_schools_status_put": "Changed a school's access"
+      "platform_schools_status_put": "Changed a school's access",
+      "admin_mail_messages_retry_post": "Sent a failed email again"
     },
     "exportLimitTitle": "The export is incomplete",
     "details": "What was recorded for this change."
@@ -4845,12 +4906,8 @@
         "description": "Nobody sees it any more."
       },
       "announcements_email_post_sent": {
-        "title": "Emails sent",
-        "description": "Guardians with an email address got the announcement."
-      },
-      "announcements_email_post_failed": {
-        "title": "Some emails failed",
-        "description": "{failed} emails were refused. Check the email settings."
+        "title": "Emails on their way",
+        "description": "{recipients} guardians get the announcement in the next minutes."
       },
       "announcements_email_post_nobody": {
         "title": "Nobody to email",
@@ -4881,12 +4938,12 @@
         "description": "The school will answer here."
       },
       "fees_reminders_post_sent": {
-        "title": "Reminders sent",
-        "description": "Sent for {sent} learners. {skipped} were left out."
+        "title": "Reminders on their way",
+        "description": "For {sent} learners. {skipped} were left out."
       },
       "fees_reminders_post_failed": {
-        "title": "Some reminders failed",
-        "description": "Sent for {sent} learners, refused for {failed}. Check the email settings."
+        "title": "Some reminders were not sent",
+        "description": "{sent} learners are covered, {failed} are not. Try those again."
       },
       "fees_reminders_post_nobody": {
         "title": "No reminders sent",
@@ -4935,6 +4992,10 @@
       "platform_team_delete": {
         "title": "Access removed",
         "description": "{name} can no longer open the console."
+      },
+      "admin_mail_messages_retry_post": {
+        "title": "Email on its way",
+        "description": "“{name}” is tried again now."
       }
     },
     "failed": {
@@ -5518,7 +5579,10 @@
     "emailConfirm": {
       "title": "Email this to guardians?",
       "description": "Every guardian with an email address gets it once. It cannot be called back."
-    }
+    },
+    "emailing": "Emailing: {sent} of {total} sent",
+    "emailedTo": "Emailed {date} to {sent}",
+    "emailedPartly": "Emailed {date} to {sent}, {failed} failed"
   },
   "console": {
     "name": "Athena Console",

@@ -63,6 +63,11 @@ const residencyItems = computed<SelectMenuItem[]>(() => (["all", "day", "boardin
 
 const found = ref<{ id: string; name: string }[]>([]);
 const names = reactive(new Map<string, string>());
+const photos = new Map<string, string | undefined>();
+function learnerItem(id: string): SelectMenuItem {
+  const name = names.get(id) ?? "–";
+  return { label: name, value: id, avatar: personAvatar(id, name, photos.get(id)) };
+}
 watch(() => known, (items) => {
   for (const item of items) names.set(item.id, item.name);
 }, { immediate: true });
@@ -88,6 +93,7 @@ async function find() {
     id: item.id,
     name: `${learnerFullName(item)} · ${item.admission_number}`,
   }));
+  for (const item of result?.data ?? []) photos.set(item.id, learnerPhotoUrl(item.id, item.photo_version));
   for (const item of found.value) names.set(item.id, item.name);
   searching.value = false;
 }
@@ -113,9 +119,9 @@ const items = computed<SelectMenuItem[]>(() => {
   }
   const chosen = audience.value.ids ?? [];
   return [
-    ...chosen.map(id => ({ label: names.get(id) ?? "–", value: id })),
+    ...chosen.map(learnerItem),
     // While searching, only what was found and what is chosen already.
-    ...found.value.filter(item => !chosen.includes(item.id)).map(item => ({ label: item.name, value: item.id })),
+    ...found.value.filter(item => !chosen.includes(item.id)).map(item => learnerItem(item.id)),
   ];
 });
 const label = computed<string>(() => ({

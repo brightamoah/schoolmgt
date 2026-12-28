@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { LearnerListItem, LearnerListResponse } from "@athena/contracts";
-import type { SelectMenuItem } from "@nuxt/ui";
+import type { AvatarProps, SelectMenuItem } from "@nuxt/ui";
 
 const { institutionId } = defineProps<{ institutionId: string }>();
 
@@ -42,7 +42,15 @@ onBeforeUnmount(() => clearTimeout(timer));
 const items = computed<SelectMenuItem[]>(() => found.value.map(item => ({
   label: `${learnerFullName(item)} · ${item.admission_number}`,
   value: item.id,
+  avatar: personAvatar(item.id, learnerFullName(item), learnerPhotoUrl(item.id, item.photo_version)),
 })));
+/** Kept after a new search no longer finds the chosen learner. */
+const avatar = shallowRef<AvatarProps | undefined>();
+watch([learnerId, items], ([id]) => {
+  avatar.value = id
+    ? chosenAvatar(items.value, id) ?? avatar.value
+    : undefined;
+});
 </script>
 
 <template>
@@ -50,6 +58,7 @@ const items = computed<SelectMenuItem[]>(() => found.value.map(item => ({
     v-model="learnerId"
     v-model:search-term="term"
     :items="items"
+    :avatar="avatar"
     value-key="value"
     ignore-filter
     :loading="searching"

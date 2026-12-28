@@ -166,6 +166,13 @@ export default defineNuxtConfig({
     },
   },
 
+  vite: {
+    optimizeDeps: {
+      // Loaded on the first PDF. Prepared at the start, or development reloads the page at that moment.
+      include: ["jspdf"],
+    },
+  },
+
   nitro: {
     preset: "cloudflare_module",
     // Deploy with wrangler.jsonc and --env. The config Nitro would generate cannot hold environments.

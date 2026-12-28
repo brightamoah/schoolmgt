@@ -59,10 +59,6 @@ function onRemarksSaved(remarks: ReportRemarks) {
     };
   }
 }
-
-function print() {
-  window.print();
-}
 </script>
 
 <template>
@@ -100,11 +96,11 @@ function print() {
           @click="remarksOpen = true"
         />
 
-        <UButton
-          :label="t('assessment.report.print')"
-          icon="i-lucide-printer"
+        <AppPdfActions
+          sheets=".report-card"
+          :options="REPORT_CARD_PDF"
+          :name="[learnerFullName(card.learner), card.period?.name].filter(Boolean).join(' ')"
           :disabled="card.subjects.length === 0"
-          @click="print"
         />
       </div>
     </div>

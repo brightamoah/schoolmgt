@@ -1,8 +1,11 @@
 import type { InvoiceFilter, InvoiceListWithTenantQuery, PaymentListWithTenantQuery } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
+import type { SQL } from "drizzle-orm";
 import type { Allocation } from "../../utils/billingRules";
 import {
   billingCounters,
+  classGroups,
+  educationLevels,
   enrolments,
   invoiceLines,
   invoices,
@@ -10,7 +13,7 @@ import {
   paymentAllocations,
   payments,
 } from "@athena/database";
-import { and, count, countDistinct, eq, exists, gt, gte, ilike, inArray, lt, lte, or, sql, sum } from "drizzle-orm";
+import { and, count, countDistinct, desc, eq, exists, gt, gte, ilike, inArray, lt, lte, or, sql, sum } from "drizzle-orm";
 
 const learnerSummary = {
   columns: {
@@ -525,4 +528,102 @@ export async function summarisePayments(db: DbClient, tenantId: string, institut
       eq(payments.status, "recorded"),
     ))
     .groupBy(sql`1`, payments.method);
+}
+
+function issuedInvoices(tenantId: string, institutionId: string, currency: string) {
+  return and(
+    eq(invoices.tenantId, tenantId),
+    eq(invoices.institutionId, institutionId),
+    eq(invoices.currency, currency),
+    eq(invoices.status, "issued"),
+  );
+}
+
+/** Issued invoices per month they were issued in, from the month `since` on. */
+export async function sumBilledByMonth(db: DbClient, tenantId: string, institutionId: string, currency: string, since: string) {
+  const month = sql<string>`to_char(${invoices.issuedOn}, 'YYYY-MM')`;
+  return db
+    .select({
+      month,
+      amount: sum(invoices.totalMinor),
+    })
+    .from(invoices)
+    .where(and(issuedInvoices(tenantId, institutionId, currency), gte(invoices.issuedOn, `${since}-01`)))
+    .groupBy(sql`1`);
+}
+
+/** Paid and owed per level, by the class each learner was placed in last. */
+export async function sumInvoicesByLevel(db: DbClient, tenantId: string, institutionId: string, currency: string) {
+  const placed = db
+    .selectDistinctOn([enrolments.learnerId], {
+      learnerId: enrolments.learnerId,
+      level: sql<string>`${educationLevels.name}`.as("level_name"),
+      sequence: sql<number>`${educationLevels.sequence}`.as("level_sequence"),
+    })
+    .from(enrolments)
+    .innerJoin(classGroups, eq(classGroups.id, enrolments.classGroupId))
+    .innerJoin(educationLevels, eq(educationLevels.id, classGroups.levelId))
+    .where(and(eq(enrolments.tenantId, tenantId), eq(enrolments.status, "active")))
+    .orderBy(enrolments.learnerId, desc(enrolments.id))
+    .as("placed");
+  return db
+    .select({
+      level: sql<string | null>`${placed.level}`,
+      paid: sum(invoices.paidMinor),
+      owed: sum(invoices.balanceMinor),
+    })
+    .from(invoices)
+    .leftJoin(placed, eq(placed.learnerId, invoices.learnerId))
+    .where(issuedInvoices(tenantId, institutionId, currency))
+    .groupBy(placed.level, placed.sequence)
+    .orderBy(sql`${placed.sequence} asc nulls last`, placed.level);
+}
+
+/** What was invoiced per kind of fee, with discounts taken off. */
+export async function sumInvoicesByCategory(db: DbClient, tenantId: string, institutionId: string, currency: string) {
+  return db
+    .select({
+      category: invoiceLines.category,
+      amount: sql<string>`sum(case when ${invoiceLines.kind} = 'discount' then -${invoiceLines.amountMinor} else ${invoiceLines.amountMinor} end)`,
+    })
+    .from(invoiceLines)
+    .innerJoin(invoices, eq(invoices.id, invoiceLines.invoiceId))
+    .where(issuedInvoices(tenantId, institutionId, currency))
+    .groupBy(invoiceLines.category);
+}
+
+/** How long money has been owed, and how many invoices are paid, in part or not at all. */
+export async function summariseOpenInvoices(db: DbClient, tenantId: string, institutionId: string, currency: string, today: string) {
+  const late = sql`(${today}::date - ${invoices.dueOn})`;
+  const owed = (condition: SQL) => sql<string | null>`sum(${invoices.balanceMinor}) filter (where ${condition})`;
+  const amount = (condition: SQL) => sql<number>`(count(*) filter (where ${condition}))::int`;
+  const [row] = await db
+    .select({
+      notDue: owed(sql`${late} <= 0`),
+      upTo30: owed(sql`${late} between 1 and 30`),
+      upTo60: owed(sql`${late} between 31 and 60`),
+      over60: owed(sql`${late} > 60`),
+      unpaid: amount(sql`${invoices.balanceMinor} > 0 and ${invoices.paidMinor} = 0`),
+      partPaid: amount(sql`${invoices.balanceMinor} > 0 and ${invoices.paidMinor} > 0`),
+      paid: amount(sql`${invoices.balanceMinor} = 0`),
+    })
+    .from(invoices)
+    .where(issuedInvoices(tenantId, institutionId, currency));
+  return row!;
+}
+
+/** The invoices that have been overdue for the longest. */
+export async function listLongestOverdue(db: DbClient, tenantId: string, institutionId: string, today: string, limit: number) {
+  return db.query.invoices.findMany({
+    where: {
+      tenantId,
+      institutionId,
+      status: "issued",
+      balanceMinor: { gt: 0 },
+      dueOn: { lt: today },
+    },
+    with: { learner: learnerSummary },
+    orderBy: { dueOn: "asc", id: "asc" },
+    limit,
+  });
 }

@@ -54,7 +54,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
       :default-size="15"
       :min-size="15"
       :max-size="15"
-      :collapsed-size="4.5"
+      :collapsed-size="4"
       class="bg-transparent border-none"
       :ui="{
         root: 'transition-[width] duration-300 ease-out-expo will-change-[width] data-[dragging=true]:transition-none overflow-hidden',
@@ -75,11 +75,11 @@ watch(sidebarGroupOpenValues, (next, prev) => {
         <ULink
           :to="localePath('/dashboard')"
           :aria-label="tenantName || t('app.name')"
-          class="block min-w-0 flex-1 rounded-lg w-full overflow-hidden"
+          class="block flex-1 rounded-lg w-full min-w-0 overflow-hidden"
         >
           <AppLogo
             :fit="collapsed ? 'contain' : 'cover'"
-            class="block rounded-lg transition-[height,max-height] duration-300 ease-[var(--ease-out-expo)]"
+            class="block rounded-lg transition-[height,max-height] duration-300 ease-out-expo"
             :class="collapsed ? 'h-11 w-full' : ['h-auto w-full', sidebarScrolled ? 'max-h-16' : 'max-h-28']"
           />
         </ULink>
@@ -116,7 +116,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
             popover
             :ui="{
               list: 'space-y-1',
-              linkLeadingIcon: collapsed ? 'size-5' : 'size-4.5',
+              linkLeadingIcon: collapsed ? 'size-5' : 'size-5',
               linkTrailingIcon: 'size-4',
               link: collapsed
                 ? 'rounded-lg px-0 py-2.5 lg:py-2 justify-center transition-[color,background-color,box-shadow,padding] duration-250 ease-out-expo data-active:bg-default data-active:shadow-surface data-active:ring data-active:ring-default dark:data-active:bg-elevated'
@@ -182,7 +182,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
               collapsed
               :aria-label="t('nav.searchPages')"
               size="sm"
-              class="max-md:size-9 justify-center md:hidden"
+              class="md:hidden justify-center max-md:size-9"
             />
 
             <AppRefreshButton />
@@ -193,7 +193,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
               color="neutral"
               variant="ghost"
               size="sm"
-              class="max-md:size-9 justify-center"
+              class="justify-center max-md:size-9"
             />
           </template>
         </UDashboardNavbar>
@@ -202,13 +202,13 @@ watch(sidebarGroupOpenValues, (next, prev) => {
       <template #body>
         <div
           ref="content"
-          class="min-w-0 space-y-6 pb-4 sm:pb-6 w-full"
+          class="space-y-6 pb-4 sm:pb-6 w-full min-w-0"
           :class="widthClass"
         >
           <!-- Filled by the page, such as a form that was left half done. -->
           <div
             id="page-notices"
-            class="space-y-3 empty:hidden"
+            class="empty:hidden space-y-3"
           />
 
           <slot />

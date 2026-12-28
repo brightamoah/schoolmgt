@@ -33,6 +33,8 @@ overrides:
   vite@8: ^8.4.6
 
 allowBuilds:
+  # Only prints a message asking for donations. It comes with jsPDF.
+  core-js: false
   esbuild: true
   vue-demi: true
   workerd: true

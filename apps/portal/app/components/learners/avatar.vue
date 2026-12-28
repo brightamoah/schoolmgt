@@ -15,9 +15,7 @@ const { learnerId, name, version = null, size = "sm", family = false, preview = 
 }>();
 
 const src = computed<string | undefined>(() =>
-  preview ?? (version
-    ? `/api/${family ? "family/learners" : "learners"}/${learnerId}/photo?v=${version}`
-    : undefined));
+  preview ?? learnerPhotoUrl(learnerId, version, family));
 </script>
 
 <template>

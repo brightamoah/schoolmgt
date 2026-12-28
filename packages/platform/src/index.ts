@@ -26,3 +26,5 @@ export {
   verifyPassword,
   verifyPasswordAgainstDummy,
 } from "./password";
+export { postToService } from "./serviceCall";
+export type { InternalPostOptions } from "./serviceCall";

@@ -1,7 +1,8 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "athena-notification-dev",
-  "main": ".output/server/index.mjs",
+  // The built service plus its queue and schedule.
+  "main": "worker.ts",
   // Internal service: reachable only through service bindings, never on *.workers.dev.
   "workers_dev": false,
   "preview_urls": false,
@@ -13,6 +14,30 @@
   "vars": {
     "SERVICE_NAME": "notification",
     "ENVIRONMENT": "dev"
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "MAIL_QUEUE",
+        "queue": "athena-mail-dev"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "athena-mail-dev",
+        // Each message holds up to 10 emails for one school.
+        "max_batch_size": 1,
+        "max_batch_timeout": 0,
+        "max_concurrency": 10,
+        // The service gives up after 6 tries; the rest is for when it cannot be reached.
+        "max_retries": 20,
+        "dead_letter_queue": "athena-mail-failed-dev"
+      }
+    ]
+  },
+  // Looks for emails the queue lost, every 3 hours. More often would keep the database awake.
+  "triggers": {
+    "crons": ["17 */3 * * *"]
   },
   "assets": {
     "directory": ".output/public"
@@ -26,6 +51,30 @@
         "SERVICE_NAME": "notification",
         "ENVIRONMENT": "staging"
       },
+      "queues": {
+        "producers": [
+          {
+            "binding": "MAIL_QUEUE",
+            "queue": "athena-mail-staging"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "athena-mail-staging",
+            // Each message holds up to 10 emails for one school.
+            "max_batch_size": 1,
+            "max_batch_timeout": 0,
+            "max_concurrency": 10,
+            // The service gives up after 6 tries; the rest is for when it cannot be reached.
+            "max_retries": 20,
+            "dead_letter_queue": "athena-mail-failed-staging"
+          }
+        ]
+      },
+      // Looks for emails the queue lost, every 3 hours. More often would keep the database awake.
+      "triggers": {
+        "crons": ["17 */3 * * *"]
+      },
       "hyperdrive": [
         {
           "binding": "HYPERDRIVE",
@@ -38,6 +87,30 @@
       "vars": {
         "SERVICE_NAME": "notification",
         "ENVIRONMENT": "production"
+      },
+      "queues": {
+        "producers": [
+          {
+            "binding": "MAIL_QUEUE",
+            "queue": "athena-mail-production"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "athena-mail-production",
+            // Each message holds up to 10 emails for one school.
+            "max_batch_size": 1,
+            "max_batch_timeout": 0,
+            "max_concurrency": 10,
+            // The service gives up after 6 tries; the rest is for when it cannot be reached.
+            "max_retries": 20,
+            "dead_letter_queue": "athena-mail-failed-production"
+          }
+        ]
+      },
+      // Looks for emails the queue lost, every 3 hours. More often would keep the database awake.
+      "triggers": {
+        "crons": ["17 */3 * * *"]
       },
       "hyperdrive": [
         {

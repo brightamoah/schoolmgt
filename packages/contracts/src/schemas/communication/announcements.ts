@@ -6,6 +6,7 @@ import {
   tenantScopeSchema,
   uuidV7Schema,
 } from "../common";
+import { mailBatchCountsSchema } from "../notification/mail";
 
 /** Mirrors `communication.announcement_audience`; `everyone` is staff and families. */
 export const announcementAudienceSchema = z.enum(["everyone", "families", "staff"]);
@@ -71,26 +72,27 @@ export const familyAnnouncementsWithTenantQuerySchema = tenantScopeSchema.extend
   today: isoDateSchema,
 });
 
-/** Guardians one request emails; the page asks again with `next` until it is null. */
-export const ANNOUNCEMENT_EMAIL_BATCH = 200;
-export const emailAnnouncementRequestSchema = z.object({
-  institution_id: uuidV7Schema,
-  after: z.string().max(254).nullish().transform(value => value ?? null),
+/** The portal's list for people who write announcements: how far the emails are, by announcement. */
+export const announcementPageResponseSchema = announcementListResponseSchema.extend({
+  emails: z.record(z.string(), mailBatchCountsSchema).default({}),
 });
-export const announcementRecipientsRequestSchema = emailAnnouncementRequestSchema.extend(tenantScopeSchema.shape);
-export const announcementRecipientsResponseSchema = apiEnvelopeSchema(z.object({
-  title: z.string(),
-  body: z.string(),
-  recipients: z.array(z.object({
-    email: z.string(),
-    name: z.string(),
-  })),
-  next: z.string().nullable(),
-}));
+export type AnnouncementPageResponse = z.infer<typeof announcementPageResponseSchema>;
+
+export const emailAnnouncementRequestSchema = z.object({ institution_id: uuidV7Schema });
+/** `tenant_name` and `app_url` come from the portal, which knows the school's address. */
+export const emailAnnouncementWithTenantRequestSchema = emailAnnouncementRequestSchema.extend({
+  ...tenantScopeSchema.shape,
+  tenant_name: z.string().max(200),
+  app_url: z.url().max(300),
+});
+export type EmailAnnouncementJob = z.infer<typeof emailAnnouncementWithTenantRequestSchema>;
 export const emailAnnouncementResponseSchema = apiEnvelopeSchema(z.object({
   title: z.string(),
-  sent: z.number().int().nonnegative(),
-  failed: z.number().int().nonnegative(),
-  next: z.string().nullable(),
+  recipients: z.number().int().nonnegative(),
 }));
-export type EmailAnnouncementResponse = z.infer<typeof emailAnnouncementResponseSchema>;
+
+/** One step of the workflow: queues the next guardians after this address. */
+export const emailAnnouncementStepRequestSchema = emailAnnouncementWithTenantRequestSchema.extend({
+  after: z.string().max(254).nullable(),
+});
+export const emailAnnouncementStepResponseSchema = apiEnvelopeSchema(z.object({ next: z.string().nullable() }));

@@ -105,12 +105,14 @@ async function withdraw(request: AbsenceRequest) {
       @retry="refresh()"
     />
 
-    <p
+    <AppEmpty
       v-else-if="data && requests.length === 0"
-      class="text-sm text-muted"
-    >
-      {{ t("family.absences.empty") }}
-    </p>
+      size="sm"
+      icon="i-lucide-calendar-check"
+      :title="t('family.absences.empty')"
+      :description="t('family.absences.emptyHint')"
+      class="surface py-10"
+    />
 
     <ul
       v-else-if="requests.length > 0"

@@ -327,6 +327,7 @@ function pick(weekday: number, slot: TimeSlot) {
                 v-if="slot.id === currentSlotId"
                 :label="t('schedule.week.now')"
                 size="sm"
+                class="print:hidden"
               />
             </th>
           </tr>
@@ -518,6 +519,7 @@ function pick(weekday: number, slot: TimeSlot) {
                   v-if="slot.id === currentSlotId"
                   :label="t('schedule.week.now')"
                   size="sm"
+                  class="print:hidden"
                 />
               </span>
 

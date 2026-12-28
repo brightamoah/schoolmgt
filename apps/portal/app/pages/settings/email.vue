@@ -108,6 +108,19 @@ const settings = computed(() => data.value?.data ?? null);
           <AdminMailTestForm :default-email="settings.from_email" />
         </UPageCard>
       </section>
+
+      <section
+        key="sent"
+        class="space-y-4"
+      >
+        <UPageCard
+          :title="t('admin.mail.sent.title')"
+          :description="t('admin.mail.sent.description')"
+          variant="naked"
+        />
+
+        <AdminSentMail />
+      </section>
     </template>
   </div>
 </template>

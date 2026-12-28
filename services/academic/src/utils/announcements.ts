@@ -1,14 +1,11 @@
 import type { Announcement, AnnouncementInput } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import type { AnnouncementRowWithTarget, AnnouncementValues } from "../queries/communication/announcements";
-import { ANNOUNCEMENT_EMAIL_BATCH } from "@athena/contracts";
 import { findClass } from "../queries/academic/classes";
 import { findLevel } from "../queries/academic/levels";
 import {
-  claimAnnouncementEmail,
   findAnnouncement,
   insertAnnouncement,
-  listAudienceGuardians,
   listCurrentClasses,
   listFamilyAnnouncements,
   updateAnnouncement,
@@ -65,42 +62,6 @@ export async function saveAnnouncement(
     createdByUserId: input.actor_user_id,
   });
   return toAnnouncement((await findAnnouncement(db, tenantId, savedId))!);
-}
-
-/** The next guardians to email, each address once. The first call marks the announcement as emailed. */
-export async function nextRecipients(
-  db: DbClient,
-  tenantId: string,
-  id: string,
-  { institutionId, after }: { institutionId: string; after: string | null },
-) {
-  const row = await findAnnouncement(db, tenantId, id);
-  if (!row || row.institutionId !== institutionId) throw announcementErrors.notFound();
-  if (row.audience === "staff") throw announcementErrors.staffOnly();
-  if (after === null && !await claimAnnouncementEmail(db, tenantId, id)) throw announcementErrors.alreadyEmailed();
-
-  const people = new Map<string, string>();
-  for (const { learner } of await listAudienceGuardians(db, tenantId, row)) {
-    for (const { guardian } of learner.guardianLinks) {
-      const email = guardian.email?.toLowerCase();
-      if (email) people.set(email, `${guardian.firstName} ${guardian.lastName}`);
-    }
-  }
-  const waiting = [
-    ...people.keys(),
-  ].filter(email => after === null || email > after).sort();
-  const batch = waiting.slice(0, ANNOUNCEMENT_EMAIL_BATCH);
-  return {
-    title: row.title,
-    body: row.body,
-    recipients: batch.map(email => ({
-      email,
-      name: people.get(email)!,
-    })),
-    next: waiting.length > batch.length
-      ? batch.at(-1)!
-      : null,
-  };
 }
 
 export async function loadFamilyAnnouncements(

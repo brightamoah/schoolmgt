@@ -78,6 +78,7 @@ const teacherItems = computed<SelectMenuItem[]>(() => [
     return {
       label: person.name,
       value: person.user_id,
+      avatar: personAvatar(person.user_id, person.name),
       description: busy
         ? t("schedule.lesson.busyWith", {
             class: className(busy.class_group_id),
@@ -189,6 +190,7 @@ function clear() {
           <USelectMenu
             v-model="state.teacherId"
             :items="teacherItems"
+            :avatar="chosenAvatar(teacherItems, state.teacherId)"
             value-key="value"
             class="w-full"
           />

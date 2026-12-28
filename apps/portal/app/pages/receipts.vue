@@ -51,10 +51,6 @@ useWhenSchoolKnown(schoolId, [refresh]);
 const payments = computed(() => data.value?.data ?? []);
 const total = computed<number>(() => data.value?.meta.total ?? 0);
 const loading = computed<boolean>(() => (status.value === "pending" || status.value === "idle") && !data.value);
-
-function print() {
-  window.print();
-}
 </script>
 
 <template>
@@ -70,11 +66,10 @@ function print() {
         </p>
       </div>
 
-      <UButton
-        :label="t('fees.export.print')"
-        icon="i-lucide-printer"
+      <AppPdfActions
+        sheets=".print-sheet"
+        :name="t('fees.receipt.many')"
         :disabled="payments.length === 0"
-        @click="print"
       />
     </div>
 

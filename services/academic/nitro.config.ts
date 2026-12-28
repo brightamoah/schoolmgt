@@ -17,6 +17,8 @@ export default defineConfig({
     // Shared secret required on every /internal/** request (NITRO_INTERNAL_SERVICE_TOKEN).
     internalServiceToken: "",
     databaseUrl: "",
+    // Used only without a service binding, so in development.
+    notificationServiceUrl: "http://localhost:3006",
   },
   experimental: {
     openAPI: true,

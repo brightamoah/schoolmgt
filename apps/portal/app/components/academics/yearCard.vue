@@ -355,9 +355,14 @@ function periodActions(period: AcademicPeriod): DropdownMenuItem[][] {
 
       <li
         v-if="year.periods.length === 0"
-        class="px-5 py-4 text-sm text-muted"
       >
-        {{ t("academics.periods.empty") }}
+        <AppEmpty
+          size="sm"
+          icon="i-lucide-calendar-plus"
+          :title="t('academics.periods.empty')"
+          :description="t('academics.periods.emptyHint')"
+          class="px-5 py-6"
+        />
       </li>
     </ul>
 

@@ -210,3 +210,11 @@ export async function listCurrentClasses(db: DbClient, tenantId: string, learner
     },
   });
 }
+
+/** Undoes the claim when the emails could not be started. */
+export async function releaseAnnouncementEmail(db: DbClient, tenantId: string, id: string): Promise<void> {
+  await db
+    .update(announcements)
+    .set({ emailedAt: null })
+    .where(and(eq(announcements.tenantId, tenantId), eq(announcements.id, id)));
+}

@@ -1,6 +1,7 @@
 import type {
   BilledLearner,
   BillingContext,
+  BillingOverview,
   BillingSummary,
   BulkDiscount,
   BulkInvoiceChange,
@@ -41,6 +42,7 @@ import {
   listLearnerPayments,
   listLearnersInvoicedAs,
   listLearnersWithCredit,
+  listLongestOverdue,
   loadLedger,
   lockAccounts,
   markInvoiceCancelled,
@@ -48,7 +50,11 @@ import {
   replaceAllocations,
   reserveNumbers,
   setInvoiceAmounts,
+  sumBilledByMonth,
+  sumInvoicesByCategory,
+  sumInvoicesByLevel,
   summariseInvoices,
+  summariseOpenInvoices,
   summarisePayments,
 } from "../queries/billing/accounts";
 import {
@@ -725,5 +731,65 @@ export async function loadBillingSummary(
     by_method: [...byMethod]
       .map(([method, amount]) => ({ method, amount_minor: amount }))
       .sort((a, b) => b.amount_minor - a.amount_minor),
+  };
+}
+
+const LONGEST_OVERDUE = 6;
+
+/** Everything on the fees overview, read in one transaction. */
+export async function loadBillingOverview(
+  db: DbClient,
+  tenantId: string,
+  query: { institution_id: string; currency: string; today: string },
+): Promise<BillingOverview> {
+  const { institution_id: institutionId, currency, today } = query;
+  const months = lastMonths(today);
+  const summary = await loadBillingSummary(db, tenantId, query);
+  const billed = await sumBilledByMonth(db, tenantId, institutionId, currency, months[0]!);
+  const levels = await sumInvoicesByLevel(db, tenantId, institutionId, currency);
+  const categories = await sumInvoicesByCategory(db, tenantId, institutionId, currency);
+  const open = await summariseOpenInvoices(db, tenantId, institutionId, currency, today);
+  const overdue = await listLongestOverdue(db, tenantId, institutionId, today, LONGEST_OVERDUE);
+  const billedIn = new Map(billed.map(row => [row.month, Number(row.amount ?? 0)]));
+
+  return {
+    summary,
+    billed_by_month: months.map(month => ({ month, amount_minor: billedIn.get(month) ?? 0 })),
+    by_level: levels.map(row => ({
+      level: row.level,
+      paid_minor: Number(row.paid ?? 0),
+      owed_minor: Number(row.owed ?? 0),
+    })),
+    by_category: categories
+      .map(row => ({
+        category: row.category,
+        amount_minor: Math.max(0, Number(row.amount)),
+      }))
+      .filter(row => row.amount_minor > 0)
+      .sort((a, b) => b.amount_minor - a.amount_minor),
+    by_age: [
+      {
+        age: "not_due",
+        amount_minor: Number(open.notDue ?? 0),
+      },
+      {
+        age: "up_to_30",
+        amount_minor: Number(open.upTo30 ?? 0),
+      },
+      {
+        age: "up_to_60",
+        amount_minor: Number(open.upTo60 ?? 0),
+      },
+      {
+        age: "over_60",
+        amount_minor: Number(open.over60 ?? 0),
+      },
+    ],
+    by_state: [
+      { state: "unpaid", count: open.unpaid },
+      { state: "part_paid", count: open.partPaid },
+      { state: "paid", count: open.paid },
+    ],
+    overdue: overdue.map(row => toInvoice(row, today)),
   };
 }

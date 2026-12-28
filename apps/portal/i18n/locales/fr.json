@@ -90,7 +90,15 @@
     "yes": "Oui",
     "no": "Non",
     "useValue": "Utilisez « {value} »",
-    "browseFiles": "Parcourir les fichiers"
+    "browseFiles": "Parcourir les fichiers",
+    "pdf": {
+      "download": "Télécharger le PDF",
+      "progress": "{done} de {total}",
+      "failed": {
+        "title": "PDF non créé",
+        "description": "Vérifiez votre connexion et réessayez."
+      }
+    }
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -821,6 +829,29 @@
           "title": "Admissions",
           "description": "Réception des candidatures, des offres et des décisions envoyées aux familles."
         }
+      },
+      "sent": {
+        "title": "E-mails envoyés",
+        "description": "Les 30 derniers jours. Les e-mails qui n'ont pas abouti font l'objet d'une nouvelle tentative pendant quelques heures.",
+        "email": "E-mail",
+        "to": "À",
+        "status": "Statut",
+        "when": "Créé",
+        "sentAt": "Envoyé",
+        "tries": "Essais",
+        "reason": "Ce qu'a dit le serveur de messagerie",
+        "allStatuses": "Tous les e-mails",
+        "statuses": {
+          "queued": "En attente",
+          "sending": "Envoi",
+          "sent": "Envoyé",
+          "failed": "Échec"
+        },
+        "empty": "Pas encore d'e-mails",
+        "emptyHint": "C'est ici que s'affichent les invitations, les rappels et les annonces.",
+        "noMatch": "Aucun e-mail ne présente ce statut",
+        "loadError": "Les e-mails n'ont pas pu être chargés",
+        "retry": "Renvoyer"
       }
     }
   },
@@ -1236,7 +1267,11 @@
     "TEAM_SELF_CHANGE": "Vous ne pouvez pas modifier vos propres droits d'accès. Adressez-vous à un autre propriétaire.",
     "SCHOOL_REQUEST_DECIDED": "Cette demande a déjà été traitée. Actualisez la page.",
     "SCHOOL_REQUEST_LIMIT": "Cette adresse e-mail a déjà envoyé plusieurs demandes aujourd'hui. Veuillez réessayer demain.",
-    "SCHOOL_REQUEST_NOT_SENT": "Nous n'avons pas pu envoyer l'e-mail de confirmation. Vérifiez l'adresse et réessayez."
+    "SCHOOL_REQUEST_NOT_SENT": "Nous n'avons pas pu envoyer l'e-mail de confirmation. Vérifiez l'adresse et réessayez.",
+    "ANNOUNCEMENT_EMAIL_NOT_STARTED": "L'envoi des e-mails n'a pas pu être lancé. Veuillez réessayer dans une minute.",
+    "MAIL_NOT_FOUND": "Cette adresse e-mail ne figure plus dans la liste.",
+    "MAIL_TOO_OLD": "Le lien figurant dans cet e-mail ne fonctionne plus. Demandez-en un nouveau à la place.",
+    "MAIL_NOT_FAILED": "Cet e-mail a bien été envoyé ; il ne sera donc pas renvoyé."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -1883,7 +1918,8 @@
         "title": "Pas de vacances entre {previous} et {next} ?",
         "description": "{next} commence juste après la fin de {previous}. La plupart des établissements scolaires prévoient des vacances entre les deux.",
         "action": "Oui, sans pause"
-      }
+      },
+      "emptyHint": "Ajoutez les trimestres ou semestres de cette année."
     },
     "levels": {
       "description": "Classés du premier au dernier. Les classes et les apprenants sont regroupés selon ces critères.",
@@ -2758,7 +2794,7 @@
       "open": "Imprimer des cartes",
       "print": "Imprimer des cartes d'identité",
       "printHint": "Format carte bancaire. Imprimez à l'échelle 100 %, puis découpez ou pliez le long du bord.",
-      "batches": "Cartes {total}, {size} à la fois. Imprimez chaque lot séparément.",
+      "batches": "Cartes {total}, {size} à la fois. Chaque lot constitue un fichier distinct.",
       "empty": "Aucun apprenant ne correspond à ce choix",
       "choose": "Choisissez à qui sont destinées les cartes",
       "loadError": "La carte d'identité n'a pas pu être lue.",
@@ -3205,7 +3241,8 @@
       "none": "Aucun bulletin scolaire n'a encore été publié.",
       "openReport": "Ouvrir le bulletin scolaire",
       "passed": "Matières réussies",
-      "passedValue": "{passed} de {total}"
+      "passedValue": "{passed} de {total}",
+      "noneHint": "C'est ici que s'affichent les résultats d'un examen dès leur publication."
     },
     "settings": {
       "schemes": {
@@ -3404,7 +3441,28 @@
       "empty": {
         "title": "Pas de frais pour l'instant",
         "description": "Définissez les frais pour un trimestre, puis envoyez les factures à tous les apprenants en une seule fois."
-      }
+      },
+      "billedAndReceived": "Montant facturé et encaissé chaque mois",
+      "byState": "Factures par statut",
+      "byLevel": "Montant payé et dû au {level}",
+      "byCategory": "Ce qui est facturé aux familles",
+      "otherKinds": "Tout le reste",
+      "byAge": "Depuis combien de temps cette somme est-elle due ?",
+      "ages": {
+        "not_due": "Pas encore échu",
+        "up_to_30": "1 à 30 jours de retard",
+        "up_to_60": "31 à 60 jours de retard",
+        "over_60": "Plus de 60 jours de retard"
+      },
+      "noMonths": {
+        "title": "Rien au cours des six derniers mois",
+        "description": "Les factures et les paiements des six derniers mois s'affichent ici."
+      },
+      "nothingOwed": {
+        "title": "On ne doit rien à personne",
+        "description": "Toutes les factures sont réglées."
+      },
+      "noPayments": "Les paiements apparaissent ici, classés selon le mode de paiement utilisé par les familles, dès que le premier paiement a été enregistré."
     },
     "categories": {
       "tuition": "Frais de scolarité",
@@ -3515,7 +3573,8 @@
       "search": "Rechercher un apprenant, un justificatif ou une référence",
       "empty": "Aucun paiement n'a encore été effectué",
       "from": "À compter du",
-      "to": "À ce jour"
+      "to": "À ce jour",
+      "emptyHint": "Les paiements apparaissent ici dès qu'ils ont été enregistrés."
     },
     "account": {
       "back": "Toutes les factures",
@@ -3571,9 +3630,9 @@
       "title": "Factures",
       "action": "Exporter",
       "one": "Facture d'exportation {number}",
-      "hint": "Pour enregistrer un fichier, sélectionnez « Enregistrer au format PDF » dans la fenêtre d'impression.",
+      "hint": "Téléchargez un fichier PDF ou imprimez-le.",
       "print": "Imprimer / PDF",
-      "batches": "Factures {total}, par lots de {size}. Imprimer chaque lot séparément."
+      "batches": "{total} factures, par lots de {size}. Chaque lot constitue un fichier distinct."
     },
     "issueForm": {
       "title": "Émettre des factures",
@@ -3839,7 +3898,8 @@
       "to": "Dernier jour",
       "send": "Envoyer",
       "withdraw": "Retrait",
-      "withdrawTitle": "Retirer cette demande ?"
+      "withdrawTitle": "Retirer cette demande ?",
+      "emptyHint": "Prévenez l'école lorsque votre enfant ne peut pas venir."
     }
   },
   "schedule": {
@@ -4269,7 +4329,8 @@
       "family_learners_absences_delete": "A annulé une demande d'absence",
       "family_learners_absences_post": "A signalé une absence",
       "fees_reminders_post": "Envoi de rappels de paiement",
-      "platform_schools_status_put": "Modification des droits d'accès d'un établissement scolaire"
+      "platform_schools_status_put": "Modification des droits d'accès d'un établissement scolaire",
+      "admin_mail_messages_retry_post": "J'ai de nouveau envoyé un e-mail qui n'est pas arrivé à destination"
     },
     "exportLimitTitle": "L'exportation est incomplète",
     "details": "Quelles informations ont été consignées concernant cette modification ?"
@@ -4845,12 +4906,8 @@
         "description": "Personne ne le voit plus."
       },
       "announcements_email_post_sent": {
-        "title": "E-mails envoyés",
-        "description": "Les tuteurs disposant d'une adresse e-mail ont reçu cette annonce."
-      },
-      "announcements_email_post_failed": {
-        "title": "Certains e-mails n'ont pas pu être envoyés",
-        "description": "Les e-mails {failed} ont été rejetés. Vérifiez les paramètres de messagerie."
+        "title": "Les e-mails sont en cours d'envoi",
+        "description": "{recipients} Les tuteurs recevront l'annonce dans les prochaines minutes."
       },
       "announcements_email_post_nobody": {
         "title": "Je n'ai personne à qui envoyer un e-mail",
@@ -4881,12 +4938,12 @@
         "description": "L'école répondra ici."
       },
       "fees_reminders_post_sent": {
-        "title": "Rappels envoyés",
-        "description": "Envoyé aux apprenants {sent}. Les apprenants {skipped} n'ont pas été pris en compte."
+        "title": "Des rappels sont en cours d'envoi",
+        "description": "Pour les apprenants {sent}. Les {skipped} ont été exclus."
       },
       "fees_reminders_post_failed": {
-        "title": "Certains rappels ont échoué",
-        "description": "Envoyé aux apprenants {sent}, refusé pour {failed}. Vérifiez les paramètres de votre messagerie."
+        "title": "Certains rappels n'ont pas été envoyés",
+        "description": "Les apprenants {sent} sont pris en charge, contrairement à ceux de {failed}. Réessayez."
       },
       "fees_reminders_post_nobody": {
         "title": "Aucun rappel n'a été envoyé",
@@ -4935,6 +4992,10 @@
       "platform_team_delete": {
         "title": "Accès supprimé",
         "description": "{name} ne parvient plus à ouvrir la console."
+      },
+      "admin_mail_messages_retry_post": {
+        "title": "L'e-mail est en cours d'envoi",
+        "description": "On tente à nouveau « {name} »."
       }
     },
     "failed": {
@@ -5518,7 +5579,10 @@
     "emailConfirm": {
       "title": "Envoyer cet e-mail aux tuteurs ?",
       "description": "Chaque tuteur disposant d'une adresse e-mail la reçoit une seule fois. Elle ne peut pas être réclamée une seconde fois."
-    }
+    },
+    "emailing": "Envoi d'un e-mail : {sent}, de {total}, a envoyé",
+    "emailedTo": "J'ai envoyé un e-mail à {date}, à l'attention de {sent}",
+    "emailedPartly": "Envoi par e-mail de {date} à {sent} ; échec pour {failed}"
   },
   "console": {
     "name": "Console Athena",

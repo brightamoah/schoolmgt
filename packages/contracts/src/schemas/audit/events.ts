@@ -67,6 +67,7 @@ export const auditActionSchema = z.enum([
   "admin_institutions_put",
   "admin_logo_delete",
   "admin_logo_put",
+  "admin_mail_messages_retry_post",
   "admin_mail_settings_put",
   "admin_mail_settings_senders_put",
   "admin_mail_settings_test_post",

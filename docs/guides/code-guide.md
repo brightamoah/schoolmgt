@@ -114,7 +114,7 @@ the Workers Free plan, to be switched to 100,000 for production).
 | Demo seed / health check | `packages/database/src/seed.ts`, `src/doctor.ts` |
 
 Schemas: `tenant` (tenants, domains — global), `identity` (users — global; memberships, sessions,
-auth_tokens — RLS), `notification` (mail_settings — RLS), `academic` and `student` (learners,
+auth_tokens — RLS), `notification` (mail_settings, mail_messages — RLS), `academic` and `student` (learners,
 guardians, enrolments, houses — RLS; see 6b).
 
 Query style (Drizzle v1 relational API, see AGENTS.md):
@@ -422,8 +422,8 @@ and any number of the school's own roles, and may do what any of them allows.
 | Service | `utils/invoiceDocuments.ts`, routes `billing/invoice-design`, `billing/invoices/export`, `student/family/learners/[id]/invoices` |
 | Portal | `pages/settings/invoices.vue` (`finance.manage`), `pages/invoices.vue` (export), `components/fees/{invoiceSheet,sheetFrame,designForm}.vue` |
 
-- The export page uses the `document` layout: no menus, one sheet per page. The browser's print window
-  makes the PDF. Up to 100 invoices print at a time.
+- The export page uses the `document` layout: no menus, one sheet per page. `<AppPdfActions>` makes the PDF
+  (section 6q). Up to 100 invoices go in one file.
 - Staff need `finance.view`. Families only get learners whose fees they may see, without staff reasons.
 - To add a layout: extend `invoiceLayoutSchema` and `billing.invoice_layout`, then style the header in
   `invoiceSheet.vue`.
@@ -660,10 +660,12 @@ record) come from the service as `data.params` and are written in the reader's l
 | Absence requests | `utils/absences.ts`, `components/family/absences.vue`, `pages/attendance/absences.vue` |
 | Absence alerts | `saveClassRegister()` answers `absentIds`; `register.put.ts` in the portal sends the emails and never passes addresses on |
 | Fee reminders | `utils/reminders.ts`, `server/api/fees/reminders.post.ts` |
-| Sending | `sendNotices()` in `server/utils/notices.ts`: 10 messages per connection, 4 connections at once, through `mail/notices` |
+| Sending | `sendNotices()` in `server/utils/notices.ts` hands them to the mail queue (section 7) |
+| Emailing an announcement | `utils/announcementEmails.ts` and `worker.ts` (academic-service) |
 
-One request emails at most 200 guardians; the announcements page repeats it with `next`. An announcement is
-marked as emailed before the first message, so it is never sent twice, even when some messages fail.
+Emailing an announcement answers at once and starts the `AnnouncementEmails` workflow. Each step queues the next 100
+guardians and is tried again after a fault; `dedupe_key` makes sure nobody gets it twice. An announcement is marked
+as emailed before the first step. The page shows how many were sent, are waiting or failed (`mail/batches`).
 
 Marks are imported in the browser (`app/utils/markSheet.ts`) and saved like typed ones.
 
@@ -681,6 +683,22 @@ the first time it is used. Checking a list of 5,000 learners became several time
 Use `compiled()` (`schemas/common.ts`) only for schemas that check long lists: each one adds to the start of
 every Worker. A future content security policy without `unsafe-eval` also just means the ordinary parser.
 
+## 6q. PDF files
+
+`<AppPdfActions sheets=".report-card" name="…">` puts **Print** and **Download PDF** on a page. `sheets` is a selector;
+every element it finds starts on a new page. The code is in `apps/portal/app/lib/pdf/` and loads on the first click:
+
+| File | What it does |
+|---|---|
+| `stage.ts` | Lays a copy out in a hidden page with the paper's width and the `print:` styles, so phones and dark mode give the same file |
+| `collect.ts` | Reads boxes, lines, words and pictures from that copy |
+| `pages.ts` | Chooses page breaks that never cut a row, a line of text or a picture |
+| `font.ts` | Prepares the Inter fonts for the file, including letters such as ɛ, ɔ and ₵ |
+| `index.ts` | Writes the file with jsPDF. Text stays text: it can be selected and searched |
+
+A new document needs no PDF code: design it in HTML, use `print:hidden` and `break-inside-avoid` as usual, and add the
+buttons. Gradients, shadows and rotated elements are not drawn.
+
 ## 7. Notification service
 
 `services/notification/src/`:
@@ -696,10 +714,22 @@ every Worker. A future content security policy without `unsafe-eval` also just m
 - `utils/emailColors.ts`: the school's primary colour as hex for buttons and links. A new colour in
   `themePrimaryColorSchema` needs an entry here.
 
-**When mail is sent.** There is no queue yet. Passwords, verification, invitations and absence notices are sent after
-the answer (`waitUntil`), with one retry for account mail. Announcements, fee reminders and a new school's invitation
-are sent while the person waits, so the answer can say how many were accepted. Mail that fails after that is only
-logged. Queues are planned in [ADR 0004](../adr/0004-queues-workflows-durable-objects.md).
+**When mail is sent.** Almost all mail goes through a queue:
+
+1. A service posts to `mail/queue`. The emails are saved in `notification.mail_messages`, their words and links
+   encrypted, and only their ids go to the Cloudflare Queue.
+2. The queue calls `mail/deliver` with up to 10 ids of one school. They are claimed, so two deliveries never send the
+   same one, and sent over one connection.
+3. A refused email is tried again after 1, 5 and 20 minutes, 1 hour and 3 hours, then it has failed
+   (`utils/deliveryRules.ts`). Emails with a short-lived link stop after 1 hour.
+4. A schedule calls `mail/sweep` every 3 hours for emails the queue lost, and deletes those older than 30 days.
+
+`worker.ts` is what Cloudflare runs: the built service plus the queue and the schedule, which only call these routes.
+`pnpm dev` has no queue, so the service delivers in its own process. Administrators see every email, and can send a
+failed one again, under Settings › Email.
+
+Sent directly, because somebody waits for the answer or because it belongs to no school: test emails, a new school's
+invitation and the owner console's own mail. See [ADR 0004](../adr/0004-queues-workflows-durable-objects.md).
 
 ## 8. Environment variables
 

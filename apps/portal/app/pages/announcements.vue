@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Announcement, EmailAnnouncementResponse } from "@athena/contracts";
+import type { Announcement, AnnouncementPageResponse } from "@athena/contracts";
 import type { DropdownMenuItem } from "@nuxt/ui";
 import { localDate } from "@athena/contracts";
 
@@ -23,7 +23,7 @@ const institutionId = computed<string | undefined>(() => current.value?.id);
 const canManage = computed<boolean>(() => can("announcements.manage"));
 const today = computed<string>(() => localDate(current.value?.timezone ?? "UTC"));
 
-const { data, status, error, refresh } = useFetch<{ data: Announcement[] }>("/api/announcements", {
+const { data, status, error, refresh } = useFetch<AnnouncementPageResponse>("/api/announcements", {
   method: "GET",
   key: () => `announcements-${institutionId.value}`,
   query: { institution_id: institutionId },
@@ -46,20 +46,24 @@ function edit(announcement: Announcement | null) {
 }
 
 const emailing = ref<string>("");
-useUnsavedChanges(() => emailing.value !== "");
 async function send(announcement: Announcement) {
   emailing.value = announcement.id;
-  let after: string | null = null;
-  do {
-    const result: EmailAnnouncementResponse | null = await run(() =>
-      $fetch<EmailAnnouncementResponse>(`/api/announcements/${announcement.id}/email`, {
-        method: "POST",
-        body: { institution_id: announcement.institution_id, after },
-      }));
-    after = result?.data.next ?? null;
-  } while (after);
+  await run(() => $fetch(`/api/announcements/${announcement.id}/email`, {
+    method: "POST",
+    body: { institution_id: announcement.institution_id },
+  }));
   emailing.value = "";
   await refresh();
+}
+/** How far the emails are, or only the day when they are too old to be known. */
+function emailState(announcement: Announcement): string {
+  const counts = data.value?.emails[announcement.id];
+  const date = formatDate(announcement.emailed_at!, locale.value);
+  if (!counts) return t("announcements.emailed", { date });
+  if (counts.waiting > 0) return t("announcements.emailing", { sent: counts.sent, total: counts.sent + counts.waiting + counts.failed });
+  return counts.failed > 0
+    ? t("announcements.emailedPartly", { date, sent: counts.sent, failed: counts.failed })
+    : t("announcements.emailedTo", { date, sent: counts.sent });
 }
 async function askToSend(announcement: Announcement) {
   const confirmed = await confirm({
@@ -96,6 +100,7 @@ async function remove(announcement: Announcement) {
   await optimistic(
     data,
     value => ({
+      ...value,
       data: value.data.filter(item => item.id !== announcement.id),
     }),
     () => $fetch(`/api/announcements/${announcement.id}`, { method: "DELETE" }),
@@ -219,7 +224,7 @@ function actions(announcement: Announcement): DropdownMenuItem[][] {
 
               <span v-else-if="item.expires_on">{{ t("announcements.until", { date: formatDay(item.expires_on, locale) }) }}</span>
 
-              <span v-if="canManage && item.emailed_at">{{ t("announcements.emailed", { date: formatDate(item.emailed_at, locale) }) }}</span>
+              <span v-if="canManage && item.emailed_at">{{ emailState(item) }}</span>
             </template>
           </AnnouncementsCard>
         </li>

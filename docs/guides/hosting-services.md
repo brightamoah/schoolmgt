@@ -343,6 +343,32 @@ Local development needs no Cloudflare account: logos go to
 `services/tenant/.wrangler/state` and photos to `services/academic/.wrangler/state`; drafts are
 in `apps/portal/.data/drafts`.
 
+### 6.4c The mail queue
+
+Emails to families and staff wait in a Cloudflare Queue, so a slow or broken mail server delays them instead of
+losing them. Create the queue once for each environment, **before** deploying:
+
+```bash
+pnpm exec wrangler queues create athena-mail-staging
+```
+
+```bash
+pnpm exec wrangler queues create athena-mail-production
+```
+
+GitHub Actions creates it by itself when its token has **Queues: Edit** (8.1). The rest comes with the deployment:
+
+| What | Name | Purpose |
+|---|---|---|
+| Queue for failed messages | `athena-mail-failed-<environment>` | Messages that could not be handled at all. Created automatically |
+| Workflow | `athena-announcement-emails-<environment>` | Emails an announcement to every guardian, in steps |
+| Schedule | every 3 hours, in `athena-notification-<environment>` | Picks up emails the queue lost and deletes those older than 30 days |
+
+The Free plan allows 10,000 queue operations a day. One message carries up to 10 emails and uses about 3
+operations. When the limit is reached, emails are sent directly and the schedule tries the rest again. To look
+inside, open **Queues** or **Workflows** in the dashboard; schools see their own emails under
+**Settings › Email › Sent emails**.
+
 ### 6.5 Fill in the Worker settings
 
 The five `wrangler.jsonc` files already contain `staging` and `production` blocks under `env`, with
@@ -534,6 +560,7 @@ pnpm --filter @athena/portal exec wrangler deploy --env production --secrets-fil
 ```
 
 - To check a configuration without uploading anything, add `--dry-run`.
+- "Queue … does not exist" means that 6.4c was skipped.
 - **Never deploy without `--env`**: that would deploy the `-dev` Workers.
 - Later deployments keep the secrets, so they do not need `--secrets-file`.
 - The portal warns that the `TRANSLATION` binding is missing. That is expected: translation only runs on a
@@ -648,6 +675,8 @@ before using it here.
 **Create Token**, and pick the **Edit Cloudflare Workers** template.
 
 - Add **Hyperdrive: Read**. The template does not include it and four of the Workers use Hyperdrive.
+- Add **Queues: Edit**. The template does not include it and the notification Worker uses a queue (6.4c). A token
+  you made earlier needs it too: open the token, choose **Edit** and add it.
 - Limit the token to your account and your one domain, then copy it. It is shown once.
 
 **2. Copy the account ID.** **Workers & Pages** → **Account Details** → **Account ID**.

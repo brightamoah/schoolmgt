@@ -1,13 +1,9 @@
-import type { MailTemplate } from "@athena/contracts";
+import type { MailTemplate, QueueMailRequest } from "@athena/contracts";
 import type { H3Event } from "nitro/h3";
 import { sendMailRequestSchema } from "@athena/contracts";
-import { INTERNAL_TOKEN_HEADER } from "@athena/platform";
+import { postToService } from "@athena/platform";
 import { useRuntimeConfig } from "nitro/runtime-config";
 import { getBindings } from "./bindings";
-
-type ServiceBinding = {
-  fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
-};
 
 type NotifyInput = {
   /** Null for the system's own mail. */
@@ -17,72 +13,37 @@ type NotifyInput = {
   data?: Record<string, string>;
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+async function callNotification(event: H3Event, path: string, body: unknown): Promise<void> {
+  const config = useRuntimeConfig();
+  await postToService({
+    binding: import.meta.dev
+      ? undefined
+      : getBindings(event).NOTIFICATION,
+    baseUrl: String(config["notificationServiceUrl"] ?? ""),
+    token: String(config["internalServiceToken"] ?? ""),
+    path,
+    body,
+  });
 }
 
-function getBinding(event: H3Event): ServiceBinding | undefined {
-  if (import.meta.dev) return undefined;
-
-  const binding = getBindings(event).NOTIFICATION;
-  return isRecord(binding) && typeof binding["fetch"] === "function"
-    ? (binding as ServiceBinding)
-    : undefined;
-}
-
-function errorMessage(detail: unknown): string | undefined {
-  if (!isRecord(detail)) return undefined;
-  const message = detail["message"];
-  return typeof message === "string" && message.length > 0
-    ? message
-    : undefined;
-}
-
+/** Sends now and throws when the mail server refuses, for the few places where somebody waits for the answer. */
 export async function sendTenantMail(event: H3Event, input: NotifyInput): Promise<void> {
-  const body = sendMailRequestSchema.parse({
+  await callNotification(event, "/internal/v1/mail/send", sendMailRequestSchema.parse({
     tenant_id: input.tenantId,
     to: input.to,
     template: input.template,
     data: input.data ?? {},
-  });
+  }));
+}
 
-  const binding = getBinding(event);
-  const config = useRuntimeConfig();
-  const baseUrl = binding
-    ? "https://notification.internal"
-    : String(config["notificationServiceUrl"] ?? "");
-
-  if (!binding && !baseUrl) {
-    throw new Error("No notification service URL or binding is configured.");
-  }
-
-  const init: RequestInit = {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      [INTERNAL_TOKEN_HEADER]: String(config["internalServiceToken"] ?? ""),
-    },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(15_000),
+/** A school's mail goes to the queue, which keeps trying. The system's own mail belongs to no school and is sent directly. */
+async function queueOrSend(event: H3Event, input: NotifyInput): Promise<void> {
+  if (!input.tenantId) return sendTenantMail(event, input);
+  const body: QueueMailRequest = {
+    tenant_id: input.tenantId,
+    messages: [{ to: input.to, template: input.template, data: input.data ?? {} }],
   };
-  const url = `${baseUrl}/internal/v1/mail/send`;
-  const response = binding
-    ? await binding.fetch(url, init)
-    : await fetch(url, init);
-
-  if (!response.ok) {
-    let detail: unknown;
-    try {
-      detail = await response.json();
-    }
-    catch {
-      detail = null;
-    }
-
-    throw new Error(
-      errorMessage(detail) ?? `Notification service returned ${response.status}.`,
-    );
-  }
+  await callNotification(event, "/internal/v1/mail/queue", body);
 }
 
 const RETRY_AFTER_MS = 2000;
@@ -99,9 +60,9 @@ export function sendAuthMail(event: H3Event, input: NotifyInput): void {
 
 async function deliver(event: H3Event, input: NotifyInput): Promise<void> {
   try {
-    await sendTenantMail(event, input).catch(async () => {
+    await queueOrSend(event, input).catch(async () => {
       await new Promise(resolve => setTimeout(resolve, RETRY_AFTER_MS));
-      await sendTenantMail(event, input);
+      await queueOrSend(event, input);
     });
   }
   catch (error) {

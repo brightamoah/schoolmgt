@@ -300,7 +300,7 @@ Use a class other than JHS 1 A, so section 9 still finds four learners there.
 | # | Do | Expect |
 |---|---|---|
 | 7.22 | Learners › ID cards: choose a class, switch between landscape and portrait, turn details off | The preview follows, and the choices are still there after a reload |
-| 7.23 | **Open cards to print**, then print at 100% on A4 | Each card is 85.6 × 54 mm; learners without a photo show initials |
+| 7.23 | **Open cards to print**, then **Print** at 100% on A4 | Each card is 85.6 × 54 mm; learners without a photo show initials |
 | 7.24 | Scan a QR code while signed in as staff, then in a private window | The learner's record; the sign-in page |
 | 7.25 | Tick a few learners in the list and choose **Print ID cards** | Only their cards |
 | 7.26 | A learner's page › ID card | The same card, with the learner's current photo |
@@ -351,11 +351,11 @@ Class average: **59.5**. Positions show only if they are turned on in the settin
 | 9.1 | Enter 31 out of 30 | Refused |
 | 9.2 | Assessment › Results and reports, as admin | Totals, grades and average match the table |
 | 9.3 | Publish the results | Status "Published"; the teacher's mark sheets become read-only |
-| 9.4 | Open Ama's report card and print it | Fits one A4 page, with the grading key |
+| 9.4 | Open Ama's report card and choose **Download PDF** | One A4 page with the grading key; the text can be selected |
 | 9.5 | Reopen, change Kofi's exam to 80 with a reason, publish again | Kofi's total is 80 (A1) and the correction is in the history |
 | 9.6 | Edit the grading scheme after publishing | A new version is created; the published card keeps its old grades |
 | 9.7 | As the auditor (re-enable them), open Assessment | Can read, cannot change |
-| 9.8 | Results and reports › Print report cards | A new tab with every card of the class; the print preview has one learner per sheet |
+| 9.8 | Results and reports › Print report cards, then **Download PDF** | A new tab with every card of the class; the file has one learner per page |
 | 9.9 | Do the same as the teacher before the results are published | No button, and the page itself says the results are not published |
 | 9.10 | Results and reports › **Publish several**: choose two classes, one without marks | One is published; the other is listed with the reason |
 
@@ -391,7 +391,7 @@ Sign in as the **administrator** (or a bursar).
 | 10.8 | Cancel an invoice | It stays on record as **Cancelled** and is no longer owed |
 | 10.9 | Open the Dashboard | Received and owed amounts match Fees › Overview |
 | 10.10 | Fees › Invoices: choose **Export** | A new tab shows every invoice the filter finds in the default design, without cancelled ones |
-| 10.11 | Choose **Print or save as PDF**, then "Save as PDF" | One invoice per page, white paper even in dark mode |
+| 10.11 | Choose **Download PDF**, then **Print** | One invoice per page, white paper even in dark mode and on a phone; Print opens the same file in a new tab |
 | 10.12 | Settings › Invoices: try the three layouts, a colour, payment details and a signature line | The preview follows every change |
 | 10.13 | Save, then export one invoice from a learner's account | It uses the new design; the file name starts with the invoice number |
 | 10.14 | Choose **Use the default design** and save | Exports look like step 10.10 again |
@@ -504,7 +504,7 @@ Use addresses you own: these steps send real emails when mail is set up.
 
 | # | Do | Expect |
 |---|---|---|
-| 12d.1 | Announcements › New announcement, for one class, with "Email guardians now" | It is in the list, and guardians of that class get one email |
+| 12d.1 | Announcements › New announcement, for one class, with "Email guardians now" | It is in the list, and guardians of that class get one email; after a refresh the card says how many were emailed |
 | 12d.2 | Open the menu of the same announcement | "Email guardians" is gone |
 | 12d.3 | Sign in as a guardian of that class, then of another | Only the first sees it on the family page |
 | 12d.4 | Family page › Attendance › Report an absence for today | It shows "Waiting" |
@@ -514,6 +514,8 @@ Use addresses you own: these steps send real emails when mail is set up.
 | 12d.8 | Add a holiday for today in Schedule, then open another class's register | It cannot be taken, and the page says it is a holiday |
 | 12d.9 | Fees › Invoices: choose unpaid invoices, Send reminder, then again | Emails arrive once; the second time says no reminders were sent |
 | 12d.10 | Mark sheet › Import marks: download the class list, fill it in and choose it | The marks are filled in but not saved until you save |
+| 12d.11 | Settings › Email › Sent emails | The emails above with their status; click one for its details |
+| 12d.12 | After hosting: save a wrong mail server password, invite somebody, then open Sent emails | The invitation is **Waiting** with the reason. Correct the password: it is sent at the next try |
 
 ## 12e. Protection around signing in
 

@@ -214,12 +214,13 @@ async function save() {
         </div>
 
         <template v-else>
-          <p
+          <AppEmpty
             v-if="rows.length === 0"
-            class="text-sm text-muted"
-          >
-            {{ t("assessment.settings.components.empty") }}
-          </p>
+            size="sm"
+            icon="i-lucide-list-plus"
+            :title="t('assessment.settings.components.empty')"
+            class="rounded-lg border border-dashed border-default py-6"
+          />
 
           <FormSortableList
             class="space-y-2"

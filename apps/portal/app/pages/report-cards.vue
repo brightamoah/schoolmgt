@@ -40,10 +40,6 @@ useHead({
   title: fileName,
   titleTemplate: title => title ?? "",
 });
-
-function print() {
-  window.print();
-}
 </script>
 
 <template>
@@ -63,11 +59,11 @@ function print() {
         </p>
       </div>
 
-      <UButton
-        :label="t('fees.export.print')"
-        icon="i-lucide-printer"
+      <AppPdfActions
+        sheets=".report-card"
+        :options="REPORT_CARD_PDF"
+        :name="fileName"
         :disabled="!result || result.cards.length === 0"
-        @click="print"
       />
     </div>
 

@@ -209,7 +209,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Moderate marks                    | Moderator     | ⬜     | No moderation workflow      |
 | Approve results at exam board     | Exams officer | ⬜     | No exam board workflow      |
 | Publish results                   | Exams officer | 🟡     | Per class and term, by managers; frozen and marks locked until reopened |
-| Generate report cards             | Registrar     | 🟡     | Per learner, or a whole class on one sheet each, printed or saved as PDF by the browser; no server-made PDF |
+| Generate report cards             | Registrar     | 🟡     | Per learner, or a whole class on one sheet each, downloaded as PDF or printed; no server-made PDF |
 | Issue transcripts                 | Registrar     | ⬜     | No transcript workflow      |
 | Verify a transcript               | Third party   | ⬜     | No verification endpoint    |
 | Reissue/amend a transcript        | Registrar     | ⬜     | No versioning               |
@@ -227,7 +227,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Assign fees to a learner/cohort   | Finance admin    | ✅     | To the school, levels, classes or chosen learners, with a preview; from a fee structure or as a one-off charge |
 | Configure discounts/scholarships  | Finance admin    | 🟡     | Discount on one or many invoices with a reason; no scholarship rules |
 | Issue an invoice                  | Billing officer  | 🟡     | Numbered per school; never issued twice for the same fees |
-| View/print an invoice             | Guardian/learner | ✅     | Exports in the school's own design, for staff and families; PDF through the browser |
+| View/print an invoice             | Guardian/learner | ✅     | Exports in the school's own design, for staff and families; downloads as PDF |
 | Issue a credit note               | Finance manager  | ⬜     | No billing API          |
 | Send a statement/dunning reminder | Finance          | 🟡     | Fees › Invoices: email reminders for chosen invoices; not automatic, no statements |
 | Pay by card                       | Guardian         | ⬜     | No PSP integration      |
@@ -331,7 +331,7 @@ tooling, automated session/token invalidation after a PITR restore.
 | Accounting export                    | Finance          | ⬜     | No integration                        |
 | Government EMIS export               | Admin            | ⬜     | No integration                        |
 | Biometric/turnstile device feed      | Operations       | ⬜     | No device integration                 |
-| Email/SMS delivery                   | System           | 🟡     | Email only, synchronous; tenant SMTP  |
+| Email/SMS delivery                   | System           | 🟡     | Email through a queue with retries and a sent emails list; tenant SMTP; no SMS |
 | AI assistant/copilot                 | Staff            | ⬜     | Post-GA                               |
 
 ## 13. Security, privacy and compliance

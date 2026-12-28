@@ -86,10 +86,6 @@ useHead({
     },
   ],
 });
-
-function print() {
-  window.print();
-}
 </script>
 
 <template>
@@ -105,11 +101,11 @@ function print() {
         </p>
       </div>
 
-      <UButton
-        :label="t('fees.export.print')"
-        icon="i-lucide-printer"
+      <AppPdfActions
+        sheets=".sheet-frame > .sheet"
+        :name="fileName"
+        :options="{ paper: result?.design.paper_size, fillPage: true }"
         :disabled="!result || result.invoices.length === 0"
-        @click="print"
       />
     </div>
 

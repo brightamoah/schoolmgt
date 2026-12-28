@@ -85,14 +85,10 @@ export async function mailApplicant(event: RequestEvent, mail: ApplicationMail):
   if (!mail.to) return;
   const tenant = await resolveTenant(event);
   try {
-    await callService(
-      event,
-      "NOTIFICATION",
-      "/internal/v1/mail/send",
-      {
-        method: "POST",
-        body: {
-          tenant_id: tenant.id,
+    await queueMail(event, {
+      tenant_id: tenant.id,
+      messages: [
+        {
           to: mail.to,
           template: mail.status
             ? "application_update"
@@ -112,9 +108,8 @@ export async function mailApplicant(event: RequestEvent, mail: ApplicationMail):
               : {}),
           },
         },
-      },
-      () => null,
-    );
+      ],
+    });
   }
   catch (error) {
     console.error("[portal] application email failed", error);

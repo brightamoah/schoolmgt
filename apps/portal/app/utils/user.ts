@@ -1,3 +1,5 @@
+import type { AvatarProps, SelectMenuItem } from "@nuxt/ui";
+
 /**
  * Colour used when there is no id to derive one from.
  */
@@ -111,4 +113,38 @@ export function generateInitials(name: string | undefined): string {
   return initials === "??"
     ? "AU"
     : initials;
+}
+
+/** A person's avatar for a select menu, menu or `UUser`: their photo, or initials on their own colour. */
+export function personAvatar(id: string, name: string, src?: string): AvatarProps {
+  return {
+    // A plain image: @nuxt/image would fetch a photo itself, without this person's session.
+    as: { img: "img" },
+    ...(src
+      ? { src }
+      : {}),
+    text: generateInitials(name),
+    alt: name,
+    style: {
+      backgroundColor: generateColor(id),
+    },
+    ui: {
+      fallback: "text-ink-highlighted",
+    },
+  };
+}
+
+/** Where a learner's photo is, for people allowed to see it. */
+export function learnerPhotoUrl(learnerId: string, version: string | null | undefined, family = false): string | undefined {
+  return version
+    ? `/api/${family ? "family/learners" : "learners"}/${learnerId}/photo?v=${version}`
+    : undefined;
+}
+
+/** The avatar of the chosen entry, which a select menu does not show by itself. */
+export function chosenAvatar(items: SelectMenuItem[], value: string | undefined): AvatarProps | undefined {
+  for (const item of items) {
+    if (item && typeof item === "object" && "value" in item && item["value"] === value) return item.avatar;
+  }
+  return undefined;
 }

@@ -69,7 +69,15 @@ const items = computed<SelectMenuItem[]>(() => {
     : [
         ...week.value?.teachers ?? [],
       ].sort((a, b) => a.name.localeCompare(b.name));
-  return list.map(item => ({ label: item.name, value: item.id }));
+  return list.map(item => ({
+    label: item.name,
+    value: item.id,
+    ...(view.value === "teacher"
+      ? {
+          avatar: personAvatar(item.id, item.name),
+        }
+      : {}),
+  }));
 });
 const selected = computed<string>({
   get: () => {
@@ -124,9 +132,6 @@ useHead({
     },
   ],
 });
-function print() {
-  window.print();
-}
 </script>
 
 <template>
@@ -177,18 +182,18 @@ function print() {
         <USelectMenu
           v-model="selected"
           :items="items"
+          :avatar="chosenAvatar(items, selected)"
           value-key="value"
           :disabled="items.length === 0"
           :aria-label="t('schedule.week.choose')"
           class="min-w-44 flex-1 sm:w-52 sm:flex-none"
         />
 
-        <UButton
-          icon="i-lucide-printer"
-          color="neutral"
-          variant="outline"
-          :aria-label="t('common.print')"
-          @click="print"
+        <AppPdfActions
+          compact
+          sheets=".timetable-sheet"
+          :name="[selectedName, rangeLabel].filter(Boolean).join(' ')"
+          :options="{ landscape: true, margin: 10, layoutWidth: 1180, onePage: true }"
         />
       </div>
     </div>

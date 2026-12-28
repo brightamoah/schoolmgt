@@ -148,12 +148,14 @@ const stats = computed(() => {
         {{ t("fees.tabs.payments") }}
       </h3>
 
-      <p
+      <AppEmpty
         v-if="account.payments.length === 0"
-        class="px-5 py-8 text-center text-sm text-muted"
-      >
-        {{ t("fees.payment.empty") }}
-      </p>
+        size="sm"
+        icon="i-lucide-banknote"
+        :title="t('fees.payment.empty')"
+        :description="t('fees.payment.emptyHint')"
+        class="px-5 py-8"
+      />
 
       <ul class="divide-y divide-default">
         <li

@@ -59,7 +59,11 @@ const actorItems = computed<SelectMenuItem[]>(() => [
     label: t("audit.everyone"),
     value: ALL,
   },
-  ...(staffData.value?.data ?? []).map(person => ({ label: person.name, value: person.user_id })),
+  ...(staffData.value?.data ?? []).map(person => ({
+    label: person.name,
+    value: person.user_id,
+    avatar: personAvatar(person.user_id, person.name),
+  })),
 ]);
 const areaItems = computed<SelectMenuItem[]>(() => [
   {
@@ -188,6 +192,7 @@ async function exportCsv() {
         <USelectMenu
           v-model="actor"
           :items="actorItems"
+          :avatar="chosenAvatar(actorItems, actor)"
           value-key="value"
           class="w-full"
         />

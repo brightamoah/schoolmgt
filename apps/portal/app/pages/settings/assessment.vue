@@ -167,12 +167,13 @@ async function remove(scheme: GradingScheme) {
             </UDropdownMenu>
           </UPageCard>
 
-          <p
+          <AppEmpty
             v-if="activeSchemes.length === 0"
-            class="surface p-5 text-sm text-muted"
-          >
-            {{ t("assessment.settings.schemes.empty") }}
-          </p>
+            size="sm"
+            icon="i-lucide-award"
+            :title="t('assessment.settings.schemes.empty')"
+            class="surface py-12"
+          />
 
           <div
             v-else

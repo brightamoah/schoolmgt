@@ -82,13 +82,15 @@ const reportLink = computed(() =>
       @retry="refresh()"
     />
 
-    <p
+    <AppEmpty
       v-else-if="!available"
       key="empty"
-      class="text-sm text-muted"
-    >
-      {{ t("assessment.learner.none") }}
-    </p>
+      size="sm"
+      icon="i-lucide-award"
+      :title="t('assessment.learner.none')"
+      :description="t('assessment.learner.noneHint')"
+      class="surface py-10"
+    />
 
     <div
       v-else-if="card"

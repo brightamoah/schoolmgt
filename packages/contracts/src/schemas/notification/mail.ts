@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { apiEnvelopeSchema, emailSchema, uuidV7Schema } from "../common";
+import { apiEnvelopeSchema, emailSchema, paginatedSchema, paginationQuerySchema, uuidV7Schema } from "../common";
 
 export const mailTemplateSchema = z.enum([
   "verify_email",
@@ -67,16 +67,74 @@ export const sendMailRequestSchema = z.object({
   data: mailTemplateDataSchema.default({}),
 });
 
-/** Messages one request sends over one connection, so it answers before callers stop waiting. */
+/** Emails delivered together, over one connection to the mail server. */
 export const MAIL_BATCH = 10;
-export const sendNoticesRequestSchema = z.object({
+/** Emails one request may hand to the queue. */
+export const MAIL_QUEUE_LIMIT = 100;
+
+export const queueMailRequestSchema = z.object({
   tenant_id: uuidV7Schema,
-  notices: z.array(z.object({ to: emailSchema, data: mailTemplateDataSchema })).min(1).max(MAIL_BATCH),
+  /** What these emails belong to, such as an announcement. */
+  batch_id: uuidV7Schema.nullish().transform(value => value ?? null),
+  messages: z.array(z.object({
+    to: emailSchema,
+    template: mailTemplateSchema,
+    data: mailTemplateDataSchema.default({}),
+    /** The same key is never queued twice. */
+    dedupe_key: z.string().max(400).optional(),
+  })).min(1).max(MAIL_QUEUE_LIMIT),
 });
-export const sendNoticesResponseSchema = apiEnvelopeSchema(z.object({
-  /** One answer per notice, in the same order. */
-  sent: z.array(z.boolean()),
+export type QueueMailRequest = z.input<typeof queueMailRequestSchema>;
+export const queueMailResponseSchema = apiEnvelopeSchema(z.object({ queued: z.number().int().nonnegative() }));
+
+/** What a queue message holds: ids only, never an address or a link. */
+export const mailJobSchema = z.object({
+  tenant_id: uuidV7Schema,
+  ids: z.array(uuidV7Schema).min(1).max(MAIL_BATCH),
+});
+export type MailJob = z.infer<typeof mailJobSchema>;
+export const deliverMailResponseSchema = apiEnvelopeSchema(z.object({
+  /** Seconds until these should be tried again; null when nothing is left to do. */
+  retry_in: z.number().int().positive().nullable(),
 }));
+
+export const mailMessageStatusSchema = z.enum(["queued", "sending", "sent", "failed"]);
+export type MailMessageStatus = z.infer<typeof mailMessageStatusSchema>;
+export const mailMessageSchema = z.object({
+  id: uuidV7Schema,
+  template: mailTemplateSchema,
+  recipient: z.string(),
+  subject: z.string(),
+  status: mailMessageStatusSchema,
+  attempts: z.number().int().nonnegative(),
+  last_error: z.string().nullable(),
+  /** False once its link is too old to be useful. */
+  can_retry: z.boolean(),
+  created_at: z.iso.datetime(),
+  sent_at: z.iso.datetime().nullable(),
+});
+export type MailMessage = z.infer<typeof mailMessageSchema>;
+export const mailMessageListQuerySchema = paginationQuerySchema.extend({ status: mailMessageStatusSchema.optional() });
+export const mailMessageListWithTenantQuerySchema = mailMessageListQuerySchema.extend({ tenant_id: uuidV7Schema });
+export const mailMessageListResponseSchema = paginatedSchema(mailMessageSchema);
+export type MailMessageListResponse = z.infer<typeof mailMessageListResponseSchema>;
+export const retryMailRequestSchema = z.object({ tenant_id: uuidV7Schema });
+
+/** `email` names the message in the toast and the audit log. */
+export const retryMailResponseSchema = apiEnvelopeSchema(z.object({ email: z.string() }));
+
+/** How far the emails of one batch are. */
+export const mailBatchCountsSchema = z.object({
+  waiting: z.number().int().nonnegative(),
+  sent: z.number().int().nonnegative(),
+  failed: z.number().int().nonnegative(),
+});
+export type MailBatchCounts = z.infer<typeof mailBatchCountsSchema>;
+export const mailBatchesRequestSchema = z.object({
+  tenant_id: uuidV7Schema,
+  batch_ids: z.array(uuidV7Schema).min(1).max(100),
+});
+export const mailBatchesResponseSchema = apiEnvelopeSchema(z.record(z.string(), mailBatchCountsSchema));
 
 export type SendMailRequest = z.infer<typeof sendMailRequestSchema>;
 

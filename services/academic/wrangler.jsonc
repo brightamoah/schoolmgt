@@ -1,7 +1,8 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "athena-academic-dev",
-  "main": ".output/server/index.mjs",
+  // The built service plus its workflow.
+  "main": "worker.ts",
   // Internal service: reachable only through service bindings, never on *.workers.dev.
   "workers_dev": false,
   "preview_urls": false,
@@ -14,6 +15,19 @@
     "SERVICE_NAME": "academic",
     "ENVIRONMENT": "dev"
   },
+  "services": [
+    {
+      "binding": "NOTIFICATION",
+      "service": "athena-notification-dev"
+    }
+  ],
+  "workflows": [
+    {
+      "binding": "ANNOUNCEMENT_EMAILS",
+      "name": "athena-announcement-emails-dev",
+      "class_name": "AnnouncementEmails"
+    }
+  ],
   // School files. Private: never add a public address (r2.dev or custom domain) to these buckets.
   "r2_buckets": [
     {
@@ -33,6 +47,19 @@
         "SERVICE_NAME": "academic",
         "ENVIRONMENT": "staging"
       },
+      "services": [
+        {
+          "binding": "NOTIFICATION",
+          "service": "athena-notification-staging"
+        }
+      ],
+      "workflows": [
+        {
+          "binding": "ANNOUNCEMENT_EMAILS",
+          "name": "athena-announcement-emails-staging",
+          "class_name": "AnnouncementEmails"
+        }
+      ],
       "r2_buckets": [
         {
           "binding": "FILES",
@@ -52,6 +79,19 @@
         "SERVICE_NAME": "academic",
         "ENVIRONMENT": "production"
       },
+      "services": [
+        {
+          "binding": "NOTIFICATION",
+          "service": "athena-notification-production"
+        }
+      ],
+      "workflows": [
+        {
+          "binding": "ANNOUNCEMENT_EMAILS",
+          "name": "athena-announcement-emails-production",
+          "class_name": "AnnouncementEmails"
+        }
+      ],
       "r2_buckets": [
         {
           "binding": "FILES",

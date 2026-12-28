@@ -229,6 +229,7 @@ export const absenceErrors = {
 export const announcementErrors = {
   notFound: () => notFound("ANNOUNCEMENT_NOT_FOUND", "The announcement was not found."),
   alreadyEmailed: () => conflict("ANNOUNCEMENT_EMAILED", "This announcement was already emailed."),
+  emailNotStarted: () => conflict("ANNOUNCEMENT_EMAIL_NOT_STARTED", "The emails could not be started. Try again."),
   staffOnly: () => unprocessable("ANNOUNCEMENT_STAFF_ONLY", "Announcements for staff are not emailed."),
 };
 

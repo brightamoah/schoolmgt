@@ -10,8 +10,8 @@ import {
   uuidV7Schema,
 } from "../common";
 import { idListSchema } from "../student/audience";
-import { billingContextSchema } from "./fees";
-import { billedLearnerSchema, invoiceDetailSchema } from "./invoices";
+import { billingContextSchema, feeCategorySchema } from "./fees";
+import { billedLearnerSchema, invoiceDetailSchema, invoiceSchema } from "./invoices";
 import { minorAmountSchema, positiveMinorAmountSchema } from "./money";
 
 /** Mirrors `billing.payment_method`. */
@@ -127,3 +127,32 @@ export const billingSummarySchema = z.object({
 });
 export type BillingSummary = z.infer<typeof billingSummarySchema>;
 export const billingSummaryResponseSchema = apiEnvelopeSchema(billingSummarySchema);
+
+/** How long money has been waiting for: not due yet, or days after the due date. */
+export const owedAgeSchema = z.enum(["not_due", "up_to_30", "up_to_60", "over_60"]);
+export type OwedAge = z.infer<typeof owedAgeSchema>;
+
+/** Everything the fees overview shows, in one answer. */
+export const billingOverviewSchema = z.object({
+  summary: billingSummarySchema,
+  /** Invoiced in the same months as `summary.by_month`. */
+  billed_by_month: billingSummarySchema.shape.by_month,
+  /** Null level: learners without a class now. In the order of the levels. */
+  by_level: z.array(z.object({
+    level: z.string().nullable(),
+    paid_minor: minorAmountSchema,
+    owed_minor: minorAmountSchema,
+  })),
+  /** After discounts, the largest first. */
+  by_category: z.array(z.object({ category: feeCategorySchema, amount_minor: minorAmountSchema })),
+  /** Always all four ages. */
+  by_age: z.array(z.object({ age: owedAgeSchema, amount_minor: minorAmountSchema })),
+  by_state: z.array(z.object({
+    state: z.enum(["unpaid", "part_paid", "paid"]),
+    count: z.number().int().nonnegative(),
+  })),
+  /** The invoices overdue for the longest. */
+  overdue: z.array(invoiceSchema),
+});
+export type BillingOverview = z.infer<typeof billingOverviewSchema>;
+export const billingOverviewResponseSchema = apiEnvelopeSchema(billingOverviewSchema);

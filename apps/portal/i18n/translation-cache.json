@@ -9137,16 +9137,16 @@
       "value": "Facture d'exportation {number}"
     },
     "fees.export.hint": {
-      "sourceHash": "224abb14b482c2c8693c27f1d3cb8e6a23dfa6b5c83d4ed67205521a11761a4b",
-      "value": "Pour enregistrer un fichier, sélectionnez « Enregistrer au format PDF » dans la fenêtre d'impression."
+      "sourceHash": "7acb0f8a05f7df92474443d9eb443bf982af8ddeda8c1cfbb9863aa74f497310",
+      "value": "Téléchargez un fichier PDF ou imprimez-le."
     },
     "fees.export.print": {
       "sourceHash": "9b0db239785a19d67d534efa9e619223737f07ae644dafb6664d3b8c250623e6",
       "value": "Imprimer / PDF"
     },
     "fees.export.batches": {
-      "sourceHash": "41e191c538c92ff6779a7fe018173d7c175a631557b16e1eb7fe70e848a9d262",
-      "value": "Factures {total}, par lots de {size}. Imprimer chaque lot séparément."
+      "sourceHash": "c94075abe58bb86b319c0dea0c1e0125cc7f9fb38cee9d5f3cb5b8175d9b991c",
+      "value": "{total} factures, par lots de {size}. Chaque lot constitue un fichier distinct."
     },
     "nav.schedule": {
       "sourceHash": "f4830a1dae2980447c716bd4b5779b7013575ef09f70ef4731457218792487b3",
@@ -14301,8 +14301,8 @@
       "value": "Format carte bancaire. Imprimez à l'échelle 100 %, puis découpez ou pliez le long du bord."
     },
     "learners.idCard.batches": {
-      "sourceHash": "33cb8845dfe3ff71e5dd62363244b495e7d28b92b424e158e9071ddb4f14c0a3",
-      "value": "Cartes {total}, {size} à la fois. Imprimez chaque lot séparément."
+      "sourceHash": "f1b777164f393d01cf3cd3dae59322c8ff9cb92482f3151409d703ba9080412b",
+      "value": "Cartes {total}, {size} à la fois. Chaque lot constitue un fichier distinct."
     },
     "learners.idCard.empty": {
       "sourceHash": "aa1d4a44389832f57acdacc066092e5f5e1ca44be6c8cc39ca5c77c734d8c192",
@@ -15173,20 +15173,12 @@
       "value": "Personne ne le voit plus."
     },
     "toasts.done.announcements_email_post_sent.title": {
-      "sourceHash": "be604792ec0884a88ede333e18aea97f089826f78c1ce6819b3e40659628f22b",
-      "value": "E-mails envoyés"
+      "sourceHash": "225a4c961da8d422522e20553e35fb087abddaa1abc6615a6704890ac4b7a59b",
+      "value": "Les e-mails sont en cours d'envoi"
     },
     "toasts.done.announcements_email_post_sent.description": {
-      "sourceHash": "6e3dcd91ee1c5b9131a42c29e147c42b8717e4e0891a579fcc764dd182756ab5",
-      "value": "Les tuteurs disposant d'une adresse e-mail ont reçu cette annonce."
-    },
-    "toasts.done.announcements_email_post_failed.title": {
-      "sourceHash": "c413341ac27f722b19aa2c43fced84726cc09913e12e6312235edf2b388520bd",
-      "value": "Certains e-mails n'ont pas pu être envoyés"
-    },
-    "toasts.done.announcements_email_post_failed.description": {
-      "sourceHash": "c04ac029c462d8076aff75d612db14a2ed89b63995a3a0a714324f6f56ff4390",
-      "value": "Les e-mails {failed} ont été rejetés. Vérifiez les paramètres de messagerie."
+      "sourceHash": "1e56251a2037d61ea5c579cb2d76c1671538120299dd422fa50bf602564a9fc4",
+      "value": "{recipients} Les tuteurs recevront l'annonce dans les prochaines minutes."
     },
     "toasts.done.announcements_email_post_nobody.title": {
       "sourceHash": "34960a3851705104134d7d407a391f25016a8e916b875fdd188b816e58f02f6d",
@@ -15245,20 +15237,20 @@
       "value": "L'école répondra ici."
     },
     "toasts.done.fees_reminders_post_sent.title": {
-      "sourceHash": "49d29c0b8197687479e2f8680c7cf67e19588ed17604f3723c030d042efc722d",
-      "value": "Rappels envoyés"
+      "sourceHash": "9d56e2ea5f548dcb91f410770f8ef764dcedfc25bce0f8f1f267f37636a3ac65",
+      "value": "Des rappels sont en cours d'envoi"
     },
     "toasts.done.fees_reminders_post_sent.description": {
-      "sourceHash": "a54a0934752ba6d7df246c1c5c517cad22c5c805f7be32daf5de9f5777cce8c1",
-      "value": "Envoyé aux apprenants {sent}. Les apprenants {skipped} n'ont pas été pris en compte."
+      "sourceHash": "3ffe8673dc625b579afbcebb2ff81f21d04687ab925f1f79ab5c3697c3e93bc5",
+      "value": "Pour les apprenants {sent}. Les {skipped} ont été exclus."
     },
     "toasts.done.fees_reminders_post_failed.title": {
-      "sourceHash": "4e797a26da3d7c83050682a6f6a96c4ba027fc2d031eaa47c6a0751451b366c4",
-      "value": "Certains rappels ont échoué"
+      "sourceHash": "7f66349933e14b836599b5fc38cbc33dd79d100d79378335d9f4959b34c6c89b",
+      "value": "Certains rappels n'ont pas été envoyés"
     },
     "toasts.done.fees_reminders_post_failed.description": {
-      "sourceHash": "9df6651d6642ce1aef7897ddaedab22a9418388c0d9bb591c18dedfad5032753",
-      "value": "Envoyé aux apprenants {sent}, refusé pour {failed}. Vérifiez les paramètres de votre messagerie."
+      "sourceHash": "62e1d279c9f3ed26428b6c9b360b07c89ac6c2183ab6e70d9b8823a43c7d44d7",
+      "value": "Les apprenants {sent} sont pris en charge, contrairement à ceux de {failed}. Réessayez."
     },
     "toasts.done.fees_reminders_post_nobody.title": {
       "sourceHash": "e27e7916a5e83fd87aea874548fe1054a6a6966089fe9a63a57880ceb91b5fe7",
@@ -15959,6 +15951,214 @@
     "common.loadFailed.signedOut": {
       "sourceHash": "9fb3b3066a1b7130ac2f4be7c3fee2d5c17718edccb2a016d0f347096225fbde",
       "value": "Vous avez été déconnecté. Connectez-vous à nouveau pour voir ce contenu."
+    },
+    "common.pdf.download": {
+      "sourceHash": "6183be0883d2a89c71ee86569767dba65cd7494e8af7d26cef3d78e6ba943d96",
+      "value": "Télécharger le PDF"
+    },
+    "common.pdf.progress": {
+      "sourceHash": "e7a467ec56daff84749a68bbea91fe76ac3e929f1f96cb5ec2ae353d95ef0f38",
+      "value": "{done} de {total}"
+    },
+    "common.pdf.failed.title": {
+      "sourceHash": "e55590f77a71c29a66214e0d833fbfb552138f1de516f2220c6b137d91d4cf08",
+      "value": "PDF non créé"
+    },
+    "common.pdf.failed.description": {
+      "sourceHash": "481859b689b0d0d9de1e27b3a0a25004f32d7624f412f8f80e0188cb3e3d54f2",
+      "value": "Vérifiez votre connexion et réessayez."
+    },
+    "admin.mail.sent.title": {
+      "sourceHash": "8b9eea05ae2d53276597d4f4aaad35cb35db229593c2ae6d8e7d5fcc6e4f9ec4",
+      "value": "E-mails envoyés"
+    },
+    "admin.mail.sent.description": {
+      "sourceHash": "bc563ac62ea1a6c1f97df193f00d71c0a732c8fe2b4d740b856d5495e1734a8a",
+      "value": "Les 30 derniers jours. Les e-mails qui n'ont pas abouti font l'objet d'une nouvelle tentative pendant quelques heures."
+    },
+    "admin.mail.sent.email": {
+      "sourceHash": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "value": "E-mail"
+    },
+    "admin.mail.sent.to": {
+      "sourceHash": "f4b06ef6d3c81436f60a318c81c42f8f7e2d774d45a22f3b9b5f3b6980d28146",
+      "value": "À"
+    },
+    "admin.mail.sent.status": {
+      "sourceHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "value": "Statut"
+    },
+    "admin.mail.sent.when": {
+      "sourceHash": "d70b9e24bca26b409b9458ceca6c9e5c2b5c3171c37ff050c6f6a0d7a4420d2a",
+      "value": "Créé"
+    },
+    "admin.mail.sent.sentAt": {
+      "sourceHash": "c16bc82bf1f04ede04d1bc0bdf714b1a2e523ac5fa06fee7b9466c6d2d54af1e",
+      "value": "Envoyé"
+    },
+    "admin.mail.sent.tries": {
+      "sourceHash": "0968dc9be3e7c49000a5a344d433a4964cf19f8c54f68c6175a30595de4d3e8a",
+      "value": "Essais"
+    },
+    "admin.mail.sent.reason": {
+      "sourceHash": "850afc6f1fbbef397d317db1c09d331a40cc9eff384e78582ed5bcb0da4b9a57",
+      "value": "Ce qu'a dit le serveur de messagerie"
+    },
+    "admin.mail.sent.allStatuses": {
+      "sourceHash": "411a20914eca3980e101c600f66db60d9c0f01c853c31a27bce73ee3dc6f44c6",
+      "value": "Tous les e-mails"
+    },
+    "admin.mail.sent.statuses.queued": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "En attente"
+    },
+    "admin.mail.sent.statuses.sending": {
+      "sourceHash": "e595f17fac1d8384c7287aa20ab48ec05476a9a557a524091c03727732582e76",
+      "value": "Envoi"
+    },
+    "admin.mail.sent.statuses.sent": {
+      "sourceHash": "c16bc82bf1f04ede04d1bc0bdf714b1a2e523ac5fa06fee7b9466c6d2d54af1e",
+      "value": "Envoyé"
+    },
+    "admin.mail.sent.statuses.failed": {
+      "sourceHash": "031a8f0f659df890dfd53c92e45295b0f14c997185bae46e168831e403b273f7",
+      "value": "Échec"
+    },
+    "admin.mail.sent.empty": {
+      "sourceHash": "ab4ec3d9448cbf62f29e1c6d13477528b36a3957563230199e8a6f093ccdeef6",
+      "value": "Pas encore d'e-mails"
+    },
+    "admin.mail.sent.emptyHint": {
+      "sourceHash": "4ee9bc6d97bcb5754842bd7b8bdcb033a9c6266bafe78bcc42fae97a3a10fb20",
+      "value": "C'est ici que s'affichent les invitations, les rappels et les annonces."
+    },
+    "admin.mail.sent.noMatch": {
+      "sourceHash": "fbc8d6f3cad9162851a2a5c996f5825eb054721a4d0994b6c65ea5b5cc0e0d95",
+      "value": "Aucun e-mail ne présente ce statut"
+    },
+    "admin.mail.sent.loadError": {
+      "sourceHash": "2d6002201934e45fd4e9e0394fd2729852a1e2d30ee49f48b33b25965126f410",
+      "value": "Les e-mails n'ont pas pu être chargés"
+    },
+    "admin.mail.sent.retry": {
+      "sourceHash": "feead925e2600648cbe1aaaa284aba30b93de840304bd63277200f4c903082e9",
+      "value": "Renvoyer"
+    },
+    "apiErrors.ANNOUNCEMENT_EMAIL_NOT_STARTED": {
+      "sourceHash": "549253e74391cb5bb6895fb81301a64ccdf6ec8935d32bed2dd63ac1c7a9b57e",
+      "value": "L'envoi des e-mails n'a pas pu être lancé. Veuillez réessayer dans une minute."
+    },
+    "apiErrors.MAIL_NOT_FOUND": {
+      "sourceHash": "7af7a015dfa3744fa7b74123e337d280c7ba16c2bd2cc4986a33c3adc8c8bbd7",
+      "value": "Cette adresse e-mail ne figure plus dans la liste."
+    },
+    "apiErrors.MAIL_TOO_OLD": {
+      "sourceHash": "e5763a1b740be63847f348cb6bc0e002bb48bbc1bd290d466597f33a5e4cce0d",
+      "value": "Le lien figurant dans cet e-mail ne fonctionne plus. Demandez-en un nouveau à la place."
+    },
+    "apiErrors.MAIL_NOT_FAILED": {
+      "sourceHash": "0bdfc1b9197824d8fb8042c10f72fe3f1620b0ec30df568cb6da2c7ae635caa7",
+      "value": "Cet e-mail a bien été envoyé ; il ne sera donc pas renvoyé."
+    },
+    "academics.periods.emptyHint": {
+      "sourceHash": "e4d17c88ac84b8975823cc5481d3ab18d8856db53c703f476680597afc4061db",
+      "value": "Ajoutez les trimestres ou semestres de cette année."
+    },
+    "assessment.learner.noneHint": {
+      "sourceHash": "1f163c1d82f8f607d730c735045cec99f44f447264433f3d73d1336c8ab531b8",
+      "value": "C'est ici que s'affichent les résultats d'un examen dès leur publication."
+    },
+    "fees.overview.billedAndReceived": {
+      "sourceHash": "0dd6f9dba1dcd7ebe584d11b0f311d29169fe4ff714a162549b671fecfbae54a",
+      "value": "Montant facturé et encaissé chaque mois"
+    },
+    "fees.overview.byState": {
+      "sourceHash": "df06d9efb7d18a89b21c456a41d910d565a05101f6073814e5e388932e4bd2b5",
+      "value": "Factures par statut"
+    },
+    "fees.overview.byLevel": {
+      "sourceHash": "0631f7724b0db77093788a36b5b7249b4c2b7b42b5aed92e0375c0a7efa64b0d",
+      "value": "Montant payé et dû au {level}"
+    },
+    "fees.overview.byCategory": {
+      "sourceHash": "398603353787556dcbbfc8fbb187e034477a527bc8b60f5c25f4b0402f68ef91",
+      "value": "Ce qui est facturé aux familles"
+    },
+    "fees.overview.otherKinds": {
+      "sourceHash": "cd6c5f59d15c09f42e1ee255d96ae1f7ed672eeac71f1e352432c96512b5584c",
+      "value": "Tout le reste"
+    },
+    "fees.overview.byAge": {
+      "sourceHash": "5dc4b3a87f907317487dffbcf8e62adb523624c452dd4eface7205d86ae3324b",
+      "value": "Depuis combien de temps cette somme est-elle due ?"
+    },
+    "fees.overview.ages.not_due": {
+      "sourceHash": "23beeae8794c3d0f326715582482bb0b1d967fe22513719bbf0ff5540cdef7c4",
+      "value": "Pas encore échu"
+    },
+    "fees.overview.ages.up_to_30": {
+      "sourceHash": "2f080a659e8ece2aa3f880d0cc1acbe80833ad3fa170e65b9ece6a4dff58df36",
+      "value": "1 à 30 jours de retard"
+    },
+    "fees.overview.ages.up_to_60": {
+      "sourceHash": "6482a3a1340855ee9c179e986756bbfbf6bfdf64dc2c10c1d5d9674b7531e186",
+      "value": "31 à 60 jours de retard"
+    },
+    "fees.overview.ages.over_60": {
+      "sourceHash": "70e720c15a26b07629c8b02148b55e529a06041315586998ddfcfb73cf43db55",
+      "value": "Plus de 60 jours de retard"
+    },
+    "fees.overview.noMonths.title": {
+      "sourceHash": "bf56b25e22013f5abf168c0e317f8174c01903eb9c6a664df0692da018ab7e4c",
+      "value": "Rien au cours des six derniers mois"
+    },
+    "fees.overview.noMonths.description": {
+      "sourceHash": "0fa432d76cbee1b833c70675e2f813205a997d87c790647ba2f0591848b40a77",
+      "value": "Les factures et les paiements des six derniers mois s'affichent ici."
+    },
+    "fees.overview.nothingOwed.title": {
+      "sourceHash": "a74e1efa185be9a68f68142781804f0c51aa9fffa51cc83385c8418983ec2b5b",
+      "value": "On ne doit rien à personne"
+    },
+    "fees.overview.nothingOwed.description": {
+      "sourceHash": "0115528c6612c2fd1cf008fa01f047774410328ec33881c6bab577b114683f36",
+      "value": "Toutes les factures sont réglées."
+    },
+    "fees.overview.noPayments": {
+      "sourceHash": "5159e39a117d402cc7ae16af597695e595a63d8b74b43cd00ada4297d5fe88bf",
+      "value": "Les paiements apparaissent ici, classés selon le mode de paiement utilisé par les familles, dès que le premier paiement a été enregistré."
+    },
+    "fees.payment.emptyHint": {
+      "sourceHash": "0643e79d749c9cee694df896511156eeb355909cc3dc3349c440d0d574306509",
+      "value": "Les paiements apparaissent ici dès qu'ils ont été enregistrés."
+    },
+    "family.absences.emptyHint": {
+      "sourceHash": "cce690bb6eb7a9cce4a444ed73fd1b2b6c2cb35ef1c5933e0247fc082f4215e6",
+      "value": "Prévenez l'école lorsque votre enfant ne peut pas venir."
+    },
+    "audit.actions.admin_mail_messages_retry_post": {
+      "sourceHash": "2486ec8ce5a4d24edefcec0e153bf8e5b5ac38bb92351e45c19b111871a35e39",
+      "value": "J'ai de nouveau envoyé un e-mail qui n'est pas arrivé à destination"
+    },
+    "toasts.done.admin_mail_messages_retry_post.title": {
+      "sourceHash": "548452c3a04f54ef2c6ec6eeafe1d0eb483d2ec791be4a5ab8a0e7a141ff1f06",
+      "value": "L'e-mail est en cours d'envoi"
+    },
+    "toasts.done.admin_mail_messages_retry_post.description": {
+      "sourceHash": "3ddb8201a638ade9c63bc738bff8c7b9c1edc861792d6f7918ac8683c97fb5b6",
+      "value": "On tente à nouveau « {name} »."
+    },
+    "announcements.emailing": {
+      "sourceHash": "4539e1d51d6aa7ade5ec62901a31806b46233a46bf03475fc21ad12c611ab138",
+      "value": "Envoi d'un e-mail : {sent}, de {total}, a envoyé"
+    },
+    "announcements.emailedTo": {
+      "sourceHash": "dbca4818f787f73bb676e6434382c426444a09e522035882242e323400519a63",
+      "value": "J'ai envoyé un e-mail à {date}, à l'attention de {sent}"
+    },
+    "announcements.emailedPartly": {
+      "sourceHash": "20314d5618f68d99ed0c3d3333edb2eb45f53b56cf9025d2d7495ac34f3d7562",
+      "value": "Envoi par e-mail de {date} à {sent} ; échec pour {failed}"
     }
   },
   "es": {
@@ -25099,16 +25299,16 @@
       "value": "Factura de exportación {number}"
     },
     "fees.export.hint": {
-      "sourceHash": "224abb14b482c2c8693c27f1d3cb8e6a23dfa6b5c83d4ed67205521a11761a4b",
-      "value": "Para guardar un archivo, selecciona «Guardar como PDF» en la ventana de impresión."
+      "sourceHash": "7acb0f8a05f7df92474443d9eb443bf982af8ddeda8c1cfbb9863aa74f497310",
+      "value": "Descarga un archivo PDF o imprímelo."
     },
     "fees.export.print": {
       "sourceHash": "9b0db239785a19d67d534efa9e619223737f07ae644dafb6664d3b8c250623e6",
       "value": "Imprimir / PDF"
     },
     "fees.export.batches": {
-      "sourceHash": "41e191c538c92ff6779a7fe018173d7c175a631557b16e1eb7fe70e848a9d262",
-      "value": "Facturas {total}, en lotes de {size}. Imprime cada lote por separado."
+      "sourceHash": "c94075abe58bb86b319c0dea0c1e0125cc7f9fb38cee9d5f3cb5b8175d9b991c",
+      "value": "Facturas {total}, en lotes de {size}. Cada lote constituye un archivo independiente."
     },
     "nav.schedule": {
       "sourceHash": "f4830a1dae2980447c716bd4b5779b7013575ef09f70ef4731457218792487b3",
@@ -30263,8 +30463,8 @@
       "value": "Tamaño de una tarjeta bancaria. Imprime a escala 100 % y, a continuación, recorta o dobla por el borde."
     },
     "learners.idCard.batches": {
-      "sourceHash": "33cb8845dfe3ff71e5dd62363244b495e7d28b92b424e158e9071ddb4f14c0a3",
-      "value": "Tarjetas {total}, {size} cada vez. Imprime cada lote por separado."
+      "sourceHash": "f1b777164f393d01cf3cd3dae59322c8ff9cb92482f3151409d703ba9080412b",
+      "value": "Tarjetas {total}, {size} cada vez. Cada lote constituye un archivo independiente."
     },
     "learners.idCard.empty": {
       "sourceHash": "aa1d4a44389832f57acdacc066092e5f5e1ca44be6c8cc39ca5c77c734d8c192",
@@ -31135,20 +31335,12 @@
       "value": "Ya nadie lo ve."
     },
     "toasts.done.announcements_email_post_sent.title": {
-      "sourceHash": "be604792ec0884a88ede333e18aea97f089826f78c1ce6819b3e40659628f22b",
-      "value": "Correos electrónicos enviados"
+      "sourceHash": "225a4c961da8d422522e20553e35fb087abddaa1abc6615a6704890ac4b7a59b",
+      "value": "Los correos electrónicos están en camino"
     },
     "toasts.done.announcements_email_post_sent.description": {
-      "sourceHash": "6e3dcd91ee1c5b9131a42c29e147c42b8717e4e0891a579fcc764dd182756ab5",
-      "value": "Los tutores que disponían de una dirección de correo electrónico recibieron el comunicado."
-    },
-    "toasts.done.announcements_email_post_failed.title": {
-      "sourceHash": "c413341ac27f722b19aa2c43fced84726cc09913e12e6312235edf2b388520bd",
-      "value": "Algunos correos electrónicos no se han enviado correctamente"
-    },
-    "toasts.done.announcements_email_post_failed.description": {
-      "sourceHash": "c04ac029c462d8076aff75d612db14a2ed89b63995a3a0a714324f6f56ff4390",
-      "value": "Se han rechazado los correos electrónicos de {failed}. Comprueba la configuración del correo electrónico."
+      "sourceHash": "1e56251a2037d61ea5c579cb2d76c1671538120299dd422fa50bf602564a9fc4",
+      "value": "{recipients}: los tutores recibirán el comunicado en los próximos minutos."
     },
     "toasts.done.announcements_email_post_nobody.title": {
       "sourceHash": "34960a3851705104134d7d407a391f25016a8e916b875fdd188b816e58f02f6d",
@@ -31207,20 +31399,20 @@
       "value": "El colegio responderá aquí."
     },
     "toasts.done.fees_reminders_post_sent.title": {
-      "sourceHash": "49d29c0b8197687479e2f8680c7cf67e19588ed17604f3723c030d042efc722d",
-      "value": "Recordatorios enviados"
+      "sourceHash": "9d56e2ea5f548dcb91f410770f8ef764dcedfc25bce0f8f1f267f37636a3ac65",
+      "value": "Los recordatorios están en camino"
     },
     "toasts.done.fees_reminders_post_sent.description": {
-      "sourceHash": "a54a0934752ba6d7df246c1c5c517cad22c5c805f7be32daf5de9f5777cce8c1",
-      "value": "Enviado a los alumnos de {sent}. Los de {skipped} quedaron excluidos."
+      "sourceHash": "3ffe8673dc625b579afbcebb2ff81f21d04687ab925f1f79ab5c3697c3e93bc5",
+      "value": "Para los alumnos de {sent}. Los de {skipped} quedaron excluidos."
     },
     "toasts.done.fees_reminders_post_failed.title": {
-      "sourceHash": "4e797a26da3d7c83050682a6f6a96c4ba027fc2d031eaa47c6a0751451b366c4",
-      "value": "Algunos recordatorios no se han enviado"
+      "sourceHash": "7f66349933e14b836599b5fc38cbc33dd79d100d79378335d9f4959b34c6c89b",
+      "value": "No se enviaron algunos recordatorios"
     },
     "toasts.done.fees_reminders_post_failed.description": {
-      "sourceHash": "9df6651d6642ce1aef7897ddaedab22a9418388c0d9bb591c18dedfad5032753",
-      "value": "Enviado a los alumnos de {sent}, rechazado para {failed}. Comprueba la configuración del correo electrónico."
+      "sourceHash": "62e1d279c9f3ed26428b6c9b360b07c89ac6c2183ab6e70d9b8823a43c7d44d7",
+      "value": "Los alumnos de {sent} están cubiertos, los de {failed} no. Inténtalo de nuevo."
     },
     "toasts.done.fees_reminders_post_nobody.title": {
       "sourceHash": "e27e7916a5e83fd87aea874548fe1054a6a6966089fe9a63a57880ceb91b5fe7",
@@ -31921,6 +32113,214 @@
     "common.loadFailed.signedOut": {
       "sourceHash": "9fb3b3066a1b7130ac2f4be7c3fee2d5c17718edccb2a016d0f347096225fbde",
       "value": "Se te ha desconectado. Vuelve a iniciar sesión para ver esto."
+    },
+    "common.pdf.download": {
+      "sourceHash": "6183be0883d2a89c71ee86569767dba65cd7494e8af7d26cef3d78e6ba943d96",
+      "value": "Descargar PDF"
+    },
+    "common.pdf.progress": {
+      "sourceHash": "e7a467ec56daff84749a68bbea91fe76ac3e929f1f96cb5ec2ae353d95ef0f38",
+      "value": "{done} de {total}"
+    },
+    "common.pdf.failed.title": {
+      "sourceHash": "e55590f77a71c29a66214e0d833fbfb552138f1de516f2220c6b137d91d4cf08",
+      "value": "No se ha creado el PDF"
+    },
+    "common.pdf.failed.description": {
+      "sourceHash": "481859b689b0d0d9de1e27b3a0a25004f32d7624f412f8f80e0188cb3e3d54f2",
+      "value": "Comprueba tu conexión e inténtalo de nuevo."
+    },
+    "admin.mail.sent.title": {
+      "sourceHash": "8b9eea05ae2d53276597d4f4aaad35cb35db229593c2ae6d8e7d5fcc6e4f9ec4",
+      "value": "Correos electrónicos enviados"
+    },
+    "admin.mail.sent.description": {
+      "sourceHash": "bc563ac62ea1a6c1f97df193f00d71c0a732c8fe2b4d740b856d5495e1734a8a",
+      "value": "Los últimos 30 días. Los correos electrónicos que no se han podido enviar se vuelven a intentar durante unas horas."
+    },
+    "admin.mail.sent.email": {
+      "sourceHash": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "value": "Correo electrónico"
+    },
+    "admin.mail.sent.to": {
+      "sourceHash": "f4b06ef6d3c81436f60a318c81c42f8f7e2d774d45a22f3b9b5f3b6980d28146",
+      "value": "A"
+    },
+    "admin.mail.sent.status": {
+      "sourceHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "value": "Estado"
+    },
+    "admin.mail.sent.when": {
+      "sourceHash": "d70b9e24bca26b409b9458ceca6c9e5c2b5c3171c37ff050c6f6a0d7a4420d2a",
+      "value": "Creado"
+    },
+    "admin.mail.sent.sentAt": {
+      "sourceHash": "c16bc82bf1f04ede04d1bc0bdf714b1a2e523ac5fa06fee7b9466c6d2d54af1e",
+      "value": "Enviado"
+    },
+    "admin.mail.sent.tries": {
+      "sourceHash": "0968dc9be3e7c49000a5a344d433a4964cf19f8c54f68c6175a30595de4d3e8a",
+      "value": "Ensayos"
+    },
+    "admin.mail.sent.reason": {
+      "sourceHash": "850afc6f1fbbef397d317db1c09d331a40cc9eff384e78582ed5bcb0da4b9a57",
+      "value": "Lo que dijo el servidor de correo"
+    },
+    "admin.mail.sent.allStatuses": {
+      "sourceHash": "411a20914eca3980e101c600f66db60d9c0f01c853c31a27bce73ee3dc6f44c6",
+      "value": "Todos los correos electrónicos"
+    },
+    "admin.mail.sent.statuses.queued": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "Esperando"
+    },
+    "admin.mail.sent.statuses.sending": {
+      "sourceHash": "e595f17fac1d8384c7287aa20ab48ec05476a9a557a524091c03727732582e76",
+      "value": "Enviando"
+    },
+    "admin.mail.sent.statuses.sent": {
+      "sourceHash": "c16bc82bf1f04ede04d1bc0bdf714b1a2e523ac5fa06fee7b9466c6d2d54af1e",
+      "value": "Enviado"
+    },
+    "admin.mail.sent.statuses.failed": {
+      "sourceHash": "031a8f0f659df890dfd53c92e45295b0f14c997185bae46e168831e403b273f7",
+      "value": "Fallido"
+    },
+    "admin.mail.sent.empty": {
+      "sourceHash": "ab4ec3d9448cbf62f29e1c6d13477528b36a3957563230199e8a6f093ccdeef6",
+      "value": "Aún no hay correos electrónicos"
+    },
+    "admin.mail.sent.emptyHint": {
+      "sourceHash": "4ee9bc6d97bcb5754842bd7b8bdcb033a9c6266bafe78bcc42fae97a3a10fb20",
+      "value": "Aquí aparecen las invitaciones, los recordatorios y los anuncios."
+    },
+    "admin.mail.sent.noMatch": {
+      "sourceHash": "fbc8d6f3cad9162851a2a5c996f5825eb054721a4d0994b6c65ea5b5cc0e0d95",
+      "value": "No hay correos electrónicos con este estado"
+    },
+    "admin.mail.sent.loadError": {
+      "sourceHash": "2d6002201934e45fd4e9e0394fd2729852a1e2d30ee49f48b33b25965126f410",
+      "value": "No se han podido cargar los correos electrónicos"
+    },
+    "admin.mail.sent.retry": {
+      "sourceHash": "feead925e2600648cbe1aaaa284aba30b93de840304bd63277200f4c903082e9",
+      "value": "Volver a enviar"
+    },
+    "apiErrors.ANNOUNCEMENT_EMAIL_NOT_STARTED": {
+      "sourceHash": "549253e74391cb5bb6895fb81301a64ccdf6ec8935d32bed2dd63ac1c7a9b57e",
+      "value": "No se han podido abrir los correos electrónicos. Inténtalo de nuevo dentro de un minuto."
+    },
+    "apiErrors.MAIL_NOT_FOUND": {
+      "sourceHash": "7af7a015dfa3744fa7b74123e337d280c7ba16c2bd2cc4986a33c3adc8c8bbd7",
+      "value": "Esta dirección de correo electrónico ya no figura en la lista."
+    },
+    "apiErrors.MAIL_TOO_OLD": {
+      "sourceHash": "e5763a1b740be63847f348cb6bc0e002bb48bbc1bd290d466597f33a5e4cce0d",
+      "value": "El enlace de este correo electrónico ya no funciona. Pide uno nuevo."
+    },
+    "apiErrors.MAIL_NOT_FAILED": {
+      "sourceHash": "0bdfc1b9197824d8fb8042c10f72fe3f1620b0ec30df568cb6da2c7ae635caa7",
+      "value": "Este correo electrónico se ha enviado correctamente, por lo que no se volverá a enviar."
+    },
+    "academics.periods.emptyHint": {
+      "sourceHash": "e4d17c88ac84b8975823cc5481d3ab18d8856db53c703f476680597afc4061db",
+      "value": "Añade los períodos o semestres de este año."
+    },
+    "assessment.learner.noneHint": {
+      "sourceHash": "1f163c1d82f8f607d730c735045cec99f44f447264433f3d73d1336c8ab531b8",
+      "value": "Aquí se muestran los resultados de un período una vez que se publican."
+    },
+    "fees.overview.billedAndReceived": {
+      "sourceHash": "0dd6f9dba1dcd7ebe584d11b0f311d29169fe4ff714a162549b671fecfbae54a",
+      "value": "Facturado y cobrado mensualmente"
+    },
+    "fees.overview.byState": {
+      "sourceHash": "df06d9efb7d18a89b21c456a41d910d565a05101f6073814e5e388932e4bd2b5",
+      "value": "Facturas por estado"
+    },
+    "fees.overview.byLevel": {
+      "sourceHash": "0631f7724b0db77093788a36b5b7249b4c2b7b42b5aed92e0375c0a7efa64b0d",
+      "value": "Pagado y adeudado según {level}"
+    },
+    "fees.overview.byCategory": {
+      "sourceHash": "398603353787556dcbbfc8fbb187e034477a527bc8b60f5c25f4b0402f68ef91",
+      "value": "Qué se cobra a las familias"
+    },
+    "fees.overview.otherKinds": {
+      "sourceHash": "cd6c5f59d15c09f42e1ee255d96ae1f7ed672eeac71f1e352432c96512b5584c",
+      "value": "Todo lo demás"
+    },
+    "fees.overview.byAge": {
+      "sourceHash": "5dc4b3a87f907317487dffbcf8e62adb523624c452dd4eface7205d86ae3324b",
+      "value": "Cuánto tiempo hace que se debe ese dinero"
+    },
+    "fees.overview.ages.not_due": {
+      "sourceHash": "23beeae8794c3d0f326715582482bb0b1d967fe22513719bbf0ff5540cdef7c4",
+      "value": "Aún no vence"
+    },
+    "fees.overview.ages.up_to_30": {
+      "sourceHash": "2f080a659e8ece2aa3f880d0cc1acbe80833ad3fa170e65b9ece6a4dff58df36",
+      "value": "Entre 1 y 30 días de retraso"
+    },
+    "fees.overview.ages.up_to_60": {
+      "sourceHash": "6482a3a1340855ee9c179e986756bbfbf6bfdf64dc2c10c1d5d9674b7531e186",
+      "value": "Entre 31 y 60 días de retraso"
+    },
+    "fees.overview.ages.over_60": {
+      "sourceHash": "70e720c15a26b07629c8b02148b55e529a06041315586998ddfcfb73cf43db55",
+      "value": "Más de 60 días de retraso"
+    },
+    "fees.overview.noMonths.title": {
+      "sourceHash": "bf56b25e22013f5abf168c0e317f8174c01903eb9c6a664df0692da018ab7e4c",
+      "value": "Nada en los últimos seis meses"
+    },
+    "fees.overview.noMonths.description": {
+      "sourceHash": "0fa432d76cbee1b833c70675e2f813205a997d87c790647ba2f0591848b40a77",
+      "value": "Aquí se muestran las facturas y los pagos de los últimos seis meses."
+    },
+    "fees.overview.nothingOwed.title": {
+      "sourceHash": "a74e1efa185be9a68f68142781804f0c51aa9fffa51cc83385c8418983ec2b5b",
+      "value": "No se debe nada"
+    },
+    "fees.overview.nothingOwed.description": {
+      "sourceHash": "0115528c6612c2fd1cf008fa01f047774410328ec33881c6bab577b114683f36",
+      "value": "Se pagan todas las facturas."
+    },
+    "fees.overview.noPayments": {
+      "sourceHash": "5159e39a117d402cc7ae16af597695e595a63d8b74b43cd00ada4297d5fe88bf",
+      "value": "Los pagos aparecen aquí, según la forma de pago de cada familia, una vez que se ha registrado el primero."
+    },
+    "fees.payment.emptyHint": {
+      "sourceHash": "0643e79d749c9cee694df896511156eeb355909cc3dc3349c440d0d574306509",
+      "value": "Los pagos aparecen aquí una vez que se han contabilizado."
+    },
+    "family.absences.emptyHint": {
+      "sourceHash": "cce690bb6eb7a9cce4a444ed73fd1b2b6c2cb35ef1c5933e0247fc082f4215e6",
+      "value": "Avisa al colegio cuando tu hijo no pueda asistir."
+    },
+    "audit.actions.admin_mail_messages_retry_post": {
+      "sourceHash": "2486ec8ce5a4d24edefcec0e153bf8e5b5ac38bb92351e45c19b111871a35e39",
+      "value": "Me ha vuelto a fallar el envío del correo electrónico"
+    },
+    "toasts.done.admin_mail_messages_retry_post.title": {
+      "sourceHash": "548452c3a04f54ef2c6ec6eeafe1d0eb483d2ec791be4a5ab8a0e7a141ff1f06",
+      "value": "El correo electrónico está en camino"
+    },
+    "toasts.done.admin_mail_messages_retry_post.description": {
+      "sourceHash": "3ddb8201a638ade9c63bc738bff8c7b9c1edc861792d6f7918ac8683c97fb5b6",
+      "value": "Ahora se vuelve a intentar con «{name}»."
+    },
+    "announcements.emailing": {
+      "sourceHash": "4539e1d51d6aa7ade5ec62901a31806b46233a46bf03475fc21ad12c611ab138",
+      "value": "Correo electrónico: se ha enviado un mensaje de {sent}, de {total}"
+    },
+    "announcements.emailedTo": {
+      "sourceHash": "dbca4818f787f73bb676e6434382c426444a09e522035882242e323400519a63",
+      "value": "He enviado un correo electrónico a {date}, con destinatario {sent}"
+    },
+    "announcements.emailedPartly": {
+      "sourceHash": "20314d5618f68d99ed0c3d3333edb2eb45f53b56cf9025d2d7495ac34f3d7562",
+      "value": "Se ha enviado por correo electrónico {date} a {sent}; {failed} ha fallado"
     }
   }
 }

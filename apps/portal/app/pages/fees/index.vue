@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { BillingSummary, Institution, InvoiceListResponse, Payment } from "@athena/contracts";
+import type { BillingOverview, Institution, Payment } from "@athena/contracts";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
@@ -10,31 +10,22 @@ const money = useMoney(() => institution.currency);
 
 const paymentOpen = ref<boolean>(false);
 
-const { data, status, error, refresh } = useFetch<{ data: BillingSummary }>("/api/fees/summary", {
+const { data, status, error, refresh } = useFetch<{ data: BillingOverview }>("/api/fees/overview", {
   method: "GET",
-  key: () => `fees-summary-${institution.id}`,
+  key: () => `fees-overview-${institution.id}`,
   query: { institution_id: institution.id },
   lazy: true,
   getCachedData: getCachedFetchData,
 });
-const { data: overdueData, refresh: refreshOverdue } = useFetch<InvoiceListResponse>("/api/fees/invoices", {
-  method: "GET",
-  key: () => `fees-overdue-${institution.id}`,
-  query: { institution_id: institution.id, state: "overdue", page_size: 8 },
-  lazy: true,
-  getCachedData: getCachedFetchData,
-});
 
-const summary = computed<BillingSummary | null>(() => data.value?.data ?? null);
-const overdue = computed(() => overdueData.value?.data ?? []);
+const overview = computed<BillingOverview | null>(() => data.value?.data ?? null);
+const summary = computed(() => overview.value?.summary ?? null);
+const overdue = computed(() => overview.value?.overdue ?? []);
 const loading = computed<boolean>(() =>
   (status.value === "pending" || status.value === "idle") && !data.value);
 
 async function onPaid(payment: Payment) {
-  await Promise.all([
-    refresh(),
-    refreshOverdue(),
-  ]);
+  await refresh();
   await navigateTo(localePath({
     path: "/fees/receipt",
     query: { learner: payment.learner.id, payment: payment.id },
@@ -83,11 +74,19 @@ async function onPaid(payment: Payment) {
       />
 
       <div
-        v-else-if="summary"
+        v-else-if="overview && summary"
         key="content"
         class="space-y-6"
       >
-        <FeesSummary :summary="summary" />
+        <FeesSummary
+          :summary="summary"
+          :charts="false"
+        />
+
+        <FeesOverviewCharts
+          v-if="summary.billed_minor > 0"
+          :overview="overview"
+        />
 
         <section
           v-if="overdue.length > 0"
@@ -117,7 +116,12 @@ async function onPaid(payment: Payment) {
                 :to="localePath(`/fees/accounts/${invoice.learner.id}`)"
                 class="flex items-center justify-between gap-4 px-5 py-3 text-sm hover:bg-elevated/50"
               >
-                <span class="min-w-0">
+                <LearnersAvatar
+                  :learner-id="invoice.learner.id"
+                  :name="invoice.learner.name"
+                />
+
+                <span class="min-w-0 flex-1">
                   <span class="block truncate font-medium text-highlighted">{{ invoice.learner.name }}</span>
 
                   <span class="block truncate text-muted">

@@ -462,9 +462,12 @@ useUnsavedChanges(() => saving.value || pending.value.length > 0);
             :page-size="15"
           >
             <template #empty>
-              <p class="py-6 text-center text-sm text-muted">
-                {{ t("learners.import.view.empty") }}
-              </p>
+              <AppEmpty
+                size="sm"
+                icon="i-lucide-table-rows-split"
+                :title="t('learners.import.view.empty')"
+                class="py-6"
+              />
             </template>
 
             <template #column-cell="{ row }">

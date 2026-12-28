@@ -180,11 +180,12 @@ const counts = computed(() => [
       </li>
     </ul>
 
-    <p
+    <AppEmpty
       v-else-if="!seesAll && !loading"
-      class="px-5 py-4 text-sm text-muted"
-    >
-      {{ t("attendance.dashboard.nothingPending", { classes: terms.classes.toLowerCase() }) }}
-    </p>
+      size="sm"
+      icon="i-lucide-circle-check"
+      :title="t('attendance.dashboard.nothingPending', { classes: terms.classes.toLowerCase() })"
+      class="px-5 py-8"
+    />
   </section>
 </template>

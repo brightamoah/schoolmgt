@@ -69,6 +69,14 @@ export async function withConsole<T>(db: Database, fn: (tx: DatabaseTransaction)
   });
 }
 
+/** Runs a transaction over every school's waiting emails. Only for the job that looks after the mail queue. */
+export async function withMailWorker<T>(db: Database, fn: (tx: DatabaseTransaction) => Promise<T>): Promise<T> {
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select set_config('app.mail_worker', 'on', true)`);
+    return fn(tx);
+  });
+}
+
 type DatabaseCache = Map<string, Database>;
 const processDatabases: DatabaseCache = new Map();
 

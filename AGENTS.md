@@ -316,10 +316,15 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 41. **Phones get their own layout, desktop stays as it is.** Decide with `useScreen()` or Tailwind breakpoints.
     `<AppDataTable>` turns rows into cards by itself; long tab rows use `<AppPageTabs>` or `<AppSectionSelect>`.
     Labels stay short enough for one line at 360 px, and touch targets are at least 36 px.
-42. **Emails to many people go through `sendNotices()`** (`server/utils/notices.ts`), never one `callService` per
-    person. Addresses stay on the server. Say how many were sent or refused.
+42. **Mail goes through the queue.** Portal code uses `sendNotices()` for families (`server/utils/notices.ts`) or
+    `queueMail()`; identity uses `sendAuthMail()`. Only call `mail/send` when somebody waits for the mail server's
+    answer. Addresses stay on the server. Say that emails are on their way, never that they arrived.
 43. **Scripts and connections to other addresses need the content security policy**
     (`server/utils/contentSecurity.ts`). Never add `'unsafe-inline'` to `script-src`.
+44. **PDFs and printing use `<AppPdfActions>`**, never `window.print()`. Design the document in HTML; no gradients,
+    shadows or rotated elements, which the PDF does not draw.
+45. **People in a select show their picture or initials**: `avatar: personAvatar(id, name, photo?)` on the item and
+    `:avatar="chosenAvatar(items, value)"` on the `USelectMenu`.
 
 ## Hand-drawn illustrations and doodles
 
