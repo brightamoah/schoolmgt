@@ -16,11 +16,9 @@ const { can } = usePermissions();
 const { run, pending } = useApiAction();
 const money = useMoney(() => invoice.currency);
 
-const { data, status, error, refresh } = useFetch<{ data: LearnerAccount }>(() => `/api/fees/accounts/${invoice.learner.id}`, {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: LearnerAccount }>(() => `/api/fees/accounts/${invoice.learner.id}`, {
   key: () => `fees-account-${invoice.learner.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
 });
 const account = computed<LearnerAccount | null>(() => data.value?.data ?? null);
 const detail = computed<InvoiceDetail | null>(() =>

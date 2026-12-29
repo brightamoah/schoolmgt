@@ -1,13 +1,14 @@
 <script lang="ts" setup>
 import type { Institution, InvoiceDesign, InvoiceDetail, NumberFormat } from "@athena/contracts";
 import type { RadioGroupItem, SelectMenuItem } from "@nuxt/ui";
-import { DEFAULT_BALANCE_COLOR, DEFAULT_INVOICE_DESIGN, DEFAULT_PAID_COLOR, formatDocumentNumber, invoiceLayoutSchema, paperSizeSchema } from "@athena/contracts";
+import { DEFAULT_BALANCE_COLOR, DEFAULT_INVOICE_DESIGN, DEFAULT_NUMBER_FORMATS, DEFAULT_PAID_COLOR, formatDocumentNumber, invoiceLayoutSchema, paperSizeSchema } from "@athena/contracts";
 
-const { institution, design, numberFormat } = defineProps<{
+const { institution, design, numberFormat, admissionFormat = DEFAULT_NUMBER_FORMATS.admission } = defineProps<{
   institution: Institution;
   design: InvoiceDesign;
   /** So the preview shows the school's own numbers. */
   numberFormat: NumberFormat;
+  admissionFormat?: NumberFormat;
 }>();
 
 const emit = defineEmits<{
@@ -94,7 +95,11 @@ const sample = computed<InvoiceDetail>(() => {
     learner: {
       id: "sample",
       name: t("settings.invoices.sample.learner"),
-      admission_number: `${institution.code}/2026/0001`,
+      admission_number: formatDocumentNumber(admissionFormat, {
+        code: institution.code,
+        date: todayIsoDate(),
+        sequence: 1,
+      }),
       class_name: t("settings.invoices.sample.class"),
     },
     lines: lines.map(line => ({

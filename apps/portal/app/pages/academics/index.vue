@@ -9,14 +9,11 @@ const canManage = computed<boolean>(() => can("academics.manage"));
 const formOpen = ref<boolean>(false);
 const editing = ref<AcademicYear | null>(null);
 
-const { data, status, error, refresh } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${current.value?.id}`,
   query: {
     institution_id: computed(() => current.value?.id),
   },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const years = computed<AcademicYear[]>(() => data.value?.data ?? []);

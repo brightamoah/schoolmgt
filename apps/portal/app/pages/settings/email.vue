@@ -7,11 +7,8 @@ definePageMeta({
 
 const { t } = useI18n();
 
-const { data, status, error, refresh } = useFetch<MailSettingsResponse>("/api/admin/mail-settings", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<MailSettingsResponse>("/api/admin/mail-settings", {
   key: "mail-settings",
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);

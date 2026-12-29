@@ -27,14 +27,11 @@ const terms = useAcademicTerms();
 
 const assessmentId = computed<string>(() => String(route.params.id));
 
-const { data, status: fetchStatus, error, refresh } = useFetch<{ data: MarkSheet }>(
+const { data, status: fetchStatus, error, refresh } = useCachedFetch<{ data: MarkSheet }>(
   () => `/api/assessment/assessments/${assessmentId.value}/sheet`,
   {
-    method: "GET",
     key: () => `assessment-sheet-${assessmentId.value}`,
     query: { institution_id: institution.id },
-    lazy: true,
-    getCachedData: getCachedFetchData,
   },
 );
 

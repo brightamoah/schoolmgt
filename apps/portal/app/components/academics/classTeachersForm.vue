@@ -31,13 +31,11 @@ interface SubjectRow {
   courseIds: string[];
 }
 
-const { data: courseData } = useFetch<{ data: Course[] }>(
+const { data: courseData } = useCachedFetch<{ data: Course[] }>(
   "/api/academics/courses",
   {
     key: () => `academic-courses-${institutionId}`,
     query: { institution_id: institutionId },
-    lazy: true,
-    getCachedData: getCachedFetchData,
   },
 );
 

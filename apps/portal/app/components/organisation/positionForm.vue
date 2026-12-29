@@ -44,10 +44,8 @@ watch(open, (value) => {
   if (value) Object.assign(state, defaults());
 });
 
-const { data: staffData, status: staffStatus } = useFetch<{ data: StaffOption[] }>("/api/academics/staff", {
-  method: "GET",
+const { data: staffData, status: staffStatus } = useCachedFetch<{ data: StaffOption[] }>("/api/academics/staff", {
   key: "academic-staff",
-  lazy: true,
 });
 const staffItems = computed<SelectMenuItem[]>(() =>
   (staffData.value?.data ?? []).map(person => ({

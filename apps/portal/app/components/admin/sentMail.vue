@@ -22,8 +22,7 @@ watch(chosen, () => {
   page.value = 1;
 });
 
-const { data, status, error, refresh } = useFetch<MailMessageListResponse>("/api/admin/mail-messages", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<MailMessageListResponse>("/api/admin/mail-messages", {
   key: () => `mail-messages-${chosen.value}-${page.value}`,
   query: computed(() => ({
     status: chosen.value === ALL
@@ -32,7 +31,9 @@ const { data, status, error, refresh } = useFetch<MailMessageListResponse>("/api
     page: page.value,
     page_size: PAGE_SIZE,
   })),
-  lazy: true,
+  keepWithin: () => chosen.value,
+  // The queue sends emails while nobody saves anything here.
+  live: true,
 });
 const messages = computed<MailMessage[]>(() => data.value?.data ?? []);
 

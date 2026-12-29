@@ -29,15 +29,17 @@ async function loadFormat(db: DbClient, scope: NumberScope): Promise<NumberForma
 }
 
 /**
- * The next `amount` numbers in the school's own format. Numbers used before are skipped: a school may have
- * changed its format, or started again at a lower number.
+ * The next `amount` numbers in the school's own format. Numbers used before (or reserved in `exclude`)
+ * are skipped: a school may have changed its format, imported typed numbers, or started again at a lower number.
  */
 export async function takeNumbers(
   db: DbClient,
   kind: NumberKind,
   input: { tenant_id: string; institution_id: string; institution_code: string; today: string },
   amount: number,
+  exclude?: ReadonlySet<string>,
 ): Promise<string[]> {
+  if (amount <= 0) return [];
   const scope: NumberScope = { tenantId: input.tenant_id, institutionId: input.institution_id, kind };
   const format = await loadFormat(db, scope);
   const year = counterYear(format, input.today);
@@ -55,7 +57,7 @@ export async function takeNumbers(
     const used = await listUsedNumbers(db, scope, numbers);
     for (const [index, number] of numbers.entries()) {
       if (free.length === amount) break;
-      if (used.has(number)) continue;
+      if (used.has(number) || exclude?.has(number)) continue;
       free.push(number);
       last = next + index;
     }
@@ -75,7 +77,13 @@ export async function loadNumbering(
     const format = await loadFormat(db, scope);
     return { ...format, next_number: await findLastNumber(db, scope, counterYear(format, input.today)) + 1 };
   };
-  return { invoice: await load("invoice"), receipt: await load("receipt") };
+  return {
+    admission: await load("admission"),
+    application: await load("application"),
+    staff: await load("staff"),
+    invoice: await load("invoice"),
+    receipt: await load("receipt"),
+  };
 }
 
 export async function saveNumbering(
@@ -84,7 +92,9 @@ export async function saveNumbering(
 ): Promise<Numbering> {
   const before = await loadNumbering(db, input);
   for (const kind of numberKindSchema.options) {
-    const { next_number: chosen, ...format } = input[kind];
+    const entry = input[kind];
+    if (!entry) continue;
+    const { next_number: chosen, ...format } = entry;
     const scope: NumberScope = { tenantId: input.tenant_id, institutionId: input.institution_id, kind };
     const year = counterYear(format, input.today);
     await upsertNumberFormat(db, scope, format);

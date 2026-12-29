@@ -18,13 +18,11 @@ interface HolidayRow {
 const { t } = useI18n();
 const { run, pending } = useApiAction();
 
-const { data, status, error, refresh } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institution.id}`,
   query: {
     institution_id: computed(() => institution.id),
   },
-  lazy: true,
   immediate: false,
   watch: false,
 });

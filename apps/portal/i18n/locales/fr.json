@@ -1346,6 +1346,7 @@
       "institution": "Établissement",
       "email": "E-mail",
       "schools": "Écoles",
+      "numbering": "Numérotation",
       "attendance": "Présence",
       "assessment": "Évaluation",
       "invoices": "Factures"
@@ -1817,15 +1818,26 @@
     },
     "numbering": {
       "title": "Numérotation",
-      "description": "Comment sont numérotées les nouvelles factures et les nouveaux reçus. Les numéros déjà attribués restent inchangés.",
+      "description": "Des paramètres par défaut sont disponibles pour chaque enregistrement numéroté. Ouvrez n'importe quel élément pour personnaliser son format.",
+      "loadError": "Les paramètres de numérotation n'ont pas pu être chargés.",
       "kinds": {
+        "admission": "Nombre d'inscriptions",
+        "application": "Références d'application",
+        "staff": "Cartes d'identité du personnel",
         "invoice": "Factures",
         "receipt": "Reçus"
       },
       "next": {
+        "admission": "Numéro d'admission suivant",
+        "application": "Référence de l'application suivante",
+        "staff": "Prochain numéro d'identification du personnel",
         "invoice": "Prochaine facture",
         "receipt": "Prochain ticket de caisse"
       },
+      "custom": "Personnalisé",
+      "unsaved": "Non enregistré",
+      "useDefault": "Rétablir les paramètres par défaut",
+      "dragHint": "Faites glisser les éléments pour les réorganiser, ou ajoutez-en d'autres ci-dessous",
       "format": "Format",
       "common": "Formats courants",
       "tokens": {
@@ -1842,13 +1854,18 @@
         "yearly": "Recommencer à 1 chaque année",
         "never": "Ne recommence jamais"
       },
+      "resetShort": {
+        "yearly": "Se réinitialise chaque année",
+        "never": "En continu"
+      },
       "problems": {
         "number": "Ajoutez ce nombre une seule fois.",
         "characters": "N'utilisez que des lettres, des chiffres, des espaces et les caractères / - _ . #",
+        "admission": "Commencez par une lettre, un chiffre ou un caractère, et n'utilisez que des lettres, des chiffres et les caractères / - _ ., sans espaces.",
         "year": "Ajoutez l'année, ou choisissez de ne jamais recommencer. Sinon, l'année suivante, les mêmes chiffres s'afficheront à nouveau."
       },
       "confirmTitle": "Modifier la numérotation ?",
-      "confirmText": "Les nouvelles factures et les nouveaux reçus porteront désormais ces numéros."
+      "confirmText": "Les nouvelles entrées adopteront désormais ce format. Les numéros existants resteront inchangés."
     }
   },
   "academics": {
@@ -2996,6 +3013,8 @@
         "learnersEyebrow": "Par l'apprenant",
         "learnersTitle": "Présence par apprenant",
         "lowestFirst": "Du plus bas au plus élevé (jusqu'à 12)",
+        "classesTitle": "Présence de {class}",
+        "classesLowestFirst": "Du plus bas au plus élevé",
         "behind": "Les apprenants ayant obtenu ces notes, en premier lieu."
       }
     },
@@ -4407,7 +4426,7 @@
       "fees_reminders_post": "Envoi de rappels de paiement",
       "platform_schools_status_put": "Modification des droits d'accès d'un établissement scolaire",
       "admin_mail_messages_retry_post": "J'ai de nouveau envoyé un e-mail qui n'est pas arrivé à destination",
-      "fees_numbering_put": "Modification de la numérotation des factures et des reçus"
+      "admin_numbering_put": "Modification de la numérotation des établissements scolaires"
     },
     "exportLimitTitle": "L'exportation est incomplète",
     "details": "Quelles informations ont été consignées concernant cette modification ?"
@@ -5118,9 +5137,9 @@
         "title": "L'e-mail est en cours d'envoi",
         "description": "On tente à nouveau « {name} »."
       },
-      "fees_numbering_put": {
+      "admin_numbering_put": {
         "title": "Numérotation enregistrée",
-        "description": "Les nouvelles factures et les nouveaux reçus l'utiliseront désormais."
+        "description": "Les nouvelles fiches utiliseront désormais ce format de numérotation."
       }
     },
     "failed": {

@@ -23,12 +23,9 @@ const intakeFilter = ref<string>(ALL);
 const statusFilter = ref<ApplicationStatus | typeof ALL>(ALL);
 const formOpen = ref<boolean>(false);
 
-const { data: intakeData } = useFetch<{ data: Intake[] }>("/api/applications/intakes", {
-  method: "GET",
+const { data: intakeData } = useCachedFetch<{ data: Intake[] }>("/api/applications/intakes", {
   key: () => `intakes-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 const intakes = computed<Intake[]>(() => intakeData.value?.data ?? []);
 

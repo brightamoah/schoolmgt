@@ -9,11 +9,21 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+/** Fonts every mail program has. Outlook forgets the font inside tables, so tables repeat it. */
+export const FONT = "font-family:Arial,Calibri,Tahoma,sans-serif";
+
+/** The first line of every email, with the name in bold. */
+export function greetingHtml(recipient: string): string {
+  const name = recipient.trim();
+  return `<p style="margin:0 0 12px">Hello ${name && name !== "there"
+    ? `<strong>${escapeHtml(name)}</strong>`
+    : "there"},</p>`;
+}
+
 export interface PageOptions {
   tenantName: string;
-  heading: string;
-  /** Under the heading, such as the class of a learner. HTML. */
-  subheading?: string;
+  /** Left out when the email starts with its greeting. */
+  heading?: string;
   body: string;
   actionLabel?: string;
   actionUrl?: string;
@@ -39,21 +49,20 @@ export function layout(options: PageOptions, colors: EmailColors): string {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light">
   </head>
-  <body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2328">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  <body style="margin:0;padding:0;background:#ffffff;${FONT};color:#1f2328">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="${FONT}">
       <tr>
         <td align="center" style="padding:32px 20px">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;text-align:left">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;text-align:left;${FONT}">
             <tr>
               <td style="border-bottom:3px solid ${colors.button};padding:0 0 16px;font-size:20px;line-height:1.3;font-weight:700">${tenant}</td>
             </tr>
             <tr>
               <td style="padding:28px 0 0">
-                <h1 style="font-size:24px;line-height:1.3;font-weight:700;margin:0">${escapeHtml(options.heading)}</h1>
-                ${options.subheading
-                  ? `<p style="font-size:15px;line-height:1.6;color:#57606a;margin:6px 0 0">${options.subheading}</p>`
+                ${options.heading
+                  ? `<h1 style="font-size:24px;line-height:1.3;font-weight:700;margin:0 0 20px">${escapeHtml(options.heading)}</h1>`
                   : ""}
-                <div style="font-size:15px;line-height:1.6;margin:20px 0 0">${options.body}</div>
+                <div style="font-size:15px;line-height:1.6;margin:0">${options.body}</div>
                 ${action}
               </td>
             </tr>

@@ -41,6 +41,7 @@ describe("notice", () => {
   it("escapes the message and has no button without a link", () => {
     const mail = renderMail("notice", { subject: "Hi", message: "Hello <b>" }, "brand");
     expect(mail.html).toContain("Hello &lt;b&gt;");
+    expect(renderMail("notice", { subject: "Hi", message: "x", name: "<i>Ama" }, "brand").html).toContain("Hello <strong>&lt;i&gt;Ama</strong>,");
     expect(mail.html).not.toContain("<a href");
   });
 });

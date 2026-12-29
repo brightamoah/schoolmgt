@@ -282,8 +282,14 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     page at a time, with `total` and plain text headers. A computed column needs `accessorFn` to be sortable.
     Printed documents and the timetable grid are the only plain `<table>`s.
 31. **Data that fails to load shows `<AppLoadError :title :error @retry>`**, never a red alert.
-    **Cached data refreshes itself.** `getCachedFetchData` shows what was loaded before and loads it again in the
-    background after anything was saved, or after a minute. Never clear or refresh other pages' data by hand.
+    **Page data uses `useCachedFetch(url, { key, query })`**, never a bare `useFetch` (printed pages are the exception).
+    Put every filter in the key: a filter used before shows its data at once, a new one leaves `data` empty, so
+    `status === "pending" && !data` shows a skeleton and never the previous filter's rows. `keepWithin` keeps the
+    rows of one list while people page or search. The same data has the same key and the same query everywhere
+    (`academic-years-<school>`, `fees-account-<learner>`, …). After a save, related data other pages keep is
+    loaded again in the background; a new area of `/api` goes in `ALSO_CHANGES` (`app/utils/relatedData.ts`).
+    Never clear or refresh other pages' data by hand. Class filters start with "All classes" where the page can
+    show several.
     **A form fills itself when it opens** with `watch(open, …, { immediate: true })`: a form created already open
     otherwise shows its default values.
 32. **Say why something was refused, in plain words.** A service answers with
@@ -291,7 +297,7 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     `{start}`, `{uses}`). A delete that other records block answers `IN_USE` with what uses it
     (`recordInUse()`, words in `recordUses`). Never let a foreign key error reach people as "something
     went wrong".
-33. **In a `useFetch` query, wrap reactive values in `computed()`.** A plain getter inside `query` is sent
+33. **In a `useCachedFetch` or `useFetch` query, wrap reactive values in `computed()`.** A plain getter inside `query` is sent
     as `undefined`.
 34. **Keep overviews short.** Show a list item's key facts, and open the rest in a `USlideover` or `UModal`
     (`AssessmentSchemeCard` is the model).
@@ -324,7 +330,8 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     `queueMail()`; identity uses `sendAuthMail()`. Only call `mail/send` when somebody waits for the mail server's
     answer. Addresses stay on the server. Say that emails are on their way, never that they arrived.
     An invoice is drawn by `invoiceSheet.vue` on screen and by `services/notification/src/utils/pdf/invoice.ts` in
-    emails: change both together. Invoice and receipt numbers only come from `takeNumbers()`.
+    emails: change both together. Emails greet first (`greetingHtml()`), then say why they were sent, then give a short
+    summary; full details belong in the attached document. Fonts are `FONT` in `emailLayout.ts`. Invoice and receipt numbers only come from `takeNumbers()`.
 43. **Scripts and connections to other addresses need the content security policy**
     (`server/utils/contentSecurity.ts`). Never add `'unsafe-inline'` to `script-src`.
 44. **PDFs and printing use `<AppPdfActions>`**, never `window.print()`. Design the document in HTML; no gradients,

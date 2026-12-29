@@ -17,14 +17,12 @@ type View = "class" | "teacher" | "room";
 const today = computed<string>(() => localDate(institution.timezone));
 const start = ref<string>(weekStart(today.value));
 
-const { data, status, error, refresh } = useFetch<{ data: ScheduleWeekPage }>("/api/schedule/week", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: ScheduleWeekPage }>("/api/schedule/week", {
   key: () => `schedule-week-${institution.id}-${start.value}`,
   query: {
     institution_id: computed(() => institution.id),
     date: start,
   },
-  lazy: true,
 });
 
 const week = computed<ScheduleWeekPage | null>(() => data.value?.data ?? null);

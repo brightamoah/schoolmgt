@@ -15,11 +15,9 @@ const start = ref<string>(weekStart(today.value));
 const activity = ref<Activity | null>(null);
 const open = ref<boolean>(false);
 
-const { data, status, error, refresh } = useFetch<{ data: ScheduleWeekPage }>(() => `/api/family/learners/${learnerId}/schedule`, {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: ScheduleWeekPage }>(() => `/api/family/learners/${learnerId}/schedule`, {
   key: () => `family-schedule-${learnerId}-${start.value}`,
   query: { date: start },
-  lazy: true,
   server: false,
 });
 const week = computed<ScheduleWeekPage | null>(() => data.value?.data ?? null);

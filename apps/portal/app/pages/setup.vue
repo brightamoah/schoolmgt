@@ -24,11 +24,9 @@ const { choiceLabel, countries } = useLearnerSheet();
 const list = computed<SetupKey | null>(() => allowed.value.find(key => key === route.query.list) ?? null);
 
 const institutionId = computed<string | undefined>(() => current.value?.id);
-const { data, status, error: recordsError, refresh } = useFetch<SetupRecordsResponse>("/api/setup", {
-  method: "GET",
+const { data, status, error: recordsError, refresh } = useCachedFetch<SetupRecordsResponse>("/api/setup", {
   key: () => `setup-${institutionId.value ?? "new"}`,
   query: { institution_id: institutionId },
-  lazy: true,
   immediate: !schoolLoading.value,
 });
 // A tenant without a school has nothing to wait for either.

@@ -441,7 +441,7 @@ and any number of the school's own roles, and may do what any of them allows.
 | Format | `contracts/.../billing/numbering.ts`: `formatDocumentNumber()`, `numberPatternProblem()`, the defaults |
 | Tables | `billing.number_formats` (one row per institution and kind) and `billing.number_counters` (year 0 when counting never starts again) |
 | Service | `utils/billingNumbers.ts`, route `billing/numbering` |
-| Portal | `components/fees/numberingForm.vue` on Settings › Invoices |
+| Portal | `components/settings/numberingForm.vue` and `numberPatternBuilder.vue` on Settings › Numbering, routes `/api/admin/numbering` |
 
 - Always get numbers from `takeNumbers()` inside the transaction that saves the invoice. It locks the counter and
   skips numbers that were used before.
@@ -511,6 +511,10 @@ routes `student/learners/[id]/photo`, and in the portal `server/utils/photos.ts`
   successful change sent to `/api`, and `utils/freshness.ts` decides what is out of date: anything loaded before
   the last change, or more than a minute ago. That is loaded again in the background, never while a form has
   unsaved changes.
+- **Filters:** `composables/useCachedFetch.ts` keeps one answer per key and gives a page only the answer for its
+  current filters, so a new filter shows a skeleton and one used before shows at once.
+- **Related data:** after a save, `utils/relatedData.ts` loads what other pages keep of the same or a related area
+  again (at most 12 requests, 3 at a time). `ALSO_CHANGES` says which areas belong together.
 - **Long lists:** `composables/usePagedList.ts` with `utils/pagedList.ts`. The server sends 200 rows, the table shows
   20 per page, and page 8 of 10 asks for the next 200. Search and sorting run in the browser. The server is asked
   when a search starts before every row is loaded; sorting first loads the rest, up to 2,000 rows.

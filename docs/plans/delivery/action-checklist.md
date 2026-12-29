@@ -59,7 +59,7 @@ From domains, DNS-rebinding/private-IP checks for SMTP hosts, Argon2id, internal
 tooling, automated session/token invalidation after a PITR restore.
 
 **Databases:** each one needs `pnpm db:migrate` before it runs this code; the newest migration is
-`invoice_numbering_colours`. Until then invoices cannot be opened, issued or emailed.
+`school_numbering_kinds`. Until then learners and applications cannot be given a number.
 
 **Current phase:** Phase 3 — Core MVP features, with the open Phase 2 items in
 [Phase 2 status](phase-2-status.md).

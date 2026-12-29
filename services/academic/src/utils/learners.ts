@@ -6,9 +6,8 @@ import { findHouse } from "../queries/student/houses";
 import {
   admissionNumberExists,
   findLearnerDetail,
-  nextAdmissionSequence,
 } from "../queries/student/learners";
-import { ADMISSION_NUMBER_ATTEMPTS, admissionYear, formatAdmissionNumber } from "./admissionNumbers";
+import { takeNumbers } from "./billingNumbers";
 import { studentErrors, unprocessable } from "./errors";
 import { toLearner } from "./studentMappers";
 
@@ -80,13 +79,19 @@ export async function resolveAdmissionNumber(
     return typed;
   }
 
-  const year = admissionYear(admissionDate);
-  for (let attempt = 0; attempt < ADMISSION_NUMBER_ATTEMPTS; attempt++) {
-    const sequence = await nextAdmissionSequence(db, tenantId, institution.id, year);
-    const candidate = formatAdmissionNumber(institution.code, year, sequence);
-    if (!(await admissionNumberExists(db, tenantId, institution.id, candidate))) return candidate;
-  }
-  throw studentErrors.admissionNumberUnavailable();
+  const [candidate] = await takeNumbers(
+    db,
+    "admission",
+    {
+      tenant_id: tenantId,
+      institution_id: institution.id,
+      institution_code: institution.code,
+      today: admissionDate,
+    },
+    1,
+  );
+  if (!candidate) throw studentErrors.admissionNumberUnavailable();
+  return candidate;
 }
 
 /** Links an existing guardian or creates a new one, keeping a single primary contact. */

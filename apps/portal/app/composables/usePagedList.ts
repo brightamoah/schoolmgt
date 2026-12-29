@@ -47,16 +47,12 @@ export function usePagedList<R extends ListResponse>(url: string, options: {
     page_size: LIST_CHUNK,
   }));
 
-  const request = useFetch(url, {
-    method: "GET",
+  const { data, status, error, refresh } = useCachedFetch<R>(url, {
     key,
     query,
-    lazy: true,
-    getCachedData: getCachedFetchData,
+    keepWithin: filterKey,
     immediate: ready(),
   });
-  const data = request.data as Ref<R | undefined>;
-  const { status, error, refresh } = request;
   if (!ready()) {
     const stop = watch(ready, (value) => {
       if (!value) return;
@@ -65,7 +61,7 @@ export function usePagedList<R extends ListResponse>(url: string, options: {
     });
   }
 
-  /** The request `data` answers: while another one is on its way, the previous rows stay on screen. */
+  /** The request `data` answers: while a search is on its way, the previous rows stay on screen. */
   const settledKey = ref<string>("");
   watch([key, status], () => {
     if (status.value === "success") settledKey.value = key.value;

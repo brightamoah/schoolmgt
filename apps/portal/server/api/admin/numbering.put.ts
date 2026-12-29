@@ -3,7 +3,7 @@ import { defineHandler, readValidatedBody } from "nuxt/server";
 
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, saveNumberingRequestSchema.parse);
-  const { tenantId, context } = await requireBilling(event, "finance.manage", input.institution_id);
+  const { tenantId, context } = await requireBilling(event, "settings.manage", input.institution_id);
 
   return billingRequest(
     event,

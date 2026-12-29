@@ -20,11 +20,9 @@ const decisionOpen = ref<boolean>(false);
 const enrolOpen = ref<boolean>(false);
 const decision = ref<Decision>("under_review");
 
-const { data, status, error, refresh } = useFetch<{ data: Application }>(() => `/api/applications/${id.value}`, {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: Application }>(() => `/api/applications/${id.value}`, {
   key: () => `application-${id.value}`,
   query: { institution_id: institution.id },
-  lazy: true,
 });
 const application = computed<Application | null>(() => data.value?.data ?? null);
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);

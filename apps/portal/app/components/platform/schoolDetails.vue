@@ -10,10 +10,8 @@ const { t, locale } = useI18n();
 const confirm = useConfirm();
 const { run, pending } = useApiAction();
 
-const { data, status, error, refresh } = useFetch<{ data: PlatformSchoolDetails }>(() => `/api/platform/schools/${school.id}`, {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: PlatformSchoolDetails }>(() => `/api/platform/schools/${school.id}`, {
   key: `platform-school-${school.id}`,
-  lazy: true,
 });
 const details = computed<PlatformSchoolDetails | null>(() => data.value?.data ?? null);
 

@@ -14,10 +14,8 @@ const { t, locale } = useI18n();
 const { operator } = useOperator();
 const { run } = useApiAction();
 
-const { data, status, error, refresh } = useFetch<TeamResponse>("/api/platform/team", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<TeamResponse>("/api/platform/team", {
   key: "console-team",
-  lazy: true,
 });
 const team = computed<TeamMember[]>(() => data.value?.data ?? []);
 

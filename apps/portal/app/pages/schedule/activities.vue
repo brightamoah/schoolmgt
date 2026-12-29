@@ -18,24 +18,20 @@ const categories = ref<ActivityCategory[]>([]);
 const from = computed<string>(() => weekStart(month.value));
 const to = computed<string>(() => addDays(weekStart(addDays(monthStart(month.value, 1), -1)), 6));
 
-const { data, status, error, refresh } = useFetch<{ data: Activity[] }>("/api/schedule/activities", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: Activity[] }>("/api/schedule/activities", {
   key: () => `schedule-activities-${institution.id}-${month.value}`,
   query: {
     institution_id: computed(() => institution.id),
     from,
     to,
   },
-  lazy: true,
 });
 
-const { data: dayData } = useFetch<{ data: SchoolDay }>("/api/schedule/day", {
-  method: "GET",
+const { data: dayData } = useCachedFetch<{ data: SchoolDay }>("/api/schedule/day", {
   key: () => `schedule-day-${institution.id}`,
   query: {
     institution_id: computed(() => institution.id),
   },
-  lazy: true,
 });
 const weekdays = computed<readonly number[]>(() => dayData.value?.data.weekdays ?? DEFAULT_WEEKDAYS);
 

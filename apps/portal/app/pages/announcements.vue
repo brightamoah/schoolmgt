@@ -23,11 +23,9 @@ const institutionId = computed<string | undefined>(() => current.value?.id);
 const canManage = computed<boolean>(() => can("announcements.manage"));
 const today = computed<string>(() => localDate(current.value?.timezone ?? "UTC"));
 
-const { data, status, error, refresh } = useFetch<AnnouncementPageResponse>("/api/announcements", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<AnnouncementPageResponse>("/api/announcements", {
   key: () => `announcements-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
   immediate: false,
   watch: false,
 });

@@ -1346,6 +1346,7 @@
       "institution": "Institución",
       "email": "Correo electrónico",
       "schools": "Centros educativos",
+      "numbering": "Numeración",
       "attendance": "Asistencia",
       "assessment": "Evaluación",
       "invoices": "Facturas"
@@ -1817,15 +1818,26 @@
     },
     "numbering": {
       "title": "Numeración",
-      "description": "Cómo se numeran las nuevas facturas y los nuevos recibos. Los números ya asignados se mantienen tal y como están.",
+      "description": "Hay valores predeterminados para cada registro numerado. Abre cualquier elemento para personalizar su formato.",
+      "loadError": "No se han podido cargar los ajustes de numeración.",
       "kinds": {
+        "admission": "Cifras de admisión",
+        "application": "Referencias de la solicitud",
+        "staff": "Tarjetas de identificación del personal",
         "invoice": "Facturas",
         "receipt": "Recibos"
       },
       "next": {
+        "admission": "Próximo número de admisión",
+        "application": "Siguiente referencia de aplicación",
+        "staff": "Próximo número de identificación del personal",
         "invoice": "Próxima factura",
         "receipt": "Siguiente recibo"
       },
+      "custom": "Personalizado",
+      "unsaved": "Sin guardar",
+      "useDefault": "Restablecer los valores predeterminados",
+      "dragHint": "Arrastra los elementos para cambiarlos de orden o añádelos más abajo",
       "format": "Formato",
       "common": "Formatos habituales",
       "tokens": {
@@ -1842,13 +1854,18 @@
         "yearly": "Volver a empezar desde el 1 cada año",
         "never": "Nunca volver a empezar"
       },
+      "resetShort": {
+        "yearly": "Se restablece cada año",
+        "never": "Continuo"
+      },
       "problems": {
         "number": "Suma el número una vez.",
         "characters": "Utiliza únicamente letras, números, espacios y / - _ . #",
+        "admission": "Empieza con una letra, un número o una parte, y utiliza únicamente letras, números y / - _ . sin espacios.",
         "year": "Añade el año o elige no volver a empezar nunca más. De lo contrario, el año que viene se repetirán los mismos números."
       },
       "confirmTitle": "¿Cambiamos la numeración?",
-      "confirmText": "A partir de ahora, las nuevas facturas y recibos utilizarán estos números."
+      "confirmText": "A partir de ahora, los nuevos registros utilizarán este formato. Los números ya existentes no sufrirán cambios."
     }
   },
   "academics": {
@@ -2996,6 +3013,8 @@
         "learnersEyebrow": "Por el alumno",
         "learnersTitle": "Asistencia por alumno",
         "lowestFirst": "De menor a mayor (hasta 12)",
+        "classesTitle": "Asistencia de {class}",
+        "classesLowestFirst": "De menor a mayor",
         "behind": "Los alumnos con estas notas, los primeros."
       }
     },
@@ -4407,7 +4426,7 @@
       "fees_reminders_post": "Se han enviado recordatorios de pago",
       "platform_schools_status_put": "Se ha modificado el acceso de un colegio",
       "admin_mail_messages_retry_post": "Me ha vuelto a fallar el envío del correo electrónico",
-      "fees_numbering_put": "Se ha modificado la numeración de las facturas y los recibos"
+      "admin_numbering_put": "Se ha modificado la numeración de los colegios"
     },
     "exportLimitTitle": "La exportación está incompleta",
     "details": "¿Qué se registró en relación con este cambio?"
@@ -5118,9 +5137,9 @@
         "title": "El correo electrónico está en camino",
         "description": "Ahora se vuelve a intentar con «{name}»."
       },
-      "fees_numbering_put": {
+      "admin_numbering_put": {
         "title": "Numeración guardada",
-        "description": "A partir de ahora, se utilizará en las nuevas facturas y recibos."
+        "description": "A partir de ahora, los nuevos registros utilizarán este formato de numeración."
       }
     },
     "failed": {

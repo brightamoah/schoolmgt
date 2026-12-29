@@ -39,3 +39,10 @@ export function getCachedFetchData<T>(
   else if (freshness.stale(key)) refreshInBackground(nuxtApp, [key]);
   return cached;
 }
+
+/** Like `getCachedFetchData`, for data that changes by itself: shown at once and always loaded again. */
+export function getLiveFetchData<T>(key: string, nuxtApp: NuxtApp, ctx: { cause: string }): T | undefined {
+  const cached = getCachedFetchData<T>(key, nuxtApp, ctx);
+  if (import.meta.client && cached !== undefined && !nuxtApp.isHydrating) refreshInBackground(nuxtApp, [key]);
+  return cached;
+}

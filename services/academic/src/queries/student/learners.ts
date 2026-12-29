@@ -1,7 +1,7 @@
 import type { LearnerSex, LearnerSexFilter, LearnerStatus, LearnerStatusFilter, Residency } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import type { SQL } from "drizzle-orm";
-import { admissionCounters, enrolments, learners } from "@athena/database";
+import { enrolments, learners } from "@athena/database";
 import { and, count, eq, exists, ilike, inArray, isNull, notExists, or, sql } from "drizzle-orm";
 
 export type LearnerValues = {
@@ -264,77 +264,6 @@ export async function admissionNumberExists(
     columns: { id: true },
   });
   return Boolean(row);
-}
-
-/**
- * Takes the next admission sequence for an institution and year. One upsert increments the
- * counter atomically, so concurrent admissions never receive the same number.
- */
-export async function nextAdmissionSequence(
-  db: DbClient,
-  tenantId: string,
-  institutionId: string,
-  year: number,
-): Promise<number> {
-  const [row] = await db
-    .insert(admissionCounters)
-    .values({
-      tenantId,
-      institutionId,
-      year,
-      lastValue: 1,
-    })
-    .onConflictDoUpdate({
-      target: [admissionCounters.tenantId, admissionCounters.institutionId, admissionCounters.year],
-      set: { lastValue: sql`${admissionCounters.lastValue} + 1` },
-    })
-    .returning({ value: admissionCounters.lastValue });
-  if (!row) throw new Error("Admission counter upsert returned no row.");
-  return row.value;
-}
-
-/** Takes `amount` admission sequences at once and returns the last of them. */
-export async function reserveAdmissionSequences(
-  db: DbClient,
-  tenantId: string,
-  institutionId: string,
-  year: number,
-  amount: number,
-): Promise<number> {
-  const [row] = await db
-    .insert(admissionCounters)
-    .values({
-      tenantId,
-      institutionId,
-      year,
-      lastValue: amount,
-    })
-    .onConflictDoUpdate({
-      target: [admissionCounters.tenantId, admissionCounters.institutionId, admissionCounters.year],
-      set: { lastValue: sql`${admissionCounters.lastValue} + ${amount}` },
-    })
-    .returning({ value: admissionCounters.lastValue });
-  if (!row) throw new Error("Admission counter upsert returned no row.");
-  return row.value;
-}
-
-/** Which of these admission numbers are already used. */
-export async function takenAdmissionNumbers(
-  db: DbClient,
-  tenantId: string,
-  institutionId: string,
-  admissionNumbers: string[],
-): Promise<Set<string>> {
-  if (admissionNumbers.length === 0) return new Set();
-  const rows = await db.query.learners.findMany({
-    where: {
-      tenantId,
-      institutionId,
-      admissionNumber: { in: admissionNumbers },
-    },
-    columns: { admissionNumber: true },
-  });
-  return new Set(rows.map(row => row.admissionNumber));
 }
 
 /** Learners with these admission numbers, with everything a spreadsheet can change about them. */

@@ -61,34 +61,25 @@ const {
   id: invoice => invoice.id,
 });
 
-const { data: summaryData, refresh: refreshSummary } = useFetch<{ data: BillingSummary }>("/api/fees/summary", {
-  method: "GET",
+const { data: summaryData, refresh: refreshSummary } = useCachedFetch<{ data: BillingSummary }>("/api/fees/summary", {
   key: () => `fees-summary-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data: yearData } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
+const { data: classData } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   key: () => `academic-classes-${institution.id}-all`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 const classItems = computed<SelectMenuItem[]>(() => {
   const years = yearData.value?.data ?? [];
   const year = years.find(item => item.status === "active") ?? years[0];
   return [
     {
-      label: t("learners.filters.any", {
-        name: terms.value.class.toLowerCase(),
+      label: t("assessment.list.allClasses", {
+        classes: terms.value.classes.toLowerCase(),
       }),
       value: ALL,
     },

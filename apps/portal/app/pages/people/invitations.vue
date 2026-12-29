@@ -18,14 +18,11 @@ function edit(invitation: Invitation) {
   editOpen.value = true;
 }
 
-const { data, status, error, refresh } = useFetch<InvitationListResponse>("/api/people/invitations", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<InvitationListResponse>("/api/people/invitations", {
   key: () => `people-invitations-${showClosed.value}`,
   query: {
     include_closed: computed(() => String(showClosed.value)),
   },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const invitations = computed<Invitation[]>(() => data.value?.data ?? []);

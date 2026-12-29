@@ -27,7 +27,7 @@ export function createFreshness(now: () => number = Date.now) {
 
   return {
     /** A request for `key` starts now, or its data came with the page. */
-    loaded: (key: string) => void loadedAt.set(key, now()),
+    loaded: (key: string, at: number = now()) => void loadedAt.set(key, at),
     known: (key: string) => loadedAt.has(key),
     changed: () => {
       // Always later than anything loaded until now, also within the same millisecond.

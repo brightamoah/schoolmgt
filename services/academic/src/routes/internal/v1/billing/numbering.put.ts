@@ -8,7 +8,7 @@ import { getDatabase } from "../../../../utils/db";
 defineRouteMeta({
   openAPI: {
     tags: ["billing"],
-    summary: "Save how a school numbers its invoices and receipts",
+    summary: "Save how a school numbers its admissions, applications, staff IDs, invoices and receipts",
     operationId: "saveNumbering",
     responses: {
       200: { description: "Formats and next numbers" },

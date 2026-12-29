@@ -8,14 +8,11 @@ const { learnerId, institutionId } = defineProps<{
 
 const { t } = useI18n();
 
-const { data, status, error, refresh } = useFetch<{ data: LearnerAttendance }>(
+const { data, status, error, refresh } = useCachedFetch<{ data: LearnerAttendance }>(
   () => `/api/learners/${learnerId}/attendance`,
   {
-    method: "GET",
     key: () => `learner-attendance-${learnerId}`,
     query: { institution_id: institutionId },
-    lazy: true,
-    getCachedData: getCachedFetchData,
   },
 );
 

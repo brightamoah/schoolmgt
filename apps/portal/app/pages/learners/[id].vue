@@ -53,11 +53,8 @@ const tab = ref<string>(typeof route.query.tab === "string"
   ? route.query.tab
   : "overview");
 
-const { data, status, error, refresh } = useFetch<LearnerResponse>(() => `/api/learners/${learnerId.value}`, {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<LearnerResponse>(() => `/api/learners/${learnerId.value}`, {
   key: () => `learner-${learnerId.value}`,
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const learner = computed<Learner | null>(() => data.value?.data ?? null);
@@ -66,36 +63,24 @@ const institutionId = computed<string | undefined>(() => learner.value?.institut
 const institution = computed<Institution | null>(() =>
   institutions.value.find(item => item.id === institutionId.value) ?? null);
 
-const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data: yearData } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: false,
 });
-const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  method: "GET",
+const { data: levelData } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   key: () => `academic-levels-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: false,
 });
-const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
+const { data: classData } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   key: () => `academic-classes-${institutionId.value}-all`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: false,
 });
-const { data: houseData } = useFetch<HouseListResponse>("/api/learners/houses", {
-  method: "GET",
+const { data: houseData } = useCachedFetch<HouseListResponse>("/api/learners/houses", {
   key: () => `learner-houses-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: false,
 });
 
@@ -173,11 +158,9 @@ const sections = computed(() => tabs.value.map(item => ({
 })));
 
 const cardOptions = useIdCardOptions();
-const { data: cardData, status: cardStatus, error: cardError, execute: loadCard } = useFetch<{ data: IdCardPage }>("/api/learners/cards", {
-  method: "GET",
+const { data: cardData, status: cardStatus, error: cardError, execute: loadCard } = useCachedFetch<{ data: IdCardPage }>("/api/learners/cards", {
   key: () => `id-card-${learnerId.value}`,
   query: computed(() => ({ institution_id: institutionId.value, scope: "learners", ids: learnerId.value })),
-  lazy: true,
   immediate: false,
   watch: false,
 });

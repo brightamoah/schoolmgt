@@ -7,14 +7,11 @@ import { localDate } from "@athena/contracts";
  * with the term containing today as the default.
  */
 export function useAssessmentPeriods(institution: () => Institution) {
-  const { data, status, error, refresh } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-    method: "GET",
+  const { data, status, error, refresh } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
     key: () => `academic-years-${institution().id}`,
     query: {
       institution_id: computed(() => institution().id),
     },
-    lazy: true,
-    getCachedData: getCachedFetchData,
   });
 
   const years = computed<AcademicYear[]>(() =>

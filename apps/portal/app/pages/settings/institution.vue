@@ -7,11 +7,8 @@ definePageMeta({
 
 const { t } = useI18n();
 
-const { data, status, error, refresh } = useFetch<TenantSettingsResponse>("/api/admin/institution", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<TenantSettingsResponse>("/api/admin/institution", {
   key: "institution-settings",
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);

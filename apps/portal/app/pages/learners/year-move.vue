@@ -34,24 +34,19 @@ const { current, loading: schoolLoading, error: schoolError, refresh: refreshSch
 
 const institutionId = computed(() => current.value?.id);
 const setup = {
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: Boolean(institutionId.value),
 } as const;
-const { data: yearData, status: yearStatus, error: yearError, refresh: refreshYears } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data: yearData, error: yearError, refresh: refreshYears } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institutionId.value}`,
   query: { institution_id: institutionId },
   ...setup,
 });
-const { data: levelData, status: levelStatus, error: levelError, refresh: refreshLevels } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  method: "GET",
+const { data: levelData, error: levelError, refresh: refreshLevels } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   key: () => `academic-levels-${institutionId.value}`,
   query: { institution_id: institutionId },
   ...setup,
 });
-const { data: classData, status: classStatus, error: classError, refresh: refreshClasses } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
+const { data: classData, error: classError, refresh: refreshClasses } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   key: () => `academic-classes-${institutionId.value}-all`,
   query: { institution_id: institutionId },
   ...setup,
@@ -100,11 +95,9 @@ const toId = computed<string | undefined>({
   },
 });
 
-const { data: overviewData, status: overviewStatus, error: overviewError, refresh: refreshOverview } = useFetch<{ data: YearMoveOverview }>("/api/learners/year-move", {
-  method: "GET",
+const { data: overviewData, status: overviewStatus, error: overviewError, refresh: refreshOverview } = useCachedFetch<{ data: YearMoveOverview }>("/api/learners/year-move", {
   key: () => `year-move-${institutionId.value}-${fromId.value}-${toId.value}`,
   query: { institution_id: institutionId, from_year_id: fromId, to_year_id: toId },
-  lazy: true,
   immediate: false,
   watch: false,
 });
@@ -117,7 +110,7 @@ const loadError = computed(() =>
   schoolError.value || yearError.value || levelError.value || classError.value || overviewError.value);
 const loading = computed<boolean>(() =>
   schoolLoading.value
-  || (Boolean(current.value) && [yearStatus, levelStatus, classStatus].some(item => item.value === "pending" || item.value === "idle"))
+  || (Boolean(current.value) && [yearData, levelData, classData].some(item => !item.value))
   || (Boolean(toId.value) && !overview.value && overviewStatus.value !== "error"));
 
 function retry() {

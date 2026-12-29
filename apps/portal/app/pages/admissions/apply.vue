@@ -14,10 +14,8 @@ const sending = ref<boolean>(false);
 const failure = ref<string>("");
 const receipt = ref<ApplicationReceiptResponse["data"] | null>(null);
 
-const { data, status, error, refresh } = useFetch<{ data: PublicIntake[] }>("/api/admissions/intakes", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: PublicIntake[] }>("/api/admissions/intakes", {
   key: "public-intakes",
-  lazy: true,
 });
 const intakes = computed<PublicIntake[]>(() => data.value?.data ?? []);
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);

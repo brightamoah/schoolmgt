@@ -23,7 +23,6 @@ import {
   insertEvent,
   insertToken,
   lockApplication,
-  nextApplicationSequence,
   updateApplication,
 } from "../queries/admissions/applications";
 import {
@@ -38,15 +37,12 @@ import {
   updateIntake,
 } from "../queries/admissions/intakes";
 import { insertLearner } from "../queries/student/learners";
+import { takeNumbers } from "./billingNumbers";
 import { placeLearners } from "./enrolment";
 import { academicErrors, admissionsErrors } from "./errors";
 import { learnerValues, linkGuardian, resolveAdmissionNumber } from "./learners";
 
 const TOKEN_LIFETIME_DAYS = 400;
-
-export function formatApplicationReference(institutionCode: string, year: number, sequence: number): string {
-  return `APP/${institutionCode.trim().toUpperCase()}/${year}/${String(sequence).padStart(4, "0")}`;
-}
 
 // ── Intakes ─────────────────────────────────────────────────────────────────────────────────────
 
@@ -197,18 +193,23 @@ export async function submitApplication(db: DbClient, input: SubmitApplicationVa
   if (!intake.levels.some(item => item.levelId === input.level_id)) throw academicErrors.levelNotFound();
   if (input.date_of_birth >= input.today) throw admissionsErrors.birthDate();
 
-  const year = Number(input.today.slice(0, 4));
-  const reference = formatApplicationReference(
-    input.institution_code,
-    year,
-    await nextApplicationSequence(db, tenantId, input.institution_id, year),
+  const [reference] = await takeNumbers(
+    db,
+    "application",
+    {
+      tenant_id: tenantId,
+      institution_id: input.institution_id,
+      institution_code: input.institution_code,
+      today: input.today,
+    },
+    1,
   );
   const id = await insertApplication(db, {
     tenantId,
     institutionId: input.institution_id,
     intakeId: intake.id,
     levelId: input.level_id,
-    reference,
+    reference: reference!,
     source: input.actor_user_id
       ? "staff"
       : "online",

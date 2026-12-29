@@ -13,26 +13,17 @@ const canManage = computed<boolean>(() => can("admissions.manage"));
 const formOpen = ref<boolean>(false);
 const editing = ref<Intake | null>(null);
 
-const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data: yearData } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  method: "GET",
+const { data: levelData } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   key: () => `academic-levels-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data, status, error, refresh } = useFetch<{ data: Intake[] }>("/api/applications/intakes", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: Intake[] }>("/api/applications/intakes", {
   key: () => `intakes-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const years = computed<AcademicYear[]>(() => (yearData.value?.data ?? []).filter(year =>

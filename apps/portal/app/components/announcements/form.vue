@@ -52,17 +52,13 @@ watch(open, (value) => {
 const query = {
   institution_id: computed(() => institutionId),
 };
-const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  method: "GET",
-  key: () => `announcement-levels-${institutionId}`,
+const { data: levelData } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
+  key: () => `academic-levels-${institutionId}`,
   query,
-  lazy: true,
 });
-const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
-  key: () => `announcement-classes-${institutionId}`,
+const { data: classData } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
+  key: () => `academic-classes-${institutionId}-all`,
   query,
-  lazy: true,
 });
 const targetItems = computed<SelectMenuItem[]>(() => [
   {

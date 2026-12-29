@@ -1346,6 +1346,7 @@
       "institution": "Institution",
       "email": "Email",
       "schools": "Schools",
+      "numbering": "Numbering",
       "attendance": "Attendance",
       "assessment": "Assessment",
       "invoices": "Invoices"
@@ -1817,15 +1818,26 @@
     },
     "numbering": {
       "title": "Numbering",
-      "description": "How new invoices and receipts are numbered. Numbers already given stay as they are.",
+      "description": "Defaults are ready for every numbered record. Open any item to customise its format.",
+      "loadError": "The numbering settings could not be loaded.",
       "kinds": {
+        "admission": "Admission numbers",
+        "application": "Application references",
+        "staff": "Staff IDs",
         "invoice": "Invoices",
         "receipt": "Receipts"
       },
       "next": {
+        "admission": "Next admission number",
+        "application": "Next application reference",
+        "staff": "Next staff ID",
         "invoice": "Next invoice",
         "receipt": "Next receipt"
       },
+      "custom": "Custom",
+      "unsaved": "Unsaved",
+      "useDefault": "Reset to default",
+      "dragHint": "Drag parts to reorder, or add below",
       "format": "Format",
       "common": "Common formats",
       "tokens": {
@@ -1842,13 +1854,18 @@
         "yearly": "Start again at 1 every year",
         "never": "Never start again"
       },
+      "resetShort": {
+        "yearly": "Resets yearly",
+        "never": "Continuous"
+      },
       "problems": {
         "number": "Add the number once.",
         "characters": "Use only letters, digits, spaces and / - _ . #",
+        "admission": "Start with a letter, a digit or a part, and use only letters, digits and / - _ . without spaces.",
         "year": "Add the year, or choose to never start again. Otherwise next year repeats the same numbers."
       },
       "confirmTitle": "Change the numbering?",
-      "confirmText": "New invoices and receipts use these numbers from now on."
+      "confirmText": "New records use this format from now on. Existing numbers stay unchanged."
     }
   },
   "academics": {
@@ -2996,6 +3013,8 @@
         "learnersEyebrow": "By learner",
         "learnersTitle": "Attendance by learner",
         "lowestFirst": "Lowest first (up to 12)",
+        "classesTitle": "Attendance by {class}",
+        "classesLowestFirst": "Lowest first",
         "behind": "Learners with these marks, the most first."
       }
     },
@@ -4407,7 +4426,7 @@
       "fees_reminders_post": "Sent fee reminders",
       "platform_schools_status_put": "Changed a school's access",
       "admin_mail_messages_retry_post": "Sent a failed email again",
-      "fees_numbering_put": "Changed the invoice and receipt numbering"
+      "admin_numbering_put": "Changed the school numbering"
     },
     "exportLimitTitle": "The export is incomplete",
     "details": "What was recorded for this change."
@@ -5118,9 +5137,9 @@
         "title": "Email on its way",
         "description": "“{name}” is tried again now."
       },
-      "fees_numbering_put": {
+      "admin_numbering_put": {
         "title": "Numbering saved",
-        "description": "New invoices and receipts use it from now on."
+        "description": "New records use this numbering format from now on."
       }
     },
     "failed": {

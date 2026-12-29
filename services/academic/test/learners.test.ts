@@ -2,7 +2,6 @@ import type { EnrolmentCheck } from "../src/utils/enrolmentRules";
 import { learnerListItemSchema, learnerSchema, normalisePhoneNumber } from "@athena/contracts";
 import { describe, expect, it } from "vitest";
 import { escapeLike, searchTokens } from "../src/queries/student/learners";
-import { admissionYear, formatAdmissionNumber } from "../src/utils/admissionNumbers";
 import { enrolmentProblem, isClassFull, planStatusChange, today } from "../src/utils/enrolmentRules";
 import { rethrowStudentUnique, violatedConstraint } from "../src/utils/errors";
 import {
@@ -22,26 +21,6 @@ const guardianId = "0193d1a0-0000-7000-8000-000000000007";
 const secondGuardianId = "0193d1a0-0000-7000-8000-000000000008";
 const enrolmentId = "0193d1a0-0000-7000-8000-000000000009";
 const now = new Date("2026-09-01T08:00:00Z");
-
-describe("admission numbers", () => {
-  it("formats <school code>/<year>/<4-digit sequence>", () => {
-    expect(formatAdmissionNumber("AKM-PRI", 2026, 1)).toBe("AKM-PRI/2026/0001");
-    expect(formatAdmissionNumber(" akm ", 2026, 42)).toBe("AKM/2026/0042");
-  });
-
-  it("keeps growing past 9999", () => {
-    expect(formatAdmissionNumber("AKM", 2026, 12345)).toBe("AKM/2026/12345");
-  });
-
-  it("rejects a non-positive sequence", () => {
-    expect(() => formatAdmissionNumber("AKM", 2026, 0)).toThrow(RangeError);
-    expect(() => formatAdmissionNumber("AKM", 2026, 1.5)).toThrow(RangeError);
-  });
-
-  it("takes the year from the admission date", () => {
-    expect(admissionYear("2027-01-08")).toBe(2027);
-  });
-});
 
 describe("phone normalisation", () => {
   it("reads Ghanaian local numbers", () => {

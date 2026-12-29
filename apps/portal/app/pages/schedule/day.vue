@@ -14,13 +14,11 @@ const { run, pending } = useApiAction();
 
 type SlotDraft = { key: number; id: string | null; name: string; kind: SlotKind; starts_at: string; ends_at: string };
 
-const { data, error, refresh } = useFetch<{ data: SchoolDay }>("/api/schedule/day", {
-  method: "GET",
+const { data, error, refresh } = useCachedFetch<{ data: SchoolDay }>("/api/schedule/day", {
   key: () => `schedule-day-${institution.id}`,
   query: {
     institution_id: computed(() => institution.id),
   },
-  lazy: true,
   // The form is a copy of the data, which a server render would send before it is filled.
   server: false,
 });

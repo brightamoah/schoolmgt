@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { AttendanceDay, DayClass, Institution, RegisterSession, RegisterSummary } from "@athena/contracts";
 import type { TableColumn } from "@nuxt/ui";
-import { addDays } from "@athena/contracts";
+import { addDays, localDate } from "@athena/contracts";
 import { UButton } from "#components";
 
 const { institution } = defineProps<{
@@ -27,23 +27,23 @@ const date = computed<string | undefined>({
   },
 });
 
-const { data, status, error, refresh } = useFetch<{ data: AttendanceDay }>("/api/attendance/day", {
-  method: "GET",
-  key: () => `attendance-day-${institution.id}-${date.value ?? "today"}`,
+// Known without waiting for the day, so people can keep turning days while one loads.
+const today = localDate(institution.timezone);
+const shownDate = computed<string>(() => date.value ?? today);
+
+const { data, status, error, refresh } = useCachedFetch<{ data: AttendanceDay }>("/api/attendance/day", {
+  key: () => `attendance-day-${institution.id}-${shownDate.value}`,
   query: { institution_id: institution.id, date },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const day = computed<AttendanceDay | null>(() => data.value?.data ?? null);
 const loading = computed<boolean>(() => status.value === "pending" && !day.value);
-const isToday = computed<boolean>(() => !day.value || day.value.date === day.value.today);
+const isToday = computed<boolean>(() => shownDate.value === today);
 const seesAll = computed<boolean>(() => can("attendance.manage") || can("attendance.view"));
 
 function shift(days: number) {
-  if (!day.value) return;
-  const next = addDays(day.value.date, days);
-  date.value = next >= day.value.today
+  const next = addDays(shownDate.value, days);
+  date.value = next >= today
     ? undefined
     : next;
 }
@@ -162,14 +162,13 @@ function action(item: DayClass, session: RegisterSession): RegisterAction {
             color="neutral"
             variant="outline"
             :aria-label="t('attendance.day.previous')"
-            :disabled="!day"
             @click="shift(-1)"
           />
 
           <div class="w-44">
             <FormDatePicker
-              :model-value="day?.date ?? date ?? ''"
-              :max="day?.today"
+              :model-value="shownDate"
+              :max="today"
               :aria-label="t('attendance.day.date')"
               @update:model-value="onDateInput"
             />
@@ -180,7 +179,7 @@ function action(item: DayClass, session: RegisterSession): RegisterAction {
             color="neutral"
             variant="outline"
             :aria-label="t('attendance.day.next')"
-            :disabled="!day || isToday"
+            :disabled="isToday"
             @click="shift(1)"
           />
         </UFieldGroup>

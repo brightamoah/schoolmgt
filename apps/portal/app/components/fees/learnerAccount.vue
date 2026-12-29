@@ -16,12 +16,9 @@ const { run, pending } = useApiAction();
 
 const canManage = computed<boolean>(() => can("finance.manage"));
 
-const { data, status, error, refresh } = useFetch<{ data: LearnerAccount }>(() => `/api/fees/accounts/${learnerId}`, {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: LearnerAccount }>(() => `/api/fees/accounts/${learnerId}`, {
   key: () => `fees-account-${learnerId}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 const account = computed<LearnerAccount | null>(() => data.value?.data ?? null);
 const loading = computed<boolean>(() => (status.value === "pending" || status.value === "idle") && !data.value);

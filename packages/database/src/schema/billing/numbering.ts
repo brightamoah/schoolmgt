@@ -3,7 +3,7 @@ import { check, uniqueIndex } from "drizzle-orm/pg-core";
 import { tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { billingNumberKindEnum, billingSchema, numberResetEnum } from "./schema";
 
-/** How a school numbers its invoices and receipts. A missing row means the default format. */
+/** How a school numbers its records (admissions, applications, staff IDs, invoices, receipts). A missing row means the default format. */
 export const numberFormats = billingSchema.table(
   "number_formats",
   t => ({

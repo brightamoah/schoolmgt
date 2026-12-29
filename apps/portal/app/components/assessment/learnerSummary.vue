@@ -9,14 +9,11 @@ const { learnerId, institutionId } = defineProps<{
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 
-const { data, status, error, refresh } = useFetch<{ data: ReportCard }>(
+const { data, status, error, refresh } = useCachedFetch<{ data: ReportCard }>(
   () => `/api/learners/${learnerId}/report`,
   {
-    method: "GET",
     key: () => `learner-report-${learnerId}`,
     query: { institution_id: institutionId },
-    lazy: true,
-    getCachedData: getCachedFetchData,
   },
 );
 

@@ -69,19 +69,13 @@ watch(open, (value) => {
   preview.value = null;
 }, { immediate: true });
 
-const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data: yearData } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: structureData } = useFetch<{ data: FeeStructure[] }>("/api/fees/structures", {
-  method: "GET",
-  key: () => `fees-structures-${institution.id}-open`,
+const { data: structureData } = useCachedFetch<{ data: FeeStructure[] }>("/api/fees/structures", {
+  key: () => `fees-structures-${institution.id}-all`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 const structures = computed<FeeStructure[]>(() => {
   const open = new Set((yearData.value?.data ?? []).filter(year => year.status !== "closed").map(year => year.id));

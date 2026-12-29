@@ -20,8 +20,7 @@ watch(() => [part.kind, part.value], () => {
   page.value = 1;
 });
 
-const { data, status, error, refresh } = useFetch<BillingBreakdownResponse>("/api/fees/breakdown", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<BillingBreakdownResponse>("/api/fees/breakdown", {
   key: () => `fees-breakdown-${institution.id}-${part.kind}-${part.value}-${page.value}`,
   query: {
     institution_id: institution.id,
@@ -30,7 +29,7 @@ const { data, status, error, refresh } = useFetch<BillingBreakdownResponse>("/ap
     page,
     page_size: PAGE_SIZE,
   },
-  lazy: true,
+  keepWithin: () => `${part.kind}-${part.value}`,
 });
 const rows = computed<BillingBreakdownItem[]>(() => data.value?.data ?? []);
 const total = computed<number>(() => data.value?.meta.total ?? 0);

@@ -16393,8 +16393,8 @@
       "value": "Numérotation"
     },
     "settings.numbering.description": {
-      "sourceHash": "6e1453325010dd2061a317188c60d6f1d62b4cd60778b00f64d766ef71057c07",
-      "value": "Comment sont numérotées les nouvelles factures et les nouveaux reçus. Les numéros déjà attribués restent inchangés."
+      "sourceHash": "24b660d93223ecc154146fce11986dc497935cbc5ba0183adb0f731e876429fb",
+      "value": "Des paramètres par défaut sont disponibles pour chaque enregistrement numéroté. Ouvrez n'importe quel élément pour personnaliser son format."
     },
     "settings.numbering.kinds.invoice": {
       "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
@@ -16473,8 +16473,8 @@
       "value": "Modifier la numérotation ?"
     },
     "settings.numbering.confirmText": {
-      "sourceHash": "912098d5404e462565fe9c1dbff79660ddd47541eaa35ac54eaa4a4780720358",
-      "value": "Les nouvelles factures et les nouveaux reçus porteront désormais ces numéros."
+      "sourceHash": "8bf550763b12b5b4b1e4da8c502dd88a6f6442a0fe06555fb11ca15016c75cd8",
+      "value": "Les nouvelles entrées adopteront désormais ce format. Les numéros existants resteront inchangés."
     },
     "fees.document.class": {
       "sourceHash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd",
@@ -16483,18 +16483,6 @@
     "fees.document.admission": {
       "sourceHash": "24c7b0f45438125e6cb6bdb56fde486f69cc4bc232e62314a4b772182dcb8ab2",
       "value": "N° d'enregistrement"
-    },
-    "audit.actions.fees_numbering_put": {
-      "sourceHash": "190698aa056733073c0b4f556a3fd7a9985e7a52748f8fee863c0892ce637a70",
-      "value": "Modification de la numérotation des factures et des reçus"
-    },
-    "toasts.done.fees_numbering_put.title": {
-      "sourceHash": "6dcbe2a48f7bcaf0ac9d68c7c8f294226937f1ad6ae4b51cd1514f246bb10c97",
-      "value": "Numérotation enregistrée"
-    },
-    "toasts.done.fees_numbering_put.description": {
-      "sourceHash": "9606eb707fe5c9d77f97b7986e80755d8b385022fa8011084a924ea0875bdebc",
-      "value": "Les nouvelles factures et les nouveaux reçus l'utiliseront désormais."
     },
     "placeholders.numberFormat": {
       "sourceHash": "aeff27b971e389407a14d8f12acbc92b02f81197ee42c7e40e59c01dacd6d42f",
@@ -16511,6 +16499,86 @@
     "settings.numbering.common": {
       "sourceHash": "099831971c86881b048518a53f884027bc478e48bc72fb0ab75b7aa9f376cbb2",
       "value": "Formats courants"
+    },
+    "settings.tabs.numbering": {
+      "sourceHash": "7b3ffc4c2065fc3cba13a8506106240bb8cf557bbe944b9ba6011f20bec97958",
+      "value": "Numérotation"
+    },
+    "settings.numbering.loadError": {
+      "sourceHash": "f09764d10b19ed7810da27c9cb9dd3cdb196716249a5309a1606115644ec8a76",
+      "value": "Les paramètres de numérotation n'ont pas pu être chargés."
+    },
+    "settings.numbering.kinds.admission": {
+      "sourceHash": "1de9efc8777ec8ce20c23035f73fad94c2deca9096cc89655599ccfe81c9416a",
+      "value": "Nombre d'inscriptions"
+    },
+    "settings.numbering.kinds.application": {
+      "sourceHash": "9a1a1cfab9a2b0fe9106546ae1ef9c64c41aaf209682221af2bd56bcb2230b67",
+      "value": "Références d'application"
+    },
+    "settings.numbering.kinds.staff": {
+      "sourceHash": "1ed53f35b93b25ce85ca94cb76d3633ac39e6cd884118b97446215ae7523bb0b",
+      "value": "Cartes d'identité du personnel"
+    },
+    "settings.numbering.next.admission": {
+      "sourceHash": "5e55565b386359b86af95430798711fe31a4ed271870ff28d351e51e5bbda8ea",
+      "value": "Numéro d'admission suivant"
+    },
+    "settings.numbering.next.application": {
+      "sourceHash": "a14683d646a95d14044ec527c2ae3089b5e8396278e4d425bcbef493471eac38",
+      "value": "Référence de l'application suivante"
+    },
+    "settings.numbering.next.staff": {
+      "sourceHash": "e9e94181605ceae1b04ef544802f14e51dc39c83215086123e4b94d2e631e7a8",
+      "value": "Prochain numéro d'identification du personnel"
+    },
+    "settings.numbering.custom": {
+      "sourceHash": "494ca78f7374e46fb2de9ad9f2dbd4aaae89b50b2ca044177a1566a59e06627e",
+      "value": "Personnalisé"
+    },
+    "settings.numbering.unsaved": {
+      "sourceHash": "6250d5725dda6d9fa7aeab21eded4904a7dbbe66200b8035a03694217c7cb1b4",
+      "value": "Non enregistré"
+    },
+    "settings.numbering.useDefault": {
+      "sourceHash": "bc5b45ae7b60692ade0bb26ebe5b6830f150d97134153e3c3091882eb72e7c25",
+      "value": "Rétablir les paramètres par défaut"
+    },
+    "settings.numbering.dragHint": {
+      "sourceHash": "13cfed7588f3fac0378738700e510cf5826a1851c5c696b36b4f51339f4cd163",
+      "value": "Faites glisser les éléments pour les réorganiser, ou ajoutez-en d'autres ci-dessous"
+    },
+    "settings.numbering.resetShort.yearly": {
+      "sourceHash": "ee9e16e704d275ef3ad3e4e792fee65471458a79e16ac3420449fbd41e624fca",
+      "value": "Se réinitialise chaque année"
+    },
+    "settings.numbering.resetShort.never": {
+      "sourceHash": "04f13cecbc50590b68a8c4866c8e622c3bc69fb2f8caeeba894cf5c7819315f5",
+      "value": "En continu"
+    },
+    "settings.numbering.problems.admission": {
+      "sourceHash": "aa87b691757e7be4a7bb28c244b640342084875cdc5a8bcbef26ddeeec6f0786",
+      "value": "Commencez par une lettre, un chiffre ou un caractère, et n'utilisez que des lettres, des chiffres et les caractères / - _ ., sans espaces."
+    },
+    "attendance.reports.charts.classesTitle": {
+      "sourceHash": "d0440064f867e5adf6d4585c78c7fcabb500f6ed8cefdbe7d8fb68d8fb0dc08e",
+      "value": "Présence de {class}"
+    },
+    "attendance.reports.charts.classesLowestFirst": {
+      "sourceHash": "5e17c5e895d32fdd89d93578648520af2fb45cff91520e637d966424decbb5a7",
+      "value": "Du plus bas au plus élevé"
+    },
+    "audit.actions.admin_numbering_put": {
+      "sourceHash": "b04ad32b4c25ace70c9e7e0908e49ee9a549c7ae08e779dcc6634f6ebdfb111c",
+      "value": "Modification de la numérotation des établissements scolaires"
+    },
+    "toasts.done.admin_numbering_put.title": {
+      "sourceHash": "6dcbe2a48f7bcaf0ac9d68c7c8f294226937f1ad6ae4b51cd1514f246bb10c97",
+      "value": "Numérotation enregistrée"
+    },
+    "toasts.done.admin_numbering_put.description": {
+      "sourceHash": "8305b2fa6ad7af07b92f57fa70edce4392dbcf54d2ac2f3ce98520fd0619bc3c",
+      "value": "Les nouvelles fiches utiliseront désormais ce format de numérotation."
     }
   },
   "es": {
@@ -32907,8 +32975,8 @@
       "value": "Numeración"
     },
     "settings.numbering.description": {
-      "sourceHash": "6e1453325010dd2061a317188c60d6f1d62b4cd60778b00f64d766ef71057c07",
-      "value": "Cómo se numeran las nuevas facturas y los nuevos recibos. Los números ya asignados se mantienen tal y como están."
+      "sourceHash": "24b660d93223ecc154146fce11986dc497935cbc5ba0183adb0f731e876429fb",
+      "value": "Hay valores predeterminados para cada registro numerado. Abre cualquier elemento para personalizar su formato."
     },
     "settings.numbering.kinds.invoice": {
       "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
@@ -32987,8 +33055,8 @@
       "value": "¿Cambiamos la numeración?"
     },
     "settings.numbering.confirmText": {
-      "sourceHash": "912098d5404e462565fe9c1dbff79660ddd47541eaa35ac54eaa4a4780720358",
-      "value": "A partir de ahora, las nuevas facturas y recibos utilizarán estos números."
+      "sourceHash": "8bf550763b12b5b4b1e4da8c502dd88a6f6442a0fe06555fb11ca15016c75cd8",
+      "value": "A partir de ahora, los nuevos registros utilizarán este formato. Los números ya existentes no sufrirán cambios."
     },
     "fees.document.class": {
       "sourceHash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd",
@@ -32997,18 +33065,6 @@
     "fees.document.admission": {
       "sourceHash": "24c7b0f45438125e6cb6bdb56fde486f69cc4bc232e62314a4b772182dcb8ab2",
       "value": "N.º de admisión"
-    },
-    "audit.actions.fees_numbering_put": {
-      "sourceHash": "190698aa056733073c0b4f556a3fd7a9985e7a52748f8fee863c0892ce637a70",
-      "value": "Se ha modificado la numeración de las facturas y los recibos"
-    },
-    "toasts.done.fees_numbering_put.title": {
-      "sourceHash": "6dcbe2a48f7bcaf0ac9d68c7c8f294226937f1ad6ae4b51cd1514f246bb10c97",
-      "value": "Numeración guardada"
-    },
-    "toasts.done.fees_numbering_put.description": {
-      "sourceHash": "9606eb707fe5c9d77f97b7986e80755d8b385022fa8011084a924ea0875bdebc",
-      "value": "A partir de ahora, se utilizará en las nuevas facturas y recibos."
     },
     "placeholders.numberFormat": {
       "sourceHash": "aeff27b971e389407a14d8f12acbc92b02f81197ee42c7e40e59c01dacd6d42f",
@@ -33025,6 +33081,86 @@
     "settings.numbering.common": {
       "sourceHash": "099831971c86881b048518a53f884027bc478e48bc72fb0ab75b7aa9f376cbb2",
       "value": "Formatos habituales"
+    },
+    "settings.tabs.numbering": {
+      "sourceHash": "7b3ffc4c2065fc3cba13a8506106240bb8cf557bbe944b9ba6011f20bec97958",
+      "value": "Numeración"
+    },
+    "settings.numbering.loadError": {
+      "sourceHash": "f09764d10b19ed7810da27c9cb9dd3cdb196716249a5309a1606115644ec8a76",
+      "value": "No se han podido cargar los ajustes de numeración."
+    },
+    "settings.numbering.kinds.admission": {
+      "sourceHash": "1de9efc8777ec8ce20c23035f73fad94c2deca9096cc89655599ccfe81c9416a",
+      "value": "Cifras de admisión"
+    },
+    "settings.numbering.kinds.application": {
+      "sourceHash": "9a1a1cfab9a2b0fe9106546ae1ef9c64c41aaf209682221af2bd56bcb2230b67",
+      "value": "Referencias de la solicitud"
+    },
+    "settings.numbering.kinds.staff": {
+      "sourceHash": "1ed53f35b93b25ce85ca94cb76d3633ac39e6cd884118b97446215ae7523bb0b",
+      "value": "Tarjetas de identificación del personal"
+    },
+    "settings.numbering.next.admission": {
+      "sourceHash": "5e55565b386359b86af95430798711fe31a4ed271870ff28d351e51e5bbda8ea",
+      "value": "Próximo número de admisión"
+    },
+    "settings.numbering.next.application": {
+      "sourceHash": "a14683d646a95d14044ec527c2ae3089b5e8396278e4d425bcbef493471eac38",
+      "value": "Siguiente referencia de aplicación"
+    },
+    "settings.numbering.next.staff": {
+      "sourceHash": "e9e94181605ceae1b04ef544802f14e51dc39c83215086123e4b94d2e631e7a8",
+      "value": "Próximo número de identificación del personal"
+    },
+    "settings.numbering.custom": {
+      "sourceHash": "494ca78f7374e46fb2de9ad9f2dbd4aaae89b50b2ca044177a1566a59e06627e",
+      "value": "Personalizado"
+    },
+    "settings.numbering.unsaved": {
+      "sourceHash": "6250d5725dda6d9fa7aeab21eded4904a7dbbe66200b8035a03694217c7cb1b4",
+      "value": "Sin guardar"
+    },
+    "settings.numbering.useDefault": {
+      "sourceHash": "bc5b45ae7b60692ade0bb26ebe5b6830f150d97134153e3c3091882eb72e7c25",
+      "value": "Restablecer los valores predeterminados"
+    },
+    "settings.numbering.dragHint": {
+      "sourceHash": "13cfed7588f3fac0378738700e510cf5826a1851c5c696b36b4f51339f4cd163",
+      "value": "Arrastra los elementos para cambiarlos de orden o añádelos más abajo"
+    },
+    "settings.numbering.resetShort.yearly": {
+      "sourceHash": "ee9e16e704d275ef3ad3e4e792fee65471458a79e16ac3420449fbd41e624fca",
+      "value": "Se restablece cada año"
+    },
+    "settings.numbering.resetShort.never": {
+      "sourceHash": "04f13cecbc50590b68a8c4866c8e622c3bc69fb2f8caeeba894cf5c7819315f5",
+      "value": "Continuo"
+    },
+    "settings.numbering.problems.admission": {
+      "sourceHash": "aa87b691757e7be4a7bb28c244b640342084875cdc5a8bcbef26ddeeec6f0786",
+      "value": "Empieza con una letra, un número o una parte, y utiliza únicamente letras, números y / - _ . sin espacios."
+    },
+    "attendance.reports.charts.classesTitle": {
+      "sourceHash": "d0440064f867e5adf6d4585c78c7fcabb500f6ed8cefdbe7d8fb68d8fb0dc08e",
+      "value": "Asistencia de {class}"
+    },
+    "attendance.reports.charts.classesLowestFirst": {
+      "sourceHash": "5e17c5e895d32fdd89d93578648520af2fb45cff91520e637d966424decbb5a7",
+      "value": "De menor a mayor"
+    },
+    "audit.actions.admin_numbering_put": {
+      "sourceHash": "b04ad32b4c25ace70c9e7e0908e49ee9a549c7ae08e779dcc6634f6ebdfb111c",
+      "value": "Se ha modificado la numeración de los colegios"
+    },
+    "toasts.done.admin_numbering_put.title": {
+      "sourceHash": "6dcbe2a48f7bcaf0ac9d68c7c8f294226937f1ad6ae4b51cd1514f246bb10c97",
+      "value": "Numeración guardada"
+    },
+    "toasts.done.admin_numbering_put.description": {
+      "sourceHash": "8305b2fa6ad7af07b92f57fa70edce4392dbcf54d2ac2f3ce98520fd0619bc3c",
+      "value": "A partir de ahora, los nuevos registros utilizarán este formato de numeración."
     }
   }
 }

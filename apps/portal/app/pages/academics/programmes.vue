@@ -19,14 +19,11 @@ const STATUS_COLOR: Record<CatalogStatus, BadgeProps["color"]> = {
   archived: "neutral",
 };
 
-const { data, status, error, refresh } = useFetch<{ data: Programme[] }>("/api/academics/programmes", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: Programme[] }>("/api/academics/programmes", {
   key: () => `academic-programmes-${current.value?.id}`,
   query: {
     institution_id: computed(() => current.value?.id),
   },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const programmes = computed<Programme[]>(() => data.value?.data ?? []);

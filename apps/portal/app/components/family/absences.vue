@@ -11,10 +11,8 @@ const optimistic = useOptimistic();
 const { run, pending } = useApiAction();
 
 const url = computed<string>(() => `/api/family/learners/${learnerId}/absences`);
-const { data, error, refresh } = useFetch<{ data: AbsenceRequest[] }>(url, {
-  method: "GET",
+const { data, error, refresh } = useCachedFetch<{ data: AbsenceRequest[] }>(url, {
   key: () => `family-absences-${learnerId}`,
-  lazy: true,
   server: false,
 });
 const requests = computed<AbsenceRequest[]>(() => data.value?.data ?? []);

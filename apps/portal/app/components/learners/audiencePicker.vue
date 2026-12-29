@@ -22,24 +22,16 @@ const audience = defineModel<LearnerAudienceInput>({ required: true });
 const { t } = useI18n();
 const terms = useAcademicTerms();
 
-const setup = {
-  method: "GET",
-  lazy: true,
-  getCachedData: getCachedFetchData,
-} as const;
 const query = { institution_id: institution.id };
-const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  ...setup,
+const { data: yearData } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institution.id}`,
   query,
 });
-const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  ...setup,
+const { data: levelData } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   key: () => `academic-levels-${institution.id}`,
   query,
 });
-const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  ...setup,
+const { data: classData } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   key: () => `academic-classes-${institution.id}-all`,
   query,
 });

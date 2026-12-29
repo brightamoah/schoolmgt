@@ -34,19 +34,13 @@ const { user } = useUserSession();
 const today = localDate(institution.timezone);
 const seesAll = computed<boolean>(() => can("attendance.manage") || can("attendance.view"));
 
-const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data: yearData } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: classData, status: classStatus } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
+const { data: classData, status: classStatus } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   key: () => `academic-classes-${institution.id}-all`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const years = computed<AcademicYear[]>(() => yearData.value?.data ?? []);
@@ -62,13 +56,29 @@ const classes = computed<ClassGroup[]>(() =>
     && item.status === "active"
     && (seesAll.value || item.teachers.some(teacher => teacher.user_id === user.value?.id))));
 
-const classItems = computed<SelectMenuItem[]>(() =>
-  classes.value.map(item => ({ label: item.name, value: item.id })));
+const ALL = "all";
+const classItems = computed<SelectMenuItem[]>(() => [
+  ...(classes.value.length > 1
+    ? [
+        {
+          label: t("assessment.list.allClasses", {
+            classes: terms.value.classes.toLowerCase(),
+          }),
+          value: ALL,
+        },
+      ]
+    : []),
+  ...classes.value.map(item => ({ label: item.name, value: item.id })),
+]);
 
 const classId = ref<string | undefined>(undefined);
 watch(classes, (list) => {
-  if (!classId.value || !list.some(item => item.id === classId.value)) classId.value = list[0]?.id;
+  if (list.some(item => item.id === classId.value) || (classId.value === ALL && list.length > 1)) return;
+  classId.value = list.length > 1
+    ? ALL
+    : list[0]?.id;
 }, { immediate: true });
+const showsAll = computed<boolean>(() => classId.value === ALL);
 
 const preset = ref<RangePreset>("term");
 const customFrom = ref<string>(addDays(today, -30));
@@ -131,19 +141,21 @@ const range = computed<{ from: string; to: string }>(() => {
   };
 });
 
-const { data, status, error, refresh } = useFetch<{ data: ClassReport }>("/api/attendance/reports/class", {
-  method: "GET",
-  key: () => `attendance-report-${classId.value}-${range.value.from}-${range.value.to}`,
+const { data, error, refresh } = useCachedFetch<{ data: ClassReport }>("/api/attendance/reports/class", {
+  key: () => `attendance-report-${showsAll.value ? currentYear.value?.id : classId.value}-${range.value.from}-${range.value.to}`,
   query: {
     institution_id: institution.id,
-    class_group_id: classId,
+    class_group_id: computed(() => showsAll.value
+      ? undefined
+      : classId.value),
+    academic_year_id: computed(() => showsAll.value
+      ? currentYear.value?.id
+      : undefined),
     from: computed(() => range.value.from),
     to: computed(() => range.value.to),
   },
-  lazy: true,
   immediate: false,
   watch: false,
-  getCachedData: getCachedFetchData,
 });
 
 watch([classId, range], () => {
@@ -152,7 +164,7 @@ watch([classId, range], () => {
 
 const report = computed<ClassReport | null>(() => data.value?.data ?? null);
 const loading = computed<boolean>(() =>
-  classStatus.value === "pending" || (status.value === "pending" && !report.value));
+  (classStatus.value === "pending" && !classData.value) || (Boolean(classId.value) && !report.value && !error.value));
 const lowCount = computed<number>(() => report.value?.learners.filter(learner => learner.low).length ?? 0);
 
 type MarkKind = "present" | "late" | "authorised" | "unauthorised";
@@ -222,6 +234,18 @@ const learnerRateData = computed(() => {
     }));
 });
 
+/** Every class with its rate, the lowest first. Choosing one opens its own report. */
+const classRateData = computed(() => (report.value?.classes ?? [])
+  .filter(item => item.totals.rate !== null)
+  .sort((a, b) => a.totals.rate! - b.totals.rate!)
+  .map(item => ({ id: item.id, class: item.name, rate: item.totals.rate! })));
+
+function openClass(point: { datum: unknown } | null) {
+  const name = (point?.datum as { x?: unknown } | undefined)?.x;
+  const row = classRateData.value.find(item => item.class === name);
+  if (row) classId.value = row.id;
+}
+
 function openRate(point: { datum: unknown } | null) {
   const name = (point?.datum as { x?: unknown } | undefined)?.x;
   const row = learnerRateData.value.find(item => item.learner === name);
@@ -242,6 +266,14 @@ const columns = computed<TableColumn<ClassReportLearner>[]>(() => [
     accessorFn: learnerDisplayName,
     header: createSortableHeader(t("attendance.reports.learner"), UButton, { size: "sm" }),
   },
+  ...(showsAll.value
+    ? [
+        {
+          accessorKey: "class_name",
+          header: createSortableHeader<ClassReportLearner>(terms.value.class, UButton, { size: "sm" }),
+        },
+      ]
+    : []),
   {
     id: "present",
     accessorFn: row => row.totals.counts.present + row.totals.counts.remote,
@@ -289,6 +321,7 @@ function exportCsv() {
   const header = [
     t("learners.columns.admissionNumber"),
     t("attendance.reports.learner"),
+    terms.value.class,
     t("attendance.statuses.present"),
     t("attendance.statuses.late"),
     t("attendance.statuses.remote"),
@@ -300,6 +333,7 @@ function exportCsv() {
   const rows = report.value.learners.map(learner => [
     learner.admission_number,
     learnerDisplayName(learner),
+    learner.class_name,
     learner.totals.counts.present,
     learner.totals.counts.late,
     learner.totals.counts.remote,
@@ -313,7 +347,12 @@ function exportCsv() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${report.value.class_name}-${report.value.from}-${report.value.to}.csv`.replaceAll(/[^\w.-]+/g, "-");
+  const scope = showsAll.value
+    ? t("assessment.list.allClasses", {
+        classes: terms.value.classes.toLowerCase(),
+      })
+    : report.value.classes[0]?.name ?? "";
+  link.download = `${scope}-${report.value.from}-${report.value.to}.csv`.replaceAll(/[^\w.-]+/g, "-");
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -496,16 +535,32 @@ function exportCsv() {
           <section class="surface space-y-4 p-5 lg:col-span-7">
             <header class="flex flex-wrap items-baseline justify-between gap-2">
               <h3 class="font-semibold tracking-tight text-highlighted">
-                {{ t("attendance.reports.charts.learnersTitle") }}
+                {{ showsAll
+                  ? t("attendance.reports.charts.classesTitle", { class: terms.class.toLowerCase() })
+                  : t("attendance.reports.charts.learnersTitle") }}
               </h3>
 
               <span class="text-xs text-dimmed">
-                {{ t("attendance.reports.charts.lowestFirst") }}
+                {{ showsAll ? t("attendance.reports.charts.classesLowestFirst") : t("attendance.reports.charts.lowestFirst") }}
               </span>
             </header>
 
             <UChart
-              v-if="learnerRateData.length > 0"
+              v-if="showsAll"
+              type="bar"
+              :data="classRateData"
+              index="class"
+              :categories="[{ key: 'rate', label: t('attendance.reports.rate'), color: 'primary' }]"
+              :format="formatPercent"
+              :height="220"
+              :legend="false"
+              :aria-label="t('attendance.reports.charts.classesTitle', { class: terms.class.toLowerCase() })"
+              class="cursor-pointer"
+              @select="openClass"
+            />
+
+            <UChart
+              v-else-if="learnerRateData.length > 0"
               type="bar"
               :data="learnerRateData"
               index="learner"

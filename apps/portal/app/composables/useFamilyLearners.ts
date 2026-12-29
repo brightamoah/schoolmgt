@@ -4,14 +4,11 @@ import type { FamilyLearner } from "@athena/contracts";
 export function useFamilyLearners() {
   const { loggedIn } = useUserSession();
 
-  const { data, status, error, refresh } = useFetch<{ data: FamilyLearner[] }>("/api/family/learners", {
-    method: "GET",
+  const { data, status, error, refresh } = useCachedFetch<{ data: FamilyLearner[] }>("/api/family/learners", {
     key: "family-learners",
-    lazy: true,
     server: false,
     immediate: loggedIn.value,
     dedupe: "defer",
-    getCachedData: getCachedFetchData,
   });
 
   const learners = computed<FamilyLearner[]>(() => data.value?.data ?? []);

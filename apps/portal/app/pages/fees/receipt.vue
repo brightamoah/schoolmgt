@@ -13,12 +13,9 @@ const route = useRoute();
 
 const learnerId = computed<string>(() => String(route.query.learner ?? ""));
 
-const { data, status, error, refresh } = useFetch<{ data: LearnerAccount }>(() => `/api/fees/accounts/${learnerId.value}`, {
-  method: "GET",
-  key: () => `fees-receipt-${learnerId.value}`,
+const { data, status, error, refresh } = useCachedFetch<{ data: LearnerAccount }>(() => `/api/fees/accounts/${learnerId.value}`, {
+  key: () => `fees-account-${learnerId.value}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 const account = computed<LearnerAccount | null>(() => data.value?.data ?? null);
 const payment = computed<Payment | null>(() =>

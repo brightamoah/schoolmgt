@@ -18,9 +18,8 @@ const { run } = useApiAction();
 
 const canManage = computed<boolean>(() => can("roles.manage"));
 
-const { data, status, error, refresh } = useFetch<RoleCatalogueResponse>("/api/people/roles", {
+const { data, status, error, refresh } = useCachedFetch<RoleCatalogueResponse>("/api/people/roles", {
   key: "people-roles",
-  lazy: true,
 });
 
 const builtIn = computed<BuiltInRole[]>(() => (data.value?.data.built_in ?? []).filter(item => item.role !== "staff"));

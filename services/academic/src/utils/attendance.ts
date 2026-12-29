@@ -16,10 +16,12 @@ import {
   activityOccurrences,
   addDays,
   DEFAULT_ATTENDANCE_SETTINGS,
+  emptyCounts,
   isSchoolHoliday,
   isWeekend,
   registerDateProblem,
   sessionsFor,
+  summariseCounts,
   summariseMarks,
 } from "@athena/contracts";
 import { approvedAbsencesOn } from "../queries/attendance/absences";
@@ -33,8 +35,8 @@ import {
   findRegisterClass,
   insertCorrections,
   insertRegister,
-  listClassLearnersInRange,
   listLearnerMarks,
+  listLearnersInClasses,
   listRegisterClasses,
   listRegistersOn,
   listRosterOn,
@@ -458,58 +460,91 @@ export async function loadAttendanceDay(
   };
 }
 
-/** Attendance per learner of one class over a date range (submitted registers only). */
+/** The classes of a report: one, or every class of a year. Class teachers only get their own. */
+async function reportClasses(
+  db: DbClient,
+  tenantId: string,
+  key: { institutionId: string; classGroupId?: string | undefined; academicYearId?: string | undefined },
+  actor: Actor,
+): Promise<{ id: string; name: string }[]> {
+  const teaches = (item: { teachers: { userId: string }[] }) =>
+    actor.scope === "all" || item.teachers.some(teacher => teacher.userId === actor.userId);
+  if (!key.classGroupId) {
+    return (await listRegisterClasses(db, tenantId, key.academicYearId!))
+      .filter(item => item.institutionId === key.institutionId && teaches(item));
+  }
+
+  const classGroup = await findRegisterClass(db, tenantId, key.classGroupId);
+  if (!classGroup || classGroup.institutionId !== key.institutionId) throw academicErrors.classNotFound();
+  if (!teaches(classGroup)) throw attendanceErrors.notClassTeacher();
+  return [classGroup];
+}
+
+/** Attendance per class and learner over a date range (submitted registers only). */
 export async function loadClassReport(
   db: DbClient,
   tenantId: string,
-  key: { institutionId: string; classGroupId: string },
+  key: { institutionId: string; classGroupId?: string | undefined; academicYearId?: string | undefined },
   range: { from: string; to: string },
   actor: Actor,
 ): Promise<ClassReport> {
-  const { classGroupId } = key;
-  const classGroup = await findRegisterClass(db, tenantId, classGroupId);
-  if (!classGroup || classGroup.institutionId !== key.institutionId) throw academicErrors.classNotFound();
-  if (actor.scope === "assigned" && !classGroup.teachers.some(teacher => teacher.userId === actor.userId)) {
-    throw attendanceErrors.notClassTeacher();
-  }
+  const classes = await reportClasses(db, tenantId, key, actor);
+  const ids = classes.map(item => item.id);
+  const names = new Map(classes.map(item => [item.id, item.name]));
 
   const [settings, learners, marks, registers] = await Promise.all([
-    loadAttendanceSettings(db, tenantId, classGroup.institutionId),
-    listClassLearnersInRange(db, tenantId, classGroupId, range.from, range.to),
-    countClassMarks(db, tenantId, classGroupId, range.from, range.to),
-    countSubmittedRegisters(db, tenantId, classGroupId, range.from, range.to),
+    loadAttendanceSettings(db, tenantId, key.institutionId),
+    listLearnersInClasses(db, tenantId, ids, range.from, range.to),
+    countClassMarks(db, tenantId, ids, range.from, range.to),
+    countSubmittedRegisters(db, tenantId, ids, range.from, range.to),
   ]);
 
-  const statusesByLearner = new Map<string, AttendanceStatus[]>();
-  for (const row of marks) {
-    const list = statusesByLearner.get(row.learnerId) ?? [];
-    for (let index = 0; index < row.marks; index++) list.push(row.status);
-    statusesByLearner.set(row.learnerId, list);
+  const total = emptyCounts();
+  const byClass = new Map(ids.map(id => [
+    id,
+    emptyCounts(),
+  ]));
+  const byLearner = new Map(learners.map(({ learnerId }) => [
+    learnerId,
+    emptyCounts(),
+  ]));
+  for (const { classGroupId, learnerId, status, marks: amount } of marks) {
+    total[status] += amount;
+    for (const counts of [
+      byClass.get(classGroupId),
+      byLearner.get(learnerId),
+    ]) {
+      if (counts) counts[status] += amount;
+    }
   }
 
-  const learnerRows = learners.map((learner) => {
-    const totals = summariseMarks(statusesByLearner.get(learner.id) ?? []);
-    return {
-      learner_id: learner.id,
-      admission_number: learner.admissionNumber,
-      first_name: learner.firstName,
-      last_name: learner.lastName,
-      preferred_name: learner.preferredName,
-      sex: learner.sex,
-      totals,
-      low: totals.rate !== null && totals.rate <= settings.low_attendance_percent,
-    };
-  });
-
   return {
-    class_group_id: classGroup.id,
-    class_name: classGroup.name,
+    class_group_id: key.classGroupId ?? null,
+    classes: classes.map(item => ({
+      id: item.id,
+      name: item.name,
+      registers: registers.get(item.id) ?? 0,
+      totals: summariseCounts(byClass.get(item.id)!),
+    })),
     from: range.from,
     to: range.to,
-    registers,
+    registers: ids.reduce((sum, id) => sum + (registers.get(id) ?? 0), 0),
     low_attendance_percent: settings.low_attendance_percent,
-    totals: summariseMarks(marks.flatMap(row => Array.from<AttendanceStatus>({ length: row.marks }).fill(row.status))),
-    learners: learnerRows,
+    totals: summariseCounts(total),
+    learners: learners.map(({ learner, classGroupId }) => {
+      const totals = summariseCounts(byLearner.get(learner.id)!);
+      return {
+        learner_id: learner.id,
+        admission_number: learner.admissionNumber,
+        first_name: learner.firstName,
+        last_name: learner.lastName,
+        preferred_name: learner.preferredName,
+        sex: learner.sex,
+        class_name: names.get(classGroupId)!,
+        totals,
+        low: totals.rate !== null && totals.rate <= settings.low_attendance_percent,
+      };
+    }),
   };
 }
 

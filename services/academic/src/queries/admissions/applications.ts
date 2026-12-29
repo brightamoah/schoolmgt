@@ -1,6 +1,6 @@
 import type { ApplicationListQuery, ApplicationStatus } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
-import { applicationCounters, applicationEvents, applications, applicationTokens } from "@athena/database";
+import { applicationEvents, applications, applicationTokens } from "@athena/database";
 import { and, count, eq, ilike, or, sql } from "drizzle-orm";
 
 const summaryWith = {
@@ -11,23 +11,6 @@ const summaryWith = {
     columns: { name: true },
   },
 } as const;
-
-export async function nextApplicationSequence(db: DbClient, tenantId: string, institutionId: string, year: number) {
-  const [row] = await db
-    .insert(applicationCounters)
-    .values({
-      tenantId,
-      institutionId,
-      year,
-      lastValue: 1,
-    })
-    .onConflictDoUpdate({
-      target: [applicationCounters.tenantId, applicationCounters.institutionId, applicationCounters.year],
-      set: { lastValue: sql`${applicationCounters.lastValue} + 1` },
-    })
-    .returning({ lastValue: applicationCounters.lastValue });
-  return row!.lastValue;
-}
 
 export async function insertApplication(db: DbClient, values: typeof applications.$inferInsert) {
   const [row] = await db.insert(applications).values(values).returning({ id: applications.id });

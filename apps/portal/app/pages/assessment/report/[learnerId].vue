@@ -23,14 +23,11 @@ const term = computed<string | undefined>({
   }),
 });
 
-const { data, status, error, refresh } = useFetch<{ data: ReportCard }>(
+const { data, status, error, refresh } = useCachedFetch<{ data: ReportCard }>(
   () => `/api/assessment/reports/${learnerId.value}`,
   {
-    method: "GET",
     key: () => `assessment-report-${learnerId.value}-${term.value ?? "default"}`,
     query: { institution_id: institution.id, academic_period_id: term },
-    lazy: true,
-    getCachedData: getCachedFetchData,
   },
 );
 

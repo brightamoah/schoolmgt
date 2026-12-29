@@ -14,6 +14,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       const url = new URL(request?.url ?? String(input), location.href);
       if (url.origin === location.origin && changesData(init?.method ?? request?.method ?? "GET", url.pathname)) {
         freshness.changed();
+        updateRelated(nuxtApp as ReturnType<typeof useNuxtApp>, url.pathname);
       }
     }
     return response;

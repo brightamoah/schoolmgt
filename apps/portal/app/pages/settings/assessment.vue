@@ -14,21 +14,15 @@ const confirm = useConfirm();
 const { run } = useApiAction();
 const institutionId = computed<string | undefined>(() => current.value?.id);
 
-const { data, status, error, refresh } = useFetch<{ data: AssessmentSetup }>("/api/assessment/setup", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: AssessmentSetup }>("/api/assessment/setup", {
   key: () => `assessment-setup-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
   immediate: Boolean(institutionId.value),
-  getCachedData: getCachedFetchData,
 });
-const { data: levelData, refresh: loadLevels } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  method: "GET",
+const { data: levelData, refresh: loadLevels } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   key: () => `academic-levels-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
   immediate: Boolean(institutionId.value),
-  getCachedData: getCachedFetchData,
 });
 
 useWhenSchoolKnown(institutionId, [refresh, loadLevels]);

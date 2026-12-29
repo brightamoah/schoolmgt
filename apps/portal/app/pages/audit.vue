@@ -40,19 +40,16 @@ watch(filters, () => {
 });
 const filtered = computed<boolean>(() => Object.values(filters.value).some(Boolean));
 
-const { data, status, error, refresh } = useFetch<AuditListResponse>("/api/audit", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<AuditListResponse>("/api/audit", {
   key: () => `audit-${JSON.stringify(filters.value)}-${page.value}`,
   query: computed(() => ({ ...filters.value, page: page.value, page_size: PAGE_SIZE })),
-  lazy: true,
+  keepWithin: () => JSON.stringify(filters.value),
 });
 const events = computed<AuditEvent[]>(() => data.value?.data ?? []);
 const total = computed<number>(() => data.value?.meta.total ?? 0);
 
-const { data: staffData } = useFetch<{ data: StaffOption[] }>("/api/academics/staff", {
-  method: "GET",
+const { data: staffData } = useCachedFetch<{ data: StaffOption[] }>("/api/academics/staff", {
   key: "academic-staff",
-  lazy: true,
 });
 const actorItems = computed<SelectMenuItem[]>(() => [
   {

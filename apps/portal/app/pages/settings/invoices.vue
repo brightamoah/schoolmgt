@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { InvoiceDesign, Numbering } from "@athena/contracts";
+import { DEFAULT_NUMBER_FORMATS } from "@athena/contracts";
 
 definePageMeta({
   middleware: ["auth", "permission"],
@@ -10,34 +11,19 @@ const { t } = useI18n();
 const { current, loading: schoolLoading } = useCurrentInstitution();
 const institutionId = computed<string | undefined>(() => current.value?.id);
 
-const { data, status, error, refresh } = useFetch<{ data: InvoiceDesign }>("/api/fees/invoice-design", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: InvoiceDesign }>("/api/fees/invoice-design", {
   key: () => `invoice-design-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
   immediate: Boolean(institutionId.value),
-  getCachedData: getCachedFetchData,
 });
-const {
-  data: numbering,
-  error: numberingError,
-  refresh: refreshNumbering,
-} = useFetch<{ data: Numbering }>("/api/fees/numbering", {
-  method: "GET",
-  key: () => `numbering-${institutionId.value}`,
+const { data: numbering, refresh: refreshNumbering } = useCachedFetch<{ data: Numbering }>("/api/admin/numbering", {
+  key: () => `school-numbering-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
   immediate: Boolean(institutionId.value),
-  getCachedData: getCachedFetchData,
 });
 useWhenSchoolKnown(institutionId, [refresh, refreshNumbering]);
 
-function reload() {
-  void refresh();
-  void refreshNumbering();
-}
-
-const loading = computed<boolean>(() => schoolLoading.value || (status.value === "pending" && !data.value) || (Boolean(current.value) && !numbering.value && !numberingError.value));
+const loading = computed<boolean>(() => schoolLoading.value || (status.value === "pending" && !data.value));
 </script>
 
 <template>
@@ -54,11 +40,11 @@ const loading = computed<boolean>(() => schoolLoading.value || (status.value ===
       />
 
       <AppLoadError
-        v-else-if="error || numberingError"
+        v-else-if="error"
         key="error"
         :title="t('settings.invoices.loadError')"
-        :error="error ?? numberingError"
-        @retry="reload"
+        :error="error"
+        @retry="refresh()"
       />
 
       <AppEmpty
@@ -70,25 +56,15 @@ const loading = computed<boolean>(() => schoolLoading.value || (status.value ===
         class="surface py-16"
       />
 
-      <div
-        v-else-if="data && numbering"
+      <FeesDesignForm
+        v-else-if="data"
         key="form"
-        class="space-y-12"
-      >
-        <FeesNumberingForm
-          :key="current.id"
-          :institution="current"
-          :numbering="numbering.data"
-          @saved="numbering = { data: $event }"
-        />
-
-        <FeesDesignForm
-          :institution="current"
-          :design="data.data"
-          :number-format="numbering.data.invoice"
-          @saved="data = { data: $event }"
-        />
-      </div>
+        :institution="current"
+        :design="data.data"
+        :number-format="numbering?.data.invoice ?? DEFAULT_NUMBER_FORMATS.invoice"
+        :admission-format="numbering?.data.admission ?? DEFAULT_NUMBER_FORMATS.admission"
+        @saved="data = { data: $event }"
+      />
     </div>
   </div>
 </template>

@@ -41,7 +41,13 @@ export const paymentMethodEnum = billingSchema.enum("payment_method", [
 
 export const paymentStatusEnum = billingSchema.enum("payment_status", ["recorded", "reversed"]);
 
-export const billingNumberKindEnum = billingSchema.enum("number_kind", ["invoice", "receipt"]);
+export const billingNumberKindEnum = billingSchema.enum("number_kind", [
+  "admission",
+  "application",
+  "staff",
+  "invoice",
+  "receipt",
+]);
 
 /** When counting starts again at 1. */
 export const numberResetEnum = billingSchema.enum("number_reset", ["yearly", "never"]);

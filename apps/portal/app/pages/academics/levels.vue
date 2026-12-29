@@ -14,14 +14,11 @@ const canManage = computed<boolean>(() => can("academics.manage"));
 const formOpen = ref<boolean>(false);
 const editing = ref<EducationLevel | null>(null);
 
-const { data, status, error, refresh } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   key: () => `academic-levels-${current.value?.id}`,
   query: {
     institution_id: computed(() => current.value?.id),
   },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const levels = computed<EducationLevel[]>(() => data.value?.data ?? []);

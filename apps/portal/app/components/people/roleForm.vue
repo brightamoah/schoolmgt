@@ -21,9 +21,8 @@ const { run, pending } = useApiAction();
 const role = ref<AssignableRole>("teacher");
 const roleIds = ref<string[]>([]);
 
-const { data: catalogue, execute: loadRoles } = useFetch<RoleCatalogueResponse>("/api/people/roles", {
+const { data: catalogue, execute: loadRoles } = useCachedFetch<RoleCatalogueResponse>("/api/people/roles", {
   key: "people-roles",
-  lazy: true,
   immediate: false,
 });
 

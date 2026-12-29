@@ -28,32 +28,20 @@ const rosterOpen = ref<boolean>(false);
 const editing = ref<ClassGroup | null>(null);
 const selectedYearId = ref<string | undefined>(undefined);
 
-const { data: yearData, status: yearStatus } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data: yearData, status: yearStatus } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  method: "GET",
+const { data: levelData } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   key: () => `academic-levels-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: programmeData } = useFetch<{ data: Programme[] }>("/api/academics/programmes", {
-  method: "GET",
+const { data: programmeData } = useCachedFetch<{ data: Programme[] }>("/api/academics/programmes", {
   key: () => `academic-programmes-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: staffData } = useFetch<{ data: StaffOption[] }>("/api/academics/staff", {
-  method: "GET",
+const { data: staffData } = useCachedFetch<{ data: StaffOption[] }>("/api/academics/staff", {
   key: "academic-staff",
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: canManage.value,
 });
 
@@ -68,22 +56,14 @@ watch(years, (list) => {
   selectedYearId.value = (list.find(year => year.status === "active") ?? list[0])?.id;
 }, { immediate: true });
 
-const { data, status, error, refresh } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
-  key: () => `academic-classes-${institutionId.value}-${selectedYearId.value}`,
-  query: { institution_id: institutionId, academic_year_id: selectedYearId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
-  // Fetched explicitly below once a year is chosen; avoids a request without a year.
-  immediate: false,
-  watch: false,
+const { data, status, error, refresh } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
+  // Every year at once, like the other pages: changing the year needs no request.
+  key: () => `academic-classes-${institutionId.value}-all`,
+  query: { institution_id: institutionId },
 });
 
-watch(selectedYearId, (value) => {
-  if (value) void refresh();
-}, { immediate: true });
-
-const classes = computed<ClassGroup[]>(() => data.value?.data ?? []);
+const classes = computed<ClassGroup[]>(() =>
+  (data.value?.data ?? []).filter(item => item.academic_year_id === selectedYearId.value));
 /** The year is chosen in the browser, so the server waits too instead of saying there are no classes. */
 const loading = computed<boolean>(() =>
   (yearStatus.value === "pending" && !yearData.value)

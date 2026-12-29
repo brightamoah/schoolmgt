@@ -21,11 +21,9 @@ import {
   insertLearners,
   listLearnersBySurname,
   listLearnersForUpdate,
-  reserveAdmissionSequences,
-  takenAdmissionNumbers,
   updateLearner,
 } from "../queries/student/learners";
-import { ADMISSION_NUMBER_ATTEMPTS, admissionYear, formatAdmissionNumber } from "./admissionNumbers";
+import { takeNumbers } from "./billingNumbers";
 import { today } from "./enrolmentRules";
 import { studentErrors } from "./errors";
 import { learnerValues } from "./learners";
@@ -245,23 +243,29 @@ async function numberRows(
       ]
     : []));
   const typed = new Set(numbers.values());
-  const byYear = Map.groupBy(
+  const byMonth = Map.groupBy(
     rows.filter(({ learner }) => !learner.admission_number),
-    ({ learner }) => admissionYear(learner.admission_date),
+    ({ learner }) => learner.admission_date.slice(0, 7),
   );
 
-  for (const [year, unnumbered] of byYear) {
-    let waiting = unnumbered.map(({ row }) => row);
-    for (let attempt = 0; waiting.length > 0; attempt++) {
-      if (attempt === ADMISSION_NUMBER_ATTEMPTS) throw studentErrors.admissionNumberUnavailable();
-      const amount = waiting.length;
-      const last = await reserveAdmissionSequences(db, tenantId, institution.id, year, amount);
-      const candidates = waiting.map((_, index) => formatAdmissionNumber(institution.code, year, last - amount + 1 + index));
-      const taken = await takenAdmissionNumbers(db, tenantId, institution.id, candidates);
-      const free = candidates.filter(candidate => !taken.has(candidate) && !typed.has(candidate));
-      free.forEach((candidate, index) => numbers.set(waiting[index]!, candidate));
-      waiting = waiting.slice(free.length);
-    }
+  for (const [yearMonth, unnumbered] of byMonth) {
+    const generated = await takeNumbers(
+      db,
+      "admission",
+      {
+        tenant_id: tenantId,
+        institution_id: institution.id,
+        institution_code: institution.code,
+        today: `${yearMonth}-01`,
+      },
+      unnumbered.length,
+      typed,
+    );
+    unnumbered.forEach(({ row }, index) => {
+      const candidate = generated[index]!;
+      numbers.set(row, candidate);
+      typed.add(candidate);
+    });
   }
   return numbers;
 }

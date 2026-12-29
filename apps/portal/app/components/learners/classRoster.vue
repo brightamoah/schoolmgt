@@ -37,21 +37,17 @@ watch(search, (value) => {
 });
 onBeforeUnmount(() => clearTimeout(searchTimer));
 
-const { data, status, error, refresh } = useFetch<ClassRosterResponse>("/api/learners/roster", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<ClassRosterResponse>("/api/learners/roster", {
   key: () => `class-roster-${classGroup.id}`,
   query: {
     institution_id: computed(() => institutionId),
     class_group_id: computed(() => classGroup.id),
   },
-  lazy: true,
   immediate: false,
   watch: false,
-  getCachedData: getCachedFetchData,
 });
 
-const candidates = useFetch<LearnerListResponse>("/api/learners", {
-  method: "GET",
+const candidates = useCachedFetch<LearnerListResponse>("/api/learners", {
   key: () => `roster-candidates-${classGroup.id}-${debouncedSearch.value.trim()}`,
   query: {
     institution_id: computed(() => institutionId),
@@ -60,9 +56,8 @@ const candidates = useFetch<LearnerListResponse>("/api/learners", {
     search: computed(() => debouncedSearch.value.trim() || undefined),
     page_size: 50,
   },
-  lazy: true,
+  keepWithin: () => classGroup.id,
   immediate: false,
-  getCachedData: getCachedFetchData,
 });
 
 watch(open, (value) => {

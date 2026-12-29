@@ -79,6 +79,12 @@ export function usePortalNavigation() {
         show: can("settings.manage"),
       },
       {
+        key: "numbering",
+        icon: "i-lucide-hash",
+        path: "/settings/numbering",
+        show: isAdmin.value,
+      },
+      {
         key: "email",
         icon: "i-lucide-mail",
         path: "/settings/email",

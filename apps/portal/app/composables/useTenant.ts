@@ -1,11 +1,8 @@
 import type { TenantContextResponse, ThemeNeutralColor, ThemePrimaryColor } from "@athena/contracts";
 
 export function useTenant() {
-  const { data, status } = useFetch<TenantContextResponse>("/api/tenant/context", {
-    method: "GET",
+  const { data, status } = useCachedFetch<TenantContextResponse>("/api/tenant/context", {
     key: "tenant-context",
-    lazy: true,
-    getCachedData: getCachedFetchData,
   });
 
   const tenant = computed<TenantContextResponse["data"]>(() => data.value?.data ?? null);

@@ -5,11 +5,8 @@ const { t, locale } = useI18n();
 const confirm = useConfirm();
 const optimistic = useOptimistic();
 
-const { data, status, error, refresh } = useFetch<AccountSessionListResponse>("/api/account/sessions", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<AccountSessionListResponse>("/api/account/sessions", {
   key: "account-sessions",
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);

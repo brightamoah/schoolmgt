@@ -57,26 +57,17 @@ const selected = computed(() => periods.find(periodId.value));
 const seesAll = computed<boolean>(() => can("assessment.manage") || can("assessment.view"));
 const canCreate = computed<boolean>(() => can("assessment.manage") || can("assessment.enter"));
 
-const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
+const { data: classData } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   key: () => `academic-classes-${institution.id}-all`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: courseData } = useFetch<{ data: Course[] }>("/api/academics/courses", {
-  method: "GET",
+const { data: courseData } = useCachedFetch<{ data: Course[] }>("/api/academics/courses", {
   key: () => `academic-courses-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: setupData } = useFetch<{ data: AssessmentSetup }>("/api/assessment/setup", {
-  method: "GET",
+const { data: setupData } = useCachedFetch<{ data: AssessmentSetup }>("/api/assessment/setup", {
   key: () => `assessment-setup-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 function teachesClass(item: ClassGroup): boolean {
@@ -136,8 +127,7 @@ const courseItems = computed<SelectMenuItem[]>(() => [
   ...courses.value.map(item => ({ label: item.name, value: item.id })),
 ]);
 
-const { data, status, error, refresh } = useFetch<{ data: AssessmentSummary[] }>("/api/assessment/assessments", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: AssessmentSummary[] }>("/api/assessment/assessments", {
   key: () => `assessments-${institution.id}-${periodId.value}-${classFilter.value ?? "all"}-${courseFilter.value ?? "all"}`,
   query: {
     institution_id: institution.id,
@@ -145,8 +135,6 @@ const { data, status, error, refresh } = useFetch<{ data: AssessmentSummary[] }>
     class_group_id: classFilter,
     course_id: courseFilter,
   },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: false,
   watch: false,
 });

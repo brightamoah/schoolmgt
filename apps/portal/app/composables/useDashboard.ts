@@ -19,12 +19,9 @@ export function provideDashboard(): DashboardState {
   const { current } = useCurrentInstitution();
   const institutionId = computed<string | undefined>(() => current.value?.id);
 
-  const { data, status, refresh } = useFetch<DashboardResponse>("/api/dashboard", {
-    method: "GET",
+  const { data, status, refresh } = useCachedFetch<DashboardResponse>("/api/dashboard", {
     key: () => `dashboard-${institutionId.value ?? "default"}`,
     query: { institution_id: institutionId },
-    lazy: true,
-    getCachedData: getCachedFetchData,
   });
 
   const state: DashboardState = {

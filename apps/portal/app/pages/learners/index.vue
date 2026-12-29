@@ -68,36 +68,24 @@ watch(levelFilter, () => {
   classFilter.value = ALL;
 });
 
-const { data: yearData, refresh: loadYears } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data: yearData, refresh: loadYears } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: Boolean(institutionId.value),
 });
-const { data: levelData, refresh: loadLevels } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  method: "GET",
+const { data: levelData, refresh: loadLevels } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   key: () => `academic-levels-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: Boolean(institutionId.value),
 });
-const { data: classData, refresh: loadClasses } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
+const { data: classData, refresh: loadClasses } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   key: () => `academic-classes-${institutionId.value}-all`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: Boolean(institutionId.value),
 });
-const { data: houseData, refresh: loadHouses } = useFetch<HouseListResponse>("/api/learners/houses", {
-  method: "GET",
+const { data: houseData, refresh: loadHouses } = useCachedFetch<HouseListResponse>("/api/learners/houses", {
   key: () => `learner-houses-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: Boolean(institutionId.value),
 });
 
@@ -215,8 +203,8 @@ const levelItems = computed<SelectMenuItem[]>(() => [
 ]);
 const classItems = computed<SelectMenuItem[]>(() => [
   {
-    label: t("learners.filters.any", {
-      name: terms.value.class.toLowerCase(),
+    label: t("assessment.list.allClasses", {
+      classes: terms.value.classes.toLowerCase(),
     }),
     value: ALL,
   },

@@ -142,16 +142,21 @@ describe("invoice email", () => {
       "Primary 4 A",
       "LAPS/2025/0001",
       "10/01/2027",
-      "Mobile money",
+      "attached document has the full details, including each fee and how to pay",
     ]) {
       expect(sent.html).toContain(words);
       expect(sent.text).toContain(words);
     }
     expect(sent.html).toContain("#15803d");
     expect(sent.html).toContain("#dc2626");
-    expect(sent.html).toContain(">Paid</td><td align=\"right\" style=\"padding:9px 0;white-space:nowrap;font-weight:600;color:#15803d\">");
-    expect(sent.html).toContain(">Outstanding balance</td><td align=\"right\" style=\"padding:9px 0;white-space:nowrap;font-weight:700;font-size:17px;color:#dc2626\">");
-    expect(sent.html).toContain("Feeding &lt;b&gt;");
+    // The greeting and the reason come first, and each fee is only in the PDF.
+    expect(sent.html).toContain("Hello <strong>Kofi Mensah</strong>,");
+    expect(sent.html.indexOf("Hello <strong>")).toBeLessThan(sent.html.indexOf("Outstanding balance"));
+    expect(sent.html).toContain("font-family:Arial,Calibri,Tahoma");
+    for (const detail of ["Feeding", "Sibling discount", "Mobile money"]) {
+      expect(sent.html).not.toContain(detail);
+      expect(sent.text).not.toContain(detail);
+    }
     expect(sent.attachments).toHaveLength(1);
     expect(sent.attachments![0]!.filename).toBe("INV-LAPS-2026-00001-Akosua-Esi-Mensah.pdf");
     expect(Buffer.from(sent.attachments![0]!.content, "base64").toString("latin1", 0, 5)).toBe("%PDF-");

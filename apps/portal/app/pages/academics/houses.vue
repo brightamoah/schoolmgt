@@ -21,14 +21,11 @@ const editing = ref<House | null>(null);
 const boardingOffered = computed<boolean>(() =>
   current.value?.boarding === "boarding" || current.value?.boarding === "day_and_boarding");
 
-const { data, status, error, refresh } = useFetch<HouseListResponse>("/api/learners/houses", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<HouseListResponse>("/api/learners/houses", {
   key: () => `learner-houses-${current.value?.id}`,
   query: {
     institution_id: computed(() => current.value?.id),
   },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const houses = computed<House[]>(() => data.value?.data ?? []);

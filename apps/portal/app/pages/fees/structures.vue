@@ -21,19 +21,13 @@ const money = useMoney(() => institution.currency);
 
 const canManage = computed<boolean>(() => can("finance.manage"));
 
-const { data: yearData } = useFetch<AcademicYearListResponse>("/api/academics/years", {
-  method: "GET",
+const { data: yearData } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
-const { data: levelData } = useFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
-  method: "GET",
+const { data: levelData } = useCachedFetch<{ data: EducationLevel[] }>("/api/academics/levels", {
   key: () => `academic-levels-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const years = computed<AcademicYear[]>(() => yearData.value?.data ?? []);
@@ -48,12 +42,9 @@ const yearId = computed<string | undefined>({
 });
 const yearItems = computed<SelectMenuItem[]>(() => years.value.map(year => ({ label: year.name, value: year.id })));
 
-const { data, status, error, refresh } = useFetch<{ data: FeeStructure[] }>("/api/fees/structures", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: FeeStructure[] }>("/api/fees/structures", {
   key: () => `fees-structures-${institution.id}-${yearId.value ?? "all"}`,
   query: { institution_id: institution.id, academic_year_id: yearId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 const structures = computed<FeeStructure[]>(() => data.value?.data ?? []);
 const loading = computed<boolean>(() =>

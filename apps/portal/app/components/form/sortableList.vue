@@ -3,17 +3,35 @@
  * Drag and drop for a list whose order is saved (Nuxt UI has no sortable list). Entries carry
  * `data-sortable` and contain a `<FormDragHandle>`. The parent changes the order on `move`.
  *
+ * When `group` is set, a `palette` list can drag entries carrying `data-drag-value` into a target
+ * list with the same `group`, which removes the cloned node and emits `add(value, index)`.
+ *
  * Mark a heading inside an entry with `data-drag-hide` to leave it behind while dragging.
  * Do not add `v-auto-animate` to it: Sortable animates the entries itself.
  */
 import type Sortable from "sortablejs";
 
-const { as = "ul", disabled = false } = defineProps<{
+const {
+  as = "ul",
+  disabled = false,
+  group,
+  palette = false,
+  wholeItem = false,
+} = defineProps<{
   as?: "ul" | "ol";
   disabled?: boolean;
+  /** Shared SortableJS group name for dragging items from a `palette` into this list. */
+  group?: string;
+  /** Source-only list: items clone out into a matching `group` target and cannot be reordered here. */
+  palette?: boolean;
+  /** Allow dragging by the whole entry instead of only `[data-drag-handle]`; mark buttons with `data-drag-ignore`. */
+  wholeItem?: boolean;
 }>();
 
-const emit = defineEmits<{ move: [from: number, to: number] }>();
+const emit = defineEmits<{
+  move: [from: number, to: number];
+  add: [value: string, to: number];
+}>();
 
 const list = useTemplateRef<HTMLElement>("list");
 let sortable: Sortable | undefined;
@@ -27,7 +45,17 @@ onMounted(async () => {
   sortable = SortableList.create(list.value, {
     disabled,
     draggable: "[data-sortable]",
-    handle: "[data-drag-handle]",
+    ...(wholeItem || palette
+      ? { filter: "[data-drag-ignore]", preventOnFilter: false }
+      : { handle: "[data-drag-handle]" }),
+    ...(group
+      ? {
+          group: palette
+            ? { name: group, pull: "clone", put: false }
+            : { name: group, pull: false, put: true },
+        }
+      : {}),
+    sort: !palette,
     animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 0
       : 180,
@@ -44,7 +72,15 @@ onMounted(async () => {
         field.value = fields[index]?.value ?? "";
       });
     },
-    onEnd({ item, from, oldDraggableIndex, newDraggableIndex }) {
+    onAdd({ item, newDraggableIndex, newIndex }) {
+      const value = item.dataset["dragValue"];
+      // Vue owns the list markup: remove Sortable's cloned DOM node before updating reactive state.
+      item.remove();
+      if (!value) return;
+      emit("add", value, newDraggableIndex ?? newIndex ?? 0);
+    },
+    onEnd({ item, from, to, oldDraggableIndex, newDraggableIndex }) {
+      if (palette || from !== to) return;
       // Put the element back: Vue moves it when the parent changes the order.
       from.insertBefore(item, next);
       if (oldDraggableIndex === undefined || newDraggableIndex === undefined) return;

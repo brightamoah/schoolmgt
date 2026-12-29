@@ -65,13 +65,11 @@ watch(() => state.repeats, (value) => {
   if (value && !state.repeatUntil && state.endsOn) state.repeatUntil = addDays(state.endsOn, 7 * 4);
 });
 
-const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
-  key: () => `schedule-classes-${institutionId}`,
+const { data: classData } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
+  key: () => `academic-classes-${institutionId}-all`,
   query: {
     institution_id: computed(() => institutionId),
   },
-  lazy: true,
 });
 const classItems = computed<SelectMenuItem[]>(() => [
   {

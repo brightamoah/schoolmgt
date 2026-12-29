@@ -19,14 +19,12 @@ const exceptions = defineModel<Record<string, YearMoveChoice>>("exceptions", { r
 const { t } = useI18n();
 const AS_CLASS = "class";
 
-const { data, status, error, refresh } = useFetch<ClassRosterResponse>("/api/learners/roster", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<ClassRosterResponse>("/api/learners/roster", {
   key: () => `class-roster-${classGroup.id}`,
   query: {
     institution_id: computed(() => institutionId),
     class_group_id: computed(() => classGroup.id),
   },
-  lazy: true,
 });
 
 const learners = computed(() => data.value?.data.learners ?? []);

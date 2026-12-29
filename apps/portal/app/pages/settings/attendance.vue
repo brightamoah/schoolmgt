@@ -10,13 +10,10 @@ const { t } = useI18n();
 const { current, loading: schoolLoading } = useCurrentInstitution();
 const institutionId = computed<string | undefined>(() => current.value?.id);
 
-const { data, status, error, refresh } = useFetch<{ data: AttendanceSettings }>("/api/attendance/settings", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: AttendanceSettings }>("/api/attendance/settings", {
   key: () => `attendance-settings-${institutionId.value}`,
   query: { institution_id: institutionId },
-  lazy: true,
   immediate: Boolean(institutionId.value),
-  getCachedData: getCachedFetchData,
 });
 useWhenSchoolKnown(institutionId, [refresh]);
 

@@ -3,14 +3,11 @@ import type { AccountProfileResponse } from "@athena/contracts";
 
 const { t } = useI18n();
 
-const { data, status, error, refresh } = useFetch<AccountProfileResponse>("/api/account/profile", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<AccountProfileResponse>("/api/account/profile", {
   key: "account-profile",
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
-const loading = computed<boolean>(() => status.value === "pending" || status.value === "idle");
+const loading = computed<boolean>(() => (status.value === "pending" || status.value === "idle") && !data.value);
 </script>
 
 <template>

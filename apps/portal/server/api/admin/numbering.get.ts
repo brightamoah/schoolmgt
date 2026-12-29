@@ -3,15 +3,19 @@ import { defineHandler, getValidatedQuery } from "nuxt/server";
 
 export default defineHandler(async (event) => {
   const query = await getValidatedQuery(event, numberingQuerySchema.parse);
-  const { tenantId, context } = await requireBilling(event, "finance.manage", query.institution_id);
+  const session = await requirePermission(event, "settings.manage", "finance.manage");
+  const institution = await requireInstitution(event, session.tenant.id, query.institution_id);
 
   return billingRequest(
     event,
-    tenantId,
+    session.tenant.id,
     {
       method: "GET",
       path: "numbering",
-      query: { ...query, today: context.today },
+      query: {
+        ...query,
+        today: schoolToday(institution),
+      },
     },
     payload => numberingResponseSchema.parse(payload),
   );

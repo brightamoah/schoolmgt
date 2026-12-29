@@ -1,7 +1,7 @@
 import type { MailTemplate, ThemePrimaryColor } from "@athena/contracts";
 import type { PageOptions } from "./emailLayout";
 import { emailColors } from "./emailColors";
-import { escapeHtml, layout } from "./emailLayout";
+import { escapeHtml, greetingHtml, layout } from "./emailLayout";
 
 export type RenderedMail = {
   subject: string;
@@ -44,7 +44,7 @@ export function renderMail(template: Exclude<MailTemplate, "invoice">, data: Tem
         html: page({
           tenantName,
           heading: "Verify your email address",
-          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+          body: `${greetingHtml(recipient)}
                  <p style="margin:0">Confirm your email address to finish setting up your ${escapeHtml(tenantName)} account.</p>`,
           actionLabel: "Verify email",
           actionUrl,
@@ -68,7 +68,7 @@ export function renderMail(template: Exclude<MailTemplate, "invoice">, data: Tem
         html: page({
           tenantName,
           heading: "Finish setting up your account",
-          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+          body: `${greetingHtml(recipient)}
                  <p style="margin:0">Someone asked to create a ${escapeHtml(tenantName)} account with this email address. Choose your password to finish setting it up.</p>`,
           actionLabel: "Choose password",
           actionUrl,
@@ -92,7 +92,7 @@ export function renderMail(template: Exclude<MailTemplate, "invoice">, data: Tem
         html: page({
           tenantName,
           heading: "You already have an account",
-          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+          body: `${greetingHtml(recipient)}
                  <p style="margin:0 0 12px">Someone tried to create a ${escapeHtml(tenantName)} account with this email address, but you already have one.</p>
                  <p style="margin:0">Forgot your password? <a href="${escapeHtml(resetUrl)}" style="color:${colors.link}">Reset it here</a>.</p>`,
           actionLabel: "Sign in",
@@ -116,7 +116,7 @@ export function renderMail(template: Exclude<MailTemplate, "invoice">, data: Tem
         html: page({
           tenantName,
           heading: "Reset your password",
-          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+          body: `${greetingHtml(recipient)}
                  <p style="margin:0">Use the button below to choose a new password for your ${escapeHtml(tenantName)} account.</p>`,
           actionLabel: "Reset password",
           actionUrl,
@@ -137,7 +137,7 @@ export function renderMail(template: Exclude<MailTemplate, "invoice">, data: Tem
         html: page({
           tenantName,
           heading: "Your password was changed",
-          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+          body: `${greetingHtml(recipient)}
                  <p style="margin:0 0 12px">The password for your ${escapeHtml(tenantName)} account was just changed, and every other active session was signed out.</p>
                  <p style="margin:0">If you made this change, no further action is needed. If you did not, reset your password immediately and contact your institution administrator.</p>`,
           footnote: "This is an automated security notification.",
@@ -165,7 +165,7 @@ export function renderMail(template: Exclude<MailTemplate, "invoice">, data: Tem
         html: page({
           tenantName,
           heading: `Join ${tenantName}`,
-          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+          body: `${greetingHtml(recipient)}
                  <p style="margin:0">${escapeHtml(invitedBy)} to join ${escapeHtml(tenantName)} on Athena. Accept the invitation to set up your access.</p>`,
           actionLabel: "Accept invitation",
           actionUrl,
@@ -188,7 +188,7 @@ export function renderMail(template: Exclude<MailTemplate, "invoice">, data: Tem
         html: page({
           tenantName,
           heading: "We received your application",
-          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+          body: `${greetingHtml(recipient)}
                  <p style="margin:0 0 12px">${escapeHtml(tenantName)} received the application for ${escapeHtml(value(data, "learner_name", "your child"))}.</p>
                  <p style="margin:0">Reference: <strong>${escapeHtml(value(data, "reference", ""))}</strong></p>`,
           actionLabel: "Follow the application",
@@ -218,7 +218,7 @@ export function renderMail(template: Exclude<MailTemplate, "invoice">, data: Tem
         html: page({
           tenantName,
           heading: "News about your application",
-          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+          body: `${greetingHtml(recipient)}
                  <p style="margin:0 0 12px"><strong>${escapeHtml(value(data, "learner_name", "Your child"))}</strong>: ${escapeHtml(status)}</p>
                  ${message
                     ? `<p style="margin:0;white-space:pre-line">${escapeHtml(message)}</p>`
@@ -250,7 +250,7 @@ export function renderMail(template: Exclude<MailTemplate, "invoice">, data: Tem
         html: page({
           tenantName,
           heading,
-          body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
+          body: `${greetingHtml(recipient)}
                  <p style="margin:0;white-space:pre-line">${escapeHtml(message)}</p>`,
           actionLabel: value(data, "action_label", "Open Athena"),
           actionUrl,

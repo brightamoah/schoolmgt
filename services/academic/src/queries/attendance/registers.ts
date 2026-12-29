@@ -272,9 +272,11 @@ export async function insertCorrections(db: DbClient, values: NewCorrection[]) {
  * Submitted marks per learner and status for a class over a date range. Reporting aggregate, so
  * it uses `select … group by` rather than loading every mark.
  */
-export async function countClassMarks(db: DbClient, tenantId: string, classGroupId: string, from: string, to: string) {
+export async function countClassMarks(db: DbClient, tenantId: string, classGroupIds: string[], from: string, to: string) {
+  if (classGroupIds.length === 0) return [];
   return db
     .select({
+      classGroupId: registers.classGroupId,
       learnerId: attendanceRecords.learnerId,
       status: attendanceRecords.status,
       marks: count(),
@@ -285,35 +287,44 @@ export async function countClassMarks(db: DbClient, tenantId: string, classGroup
       and(
         eq(attendanceRecords.tenantId, tenantId),
         eq(registers.tenantId, tenantId),
-        eq(registers.classGroupId, classGroupId),
+        inArray(registers.classGroupId, classGroupIds),
         eq(registers.status, "submitted"),
         gte(registers.date, from),
         lte(registers.date, to),
       ),
     )
-    .groupBy(attendanceRecords.learnerId, attendanceRecords.status);
+    .groupBy(registers.classGroupId, attendanceRecords.learnerId, attendanceRecords.status);
 }
 
+/** Submitted registers of each class. */
 export async function countSubmittedRegisters(
   db: DbClient,
   tenantId: string,
-  classGroupId: string,
+  classGroupIds: string[],
   from: string,
   to: string,
-) {
-  return db.$count(
-    registers,
-    and(
-      eq(registers.tenantId, tenantId),
-      eq(registers.classGroupId, classGroupId),
-      eq(registers.status, "submitted"),
-      gte(registers.date, from),
-      lte(registers.date, to),
-    ),
-  );
+): Promise<Map<string, number>> {
+  if (classGroupIds.length === 0) return new Map();
+  const rows = await db
+    .select({
+      classGroupId: registers.classGroupId,
+      amount: count(),
+    })
+    .from(registers)
+    .where(
+      and(
+        eq(registers.tenantId, tenantId),
+        inArray(registers.classGroupId, classGroupIds),
+        eq(registers.status, "submitted"),
+        gte(registers.date, from),
+        lte(registers.date, to),
+      ),
+    )
+    .groupBy(registers.classGroupId);
+  return new Map(rows.map(row => [row.classGroupId, row.amount]));
 }
 
-/** Learners who were in a class at any time in the range, for the class report. */
+/** Learners who were in a class at any time in the range. */
 export async function listClassLearnersInRange(
   db: DbClient,
   tenantId: string,
@@ -321,10 +332,22 @@ export async function listClassLearnersInRange(
   from: string,
   to: string,
 ) {
+  return (await listLearnersInClasses(db, tenantId, [classGroupId], from, to)).map(row => row.learner);
+}
+
+/** Learners who were in one of these classes at any time in the range, once each, with their latest class. */
+export async function listLearnersInClasses(
+  db: DbClient,
+  tenantId: string,
+  classGroupIds: string[],
+  from: string,
+  to: string,
+) {
+  if (classGroupIds.length === 0) return [];
   const rows = await db.query.enrolments.findMany({
     where: {
       tenantId,
-      classGroupId,
+      classGroupId: { in: classGroupIds },
       enrolledOn: { lte: to },
       OR: [
         {
@@ -335,10 +358,11 @@ export async function listClassLearnersInRange(
         },
       ],
     },
-    columns: { learnerId: true },
+    columns: { learnerId: true, classGroupId: true },
     with: {
       learner: { columns: rosterLearnerColumns },
     },
+    orderBy: { enrolledOn: "desc" },
   });
 
   const seen = new Set<string>();
@@ -348,8 +372,8 @@ export async function listClassLearnersInRange(
       seen.add(row.learnerId);
       return true;
     })
-    .map(row => row.learner)
-    .sort((a, b) => a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName));
+    .sort(({ learner: a }, { learner: b }) =>
+      a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName));
 }
 
 /** A learner's submitted marks in a range, newest first, with the register's day and class. */

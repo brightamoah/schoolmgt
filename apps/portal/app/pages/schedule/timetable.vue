@@ -23,14 +23,12 @@ const termId = computed<string>({
 });
 const term = computed(() => find(termId.value));
 
-const { data, error, refresh } = useFetch<{ data: TimetablePage }>("/api/schedule/timetable", {
-  method: "GET",
+const { data, error, refresh } = useCachedFetch<{ data: TimetablePage }>("/api/schedule/timetable", {
   key: () => `schedule-timetable-${institution.id}-${termId.value}`,
   query: {
     institution_id: computed(() => institution.id),
     academic_period_id: termId,
   },
-  lazy: true,
   server: false,
   immediate: false,
   watch: false,
@@ -46,18 +44,14 @@ const timetable = computed<TimetablePage | null>(() => {
     : null;
 });
 
-const { data: classData } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
-  key: () => `schedule-classes-${institution.id}`,
+const { data: classData } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
+  key: () => `academic-classes-${institution.id}-all`,
   query: {
     institution_id: computed(() => institution.id),
   },
-  lazy: true,
 });
-const { data: staffData } = useFetch<{ data: StaffOption[] }>("/api/academics/staff", {
-  method: "GET",
+const { data: staffData } = useCachedFetch<{ data: StaffOption[] }>("/api/academics/staff", {
   key: "academic-staff",
-  lazy: true,
 });
 
 const chosenClass = ref<string>("");

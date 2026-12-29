@@ -9,10 +9,8 @@ const { user, fetch: refreshSession } = useUserSession();
 type Mode = "setup" | "codes" | "disable";
 type Step = "password" | "scan" | "secure" | "recovery";
 
-const { data, status, error, refresh } = useFetch<{ data: TwoFactorStatus }>("/api/account/two-factor", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: TwoFactorStatus }>("/api/account/two-factor", {
   key: "account-two-factor",
-  lazy: true,
 });
 const state = computed<TwoFactorStatus | null>(() => data.value?.data ?? null);
 

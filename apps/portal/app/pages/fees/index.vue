@@ -10,12 +10,9 @@ const money = useMoney(() => institution.currency);
 
 const paymentOpen = ref<boolean>(false);
 
-const { data, status, error, refresh } = useFetch<{ data: BillingOverview }>("/api/fees/overview", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: BillingOverview }>("/api/fees/overview", {
   key: () => `fees-overview-${institution.id}`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const overview = computed<BillingOverview | null>(() => data.value?.data ?? null);

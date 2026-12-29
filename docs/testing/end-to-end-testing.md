@@ -322,6 +322,8 @@ Sign in as the **teacher**. Use a weekday that falls inside a term.
 | 8.5 | Change Esi to excused and save | Change history shows the old and new mark |
 | 8.6 | Open the register in two tabs, save in one, then the other | The second save is refused and asks you to reload |
 | 8.7 | As admin: Attendance › Reports for JHS 1 A | Matches the register; CSV export downloads |
+| 8.7a | Choose **All classes** | Every class adds up; the table names each class, and a bar of the chart opens that class. A class teacher only sees their own classes |
+| 8.7b | Change the day on Attendance › Registers, or a filter on any list | A skeleton shows until the new data is there, never the old rows. Going back to the first choice shows it at once |
 | 8.8 | Open Esi's profile › Attendance | Shows her absence |
 
 ## 9. Assessment and report cards
@@ -396,9 +398,10 @@ Sign in as the **administrator** (or a bursar).
 | 10.11 | Choose **Download PDF**, then **Print** | One invoice per page, white paper even in dark mode and on a phone; Print opens the same file in a new tab |
 | 10.12 | Settings › Invoices: try the three layouts, a colour, payment details and a signature line | The preview follows every change |
 | 10.12a | Settings › Invoices: change the colours of the paid amount and the outstanding balance, then **Use default** | The preview follows; the defaults are green and red |
-| 10.12b | Settings › Invoices › Numbering: remove the year from the invoice format | It says why that is not possible; choosing "Never start again" solves it |
+| 10.12b | Settings › Numbering: remove the year from the invoice format | It says why that is not possible; choosing "Never start again" solves it |
 | 10.12c | Choose a format and a next number, save, then issue an invoice | It gets exactly the number shown as next; older invoices keep theirs |
 | 10.12d | Set the next number to one that was already used and save | It is refused and names the number |
+| 10.12e | Record a payment, then open Fees › Overview | The new amounts are already there |
 | 10.13 | Save, then export one invoice from a learner's account | It uses the new design; the file name starts with the invoice number |
 | 10.14 | Choose **Use the default design** and save | Exports look like step 10.10 again |
 | 10.15 | Print a receipt and a report card in dark mode | Dark text on white paper |
@@ -519,7 +522,7 @@ Use addresses you own: these steps send real emails when mail is set up.
 | 12d.7 | Settings › Attendance: turn on "Tell guardians about absences", then submit a register with an absent learner | The main contact gets one email |
 | 12d.8 | Add a holiday for today in Schedule, then open another class's register | It cannot be taken, and the page says it is a holiday |
 | 12d.9 | Fees › Invoices: choose unpaid invoices, Send reminder, then again | Emails arrive once; the second time says no reminders were sent |
-| 12d.9a | Fees › Invoices: open an invoice, choose **Email**, add a message and send | First how many emails go out. The email shows the learner, class, amount owed and due date first, then every line. The invoice is attached as a PDF in the school's design, with its logo |
+| 12d.9a | Fees › Invoices: open an invoice, choose **Email**, add a message and send | First how many emails go out. The email greets the guardian by name in bold, says what it is for, then gives a short summary: amount owed, due date, learner, class, invoice number, total and paid. The fees themselves are only in the PDF. The invoice is attached as a PDF in the school's design, with its logo |
 | 12d.9b | Tick several invoices and choose **Email**; then clear them, filter by class and choose **Email all** | Only the ticked ones, then everything the filter finds. Cancelled invoices are never sent |
 | 12d.9c | The same with a learner whose guardians have no email address | The learner is named before sending and left out |
 | 12d.9d | Open the email of a guardian without portal access, then one with it | Only the second has a button that opens the invoice |

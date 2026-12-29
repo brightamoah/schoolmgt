@@ -37,12 +37,9 @@ const periodId = computed<string | undefined>({
 const selected = computed(() => periods.find(periodId.value));
 const seesAll = computed<boolean>(() => can("assessment.manage") || can("assessment.view"));
 
-const { data: classData, status: classStatus } = useFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
-  method: "GET",
+const { data: classData, status: classStatus } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   key: () => `academic-classes-${institution.id}-all`,
   query: { institution_id: institution.id },
-  lazy: true,
-  getCachedData: getCachedFetchData,
 });
 
 const classes = computed<ClassGroup[]>(() =>
@@ -66,12 +63,9 @@ const classId = computed<string | undefined>({
   }),
 });
 
-const { data, status, error, refresh } = useFetch<{ data: ClassResults }>("/api/assessment/results", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: ClassResults }>("/api/assessment/results", {
   key: () => `assessment-results-${classId.value}-${periodId.value}`,
   query: { institution_id: institution.id, class_group_id: classId, academic_period_id: periodId },
-  lazy: true,
-  getCachedData: getCachedFetchData,
   immediate: false,
   watch: false,
 });
@@ -82,7 +76,7 @@ watch([classId, periodId], () => {
 
 const results = computed<ClassResults | null>(() => data.value?.data ?? null);
 const loading = computed<boolean>(() =>
-  periods.loading.value || classStatus.value === "pending" || (status.value === "pending" && !results.value));
+  periods.loading.value || (classStatus.value === "pending" && !classData.value) || (status.value === "pending" && !results.value));
 
 const graded = computed<LearnerRow[]>(() => results.value?.learners.filter(learner => learner.average !== null) ?? []);
 

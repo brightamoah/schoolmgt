@@ -20,10 +20,8 @@ const { institutions } = useCurrentInstitution();
 
 type View = "directory" | "chart";
 
-const { data, status, error, refresh } = useFetch<{ data: Position[] }>("/api/organisation/positions", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: Position[] }>("/api/organisation/positions", {
   key: "organisation-positions",
-  lazy: true,
 });
 const positions = computed<Position[]>(() => data.value?.data ?? []);
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { apiEnvelopeSchema, isoDateSchema, tenantScopeSchema, uuidV7Schema } from "../common";
+import { apiEnvelopeSchema, compiled, isoDateSchema, tenantScopeSchema, uuidV7Schema } from "../common";
 import { learnerSexSchema } from "../student/learners";
 import {
   absenceReasonSchema,
@@ -52,11 +52,25 @@ const rangeMessage = {
 
 const classReportFields = {
   institution_id: uuidV7Schema,
-  class_group_id: uuidV7Schema,
+  /** One class, or every class of `academic_year_id` the person may see. */
+  class_group_id: uuidV7Schema.optional(),
+  academic_year_id: uuidV7Schema.optional(),
   ...rangeFields,
 };
 
-export const classReportQuerySchema = z.object(classReportFields).refine(validRange, rangeMessage);
+function oneScope(value: { class_group_id?: string | undefined; academic_year_id?: string | undefined }) {
+  return Boolean(value.class_group_id) !== Boolean(value.academic_year_id);
+}
+
+const scopeMessage = {
+  message: "Choose a class, or an academic year for all its classes.",
+  path: ["class_group_id"],
+};
+
+export const classReportQuerySchema = z
+  .object(classReportFields)
+  .refine(validRange, rangeMessage)
+  .refine(oneScope, scopeMessage);
 export type ClassReportQuery = z.infer<typeof classReportQuerySchema>;
 
 export const classReportWithTenantQuerySchema = z
@@ -65,7 +79,8 @@ export const classReportWithTenantQuerySchema = z
     ...attendanceActorSchema.shape,
     ...classReportFields,
   })
-  .refine(validRange, rangeMessage);
+  .refine(validRange, rangeMessage)
+  .refine(oneScope, scopeMessage);
 
 export const classReportLearnerSchema = z.object({
   learner_id: uuidV7Schema,
@@ -74,15 +89,24 @@ export const classReportLearnerSchema = z.object({
   last_name: z.string(),
   preferred_name: z.string().nullable(),
   sex: learnerSexSchema.nullable(),
+  class_name: z.string(),
   totals: attendanceTotalsSchema,
   /** At or below the school's low-attendance rate. */
   low: z.boolean(),
 });
 export type ClassReportLearner = z.infer<typeof classReportLearnerSchema>;
 
+export const classReportClassSchema = z.object({
+  id: uuidV7Schema,
+  name: z.string(),
+  registers: z.number().int().nonnegative(),
+  totals: attendanceTotalsSchema,
+});
+
 export const classReportSchema = z.object({
-  class_group_id: uuidV7Schema,
-  class_name: z.string(),
+  /** `null` for every class. */
+  class_group_id: uuidV7Schema.nullable(),
+  classes: z.array(classReportClassSchema),
   from: isoDateSchema,
   to: isoDateSchema,
   /** Submitted registers in the range; drafts are not counted. */
@@ -93,7 +117,7 @@ export const classReportSchema = z.object({
 });
 export type ClassReport = z.infer<typeof classReportSchema>;
 
-export const classReportResponseSchema = apiEnvelopeSchema(classReportSchema);
+export const classReportResponseSchema = compiled(apiEnvelopeSchema(classReportSchema));
 
 // ---------------------------------------------------------------------------------------------
 // Learner summary

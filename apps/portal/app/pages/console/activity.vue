@@ -14,11 +14,10 @@ const { t, locale } = useI18n();
 
 const PAGE_SIZE = 50;
 const page = ref<number>(1);
-const { data, status, error, refresh } = useFetch<ConsoleEventListResponse>("/api/platform/events", {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<ConsoleEventListResponse>("/api/platform/events", {
   key: () => `console-events-${page.value}`,
   query: computed(() => ({ page: page.value, page_size: PAGE_SIZE })),
-  lazy: true,
+  keepWithin: "all",
 });
 const events = computed<ConsoleEvent[]>(() => data.value?.data ?? []);
 

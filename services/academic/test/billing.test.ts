@@ -1,4 +1,17 @@
-import { currencyDigits, formatDocumentNumber, invoiceState, numberPatternProblem, toMinorUnits } from "@athena/contracts";
+import {
+  currencyDigits,
+  DEFAULT_NUMBER_FORMATS,
+  formatDocumentNumber,
+  insertNumberPatternToken,
+  invoiceState,
+  moveNumberPatternPart,
+  numberKindSchema,
+  numberPatternProblem,
+  parseNumberPatternParts,
+  removeNumberPatternPart,
+  saveNumberingRequestSchema,
+  toMinorUnits,
+} from "@athena/contracts";
 import { describe, expect, it } from "vitest";
 import { lastMonths, linesFor, planAllocations } from "../src/utils/billingRules";
 
@@ -68,6 +81,48 @@ describe("billing helpers", () => {
     expect(numberPatternProblem("{NUMBER}/{NUMBER}", "never")).toBe("number");
     expect(numberPatternProblem("INV<{NUMBER}>", "never")).toBe("characters");
     expect(numberPatternProblem("{CLASS}/{NUMBER}", "never")).toBe("characters");
+    // Admission numbers follow the rule of the learner form.
+    expect(numberPatternProblem("ADM {NUMBER}", "never")).toBeNull();
+    expect(numberPatternProblem("ADM {NUMBER}", "never", "admission")).toBe("admission");
+    expect(numberPatternProblem("/{CODE}/{NUMBER}", "never", "admission")).toBe("admission");
+    expect(numberPatternProblem("adm-{NUMBER}", "never", "admission")).toBeNull();
+  });
+
+  it("reorders, inserts and removes draggable pattern parts cleanly", () => {
+    expect(parseNumberPatternParts("INV/{CODE}/{YEAR}/{NUMBER}").parts.map(part => part.value)).toEqual([
+      "INV",
+      "{CODE}",
+      "{YEAR}",
+      "{NUMBER}",
+    ]);
+    // Drag Year before School code.
+    expect(moveNumberPatternPart("INV/{CODE}/{YEAR}/{NUMBER}", 2, 1)).toBe("INV/{YEAR}/{CODE}/{NUMBER}");
+    expect(moveNumberPatternPart("{CODE}/{YEAR}/{NUMBER}", 1, 0)).toBe("{YEAR}/{CODE}/{NUMBER}");
+    // Preserves hyphen or empty separators.
+    expect(moveNumberPatternPart("INV-{YEAR}-{NUMBER}", 1, 0)).toBe("{YEAR}-INV-{NUMBER}");
+    expect(insertNumberPatternToken("INV/{CODE}/{NUMBER}", "{YEAR}", 1)).toBe("INV/{YEAR}/{CODE}/{NUMBER}");
+    expect(insertNumberPatternToken("INV/{CODE}/{NUMBER}", "{MONTH}")).toBe("INV/{CODE}/{MONTH}/{NUMBER}");
+    expect(removeNumberPatternPart("INV/{CODE}/{YEAR}/{NUMBER}", 1)).toBe("INV/{YEAR}/{NUMBER}");
+    // Cannot remove {NUMBER}.
+    expect(removeNumberPatternPart("INV/{YEAR}/{NUMBER}", 2)).toBe("INV/{YEAR}/{NUMBER}");
+  });
+
+  it("gives every numbering kind a valid default and allows saving one item at a time", () => {
+    for (const kind of numberKindSchema.options) {
+      const format = DEFAULT_NUMBER_FORMATS[kind];
+      expect(numberPatternProblem(format.pattern, format.reset)).toBeNull();
+    }
+    const id = "01a29aed-32c6-7894-b461-0a320fd0265f";
+    expect(saveNumberingRequestSchema.safeParse({
+      institution_id: id,
+      admission: {
+        pattern: "{YEAR}/{CODE}/{NUMBER}",
+        digits: 4,
+        reset: "yearly",
+        next_number: null,
+      },
+    }).success).toBe(true);
+    expect(saveNumberingRequestSchema.safeParse({ institution_id: id }).success).toBe(false);
   });
 
   it("lists the last months", () => {

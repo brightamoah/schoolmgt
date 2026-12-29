@@ -25,10 +25,8 @@ const tab = ref<string>(route.query.tab === "attendance"
   ? "attendance"
   : "results");
 
-const { data: news } = useFetch<{ data: Announcement[] }>("/api/family/announcements", {
-  method: "GET",
+const { data: news } = useCachedFetch<{ data: Announcement[] }>("/api/family/announcements", {
   key: "family-announcements",
-  lazy: true,
   server: false,
 });
 const announcements = computed<Announcement[]>(() => news.value?.data ?? []);
@@ -40,11 +38,9 @@ function select(id: string) {
   });
 }
 
-const { data, status, error, refresh } = useFetch<{ data: FamilyPage }>(() => `/api/family/learners/${selectedId.value}`, {
-  method: "GET",
+const { data, status, error, refresh } = useCachedFetch<{ data: FamilyPage }>(() => `/api/family/learners/${selectedId.value}`, {
   key: () => `family-${selectedId.value}-${termId.value ?? "latest"}`,
   query: { academic_period_id: termId },
-  lazy: true,
   server: false,
   immediate: false,
   watch: false,

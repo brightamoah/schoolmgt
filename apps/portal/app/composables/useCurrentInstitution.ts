@@ -11,12 +11,9 @@ export function useCurrentInstitution() {
     maxAge: 60 * 60 * 24 * 365,
   });
 
-  const { data, status, error, refresh } = useFetch<InstitutionListResponse>("/api/institutions", {
-    method: "GET",
+  const { data, status, error, refresh } = useCachedFetch<InstitutionListResponse>("/api/institutions", {
     key: "institutions",
-    lazy: true,
     dedupe: "defer",
-    getCachedData: getCachedFetchData,
   });
 
   const institutions = computed<Institution[]>(() => data.value?.data ?? []);

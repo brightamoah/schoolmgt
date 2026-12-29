@@ -46,7 +46,11 @@ export type AttendanceSummary = {
 export function summariseMarks(statuses: Iterable<AttendanceStatus>): AttendanceSummary {
   const counts = emptyCounts();
   for (const status of statuses) counts[status]++;
+  return summariseCounts(counts);
+}
 
+/** The attendance rate and sums of marks that are already counted. */
+export function summariseCounts(counts: AttendanceCounts): AttendanceSummary {
   const attended = ATTENDED_STATUSES.reduce((sum, status) => sum + counts[status], 0);
   const authorised = AUTHORISED_STATUSES.reduce((sum, status) => sum + counts[status], 0);
   const unauthorised = counts.absent;

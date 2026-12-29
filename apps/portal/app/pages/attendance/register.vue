@@ -8,7 +8,7 @@ import type {
   RegisterSession,
 } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
-import { absenceReasonSchema, REASON_STATUSES, registerSessionSchema } from "@athena/contracts";
+import { absenceReasonSchema, localDate, REASON_STATUSES, registerSessionSchema } from "@athena/contracts";
 
 const { institution } = defineProps<{
   institution: Institution;
@@ -54,18 +54,15 @@ const session = computed<RegisterSession>(() => {
     : "daily";
 });
 
-const { data, status: fetchStatus, error, refresh } = useFetch<{ data: ClassRegister }>("/api/attendance/register", {
-  method: "GET",
-  key: () => `attendance-register-${classId.value}-${date.value ?? "today"}-${session.value}`,
+const { data, status: fetchStatus, error, refresh } = useCachedFetch<{ data: ClassRegister }>("/api/attendance/register", {
+  key: () => `attendance-register-${classId.value}-${date.value ?? localDate(institution.timezone)}-${session.value}`,
   query: {
     institution_id: institution.id,
     class_group_id: classId,
     date,
     session,
   },
-  lazy: true,
   immediate: Boolean(classId.value),
-  getCachedData: getCachedFetchData,
 });
 
 const register = ref<ClassRegister | null>(null);
@@ -114,6 +111,11 @@ function load(value: ClassRegister) {
 watch(() => data.value?.data, (value) => {
   if (value) load(value);
 }, { immediate: true });
+
+// Another date, session or class: what is on screen must not pass for it while it loads.
+watch([classId, date, session], () => {
+  if (!data.value) register.value = null;
+});
 
 const loading = computed<boolean>(() => fetchStatus.value === "pending" && !register.value);
 const editable = computed<boolean>(() => Boolean(register.value?.editable));
@@ -321,9 +323,6 @@ async function save(submit: boolean, reason: string | null) {
     load(result.data);
     correctionOpen.value = false;
     showResult(result);
-    if (result.data.status === "submitted" && submit) {
-      await refreshNuxtData(`attendance-day-${institution.id}-${result.data.date}`);
-    }
   }
   catch (failure) {
     const code = (failure as { data?: { statusText?: string } }).data?.statusText;
