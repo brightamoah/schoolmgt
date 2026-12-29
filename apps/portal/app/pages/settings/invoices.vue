@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { InvoiceDesign } from "@athena/contracts";
+import type { InvoiceDesign, Numbering } from "@athena/contracts";
 
 definePageMeta({
   middleware: ["auth", "permission"],
@@ -18,9 +18,26 @@ const { data, status, error, refresh } = useFetch<{ data: InvoiceDesign }>("/api
   immediate: Boolean(institutionId.value),
   getCachedData: getCachedFetchData,
 });
-useWhenSchoolKnown(institutionId, [refresh]);
+const {
+  data: numbering,
+  error: numberingError,
+  refresh: refreshNumbering,
+} = useFetch<{ data: Numbering }>("/api/fees/numbering", {
+  method: "GET",
+  key: () => `numbering-${institutionId.value}`,
+  query: { institution_id: institutionId },
+  lazy: true,
+  immediate: Boolean(institutionId.value),
+  getCachedData: getCachedFetchData,
+});
+useWhenSchoolKnown(institutionId, [refresh, refreshNumbering]);
 
-const loading = computed<boolean>(() => schoolLoading.value || (status.value === "pending" && !data.value));
+function reload() {
+  void refresh();
+  void refreshNumbering();
+}
+
+const loading = computed<boolean>(() => schoolLoading.value || (status.value === "pending" && !data.value) || (Boolean(current.value) && !numbering.value && !numberingError.value));
 </script>
 
 <template>
@@ -37,11 +54,11 @@ const loading = computed<boolean>(() => schoolLoading.value || (status.value ===
       />
 
       <AppLoadError
-        v-else-if="error"
+        v-else-if="error || numberingError"
         key="error"
         :title="t('settings.invoices.loadError')"
-        :error="error"
-        @retry="refresh()"
+        :error="error ?? numberingError"
+        @retry="reload"
       />
 
       <AppEmpty
@@ -53,13 +70,25 @@ const loading = computed<boolean>(() => schoolLoading.value || (status.value ===
         class="surface py-16"
       />
 
-      <FeesDesignForm
-        v-else-if="data"
+      <div
+        v-else-if="data && numbering"
         key="form"
-        :institution="current"
-        :design="data.data"
-        @saved="data = { data: $event }"
-      />
+        class="space-y-12"
+      >
+        <FeesNumberingForm
+          :key="current.id"
+          :institution="current"
+          :numbering="numbering.data"
+          @saved="numbering = { data: $event }"
+        />
+
+        <FeesDesignForm
+          :institution="current"
+          :design="data.data"
+          :number-format="numbering.data.invoice"
+          @saved="data = { data: $event }"
+        />
+      </div>
     </div>
   </div>
 </template>

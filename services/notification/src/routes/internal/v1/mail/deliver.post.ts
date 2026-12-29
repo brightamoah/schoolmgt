@@ -1,6 +1,7 @@
 import { deliverMailResponseSchema, mailJobSchema } from "@athena/contracts";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { readValidatedBody } from "nitro/h3";
+import { getBindings } from "../../../../utils/bindings";
 import { getDatabase } from "../../../../utils/db";
 import { deliverMail } from "../../../../utils/mailQueue";
 
@@ -19,7 +20,7 @@ export default defineHandler(async (event) => {
   const job = await readValidatedBody(event, mailJobSchema.parse);
   return deliverMailResponseSchema.parse({
     data: {
-      retry_in: await deliverMail(getDatabase(event), job),
+      retry_in: await deliverMail(getDatabase(event), getBindings(event).FILES, job),
     },
   });
 });

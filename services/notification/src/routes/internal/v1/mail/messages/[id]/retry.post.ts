@@ -41,7 +41,7 @@ export default defineHandler(async (event) => {
   await dispatchMail(event, [
     {
       tenantId,
-      ids: [id],
+      messages: [message],
     },
   ]);
   return retryMailResponseSchema.parse({

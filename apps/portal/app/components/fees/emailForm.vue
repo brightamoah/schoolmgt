@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { Institution, InvoiceMailPreview, InvoiceSelection } from "@athena/contracts";
-import { MAX_EMAIL_INVOICES } from "@athena/contracts";
+import { MAX_EMAIL_INVOICES, MAX_MAIL_LOGO } from "@athena/contracts";
 
 /** Emails invoices to the guardians who pay. Shows first who gets one, and who cannot be reached. */
 const { institution, selection } = defineProps<{
@@ -12,6 +12,7 @@ const open = defineModel<boolean>("open", { default: false });
 
 const { t } = useI18n();
 const { run, pending } = useApiAction();
+const { logoUrl } = useTenant();
 
 const note = ref<string>("");
 const preview = ref<InvoiceMailPreview | null>(null);
@@ -46,10 +47,23 @@ const facts = computed(() => preview.value
   : []);
 
 async function send() {
-  const result = await run(() => $fetch("/api/fees/invoices/email", {
-    method: "POST",
-    body: { institution_id: institution.id, selection, note: note.value },
-  }));
+  const result = await run(async () => {
+    const logo = logoUrl.value
+      ? await mailLogo(logoUrl.value)
+      : null;
+    return $fetch("/api/fees/invoices/email", {
+      method: "POST",
+      body: {
+        institution_id: institution.id,
+        selection,
+        note: note.value,
+        // Larger than the server takes only for a very unusual picture.
+        logo: logo && logo.length <= MAX_MAIL_LOGO
+          ? logo
+          : null,
+      },
+    });
+  });
   if (!result) return;
   open.value = false;
   emit("sent");

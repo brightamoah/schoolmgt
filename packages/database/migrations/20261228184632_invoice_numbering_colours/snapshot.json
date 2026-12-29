@@ -1,0 +1,474 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "90833e28-77f1-4110-bf63-a31275fabc0c",
+  "prevIds": [
+    "c7c7f547-cc16-4a2e-a342-e60da4d2b058"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "number_reset"
+      ],
+      "writes": [
+        "s|enum|billing.number_reset",
+        "n|enum|billing.number_reset",
+        "e|enum|billing.number_reset",
+        "n|type|billing.number_reset"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "notification",
+        "mail_template"
+      ],
+      "writes": [
+        "s|enum|notification.mail_template"
+      ],
+      "reads": [
+        "n|sch|notification"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "number_formats"
+      ],
+      "writes": [
+        "s|tbl|billing.number_formats",
+        "n|tbl|billing.number_formats",
+        "e|tbl|billing.number_formats",
+        "n|rel|billing.number_formats",
+        "n|type|billing.number_formats",
+        "n|rel|billing.number_formats_pkey"
+      ],
+      "reads": [
+        "n|sch|billing",
+        "n|enum|billing.number_kind",
+        "n|enum|billing.number_reset"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "billing",
+        "invoice_designs",
+        "paid_color"
+      ],
+      "writes": [
+        "s|col|billing.invoice_designs.paid_color",
+        "n|col|billing.invoice_designs.paid_color",
+        "e|col|billing.invoice_designs.paid_color"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_designs",
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "billing",
+        "invoice_designs",
+        "balance_color"
+      ],
+      "writes": [
+        "s|col|billing.invoice_designs.balance_color",
+        "n|col|billing.invoice_designs.balance_color",
+        "e|col|billing.invoice_designs.balance_color"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_designs",
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "number_formats",
+        "billing_number_formats_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_number_formats_unique",
+        "n|idx|billing.billing_number_formats_unique",
+        "e|idx|billing.billing_number_formats_unique",
+        "n|rel|billing.billing_number_formats_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.number_formats",
+        "n|sch|billing",
+        "n|col|billing.number_formats.tenant_id",
+        "n|col|billing.number_formats.institution_id",
+        "n|col|billing.number_formats.kind"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoice_designs"
+      ],
+      "writes": [
+        "s|ck|billing.invoice_designs.billing_invoice_designs_amount_colors_check",
+        "n|ck|billing.invoice_designs.billing_invoice_designs_amount_colors_check",
+        "e|ck|billing.invoice_designs.billing_invoice_designs_amount_colors_check",
+        "n|con|billing.invoice_designs.billing_invoice_designs_amount_colors_check"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_designs",
+        "n|sch|billing",
+        "n|col|billing.invoice_designs.paid_color",
+        "n|col|billing.invoice_designs.balance_color"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "number_formats"
+      ],
+      "writes": [
+        "s|pol|billing.number_formats.tenant_isolation",
+        "n|pol|billing.number_formats.tenant_isolation",
+        "e|pol|billing.number_formats.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.number_formats",
+        "n|sch|billing",
+        "e|rls|billing.number_formats"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "number_formats",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "number_reset",
+        "values": [
+          "yearly",
+          "never"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "paid_color",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "balance_color",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "kind",
+        "type": "number_kind",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "pattern",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "digits",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "reset",
+        "type": "number_reset",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "billing_number_formats_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "kind",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "number_formats_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "billing_invoice_designs_amount_colors_check",
+        "value": "(\"paid_color\" is null or \"paid_color\" ~ '^#[0-9a-f]{6}$') and (\"balance_color\" is null or \"balance_color\" ~ '^#[0-9a-f]{6}$')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "billing_number_formats_pattern_check",
+        "value": "position('{NUMBER}' in \"pattern\") > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "billing_number_formats_digits_check",
+        "value": "\"digits\" between 1 and 8",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"number_formats\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"number_formats\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"notification\",\"mail_template\"]",
+      "set": {
+        "values": [
+          "verify_email",
+          "complete_signup",
+          "account_exists",
+          "reset_password",
+          "password_changed",
+          "invitation",
+          "application_received",
+          "application_update",
+          "notice",
+          "invoice",
+          "mail_test"
+        ]
+      }
+    }
+  ]
+}

@@ -6,6 +6,8 @@ export type InvoiceDesignValues = Pick<
   | "layout"
   | "paperSize"
   | "accentColor"
+  | "paidColor"
+  | "balanceColor"
   | "showLogo"
   | "showContact"
   | "showBalance"

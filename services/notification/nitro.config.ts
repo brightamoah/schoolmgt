@@ -8,6 +8,11 @@ export default defineConfig({
   cloudflare: { deployConfig: false },
   // `pnpm dev` runs in Node, so requests share one database connection. Deployed, it runs on Workers.
   devServer: { runner: "node-worker" },
+  $development: {
+    handlers: [
+      { route: "/**", middleware: true, handler: "./src/dev/bindings.ts" },
+    ],
+  },
   runtimeConfig: {
     // Shared secret required on every /internal/** request (NITRO_INTERNAL_SERVICE_TOKEN).
     internalServiceToken: "",

@@ -18,11 +18,21 @@ export type InvoiceLayout = z.infer<typeof invoiceLayoutSchema>;
 export const paperSizeSchema = z.enum(["a4", "a5", "letter"]);
 export type PaperSize = z.infer<typeof paperSizeSchema>;
 
+const colorSchema = z.string().regex(/^#[0-9a-f]{6}$/).nullable();
+
+/** Amounts already paid, and amounts still owed, until a school chooses its own colours. */
+export const DEFAULT_PAID_COLOR = "#15803d";
+export const DEFAULT_BALANCE_COLOR = "#dc2626";
+
 const designFields = {
   layout: invoiceLayoutSchema,
   paper_size: paperSizeSchema,
   /** `#rrggbb`, or null to follow the school's own colour. */
-  accent_color: z.string().regex(/^#[0-9a-f]{6}$/).nullable(),
+  accent_color: colorSchema,
+  /** What was paid; null is `DEFAULT_PAID_COLOR`. */
+  paid_color: colorSchema,
+  /** What is still owed; null is `DEFAULT_BALANCE_COLOR`. */
+  balance_color: colorSchema,
   show_logo: z.boolean(),
   /** Address, phone, email and website of the school. */
   show_contact: z.boolean(),
@@ -45,6 +55,8 @@ export const DEFAULT_INVOICE_DESIGN: InvoiceDesign = {
   layout: "classic",
   paper_size: "a4",
   accent_color: null,
+  paid_color: null,
+  balance_color: null,
   show_logo: true,
   show_contact: true,
   show_balance: true,
@@ -53,6 +65,17 @@ export const DEFAULT_INVOICE_DESIGN: InvoiceDesign = {
   footer_note: null,
   signature_label: null,
 };
+
+/** The colours of a paid and an owed amount. An owed amount of zero counts as paid. */
+export function amountColors(design: Pick<InvoiceDesign, "paid_color" | "balance_color">, balanceMinor: number) {
+  const paid = design.paid_color ?? DEFAULT_PAID_COLOR;
+  return {
+    paid,
+    balance: balanceMinor > 0
+      ? design.balance_color ?? DEFAULT_BALANCE_COLOR
+      : paid,
+  };
+}
 
 export const invoiceDesignResponseSchema = apiEnvelopeSchema(invoiceDesignSchema);
 export const invoiceDesignQuerySchema = z.object({ institution_id: uuidV7Schema });

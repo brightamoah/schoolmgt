@@ -323,6 +323,8 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 42. **Mail goes through the queue.** Portal code uses `sendNotices()` for families (`server/utils/notices.ts`) or
     `queueMail()`; identity uses `sendAuthMail()`. Only call `mail/send` when somebody waits for the mail server's
     answer. Addresses stay on the server. Say that emails are on their way, never that they arrived.
+    An invoice is drawn by `invoiceSheet.vue` on screen and by `services/notification/src/utils/pdf/invoice.ts` in
+    emails: change both together. Invoice and receipt numbers only come from `takeNumbers()`.
 43. **Scripts and connections to other addresses need the content security policy**
     (`server/utils/contentSecurity.ts`). Never add `'unsafe-inline'` to `script-src`.
 44. **PDFs and printing use `<AppPdfActions>`**, never `window.print()`. Design the document in HTML; no gradients,

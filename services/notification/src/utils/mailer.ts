@@ -1,10 +1,12 @@
 import type { SmtpConfig } from "../types/mail";
 
-type OutgoingMail = {
+export type OutgoingMail = {
   to: string;
   subject: string;
   text: string;
   html: string;
+  /** `content` is base64. */
+  attachments?: { filename: string; content: string; mimeType: string }[];
 };
 
 type DeliveryResult = {
@@ -57,6 +59,7 @@ export async function sendSmtpMails(
           from: config.fromEmail,
           subject: mail.subject,
           text: mail.text,
+          attachments: mail.attachments?.map(file => file.filename),
         }),
       );
 
@@ -88,6 +91,9 @@ export async function sendSmtpMails(
           subject: mail.subject,
           text: mail.text,
           html: mail.html,
+          ...(mail.attachments
+            ? { attachments: mail.attachments }
+            : {}),
           ...(config.replyTo
             ? {
                 reply: { email: config.replyTo },

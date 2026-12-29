@@ -55,13 +55,6 @@ export function discountAmount(discount: BulkDiscount, totalMinor: number): numb
     : Math.round(totalMinor * discount.percent / 100);
 }
 
-export function formatBillingNumber(kind: "invoice" | "receipt", institutionCode: string, year: number, sequence: number) {
-  const prefix = kind === "invoice"
-    ? "INV"
-    : "RCT";
-  return `${prefix}/${institutionCode.trim().toUpperCase()}/${year}/${String(sequence).padStart(5, "0")}`;
-}
-
 /** The six months up to and including the month of `today`, oldest first. */
 export function lastMonths(today: string, count = 6): string[] {
   const year = Number(today.slice(0, 4));

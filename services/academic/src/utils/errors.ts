@@ -299,6 +299,8 @@ export const billingErrors = {
   audienceTooLarge: () =>
     unprocessable("AUDIENCE_TOO_LARGE", "That is too many learners at once. Choose some levels or classes instead."),
   dueDatePast: () => unprocessable("DUE_DATE_PAST", "The due date cannot be in the past."),
+  numberUsed: (number: string) => conflict("NUMBER_USED", `The number ${number} was already used.`, { number }),
+  numbersUsed: () => conflict("NUMBERS_USED", "The next numbers were all used already. Choose a higher next number."),
   discountTooLarge: () => unprocessable("DISCOUNT_TOO_LARGE", "The discount is more than the invoice total."),
   paymentNotFound: () => notFound("PAYMENT_NOT_FOUND", "The payment was not found."),
   paymentReversed: () => conflict("PAYMENT_REVERSED", "This payment was already reversed."),

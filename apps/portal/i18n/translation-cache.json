@@ -9016,14 +9016,6 @@
       "sourceHash": "164f6c3ca069cf285e6faad8a375583912c0314a9691569cd39ae3741695ef3b",
       "value": "Format US Letter"
     },
-    "settings.invoices.ownColour": {
-      "sourceHash": "612aad5da800e609ff165ab6bc887909d6bdc9e0cc291fbc30a25f59f26a2f41",
-      "value": "Utilisez une autre couleur"
-    },
-    "settings.invoices.ownColourHint": {
-      "sourceHash": "f6a116de54e9634058cdb51bc2526bf1ae54a6d414fea65270b6a26f33c826b4",
-      "value": "Sinon, les factures reprennent les couleurs de votre établissement."
-    },
     "settings.invoices.show_logo": {
       "sourceHash": "a6f42209639273c192d38c47bf3cd4b9a58fd5e493e875b55c2147afb7235a89",
       "value": "Afficher le logo"
@@ -9096,10 +9088,6 @@
       "sourceHash": "b832002da297545ff2c6cc36303a5f9b9779a2d7e47ba81c07ef86aca92181c0",
       "value": "Facture"
     },
-    "fees.document.number": {
-      "sourceHash": "85149f36226f35d3c565e5f0daa1f79788dc6e182e78446be70563af4834679f",
-      "value": "Numéro de facture"
-    },
     "fees.document.issued": {
       "sourceHash": "0221e487518899121b2b17d411ac0d041807a8f9c33a835a47d67021243b4345",
       "value": "Publié"
@@ -9109,16 +9097,16 @@
       "value": "À payer"
     },
     "fees.document.billTo": {
-      "sourceHash": "9ec7811889396dc7d77dce8d8fb3ec23a97ade2b03bb45ddd56edf846ec52c2d",
-      "value": "Projet de loi visant à"
+      "sourceHash": "3f1399f43c1dd8b53e284b3fb0266e36c77543f92a20d73aa6abf92ebbd1bf5f",
+      "value": "Facture pour"
     },
     "fees.document.paid": {
-      "sourceHash": "9c2bd022b7e527a710ba56e477e9398ec626bccc2dd5073b70e9e1a32f06243b",
-      "value": "Déjà payé"
+      "sourceHash": "fb81b961af456e5e748db7e1b1bff9a5e621b62718234c1937738d1adc317a17",
+      "value": "Rémunéré"
     },
     "fees.document.balance": {
-      "sourceHash": "739ae933545c5e8b5a6375bd1a37e1c906fa49cf9203b20e2edea773ee6b8e39",
-      "value": "Solde dû"
+      "sourceHash": "0f60c2b78798007e7842a245ad1d0efdb85b7b5e9dc12ec71a145b9fe20195db",
+      "value": "Solde restant dû"
     },
     "fees.document.howToPay": {
       "sourceHash": "b14371b2ba8f507cf1d35c37ab21068e8b91cd3416b349298c0719411ff65de4",
@@ -16189,8 +16177,8 @@
       "value": "Envoyer les factures par e-mail aux tuteurs"
     },
     "fees.email.description": {
-      "sourceHash": "c7a523b880df0d3d6d4850a879c5435898a820d18034bd976f167f757b9171f4",
-      "value": "Chaque facture est envoyée aux tuteurs qui se chargent du paiement, ou à la personne de contact principale si personne n'est désigné."
+      "sourceHash": "bffede99c409ddea174e0294b775fa206fe749a7fb3fb6e00423e200b511a1f0",
+      "value": "Chaque facture est envoyée au format PDF aux tuteurs chargés du paiement, ou à la personne de contact principale si personne n'est indiqué."
     },
     "fees.email.facts.invoices": {
       "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
@@ -16359,6 +16347,170 @@
     "charts.open": {
       "sourceHash": "4ce4be089b7fa798012497dd5326529f8c3ff61f0e1452d158eb02aaee744af3",
       "value": "Afficher ce qui se cache derrière {name}"
+    },
+    "common.colourCode": {
+      "sourceHash": "3a26d695a38a4d5b8c6b2364b80854bc218f1fe79afcce1981d0f9c3d68392de",
+      "value": "Code couleur"
+    },
+    "common.useDefault": {
+      "sourceHash": "a769cedc799260e81ce23b3fc1533ae48004f6ab25f0dffcc783d95fea378e19",
+      "value": "Utiliser les paramètres par défaut"
+    },
+    "apiErrors.NUMBER_USED": {
+      "sourceHash": "8019992403a21c864cb7a93850ef6ab29fde513b530d0d0164c9d75aed7f90ac",
+      "value": "Le numéro {number} a déjà été utilisé. Choisissez un numéro supérieur."
+    },
+    "apiErrors.NUMBERS_USED": {
+      "sourceHash": "8ab8d4b675651ed35b27e5e2dcb92f6801cbe2bdfd118261bfd4d2da16ae36f2",
+      "value": "Les nombres suivants ont tous déjà été utilisés. Choisissez un nombre suivant plus élevé."
+    },
+    "settings.invoices.accent_color": {
+      "sourceHash": "d21426ea83487f557c11c5b8c201db23cb7a33a8247fa1bb3a3110ee39725fe7",
+      "value": "Couleur principale"
+    },
+    "settings.invoices.paid_color": {
+      "sourceHash": "8ceb7388d9421123180b9baddea01efae6ce7f96ec4dd006d2f5f68b183a2351",
+      "value": "Montant versé"
+    },
+    "settings.invoices.balance_color": {
+      "sourceHash": "0f60c2b78798007e7842a245ad1d0efdb85b7b5e9dc12ec71a145b9fe20195db",
+      "value": "Solde restant dû"
+    },
+    "settings.invoices.schoolColour": {
+      "sourceHash": "b72ef5a11829198de11f74bcdef4de715e9415b8cc795407f069a8b2fd5e8891",
+      "value": "Couleur de l'école"
+    },
+    "settings.invoices.defaultPaid": {
+      "sourceHash": "d486dfbd5fb578340bccbdd0a662527eab38550648d5f44517e5ac71b8824703",
+      "value": "Vert"
+    },
+    "settings.invoices.defaultBalance": {
+      "sourceHash": "ba19e9c3d5f49882ddaafed4f286a8a81491150426d321179270e27e74a89097",
+      "value": "Rouge"
+    },
+    "settings.numbering.title": {
+      "sourceHash": "7b3ffc4c2065fc3cba13a8506106240bb8cf557bbe944b9ba6011f20bec97958",
+      "value": "Numérotation"
+    },
+    "settings.numbering.description": {
+      "sourceHash": "6e1453325010dd2061a317188c60d6f1d62b4cd60778b00f64d766ef71057c07",
+      "value": "Comment sont numérotées les nouvelles factures et les nouveaux reçus. Les numéros déjà attribués restent inchangés."
+    },
+    "settings.numbering.kinds.invoice": {
+      "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
+      "value": "Factures"
+    },
+    "settings.numbering.kinds.receipt": {
+      "sourceHash": "60a627df404ab04f31238e82b09d8ec375d51ea160d65b1b76a413812dd86a7e",
+      "value": "Reçus"
+    },
+    "settings.numbering.next.invoice": {
+      "sourceHash": "5670e027a81079558af00a97cb7326bbf4f906b2d616b5820d502fd00ef14623",
+      "value": "Prochaine facture"
+    },
+    "settings.numbering.next.receipt": {
+      "sourceHash": "37d79c8263e364a63f22133171e5cb8407b29f8052f9926e48a9dc3a8f5c8c17",
+      "value": "Prochain ticket de caisse"
+    },
+    "settings.numbering.format": {
+      "sourceHash": "2f343666aaa88c44430b12e6ab8a29591a069de76541125e83ff1b5acc367bf2",
+      "value": "Format"
+    },
+    "settings.numbering.tokens.CODE": {
+      "sourceHash": "c725cf83bd230538bf162ed93c38fea46f45e981f7bc6ae40c5be08983aba4a4",
+      "value": "Code de l'établissement"
+    },
+    "settings.numbering.tokens.YEAR": {
+      "sourceHash": "89f6832560dec0b7f8721d1fe3ba0b5036a5d1464ce4339bb16c3e1485bfec34",
+      "value": "Année"
+    },
+    "settings.numbering.tokens.YY": {
+      "sourceHash": "b696c6b93a2e4edb1b7795acab348939d094952333065e53b871123f371477e3",
+      "value": "Année courte"
+    },
+    "settings.numbering.tokens.MONTH": {
+      "sourceHash": "310ca503ef36f177ddbc760463fcaec1edc6eca12bfd590ad7bb244b31e59543",
+      "value": "Mois"
+    },
+    "settings.numbering.tokens.NUMBER": {
+      "sourceHash": "bd82cf16699be29ec05cbb763199c12f0dced428dde8381dbdd31c1d5dd0e8d4",
+      "value": "Nombre"
+    },
+    "settings.numbering.nextNumber": {
+      "sourceHash": "a12c8065beb3836776b5a24c183b8534a6477f9f778821a72548bd5608eb19b0",
+      "value": "Numéro suivant"
+    },
+    "settings.numbering.digits": {
+      "sourceHash": "9cd500d3d69fb10aef3e08720fe7ee668cf59e01ece5be0b45de91753d0fd7ec",
+      "value": "Chiffres"
+    },
+    "settings.numbering.reset": {
+      "sourceHash": "ce3d843ea3eba387b24e5632e809ccd0f66b46b6e44c8f3d3bb00526185304d8",
+      "value": "Compter"
+    },
+    "settings.numbering.resets.yearly": {
+      "sourceHash": "83d9d96797f7725a8949b39caf2c85ea8e77a12503e7a2f839e77961a2ac359d",
+      "value": "Recommencer à 1 chaque année"
+    },
+    "settings.numbering.resets.never": {
+      "sourceHash": "47d8c1532c6a16db9fe65cb52f901d39590f08138c7945ed5348113c55ba4ff3",
+      "value": "Ne recommence jamais"
+    },
+    "settings.numbering.problems.number": {
+      "sourceHash": "e27e611b34fba54838dd31610c4d01dba76f6716062bc003530bae6d352e8996",
+      "value": "Ajoutez ce nombre une seule fois."
+    },
+    "settings.numbering.problems.characters": {
+      "sourceHash": "f6a6a9c19eb4c8323dfdcadd953944c4411be2c1345a6fcd54aab5ca7a23d914",
+      "value": "N'utilisez que des lettres, des chiffres, des espaces et les caractères / - _ . #"
+    },
+    "settings.numbering.problems.year": {
+      "sourceHash": "a497224b5716d5201fe2470bb7b0bea7e19e7910844d12553109694c649eb8e5",
+      "value": "Ajoutez l'année, ou choisissez de ne jamais recommencer. Sinon, l'année suivante, les mêmes chiffres s'afficheront à nouveau."
+    },
+    "settings.numbering.confirmTitle": {
+      "sourceHash": "e5a3ed8585ec5db1fbc6360f81274d789b943e3ded7ffc48265a7fdccf74c395",
+      "value": "Modifier la numérotation ?"
+    },
+    "settings.numbering.confirmText": {
+      "sourceHash": "912098d5404e462565fe9c1dbff79660ddd47541eaa35ac54eaa4a4780720358",
+      "value": "Les nouvelles factures et les nouveaux reçus porteront désormais ces numéros."
+    },
+    "fees.document.class": {
+      "sourceHash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd",
+      "value": "Classe"
+    },
+    "fees.document.admission": {
+      "sourceHash": "24c7b0f45438125e6cb6bdb56fde486f69cc4bc232e62314a4b772182dcb8ab2",
+      "value": "N° d'enregistrement"
+    },
+    "audit.actions.fees_numbering_put": {
+      "sourceHash": "190698aa056733073c0b4f556a3fd7a9985e7a52748f8fee863c0892ce637a70",
+      "value": "Modification de la numérotation des factures et des reçus"
+    },
+    "toasts.done.fees_numbering_put.title": {
+      "sourceHash": "6dcbe2a48f7bcaf0ac9d68c7c8f294226937f1ad6ae4b51cd1514f246bb10c97",
+      "value": "Numérotation enregistrée"
+    },
+    "toasts.done.fees_numbering_put.description": {
+      "sourceHash": "9606eb707fe5c9d77f97b7986e80755d8b385022fa8011084a924ea0875bdebc",
+      "value": "Les nouvelles factures et les nouveaux reçus l'utiliseront désormais."
+    },
+    "placeholders.numberFormat": {
+      "sourceHash": "aeff27b971e389407a14d8f12acbc92b02f81197ee42c7e40e59c01dacd6d42f",
+      "value": "par exemple : INV/ et les éléments ci-dessous"
+    },
+    "placeholders.nextNumber": {
+      "sourceHash": "b1fd798deb7acfa0f1338602cee435d3f774e0f29d0ef7102c21e07d52fa740c",
+      "value": "par exemple 1"
+    },
+    "placeholders.digits": {
+      "sourceHash": "e6d53f2e5db0aed7de7881907fa3ece8fe6b6e6d71e93c9ebde199523c92406f",
+      "value": "par exemple 5"
+    },
+    "settings.numbering.common": {
+      "sourceHash": "099831971c86881b048518a53f884027bc478e48bc72fb0ab75b7aa9f376cbb2",
+      "value": "Formats courants"
     }
   },
   "es": {
@@ -25378,14 +25530,6 @@
       "sourceHash": "164f6c3ca069cf285e6faad8a375583912c0314a9691569cd39ae3741695ef3b",
       "value": "Formato carta estadounidense"
     },
-    "settings.invoices.ownColour": {
-      "sourceHash": "612aad5da800e609ff165ab6bc887909d6bdc9e0cc291fbc30a25f59f26a2f41",
-      "value": "Utiliza un color diferente"
-    },
-    "settings.invoices.ownColourHint": {
-      "sourceHash": "f6a116de54e9634058cdb51bc2526bf1ae54a6d414fea65270b6a26f33c826b4",
-      "value": "Por lo demás, las facturas se adaptan al color de tu colegio."
-    },
     "settings.invoices.show_logo": {
       "sourceHash": "a6f42209639273c192d38c47bf3cd4b9a58fd5e493e875b55c2147afb7235a89",
       "value": "Mostrar el logotipo"
@@ -25458,10 +25602,6 @@
       "sourceHash": "b832002da297545ff2c6cc36303a5f9b9779a2d7e47ba81c07ef86aca92181c0",
       "value": "Factura"
     },
-    "fees.document.number": {
-      "sourceHash": "85149f36226f35d3c565e5f0daa1f79788dc6e182e78446be70563af4834679f",
-      "value": "Número de factura"
-    },
     "fees.document.issued": {
       "sourceHash": "0221e487518899121b2b17d411ac0d041807a8f9c33a835a47d67021243b4345",
       "value": "Publicado"
@@ -25471,16 +25611,16 @@
       "value": "A pagar"
     },
     "fees.document.billTo": {
-      "sourceHash": "9ec7811889396dc7d77dce8d8fb3ec23a97ade2b03bb45ddd56edf846ec52c2d",
-      "value": "Proyecto de ley para"
+      "sourceHash": "3f1399f43c1dd8b53e284b3fb0266e36c77543f92a20d73aa6abf92ebbd1bf5f",
+      "value": "Factura por"
     },
     "fees.document.paid": {
-      "sourceHash": "9c2bd022b7e527a710ba56e477e9398ec626bccc2dd5073b70e9e1a32f06243b",
-      "value": "Ya pagado"
+      "sourceHash": "fb81b961af456e5e748db7e1b1bff9a5e621b62718234c1937738d1adc317a17",
+      "value": "Remunerado"
     },
     "fees.document.balance": {
-      "sourceHash": "739ae933545c5e8b5a6375bd1a37e1c906fa49cf9203b20e2edea773ee6b8e39",
-      "value": "Importe pendiente de pago"
+      "sourceHash": "0f60c2b78798007e7842a245ad1d0efdb85b7b5e9dc12ec71a145b9fe20195db",
+      "value": "Saldo pendiente"
     },
     "fees.document.howToPay": {
       "sourceHash": "b14371b2ba8f507cf1d35c37ab21068e8b91cd3416b349298c0719411ff65de4",
@@ -32551,8 +32691,8 @@
       "value": "Enviar las facturas por correo electrónico a los tutores"
     },
     "fees.email.description": {
-      "sourceHash": "c7a523b880df0d3d6d4850a879c5435898a820d18034bd976f167f757b9171f4",
-      "value": "Cada factura se envía a los tutores, que son quienes la pagan, o a la persona de contacto principal cuando no se ha indicado a nadie."
+      "sourceHash": "bffede99c409ddea174e0294b775fa206fe749a7fb3fb6e00423e200b511a1f0",
+      "value": "Cada factura se envía en formato PDF a los tutores que realizan el pago o, si no se ha indicado a nadie en concreto, a la persona de contacto principal."
     },
     "fees.email.facts.invoices": {
       "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
@@ -32721,6 +32861,170 @@
     "charts.open": {
       "sourceHash": "4ce4be089b7fa798012497dd5326529f8c3ff61f0e1452d158eb02aaee744af3",
       "value": "Mostrar lo que hay detrás de {name}"
+    },
+    "common.colourCode": {
+      "sourceHash": "3a26d695a38a4d5b8c6b2364b80854bc218f1fe79afcce1981d0f9c3d68392de",
+      "value": "Código de colores"
+    },
+    "common.useDefault": {
+      "sourceHash": "a769cedc799260e81ce23b3fc1533ae48004f6ab25f0dffcc783d95fea378e19",
+      "value": "Utilizar el valor por defecto"
+    },
+    "apiErrors.NUMBER_USED": {
+      "sourceHash": "8019992403a21c864cb7a93850ef6ab29fde513b530d0d0164c9d75aed7f90ac",
+      "value": "El número {number} ya se ha utilizado. Elige un número superior."
+    },
+    "apiErrors.NUMBERS_USED": {
+      "sourceHash": "8ab8d4b675651ed35b27e5e2dcb92f6801cbe2bdfd118261bfd4d2da16ae36f2",
+      "value": "Los siguientes números ya se han utilizado todos. Elige un número siguiente más alto."
+    },
+    "settings.invoices.accent_color": {
+      "sourceHash": "d21426ea83487f557c11c5b8c201db23cb7a33a8247fa1bb3a3110ee39725fe7",
+      "value": "Color principal"
+    },
+    "settings.invoices.paid_color": {
+      "sourceHash": "8ceb7388d9421123180b9baddea01efae6ce7f96ec4dd006d2f5f68b183a2351",
+      "value": "Importe abonado"
+    },
+    "settings.invoices.balance_color": {
+      "sourceHash": "0f60c2b78798007e7842a245ad1d0efdb85b7b5e9dc12ec71a145b9fe20195db",
+      "value": "Saldo pendiente"
+    },
+    "settings.invoices.schoolColour": {
+      "sourceHash": "b72ef5a11829198de11f74bcdef4de715e9415b8cc795407f069a8b2fd5e8891",
+      "value": "Color del colegio"
+    },
+    "settings.invoices.defaultPaid": {
+      "sourceHash": "d486dfbd5fb578340bccbdd0a662527eab38550648d5f44517e5ac71b8824703",
+      "value": "Verde"
+    },
+    "settings.invoices.defaultBalance": {
+      "sourceHash": "ba19e9c3d5f49882ddaafed4f286a8a81491150426d321179270e27e74a89097",
+      "value": "Rojo"
+    },
+    "settings.numbering.title": {
+      "sourceHash": "7b3ffc4c2065fc3cba13a8506106240bb8cf557bbe944b9ba6011f20bec97958",
+      "value": "Numeración"
+    },
+    "settings.numbering.description": {
+      "sourceHash": "6e1453325010dd2061a317188c60d6f1d62b4cd60778b00f64d766ef71057c07",
+      "value": "Cómo se numeran las nuevas facturas y los nuevos recibos. Los números ya asignados se mantienen tal y como están."
+    },
+    "settings.numbering.kinds.invoice": {
+      "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
+      "value": "Facturas"
+    },
+    "settings.numbering.kinds.receipt": {
+      "sourceHash": "60a627df404ab04f31238e82b09d8ec375d51ea160d65b1b76a413812dd86a7e",
+      "value": "Recibos"
+    },
+    "settings.numbering.next.invoice": {
+      "sourceHash": "5670e027a81079558af00a97cb7326bbf4f906b2d616b5820d502fd00ef14623",
+      "value": "Próxima factura"
+    },
+    "settings.numbering.next.receipt": {
+      "sourceHash": "37d79c8263e364a63f22133171e5cb8407b29f8052f9926e48a9dc3a8f5c8c17",
+      "value": "Siguiente recibo"
+    },
+    "settings.numbering.format": {
+      "sourceHash": "2f343666aaa88c44430b12e6ab8a29591a069de76541125e83ff1b5acc367bf2",
+      "value": "Formato"
+    },
+    "settings.numbering.tokens.CODE": {
+      "sourceHash": "c725cf83bd230538bf162ed93c38fea46f45e981f7bc6ae40c5be08983aba4a4",
+      "value": "Código del centro"
+    },
+    "settings.numbering.tokens.YEAR": {
+      "sourceHash": "89f6832560dec0b7f8721d1fe3ba0b5036a5d1464ce4339bb16c3e1485bfec34",
+      "value": "Año"
+    },
+    "settings.numbering.tokens.YY": {
+      "sourceHash": "b696c6b93a2e4edb1b7795acab348939d094952333065e53b871123f371477e3",
+      "value": "Año corto"
+    },
+    "settings.numbering.tokens.MONTH": {
+      "sourceHash": "310ca503ef36f177ddbc760463fcaec1edc6eca12bfd590ad7bb244b31e59543",
+      "value": "Mes"
+    },
+    "settings.numbering.tokens.NUMBER": {
+      "sourceHash": "bd82cf16699be29ec05cbb763199c12f0dced428dde8381dbdd31c1d5dd0e8d4",
+      "value": "Número"
+    },
+    "settings.numbering.nextNumber": {
+      "sourceHash": "a12c8065beb3836776b5a24c183b8534a6477f9f778821a72548bd5608eb19b0",
+      "value": "Siguiente número"
+    },
+    "settings.numbering.digits": {
+      "sourceHash": "9cd500d3d69fb10aef3e08720fe7ee668cf59e01ece5be0b45de91753d0fd7ec",
+      "value": "Dígitos"
+    },
+    "settings.numbering.reset": {
+      "sourceHash": "ce3d843ea3eba387b24e5632e809ccd0f66b46b6e44c8f3d3bb00526185304d8",
+      "value": "Contar"
+    },
+    "settings.numbering.resets.yearly": {
+      "sourceHash": "83d9d96797f7725a8949b39caf2c85ea8e77a12503e7a2f839e77961a2ac359d",
+      "value": "Volver a empezar desde el 1 cada año"
+    },
+    "settings.numbering.resets.never": {
+      "sourceHash": "47d8c1532c6a16db9fe65cb52f901d39590f08138c7945ed5348113c55ba4ff3",
+      "value": "Nunca volver a empezar"
+    },
+    "settings.numbering.problems.number": {
+      "sourceHash": "e27e611b34fba54838dd31610c4d01dba76f6716062bc003530bae6d352e8996",
+      "value": "Suma el número una vez."
+    },
+    "settings.numbering.problems.characters": {
+      "sourceHash": "f6a6a9c19eb4c8323dfdcadd953944c4411be2c1345a6fcd54aab5ca7a23d914",
+      "value": "Utiliza únicamente letras, números, espacios y / - _ . #"
+    },
+    "settings.numbering.problems.year": {
+      "sourceHash": "a497224b5716d5201fe2470bb7b0bea7e19e7910844d12553109694c649eb8e5",
+      "value": "Añade el año o elige no volver a empezar nunca más. De lo contrario, el año que viene se repetirán los mismos números."
+    },
+    "settings.numbering.confirmTitle": {
+      "sourceHash": "e5a3ed8585ec5db1fbc6360f81274d789b943e3ded7ffc48265a7fdccf74c395",
+      "value": "¿Cambiamos la numeración?"
+    },
+    "settings.numbering.confirmText": {
+      "sourceHash": "912098d5404e462565fe9c1dbff79660ddd47541eaa35ac54eaa4a4780720358",
+      "value": "A partir de ahora, las nuevas facturas y recibos utilizarán estos números."
+    },
+    "fees.document.class": {
+      "sourceHash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd",
+      "value": "Clase"
+    },
+    "fees.document.admission": {
+      "sourceHash": "24c7b0f45438125e6cb6bdb56fde486f69cc4bc232e62314a4b772182dcb8ab2",
+      "value": "N.º de admisión"
+    },
+    "audit.actions.fees_numbering_put": {
+      "sourceHash": "190698aa056733073c0b4f556a3fd7a9985e7a52748f8fee863c0892ce637a70",
+      "value": "Se ha modificado la numeración de las facturas y los recibos"
+    },
+    "toasts.done.fees_numbering_put.title": {
+      "sourceHash": "6dcbe2a48f7bcaf0ac9d68c7c8f294226937f1ad6ae4b51cd1514f246bb10c97",
+      "value": "Numeración guardada"
+    },
+    "toasts.done.fees_numbering_put.description": {
+      "sourceHash": "9606eb707fe5c9d77f97b7986e80755d8b385022fa8011084a924ea0875bdebc",
+      "value": "A partir de ahora, se utilizará en las nuevas facturas y recibos."
+    },
+    "placeholders.numberFormat": {
+      "sourceHash": "aeff27b971e389407a14d8f12acbc92b02f81197ee42c7e40e59c01dacd6d42f",
+      "value": "p. ej., INV/ y las partes que aparecen a continuación"
+    },
+    "placeholders.nextNumber": {
+      "sourceHash": "b1fd798deb7acfa0f1338602cee435d3f774e0f29d0ef7102c21e07d52fa740c",
+      "value": "p. ej., 1"
+    },
+    "placeholders.digits": {
+      "sourceHash": "e6d53f2e5db0aed7de7881907fa3ece8fe6b6e6d71e93c9ebde199523c92406f",
+      "value": "p. ej., 5"
+    },
+    "settings.numbering.common": {
+      "sourceHash": "099831971c86881b048518a53f884027bc478e48bc72fb0ab75b7aa9f376cbb2",
+      "value": "Formatos habituales"
     }
   }
 }

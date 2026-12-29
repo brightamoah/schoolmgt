@@ -43,6 +43,9 @@ export const paymentStatusEnum = billingSchema.enum("payment_status", ["recorded
 
 export const billingNumberKindEnum = billingSchema.enum("number_kind", ["invoice", "receipt"]);
 
+/** When counting starts again at 1. */
+export const numberResetEnum = billingSchema.enum("number_reset", ["yearly", "never"]);
+
 export const invoiceLayoutEnum = billingSchema.enum("invoice_layout", ["classic", "banner", "centered"]);
 
 export const paperSizeEnum = billingSchema.enum("paper_size", ["a4", "a5", "letter"]);

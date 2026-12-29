@@ -1,3 +1,4 @@
+import type { QueuedMessage } from "../../../../utils/deliveryRules";
 import { withMailWorker } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { deleteOldMail, listOverdueMail, releaseStuckMail } from "../../../../queries/notification/mailMessages";
@@ -30,14 +31,14 @@ export default defineHandler(async (event) => {
     };
   });
 
-  const groups = new Map<string, string[]>();
-  for (const { id, tenantId } of overdue) {
+  const groups = new Map<string, QueuedMessage[]>();
+  for (const { id, tenantId, template } of overdue) {
     groups.set(tenantId, [
       ...groups.get(tenantId) ?? [],
-      id,
+      { id, template },
     ]);
   }
-  await dispatchMail(event, [...groups].map(([tenantId, ids]) => ({ tenantId, ids })));
+  await dispatchMail(event, [...groups].map(([tenantId, messages]) => ({ tenantId, messages })));
   return {
     data: { queued: overdue.length, deleted },
   };

@@ -1,23 +1,15 @@
 import type { MailTemplate, ThemePrimaryColor } from "@athena/contracts";
-import type { EmailColors } from "./emailColors";
+import type { PageOptions } from "./emailLayout";
 import { emailColors } from "./emailColors";
+import { escapeHtml, layout } from "./emailLayout";
 
-type RenderedMail = {
+export type RenderedMail = {
   subject: string;
   text: string;
   html: string;
 };
 
 type TemplateData = Record<string, string>;
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 function value(data: TemplateData, key: string, fallback: string): string {
   const candidate = data[key]?.trim();
@@ -26,79 +18,8 @@ function value(data: TemplateData, key: string, fallback: string): string {
     : fallback;
 }
 
-/** `label<tab>value` per line, as a table in the email's own words. */
-function readPairs(text: string): [string, string][] {
-  return text.split("\n").filter(Boolean).map((line) => {
-    const [label = "", ...rest] = line.split("\t");
-    return [
-      label,
-      rest.join(" "),
-    ];
-  });
-}
-
-function pairTable(rows: [string, string][], totals: [string, string][]): string {
-  if (rows.length + totals.length === 0) return "";
-  const row = ([label, text]: [string, string], isTotal: boolean) => {
-    const weight = isTotal
-      ? "font-weight:600;color:#1f2328"
-      : "color:#57606a";
-    return `<tr><td style="padding:8px 12px 8px 0;border-top:1px solid #d8dee4;${weight}">${escapeHtml(label)}</td>`
-      + `<td align="right" style="padding:8px 0;border-top:1px solid #d8dee4;white-space:nowrap;${isTotal
-        ? "font-weight:600"
-        : ""}">${escapeHtml(text)}</td></tr>`;
-  };
-  return `<table width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 0;font-size:14px;line-height:1.5;border-bottom:1px solid #d8dee4">${
-    rows.map(item => row(item, false)).join("")}${totals.map(item => row(item, true)).join("")}</table>`;
-}
-
-interface PageOptions {
-  tenantName: string;
-  heading: string;
-  body: string;
-  actionLabel?: string;
-  actionUrl?: string;
-  footnote: string;
-}
-
-function layout(options: PageOptions, colors: EmailColors): string {
-  const tenant = escapeHtml(options.tenantName);
-  const action
-    = options.actionUrl && options.actionLabel
-      ? `<p style="margin:28px 0"><a href="${escapeHtml(options.actionUrl)}" style="background:${colors.button};color:${colors.buttonText};padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block">${escapeHtml(options.actionLabel)}</a></p>
-         <p style="font-size:13px;color:#57606a;margin:0 0 8px">If the button does not work, copy this link into your browser:</p>
-         <p style="font-size:13px;word-break:break-all;margin:0"><a href="${escapeHtml(options.actionUrl)}" style="color:${colors.link}">${escapeHtml(options.actionUrl)}</a></p>`
-      : "";
-
-  return `<!doctype html>
-<html lang="en">
-  <body style="margin:0;padding:0;background:#f6f8fa;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2328">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px">
-      <tr>
-        <td align="center">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #d8dee4;border-radius:8px">
-            <tr>
-              <td style="padding:28px 32px">
-                <p style="font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:#57606a;margin:0 0 20px">${tenant}</p>
-                <h1 style="font-size:22px;line-height:1.3;margin:0 0 16px">${escapeHtml(options.heading)}</h1>
-                <div style="font-size:15px;line-height:1.6">${options.body}</div>
-                ${action}
-                <p style="font-size:13px;line-height:1.6;color:#57606a;margin:24px 0 0;border-top:1px solid #d8dee4;padding-top:16px">${options.footnote}</p>
-              </td>
-            </tr>
-          </table>
-          <p style="font-size:12px;color:#8b949e;margin:16px 0 0">${tenant === "Athena"
-            ? "Sent by Athena."
-            : `Sent by Athena for ${tenant}.`}</p>
-        </td>
-      </tr>
-    </table>
-  </body>
-</html>`;
-}
-
 /** `color` is the school's primary colour; `brand` is the application's own. */
-export function renderMail(template: MailTemplate, data: TemplateData, color: ThemePrimaryColor): RenderedMail {
+export function renderMail(template: Exclude<MailTemplate, "invoice">, data: TemplateData, color: ThemePrimaryColor): RenderedMail {
   const colors = emailColors[color];
   const page = (options: PageOptions) => layout(options, colors);
   const tenantName = value(data, "tenant_name", "Athena");
@@ -311,8 +232,6 @@ export function renderMail(template: MailTemplate, data: TemplateData, color: Th
 
     case "notice": {
       const message = value(data, "message", "");
-      const rows = readPairs(value(data, "rows", ""));
-      const totals = readPairs(value(data, "totals", ""));
       const heading = value(data, "heading", `News from ${tenantName}`);
       const footnote = value(data, "footnote", `You receive this because ${tenantName} has you as a guardian.`);
       return {
@@ -322,15 +241,6 @@ export function renderMail(template: MailTemplate, data: TemplateData, color: Th
           `Hello ${recipient},`,
           "",
           message,
-          ...(rows.length + totals.length > 0
-            ? [
-                "",
-                ...[
-                  ...rows,
-                  ...totals,
-                ].map(([label, text]) => `${label}: ${text}`),
-              ]
-            : []),
           ...(actionUrl
             ? ["", actionUrl]
             : []),
@@ -341,8 +251,7 @@ export function renderMail(template: MailTemplate, data: TemplateData, color: Th
           tenantName,
           heading,
           body: `<p style="margin:0 0 12px">Hello ${escapeHtml(recipient)},</p>
-                 <p style="margin:0;white-space:pre-line">${escapeHtml(message)}</p>
-                 ${pairTable(rows, totals)}`,
+                 <p style="margin:0;white-space:pre-line">${escapeHtml(message)}</p>`,
           actionLabel: value(data, "action_label", "Open Athena"),
           actionUrl,
           footnote: escapeHtml(footnote),

@@ -98,7 +98,9 @@
         "title": "PDF not made",
         "description": "Check your connection and try again."
       }
-    }
+    },
+    "colourCode": "Colour code",
+    "useDefault": "Use default"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -1272,7 +1274,9 @@
     "ANNOUNCEMENT_EMAIL_NOT_STARTED": "The emails could not be started. Try again in a minute.",
     "MAIL_NOT_FOUND": "This email is no longer in the list.",
     "MAIL_TOO_OLD": "The link in this email no longer works. Ask for a new one instead.",
-    "MAIL_NOT_FAILED": "This email did not fail, so it is not sent again."
+    "MAIL_NOT_FAILED": "This email did not fail, so it is not sent again.",
+    "NUMBER_USED": "The number {number} was already used. Choose a higher next number.",
+    "NUMBERS_USED": "The next numbers were all used already. Choose a higher next number."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -1789,8 +1793,6 @@
         "a5": "A5 (half of A4)",
         "letter": "US Letter"
       },
-      "ownColour": "Use a different colour",
-      "ownColourHint": "Otherwise invoices follow your school colour.",
       "show_logo": "Show the logo",
       "show_contact": "Show address and contact details",
       "show_balance": "Show what is paid and still owed",
@@ -1805,7 +1807,48 @@
         "title": "Term 1 fees",
         "learner": "Ama Mensah",
         "class": "Primary 4"
-      }
+      },
+      "accent_color": "Main colour",
+      "paid_color": "Paid amount",
+      "balance_color": "Outstanding balance",
+      "schoolColour": "School colour",
+      "defaultPaid": "Green",
+      "defaultBalance": "Red"
+    },
+    "numbering": {
+      "title": "Numbering",
+      "description": "How new invoices and receipts are numbered. Numbers already given stay as they are.",
+      "kinds": {
+        "invoice": "Invoices",
+        "receipt": "Receipts"
+      },
+      "next": {
+        "invoice": "Next invoice",
+        "receipt": "Next receipt"
+      },
+      "format": "Format",
+      "common": "Common formats",
+      "tokens": {
+        "CODE": "School code",
+        "YEAR": "Year",
+        "YY": "Short year",
+        "MONTH": "Month",
+        "NUMBER": "Number"
+      },
+      "nextNumber": "Next number",
+      "digits": "Digits",
+      "reset": "Counting",
+      "resets": {
+        "yearly": "Start again at 1 every year",
+        "never": "Never start again"
+      },
+      "problems": {
+        "number": "Add the number once.",
+        "characters": "Use only letters, digits, spaces and / - _ . #",
+        "year": "Add the year, or choose to never start again. Otherwise next year repeats the same numbers."
+      },
+      "confirmTitle": "Change the numbering?",
+      "confirmText": "New invoices and receipts use these numbers from now on."
     }
   },
   "academics": {
@@ -3624,13 +3667,14 @@
     },
     "document": {
       "heading": "Invoice",
-      "number": "Invoice number",
       "issued": "Issued",
       "due": "Due",
-      "billTo": "Bill to",
-      "paid": "Already paid",
-      "balance": "Balance due",
-      "howToPay": "How to pay"
+      "billTo": "Invoice for",
+      "paid": "Paid",
+      "balance": "Outstanding balance",
+      "howToPay": "How to pay",
+      "class": "Class",
+      "admission": "Admission no."
     },
     "export": {
       "title": "Invoices",
@@ -3691,7 +3735,7 @@
       "action": "Email",
       "all": "Email all",
       "title": "Email invoices to guardians",
-      "description": "Each invoice goes to the guardians who pay, or to the main contact when nobody is marked.",
+      "description": "Each invoice goes as a PDF to the guardians who pay, or to the main contact when nobody is marked.",
       "facts": {
         "invoices": "Invoices",
         "emails": "Emails",
@@ -4362,7 +4406,8 @@
       "family_learners_absences_post": "Reported an absence",
       "fees_reminders_post": "Sent fee reminders",
       "platform_schools_status_put": "Changed a school's access",
-      "admin_mail_messages_retry_post": "Sent a failed email again"
+      "admin_mail_messages_retry_post": "Sent a failed email again",
+      "fees_numbering_put": "Changed the invoice and receipt numbering"
     },
     "exportLimitTitle": "The export is incomplete",
     "details": "What was recorded for this change."
@@ -5072,6 +5117,10 @@
       "admin_mail_messages_retry_post": {
         "title": "Email on its way",
         "description": "“{name}” is tried again now."
+      },
+      "fees_numbering_put": {
+        "title": "Numbering saved",
+        "description": "New invoices and receipts use it from now on."
       }
     },
     "failed": {
@@ -5215,7 +5264,10 @@
     "pasteMarks": "Admission number and mark",
     "declineReason": "e.g. We could not confirm that you work at this school",
     "schoolRequestNote": "e.g. How many learners you have, and when you want to start",
-    "invoiceNote": "e.g. The office is open until 4 pm for payments."
+    "invoiceNote": "e.g. The office is open until 4 pm for payments.",
+    "numberFormat": "e.g. INV/ and the parts below",
+    "nextNumber": "e.g. 1",
+    "digits": "e.g. 5"
   },
   "confirm": {
     "confirm": {

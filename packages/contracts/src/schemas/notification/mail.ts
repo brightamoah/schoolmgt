@@ -1,5 +1,7 @@
 import { z } from "zod";
+import { mailLogoSchema } from "../billing/invoiceMail";
 import { apiEnvelopeSchema, emailSchema, paginatedSchema, paginationQuerySchema, uuidV7Schema } from "../common";
+import { mailInvoiceSchema } from "./invoiceMail";
 
 export const mailTemplateSchema = z.enum([
   "verify_email",
@@ -11,6 +13,7 @@ export const mailTemplateSchema = z.enum([
   "application_received",
   "application_update",
   "notice",
+  "invoice",
   "mail_test",
 ]);
 
@@ -28,6 +31,7 @@ export const mailPurposeOf: Record<MailTemplate, MailPurpose> = {
   reset_password: "account",
   password_changed: "account",
   notice: "account",
+  invoice: "account",
   mail_test: "account",
   invitation: "invitation",
   application_received: "admissions",
@@ -63,7 +67,8 @@ export const sendMailRequestSchema = z.object({
   /** Null for the system's own mail (the owner console), which always uses the application's server. */
   tenant_id: uuidV7Schema.nullable(),
   to: emailSchema,
-  template: mailTemplateSchema,
+  /** Invoices only go through the queue, which draws their PDF. */
+  template: mailTemplateSchema.exclude(["invoice"]),
   data: mailTemplateDataSchema.default({}),
 });
 
@@ -76,12 +81,18 @@ export const queueMailRequestSchema = z.object({
   tenant_id: uuidV7Schema,
   /** What these emails belong to, such as an announcement. */
   batch_id: uuidV7Schema.nullish().transform(value => value ?? null),
+  /** Printed on the PDF of every invoice in this request. */
+  logo: mailLogoSchema.nullish().transform(value => value ?? null),
   messages: z.array(z.object({
     to: emailSchema,
     template: mailTemplateSchema,
     data: mailTemplateDataSchema.default({}),
+    /** Only for the `invoice` template, which needs it instead of `data`. */
+    invoice: mailInvoiceSchema.optional(),
     /** The same key is never queued twice. */
     dedupe_key: z.string().max(400).optional(),
+  }).refine(message => (message.template === "invoice") === Boolean(message.invoice), {
+    message: "An invoice email needs its invoice, and no other email has one.",
   })).min(1).max(MAIL_QUEUE_LIMIT),
 });
 export type QueueMailRequest = z.input<typeof queueMailRequestSchema>;

@@ -98,7 +98,9 @@
         "title": "PDF non créé",
         "description": "Vérifiez votre connexion et réessayez."
       }
-    }
+    },
+    "colourCode": "Code couleur",
+    "useDefault": "Utiliser les paramètres par défaut"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -1272,7 +1274,9 @@
     "ANNOUNCEMENT_EMAIL_NOT_STARTED": "L'envoi des e-mails n'a pas pu être lancé. Veuillez réessayer dans une minute.",
     "MAIL_NOT_FOUND": "Cette adresse e-mail ne figure plus dans la liste.",
     "MAIL_TOO_OLD": "Le lien figurant dans cet e-mail ne fonctionne plus. Demandez-en un nouveau à la place.",
-    "MAIL_NOT_FAILED": "Cet e-mail a bien été envoyé ; il ne sera donc pas renvoyé."
+    "MAIL_NOT_FAILED": "Cet e-mail a bien été envoyé ; il ne sera donc pas renvoyé.",
+    "NUMBER_USED": "Le numéro {number} a déjà été utilisé. Choisissez un numéro supérieur.",
+    "NUMBERS_USED": "Les nombres suivants ont tous déjà été utilisés. Choisissez un nombre suivant plus élevé."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -1789,8 +1793,6 @@
         "a5": "A5 (la moitié d'un A4)",
         "letter": "Format US Letter"
       },
-      "ownColour": "Utilisez une autre couleur",
-      "ownColourHint": "Sinon, les factures reprennent les couleurs de votre établissement.",
       "show_logo": "Afficher le logo",
       "show_contact": "Afficher l'adresse et les coordonnées",
       "show_balance": "Afficher les montants déjà payés et ceux restant dus",
@@ -1805,7 +1807,48 @@
         "title": "Frais d'inscription pour le 1er trimestre",
         "learner": "Ama Mensah",
         "class": "CM1"
-      }
+      },
+      "accent_color": "Couleur principale",
+      "paid_color": "Montant versé",
+      "balance_color": "Solde restant dû",
+      "schoolColour": "Couleur de l'école",
+      "defaultPaid": "Vert",
+      "defaultBalance": "Rouge"
+    },
+    "numbering": {
+      "title": "Numérotation",
+      "description": "Comment sont numérotées les nouvelles factures et les nouveaux reçus. Les numéros déjà attribués restent inchangés.",
+      "kinds": {
+        "invoice": "Factures",
+        "receipt": "Reçus"
+      },
+      "next": {
+        "invoice": "Prochaine facture",
+        "receipt": "Prochain ticket de caisse"
+      },
+      "format": "Format",
+      "common": "Formats courants",
+      "tokens": {
+        "CODE": "Code de l'établissement",
+        "YEAR": "Année",
+        "YY": "Année courte",
+        "MONTH": "Mois",
+        "NUMBER": "Nombre"
+      },
+      "nextNumber": "Numéro suivant",
+      "digits": "Chiffres",
+      "reset": "Compter",
+      "resets": {
+        "yearly": "Recommencer à 1 chaque année",
+        "never": "Ne recommence jamais"
+      },
+      "problems": {
+        "number": "Ajoutez ce nombre une seule fois.",
+        "characters": "N'utilisez que des lettres, des chiffres, des espaces et les caractères / - _ . #",
+        "year": "Ajoutez l'année, ou choisissez de ne jamais recommencer. Sinon, l'année suivante, les mêmes chiffres s'afficheront à nouveau."
+      },
+      "confirmTitle": "Modifier la numérotation ?",
+      "confirmText": "Les nouvelles factures et les nouveaux reçus porteront désormais ces numéros."
     }
   },
   "academics": {
@@ -3624,13 +3667,14 @@
     },
     "document": {
       "heading": "Facture",
-      "number": "Numéro de facture",
       "issued": "Publié",
       "due": "À payer",
-      "billTo": "Projet de loi visant à",
-      "paid": "Déjà payé",
-      "balance": "Solde dû",
-      "howToPay": "Comment payer"
+      "billTo": "Facture pour",
+      "paid": "Rémunéré",
+      "balance": "Solde restant dû",
+      "howToPay": "Comment payer",
+      "class": "Classe",
+      "admission": "N° d'enregistrement"
     },
     "export": {
       "title": "Factures",
@@ -3691,7 +3735,7 @@
       "action": "E-mail",
       "all": "Envoyer un e-mail à tous",
       "title": "Envoyer les factures par e-mail aux tuteurs",
-      "description": "Chaque facture est envoyée aux tuteurs qui se chargent du paiement, ou à la personne de contact principale si personne n'est désigné.",
+      "description": "Chaque facture est envoyée au format PDF aux tuteurs chargés du paiement, ou à la personne de contact principale si personne n'est indiqué.",
       "facts": {
         "invoices": "Factures",
         "emails": "E-mails",
@@ -4362,7 +4406,8 @@
       "family_learners_absences_post": "A signalé une absence",
       "fees_reminders_post": "Envoi de rappels de paiement",
       "platform_schools_status_put": "Modification des droits d'accès d'un établissement scolaire",
-      "admin_mail_messages_retry_post": "J'ai de nouveau envoyé un e-mail qui n'est pas arrivé à destination"
+      "admin_mail_messages_retry_post": "J'ai de nouveau envoyé un e-mail qui n'est pas arrivé à destination",
+      "fees_numbering_put": "Modification de la numérotation des factures et des reçus"
     },
     "exportLimitTitle": "L'exportation est incomplète",
     "details": "Quelles informations ont été consignées concernant cette modification ?"
@@ -5072,6 +5117,10 @@
       "admin_mail_messages_retry_post": {
         "title": "L'e-mail est en cours d'envoi",
         "description": "On tente à nouveau « {name} »."
+      },
+      "fees_numbering_put": {
+        "title": "Numérotation enregistrée",
+        "description": "Les nouvelles factures et les nouveaux reçus l'utiliseront désormais."
       }
     },
     "failed": {
@@ -5215,7 +5264,10 @@
     "pasteMarks": "Numéro d'inscription et note",
     "declineReason": "Par exemple : nous n'avons pas pu confirmer que vous travaillez dans cet établissement.",
     "schoolRequestNote": "Par exemple : combien d'apprenants vous avez et quand vous souhaitez commencer",
-    "invoiceNote": "Par exemple : le bureau est ouvert jusqu'à 16 h pour les paiements."
+    "invoiceNote": "Par exemple : le bureau est ouvert jusqu'à 16 h pour les paiements.",
+    "numberFormat": "par exemple : INV/ et les éléments ci-dessous",
+    "nextNumber": "par exemple 1",
+    "digits": "par exemple 5"
   },
   "confirm": {
     "confirm": {

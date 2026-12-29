@@ -1,8 +1,11 @@
-import type { MailJob, MailMessage, QueueMailRequest } from "@athena/contracts";
+import type { MailJob, MailMessage, queueMailRequestSchema } from "@athena/contracts";
 import type { Database } from "@athena/database";
+import type { R2Bucket } from "@cloudflare/workers-types";
 import type { H3Event } from "nitro/h3";
+import type { z } from "zod";
 import type { NewMailMessage } from "../queries/notification/mailMessages";
-import { MAIL_BATCH, mailPurposeOf, mailTemplateDataSchema } from "@athena/contracts";
+import type { QueuedMessage } from "./deliveryRules";
+import { mailPurposeOf } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { decryptSecret, encryptSecret } from "@athena/platform";
 import {
@@ -14,12 +17,13 @@ import {
 import { findTenantPrimaryColor } from "../queries/tenant/tenants";
 import { getBindings } from "./bindings";
 import { getDatabase } from "./db";
-import { chunk, isShortLived, nextRetry } from "./deliveryRules";
+import { chunk, isShortLived, mailJobIds, nextRetry } from "./deliveryRules";
 import { getMailKeyring } from "./keyring";
 import { resolveMailConfig } from "./mailConfig";
+import { createMailBuilder, mailSubject, storedMail } from "./mailContent";
 import { sendSmtpMails } from "./mailer";
+import { saveMailLogo } from "./mailLogo";
 import { requirePublicSmtpHost } from "./smtpHost";
-import { renderMail } from "./templates";
 
 /** The words of an email are bound to their school, like its SMTP password. */
 function messageContext(tenantId: string): string {
@@ -33,13 +37,16 @@ function describeError(error: unknown): string {
 }
 
 /** Saves the emails first, then hands their ids to the queue: nothing is lost if the queue is down. */
-export async function queueMail(event: H3Event, input: Required<Pick<QueueMailRequest, "tenant_id" | "messages">> & { batch_id: string | null }): Promise<number> {
+export async function queueMail(event: H3Event, input: z.output<typeof queueMailRequestSchema>): Promise<number> {
   const { tenant_id: tenantId } = input;
   const db = getDatabase(event);
   const keyring = getMailKeyring();
+  const logoKey = input.logo
+    ? await saveMailLogo(event, tenantId, input.logo)
+    : null;
   const values = await Promise.all(input.messages.map(async (message): Promise<NewMailMessage> => {
-    const data = message.data ?? {};
-    const { ciphertext } = await encryptSecret(JSON.stringify(data), {
+    const stored = storedMail(message, logoKey);
+    const { ciphertext } = await encryptSecret(JSON.stringify(stored), {
       keyring,
       context: messageContext(tenantId),
     });
@@ -47,23 +54,23 @@ export async function queueMail(event: H3Event, input: Required<Pick<QueueMailRe
       tenantId,
       template: message.template,
       recipient: message.to,
-      subject: renderMail(message.template, data, "brand").subject,
+      subject: mailSubject(message.template, stored),
       batchId: input.batch_id,
       dedupeKey: message.dedupe_key ?? null,
       dataCiphertext: ciphertext,
     };
   }));
-  const ids = await withTenant(db, tenantId, tx => insertMailMessages(tx, values));
+  const messages = await withTenant(db, tenantId, tx => insertMailMessages(tx, values));
   await dispatchMail(event, [
-    { tenantId, ids },
+    { tenantId, messages },
   ]);
-  return ids.length;
+  return messages.length;
 }
 
 /** Hands saved emails to the queue. Without one (development) or when it refuses, they are sent from here. */
-export async function dispatchMail(event: H3Event, groups: { tenantId: string; ids: string[] }[]): Promise<void> {
-  const jobs = groups.flatMap(({ tenantId, ids }) =>
-    chunk(ids, MAIL_BATCH).map((part): MailJob => ({ tenant_id: tenantId, ids: part })));
+export async function dispatchMail(event: H3Event, groups: { tenantId: string; messages: QueuedMessage[] }[]): Promise<void> {
+  const jobs = groups.flatMap(({ tenantId, messages }) =>
+    mailJobIds(messages).map((part): MailJob => ({ tenant_id: tenantId, ids: part })));
   if (jobs.length === 0) return;
 
   const queue = getBindings(event).MAIL_QUEUE;
@@ -83,18 +90,20 @@ export async function dispatchMail(event: H3Event, groups: { tenantId: string; i
       }
     }
   }
-  if (refused.length > 0) void event.req.waitUntil?.(deliverHere(getDatabase(event), refused));
+  if (refused.length > 0) void event.req.waitUntil?.(deliverHere(event, refused));
 }
 
-async function deliverHere(db: Database, jobs: MailJob[]): Promise<void> {
+async function deliverHere(event: H3Event, jobs: MailJob[]): Promise<void> {
+  const db = getDatabase(event);
+  const files = getBindings(event).FILES;
   for (const job of jobs) {
     try {
-      let wait = await deliverMail(db, job);
+      let wait = await deliverMail(db, files, job);
       // On Cloudflare the regular check picks up what is left; a request cannot wait that long.
       while (import.meta.dev && wait !== null) {
         const pause = wait * 1000;
         await new Promise(resolve => setTimeout(resolve, pause));
-        wait = await deliverMail(db, job);
+        wait = await deliverMail(db, files, job);
       }
     }
     catch (error) {
@@ -107,7 +116,7 @@ async function deliverHere(db: Database, jobs: MailJob[]): Promise<void> {
 }
 
 /** Sends what is due and returns the seconds until the next try, or null when nothing is left to do. */
-export async function deliverMail(db: Database, { tenant_id: tenantId, ids }: MailJob): Promise<number | null> {
+export async function deliverMail(db: Database, files: R2Bucket | undefined, { tenant_id: tenantId, ids }: MailJob): Promise<number | null> {
   const claimed = await withTenant(db, tenantId, tx => claimMailMessages(tx, tenantId, ids, new Date()));
   if (claimed.length === 0) return null;
 
@@ -126,16 +135,15 @@ export async function deliverMail(db: Database, { tenant_id: tenantId, ids }: Ma
       }));
       if (resolved.source === "tenant") await requirePublicSmtpHost(resolved.smtp.host);
       const keyring = getMailKeyring();
+      const build = createMailBuilder(files, tenantId, color);
       const mails = await Promise.all(rows.map(async (row) => {
-        const data = mailTemplateDataSchema.parse(JSON.parse(
-          await decryptSecret(row.dataCiphertext ?? "", {
-            keyring,
-            context: messageContext(tenantId),
-          }),
-        ));
+        const stored: unknown = JSON.parse(await decryptSecret(row.dataCiphertext ?? "", {
+          keyring,
+          context: messageContext(tenantId),
+        }));
         return {
           to: row.recipient,
-          ...renderMail(row.template, data, color),
+          ...await build(row.template, stored),
         };
       }));
       const results = await sendSmtpMails(resolved.smtp, mails);

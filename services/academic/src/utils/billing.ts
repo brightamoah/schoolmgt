@@ -48,7 +48,6 @@ import {
   markInvoiceCancelled,
   markPaymentReversed,
   replaceAllocations,
-  reserveNumbers,
   setInvoiceAmounts,
   sumBilledByMonth,
   sumInvoicesByCategory,
@@ -69,7 +68,8 @@ import {
   replaceFeeDetails,
   updateFeeStructure,
 } from "../queries/billing/fees";
-import { discountAmount, formatBillingNumber, lastMonths, linesFor, planAllocations } from "./billingRules";
+import { takeNumbers } from "./billingNumbers";
+import { discountAmount, lastMonths, linesFor, planAllocations } from "./billingRules";
 import { academicErrors, billingErrors, studentErrors } from "./errors";
 
 type LearnerSummaryRow = Pick<InvoiceRow["learner"], "id" | "firstName" | "middleName" | "lastName" | "admissionNumber"> & {
@@ -305,17 +305,7 @@ async function issueBatch(
 ) {
   if (due.length === 0) return;
   const tenantId = input.tenant_id;
-  const calendarYear = Number(input.today.slice(0, 4));
-  const first = await reserveNumbers(
-    db,
-    {
-      tenantId,
-      institutionId: input.institution_id,
-      kind: "invoice",
-      year: calendarYear,
-    },
-    due.length,
-  );
+  const numbers = await takeNumbers(db, "invoice", input, due.length);
   await insertInvoices(db, due.map((item, index) => ({
     values: {
       tenantId,
@@ -323,7 +313,7 @@ async function issueBatch(
       learnerId: item.learner.id,
       feeStructureId: batch.feeStructureId,
       academicYearId: batch.academicYearId,
-      invoiceNumber: formatBillingNumber("invoice", input.institution_code, calendarYear, first + index),
+      invoiceNumber: numbers[index]!,
       title: batch.title,
       currency: batch.currency,
       issuedOn: input.today,
@@ -474,24 +464,14 @@ export async function createInvoice(db: DbClient, input: CreateInvoiceRequest & 
   const tenantId = input.tenant_id;
   if (input.due_on < input.today) throw billingErrors.dueDatePast();
   await lockAccount(db, tenantId, input.learner_id, input.institution_id);
-  const year = Number(input.today.slice(0, 4));
-  const sequence = await reserveNumbers(
-    db,
-    {
-      tenantId,
-      institutionId: input.institution_id,
-      kind: "invoice",
-      year,
-    },
-    1,
-  );
+  const [number] = await takeNumbers(db, "invoice", input, 1);
   const [id] = await insertInvoices(db, [
     {
       values: {
         tenantId,
         institutionId: input.institution_id,
         learnerId: input.learner_id,
-        invoiceNumber: formatBillingNumber("invoice", input.institution_code, year, sequence),
+        invoiceNumber: number!,
         title: input.title,
         currency: input.currency,
         issuedOn: input.today,
@@ -620,22 +600,12 @@ export async function recordPayment(
   const repeated = await findPaymentByRequest(db, tenantId, input.request_id);
   if (repeated) return samePayment(repeated, input);
 
-  const year = Number(input.today.slice(0, 4));
-  const sequence = await reserveNumbers(
-    db,
-    {
-      tenantId,
-      institutionId: input.institution_id,
-      kind: "receipt",
-      year,
-    },
-    1,
-  );
+  const [number] = await takeNumbers(db, "receipt", input, 1);
   const created = await insertPayment(db, {
     tenantId,
     institutionId: input.institution_id,
     learnerId: input.learner_id,
-    receiptNumber: formatBillingNumber("receipt", input.institution_code, year, sequence),
+    receiptNumber: number!,
     requestId: input.request_id,
     currency: input.currency,
     amountMinor: input.amount_minor,

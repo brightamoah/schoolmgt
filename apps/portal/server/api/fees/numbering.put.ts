@@ -1,0 +1,18 @@
+import { numberingResponseSchema, saveNumberingRequestSchema } from "@athena/contracts";
+import { defineHandler, readValidatedBody } from "nuxt/server";
+
+export default defineHandler(async (event) => {
+  const input = await readValidatedBody(event, saveNumberingRequestSchema.parse);
+  const { tenantId, context } = await requireBilling(event, "finance.manage", input.institution_id);
+
+  return billingRequest(
+    event,
+    tenantId,
+    {
+      method: "PUT",
+      path: "numbering",
+      body: { ...input, institution_code: context.institution_code, today: context.today },
+    },
+    payload => numberingResponseSchema.parse(payload),
+  );
+});

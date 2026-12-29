@@ -1,6 +1,6 @@
-import { currencyDigits, invoiceState, toMinorUnits } from "@athena/contracts";
+import { currencyDigits, formatDocumentNumber, invoiceState, numberPatternProblem, toMinorUnits } from "@athena/contracts";
 import { describe, expect, it } from "vitest";
-import { formatBillingNumber, lastMonths, linesFor, planAllocations } from "../src/utils/billingRules";
+import { lastMonths, linesFor, planAllocations } from "../src/utils/billingRules";
 
 const early = { id: "i1", totalMinor: 100, dueOn: "2026-01-10" };
 const late = { id: "i2", totalMinor: 200, dueOn: "2026-05-10" };
@@ -53,8 +53,24 @@ describe("billing helpers", () => {
     expect(linesFor([lines[2]!], "day")).toEqual([]);
   });
 
-  it("formats numbers and months", () => {
-    expect(formatBillingNumber("receipt", " akm ", 2026, 42)).toBe("RCT/AKM/2026/00042");
+  it("numbers in the school's own format", () => {
+    const at = { code: " laps ", date: "2026-12-28", sequence: 42 };
+    expect(formatDocumentNumber({ pattern: "INV/{CODE}/{YEAR}/{NUMBER}", digits: 5 }, at)).toBe("INV/LAPS/2026/00042");
+    expect(formatDocumentNumber({ pattern: "{YY}{MONTH}-{NUMBER}", digits: 1 }, at)).toBe("2612-42");
+    expect(formatDocumentNumber({ pattern: "B{NUMBER}", digits: 1 }, { ...at, sequence: 12345 })).toBe("B12345");
+  });
+
+  it("refuses formats that would repeat or lose numbers", () => {
+    expect(numberPatternProblem("INV/{YEAR}/{NUMBER}", "yearly")).toBeNull();
+    expect(numberPatternProblem("INV-{NUMBER}", "never")).toBeNull();
+    expect(numberPatternProblem("INV-{NUMBER}", "yearly")).toBe("year");
+    expect(numberPatternProblem("INV/{YEAR}", "yearly")).toBe("number");
+    expect(numberPatternProblem("{NUMBER}/{NUMBER}", "never")).toBe("number");
+    expect(numberPatternProblem("INV<{NUMBER}>", "never")).toBe("characters");
+    expect(numberPatternProblem("{CLASS}/{NUMBER}", "never")).toBe("characters");
+  });
+
+  it("lists the last months", () => {
     expect(lastMonths("2027-02-15")).toEqual([
       "2026-09",
       "2026-10",

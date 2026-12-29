@@ -5,6 +5,7 @@ import { MAX_EMAIL_INVOICES } from "@athena/contracts";
 import { pageInvoices } from "../queries/billing/accounts";
 import { listGuardiansOf } from "../queries/billing/reminders";
 import { toInvoiceDetail } from "./billing";
+import { loadInvoiceDesign } from "./invoiceDocuments";
 import { whoPays } from "./reminders";
 
 /** The chosen invoices with everyone who should get them. */
@@ -38,6 +39,7 @@ export async function prepareInvoiceMail(db: DbClient, input: z.infer<typeof inv
         has_access: guardian.userId !== null,
       })),
     })),
+    design: await loadInvoiceDesign(db, input.tenant_id, input.institution_id),
     total,
   };
 }

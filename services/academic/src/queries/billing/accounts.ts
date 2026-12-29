@@ -3,7 +3,6 @@ import type { DbClient } from "@athena/database";
 import type { SQL } from "drizzle-orm";
 import type { Allocation } from "../../utils/billingRules";
 import {
-  billingCounters,
   classGroups,
   educationLevels,
   enrolments,
@@ -62,28 +61,6 @@ export async function lockAccounts(db: DbClient, tenantId: string, learnerIds: s
     .where(and(eq(learners.tenantId, tenantId), inArray(learners.id, learnerIds)))
     .orderBy(learners.id)
     .for("update");
-}
-
-/** Reserves `amount` consecutive numbers and returns the first. */
-export async function reserveNumbers(
-  db: DbClient,
-  input: { tenantId: string; institutionId: string; kind: "invoice" | "receipt"; year: number },
-  amount: number,
-) {
-  const [row] = await db
-    .insert(billingCounters)
-    .values({ ...input, lastValue: amount })
-    .onConflictDoUpdate({
-      target: [
-        billingCounters.tenantId,
-        billingCounters.institutionId,
-        billingCounters.kind,
-        billingCounters.year,
-      ],
-      set: { lastValue: sql`${billingCounters.lastValue} + ${amount}` },
-    })
-    .returning({ lastValue: billingCounters.lastValue });
-  return row!.lastValue - amount + 1;
 }
 
 /** Learners (of `learnerIds`) already billed from the fees. */

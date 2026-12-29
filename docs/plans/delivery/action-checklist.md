@@ -58,8 +58,8 @@
 From domains, DNS-rebinding/private-IP checks for SMTP hosts, Argon2id, internal token rotation
 tooling, automated session/token invalidation after a PITR restore.
 
-**Databases:** each one needs `pnpm db:migrate` before it runs this code; the newest migrations are
-`learner_photo_invoice_design` and `schedule_organogram_audit_two_factor`. Until then sign-in fails.
+**Databases:** each one needs `pnpm db:migrate` before it runs this code; the newest migration is
+`invoice_numbering_colours`. Until then invoices cannot be opened, issued or emailed.
 
 **Current phase:** Phase 3 — Core MVP features, with the open Phase 2 items in
 [Phase 2 status](phase-2-status.md).
@@ -226,8 +226,8 @@ tooling, automated session/token invalidation after a PITR restore.
 | Add fee items and instalments     | Finance admin    | 🟡     | Fee lines for everyone, day learners or boarders; no instalments |
 | Assign fees to a learner/cohort   | Finance admin    | ✅     | To the school, levels, classes or chosen learners, with a preview; from a fee structure or as a one-off charge |
 | Configure discounts/scholarships  | Finance admin    | 🟡     | Discount on one or many invoices with a reason; no scholarship rules |
-| Issue an invoice                  | Billing officer  | 🟡     | Numbered per school; never issued twice for the same fees |
-| Email an invoice                  | Finance          | ✅     | One, several or all that match a filter, to the guardians who pay |
+| Issue an invoice                  | Billing officer  | 🟡     | Numbered in the school's own format; never issued twice for the same fees |
+| Email an invoice                  | Finance          | ✅     | One, several or all that match a filter, to the guardians who pay, with the invoice attached as a PDF |
 | View/print an invoice             | Guardian/learner | ✅     | Exports in the school's own design, for staff and families; downloads as PDF |
 | Issue a credit note               | Finance manager  | ⬜     | No billing API          |
 | Send a statement/dunning reminder | Finance          | 🟡     | Fees › Invoices: email reminders for chosen invoices; not automatic, no statements |

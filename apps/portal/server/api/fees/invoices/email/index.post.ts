@@ -5,13 +5,21 @@ import { defineHandler, readValidatedBody } from "nuxt/server";
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, emailInvoicesRequestSchema.parse);
   const { tenantId, institution, context } = await requireBilling(event, "finance.manage", input.institution_id);
-  const { items } = await loadInvoiceMail(event, tenantId, context.today, input);
+  const { items, design } = await loadInvoiceMail(event, tenantId, context.today, input);
+  const appUrl = getTenantAppUrl(event, await resolveTenant(event));
 
   const notices = items.flatMap(item => item.recipients.map(recipient => ({
     invoiceId: item.invoice.id,
-    ...invoiceNotice(item.invoice, recipient, { schoolName: institution.name, note: input.note }),
+    message: invoiceMessage(item, recipient, {
+      institution,
+      design,
+      note: input.note,
+      appUrl,
+    }),
   })));
-  const accepted = await sendNotices(event, notices);
+  const accepted = await sendInvoiceMail(event, notices.map(({ message }) => message), design.show_logo
+    ? input.logo
+    : null);
   const reached = new Set(notices.filter((_, index) => accepted[index]).map(notice => notice.invoiceId));
   const wanted = new Set(notices.map(notice => notice.invoiceId));
 

@@ -90,6 +90,7 @@ export const billingCounters = billingSchema.table(
     tenantId: t.uuid().notNull(),
     institutionId: t.uuid().notNull(),
     kind: billingNumberKindEnum().notNull(),
+    /** 0 for numbers that never start again. */
     year: t.smallint().notNull(),
     lastValue: t.integer().notNull().default(0),
   }),

@@ -1,9 +1,13 @@
 import { z } from "zod";
 import { apiEnvelopeSchema, isoDateSchema, optionalTextSchema, tenantScopeSchema, uuidV7Schema } from "../common";
+import { invoiceDesignSchema } from "./designs";
 import { invoiceDetailSchema, invoiceFilterSchema } from "./invoices";
 
 /** Invoices emailed in one go; a larger school sends class by class. */
 export const MAX_EMAIL_INVOICES = 500;
+/** The logo as a small JPEG in base64, about 90 KB of image. */
+export const MAX_MAIL_LOGO = 120_000;
+export const mailLogoSchema = z.base64().max(MAX_MAIL_LOGO);
 /** Learners without an address that the preview names. */
 export const UNREACHABLE_SHOWN = 50;
 
@@ -31,6 +35,8 @@ export const previewInvoiceMailRequestSchema = z.object({
 export const emailInvoicesRequestSchema = previewInvoiceMailRequestSchema.extend({
   /** A few words of the school above the invoice. */
   note: optionalTextSchema(500),
+  /** For the PDF. The browser prepares it, because servers cannot convert every image format. */
+  logo: mailLogoSchema.nullish().transform(value => value ?? null),
 });
 
 /** Academic: the invoices with everyone who should get them. */
@@ -50,6 +56,7 @@ export const invoiceMailItemSchema = z.object({
 export type InvoiceMailItem = z.infer<typeof invoiceMailItemSchema>;
 export const invoiceMailResponseSchema = apiEnvelopeSchema(z.object({
   items: z.array(invoiceMailItemSchema),
+  design: invoiceDesignSchema,
   /** Everything that matches, which can be more than `items`. */
   total: z.number().int().nonnegative(),
 }));

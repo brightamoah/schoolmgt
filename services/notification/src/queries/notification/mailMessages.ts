@@ -8,16 +8,15 @@ export type NewMailMessage = Pick<
   "tenantId" | "template" | "recipient" | "subject" | "batchId" | "dedupeKey" | "dataCiphertext"
 >;
 
-/** Leaves out messages whose key was queued before, and returns the ids of the new ones. */
-export async function insertMailMessages(db: DbClient, values: NewMailMessage[]): Promise<string[]> {
-  const rows = await db
+/** Leaves out messages whose key was queued before, and returns the new ones. */
+export async function insertMailMessages(db: DbClient, values: NewMailMessage[]) {
+  return db
     .insert(mailMessages)
     .values(values)
     .onConflictDoNothing({
       target: [mailMessages.tenantId, mailMessages.dedupeKey],
     })
-    .returning({ id: mailMessages.id });
-  return rows.map(row => row.id);
+    .returning({ id: mailMessages.id, template: mailMessages.template });
 }
 
 /** Takes the messages that are due. Two deliveries at the same time never get the same one. */
@@ -164,7 +163,7 @@ export async function listOverdueMail(db: DbClient, dueBefore: Date, limit: numb
       status: "queued",
       nextAttemptAt: { lt: dueBefore },
     },
-    columns: { id: true, tenantId: true },
+    columns: { id: true, tenantId: true, template: true },
     orderBy: { nextAttemptAt: "asc" },
     limit,
   });

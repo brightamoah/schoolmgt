@@ -430,8 +430,22 @@ and any number of the school's own roles, and may do what any of them allows.
 - The export page uses the `document` layout: no menus, one sheet per page. `<AppPdfActions>` makes the PDF
   (section 6q). Up to 100 invoices go in one file.
 - Staff need `finance.view`. Families only get learners whose fees they may see, without staff reasons.
-- To add a layout: extend `invoiceLayoutSchema` and `billing.invoice_layout`, then style the header in
-  `invoiceSheet.vue`.
+- An invoice is drawn twice: `invoiceSheet.vue` on screen and `services/notification/src/utils/pdf/invoice.ts` for
+  emails. Change both together. To add a layout, also extend `invoiceLayoutSchema` and `billing.invoice_layout`.
+- `amountColors()` gives the colours of paid and owed amounts: the school's own, or green and red.
+
+**Numbering**
+
+| Piece | Where |
+|---|---|
+| Format | `contracts/.../billing/numbering.ts`: `formatDocumentNumber()`, `numberPatternProblem()`, the defaults |
+| Tables | `billing.number_formats` (one row per institution and kind) and `billing.number_counters` (year 0 when counting never starts again) |
+| Service | `utils/billingNumbers.ts`, route `billing/numbering` |
+| Portal | `components/fees/numberingForm.vue` on Settings › Invoices |
+
+- Always get numbers from `takeNumbers()` inside the transaction that saves the invoice. It locks the counter and
+  skips numbers that were used before.
+- Existing invoices keep their numbers.
 
 ## 6h. Admissions
 
@@ -463,7 +477,7 @@ Fees are shown to the primary contact and fee payers only. Staff who are parents
 
 | Piece | Where |
 |---|---|
-| Storage | Private R2 bucket, bound as `FILES` to tenant-service (logos) and academic-service (photos) |
+| Storage | Private R2 bucket, bound as `FILES` to tenant-service (logos), academic-service (photos) and notification-service (small copies of the logo for invoice emails, `tenants/<id>/mail/`) |
 | Database | `tenant.tenants.logo_url` holds an `r2://files/tenants/<id>/branding/<uuid>.webp` reference; a check constraint refuses anything else |
 | Service | `services/tenant/src/utils/logo.ts`, routes `internal/v1/tenants/[id]/logo` |
 | Portal | `server/api/admin/logo.*` (change it, needs `settings.manage`), `server/api/branding/logo.get.ts` (view it), `server/utils/logoLink.ts` |
@@ -666,7 +680,7 @@ record) come from the service as `data.params` and are written in the reader's l
 | Absence requests | `utils/absences.ts`, `components/family/absences.vue`, `pages/attendance/absences.vue` |
 | Absence alerts | `saveClassRegister()` answers `absentIds`; `register.put.ts` in the portal sends the emails and never passes addresses on |
 | Fee reminders | `utils/reminders.ts`, `server/api/fees/reminders.post.ts` |
-| Invoices by email | `utils/invoiceMail.ts` (academic-service) finds the guardians, `server/utils/invoiceMail.ts` writes the email with every line in it, `server/api/fees/invoices/email/` previews and sends |
+| Invoices by email | `utils/invoiceMail.ts` (academic-service) finds the guardians, `server/utils/invoiceMail.ts` hands them to the mail queue, `server/api/fees/invoices/email/` previews and sends. The email and its PDF are made in notification-service (section 7) |
 | Who gets mail about fees | `whoPays()` in `utils/reminders.ts`: fee payers, else the primary contact, else any guardian with an address |
 | Sending | `sendNotices()` in `server/utils/notices.ts` hands them to the mail queue (section 7) |
 | Emailing an announcement | `utils/announcementEmails.ts` and `worker.ts` (academic-service) |
@@ -719,6 +733,8 @@ buttons. Gradients, shadows and rotated elements are not drawn.
 - `utils/keyring.ts`: encryption keys and the tenant-bound AAD.
 - `utils/mailer.ts`: `worker-mailer` over Workers sockets; logs instead in Node dev.
 - `utils/templates.ts`: HTML and text for every `MailTemplate`.
+- `utils/emailLayout.ts`: the page every email uses.
+- `utils/invoiceEmail.ts` and `utils/pdf/`: the invoice email and its attached PDF.
 - `utils/emailColors.ts`: the school's primary colour as hex for buttons and links. A new colour in
   `themePrimaryColorSchema` needs an entry here.
 
@@ -726,7 +742,7 @@ buttons. Gradients, shadows and rotated elements are not drawn.
 
 1. A service posts to `mail/queue`. The emails are saved in `notification.mail_messages`, their words and links
    encrypted, and only their ids go to the Cloudflare Queue.
-2. The queue calls `mail/deliver` with up to 10 ids of one school. They are claimed, so two deliveries never send the
+2. The queue calls `mail/deliver` with up to 10 ids of one school (2 for invoices). They are claimed, so two deliveries never send the
    same one, and sent over one connection.
 3. A refused email is tried again after 1, 5 and 20 minutes, 1 hour and 3 hours, then it has failed
    (`utils/deliveryRules.ts`). Emails with a short-lived link stop after 1 hour.
@@ -735,6 +751,12 @@ buttons. Gradients, shadows and rotated elements are not drawn.
 `worker.ts` is what Cloudflare runs: the built service plus the queue and the schedule, which only call these routes.
 `pnpm dev` has no queue, so the service delivers in its own process. Administrators see every email, and can send a
 failed one again, under Settings › Email.
+
+**The PDF of an invoice** is drawn while the email is sent, from the invoice saved in the queue. Workers get little
+processor time, so `utils/pdf/writer.ts` writes the file itself and copies fonts that were prepared beforehand
+(`scripts/build-pdf-fonts.mjs` → `src/assets/pdfFonts.json`), and a job holds only 2 invoices (`mailJobIds()`). The
+browser sends the logo along as a small JPEG (`app/utils/mailLogo.ts`), because the server cannot read every image
+format; without it the invoice goes out with the school's name only.
 
 Sent directly, because somebody waits for the answer or because it belongs to no school: test emails, a new school's
 invitation and the owner console's own mail. See [ADR 0004](../adr/0004-queues-workflows-durable-objects.md).

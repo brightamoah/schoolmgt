@@ -1,11 +1,13 @@
 <script lang="ts" setup>
-import type { Institution, InvoiceDesign, InvoiceDetail } from "@athena/contracts";
+import type { Institution, InvoiceDesign, InvoiceDetail, NumberFormat } from "@athena/contracts";
 import type { RadioGroupItem, SelectMenuItem } from "@nuxt/ui";
-import { DEFAULT_INVOICE_DESIGN, invoiceLayoutSchema, paperSizeSchema } from "@athena/contracts";
+import { DEFAULT_BALANCE_COLOR, DEFAULT_INVOICE_DESIGN, DEFAULT_PAID_COLOR, formatDocumentNumber, invoiceLayoutSchema, paperSizeSchema } from "@athena/contracts";
 
-const { institution, design } = defineProps<{
+const { institution, design, numberFormat } = defineProps<{
   institution: Institution;
   design: InvoiceDesign;
+  /** So the preview shows the school's own numbers. */
+  numberFormat: NumberFormat;
 }>();
 
 const emit = defineEmits<{
@@ -46,21 +48,23 @@ const paperItems = computed<SelectMenuItem[]>(() =>
   })));
 const switches = ["show_logo", "show_contact", "show_balance"] as const;
 
-const ownColour = computed<boolean>({
-  get: () => state.accent_color !== null,
-  set: (value) => {
-    state.accent_color = value
-      ? design.accent_color ?? "#1d4ed8"
-      : null;
+const colours = computed(() => [
+  {
+    key: "accent_color" as const,
+    fallback: "var(--ui-primary)",
+    fallbackLabel: t("settings.invoices.schoolColour"),
   },
-});
-/** The picker can answer in capitals; the server keeps one spelling. */
-const pickedColour = computed<string>({
-  get: () => state.accent_color ?? "",
-  set: (value) => {
-    if (/^#[0-9a-f]{6}$/i.test(value)) state.accent_color = value.toLowerCase();
+  {
+    key: "paid_color" as const,
+    fallback: DEFAULT_PAID_COLOR,
+    fallbackLabel: t("settings.invoices.defaultPaid"),
   },
-});
+  {
+    key: "balance_color" as const,
+    fallback: DEFAULT_BALANCE_COLOR,
+    fallbackLabel: t("settings.invoices.defaultBalance"),
+  },
+]);
 
 /** Invented figures, so the preview works before the first real invoice. */
 const sample = computed<InvoiceDetail>(() => {
@@ -73,7 +77,11 @@ const sample = computed<InvoiceDetail>(() => {
   return {
     id: "sample",
     institution_id: institution.id,
-    invoice_number: `INV/${institution.code}/${todayIsoDate().slice(0, 4)}/00001`,
+    invoice_number: formatDocumentNumber(numberFormat, {
+      code: institution.code,
+      date: todayIsoDate(),
+      sequence: 1,
+    }),
     title: t("settings.invoices.sample.title"),
     currency: institution.currency,
     issued_on: todayIsoDate(),
@@ -194,21 +202,18 @@ async function submit() {
           />
         </UFormField>
 
-        <div
-          v-auto-animate
-          class="space-y-3"
+        <UFormField
+          v-for="colour in colours"
+          :key="colour.key"
+          :label="t(`settings.invoices.${colour.key}`)"
+          :name="colour.key"
         >
-          <USwitch
-            v-model="ownColour"
-            :label="t('settings.invoices.ownColour')"
-            :description="t('settings.invoices.ownColourHint')"
+          <FormColorField
+            v-model="state[colour.key]"
+            :fallback="colour.fallback"
+            :fallback-label="colour.fallbackLabel"
           />
-
-          <UColorPicker
-            v-if="ownColour"
-            v-model="pickedColour"
-          />
-        </div>
+        </UFormField>
 
         <USwitch
           v-for="key in switches"

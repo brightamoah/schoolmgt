@@ -1,7 +1,11 @@
 <script lang="ts" setup>
 import type { Institution, InvoiceDesign, InvoiceDetail } from "@athena/contracts";
+import { amountColors } from "@athena/contracts";
 
-/** One invoice on paper, drawn with the school's design. Always light: it is meant to be printed. */
+/**
+ * One invoice on paper, drawn with the school's design. Always light: it is meant to be printed. The PDF in
+ * emails follows it (`services/notification/src/utils/pdf/invoice.ts`): change both together.
+ */
 const { invoice, institution, design } = defineProps<{
   invoice: InvoiceDetail;
   institution: Institution;
@@ -25,22 +29,20 @@ const logo = computed<string | null>(() =>
 
 const contact = computed<string[]>(() =>
   design.show_contact
-    ? [
-        [
-          institution.address_line1,
-          institution.address_line2,
-          institution.city,
-          institution.region,
-        ].filter(Boolean).join(", "),
-        [institution.phone, institution.email, institution.website].filter(Boolean).join(" · "),
-      ].filter(Boolean)
+    ? schoolContactLines(institution)
     : []);
 
-const facts = computed(() => [
+const learnerFacts = computed(() => [
   {
-    label: t("fees.document.number"),
-    value: invoice.invoice_number,
+    label: t("fees.document.class"),
+    value: invoice.learner.class_name,
   },
+  {
+    label: t("fees.document.admission"),
+    value: invoice.learner.admission_number,
+  },
+].filter(fact => fact.value));
+const facts = computed(() => [
   {
     label: t("fees.document.issued"),
     value: formatDay(invoice.issued_on, locale.value),
@@ -52,6 +54,7 @@ const facts = computed(() => [
 ]);
 
 const cancelled = computed<boolean>(() => invoice.state === "cancelled");
+const colors = computed(() => amountColors(design, invoice.balance_minor));
 const showBalance = computed<boolean>(() => design.show_balance && !cancelled.value);
 </script>
 
@@ -78,6 +81,7 @@ const showBalance = computed<boolean>(() => design.show_balance && !cancelled.va
           :src="logo"
           alt=""
           class="max-h-[5em] max-w-[11em] shrink-0 object-contain"
+          :class="design.layout === 'banner' ? 'box-content bg-default p-[0.5em]' : ''"
           @error="failedLogo = logoUrl"
         >
 
@@ -86,7 +90,7 @@ const showBalance = computed<boolean>(() => design.show_balance && !cancelled.va
           :class="design.layout === 'banner' ? (darkOnAccent ? 'text-highlighted' : 'text-inverted') : ''"
         >
           <p
-            class="text-[1.45em] font-semibold leading-tight tracking-tight"
+            class="text-[1.7em] font-semibold leading-tight tracking-tight"
             :class="design.layout === 'banner' ? '' : 'text-highlighted'"
           >
             {{ institution.name }}
@@ -103,12 +107,30 @@ const showBalance = computed<boolean>(() => design.show_balance && !cancelled.va
         </div>
       </div>
 
-      <h1
-        class="shrink-0 text-[1.7em] font-semibold tracking-tight"
-        :class="design.layout === 'banner' ? (darkOnAccent ? 'text-highlighted' : 'text-inverted') : 'text-highlighted'"
+      <div
+        class="shrink-0"
+        :class="[
+          design.layout === 'centered' ? '' : 'text-end',
+          design.layout === 'banner' ? (darkOnAccent ? 'text-highlighted' : 'text-inverted') : '',
+        ]"
       >
-        {{ heading }}
-      </h1>
+        <h1
+          class="font-semibold leading-tight tracking-tight"
+          :class="[
+            design.layout === 'centered' ? 'text-[1.4em]' : 'text-[1.7em]',
+            design.layout === 'banner' ? '' : 'text-highlighted',
+          ]"
+        >
+          {{ heading }}
+        </h1>
+
+        <p
+          class="mt-[0.2em] tabular-nums"
+          :class="design.layout === 'banner' ? '' : 'text-muted'"
+        >
+          {{ invoice.invoice_number }}
+        </p>
+      </div>
     </header>
 
     <p
@@ -124,11 +146,19 @@ const showBalance = computed<boolean>(() => design.show_balance && !cancelled.va
           {{ t("fees.document.billTo") }}
         </p>
 
-        <p class="text-[1.15em] font-semibold text-highlighted">
+        <p class="text-[1.5em] font-semibold leading-snug tracking-tight text-highlighted">
           {{ invoice.learner.name }}
         </p>
 
-        <p>{{ [invoice.learner.admission_number, invoice.learner.class_name].filter(Boolean).join(" · ") }}</p>
+        <p
+          v-for="fact in learnerFacts"
+          :key="fact.label"
+          class="mt-[0.2em]"
+        >
+          <span class="text-muted">{{ fact.label }}</span>
+
+          <span class="ms-[0.5em] font-semibold text-highlighted">{{ fact.value }}</span>
+        </p>
       </div>
 
       <dl class="shrink-0 space-y-[0.3em]">
@@ -141,7 +171,7 @@ const showBalance = computed<boolean>(() => design.show_balance && !cancelled.va
             {{ fact.label }}
           </dt>
 
-          <dd class="font-medium tabular-nums text-highlighted">
+          <dd class="font-semibold tabular-nums text-highlighted">
             {{ fact.value }}
           </dd>
         </div>
@@ -151,11 +181,11 @@ const showBalance = computed<boolean>(() => design.show_balance && !cancelled.va
     <table class="w-full">
       <thead>
         <tr class="border-b-2 border-(--sheet-accent) text-highlighted">
-          <th class="py-[0.6em] text-start font-semibold">
+          <th class="py-[0.6em] text-start text-[1.1em] font-semibold">
             {{ invoice.title }}
           </th>
 
-          <th class="py-[0.6em] text-end font-semibold">
+          <th class="py-[0.6em] text-end text-[1.1em] font-semibold">
             {{ t("fees.amount") }}
           </th>
         </tr>
@@ -178,10 +208,10 @@ const showBalance = computed<boolean>(() => design.show_balance && !cancelled.va
       </tbody>
     </table>
 
-    <dl class="ms-auto w-1/2 break-inside-avoid space-y-[0.5em]">
+    <dl class="ms-auto w-[55%] break-inside-avoid space-y-[0.5em]">
       <div
         class="flex justify-between gap-[1em]"
-        :class="showBalance ? '' : 'border-t-2 border-(--sheet-accent) pt-[0.6em] text-[1.25em] font-semibold text-highlighted'"
+        :class="showBalance ? 'font-semibold' : 'text-[1.5em] font-semibold text-highlighted'"
       >
         <dt>{{ t("fees.total") }}</dt>
 
@@ -191,20 +221,28 @@ const showBalance = computed<boolean>(() => design.show_balance && !cancelled.va
       </div>
 
       <template v-if="showBalance">
-        <div class="flex justify-between gap-[1em]">
+        <div class="flex justify-between gap-[1em] font-semibold">
           <dt>{{ t("fees.document.paid") }}</dt>
 
-          <dd class="tabular-nums text-highlighted">
+          <dd
+            class="tabular-nums"
+            :style="{ color: colors.paid }"
+          >
             {{ money(invoice.paid_minor) }}
           </dd>
         </div>
 
-        <div class="flex justify-between gap-[1em] border-t-2 border-(--sheet-accent) pt-[0.6em] text-[1.25em] font-semibold text-highlighted">
-          <dt>{{ t("fees.document.balance") }}</dt>
+        <div class="border-t-2 border-(--sheet-accent) pt-[0.6em]">
+          <div class="flex justify-between gap-[1em] text-[1.35em] font-semibold">
+            <dt>{{ t("fees.document.balance") }}</dt>
 
-          <dd class="tabular-nums">
-            {{ money(invoice.balance_minor) }}
-          </dd>
+            <dd
+              class="tabular-nums"
+              :style="{ color: colors.balance }"
+            >
+              {{ money(invoice.balance_minor) }}
+            </dd>
+          </div>
         </div>
       </template>
     </dl>
@@ -213,7 +251,7 @@ const showBalance = computed<boolean>(() => design.show_balance && !cancelled.va
       v-if="design.payment_instructions"
       class="break-inside-avoid"
     >
-      <h2 class="font-semibold text-highlighted">
+      <h2 class="text-[1.1em] font-semibold text-highlighted">
         {{ t("fees.document.howToPay") }}
       </h2>
 

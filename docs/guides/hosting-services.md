@@ -312,8 +312,8 @@ Copy the configuration's id. All four services share it.
 
 ### 6.4a Create the file bucket
 
-School logos and learner photos live in one **private** R2 bucket. Its name is already in
-`services/tenant/wrangler.jsonc` and `services/academic/wrangler.jsonc`, so use exactly this name.
+School logos and learner photos live in one **private** R2 bucket. Its name is already in the `wrangler.jsonc` of
+the tenant, academic and notification services, so use exactly this name.
 
 **In the dashboard:** open **Storage & databases** → **R2** → **Overview**, turn R2 on if asked, and create a
 bucket named `athena-files-production`. **Or in the terminal:**

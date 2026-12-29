@@ -14,6 +14,9 @@ export const invoiceDesigns = billingSchema.table(
     paperSize: paperSizeEnum().notNull().default("a4"),
     /** `#rrggbb`; null follows the school's own colour. */
     accentColor: t.text(),
+    /** Colours of paid and owed amounts; null is the default green and red. */
+    paidColor: t.text(),
+    balanceColor: t.text(),
     showLogo: t.boolean().notNull().default(true),
     showContact: t.boolean().notNull().default(true),
     showBalance: t.boolean().notNull().default(true),
@@ -31,6 +34,10 @@ export const invoiceDesigns = billingSchema.table(
   table => [
     uniqueIndex("billing_invoice_designs_institution_unique").on(table.tenantId, table.institutionId),
     check("billing_invoice_designs_accent_check", sql`${table.accentColor} is null or ${table.accentColor} ~ '^#[0-9a-f]{6}$'`),
+    check(
+      "billing_invoice_designs_amount_colors_check",
+      sql`(${table.paidColor} is null or ${table.paidColor} ~ '^#[0-9a-f]{6}$') and (${table.balanceColor} is null or ${table.balanceColor} ~ '^#[0-9a-f]{6}$')`,
+    ),
     tenantIsolationPolicy(table.tenantId),
   ],
 );

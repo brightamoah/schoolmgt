@@ -1,76 +1,63 @@
-import type { InvoiceDetail } from "@athena/contracts";
+import type { Institution, InvoiceMailItem } from "@athena/contracts";
+import { DEFAULT_INVOICE_DESIGN } from "@athena/contracts";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { formatDay } from "../shared/utils/dates";
+import { schoolContactLines } from "../shared/utils/schoolContact";
 
-function line(description: string, amount_minor: number, kind = "charge") {
-  return {
-    id: description,
-    description,
-    amount_minor,
-    kind,
-    category: "tuition",
-  };
-}
-const invoice = {
-  id: "i1",
-  invoice_number: "INV-7",
-  title: "First term fees",
-  currency: "GHS",
-  issued_on: "2026-12-01",
-  due_on: "2027-01-10",
-  state: "part_paid",
-  total_minor: 9000,
-  paid_minor: 4000,
-  balance_minor: 5000,
-  learner: {
-    id: "l1",
-    name: "Kofi Mensah",
-    admission_number: "A-1",
-    class_name: "Basic 4 Gold",
+const item = {
+  invoice: {
+    id: "i1",
+    invoice_number: "INV-7",
+    cancel_reason: "Typed by staff",
+    learner: {
+      id: "l1",
+      name: "Kofi Mensah",
+      admission_number: "A-1",
+      class_name: "Basic 4 Gold",
+    },
   },
-  lines: [
-    line("Tuition", 10000),
-    line("Sibling discount", 1000, "discount"),
-  ],
-} as unknown as InvoiceDetail;
-const school = { schoolName: "Akoma Learning Centre", note: null };
+} as unknown as InvoiceMailItem;
+const institution = {
+  name: "Akoma Learning Centre",
+  address_line1: "12 Ring Road",
+  address_line2: null,
+  city: "Accra",
+  region: null,
+  phone: "+233 20 000 0000",
+  email: "office@akoma.localhost",
+  website: null,
+} as unknown as Institution;
 const guardian = { email: "ama@akoma.localhost", name: "Ama Mensah", has_access: false };
+const options = {
+  institution,
+  design: DEFAULT_INVOICE_DESIGN,
+  note: null,
+  appUrl: "http://akoma.localhost:3000",
+};
 
-let invoiceNotice: typeof import("../server/utils/invoiceMail").invoiceNotice;
+let invoiceMessage: typeof import("../server/utils/invoiceMail").invoiceMessage;
 beforeAll(async () => {
-  vi.stubGlobal("formatDay", formatDay);
-  ({ invoiceNotice } = await import("../server/utils/invoiceMail"));
+  vi.stubGlobal("schoolContactLines", schoolContactLines);
+  ({ invoiceMessage } = await import("../server/utils/invoiceMail"));
 });
 
 describe("an invoice by email", () => {
-  it("holds the whole invoice, with discounts taken off", () => {
-    const notice = invoiceNotice(invoice, guardian, school);
-    expect(notice.message).toContain("by 10/01/2027");
-    expect(notice.rows).toContainEqual([
-      "Tuition",
-      expect.stringContaining("100.00"),
-    ]);
-    expect(notice.rows).toContainEqual([
-      "Sibling discount",
-      expect.stringMatching(/^-.*10\.00/),
-    ]);
-    expect(notice.totals!.at(-1)![1]).toContain("50.00");
+  it("names the school and the guardian", () => {
+    const message = invoiceMessage(item, guardian, options);
+    expect(message.to).toBe(guardian.email);
+    expect(message.invoice!.recipient).toBe("Ama Mensah");
+    expect(message.invoice!.school).toEqual({
+      name: "Akoma Learning Centre",
+      contact: ["12 Ring Road, Accra", "+233 20 000 0000 · office@akoma.localhost"],
+    });
   });
 
   it("has a button only for guardians who can sign in", () => {
-    expect(invoiceNotice(invoice, guardian, school).path).toBeUndefined();
-    expect(invoiceNotice(invoice, { ...guardian, has_access: true }, school).path).toContain("invoice=i1");
+    expect(invoiceMessage(item, guardian, options).invoice!.action_url).toBeNull();
+    expect(invoiceMessage(item, { ...guardian, has_access: true }, options).invoice!.action_url)
+      .toBe("http://akoma.localhost:3000/invoices?learner=l1&invoice=i1&view=family");
   });
 
-  it("adds the last lines of a long invoice together", () => {
-    const long = {
-      ...invoice,
-      lines: Array.from({ length: 20 }, (_, index) => line(`Item ${index}`, 100)),
-    };
-    const { rows } = invoiceNotice(long, guardian, school);
-    expect(rows!.at(-1)).toEqual([
-      "Other charges",
-      expect.stringContaining("8.00"),
-    ]);
+  it("never tells families the internal reason", () => {
+    expect(invoiceMessage(item, guardian, options).invoice!.invoice.cancel_reason).toBeNull();
   });
 });

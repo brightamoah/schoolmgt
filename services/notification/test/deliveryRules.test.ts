@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chunk, nextRetry } from "../src/utils/deliveryRules";
+import { chunk, mailJobIds, nextRetry } from "../src/utils/deliveryRules";
 
 const now = new Date("2026-12-28T12:00:00Z");
 const minutesAgo = (minutes: number) => new Date(now.getTime() - minutes * 60_000);
@@ -36,4 +36,21 @@ it("splits a list into parts", () => {
     [5],
   ]);
   expect(chunk([], 2)).toEqual([]);
+});
+
+it("puts few invoices in a job, because each one draws a PDF", () => {
+  const messages = (template: "notice" | "invoice", amount: number) =>
+    Array.from({ length: amount }, (_, index) => ({ id: `${template}${index}`, template }));
+  const jobs = mailJobIds([
+    ...messages("invoice", 5),
+    ...messages("notice", 12),
+  ]);
+  expect(jobs.map(ids => ids.length)).toEqual([
+    10,
+    2,
+    2,
+    2,
+    1,
+  ]);
+  expect(new Set(jobs.flat()).size).toBe(17);
 });
