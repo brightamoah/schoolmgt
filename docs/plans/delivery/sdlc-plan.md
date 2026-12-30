@@ -20,6 +20,11 @@
 
 ## 2. Timeline
 
+> **Where we are (2026-12-29):** building started before the dates below, with a very small team. Phases 0 to 2 are done
+> except for production and monitoring, and most of Phase 3 is built. Phase 4 starts now, in the order of the
+> [feature roadmap](../roadmap/feature-roadmap.md). The dates and team size remain the original estimate for a full
+> team; the gates still apply.
+
 ```mermaid
 gantt
   title Athena delivery plan (18 months)
@@ -162,22 +167,24 @@ gantt
 
 ## 7. Phase 4 — Expansion
 
-**Goal:** Cover the operational breadth a school group needs.
+**Goal:** Cover everything a school of any type needs, as modules it can switch on or off.
 
-| Increment                | Scope                                                         |
-| ------------------------ | ------------------------------------------------------------- |
-| 4.1 Scheduling           | Periods, timetable generation, rooms, exams, substitutions    |
-| 4.2 HR & payroll         | Staff, contracts, leave, payroll runs, statutory exports      |
-| 4.3 Ledger & procurement | Budgets, POs, vendor bills, assets, statements                |
-| 4.4 LMS                  | Modules, resources, assignments, submissions, quizzes, Stream |
-| 4.5 Library              | Catalogue, loans, reservations, fines                         |
-| 4.6 Transport            | Routes, vehicles, drivers, trips, guardian visibility         |
-| 4.7 Hostel               | Rooms, beds, allocations, roll-call, exeat                    |
-| 4.8 Health & wellbeing   | Visits, medication, immunisation, consent                     |
-| 4.9 Communication        | Announcements, conversations, moderation, preferences         |
-| 4.10 Engagement          | Behaviour, clubs, alumni, fundraising                         |
-| 4.11 Integrations        | Google/Microsoft, Moodle, accounting, EMIS, devices           |
-| 4.12 Analytics           | Cross-institution dashboards, scheduled reports               |
+The [feature roadmap](../roadmap/feature-roadmap.md) sets the order and the contents. This table maps it.
+
+| Increment | Scope | Roadmap stage |
+| --------- | ----- | ------------- |
+| 4.1 Foundations | Offline app and sync, modules per school, roles per school, approvals, request forms, documents, letters, consent, notifications | 1 |
+| 4.2 HR & payroll | Staff files, contracts, leave, self-service, hiring, pay runs, statutory reports | 2, 4 |
+| 4.3 Fees completion | Credit notes, scholarships, statements, instalments, manual refunds | 3 |
+| 4.4 Property & spending | Assets and who has them, stores, petty cash, expenses, purchasing, budgets | 5 |
+| 4.5 Scheduling | Rooms, timetable generation, cover, exams | 6 |
+| 4.6 Communication | SMS, WhatsApp, conversations, preferences | 7 |
+| 4.7 Admissions & results | Applicant documents, own questions, GPA, transcripts, progression | 8, 9 |
+| 4.8 School life | Homework, library, health, support, behaviour, transport, hostel, meals, diary, placements, front desk | 10 |
+| 4.9 Accounting | Ledger, bank reconciliation, statements | 11 |
+| 4.10 Reports & integrations | Report builder, group reports, API, Google/Microsoft, authorities | 12 |
+
+Online payments (3.6) are on hold and return with Paystack.
 
 **Gate G4 — Feature complete**
 

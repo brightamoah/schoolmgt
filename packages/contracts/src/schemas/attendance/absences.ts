@@ -117,5 +117,7 @@ export const absenceNoticeSchema = z.object({
 });
 export const savedRegisterResponseSchema = classRegisterResponseSchema.extend({
   notices: z.array(absenceNoticeSchema),
+  /** The device had already sent this change: nothing was saved again, and `data` is how the register is now. */
+  repeated: z.boolean(),
 });
 export type AbsenceNotice = z.infer<typeof absenceNoticeSchema>;

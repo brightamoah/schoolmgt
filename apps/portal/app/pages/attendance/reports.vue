@@ -38,7 +38,12 @@ const { data: yearData } = useCachedFetch<AcademicYearListResponse>("/api/academ
   key: () => `academic-years-${institution.id}`,
   query: { institution_id: institution.id },
 });
-const { data: classData, status: classStatus } = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
+const {
+  data: classData,
+  status: classStatus,
+  error: classError,
+  refresh: refreshClasses,
+} = useCachedFetch<{ data: ClassGroup[] }>("/api/academics/classes", {
   key: () => `academic-classes-${institution.id}-all`,
   query: { institution_id: institution.id },
 });
@@ -429,6 +434,14 @@ function exportCsv() {
         v-if="loading"
         key="loading"
         :rows="5"
+      />
+
+      <AppLoadError
+        v-else-if="classError"
+        key="class-error"
+        :title="t('attendance.loadError')"
+        :error="classError"
+        @retry="refreshClasses()"
       />
 
       <AppEmpty

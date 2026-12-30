@@ -1136,7 +1136,7 @@
     "GUARDIAN_ALREADY_LINKED": "This guardian is already linked to the learner.",
     "ALREADY_ENROLLED": "This learner is already in a class for that academic year. Move them instead.",
     "CLASS_FULL": "This class is full. Raise its capacity, choose another class or enrol anyway.",
-    "CLASS_ARCHIVED": "This class is archived and cannot take new learners.",
+    "CLASS_ARCHIVED": "This class is archived, so it can no longer be changed.",
     "LEARNER_NOT_ACTIVE": "Only current learners can be placed in a class. Re-admit the learner first.",
     "ENROLMENT_CLOSED": "This enrolment has already ended.",
     "SAME_CLASS": "The learner is already in this class.",
@@ -1276,7 +1276,9 @@
     "MAIL_TOO_OLD": "The link in this email no longer works. Ask for a new one instead.",
     "MAIL_NOT_FAILED": "This email did not fail, so it is not sent again.",
     "NUMBER_USED": "The number {number} was already used. Choose a higher next number.",
-    "NUMBERS_USED": "The next numbers were all used already. Choose a higher next number."
+    "NUMBERS_USED": "The next numbers were all used already. Choose a higher next number.",
+    "CHANGE_ID_USED": "This change could not be told apart from another one. Make the change again.",
+    "CHANGE_OF_SOMEONE_ELSE": "Someone else made this change on this device. They have to sign in to send it."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -1349,7 +1351,8 @@
       "numbering": "Numbering",
       "attendance": "Attendance",
       "assessment": "Assessment",
-      "invoices": "Invoices"
+      "invoices": "Invoices",
+      "offline": "Offline"
     },
     "profile": {
       "title": "Profile",
@@ -3134,6 +3137,7 @@
       }
     },
     "list": {
+      "offline": "You can add assessments and enter marks. Changing or deleting one the school already has needs internet.",
       "term": "Term",
       "allClasses": "All {classes}",
       "allCourses": "All {courses}",
@@ -3183,9 +3187,18 @@
       "componentHint": "The part of the term score this work counts towards.",
       "maxScore": "Marked out of",
       "heldOn": "Date",
-      "noComponents": "This school has no assessment components yet. Ask an administrator to set them up in Settings."
+      "noComponents": "This school has no assessment components yet. Ask an administrator to set them up in Settings.",
+      "notOnDevice": {
+        "title": "This class is not on this device",
+        "description": "Without internet you can add assessments for the classes you teach, in the current term. Connect to add this one."
+      },
+      "sending": {
+        "title": "It is on its way to the school",
+        "description": "Change it again once it has arrived."
+      }
     },
     "sheet": {
+      "notAccepted": "The school did not accept this assessment",
       "back": "Back to assessments",
       "component": "Component",
       "maxScore": "Marked out of",
@@ -5857,5 +5870,135 @@
   },
   "charts": {
     "open": "Show what is behind {name}"
+  },
+  "offline": {
+    "title": "Working offline",
+    "description": "Registers, assessments and marks of your classes work without internet. They are sent when the connection returns.",
+    "saved": {
+      "title": "Saved on this device",
+      "description": "It is sent to the school as soon as the server can be reached."
+    },
+    "badge": {
+      "waiting": "On this device",
+      "refused": "Not accepted",
+      "conflict": "Your choice needed"
+    },
+    "hint": {
+      "title": "Work without internet",
+      "description": "Set a PIN so you can also open the portal on this device when there is no connection."
+    },
+    "indicator": {
+      "offline": "No internet",
+      "offlineWaiting": "No internet, 1 change waiting | No internet, {count} changes waiting",
+      "sending": "Sending 1 change | Sending {count} changes",
+      "waiting": "1 change waiting | {count} changes waiting",
+      "attention": "1 change needs you | {count} changes need you",
+      "signIn": "Sign in to send your changes",
+      "pin": "Enter your PIN to send your changes"
+    },
+    "status": {
+      "upToDate": {
+        "title": "Everything is up to date",
+        "description": "Nothing on this device is waiting to be sent."
+      },
+      "waiting": {
+        "title": "Some changes are not sent yet",
+        "description": "They stay on this device until the server has accepted them."
+      },
+      "offline": {
+        "title": "No internet",
+        "description": "Go on working. Your changes are kept on this device and sent later."
+      },
+      "unavailable": {
+        "title": "This browser cannot keep data",
+        "description": "Use a normal window of an up-to-date browser. Private windows often do not allow it."
+      },
+      "signIn": "Sign in",
+      "openWithPin": "Enter PIN"
+    },
+    "changes": {
+      "register": "Register",
+      "marks": "Marks",
+      "assessment": "New assessment",
+      "waiting": "Waiting to be sent.",
+      "conflict": "Someone else marked some of the same learners differently.",
+      "madeAt": "Made on {time}",
+      "choose": "Choose",
+      "correct": "Correct",
+      "open": "Open",
+      "sendNow": "Send now"
+    },
+    "conflict": {
+      "title": "Which marks are right?",
+      "description": "{name}: you and someone else marked these learners differently. Everything else was put together.",
+      "mine": "Your mark",
+      "theirs": "Their mark",
+      "noMark": "No mark",
+      "reason": "Reason for the change",
+      "action": "Save choices"
+    },
+    "discard": {
+      "title": "Discard this change?",
+      "description": "It was never saved at the school, and it cannot be brought back. Later changes to the same register or marks go too.",
+      "assessment": "The school never received it, and it cannot be brought back. Marks you entered for it on this device go too.",
+      "action": "Discard"
+    },
+    "pin": {
+      "section": "PIN for this device",
+      "sectionDescription": "Opens the portal on this device when there is no internet. It does not replace your password.",
+      "on": "A PIN is set. It works for 7 days after your last connection.",
+      "off": "No PIN is set. Without internet, this device stays closed after you leave the portal.",
+      "set": "Set a PIN",
+      "change": "Change PIN",
+      "remove": "Remove PIN",
+      "removeTitle": "Remove the PIN?",
+      "removeDescription": "You can then only open the portal on this device with internet.",
+      "title": "Choose a PIN",
+      "description": "Six digits that others cannot guess. Only this device knows it.",
+      "new": "New PIN",
+      "repeat": "Repeat the PIN",
+      "save": "Save PIN",
+      "different": "The two PINs are not the same.",
+      "easy": "This PIN is easy to guess. Choose another one.",
+      "savedTitle": "PIN saved",
+      "savedDescription": "You can open the portal on this device without internet."
+    },
+    "clear": {
+      "section": "Data on this device",
+      "sectionDescription": "Registers of your classes for the last and next 7 days, this term's marks for the subjects you teach, and the timetable, encrypted. Remove them from a device you no longer use.",
+      "action": "Remove from this device",
+      "title": "Remove your data from this device?",
+      "description": "Registers, marks and your PIN are removed from this device. Nothing changes at the school.",
+      "unsent": "1 change was never sent and will be lost. | {count} changes were never sent and will be lost.",
+      "doneTitle": "Data removed",
+      "doneDescription": "Your registers, marks and PIN are no longer on this device."
+    },
+    "signOut": {
+      "title": "Sign out with unsent changes?",
+      "description": "1 change stays on this device and is sent when you sign in here again. | {count} changes stay on this device and are sent when you sign in here again.",
+      "noPin": "1 change stays on this device. Only you can send it, by signing in here again. | {count} changes stay on this device. Only you can send them, by signing in here again."
+    },
+    "pageNeedsInternet": {
+      "title": "This page needs internet",
+      "description": "Without a connection you can take registers, add assessments, enter marks and see the timetable. The other pages open when it returns."
+    },
+    "unlock": {
+      "title": "Open without internet",
+      "description": "Enter the PIN you set on this device.",
+      "who": "Who are you?",
+      "pin": "PIN",
+      "action": "Open",
+      "wrong": "This PIN is not right.",
+      "wait": "Too many wrong PINs. Try again after {time}.",
+      "expired": "This device was not connected for 7 days. Connect to the internet and sign in.",
+      "missing": "This device has no PIN for you. Connect to the internet and sign in.",
+      "stillOffline": "There is still no connection.",
+      "signIn": "Sign in with your password",
+      "tryAgain": "Try to connect",
+      "nobody": {
+        "title": "No PIN on this device",
+        "description": "To open the portal without internet, first sign in with a connection and set a PIN under Settings, Offline."
+      }
+    }
   }
 }

@@ -66,7 +66,7 @@ route also requires `x-athena-internal-token`
 | `NITRO_DATABASE_URL`             | service `.env`          | Optional where `HYPERDRIVE` is bound, **except notification**, which refuses to start without it |
 | `DATABASE_URL`                   | CLI only                | CLI only (not on Workers)                                |
 | `HYPERDRIVE`                     | —                       | Wrangler binding (caching disabled)                      |
-| `ATHENA_ALLOW_SEED`, `ATHENA_SEED_ADMIN_PASSWORD` | CLI only | Never set in production (see §4.2)            |
+| `ATHENA_ALLOW_SEED`, `ATHENA_SEED_ADMIN_PASSWORD` | CLI only | Never set in production (see section 4.2)     |
 
 All runtime secrets are **validated when the server starts** (fail closed) and are **never required
 at build time**; CI builds and `wrangler deploy --dry-run` run without them. `workers_dev: false` and
@@ -139,6 +139,7 @@ grant select, insert, update, delete on all tables in schema
 grant usage on schema platform to athena_app;
 grant select, insert, update, delete on all tables in schema platform to athena_app;
 revoke update, delete on platform.events from athena_app;
+revoke update, delete on academic.applied_changes from athena_app;
 -- The audit log can be read and added to, never changed.
 grant usage on schema audit to athena_app;
 grant select, insert on all tables in schema audit to athena_app;
@@ -636,6 +637,20 @@ deploy the notification service.
 - The Reply-to address needs a real inbox. A From address does not.
 - A school with its own mail server sets its own addresses in **Settings → Email**; these four don't apply to it.
 
+### 7.7a Working without internet
+
+Nothing to switch on: the service worker (`/sw.js`) is part of the portal, and it needs HTTPS, which every address here has.
+
+- **First visit:** a teacher signs in once with internet on their own device and sets a PIN (Settings › Offline). The app's files
+  and their data are then loaded in the background. This happens per browser and per school address.
+- **New versions:** the next visit with internet shows the new version and replaces the kept files. Unsent changes stay.
+- **Migrations before code:** the server records each change in `academic.applied_changes`. The deployment workflow applies
+  migrations first; do the same by hand.
+- **Keep `NUXT_APP_SECRET`.** The key that opens a device comes from it. After a change, devices without a PIN cannot open what they
+  kept, including unsent changes, so let people send those first.
+- **Free Workers plan:** the marks and registers of a teacher are prepared in one request to academic-service. Look for
+  "exceeded CPU" in its logs with a full school before relying on it.
+
 ### 7.8 Add another school
 
 1. **It asks:** the school fills in the form at `/request-school` on the system's own address, which **Find your
@@ -865,7 +880,7 @@ curl -sI https://akoma.athena.example/auth/login
 | Portal fails to start: secret error          | `NUXT_APP_SECRET` / `NUXT_INTERNAL_SERVICE_TOKEN` missing or < 32 chars |
 | `401 INTERNAL_AUTH_REQUIRED` between services | Internal token missing or different between caller and callee |
 | Auth endpoints return 503 outside dev        | `AUTH_RATE_LIMITER` binding missing                            |
-| `permission denied for schema …`             | `athena_app` is missing the grants in §4.1                     |
+| `permission denied for schema …`             | `athena_app` is missing the grants in section 4.1              |
 | Error 1102, or "Exceeded CPU limit"          | The Free plan's 10 ms limit; see section 2                     |
 | Deploy fails with "… is required"           | A secret is missing from the secrets file, or has the wrong prefix (6.6) |
 | Tenant rows visible without context          | Runtime role is superuser/BYPASSRLS (e.g. `neondb_owner`)      |

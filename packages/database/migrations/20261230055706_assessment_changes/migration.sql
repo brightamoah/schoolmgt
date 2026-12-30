@@ -1,0 +1,1 @@
+ALTER TYPE "academic"."change_kind" ADD VALUE 'assessment';

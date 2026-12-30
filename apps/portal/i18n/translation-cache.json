@@ -3749,8 +3749,8 @@
       "value": "Ce cours est complet. Augmentez sa capacité d'accueil, choisissez un autre cours ou inscrivez-vous quand même."
     },
     "apiErrors.CLASS_ARCHIVED": {
-      "sourceHash": "682e377114d9ac3b8410348688c3b75c76aba93d5307d874f2bdff7a48a2c1ba",
-      "value": "Ce cours est archivé et ne peut plus accueillir de nouveaux participants."
+      "sourceHash": "51a49e37558e8f952913d94338bbbe00538b5b293d1244f6c1c75efff3e702e6",
+      "value": "Cette classe est archivée ; elle ne peut donc plus être modifiée."
     },
     "apiErrors.LEARNER_NOT_ACTIVE": {
       "sourceHash": "e39172d61b3e0599f9885c11915deea1fa8c7f5eaef905af125f69f06a6246b1",
@@ -16579,6 +16579,410 @@
     "toasts.done.admin_numbering_put.description": {
       "sourceHash": "8305b2fa6ad7af07b92f57fa70edce4392dbcf54d2ac2f3ce98520fd0619bc3c",
       "value": "Les nouvelles fiches utiliseront désormais ce format de numérotation."
+    },
+    "apiErrors.CHANGE_ID_USED": {
+      "sourceHash": "1191f01571b77ac172c7da79ad06effe040dc7ef53a2acc1c1cf1ed02d34a450",
+      "value": "Cette modification ne pouvait pas être distinguée d'une autre. Répétez la modification."
+    },
+    "apiErrors.CHANGE_OF_SOMEONE_ELSE": {
+      "sourceHash": "b210701fb4c327f226dfdefc3e9e458144c5d16c5d3f8da41ea5c33b7d97c527",
+      "value": "C'est quelqu'un d'autre qui a effectué cette modification sur cet appareil. Cette personne doit se connecter pour l'envoyer."
+    },
+    "settings.tabs.offline": {
+      "sourceHash": "a1794783aab72d205dc532b1170d1be63ebdce8816b57c21acb451c15dab969a",
+      "value": "Hors ligne"
+    },
+    "offline.title": {
+      "sourceHash": "fd163889f906adfcc26514406d93143e39dbaffede759357b112b931ad58bbf8",
+      "value": "Travailler hors ligne"
+    },
+    "offline.description": {
+      "sourceHash": "aac928f790c1392e3a80ec9c59629701f8d05a858ccc65cb25ca31139774f2a9",
+      "value": "Les registres, les évaluations et les notes de vos cours fonctionnent sans connexion Internet. Ils sont envoyés dès que la connexion est rétablie."
+    },
+    "offline.saved.title": {
+      "sourceHash": "ade5400f2170d79f7ea73f31931d0061eab6a8f1245a9724a8831f49a4d16ff2",
+      "value": "Enregistré sur cet appareil"
+    },
+    "offline.saved.description": {
+      "sourceHash": "97f210ae74fd1c24a4ad018a35aa671933f666893efa518d401a13aa2fc8b7e2",
+      "value": "Il est envoyé à l'école dès que le serveur est accessible."
+    },
+    "offline.badge.waiting": {
+      "sourceHash": "38b9d88c1fdbee4f0ea76524cfaad211ef2c0a94d13a91a65a8c2831d749367d",
+      "value": "Sur cet appareil"
+    },
+    "offline.badge.refused": {
+      "sourceHash": "8ba391628be0d7e1c0dde21aeff106331b47c80473ec47ac9e49931145581cc9",
+      "value": "Non accepté"
+    },
+    "offline.badge.conflict": {
+      "sourceHash": "fc89df07f74e9215eee4e6d0d03149ab464819658707ef5a0054eee4c46eec57",
+      "value": "Votre choix est demandé"
+    },
+    "offline.hint.title": {
+      "sourceHash": "09d135fb36a0d6495024110bb9aa7165a860b96976107a947a4d04b79987f9a9",
+      "value": "Travailler sans Internet"
+    },
+    "offline.hint.description": {
+      "sourceHash": "44f90cd584bbe641f5893c7daaf89d76dbf0be218e911f145ca76671eec3cb40",
+      "value": "Définissez un code PIN afin de pouvoir également accéder au portail sur cet appareil lorsqu'il n'y a pas de connexion."
+    },
+    "offline.indicator.offline": {
+      "sourceHash": "2a3abd22c2ba13ef0a1871e4bd02b26060e73f2dda039fdf61f962ecd6fb0794",
+      "value": "Pas d'Internet"
+    },
+    "offline.indicator.offlineWaiting": {
+      "sourceHash": "356afb39617577fccc43809fda1beb140458cdafb082586e758161854a34b93e",
+      "value": "Pas d'Internet, 1 modification en attente | Pas d'Internet, {count} modifications en attente"
+    },
+    "offline.indicator.sending": {
+      "sourceHash": "3ee87d6f6ad9d67fe8065663fc7df3cf9474d50c4977c5992e29eb55a1584aa5",
+      "value": "Envoi d'une modification | Envoi de {count} modifications"
+    },
+    "offline.indicator.waiting": {
+      "sourceHash": "9aeda06cc50c79c1d85b8ff591b4a43ae04801bf120c06eb2d14935fa057780c",
+      "value": "1 modification en attente | {count} modifications en attente"
+    },
+    "offline.indicator.attention": {
+      "sourceHash": "e805bf570420040d51734a8c81543cb4f1d4903f16556f88976de71073b26050",
+      "value": "1 changement a besoin de toi | {count} changements ont besoin de toi"
+    },
+    "offline.indicator.signIn": {
+      "sourceHash": "baaa70b3d4b8371dce3f4679836fc113919d3e3e01f125a955a31aa48ad2fa6e",
+      "value": "Connectez-vous pour envoyer vos modifications"
+    },
+    "offline.indicator.pin": {
+      "sourceHash": "ceab3badaf7d64587da932b70a4adee23293931fe3006244795292e9fd7c3858",
+      "value": "Saisissez votre code PIN pour valider vos modifications"
+    },
+    "offline.status.upToDate.title": {
+      "sourceHash": "c8c13b0057b2427ae5bbd2449eaf4a66860733fe9ee34ea9a4dcab71ab5c26c8",
+      "value": "Tout est à jour"
+    },
+    "offline.status.upToDate.description": {
+      "sourceHash": "f82aad770489a2efa945ad68b30e1e83e2bd296b5ff73181e648a1fb5aad1177",
+      "value": "Aucun message n'est en attente d'envoi sur cet appareil."
+    },
+    "offline.status.waiting.title": {
+      "sourceHash": "a35c7f077cb17b49b2975ba63854a5978809cbd640fa99c9fd3bdc89b14061a5",
+      "value": "Certaines modifications n'ont pas encore été transmises"
+    },
+    "offline.status.waiting.description": {
+      "sourceHash": "16cdeead226ace4bfc4a615c183691d8d65ef6eb92fd9eeda7c9ae3fd779686b",
+      "value": "Ils restent sur cet appareil jusqu'à ce que le serveur les ait acceptés."
+    },
+    "offline.status.offline.title": {
+      "sourceHash": "2a3abd22c2ba13ef0a1871e4bd02b26060e73f2dda039fdf61f962ecd6fb0794",
+      "value": "Pas d'Internet"
+    },
+    "offline.status.offline.description": {
+      "sourceHash": "d39f9c61467ef64b333797af4b5be4ab1b4ec466a5475e9fcca4b89f47516432",
+      "value": "Continuez à travailler. Vos modifications sont enregistrées sur cet appareil et seront envoyées ultérieurement."
+    },
+    "offline.status.unavailable.title": {
+      "sourceHash": "06b510a10d5d574038b6e1be982d617f1ef52940d6d566e1ffeb2addfe17ffde",
+      "value": "Ce navigateur ne peut pas enregistrer de données"
+    },
+    "offline.status.unavailable.description": {
+      "sourceHash": "e71c248f3081e2aff08d900c93c235d3745129c3d8b9101d720b04eb3dd29adc",
+      "value": "Utilisez une fenêtre normale d'un navigateur à jour. Les fenêtres privées ne le permettent souvent pas."
+    },
+    "offline.status.signIn": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Se connecter"
+    },
+    "offline.status.openWithPin": {
+      "sourceHash": "f246c76813b838100b1459d95f42f1f0e8b7c50dd75fd1049764e34a4d0be831",
+      "value": "Saisir le code PIN"
+    },
+    "offline.changes.register": {
+      "sourceHash": "bb7234ec12451361e6f35bcbe76de58e4350657fe60d1b96ace0947f59194083",
+      "value": "S'inscrire"
+    },
+    "offline.changes.waiting": {
+      "sourceHash": "f6dd254307cd33397c063c5d9ce984863560a1326db3e417ad220df52aa9a8a7",
+      "value": "En attente d'envoi."
+    },
+    "offline.changes.conflict": {
+      "sourceHash": "6a1bb3db38e9afa40219842380e2cb8b0dcd1c78f53ff87a9f05b1f6ac20ceac",
+      "value": "Une autre personne a attribué des notes différentes à certains de ces mêmes apprenants."
+    },
+    "offline.changes.madeAt": {
+      "sourceHash": "87cab58aab036024f917eade46dd2f454978a32edf4b66bc8665e0e94c45a3c7",
+      "value": "Réalisé sur {time}"
+    },
+    "offline.changes.choose": {
+      "sourceHash": "c7f937836f5d82d53bc507752075f87e25009ec11bc9fd4e282f0b645e47af7c",
+      "value": "Choisissez"
+    },
+    "offline.changes.correct": {
+      "sourceHash": "aca01a1a3a27d35c264a8104b0f2817aa31a8a29f8eec1e6cceddc6ac208c723",
+      "value": "Correct"
+    },
+    "offline.changes.open": {
+      "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "value": "Ouvrir"
+    },
+    "offline.changes.sendNow": {
+      "sourceHash": "588032878324b5e68758eff2c5ab24e61dbf08a811cb4d222e6eb1a0fb78c336",
+      "value": "Envoyer maintenant"
+    },
+    "offline.conflict.title": {
+      "sourceHash": "c00bf6da0ef1e155d4bed47d25559dc79ac9c9d7e676986c6ac300a83a64c658",
+      "value": "Quelles sont les bonnes réponses ?"
+    },
+    "offline.conflict.description": {
+      "sourceHash": "d39e7cdb3fb4d3b298c3d5f1855d5da9cfefc02a151e93b9a4abb1b543d75276",
+      "value": "{name} : vous et une autre personne avez attribué des notes différentes à ces apprenants. Tout le reste a été regroupé."
+    },
+    "offline.conflict.mine": {
+      "sourceHash": "bbbd90248aee538e5a3cfa9320ece86663e6cb2735272390e3249393bc49f47a",
+      "value": "Votre note"
+    },
+    "offline.conflict.theirs": {
+      "sourceHash": "517c339eaad1e0379f4827461121eadd12c980080a246bd4f26eb01d710a2c63",
+      "value": "Leur marque"
+    },
+    "offline.conflict.noMark": {
+      "sourceHash": "1bc1f1c65b606590eee5b4681d979d13a47067c3d64b3cdc56258aa4d33750ac",
+      "value": "Pas de note"
+    },
+    "offline.conflict.action": {
+      "sourceHash": "035882f1a56b9d49db7b655f6afdab79b0a1b6909f901db9be109eeede87eaed",
+      "value": "Enregistrer les choix"
+    },
+    "offline.discard.title": {
+      "sourceHash": "a0577b1b64e3c7966a371f40e75da44750d3bf659ccea0fb1acc01daea5c2fd5",
+      "value": "Ignorer cette modification ?"
+    },
+    "offline.discard.description": {
+      "sourceHash": "dae8f32eaa5bb3aa6bfabc3bae24b39da72ca42c14743189285fdd60f25e58c1",
+      "value": "Cette information n'a jamais été enregistrée à l'école et ne peut donc pas être récupérée. Les modifications apportées ultérieurement à ce même registre ou à ces notes sont également perdues."
+    },
+    "offline.discard.action": {
+      "sourceHash": "eb1a70e39274bb762b5d7c1adb5debeea2b05e12af28207f21a375b596853273",
+      "value": "Ignorer"
+    },
+    "offline.pin.section": {
+      "sourceHash": "2a6cb243d28aec7c241d828bb558e496e4b9ae651c99f5ac0e49dfbacb318870",
+      "value": "Code PIN de cet appareil"
+    },
+    "offline.pin.sectionDescription": {
+      "sourceHash": "c8babf5d947a8d41c0c77e43c00d13da01b304f23b11545ae522f5a35ef6c184",
+      "value": "Ouvre le portail sur cet appareil en l'absence de connexion Internet. Cela ne remplace pas votre mot de passe."
+    },
+    "offline.pin.on": {
+      "sourceHash": "b439a02f89643e3f6a618ba6195f3f7bce03e8609cbbec6e71b66a27dd322b5c",
+      "value": "Un code PIN est défini. Il reste valable pendant 7 jours après votre dernière connexion."
+    },
+    "offline.pin.off": {
+      "sourceHash": "428e22096f21ffebfa122e4e436b0baa5a465e77ea6a6284f4b6fc677f69b4e3",
+      "value": "Aucun code PIN n'est défini. Sans connexion Internet, cet appareil reste verrouillé une fois que vous avez quitté le portail."
+    },
+    "offline.pin.set": {
+      "sourceHash": "c7a8116f312217bf23721048e29926fab24b5ae6d801ca856a810d1d06a6b390",
+      "value": "Définir un code PIN"
+    },
+    "offline.pin.change": {
+      "sourceHash": "77374b2eb7f4306316bd629b2ca651cb713f806d3f9ae2a75d345a2bcfb38ee8",
+      "value": "Modifier le code PIN"
+    },
+    "offline.pin.remove": {
+      "sourceHash": "e6b1b84b638fb6ebe2e5443a3f30f87979ecffada50606c7cd6b9572a45345ad",
+      "value": "Supprimer le code PIN"
+    },
+    "offline.pin.removeTitle": {
+      "sourceHash": "95f90c70cf90f6d38a777cd23ea8348ae5b139118b7b89ab94afbe2a0c9986a3",
+      "value": "Supprimer le code PIN ?"
+    },
+    "offline.pin.removeDescription": {
+      "sourceHash": "5301e0b18eed4fc82947838ab5d3c43dc14646ce4fa458c1f493a3d9c00d92d4",
+      "value": "Vous ne pourrez alors accéder au portail que depuis cet appareil connecté à Internet."
+    },
+    "offline.pin.title": {
+      "sourceHash": "d8282aa98ecfea01945680faf989beead8dc5531f3f775b65ebba9fdc1743818",
+      "value": "Choisissez un code PIN"
+    },
+    "offline.pin.description": {
+      "sourceHash": "96e38a417680bda3490748c6864c4a8a5f8ec46f5140d31642c0c2f82ada0411",
+      "value": "Six chiffres que personne d'autre ne peut deviner. Seul cet appareil les connaît."
+    },
+    "offline.pin.new": {
+      "sourceHash": "6d8849e8828eff1a6dd7d4a0d3a70d95f63461564f43f7d3faed9400cda9fb74",
+      "value": "Nouveau code PIN"
+    },
+    "offline.pin.repeat": {
+      "sourceHash": "fd7f169e70cc92aedc173b243b973a19488cc3151b5199bed31bcd2af233ab64",
+      "value": "Entrez à nouveau votre code PIN"
+    },
+    "offline.pin.save": {
+      "sourceHash": "a70c9f89a04950499dcd98169686507c8893ad7f634b746288bc246c1ce0c94e",
+      "value": "Enregistrer le code PIN"
+    },
+    "offline.pin.different": {
+      "sourceHash": "0e35da40bc9390f212a1a9fd28e80e73d31f42339ac242e211c5d3d7b0ad6a15",
+      "value": "Les deux codes PIN ne sont pas identiques."
+    },
+    "offline.pin.easy": {
+      "sourceHash": "bc69e2628067cc8fff93d81e5bab03e31f2be2290ba71f6d8ea0ec0b9cea3eea",
+      "value": "Ce code PIN est facile à deviner. Choisissez-en un autre."
+    },
+    "offline.pin.savedTitle": {
+      "sourceHash": "fd87ef1a5d75157bf0578fa745211ce82654b1acff51160cd1b5e2da65fa5c34",
+      "value": "Code PIN enregistré"
+    },
+    "offline.pin.savedDescription": {
+      "sourceHash": "0721c70ff4a6f30478bb9841665ce54627d4aa3143e98593e8d450bf2d072cc9",
+      "value": "Vous pouvez ouvrir le portail sur cet appareil sans connexion Internet."
+    },
+    "offline.clear.section": {
+      "sourceHash": "b1e84363f65d312c0beed693c90d5a3c75c4626d606197b55465ed2fa4f92f31",
+      "value": "Données relatives à cet appareil"
+    },
+    "offline.clear.sectionDescription": {
+      "sourceHash": "fa9996ae7c973a8139307ac096b4d4d93782555bb19169f2075f572705753557",
+      "value": "Les registres de vos cours des 7 derniers jours et des 7 prochains jours, les notes de ce trimestre pour les matières que vous enseignez, ainsi que l'emploi du temps, le tout sous forme cryptée. Supprimez-les de tout appareil que vous n'utilisez plus."
+    },
+    "offline.clear.action": {
+      "sourceHash": "43b9a522b0eb267db088908a156e56b10e9f48a4bb926f0fb195b040f89a4a2f",
+      "value": "Supprimer de cet appareil"
+    },
+    "offline.clear.title": {
+      "sourceHash": "33a78f5adbda08ed0e3bf2994f9430a8f0250593c9cf640862de50635c5395c0",
+      "value": "Souhaitez-vous supprimer vos données de cet appareil ?"
+    },
+    "offline.clear.description": {
+      "sourceHash": "a92a8d23e0b25e81ae0af42b432c64a1d3575a7f650c4b54a22616b741288481",
+      "value": "Les registres, les notes et votre code PIN sont supprimés de cet appareil. Rien ne change au sein de l'établissement."
+    },
+    "offline.clear.unsent": {
+      "sourceHash": "a3e85aaffd6de832d9d55d90f453abfbe2a53a899674b1ecf869587fbdeeaff9",
+      "value": "1 modification n'a jamais été envoyée et sera perdue. | {count} modifications n'ont jamais été envoyées et seront perdues."
+    },
+    "offline.clear.doneTitle": {
+      "sourceHash": "e7e2fbaf2fc642f94e79a04c761346fd9253cc1a7a8abc72be39d625ce2d2a0a",
+      "value": "Données supprimées"
+    },
+    "offline.clear.doneDescription": {
+      "sourceHash": "e696cf9f54599a8074eec277c87bf11c577b9264ffc269d193667eb1efd7d46e",
+      "value": "Vos registres, vos repères et votre code PIN ne se trouvent plus sur cet appareil."
+    },
+    "offline.signOut.title": {
+      "sourceHash": "4c8e184d30382e8185623e0ac5f76f423dfd53cee6017e65b88f4c4e28e2bb84",
+      "value": "Voulez-vous vous déconnecter en conservant les modifications non enregistrées ?"
+    },
+    "offline.signOut.description": {
+      "sourceHash": "fd8c806a4ebc635c6168be7663e36a3012d5e99ad3be043cdd2c05b477ec552c",
+      "value": "1 modification est conservée sur cet appareil et sera envoyée lorsque vous vous connecterez à nouveau ici. | {count} modifications sont conservées sur cet appareil et seront envoyées lorsque vous vous connecterez à nouveau ici."
+    },
+    "offline.signOut.noPin": {
+      "sourceHash": "9c90920227a6e674bbdd4e5f57f05180cbf2d248b603af48d59949af8e8d6ea1",
+      "value": "1 modification reste enregistrée sur cet appareil. Vous seul pouvez l'envoyer, en vous reconnectant ici. | {count} modifications restent enregistrées sur cet appareil. Vous seul pouvez les envoyer, en vous reconnectant ici."
+    },
+    "offline.pageNeedsInternet.title": {
+      "sourceHash": "1fb5af7e30478a01ac88099600ecdead8c6824b748303fad3b44fba9deb1a064",
+      "value": "Cette page nécessite une connexion Internet"
+    },
+    "offline.pageNeedsInternet.description": {
+      "sourceHash": "b83c78b2bcbddf670e66ab8ff15a2373b21e38af2e8a37baafe117c0f012844e",
+      "value": "Même sans connexion, vous pouvez consulter les registres, ajouter des évaluations, saisir des notes et consulter les horaires. Les autres pages s'ouvriront dès que la connexion sera rétablie."
+    },
+    "offline.unlock.title": {
+      "sourceHash": "e83bd42a9bf24201fd7fbd18ae051421ff92f7dde79783d44e74bbcb9b51d5b4",
+      "value": "Ouvrir sans connexion Internet"
+    },
+    "offline.unlock.description": {
+      "sourceHash": "0069615927de13c7acd5506aeeac2388b4d118d6f8ed631bb37ec86e890779e4",
+      "value": "Saisissez le code PIN que vous avez défini sur cet appareil."
+    },
+    "offline.unlock.who": {
+      "sourceHash": "80495816f7f221579a472ca05647122a046f90846f2531202061c7eb7e7a8c8c",
+      "value": "Qui es-tu ?"
+    },
+    "offline.unlock.pin": {
+      "sourceHash": "709e58acb65ef4a59dbe454de9d7fd7a6f3d5c31b24d757285c60b850941071d",
+      "value": "Code PIN"
+    },
+    "offline.unlock.action": {
+      "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "value": "Ouvrir"
+    },
+    "offline.unlock.wrong": {
+      "sourceHash": "dc467a9cd7e91f8f5935b5f04ce0cb7e1cf7733cb1bfe76ac4993d6e3f9e57ce",
+      "value": "Ce code PIN n'est pas correct."
+    },
+    "offline.unlock.wait": {
+      "sourceHash": "82560660d04fa51a6c779b73462976f0bd4ffbb42c4d6bff13ab3cf7c1558efb",
+      "value": "Trop de codes PIN incorrects. Veuillez réessayer après {time}."
+    },
+    "offline.unlock.expired": {
+      "sourceHash": "fa79a7cc9d6d6173c9b555c468b1874dce8e85abab157ae8daad573631a58621",
+      "value": "Cet appareil n'a pas été connecté depuis 7 jours. Connectez-vous à Internet et identifiez-vous."
+    },
+    "offline.unlock.missing": {
+      "sourceHash": "7d0cf7e3b1964cb07921f16dd948f788b53f843c4084c062c659aaeae869a116",
+      "value": "Cet appareil ne dispose pas de code PIN pour vous. Connectez-vous à Internet et identifiez-vous."
+    },
+    "offline.unlock.stillOffline": {
+      "sourceHash": "670c7b0a3c4e97515369300071c8f488b28008d912f05ecb277e2797db50dd0f",
+      "value": "Il n'y a toujours pas de connexion."
+    },
+    "offline.unlock.signIn": {
+      "sourceHash": "838dd5c81d5313f06f45f212b4d4479467aacec18d90d418a0028fee1ff0b84a",
+      "value": "Connectez-vous avec votre mot de passe"
+    },
+    "offline.unlock.tryAgain": {
+      "sourceHash": "7b663d9c01a3b17e9e4ff041aee858d44f03d1cbfa2fcc540db4193b93f945f4",
+      "value": "Essayez de vous connecter"
+    },
+    "offline.unlock.nobody.title": {
+      "sourceHash": "646b2e2e5feef755ccd2b81ec2529e52c5ee2606c58b208b3006b8639ad4c5af",
+      "value": "Ce terminal ne dispose pas de code PIN"
+    },
+    "offline.unlock.nobody.description": {
+      "sourceHash": "7cc8d583f59c4e840850552cbcbee96758a967704b56126692adbc9eb5c3c758",
+      "value": "Pour ouvrir le portail sans connexion Internet, connectez-vous d'abord à Internet, puis définissez un code PIN dans la rubrique « Paramètres », sous « Hors ligne »."
+    },
+    "assessment.list.offline": {
+      "sourceHash": "9afb257c5e3772525fb550b3efeaceca1dc129176b5f40776da913ed38459ac8",
+      "value": "Vous pouvez ajouter des évaluations et saisir des notes. Pour modifier ou supprimer une évaluation déjà enregistrée par l'établissement, vous devez disposer d'une connexion Internet."
+    },
+    "offline.changes.marks": {
+      "sourceHash": "65479e3e408a6e35ee0f7f6664282e4faf27a0b02a9cf89016b5efa0f7374a4a",
+      "value": "Notes"
+    },
+    "offline.conflict.reason": {
+      "sourceHash": "cf6c7621967c2f1ca6e4f7cd681948c78addbd1b096eae3ee879f210caae2004",
+      "value": "Motif de la modification"
+    },
+    "assessment.form.notOnDevice.title": {
+      "sourceHash": "11728666dd5ab6e64af5fbc0988195a80f7abf43bc2175806d392a12207643c6",
+      "value": "Cette classe n'est pas disponible sur cet appareil"
+    },
+    "assessment.form.notOnDevice.description": {
+      "sourceHash": "e4628e38046dc525f62f8b3da6182b504d4e0256307a88fa6a9b85dd54387904",
+      "value": "Même sans connexion Internet, vous pouvez ajouter des évaluations pour les cours que vous dispensez au cours du trimestre en cours. Connectez-vous pour ajouter celle-ci."
+    },
+    "assessment.form.sending.title": {
+      "sourceHash": "0da97dc78e94e267edfa25faad75bf5378a0c7d7e44d7e32d11ca357720a488e",
+      "value": "Il est en route vers l'école"
+    },
+    "assessment.form.sending.description": {
+      "sourceHash": "a197cbdc8300cd3100a70bbd830b9d66f6fad89ecd3fb1fddf2e045e33764720",
+      "value": "Modifiez-le à nouveau dès qu'il sera arrivé."
+    },
+    "assessment.sheet.notAccepted": {
+      "sourceHash": "4d69b80db709f1d826cccd2c138202fdbc8452eab09787d5d034b641a29ea44d",
+      "value": "L'établissement n'a pas accepté cette évaluation."
+    },
+    "offline.changes.assessment": {
+      "sourceHash": "65dfd90022433355c085444f37fa888d6fadcf5b23ea816922d13b62714d9c3c",
+      "value": "Nouvelle évaluation"
+    },
+    "offline.discard.assessment": {
+      "sourceHash": "32523ed7cf5c732b23ac663af9afabc46d38c2baa6a7d765b10e0528ae328a2b",
+      "value": "L'école ne l'a jamais reçu, et il est impossible de le récupérer. Les notes que vous avez saisies à ce sujet sur cet appareil seront également perdues."
     }
   },
   "es": {
@@ -20331,8 +20735,8 @@
       "value": "Esta clase está completa. Aumenta su aforo, elige otra clase o inscríbete de todos modos."
     },
     "apiErrors.CLASS_ARCHIVED": {
-      "sourceHash": "682e377114d9ac3b8410348688c3b75c76aba93d5307d874f2bdff7a48a2c1ba",
-      "value": "Este curso está archivado y ya no admite nuevos alumnos."
+      "sourceHash": "51a49e37558e8f952913d94338bbbe00538b5b293d1244f6c1c75efff3e702e6",
+      "value": "Esta clase está archivada, por lo que ya no se puede modificar."
     },
     "apiErrors.LEARNER_NOT_ACTIVE": {
       "sourceHash": "e39172d61b3e0599f9885c11915deea1fa8c7f5eaef905af125f69f06a6246b1",
@@ -33161,6 +33565,410 @@
     "toasts.done.admin_numbering_put.description": {
       "sourceHash": "8305b2fa6ad7af07b92f57fa70edce4392dbcf54d2ac2f3ce98520fd0619bc3c",
       "value": "A partir de ahora, los nuevos registros utilizarán este formato de numeración."
+    },
+    "apiErrors.CHANGE_ID_USED": {
+      "sourceHash": "1191f01571b77ac172c7da79ad06effe040dc7ef53a2acc1c1cf1ed02d34a450",
+      "value": "Este cambio no se podía distinguir de otro. Vuelve a realizar el cambio."
+    },
+    "apiErrors.CHANGE_OF_SOMEONE_ELSE": {
+      "sourceHash": "b210701fb4c327f226dfdefc3e9e458144c5d16c5d3f8da41ea5c33b7d97c527",
+      "value": "Otra persona ha realizado este cambio en este dispositivo. Esa persona tiene que iniciar sesión para enviarlo."
+    },
+    "settings.tabs.offline": {
+      "sourceHash": "a1794783aab72d205dc532b1170d1be63ebdce8816b57c21acb451c15dab969a",
+      "value": "Sin conexión"
+    },
+    "offline.title": {
+      "sourceHash": "fd163889f906adfcc26514406d93143e39dbaffede759357b112b931ad58bbf8",
+      "value": "Trabajar sin conexión"
+    },
+    "offline.description": {
+      "sourceHash": "aac928f790c1392e3a80ec9c59629701f8d05a858ccc65cb25ca31139774f2a9",
+      "value": "Los registros, las evaluaciones y las notas de tus clases funcionan sin conexión a Internet. Se envían cuando se restablece la conexión."
+    },
+    "offline.saved.title": {
+      "sourceHash": "ade5400f2170d79f7ea73f31931d0061eab6a8f1245a9724a8831f49a4d16ff2",
+      "value": "Guardado en este dispositivo"
+    },
+    "offline.saved.description": {
+      "sourceHash": "97f210ae74fd1c24a4ad018a35aa671933f666893efa518d401a13aa2fc8b7e2",
+      "value": "Se envía al colegio en cuanto se puede acceder al servidor."
+    },
+    "offline.badge.waiting": {
+      "sourceHash": "38b9d88c1fdbee4f0ea76524cfaad211ef2c0a94d13a91a65a8c2831d749367d",
+      "value": "En este dispositivo"
+    },
+    "offline.badge.refused": {
+      "sourceHash": "8ba391628be0d7e1c0dde21aeff106331b47c80473ec47ac9e49931145581cc9",
+      "value": "No se acepta"
+    },
+    "offline.badge.conflict": {
+      "sourceHash": "fc89df07f74e9215eee4e6d0d03149ab464819658707ef5a0054eee4c46eec57",
+      "value": "Necesitamos que elijas"
+    },
+    "offline.hint.title": {
+      "sourceHash": "09d135fb36a0d6495024110bb9aa7165a860b96976107a947a4d04b79987f9a9",
+      "value": "Trabajar sin Internet"
+    },
+    "offline.hint.description": {
+      "sourceHash": "44f90cd584bbe641f5893c7daaf89d76dbf0be218e911f145ca76671eec3cb40",
+      "value": "Establece un PIN para poder acceder al portal desde este dispositivo incluso sin conexión."
+    },
+    "offline.indicator.offline": {
+      "sourceHash": "2a3abd22c2ba13ef0a1871e4bd02b26060e73f2dda039fdf61f962ecd6fb0794",
+      "value": "No hay conexión a Internet"
+    },
+    "offline.indicator.offlineWaiting": {
+      "sourceHash": "356afb39617577fccc43809fda1beb140458cdafb082586e758161854a34b93e",
+      "value": "Sin conexión a Internet, 1 cambio pendiente | Sin conexión a Internet, {count} cambios pendientes"
+    },
+    "offline.indicator.sending": {
+      "sourceHash": "3ee87d6f6ad9d67fe8065663fc7df3cf9474d50c4977c5992e29eb55a1584aa5",
+      "value": "Enviando 1 modificación | Enviando {count} modificaciones"
+    },
+    "offline.indicator.waiting": {
+      "sourceHash": "9aeda06cc50c79c1d85b8ff591b4a43ae04801bf120c06eb2d14935fa057780c",
+      "value": "1 cambio pendiente | {count} cambios pendientes"
+    },
+    "offline.indicator.attention": {
+      "sourceHash": "e805bf570420040d51734a8c81543cb4f1d4903f16556f88976de71073b26050",
+      "value": "1 cambio te necesita | {count} cambios te necesitan"
+    },
+    "offline.indicator.signIn": {
+      "sourceHash": "baaa70b3d4b8371dce3f4679836fc113919d3e3e01f125a955a31aa48ad2fa6e",
+      "value": "Inicia sesión para enviar tus cambios"
+    },
+    "offline.indicator.pin": {
+      "sourceHash": "ceab3badaf7d64587da932b70a4adee23293931fe3006244795292e9fd7c3858",
+      "value": "Introduce tu PIN para enviar los cambios"
+    },
+    "offline.status.upToDate.title": {
+      "sourceHash": "c8c13b0057b2427ae5bbd2449eaf4a66860733fe9ee34ea9a4dcab71ab5c26c8",
+      "value": "Todo está al día"
+    },
+    "offline.status.upToDate.description": {
+      "sourceHash": "f82aad770489a2efa945ad68b30e1e83e2bd296b5ff73181e648a1fb5aad1177",
+      "value": "No hay ningún mensaje en este dispositivo a la espera de ser enviado."
+    },
+    "offline.status.waiting.title": {
+      "sourceHash": "a35c7f077cb17b49b2975ba63854a5978809cbd640fa99c9fd3bdc89b14061a5",
+      "value": "Algunos cambios aún no se han enviado"
+    },
+    "offline.status.waiting.description": {
+      "sourceHash": "16cdeead226ace4bfc4a615c183691d8d65ef6eb92fd9eeda7c9ae3fd779686b",
+      "value": "Permanecen en este dispositivo hasta que el servidor las haya aceptado."
+    },
+    "offline.status.offline.title": {
+      "sourceHash": "2a3abd22c2ba13ef0a1871e4bd02b26060e73f2dda039fdf61f962ecd6fb0794",
+      "value": "No hay conexión a Internet"
+    },
+    "offline.status.offline.description": {
+      "sourceHash": "d39f9c61467ef64b333797af4b5be4ab1b4ec466a5475e9fcca4b89f47516432",
+      "value": "Sigue trabajando. Tus cambios se guardan en este dispositivo y se enviarán más tarde."
+    },
+    "offline.status.unavailable.title": {
+      "sourceHash": "06b510a10d5d574038b6e1be982d617f1ef52940d6d566e1ffeb2addfe17ffde",
+      "value": "Este navegador no puede almacenar datos"
+    },
+    "offline.status.unavailable.description": {
+      "sourceHash": "e71c248f3081e2aff08d900c93c235d3745129c3d8b9101d720b04eb3dd29adc",
+      "value": "Utiliza una ventana normal de un navegador actualizado. Las ventanas privadas suelen no permitirlo."
+    },
+    "offline.status.signIn": {
+      "sourceHash": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "value": "Iniciar sesión"
+    },
+    "offline.status.openWithPin": {
+      "sourceHash": "f246c76813b838100b1459d95f42f1f0e8b7c50dd75fd1049764e34a4d0be831",
+      "value": "Introduce el PIN"
+    },
+    "offline.changes.register": {
+      "sourceHash": "bb7234ec12451361e6f35bcbe76de58e4350657fe60d1b96ace0947f59194083",
+      "value": "Registrarse"
+    },
+    "offline.changes.waiting": {
+      "sourceHash": "f6dd254307cd33397c063c5d9ce984863560a1326db3e417ad220df52aa9a8a7",
+      "value": "A la espera de ser enviado."
+    },
+    "offline.changes.conflict": {
+      "sourceHash": "6a1bb3db38e9afa40219842380e2cb8b0dcd1c78f53ff87a9f05b1f6ac20ceac",
+      "value": "Otra persona ha calificado de forma diferente a algunos de los mismos alumnos."
+    },
+    "offline.changes.madeAt": {
+      "sourceHash": "87cab58aab036024f917eade46dd2f454978a32edf4b66bc8665e0e94c45a3c7",
+      "value": "Creado en {time}"
+    },
+    "offline.changes.choose": {
+      "sourceHash": "c7f937836f5d82d53bc507752075f87e25009ec11bc9fd4e282f0b645e47af7c",
+      "value": "Elige"
+    },
+    "offline.changes.correct": {
+      "sourceHash": "aca01a1a3a27d35c264a8104b0f2817aa31a8a29f8eec1e6cceddc6ac208c723",
+      "value": "Correcto"
+    },
+    "offline.changes.open": {
+      "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "value": "Abrir"
+    },
+    "offline.changes.sendNow": {
+      "sourceHash": "588032878324b5e68758eff2c5ab24e61dbf08a811cb4d222e6eb1a0fb78c336",
+      "value": "Enviar ahora"
+    },
+    "offline.conflict.title": {
+      "sourceHash": "c00bf6da0ef1e155d4bed47d25559dc79ac9c9d7e676986c6ac300a83a64c658",
+      "value": "¿Qué respuestas son correctas?"
+    },
+    "offline.conflict.description": {
+      "sourceHash": "d39e7cdb3fb4d3b298c3d5f1855d5da9cfefc02a151e93b9a4abb1b543d75276",
+      "value": "{name}: tú y otra persona habéis calificado a estos alumnos de forma diferente. El resto se ha agrupado."
+    },
+    "offline.conflict.mine": {
+      "sourceHash": "bbbd90248aee538e5a3cfa9320ece86663e6cb2735272390e3249393bc49f47a",
+      "value": "Tu nota"
+    },
+    "offline.conflict.theirs": {
+      "sourceHash": "517c339eaad1e0379f4827461121eadd12c980080a246bd4f26eb01d710a2c63",
+      "value": "Su marca"
+    },
+    "offline.conflict.noMark": {
+      "sourceHash": "1bc1f1c65b606590eee5b4681d979d13a47067c3d64b3cdc56258aa4d33750ac",
+      "value": "Sin nota"
+    },
+    "offline.conflict.action": {
+      "sourceHash": "035882f1a56b9d49db7b655f6afdab79b0a1b6909f901db9be109eeede87eaed",
+      "value": "Guardar opciones"
+    },
+    "offline.discard.title": {
+      "sourceHash": "a0577b1b64e3c7966a371f40e75da44750d3bf659ccea0fb1acc01daea5c2fd5",
+      "value": "¿Deseas descartar este cambio?"
+    },
+    "offline.discard.description": {
+      "sourceHash": "dae8f32eaa5bb3aa6bfabc3bae24b39da72ca42c14743189285fdd60f25e58c1",
+      "value": "Nunca se guardó en el colegio y no se puede recuperar. Tampoco se conservan los cambios posteriores realizados en ese mismo registro ni las notas."
+    },
+    "offline.discard.action": {
+      "sourceHash": "eb1a70e39274bb762b5d7c1adb5debeea2b05e12af28207f21a375b596853273",
+      "value": "Descartar"
+    },
+    "offline.pin.section": {
+      "sourceHash": "2a6cb243d28aec7c241d828bb558e496e4b9ae651c99f5ac0e49dfbacb318870",
+      "value": "Código PIN de este dispositivo"
+    },
+    "offline.pin.sectionDescription": {
+      "sourceHash": "c8babf5d947a8d41c0c77e43c00d13da01b304f23b11545ae522f5a35ef6c184",
+      "value": "Abre el portal en este dispositivo cuando no hay conexión a Internet. No sustituye a tu contraseña."
+    },
+    "offline.pin.on": {
+      "sourceHash": "b439a02f89643e3f6a618ba6195f3f7bce03e8609cbbec6e71b66a27dd322b5c",
+      "value": "Se establece un PIN. Tiene una validez de 7 días a partir de tu última conexión."
+    },
+    "offline.pin.off": {
+      "sourceHash": "428e22096f21ffebfa122e4e436b0baa5a465e77ea6a6284f4b6fc677f69b4e3",
+      "value": "No se ha configurado ningún PIN. Sin conexión a Internet, este dispositivo permanece bloqueado una vez que sales del portal."
+    },
+    "offline.pin.set": {
+      "sourceHash": "c7a8116f312217bf23721048e29926fab24b5ae6d801ca856a810d1d06a6b390",
+      "value": "Establecer un PIN"
+    },
+    "offline.pin.change": {
+      "sourceHash": "77374b2eb7f4306316bd629b2ca651cb713f806d3f9ae2a75d345a2bcfb38ee8",
+      "value": "Cambiar el PIN"
+    },
+    "offline.pin.remove": {
+      "sourceHash": "e6b1b84b638fb6ebe2e5443a3f30f87979ecffada50606c7cd6b9572a45345ad",
+      "value": "Eliminar el PIN"
+    },
+    "offline.pin.removeTitle": {
+      "sourceHash": "95f90c70cf90f6d38a777cd23ea8348ae5b139118b7b89ab94afbe2a0c9986a3",
+      "value": "¿Eliminar el PIN?"
+    },
+    "offline.pin.removeDescription": {
+      "sourceHash": "5301e0b18eed4fc82947838ab5d3c43dc14646ce4fa458c1f493a3d9c00d92d4",
+      "value": "En ese caso, solo podrás acceder al portal desde este dispositivo con conexión a Internet."
+    },
+    "offline.pin.title": {
+      "sourceHash": "d8282aa98ecfea01945680faf989beead8dc5531f3f775b65ebba9fdc1743818",
+      "value": "Elige un PIN"
+    },
+    "offline.pin.description": {
+      "sourceHash": "96e38a417680bda3490748c6864c4a8a5f8ec46f5140d31642c0c2f82ada0411",
+      "value": "Seis dígitos que nadie más puede adivinar. Solo este dispositivo los conoce."
+    },
+    "offline.pin.new": {
+      "sourceHash": "6d8849e8828eff1a6dd7d4a0d3a70d95f63461564f43f7d3faed9400cda9fb74",
+      "value": "Nuevo PIN"
+    },
+    "offline.pin.repeat": {
+      "sourceHash": "fd7f169e70cc92aedc173b243b973a19488cc3151b5199bed31bcd2af233ab64",
+      "value": "Repite el PIN"
+    },
+    "offline.pin.save": {
+      "sourceHash": "a70c9f89a04950499dcd98169686507c8893ad7f634b746288bc246c1ce0c94e",
+      "value": "Guardar PIN"
+    },
+    "offline.pin.different": {
+      "sourceHash": "0e35da40bc9390f212a1a9fd28e80e73d31f42339ac242e211c5d3d7b0ad6a15",
+      "value": "Los dos códigos PIN no son iguales."
+    },
+    "offline.pin.easy": {
+      "sourceHash": "bc69e2628067cc8fff93d81e5bab03e31f2be2290ba71f6d8ea0ec0b9cea3eea",
+      "value": "Este PIN es fácil de adivinar. Elige otro."
+    },
+    "offline.pin.savedTitle": {
+      "sourceHash": "fd87ef1a5d75157bf0578fa745211ce82654b1acff51160cd1b5e2da65fa5c34",
+      "value": "PIN guardado"
+    },
+    "offline.pin.savedDescription": {
+      "sourceHash": "0721c70ff4a6f30478bb9841665ce54627d4aa3143e98593e8d450bf2d072cc9",
+      "value": "Puedes abrir el portal en este dispositivo sin conexión a Internet."
+    },
+    "offline.clear.section": {
+      "sourceHash": "b1e84363f65d312c0beed693c90d5a3c75c4626d606197b55465ed2fa4f92f31",
+      "value": "Datos sobre este dispositivo"
+    },
+    "offline.clear.sectionDescription": {
+      "sourceHash": "fa9996ae7c973a8139307ac096b4d4d93782555bb19169f2075f572705753557",
+      "value": "Los registros de tus clases de los últimos y los próximos 7 días, las notas de este trimestre de las asignaturas que impartes y el horario, todo ello cifrado. Elimínalos del dispositivo que ya no utilices."
+    },
+    "offline.clear.action": {
+      "sourceHash": "43b9a522b0eb267db088908a156e56b10e9f48a4bb926f0fb195b040f89a4a2f",
+      "value": "Eliminar de este dispositivo"
+    },
+    "offline.clear.title": {
+      "sourceHash": "33a78f5adbda08ed0e3bf2994f9430a8f0250593c9cf640862de50635c5395c0",
+      "value": "¿Quieres borrar tus datos de este dispositivo?"
+    },
+    "offline.clear.description": {
+      "sourceHash": "a92a8d23e0b25e81ae0af42b432c64a1d3575a7f650c4b54a22616b741288481",
+      "value": "Los registros, las marcas y tu PIN se eliminan de este dispositivo. En el colegio no cambia nada."
+    },
+    "offline.clear.unsent": {
+      "sourceHash": "a3e85aaffd6de832d9d55d90f453abfbe2a53a899674b1ecf869587fbdeeaff9",
+      "value": "1 cambio nunca se envió y se perderá. | {count} cambios nunca se enviaron y se perderán."
+    },
+    "offline.clear.doneTitle": {
+      "sourceHash": "e7e2fbaf2fc642f94e79a04c761346fd9253cc1a7a8abc72be39d625ce2d2a0a",
+      "value": "Datos eliminados"
+    },
+    "offline.clear.doneDescription": {
+      "sourceHash": "e696cf9f54599a8074eec277c87bf11c577b9264ffc269d193667eb1efd7d46e",
+      "value": "Tus registros, marcas y PIN ya no se encuentran en este dispositivo."
+    },
+    "offline.signOut.title": {
+      "sourceHash": "4c8e184d30382e8185623e0ac5f76f423dfd53cee6017e65b88f4c4e28e2bb84",
+      "value": "¿Cerrar sesión con cambios sin guardar?"
+    },
+    "offline.signOut.description": {
+      "sourceHash": "fd8c806a4ebc635c6168be7663e36a3012d5e99ad3be043cdd2c05b477ec552c",
+      "value": "1 cambio se guarda en este dispositivo y se envía cuando vuelvas a iniciar sesión aquí. | {count} cambios se guardan en este dispositivo y se envían cuando vuelvas a iniciar sesión aquí."
+    },
+    "offline.signOut.noPin": {
+      "sourceHash": "9c90920227a6e674bbdd4e5f57f05180cbf2d248b603af48d59949af8e8d6ea1",
+      "value": "1 cambio permanece en este dispositivo. Solo tú puedes enviarlo, iniciando sesión aquí de nuevo. | {count} cambios permanecen en este dispositivo. Solo tú puedes enviarlos, iniciando sesión aquí de nuevo."
+    },
+    "offline.pageNeedsInternet.title": {
+      "sourceHash": "1fb5af7e30478a01ac88099600ecdead8c6824b748303fad3b44fba9deb1a064",
+      "value": "Esta página necesita conexión a Internet"
+    },
+    "offline.pageNeedsInternet.description": {
+      "sourceHash": "b83c78b2bcbddf670e66ab8ff15a2373b21e38af2e8a37baafe117c0f012844e",
+      "value": "Sin conexión, puedes gestionar los registros, añadir evaluaciones, introducir notas y consultar el horario. El resto de páginas se abrirán cuando vuelvas a tener conexión."
+    },
+    "offline.unlock.title": {
+      "sourceHash": "e83bd42a9bf24201fd7fbd18ae051421ff92f7dde79783d44e74bbcb9b51d5b4",
+      "value": "Abrir sin conexión a Internet"
+    },
+    "offline.unlock.description": {
+      "sourceHash": "0069615927de13c7acd5506aeeac2388b4d118d6f8ed631bb37ec86e890779e4",
+      "value": "Introduce el PIN que has configurado en este dispositivo."
+    },
+    "offline.unlock.who": {
+      "sourceHash": "80495816f7f221579a472ca05647122a046f90846f2531202061c7eb7e7a8c8c",
+      "value": "¿Quién eres?"
+    },
+    "offline.unlock.pin": {
+      "sourceHash": "709e58acb65ef4a59dbe454de9d7fd7a6f3d5c31b24d757285c60b850941071d",
+      "value": "Código PIN"
+    },
+    "offline.unlock.action": {
+      "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "value": "Abrir"
+    },
+    "offline.unlock.wrong": {
+      "sourceHash": "dc467a9cd7e91f8f5935b5f04ce0cb7e1cf7733cb1bfe76ac4993d6e3f9e57ce",
+      "value": "Este PIN no es correcto."
+    },
+    "offline.unlock.wait": {
+      "sourceHash": "82560660d04fa51a6c779b73462976f0bd4ffbb42c4d6bff13ab3cf7c1558efb",
+      "value": "Se han introducido demasiados códigos PIN incorrectos. Vuelve a intentarlo dentro de {time}."
+    },
+    "offline.unlock.expired": {
+      "sourceHash": "fa79a7cc9d6d6173c9b555c468b1874dce8e85abab157ae8daad573631a58621",
+      "value": "Este dispositivo ha estado desconectado durante 7 días. Conéctate a Internet e inicia sesión."
+    },
+    "offline.unlock.missing": {
+      "sourceHash": "7d0cf7e3b1964cb07921f16dd948f788b53f843c4084c062c659aaeae869a116",
+      "value": "Este dispositivo no tiene ningún PIN asignado para ti. Conéctate a Internet e inicia sesión."
+    },
+    "offline.unlock.stillOffline": {
+      "sourceHash": "670c7b0a3c4e97515369300071c8f488b28008d912f05ecb277e2797db50dd0f",
+      "value": "Sigue sin haber conexión."
+    },
+    "offline.unlock.signIn": {
+      "sourceHash": "838dd5c81d5313f06f45f212b4d4479467aacec18d90d418a0028fee1ff0b84a",
+      "value": "Inicia sesión con tu contraseña"
+    },
+    "offline.unlock.tryAgain": {
+      "sourceHash": "7b663d9c01a3b17e9e4ff041aee858d44f03d1cbfa2fcc540db4193b93f945f4",
+      "value": "Intenta conectarte"
+    },
+    "offline.unlock.nobody.title": {
+      "sourceHash": "646b2e2e5feef755ccd2b81ec2529e52c5ee2606c58b208b3006b8639ad4c5af",
+      "value": "Este dispositivo no tiene código PIN"
+    },
+    "offline.unlock.nobody.description": {
+      "sourceHash": "7cc8d583f59c4e840850552cbcbee96758a967704b56126692adbc9eb5c3c758",
+      "value": "Para abrir el portal sin conexión a Internet, primero inicia sesión con una conexión y configura un PIN en «Configuración», en la sección «Sin conexión»."
+    },
+    "assessment.list.offline": {
+      "sourceHash": "9afb257c5e3772525fb550b3efeaceca1dc129176b5f40776da913ed38459ac8",
+      "value": "Puedes añadir evaluaciones e introducir notas. Para modificar o eliminar una que ya tenga el colegio, necesitas conexión a Internet."
+    },
+    "offline.changes.marks": {
+      "sourceHash": "65479e3e408a6e35ee0f7f6664282e4faf27a0b02a9cf89016b5efa0f7374a4a",
+      "value": "Puntuaciones"
+    },
+    "offline.conflict.reason": {
+      "sourceHash": "cf6c7621967c2f1ca6e4f7cd681948c78addbd1b096eae3ee879f210caae2004",
+      "value": "Motivo del cambio"
+    },
+    "assessment.form.notOnDevice.title": {
+      "sourceHash": "11728666dd5ab6e64af5fbc0988195a80f7abf43bc2175806d392a12207643c6",
+      "value": "Esta clase no está en este dispositivo"
+    },
+    "assessment.form.notOnDevice.description": {
+      "sourceHash": "e4628e38046dc525f62f8b3da6182b504d4e0256307a88fa6a9b85dd54387904",
+      "value": "Aunque no tengas conexión a Internet, puedes añadir evaluaciones para las clases que impartes en el trimestre actual. Conéctate para añadir esta."
+    },
+    "assessment.form.sending.title": {
+      "sourceHash": "0da97dc78e94e267edfa25faad75bf5378a0c7d7e44d7e32d11ca357720a488e",
+      "value": "Está de camino al colegio"
+    },
+    "assessment.form.sending.description": {
+      "sourceHash": "a197cbdc8300cd3100a70bbd830b9d66f6fad89ecd3fb1fddf2e045e33764720",
+      "value": "Cámbialo de nuevo cuando haya llegado."
+    },
+    "assessment.sheet.notAccepted": {
+      "sourceHash": "4d69b80db709f1d826cccd2c138202fdbc8452eab09787d5d034b641a29ea44d",
+      "value": "El centro educativo no aceptó esta evaluación."
+    },
+    "offline.changes.assessment": {
+      "sourceHash": "65dfd90022433355c085444f37fa888d6fadcf5b23ea816922d13b62714d9c3c",
+      "value": "Nueva evaluación"
+    },
+    "offline.discard.assessment": {
+      "sourceHash": "32523ed7cf5c732b23ac663af9afabc46d38c2baa6a7d765b10e0528ae328a2b",
+      "value": "El colegio nunca lo recibió y ya no se puede recuperar. Las notas que introdujiste para esa asignatura en este dispositivo también se perderán."
     }
   }
 }

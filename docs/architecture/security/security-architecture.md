@@ -116,7 +116,7 @@ See [Identity & access](identity-and-access.md) for the full model. Summary:
 - Browser session: opaque `HttpOnly` cookie; no tokens in JS.
 - Portal re-validates every request with `identity-service` (30 s cache): revocation, suspension
   and role changes apply within 30 s.
-- Rate limits on every auth endpoint (see §3); identity throttles reset/verification mail.
+- Rate limits on every auth endpoint (see section 3); identity throttles reset/verification mail.
 - Not yet implemented: audit events for auth actions.
 - Step-up authentication for money, roles, transcripts, bulk export.
 - SCIM provisioning/deprovisioning.

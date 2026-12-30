@@ -30,6 +30,7 @@ flowchart TB
   ROOT --> DEV["07 · DevOps"]
   ROOT --> TEST["08 · Quality"]
   ROOT --> ROAD["09 · Roadmap"]
+  ROOT --> GUIDE["10 · Guides"]
   ROOT --> ADR["ADRs<br/>decisions"]
 
   PROD --> P1["Vision & scope"]
@@ -55,21 +56,31 @@ flowchart TB
   DATA --> DA3[Schema: core]
   DATA --> DA4["Schema: finance & assessment"]
   DATA --> DA5[Schema: operations]
+  DATA --> DA6["Drizzle & migrations"]
 
   SEC --> S1[Security architecture]
   SEC --> S2["Identity & access"]
   SEC --> S3[Threat model · privacy · compliance]
 
   API --> API1["API & event contracts"]
+  API --> API2[Service API explorer]
 
   SDLC --> SD1[SDLC plan]
+  SDLC --> SD2[Action checklist]
+  SDLC --> SD3[Phase 2 status]
 
   DEV --> DV1[CI/CD · environments · infra]
   DEV --> DV2[Observability · SRE · DR]
 
   TEST --> T1[Test strategy]
+  TEST --> T2[End-to-end testing]
+  TEST --> T3["School types & test data"]
 
+  ROAD --> R2[Feature roadmap]
   ROAD --> R1[Roadmap · risks · cost]
+
+  GUIDE --> G1[Code guide]
+  GUIDE --> G2[Hosting guide]
 
   ADR --> AD1[ADR index]
 ```
@@ -130,6 +141,8 @@ flowchart TB
 | How do we host and migrate the services?      | [Hosting & deployment](guides/hosting-services.md)                                                                         |
 | How do we monitor and recover?                | [Observability, SRE & DR](operations/observability-sre-dr.md)                                                                  |
 | When do we ship, and what gates?              | [SDLC plan](plans/delivery/sdlc-plan.md)                                                                                             |
+| What is built next, and in which order? | [Feature roadmap](plans/roadmap/feature-roadmap.md) |
+| How does it work without internet? | [ADR-0014](adr/0014-offline-first.md) |
 | What does it cost and what can go wrong?      | [Roadmap, risks & cost](plans/roadmap/roadmap-risks-cost.md)                                                                     |
 | Why was this decision made?                   | [ADR index](adr/README.md)                                                                                                    |
 | Where is X in the code?                       | [Code navigation guide](guides/code-guide.md)                                                                                        |
@@ -188,7 +201,7 @@ flowchart TB
 | Document                                                                             | Purpose                                                          |
 | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
 | [Security architecture](architecture/security/security-architecture.md)                        | Edge, app, service, data, supply chain, audit, incident response |
-| Identity & access                                                                    | [Identity & access](architecture/security/identity-and-access.md)          | Self-hosted auth, sessions, optional SSO, RBAC/ABAC/ReBAC, break-glass |
+| [Identity & access](architecture/security/identity-and-access.md)          | Self-hosted auth, sessions, optional SSO, RBAC/ABAC/ReBAC, break-glass |
 | [Threat model, privacy & compliance](architecture/security/threat-model-privacy-compliance.md) | STRIDE, attack trees, top risks, privacy, compliance matrix      |
 
 ### API (`architecture/api`)
@@ -205,6 +218,7 @@ flowchart TB
 | [SDLC plan](plans/delivery/sdlc-plan.md)                                                     | Phases, gates, RACI, quality gates, data migration, launch checklist     |
 | [Phase 2 status](plans/delivery/phase-2-status.md)                                           | Current foundation checklist, evidence and next increments               |
 | [Master action checklist](plans/delivery/action-checklist.md)                                | Every app action, by module and persona, with current status             |
+| [Feature roadmap](plans/roadmap/feature-roadmap.md) | Modules per school type, the stages and their features, open decisions |
 | [Roadmap, risks & cost](plans/roadmap/roadmap-risks-cost.md)                             | Waves, milestones, risk register, cost model, KPIs                       |
 
 ### Guides (`guides`)
@@ -221,6 +235,7 @@ flowchart TB
 | [Test strategy](testing/test-strategy.md)                                          | Pyramid, Workers tests, contracts, E2E, a11y, load, security, UAT        |
 | [End-to-end testing guide](testing/end-to-end-testing.md) | Manual run through every feature, with expected results |
 | [Testing each type of school](testing/school-types.md) | Nine ready-made schools with Excel files, steps and expected results |
+| [Expected results](testing/test-data/README.md) | What each ready-made school should show: counts, marks, grades, invoice totals |
 
 ### Operations (`operations`)
 

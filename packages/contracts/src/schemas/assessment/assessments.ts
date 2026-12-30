@@ -8,6 +8,7 @@ import {
   uuidV7Schema,
 } from "../common";
 import { learnerSexSchema, learnerStatusSchema } from "../student/learners";
+import { deviceChangeSchema } from "../system/deviceChange";
 import { assessmentStatusSchema, componentKindSchema, markFlagSchema } from "./grading";
 
 /**
@@ -92,18 +93,34 @@ const newAssessmentFields = {
   course_id: uuidV7Schema,
   academic_period_id: uuidV7Schema,
   ...assessmentFields,
+  /** Set by devices, which mark an assessment before the server has it. */
+  id: uuidV7Schema.optional(),
+  /** Set by devices, which may send the same assessment twice. Needs `id`. */
+  change: deviceChangeSchema.optional(),
+};
+
+const changeHasId = (input: { id?: string | undefined; change?: unknown }) => !input.change || Boolean(input.id);
+const changeNeedsId = {
+  message: "A change from a device needs the ID it gave the assessment.",
+  path: ["id"],
 };
 
 export const createAssessmentRequestSchema = z.object({
   institution_id: uuidV7Schema,
   ...newAssessmentFields,
-});
+}).refine(changeHasId, changeNeedsId);
 export type CreateAssessmentInput = z.input<typeof createAssessmentRequestSchema>;
 
 export const createAssessmentWithTenantRequestSchema = z.object({
   ...institutionScopeSchema.shape,
   ...assessmentActorSchema.shape,
   ...newAssessmentFields,
+}).refine(changeHasId, changeNeedsId);
+
+/** What academic-service answers to a new assessment. */
+export const createdAssessmentResponseSchema = assessmentResponseSchema.extend({
+  /** A device sent this assessment before: nothing was added now. */
+  repeated: z.boolean(),
 });
 
 export const updateAssessmentRequestSchema = z.object({
@@ -179,6 +196,12 @@ export type MarkSheet = z.infer<typeof markSheetSchema>;
 
 export const markSheetResponseSchema = apiEnvelopeSchema(markSheetSchema);
 
+/** What academic-service answers to a save. */
+export const savedMarkSheetResponseSchema = markSheetResponseSchema.extend({
+  /** A device sent this change before: nothing was saved now. */
+  repeated: z.boolean(),
+});
+
 export const markInputEntrySchema = z
   .object({
     learner_id: uuidV7Schema,
@@ -206,6 +229,8 @@ const saveSheetFields = {
     .refine(marks => new Set(marks.map(mark => mark.learner_id)).size === marks.length, {
       message: "Mark each learner once.",
     }),
+  /** Set by devices, which may send the same save twice. */
+  change: deviceChangeSchema.optional(),
 };
 
 export const saveMarkSheetRequestSchema = z.object({

@@ -79,7 +79,7 @@ export default defineNuxtConfig({
   },
 
   build: {
-    transpile: ["@athena/contracts", "@athena/platform"],
+    transpile: ["@athena/contracts", "@athena/domain-kit", "@athena/platform"],
   },
   runtimeConfig: {
     // nuxt-auth-utils seals the session cookie with a key derived from this (NUXT_APP_SECRET,
@@ -121,7 +121,28 @@ export default defineNuxtConfig({
       },
     },
   },
+  // Every icon of the pages that open without internet, which could not ask for them then.
+  icon: {
+    clientBundle: {
+      scan: {
+        globInclude: [
+          "app/components/{app,assessment,attendance,form,offline,schedule}/**/*.vue",
+          "app/composables/*.ts",
+          "app/layouts/*.vue",
+          "app/pages/{assessment,attendance}/*.vue",
+          "app/pages/schedule/index.vue",
+          "app/pages/{assessment,attendance,schedule,settings}.vue",
+          "app/pages/settings/offline.vue",
+          "app/pages/auth/offline.vue",
+          "app/utils/{assessment,attendance,schedule}.ts",
+        ],
+        globExclude: ["node_modules"],
+      },
+    },
+  },
   routeRules: {
+    // Starts the app in the browser without a rendered page; the service worker keeps it (public/sw.js).
+    "/offline-app": { ssr: false },
     "/**": {
       headers: {
         "x-content-type-options": "nosniff",
@@ -169,7 +190,7 @@ export default defineNuxtConfig({
   vite: {
     optimizeDeps: {
       // Loaded on the first PDF. Prepared at the start, or development reloads the page at that moment.
-      include: ["jspdf"],
+      include: ["dexie", "jspdf"],
     },
   },
 

@@ -198,16 +198,18 @@ sequenceDiagram
 | ------------------ | ------------------------------------ | -------------------------------------- |
 | Messaging          | WebSocket to DO, fallback to polling | Queue messages; show "reconnecting"    |
 | Live trip          | DO state + SSE                       | Last known position + timestamp        |
-| Attendance offline | IndexedDB + service worker           | Sync on reconnect; conflict resolution |
-| Marks offline      | IndexedDB draft                      | Explicit "not submitted" until synced  |
+| Working offline | Service worker, device database and a queue of changes | Reads come from the device; changes wait and are sent later |
 | Notifications      | Web Push + in-app inbox              | In-app always available                |
 
-Offline rules:
+**Offline first ([ADR-0014](../../adr/0014-offline-first.md)). Built for registers, assessments, marks and reading the timetable; the other modules follow.** Every feature states its group: works
+offline, prepared offline and completed when connected, or needs internet (with a reason).
 
-- Client generates idempotency keys; server dedupes.
-- Conflicts are shown to the user, never silently overwritten.
-- Offline mode is limited to explicitly supported flows; no fake success states.
-- Data at rest on device is minimised and cleared on logout where feasible.
+- Changes carry an ID made on the device; the server applies each ID once.
+- Conflicts are shown to a person, never silently overwritten.
+- "Saved on this device" until the server has answered; no fake success.
+- A device holds only what its user may see, encrypted, and is cleared when access ends.
+- Signed-in pages must open without the server, so they cannot depend on being rendered there.
+- How it is built: [code guide, section 6r](../../guides/code-guide.md#6r-working-offline).
 
 ## 12. Frontend security
 

@@ -139,7 +139,7 @@ commit;
 2. `SET LOCAL` must be inside the same transaction as the queries. Never set it on a pooled session
    and reuse it.
 3. Hyperdrive has no per-statement cache toggle: the Hyperdrive configs used by tenant-scoped
-   services set **caching disabled**. See [Cloudflare review](cloudflare-platform-review.md) §3.4.
+   services set **caching disabled**. See [Cloudflare review](cloudflare-platform-review.md) (section 3.4).
 4. A missing tenant context makes the policy compare against `NULL`, so queries return **zero rows**
    (and writes fail the `with check`); it never defaults to "all tenants". `withTenant` rejects a
    non-UUID tenant ID before opening the transaction.

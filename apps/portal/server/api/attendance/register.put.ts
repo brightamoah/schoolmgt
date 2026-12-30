@@ -4,10 +4,11 @@ import { defineHandler, readValidatedBody } from "nuxt/server";
 export default defineHandler(async (event) => {
   const { session, actor } = await requireAttendanceActor(event, { write: true });
   const input = await readValidatedBody(event, saveRegisterRequestSchema.parse);
+  assertOwnChange(input.change, session.user.id);
   const institution = await requireInstitution(event, session.tenant.id, input.institution_id);
   if (input.submit) setToast(event, "submitted");
 
-  const { data, notices } = await attendanceRequest(
+  const { data, notices, repeated } = await attendanceRequest(
     event,
     session.tenant.id,
     {
@@ -21,6 +22,7 @@ export default defineHandler(async (event) => {
     },
     payload => savedRegisterResponseSchema.parse(payload),
   );
+  if (repeated) markRepeated(event);
   sendNoticesLater(event, notices.map(notice => ({
     to: notice.email,
     name: notice.name,

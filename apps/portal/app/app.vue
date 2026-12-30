@@ -23,6 +23,12 @@ useHead({
     pageTitle
       ? `${pageTitle} · ${t("app.name")}`
       : `${t("app.name")} · ${t("app.tagline")}`,
+  // The installed app has the school's name, so only a school's address offers it.
+  link: () => (tenant.value
+    ? [
+        { rel: "manifest", href: "/api/tenant/manifest" },
+      ]
+    : []),
 });
 
 useSeoMeta({

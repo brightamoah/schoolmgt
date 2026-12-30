@@ -30,6 +30,10 @@
 
 ## 2. Catalog overview
 
+> **Services that will really be built** are listed in [ADR-0015](../../adr/0015-fewer-services.md): `tenant`, `identity`,
+> `academic`, `notification`, `translation`, then `operations`, `staff` and `finance`. The entries below describe the areas
+> and their rules; several areas share one service, each in its own database schema.
+
 ```mermaid
 flowchart LR
   subgraph Platform
@@ -115,6 +119,9 @@ flowchart LR
 | **SLO**        | 99.95%; session validation p95 ≤ 50 ms (cache hit), ≤ 200 ms (authority).                                                                                                |
 | **Phase**      | 2.                                                                                                                                                                       |
 
+**Implemented today (2026-12-29):** `services/identity` also holds roles and permissions, the organogram (`positions`), the
+audit log (`audit.events`) and the owner console with its own accounts (schema `platform`).
+
 **Boundary:** identity answers _who you are_ and _whether this session is valid_. It does not decide
 what you may do — that is `authorization-service`.
 
@@ -158,14 +165,13 @@ See [Identity & access](../security/identity-and-access.md).
 | **SLO**        | 99.9% accept; delivery p95 ≤ 60 s (transactional).                                                                                                                  |
 | **Phase**      | 2.                                                                                                                                                                  |
 
-**Implemented today (2026-12-20):** email only, **synchronous**. `identity-service` and the portal
-call `POST /internal/v1/mail/send` and `GET/PUT /internal/v1/mail/settings` (+ `settings/test`)
-over service bindings with the internal token; delivery happens inside the auth request via
-`worker-mailer` (15 s timeout, best effort; a failure does not roll back the account change). Tenant
+**Implemented today (2026-12-29):** email only. Each email is saved in `notification.mail_messages` and sent through a
+Cloudflare Queue with retries and a list of failures; a scheduled job finds emails the queue lost, and schools can see
+and resend theirs. `mail/send` answers directly only when somebody waits for the mail server, as in the settings test. Tenant
 SMTP is restricted to public hostnames on ports 465/587 with mandatory TLS, and the SMTP password is
 AES-256-GCM encrypted with tenant-bound AAD (see
-[Identity & access §2.1.2](../security/identity-and-access.md)). No queue, outbox,
-`integration-service` or delivery evidence yet; the table above is the target.
+[Identity & access, section 2.1.2](../security/identity-and-access.md)). SMS,
+WhatsApp and the in-app list are not built; the table above is the target.
 
 ### `translation-service`
 
@@ -242,7 +248,10 @@ AES-256-GCM encrypted with tenant-bound AAD (see
 | **SLO**        | 99.9%; p95 ≤ 200 ms.                                                                                                                                                                                                                     |
 | **Phase**      | 3.                                                                                                                                                                                                                                       |
 
-> **Built so far (2026-12-21):** `services/academic` on port 3008 implements academic years with periods (term, semester, trimester, quarter, block, intake, session), education levels with per-school-type templates, programmes, courses/subjects and class groups with teachers, under `/internal/v1/academic/*`. Curricula, rooms, holidays and events are not built yet.
+> **Also here today (2026-12-29):** learners, attendance, assessment, admissions, schedule, fees and announcements, each in
+> its own schema, with a workflow that sends announcement emails.
+>
+> **Built so far:** `services/academic` on port 3008 implements academic years with periods (term, semester, trimester, quarter, block, intake, session), education levels with per-school-type templates, programmes, courses/subjects and class groups with teachers, under `/internal/v1/academic/*`. Curricula, rooms, holidays and events are not built yet.
 
 ### `admissions-service`
 
@@ -302,10 +311,10 @@ AES-256-GCM encrypted with tenant-bound AAD (see
 | **Phase**      | 3.                                                                                                                                                              |
 
 > **Current state (interim).** Class registers are built in the `attendance` PostgreSQL schema
-> (registers, records, corrections, settings) and served by **academic-service** under
+> (registers, records, corrections, settings, absence requests) and served by **academic-service** under
 > `/internal/v1/attendance/**`, because a register needs the class, year and enrolment rows that
 > service owns. Saves are one transaction with a version check instead of a DO lock; offline capture,
-> absence requests, policies/escalation, events and staff clock events are not built yet.
+> escalation, events and staff clock events are not built yet.
 
 ### `assessment-service`
 
@@ -444,6 +453,8 @@ flowchart LR
 | A service may call at most 2 other services per request.             | Gateway/BFF instrumentation + lint. |
 
 ## 9. Release phases and deployable count
+
+> Replaced by [ADR-0015](../../adr/0015-fewer-services.md): about 12 deployables instead of 33. Kept for comparison.
 
 | Phase           | New services                                                                                                                                              | Cumulative deployables |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |

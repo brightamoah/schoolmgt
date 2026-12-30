@@ -339,6 +339,27 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 45. **People in a select show their picture or initials**: `avatar: personAvatar(id, name, photo?)` on the item and
     `:avatar="chosenAvatar(items, value)"` on the `USelectMenu`.
 
+## Offline first
+
+The decision and its reasons are in `docs/adr/0014-offline-first.md`. The shared parts (device database, queue, sync) are
+stage 1 of `docs/plans/roadmap/feature-roadmap.md`. Registers and marks use them; how is in `docs/guides/code-guide.md`, section 6r.
+
+1. **Every feature works offline unless there is a written reason.** Say in its design which group it is in: works offline,
+   prepared offline and completed when connected, or needs internet.
+2. **A change can arrive late and twice.** New routes that change data accept an ID made on the device (UUIDv7) and apply it
+   once, in the same transaction as the change. Edits send the version they started from.
+3. **The server checks everything again** when a change arrives: permission, module, closed periods, rules.
+4. **Never overwrite silently.** The same field changed twice is shown to a person who chooses.
+5. **Honest words:** "Saved on this device" until the server has answered, never "Saved". This goes for money, marks,
+   registers and enrolment too.
+6. **Only what the user may see is kept on a device.** Salaries, health, support plans and safeguarding only on devices an
+   administrator approved. Never passwords, codes or tokens.
+7. **Final numbers come from the server** (`takeNumbers()`); an offline record shows a temporary reference.
+8. **Only `app/lib/device/` knows how a device stores things.** `indexedDbStore.ts` is the only file that imports Dexie, and
+   `openStore.ts` the only one that chooses a store. Pages use `useOffline()`. Another store has to pass `test/device/storeContract.ts`.
+9. **A page that opens offline** is added to `opensOffline()` (`app/utils/appFiles.ts`), to `STARTS` in `modules/offlineFiles.ts` and to
+   the icon scan in `nuxt.config.ts`; its reads go in `KEPT_PATHS` (`app/lib/device/answers.ts`), with every filter written out.
+
 ## Hand-drawn illustrations and doodles
 
 1. **Location and naming.** All custom inline SVG illustrations and doodles live in
@@ -392,6 +413,7 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
    (how to check it), `operations/` (running production). Never mix plans with testing or guides.
 2. Only `docs/plans/delivery/` records progress. Update `action-checklist.md` when an action changes.
 3. A new feature updates the code guide and gets steps in `docs/testing/end-to-end-testing.md`.
+4. Write "section" in plain words — never use the section symbol (`U+00A7`) in docs, code, or UI.
 
 ## Permissions
 

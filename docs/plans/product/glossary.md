@@ -99,6 +99,12 @@
 | **Payslip**             | An employee's itemised pay statement for a run.                         |
 | **Statutory deduction** | Tax/social insurance required by law, with jurisdiction-specific rules. |
 | **Leave balance**       | Accrued entitlement minus taken/planned leave.                          |
+| **Self-service (ESS)** | Pages where staff manage their own details, leave, payslips, requests and property. |
+| **Cover** | A lesson taught by somebody else because its teacher is absent. |
+| **Clearance** | The check that a leaver has returned property and books and owes nothing. |
+| **Custodian** | The person or place that has an asset now. |
+| **Float** | Petty cash given to a holder, with a limit, that must balance when counted. |
+| **Store** | A place where stock is kept and issued from. |
 
 ## Communication & learning
 
@@ -141,12 +147,17 @@
 
 | Term                         | Definition                                                                                                 |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Cell**                     | A deployable, region-pinned slice of the platform (gateway, services, databases) serving a set of tenants. |
 | **Isolation mode**           | `shared` (RLS), `schema`, or `dedicated` (separate database/cluster).                                      |
 | **Entitlement**              | A feature or limit granted to a tenant by plan/contract.                                                   |
+| **Module** | A part of Athena that a school can switch on or off, such as Library or Payroll. |
+| **Approval steps** | The people or positions who must agree to a request, in order. |
+| **Owner console** | The separate place where the owners of Athena create schools and allow modules. |
+| **Offline change** | Something saved on a device that waits to be sent. It has its own ID, so it counts once. |
+| **Conflict** | Two people changed the same field before their devices were connected; a person chooses. |
+| **Number format** | The pattern a school chooses for its admission, staff, invoice and other numbers. |
 | **Principal**                | An authenticated actor: user, service account or API client.                                               |
 | **Scope**                    | A coarse permission granted to a token/client (e.g. `students:read`).                                      |
-| **Permission**               | A fine-grained `resource:action` check evaluated by the policy decision point.                             |
+| **Permission**               | A fine-grained `area.action` check evaluated by the policy decision point.                             |
 | **Role**                     | A named bundle of permissions, assignable within a scope (tenant/institution/section).                     |
 | **ABAC**                     | Attribute-based access control (e.g. only the learner's assigned teacher).                                 |
 | **ReBAC**                    | Relationship-based access control (guardian-of, teacher-of).                                               |
@@ -167,10 +178,10 @@
 | --------------- | --------------------------------------------- | ---------------------------- |
 | Service         | singular domain noun + `-service`             | `student-service`            |
 | Database schema | singular domain noun                          | `student`                    |
-| Table           | plural `snake_case`                           | `student_guardians`          |
+| Table           | plural `snake_case`                           | `learner_guardians`          |
 | API resource    | plural `kebab-case`                           | `/v1/student-guardians`      |
 | Event           | `athena.<domain>.<past-tense-event>.v<major>` | `athena.student.enrolled.v1` |
-| Permission      | `resource:action`                             | `invoice:void`               |
+| Permission      | `area.action`                             | `finance.manage`             |
 | Feature flag    | `domain.capability`                           | `finance.autopay`            |
 | Timezone        | IANA identifier                               | `Africa/Accra`               |
 | Currency        | ISO 4217                                      | `GHS`                        |

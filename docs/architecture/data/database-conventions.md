@@ -145,7 +145,7 @@ Identity tables that must be reachable across a user's tenants (`identity.member
 `identity.sessions`, `identity.auth_tokens`) add
 `or user_id = nullif(current_setting('app.user_id', true), '')::uuid`; `app.user_id` is set only
 after authentication or token-proven inbox ownership. Global tables without RLS: `identity.users`,
-`tenant.tenants`, `tenant.domains`. See [multi-tenancy §3.3](../system/multi-tenancy.md).
+`tenant.tenants`, `tenant.domains`. See [multi-tenancy, section 3.3](../system/multi-tenancy.md).
 
 - Runtime role is `NOSUPERUSER NOBYPASSRLS` (`athena_app`); `pnpm db:doctor` reports violations.
 - Missing `app.tenant_id` returns **zero rows** (the comparison is against `NULL`) and writes fail

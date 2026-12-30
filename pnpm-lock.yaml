@@ -225,6 +225,9 @@ importers:
       '@athena/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@athena/domain-kit':
+        specifier: workspace:*
+        version: link:../../packages/domain-kit
       '@athena/platform':
         specifier: workspace:*
         version: link:../../packages/platform
@@ -255,6 +258,9 @@ importers:
       '@vueuse/core':
         specifier: ^15.1.0
         version: 15.1.0(vue@3.5.48(typescript@5.9.3))
+      dexie:
+        specifier: ^4.4.7
+        version: 4.4.7
       jspdf:
         specifier: ^4.2.1
         version: 4.2.1
@@ -4678,6 +4684,9 @@ packages:
 
   devtools-protocol@0.0.1182435:
     resolution: {integrity: sha512-EmlkWb62wSbQNE1gRZZsi4KZYRaF5Skpp183LhRU7+sadKR06O1dHCjZmFSEG6Kv7P6S/UYLxcY3NlYwqKM99w==}
+
+  dexie@4.4.7:
+    resolution: {integrity: sha512-wemFiCl3DTCnfzyqepUTX1ugbYbkTrw3aEZOG7YjAOUoEQB5g5PrEywPzk5JpbX/SxqQ9IvjUpxCDIEjoOWEfA==}
 
   diff-sequences@29.6.3:
     resolution: {integrity: sha512-EjePK1srD3P08o2j4f0ExnylqRs5B9tJjcp9t1krH2qRi8CCdsYfwe9JgSLurFBWwq4uOlipzfk5fHNvwFKr8Q==}
@@ -11931,6 +11940,8 @@ snapshots:
       dequal: 2.0.3
 
   devtools-protocol@0.0.1182435: {}
+
+  dexie@4.4.7: {}
 
   diff-sequences@29.6.3: {}
 

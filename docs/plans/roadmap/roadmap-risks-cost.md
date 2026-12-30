@@ -6,6 +6,9 @@
 > [SDLC plan](../delivery/sdlc-plan.md), a single launch region, and the Cloudflare-native
 > architecture. Re-forecast at every gate.
 
+> **Order of features:** the [feature roadmap](feature-roadmap.md) decides what is built next. The waves, dates, team
+> size and costs below are the original estimate for a full team and were not re-forecast.
+
 ## 1. Delivery waves
 
 ```mermaid
@@ -83,6 +86,10 @@ Probability (P) and impact (I): H/M/L. Score = P×I.
 | R16 | Competitor/incumbent lock-in          | M   | M   | 4     | Open API, import/export, migration tooling, pricing                         | Product          |
 | R17 | Funding/budget cut                    | L   | H   | 3     | Phased gates, MVP value early, cost discipline                              | Sponsor          |
 | R18 | Cloudflare feature changes/limits     | M   | M   | 4     | Abstraction, limits monitoring, exit plan, multi-provider readiness         | Architecture     |
+| R19 | Offline changes lost, doubled or in conflict | M | H | 6 | One ID per change, server checks, conflict screen, offline tests for every feature | Engineering |
+| R20 | School data on lost or shared devices | M | H | 6 | Only own data, encryption, PIN, time limit, clearing a device, approval for sensitive records | Security |
+| R21 | Free Workers plan: 10 ms per request and weaker password hashing | H | H | 9 | Paid plan before any real school data | Platform |
+| R22 | Approval of SMS sender names and WhatsApp accounts takes time per school | M | M | 4 | Start with onboarding; email and in-app messages meanwhile | Operations |
 
 ### Top 5 risk actions (next 90 days)
 
@@ -203,8 +210,8 @@ Probability (P) and impact (I): H/M/L. Score = P×I.
 | Cloudflare enterprise/paid plan + quotas | Phase 2   | Platform   |
 | Postgres provider contract + region      | Phase 2   | Platform   |
 | Optional per-tenant enterprise SSO IdP (SAML/OIDC) + SCIM adapter | Phase 4 (enterprise tenants) | Security |
-| PSP sandbox + live merchant account      | Phase 3   | Finance    |
-| Email/SMS provider + sender domains      | Phase 3   | Platform   |
+| Paystack account (test keys first, live keys for production) | When payments resume | Finance    |
+| Email provider (in use); SMS provider and WhatsApp Business account | Roadmap stage 7 | Platform   |
 | Pilot institution agreements + data      | Phase 3   | CS         |
 | Pen test vendor                          | Phase 5   | Security   |
 | SOC 2 auditor                            | Phase 5   | Compliance |
@@ -225,7 +232,7 @@ Probability (P) and impact (I): H/M/L. Score = P×I.
 
 **Self-signup gate (all gates):** public self-signup (`tenant.self_signup_enabled`) stays **disabled
 by default** for every production tenant until MFA for staff and Turnstile are live and the
-self-signup role decision is made (see [Identity & access §2.1.1](../../architecture/security/identity-and-access.md)).
+self-signup role decision is made (see [Identity & access, section 2.1.1](../../architecture/security/identity-and-access.md)).
 An external pen test of the self-signup, reset and session flows is required before self-signup is
 generally available.
 
@@ -236,13 +243,12 @@ generally available.
 | **Extensibility** | Marketplace, Workers for Platforms, partner certification, custom fields v2                                           |
 | **AI**            | Timetable assistant, intervention recommendations, draft communications, document Q&A — human-approved, tenant-scoped |
 | **Analytics**     | Cross-institution benchmarking, predictive risk, finance forecasting                                                  |
-| **Mobile**        | Native app for teachers/guardians, offline-first, push                                                                |
+| **Mobile**        | Native app for teachers and guardians on the same offline queue |
 | **Integrations**  | Deeper SIS/LMS/accounting/EMIS connectors, OneRoster/Ed-Fi, LTI                                                       |
 | **Global**        | Multi-currency consolidation, more languages, regional cells, local statutory packs                                   |
 | **Compliance**    | SOC 2 Type II, ISO 27001/27701, regional certifications                                                               |
 | **Scale**         | Cell sharding automation, read-model platform, cost per tenant optimisation                                           |
 | **Higher ed**     | Research/grants, credit transfer, dual awards, alumni advancement                                                     |
-| **Early years**   | Daily diary, ratios, developmental observations, parent engagement                                                    |
 
 ## 10. Review cadence
 

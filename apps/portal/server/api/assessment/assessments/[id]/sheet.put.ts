@@ -1,4 +1,4 @@
-import { idParamsSchema, markSheetResponseSchema, saveMarkSheetRequestSchema } from "@athena/contracts";
+import { idParamsSchema, savedMarkSheetResponseSchema, saveMarkSheetRequestSchema } from "@athena/contracts";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
 
@@ -6,10 +6,11 @@ export default defineHandler(async (event) => {
   const { session, actor } = await requireAssessmentActor(event, { write: true });
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
   const input = await readValidatedBody(event, saveMarkSheetRequestSchema.parse);
+  assertOwnChange(input.change, session.user.id);
   await requireInstitution(event, session.tenant.id, input.institution_id);
   if (input.publish) setToast(event, "published");
 
-  return assessmentRequest(
+  const { data, repeated } = await assessmentRequest(
     event,
     session.tenant.id,
     {
@@ -20,6 +21,8 @@ export default defineHandler(async (event) => {
         ...actor,
       },
     },
-    payload => markSheetResponseSchema.parse(payload),
+    payload => savedMarkSheetResponseSchema.parse(payload),
   );
+  if (repeated) markRepeated(event);
+  return { data };
 });

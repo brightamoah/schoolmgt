@@ -109,7 +109,7 @@ The prototype remains useful for UI exploration but must not become a second sou
 | Package manager | pnpm 10 (workspaces, strict peer deps) | Lockfile committed; `packageManager` pinned. |
 | Task runner | Turborepo 2 | Affected builds; remote cache in R2. |
 | Runtime | Node.js 22 LTS (tooling), Cloudflare Workers (runtime) | No Node APIs in Worker code unless polyfilled. |
-| Language | TypeScript 5.x, `strict` | See §4. |
+| Language | TypeScript 5.x, `strict` | See section 4. |
 | Service framework | Nitro (Cloudflare module preset) | Nitro v3: `defineHandler`, `readValidatedBody`, `getValidatedQuery`. |
 | Frontend | Nuxt 4.7 (Nuxt 5 behaviour), Vue 3, Nuxt UI, Tailwind | SSR + islands; PWA. |
 | Validation | Zod | Every boundary; schemas are the source of types. |

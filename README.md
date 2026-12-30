@@ -195,4 +195,4 @@ steps: [Hosting & deployment](docs/guides/hosting-services.md).
 ## Documentation governance
 
 Docs are versioned with code and changed through pull requests. Every phase gate requires updated
-docs, threat model, runbooks and API contracts. See [docs/README.md](docs/README.md) §2.
+docs, threat model, runbooks and API contracts. See [docs/README.md](docs/README.md) (section 2).

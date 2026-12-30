@@ -25,7 +25,7 @@
 | R6  | **Circuit breakers and graceful degradation**                                | Essential when the database is a regional dependency and the edge is global.                 |
 | R7  | **Edge rate limiting and DDoS protection**                                   | Cloudflare is the right place to absorb hostile and burst traffic.                           |
 | R8  | **Nuxt UI + Nuxt 4**                                                         | Strong SSR/PWA story, good accessibility primitives, fast delivery.                          |
-| R9  | **Multi-tenant RBAC**                                                        | Required, but insufficient on its own — see §3.5.                                            |
+| R9  | **Multi-tenant RBAC**                                                        | Required, but insufficient on its own — see section 3.5.                                     |
 | R10 | **Type-safe API wrappers and shared types**                                  | Reduces client/server drift; must be paired with generated OpenAPI contracts.                |
 
 ## 2. Review scorecard
@@ -277,7 +277,7 @@ Rules:
 - Browser: encrypted host-only cookie via `nuxt-auth-utils`; no tokens in `localStorage`; CSRF and
   origin checks.
 - Internal: shared internal token + binding-only reachability now, signed per-caller tokens later
-  (see §3.7 and ADR-0013).
+  (see section 3.7 and ADR-0013).
 - Revocation: Postgres `identity.sessions` authority; DO/KV invalidation is a hardening step.
 - MFA (passkeys/TOTP), reset, lockout and pen testing are release gates before GA.
 

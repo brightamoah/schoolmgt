@@ -1,0 +1,37 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "ddde42c3-cf67-407a-86de-1ee617b2a05f",
+  "prevIds": [
+    "04807153-46b2-4f53-b96d-f0e97d43744f"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "academic",
+        "change_kind"
+      ],
+      "writes": [
+        "s|enum|academic.change_kind"
+      ],
+      "reads": [
+        "n|sch|academic"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"academic\",\"change_kind\"]",
+      "set": {
+        "values": [
+          "attendance_register",
+          "mark_sheet"
+        ]
+      }
+    }
+  ]
+}

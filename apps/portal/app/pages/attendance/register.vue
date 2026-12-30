@@ -9,6 +9,7 @@ import type {
 } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
 import { absenceReasonSchema, localDate, REASON_STATUSES, registerSessionSchema } from "@athena/contracts";
+import { marksOf, mergeRegister, withRegisterChange } from "~/lib/device/registerChange";
 
 const { institution } = defineProps<{
   institution: Institution;
@@ -31,6 +32,8 @@ const localePath = useLocalePath();
 const route = useRoute();
 const router = useRouter();
 const { showResult } = useServerToast();
+const savedOnDevice = useSavedOnDevice();
+const { saveRegister, queuedRegister } = useOffline();
 const terms = useAcademicTerms();
 
 function queryString(key: string): string | undefined {
@@ -47,6 +50,8 @@ const date = computed<string | undefined>(() => {
     ? value
     : undefined;
 });
+/** Always sent, so a register kept on this device is never taken for another day's. */
+const shownDate = computed<string>(() => date.value ?? localDate(institution.timezone));
 const session = computed<RegisterSession>(() => {
   const parsed = registerSessionSchema.safeParse(queryString("session"));
   return parsed.success
@@ -55,11 +60,11 @@ const session = computed<RegisterSession>(() => {
 });
 
 const { data, status: fetchStatus, error, refresh } = useCachedFetch<{ data: ClassRegister }>("/api/attendance/register", {
-  key: () => `attendance-register-${classId.value}-${date.value ?? localDate(institution.timezone)}-${session.value}`,
+  key: () => `attendance-register-${classId.value}-${shownDate.value}-${session.value}`,
   query: {
     institution_id: institution.id,
     class_group_id: classId,
-    date,
+    date: shownDate,
     session,
   },
   immediate: Boolean(classId.value),
@@ -75,10 +80,38 @@ const conflict = ref<boolean>(false);
 const correctionOpen = ref<boolean>(false);
 const correctionReason = ref<string>("");
 const pendingSubmit = ref<boolean>(false);
+/** The dialog where a person chooses between their marks and somebody else's. */
+const choosing = ref<boolean>(false);
 /** The marks as last loaded or saved, to tell whether anything changed. */
 const snapshot = ref<string>("{}");
 
-function load(value: ClassRegister) {
+/** What this person saved here and the server does not have yet, or refused. */
+const queued = computed(() => (classId.value
+  ? queuedRegister({ class_group_id: classId.value, date: shownDate.value, session: session.value })
+  : null));
+
+/** The server's register with this person's own unsent marks on top. */
+function withQueued(value: ClassRegister): ClassRegister {
+  const change = queued.value;
+  if (!change) return value;
+  if (change.state === "waiting") return withRegisterChange(value, change.payload);
+  if (change.state === "conflict") return withRegisterChange(value, { marks: change.payload.marks, submit: false });
+  const merged = mergeRegister(change.payload, value);
+  return withRegisterChange(value, {
+    marks: "payload" in merged
+      ? merged.payload.marks
+      : merged.conflict.merged,
+    submit: false,
+  });
+}
+
+/** The next load follows a change that was sent, so what is being typed stays. */
+let keepTyping = false;
+
+function load(server: ClassRegister) {
+  const typed = marks.value;
+  const shown = JSON.parse(snapshot.value) as Record<string, MarkDraft>;
+  const value = withQueued(server);
   register.value = value;
   const next: Record<string, MarkDraft> = {};
   const stored: Record<string, AttendanceStatus> = {};
@@ -105,12 +138,26 @@ function load(value: ClassRegister) {
   }
   marks.value = next;
   saved.value = stored;
-  snapshot.value = JSON.stringify(next);
+  // A refused save still has to be saved again.
+  snapshot.value = queued.value?.state === "refused"
+    ? "{}"
+    : JSON.stringify(next);
+  if (keepTyping) marks.value = keepTyped(typed, shown, next);
 }
 
-watch(() => data.value?.data, (value) => {
-  if (value) load(value);
-}, { immediate: true });
+async function refreshAfterSending() {
+  keepTyping = true;
+  await refresh();
+  await nextTick();
+  keepTyping = false;
+}
+
+// Once the page is shown: the server renders it without the marks, and the first view has to match that.
+onMounted(() => {
+  watch(() => data.value?.data, (value) => {
+    if (value) load(value);
+  }, { immediate: true });
+});
 
 // Another date, session or class: what is on screen must not pass for it while it loads.
 watch([classId, date, session], () => {
@@ -118,9 +165,20 @@ watch([classId, date, session], () => {
 });
 
 const loading = computed<boolean>(() => fetchStatus.value === "pending" && !register.value);
-const editable = computed<boolean>(() => Boolean(register.value?.editable));
+const editable = computed<boolean>(() => Boolean(register.value?.editable) && queued.value?.state !== "conflict");
 const submitted = computed<boolean>(() => register.value?.status === "submitted");
 const dirty = computed<boolean>(() => JSON.stringify(marks.value) !== snapshot.value);
+
+// It was sent, refused or discarded in the meantime, perhaps in another tab.
+watch(() => queued.value && `${queued.value.id}-${queued.value.state}`, async (now) => {
+  if (saving.value) return;
+  // Gone means the server has it: what this page loaded before is old now.
+  if (!now) {
+    savedOnDevice.hide();
+    await refreshAfterSending();
+  }
+  if (data.value && !dirty.value && !saving.value) load(data.value.data);
+});
 
 const learners = computed<RegisterLearner[]>(() => register.value?.learners ?? []);
 
@@ -295,12 +353,59 @@ async function requestSave(submit: boolean) {
   void save(submit, null);
 }
 
+/** Keeps the save on this device until the server has answered. False when this device cannot store it. */
+async function saveOnDevice(submit: boolean, reason: string | null): Promise<boolean> {
+  const server = data.value?.data;
+  if (!server) return false;
+  const outcome = await saveRegister({
+    institution_id: institution.id,
+    class_group_id: server.class_group_id,
+    class_name: server.class_name,
+    date: server.date,
+    session: server.session,
+    version: server.version,
+    base: marksOf(server),
+    submit,
+    correction_reason: reason,
+    marks: Object.fromEntries(Object.entries(marks.value).map(([learnerId, mark]) => [
+      learnerId,
+      { ...mark, note: mark.note.trim() || null },
+    ])),
+  });
+  if (!outcome) return false;
+
+  correctionOpen.value = false;
+  if (outcome.state === "sent") {
+    const result = outcome.result as { data: ClassRegister } | null;
+    if (!result) {
+      await refresh();
+      return true;
+    }
+    data.value = { data: result.data };
+    load(result.data);
+    showResult(result);
+  }
+  else if (outcome.state === "waiting") {
+    load(server);
+    savedOnDevice.show();
+  }
+  else if (outcome.state === "refused") {
+    errorMessage.value = outcome.change.problem?.description ?? t("attendance.register.saveError");
+  }
+  else {
+    load(server);
+    choosing.value = true;
+  }
+  return true;
+}
+
 async function save(submit: boolean, reason: string | null) {
   if (!register.value) return;
   saving.value = true;
   errorMessage.value = "";
   conflict.value = false;
   try {
+    if (await saveOnDevice(submit, reason)) return;
     const result = await $fetch<{ data: ClassRegister }>("/api/attendance/register", {
       method: "PUT",
       body: {
@@ -442,6 +547,36 @@ onBeforeRouteLeave(async () => {
           v-auto-animate
           class="space-y-3"
         >
+          <UAlert
+            v-if="queued?.state === 'conflict'"
+            key="conflict"
+            color="warning"
+            variant="subtle"
+            icon="i-lucide-git-compare-arrows"
+            :title="t('offline.changes.conflict')"
+            :actions="[{ label: t('offline.changes.choose'), color: 'warning', variant: 'outline', onClick: () => { choosing = true; } }]"
+          />
+
+          <UAlert
+            v-else-if="queued?.state === 'waiting' && !saving"
+            key="waiting"
+            color="info"
+            variant="subtle"
+            icon="i-lucide-hard-drive-download"
+            :title="t('offline.saved.title')"
+            :description="t('offline.saved.description')"
+          />
+
+          <UAlert
+            v-else-if="queued?.problem && !errorMessage"
+            key="refused"
+            color="error"
+            variant="subtle"
+            icon="i-lucide-circle-alert"
+            :title="queued.problem.title"
+            :description="queued.problem.description"
+          />
+
           <UAlert
             v-if="errorMessage"
             key="save-error"
@@ -681,6 +816,13 @@ onBeforeRouteLeave(async () => {
         </template>
       </div>
     </div>
+
+    <OfflineConflictDialog
+      v-if="queued?.state === 'conflict' && register"
+      v-model:open="choosing"
+      :change="queued"
+      :name="`${register.class_name} · ${formatDay(register.date, locale)}`"
+    />
 
     <UModal
       v-model:open="correctionOpen"

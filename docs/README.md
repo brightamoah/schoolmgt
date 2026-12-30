@@ -1,6 +1,6 @@
 # Athena School Management Platform — Documentation
 
-> **Status:** Planning baseline v1.3 · Foundation + self-hosted auth scaffolded · **Owner:** Architecture Guild · **Last reviewed:** 2026-11-11
+> **Status:** Core modules built, staging live, production not set up ([status](plans/delivery/phase-2-status.md)) · **Owner:** Architecture Guild · **Last reviewed:** 2026-12-29
 >
 > This directory is the **single source of truth** for Athena. Code follows these documents; when code
 > and docs disagree, the disagreement is a defect resolved by an ADR or a documentation change in the
@@ -11,7 +11,7 @@ level — creche/nursery, primary, secondary, TVET, college and university — d
 independently deployable **Cloudflare Workers** in one pnpm/Turborepo monorepo.
 
 > **Architecture baseline:** Cloudflare edge compute and data services, PostgreSQL via Hyperdrive,
-> Nuxt 4 frontends, Nitro service Workers, Drizzle ORM, strict TypeScript.
+> Nuxt 4.7 frontends with Nuxt 5 behaviour, Nitro service Workers, Drizzle ORM, strict TypeScript.
 > The supplied single-app implementation plan has been reviewed, corrected and folded into
 > [Cloudflare platform review](architecture/system/cloudflare-platform-review.md).
 
@@ -26,7 +26,7 @@ independently deployable **Cloudflare Workers** in one pnpm/Turborepo monorepo.
 | If you are…                | Start here                                                                         | Then read                                                                                                                         |
 | -------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Executive / sponsor        | [Vision & scope](plans/product/vision-and-scope.md)                                   | [Roadmap, risks & cost](plans/roadmap/roadmap-risks-cost.md)                                                                         |
-| Product / business analyst | [Vision & scope](plans/product/vision-and-scope.md)                                   | [Requirements](plans/product/requirements.md), [Glossary](plans/product/glossary.md)                                                    |
+| Product / business analyst | [Vision & scope](plans/product/vision-and-scope.md)                                   | [Feature roadmap](plans/roadmap/feature-roadmap.md), [Requirements](plans/product/requirements.md), [Glossary](plans/product/glossary.md)                                                    |
 | New engineer               | [System architecture](architecture/system/system-architecture.md)                      | [Monorepo & tooling](architecture/system/monorepo-and-tooling.md), [Database conventions](architecture/data/database-conventions.md)            |
 | Service owner              | [Service catalog](architecture/system/service-catalog.md)                              | [Domain model](architecture/domain/domain-model.md), your bounded context                                                                   |
 | Security / compliance      | [Security architecture](architecture/security/security-architecture.md)                      | [Identity & access](architecture/security/identity-and-access.md), [Threat model & privacy](architecture/security/threat-model-privacy-compliance.md) |
@@ -43,14 +43,14 @@ docs/
 ├── plans/                        WHAT we intend to build, and how far we are
 │   ├── product/                  vision and scope, requirements, glossary
 │   ├── delivery/                 SDLC plan, action checklist (every action + status), phase 2 status
-│   └── roadmap/                  delivery waves, risks, cost, KPIs
+│   └── roadmap/                  feature roadmap (what is built next), waves, risks, cost, KPIs
 ├── architecture/                 HOW the system is designed
 │   ├── system/                   context, services, tenancy, events, frontend, tooling, extensibility
 │   ├── domain/                   domain model, academics, finance, operations
 │   ├── data/                     stores, conventions, Drizzle and migrations, schema reference
 │   ├── security/                 security architecture, identity and access, threat model and privacy
 │   └── api/                      API and event contracts, service API explorer
-├── adr/                          WHY: decision records 0001–0013
+├── adr/                          WHY: decision records 0001–0015
 ├── guides/                       step-by-step instructions for people doing the work
 │   ├── code-guide.md             where things live in the code
 │   └── hosting-services.md       run locally, deploy, update, troubleshoot
@@ -155,25 +155,24 @@ flowchart LR
 5. **Everything is configuration** — calendars, levels, grading, fees, workflows and branding are data.
 6. **Security, privacy and accessibility are release gates.**
 7. **Build for failure** — a failed notification, reporting or AI dependency must never block enrolment, attendance or payment capture.
-8. **Cloudflare is the platform, not the whole stack** — PostgreSQL, identity and money movement are deliberate, reviewed exceptions (see §5).
+8. **Cloudflare is the platform, not the whole stack** — PostgreSQL, identity and money movement are deliberate, reviewed exceptions (see section 5).
+9. **Offline first** — almost every operation works without internet and reaches the cloud later ([ADR-0014](adr/0014-offline-first.md)). Not built yet; it is the first part of the [feature roadmap](plans/roadmap/feature-roadmap.md).
 
 ---
 
 ## 4. Target repository vs today
 
-| Area      | Today (Phase 2 scaffold)                                                 | Target                                                                |
-| --------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| Frontend  | `apps/portal` (Nuxt 4 + BFF), migrated prototype                         | `apps/portal`, `apps/admin`, `apps/student`, `apps/parent`, shared UI |
-| Backend   | 5 skeleton Workers: gateway, tenant, identity, authorization, audit      | `services/*` — independently deployed Nitro Workers                   |
-| Data      | No database wiring yet                                                   | PostgreSQL per service schema, Hyperdrive, R2, KV, DO                 |
-| Auth      | Self-hosted login/logout/tenant resolution implemented; no MFA/reset yet | Self-hosted auth + optional enterprise SSO, Cedar/ReBAC authorization |
-| Messaging | No Queues/Workflows/DO wiring yet                                        | Cloudflare Queues + Workflows + DO                                    |
-| Delivery  | Turborepo + Wrangler dry-run + GitHub Actions CI and deploy workflow     | Terraform, environments, previews, GitOps promotion                   |
-| Tenancy   | Service skeleton; no provisioning yet                                    | Shared-schema RLS by default; dedicated cells for enterprise          |
+| Area | Today | Target |
+| ---- | ----- | ------ |
+| Frontend | `apps/portal`: one Nuxt app for staff, families, applicants and the owner console | The same app, installable and offline first |
+| Backend | 8 Workers. `tenant`, `identity`, `academic`, `notification` and `translation` do the work; `gateway`, `authorization` and `audit` only answer health checks | Plus `operations`, `staff` and `finance` ([ADR-0015](adr/0015-fewer-services.md)) |
+| Data | PostgreSQL in 13 schemas with forced row-level security, Hyperdrive on staging, private R2 files, KV for drafts | One schema per area, device storage that syncs |
+| Auth | Self-hosted sign-in, reset, two-step sign-in, roles and permissions per school group | Roles per school, optional school SSO |
+| Messaging | Email queue with retries, a workflow for announcements | SMS, WhatsApp, conversations, in-app list |
+| Delivery | GitHub Actions: checks, and deploys to staging | Production, previews, monitoring |
+| Tenancy | Shared database; schools are created from the owner console | Modules per school; dedicated cells for large customers |
 
-The Nuxt prototype now lives in `apps/portal`. The five service Workers expose health, security
-headers and service metadata; tenant provisioning, identity/session flows, the authorization PDP and
-the PostgreSQL/Hyperdrive + RLS foundation are the next increment.
+What is done, action by action, is in the [checklist](plans/delivery/action-checklist.md).
 
 ---
 
@@ -209,7 +208,7 @@ Shield, Access, Tunnel, Load Balancing, DNS — is Cloudflare-native. See the re
 | Security          | WAF, API Shield, Turnstile, mTLS, Secrets Store, R2 object lock, OWASP ASVS L3                                 |
 | IaC / deploy      | Wrangler (Workers) + Terraform (account resources) + GitHub Actions                                            |
 | Identifiers       | UUIDv7, `snake_case` SQL, ISO-8601 UTC                                                                         |
-| Money             | `numeric(19,4)` + ISO-4217; integer minor units at PSP boundaries                                              |
+| Money             | Whole minor units (`bigint`, pesewas) + ISO-4217|
 | Repo              | pnpm workspaces + Turborepo, Changesets, Conventional Commits                                                  |
 | Type safety       | `strict`, no `any`, no unsafe assertions; Zod at boundaries, inferred types                                    |
 
@@ -217,13 +216,16 @@ Shield, Access, Tunnel, Load Balancing, DNS — is Cloudflare-native. See the re
 
 ## 7. Open decisions
 
-| ID    | Decision                                                                        | Owner                     | Needed by |
-| ----- | ------------------------------------------------------------------------------- | ------------------------- | --------- |
-| OD-01 | Postgres provider (Neon vs RDS vs Cloud SQL) and region/cell topology           | CTO                       | Phase 1   |
-| OD-02 | Enterprise SSO/SCIM federation priority (SAML/OIDC)                             | Security/Product          | Phase 4   |
-| OD-03 | Payment providers per launch market (Stripe + local rails)                      | Product/Finance           | Phase 3   |
-| OD-04 | Whether payroll is built in-house or via a payroll partner in the first release | Product                   | Phase 4   |
-| OD-05 | Search: Postgres FTS + Vectorize/AI Search vs external OpenSearch               | Architecture              | Phase 4   |
-| OD-06 | Tenant data export format (CSV bundle vs OneRoster/Ed-Fi)                       | Architecture/Integrations | Phase 5   |
-| OD-07 | Whether to use D1 for any edge-local relational data (default: no)              | Architecture              | Phase 2   |
-| OD-08 | Workers for Platforms for customer extensions vs webhooks only                  | Architecture              | Phase 6   |
+Product decisions are in the [feature roadmap, section 18](plans/roadmap/feature-roadmap.md#18-decisions-needed), and
+those about the foundation in [Phase 2 status, section 4](plans/delivery/phase-2-status.md#4-decisions-blocking-the-next-increment).
+Architecture questions that can wait:
+
+| ID | Decision | Owner | Needed by |
+| -- | -------- | ----- | --------- |
+| OD-02 | Which school sign-in systems to support first (SAML/OIDC) | Security/Product | Stage 12 |
+| OD-05 | Search: PostgreSQL or a separate search service | Architecture | When PostgreSQL is too slow |
+| OD-06 | Format of a school's full data export | Architecture | First real school |
+| OD-08 | Customer extensions: own Workers or webhooks only | Architecture | Stage 12 |
+
+Decided: PostgreSQL on Neon (OD-01, region still open), Paystack for payments (OD-03), own payroll (OD-04), no D1 for core
+data (OD-07, [ADR-0010](adr/0010-no-d1-for-core-data.md)).

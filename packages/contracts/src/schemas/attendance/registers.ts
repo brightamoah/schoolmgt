@@ -8,6 +8,7 @@ import {
   uuidV7Schema,
 } from "../common";
 import { learnerSexSchema, learnerStatusSchema } from "../student/learners";
+import { deviceChangeSchema } from "../system/deviceChange";
 
 /** Mirrors `attendance.attendance_status`. */
 export const attendanceStatusSchema = z.enum([
@@ -265,6 +266,8 @@ const saveRegisterFields = {
     .refine(marks => new Set(marks.map(mark => mark.learner_id)).size === marks.length, {
       message: "Mark each learner once.",
     }),
+  /** Set by devices, which may send the same save twice. */
+  change: deviceChangeSchema.optional(),
 };
 
 /** Saves marks for one register (all or nothing). */

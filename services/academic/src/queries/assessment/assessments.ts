@@ -3,34 +3,57 @@ import type { DbClient } from "@athena/database";
 import { assessmentMarkCorrections, assessmentMarks, assessments } from "@athena/database";
 import { and, eq, inArray, sql } from "drizzle-orm";
 
+const assessmentClassConfig = {
+  columns: {
+    id: true,
+    name: true,
+    institutionId: true,
+    academicYearId: true,
+    levelId: true,
+    status: true,
+  },
+  with: {
+    teachers: {
+      columns: { userId: true },
+    },
+    subjectTeachers: {
+      columns: { userId: true, courseId: true },
+    },
+    level: {
+      columns: { name: true },
+    },
+  },
+} as const;
+
 /** A class with what assessment work needs: school, year, level, status and teachers. */
 export async function findAssessmentClass(db: DbClient, tenantId: string, id: string) {
   const row = await db.query.classGroups.findFirst({
     where: { tenantId, id },
-    columns: {
-      id: true,
-      name: true,
-      institutionId: true,
-      academicYearId: true,
-      levelId: true,
-      status: true,
-    },
-    with: {
-      teachers: {
-        columns: { userId: true },
-      },
-      subjectTeachers: {
-        columns: { userId: true, courseId: true },
-      },
-      level: {
-        columns: { name: true },
-      },
-    },
+    ...assessmentClassConfig,
   });
   return row ?? null;
 }
 
 export type AssessmentClass = NonNullable<Awaited<ReturnType<typeof findAssessmentClass>>>;
+
+/** The same for every class of a year in which the user teaches the class or a subject. */
+export async function listTaughtClasses(db: DbClient, tenantId: string, academicYearId: string, userId: string) {
+  return db.query.classGroups.findMany({
+    where: {
+      tenantId,
+      academicYearId,
+      OR: [
+        {
+          teachers: { userId },
+        },
+        {
+          subjectTeachers: { userId },
+        },
+      ],
+    },
+    ...assessmentClassConfig,
+  });
+}
 
 /** A term or semester with its year. */
 export async function findPeriodWithYear(db: DbClient, tenantId: string, id: string) {
@@ -150,6 +173,8 @@ export async function summariseAssessmentMarks(db: DbClient, tenantId: string, a
 }
 
 export type NewAssessment = {
+  /** Made on the device that sends it; otherwise the database makes one. */
+  id?: string;
   tenantId: string;
   institutionId: string;
   classGroupId: string;
@@ -162,9 +187,14 @@ export type NewAssessment = {
   createdBy: string;
 };
 
+/** Null when the ID a device gave it is already used. */
 export async function insertAssessment(db: DbClient, values: NewAssessment) {
-  const [row] = await db.insert(assessments).values(values).returning({ id: assessments.id });
-  return row!;
+  const [row] = await db
+    .insert(assessments)
+    .values(values)
+    .onConflictDoNothing({ target: assessments.id })
+    .returning({ id: assessments.id });
+  return row ?? null;
 }
 
 export async function updateAssessment(
@@ -343,6 +373,7 @@ export async function listMarksOf(db: DbClient, tenantId: string, assessmentIds:
       learnerId: true,
       score: true,
       flag: true,
+      comment: true,
     },
   });
 }

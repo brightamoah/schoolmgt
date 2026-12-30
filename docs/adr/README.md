@@ -22,14 +22,16 @@ Status values: `Proposed`, `Accepted`, `Rejected`, `Superseded by NNNN`, `Partia
 | [0003](0003-postgres-hyperdrive-and-rls.md)      | PostgreSQL + Hyperdrive + RLS         | Accepted                  |
 | [0004](0004-queues-workflows-durable-objects.md) | Queues, Workflows, Durable Objects    | Accepted                  |
 | [0005](0005-managed-identity-and-cedar.md)       | Managed identity + Cedar/ReBAC        | Partially superseded by 0012 (identity, sessions); amended by 0013 |
-| [0006](0006-nuxt-bff-frontend.md)                | Nuxt BFF frontend                     | Accepted                  |
+| [0006](0006-nuxt-bff-frontend.md)                | Nuxt BFF frontend                     | Accepted; offline part amended by 0014 |
 | [0007](0007-wrangler-terraform-and-gitops.md)    | Wrangler + Terraform + GitOps         | Accepted                  |
 | [0008](0008-rest-openapi-and-event-contracts.md) | REST/OpenAPI + event contracts        | Accepted                  |
-| [0009](0009-phased-service-delivery.md)          | Phased service delivery               | Accepted                  |
+| [0009](0009-phased-service-delivery.md)          | Phased service delivery               | Accepted; list of services amended by 0015 |
 | [0010](0010-no-d1-for-core-data.md)              | No D1 for core data                   | Accepted                  |
 | [0011](0011-strict-typescript-policy.md)         | Strict TypeScript policy              | Accepted                  |
-| [0012](0012-self-hosted-auth-nuxt-auth-utils.md) | Self-hosted auth with nuxt-auth-utils | Accepted; supersedes 0005 §Customer identity and §Sessions |
+| [0012](0012-self-hosted-auth-nuxt-auth-utils.md) | Self-hosted auth with nuxt-auth-utils | Accepted; supersedes 0005 Customer identity and Sessions sections |
 | [0013](0013-internal-service-authentication.md)  | Internal service authentication       | Accepted                  |
+| [0014](0014-offline-first.md) | Offline first | Accepted; amends 0006 |
+| [0015](0015-fewer-services.md) | Fewer, larger services | Accepted; amends 0009 |
 
 ## Template
 

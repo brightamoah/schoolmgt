@@ -8,6 +8,7 @@ import type {
 } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
 import { UButton } from "#components";
+import { withMarksSummary } from "~/lib/device/marksChange";
 
 const { institution } = defineProps<{
   institution: Institution;
@@ -22,6 +23,7 @@ const terms = useAcademicTerms();
 const { can } = usePermissions();
 const { user } = useUserSession();
 const confirm = useConfirm();
+const { online, changes, queuedMarks, queuedAssessment, newAssessments, discard } = useOffline();
 
 const periods = useAssessmentPeriods(() => institution);
 
@@ -97,7 +99,8 @@ const classes = computed<ClassGroup[]>(() =>
 
 /** Classes the user may add work to: all for managers, their own for teachers. */
 const writableClasses = computed<ClassGroup[]>(() =>
-  can("assessment.manage")
+  // Without internet only the classes somebody teaches are on their device.
+  can("assessment.manage") && online.value
     ? classes.value
     : classes.value.filter(teaches));
 
@@ -143,7 +146,34 @@ watch([periodId, classFilter, courseFilter], () => {
   if (periodId.value) void refresh();
 }, { immediate: true });
 
-const assessments = computed<AssessmentSummary[]>(() => data.value?.data ?? []);
+// A change that is gone has reached the server, so this list is old.
+watch(() => changes.value.length, (count, before) => {
+  if (count < before) void refresh();
+});
+
+/** With the assessments and marks this person saved here and the server does not have yet. */
+const assessments = computed<AssessmentSummary[]>(() => {
+  const known = data.value?.data ?? [];
+  const added = newAssessments.value
+    .map(change => change.payload.assessment)
+    .filter(item => item.institution_id === institution.id
+      && item.academic_period_id === periodId.value
+      && (!classFilter.value || item.class_group_id === classFilter.value)
+      && (!courseFilter.value || item.course_id === courseFilter.value)
+      && !known.some(({ id }) => id === item.id));
+  return [
+    ...added,
+    ...known,
+  ].map((item) => {
+    const change = queuedMarks(item.id);
+    return change?.state === "waiting"
+      ? withMarksSummary(item, change.payload)
+      : item;
+  });
+});
+
+/** The change to show beside an assessment: the assessment itself first, then its marks. */
+const unsent = (id: string) => queuedAssessment(id) ?? queuedMarks(id);
 const loading = computed<boolean>(() =>
   periods.loading.value || (status.value === "pending" && !data.value));
 
@@ -236,9 +266,37 @@ function sheetLink(item: AssessmentSummary) {
   return localePath({ path: `/assessment/${item.id}`, query: route.query });
 }
 
+// A link from an assessment that was not accepted: opens it in the form.
+onMounted(() => {
+  watchEffect(() => {
+    const id = queryValue("correct");
+    const change = id && queuedAssessment(id);
+    if (!change || !selected.value || !setupData.value) return;
+    openEdit(change.payload.assessment);
+    setQuery("correct", undefined);
+  });
+});
+
 async function onSaved(item: AssessmentSummary) {
   if (!editing.value) await navigateTo(sheetLink(item));
   else await refresh();
+}
+
+/** The server does not have it yet, so it only has to leave this device. */
+async function removeUnsent(item: AssessmentSummary, changeId: string) {
+  const ok = await confirm({
+    type: "delete",
+    title: t("assessment.list.deleteTitle"),
+    description: t("offline.discard.assessment"),
+    details: [
+      {
+        label: t("offline.changes.assessment"),
+        value: item.title,
+      },
+    ],
+    confirmLabel: t("common.delete"),
+  });
+  if (ok) await discard(changeId);
 }
 
 async function remove(item: AssessmentSummary) {
@@ -264,6 +322,9 @@ async function remove(item: AssessmentSummary) {
 }
 
 function rowActions(item: AssessmentSummary) {
+  const change = queuedAssessment(item.id);
+  // On its way to the server: it can be changed again once it has arrived.
+  const sending = change?.state === "waiting" && change.attempted;
   return [
     [
       {
@@ -274,6 +335,9 @@ function rowActions(item: AssessmentSummary) {
       {
         label: t("common.edit"),
         icon: "i-lucide-pencil",
+        disabled: change
+          ? sending
+          : !online.value,
         onSelect: () => openEdit(item),
       },
     ],
@@ -282,8 +346,12 @@ function rowActions(item: AssessmentSummary) {
         label: t("common.delete"),
         icon: "i-lucide-trash-2",
         color: "error" as const,
-        disabled: item.marked > 0,
-        onSelect: () => void remove(item),
+        disabled: change
+          ? sending
+          : item.marked > 0 || !online.value,
+        onSelect: () => void (change
+          ? removeUnsent(item, change.id)
+          : remove(item)),
       },
     ],
   ];
@@ -331,6 +399,15 @@ function rowActions(item: AssessmentSummary) {
         @click="openCreate"
       />
     </div>
+
+    <OfflinePinHint />
+
+    <p
+      v-if="!online && canCreate"
+      class="text-sm text-muted"
+    >
+      {{ t("assessment.list.offline") }}
+    </p>
 
     <div v-auto-animate>
       <SettingsSkeleton
@@ -418,13 +495,21 @@ function rowActions(item: AssessmentSummary) {
           <template #title-cell="{ row }">
             <ULink
               :to="sheetLink(row.original)"
-              class="block min-w-44 space-y-0.5"
+              class="block space-y-0.5"
             >
               <span class="flex flex-wrap items-center gap-2 font-medium text-highlighted">
                 {{ row.original.title }}
                 <UBadge
                   :label="t(`assessment.statuses.${row.original.status}`)"
                   :color="row.original.status === 'published' ? 'success' : 'neutral'"
+                  variant="subtle"
+                  size="sm"
+                />
+
+                <UBadge
+                  v-if="unsent(row.original.id)"
+                  :label="t(unsentUi[unsent(row.original.id)!.state].label)"
+                  :color="unsentUi[unsent(row.original.id)!.state].color"
                   variant="subtle"
                   size="sm"
                 />
@@ -450,7 +535,7 @@ function rowActions(item: AssessmentSummary) {
                 class="size-4 text-primary"
               />
               {{ row.original.component_name }}
-              <span class="text-muted tabular-nums">· /{{ formatScore(row.original.max_score, locale, 2) }}</span>
+              <span class="whitespace-nowrap text-muted tabular-nums">· /{{ formatScore(row.original.max_score, locale, 2) }}</span>
             </span>
           </template>
 

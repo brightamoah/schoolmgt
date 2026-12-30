@@ -1,8 +1,8 @@
 # 0005 — Managed identity + Cedar/ReBAC
 
-> **Status:** Partially superseded by [ADR-0012](0012-self-hosted-auth-nuxt-auth-utils.md) (§Customer
-> identity and §Sessions) · **Date:** 2026-11-10
-> The Authorization decision (Cedar/ReBAC) remains in force. §Service-to-service is amended by
+> **Status:** Partially superseded by [ADR-0012](0012-self-hosted-auth-nuxt-auth-utils.md) (Customer
+> identity and Sessions sections) · **Date:** 2026-11-10
+> The Authorization decision (Cedar/ReBAC) remains in force. The Service-to-service section is amended by
 > [ADR-0013](0013-internal-service-authentication.md): signed service tokens are the phase 2 target;
 > phase 1 uses a shared internal token with binding-only reachability.
 > **Owner:** Security & Architecture

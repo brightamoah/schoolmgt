@@ -1136,7 +1136,7 @@
     "GUARDIAN_ALREADY_LINKED": "Este tutor ya está vinculado al alumno.",
     "ALREADY_ENROLLED": "Este alumno ya está matriculado en una clase para ese curso académico. Trasládalo a esa clase.",
     "CLASS_FULL": "Esta clase está completa. Aumenta su aforo, elige otra clase o inscríbete de todos modos.",
-    "CLASS_ARCHIVED": "Este curso está archivado y ya no admite nuevos alumnos.",
+    "CLASS_ARCHIVED": "Esta clase está archivada, por lo que ya no se puede modificar.",
     "LEARNER_NOT_ACTIVE": "Solo se puede asignar a una clase a los alumnos matriculados actualmente. Primero, vuelve a matricular al alumno.",
     "ENROLMENT_CLOSED": "El plazo de inscripción ya ha finalizado.",
     "SAME_CLASS": "El alumno ya está matriculado en esta clase.",
@@ -1276,7 +1276,9 @@
     "MAIL_TOO_OLD": "El enlace de este correo electrónico ya no funciona. Pide uno nuevo.",
     "MAIL_NOT_FAILED": "Este correo electrónico se ha enviado correctamente, por lo que no se volverá a enviar.",
     "NUMBER_USED": "El número {number} ya se ha utilizado. Elige un número superior.",
-    "NUMBERS_USED": "Los siguientes números ya se han utilizado todos. Elige un número siguiente más alto."
+    "NUMBERS_USED": "Los siguientes números ya se han utilizado todos. Elige un número siguiente más alto.",
+    "CHANGE_ID_USED": "Este cambio no se podía distinguir de otro. Vuelve a realizar el cambio.",
+    "CHANGE_OF_SOMEONE_ELSE": "Otra persona ha realizado este cambio en este dispositivo. Esa persona tiene que iniciar sesión para enviarlo."
   },
   "recordUses": {
     "lessons": "clases del horario",
@@ -1349,7 +1351,8 @@
       "numbering": "Numeración",
       "attendance": "Asistencia",
       "assessment": "Evaluación",
-      "invoices": "Facturas"
+      "invoices": "Facturas",
+      "offline": "Sin conexión"
     },
     "profile": {
       "title": "Perfil",
@@ -3134,6 +3137,7 @@
       }
     },
     "list": {
+      "offline": "Puedes añadir evaluaciones e introducir notas. Para modificar o eliminar una que ya tenga el colegio, necesitas conexión a Internet.",
       "term": "Término",
       "allClasses": "Todos {classes}",
       "allCourses": "Todos {courses}",
@@ -3183,9 +3187,18 @@
       "componentHint": "La parte de la nota del trimestre a la que contribuye este trabajo.",
       "maxScore": "Calificado sobre",
       "heldOn": "Fecha",
-      "noComponents": "Esta escuela aún no cuenta con elementos de evaluación. Pide a un administrador que los configure en «Configuración»."
+      "noComponents": "Esta escuela aún no cuenta con elementos de evaluación. Pide a un administrador que los configure en «Configuración».",
+      "notOnDevice": {
+        "title": "Esta clase no está en este dispositivo",
+        "description": "Aunque no tengas conexión a Internet, puedes añadir evaluaciones para las clases que impartes en el trimestre actual. Conéctate para añadir esta."
+      },
+      "sending": {
+        "title": "Está de camino al colegio",
+        "description": "Cámbialo de nuevo cuando haya llegado."
+      }
     },
     "sheet": {
+      "notAccepted": "El centro educativo no aceptó esta evaluación.",
       "back": "Volver a las evaluaciones",
       "component": "Componente",
       "maxScore": "Calificado sobre",
@@ -5857,5 +5870,135 @@
   },
   "charts": {
     "open": "Mostrar lo que hay detrás de {name}"
+  },
+  "offline": {
+    "title": "Trabajar sin conexión",
+    "description": "Los registros, las evaluaciones y las notas de tus clases funcionan sin conexión a Internet. Se envían cuando se restablece la conexión.",
+    "saved": {
+      "title": "Guardado en este dispositivo",
+      "description": "Se envía al colegio en cuanto se puede acceder al servidor."
+    },
+    "badge": {
+      "waiting": "En este dispositivo",
+      "refused": "No se acepta",
+      "conflict": "Necesitamos que elijas"
+    },
+    "hint": {
+      "title": "Trabajar sin Internet",
+      "description": "Establece un PIN para poder acceder al portal desde este dispositivo incluso sin conexión."
+    },
+    "indicator": {
+      "offline": "No hay conexión a Internet",
+      "offlineWaiting": "Sin conexión a Internet, 1 cambio pendiente | Sin conexión a Internet, {count} cambios pendientes",
+      "sending": "Enviando 1 modificación | Enviando {count} modificaciones",
+      "waiting": "1 cambio pendiente | {count} cambios pendientes",
+      "attention": "1 cambio te necesita | {count} cambios te necesitan",
+      "signIn": "Inicia sesión para enviar tus cambios",
+      "pin": "Introduce tu PIN para enviar los cambios"
+    },
+    "status": {
+      "upToDate": {
+        "title": "Todo está al día",
+        "description": "No hay ningún mensaje en este dispositivo a la espera de ser enviado."
+      },
+      "waiting": {
+        "title": "Algunos cambios aún no se han enviado",
+        "description": "Permanecen en este dispositivo hasta que el servidor las haya aceptado."
+      },
+      "offline": {
+        "title": "No hay conexión a Internet",
+        "description": "Sigue trabajando. Tus cambios se guardan en este dispositivo y se enviarán más tarde."
+      },
+      "unavailable": {
+        "title": "Este navegador no puede almacenar datos",
+        "description": "Utiliza una ventana normal de un navegador actualizado. Las ventanas privadas suelen no permitirlo."
+      },
+      "signIn": "Iniciar sesión",
+      "openWithPin": "Introduce el PIN"
+    },
+    "changes": {
+      "register": "Registrarse",
+      "marks": "Puntuaciones",
+      "assessment": "Nueva evaluación",
+      "waiting": "A la espera de ser enviado.",
+      "conflict": "Otra persona ha calificado de forma diferente a algunos de los mismos alumnos.",
+      "madeAt": "Creado en {time}",
+      "choose": "Elige",
+      "correct": "Correcto",
+      "open": "Abrir",
+      "sendNow": "Enviar ahora"
+    },
+    "conflict": {
+      "title": "¿Qué respuestas son correctas?",
+      "description": "{name}: tú y otra persona habéis calificado a estos alumnos de forma diferente. El resto se ha agrupado.",
+      "mine": "Tu nota",
+      "theirs": "Su marca",
+      "noMark": "Sin nota",
+      "reason": "Motivo del cambio",
+      "action": "Guardar opciones"
+    },
+    "discard": {
+      "title": "¿Deseas descartar este cambio?",
+      "description": "Nunca se guardó en el colegio y no se puede recuperar. Tampoco se conservan los cambios posteriores realizados en ese mismo registro ni las notas.",
+      "assessment": "El colegio nunca lo recibió y ya no se puede recuperar. Las notas que introdujiste para esa asignatura en este dispositivo también se perderán.",
+      "action": "Descartar"
+    },
+    "pin": {
+      "section": "Código PIN de este dispositivo",
+      "sectionDescription": "Abre el portal en este dispositivo cuando no hay conexión a Internet. No sustituye a tu contraseña.",
+      "on": "Se establece un PIN. Tiene una validez de 7 días a partir de tu última conexión.",
+      "off": "No se ha configurado ningún PIN. Sin conexión a Internet, este dispositivo permanece bloqueado una vez que sales del portal.",
+      "set": "Establecer un PIN",
+      "change": "Cambiar el PIN",
+      "remove": "Eliminar el PIN",
+      "removeTitle": "¿Eliminar el PIN?",
+      "removeDescription": "En ese caso, solo podrás acceder al portal desde este dispositivo con conexión a Internet.",
+      "title": "Elige un PIN",
+      "description": "Seis dígitos que nadie más puede adivinar. Solo este dispositivo los conoce.",
+      "new": "Nuevo PIN",
+      "repeat": "Repite el PIN",
+      "save": "Guardar PIN",
+      "different": "Los dos códigos PIN no son iguales.",
+      "easy": "Este PIN es fácil de adivinar. Elige otro.",
+      "savedTitle": "PIN guardado",
+      "savedDescription": "Puedes abrir el portal en este dispositivo sin conexión a Internet."
+    },
+    "clear": {
+      "section": "Datos sobre este dispositivo",
+      "sectionDescription": "Los registros de tus clases de los últimos y los próximos 7 días, las notas de este trimestre de las asignaturas que impartes y el horario, todo ello cifrado. Elimínalos del dispositivo que ya no utilices.",
+      "action": "Eliminar de este dispositivo",
+      "title": "¿Quieres borrar tus datos de este dispositivo?",
+      "description": "Los registros, las marcas y tu PIN se eliminan de este dispositivo. En el colegio no cambia nada.",
+      "unsent": "1 cambio nunca se envió y se perderá. | {count} cambios nunca se enviaron y se perderán.",
+      "doneTitle": "Datos eliminados",
+      "doneDescription": "Tus registros, marcas y PIN ya no se encuentran en este dispositivo."
+    },
+    "signOut": {
+      "title": "¿Cerrar sesión con cambios sin guardar?",
+      "description": "1 cambio se guarda en este dispositivo y se envía cuando vuelvas a iniciar sesión aquí. | {count} cambios se guardan en este dispositivo y se envían cuando vuelvas a iniciar sesión aquí.",
+      "noPin": "1 cambio permanece en este dispositivo. Solo tú puedes enviarlo, iniciando sesión aquí de nuevo. | {count} cambios permanecen en este dispositivo. Solo tú puedes enviarlos, iniciando sesión aquí de nuevo."
+    },
+    "pageNeedsInternet": {
+      "title": "Esta página necesita conexión a Internet",
+      "description": "Sin conexión, puedes gestionar los registros, añadir evaluaciones, introducir notas y consultar el horario. El resto de páginas se abrirán cuando vuelvas a tener conexión."
+    },
+    "unlock": {
+      "title": "Abrir sin conexión a Internet",
+      "description": "Introduce el PIN que has configurado en este dispositivo.",
+      "who": "¿Quién eres?",
+      "pin": "Código PIN",
+      "action": "Abrir",
+      "wrong": "Este PIN no es correcto.",
+      "wait": "Se han introducido demasiados códigos PIN incorrectos. Vuelve a intentarlo dentro de {time}.",
+      "expired": "Este dispositivo ha estado desconectado durante 7 días. Conéctate a Internet e inicia sesión.",
+      "missing": "Este dispositivo no tiene ningún PIN asignado para ti. Conéctate a Internet e inicia sesión.",
+      "stillOffline": "Sigue sin haber conexión.",
+      "signIn": "Inicia sesión con tu contraseña",
+      "tryAgain": "Intenta conectarte",
+      "nobody": {
+        "title": "Este dispositivo no tiene código PIN",
+        "description": "Para abrir el portal sin conexión a Internet, primero inicia sesión con una conexión y configura un PIN en «Configuración», en la sección «Sin conexión»."
+      }
+    }
   }
 }

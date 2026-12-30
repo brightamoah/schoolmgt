@@ -1,12 +1,13 @@
-import { assessmentResponseSchema, createAssessmentRequestSchema } from "@athena/contracts";
+import { createAssessmentRequestSchema, createdAssessmentResponseSchema } from "@athena/contracts";
 import { defineHandler, readValidatedBody } from "nuxt/server";
 
 export default defineHandler(async (event) => {
   const { session, actor } = await requireAssessmentActor(event, { write: true });
   const input = await readValidatedBody(event, createAssessmentRequestSchema.parse);
+  assertOwnChange(input.change, session.user.id);
   await requireInstitution(event, session.tenant.id, input.institution_id);
 
-  return assessmentRequest(
+  const { data, repeated } = await assessmentRequest(
     event,
     session.tenant.id,
     {
@@ -17,6 +18,8 @@ export default defineHandler(async (event) => {
         ...actor,
       },
     },
-    payload => assessmentResponseSchema.parse(payload),
+    payload => createdAssessmentResponseSchema.parse(payload),
   );
+  if (repeated) markRepeated(event);
+  return { data };
 });

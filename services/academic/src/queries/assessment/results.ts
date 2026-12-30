@@ -10,6 +10,21 @@ export async function findPublication(db: DbClient, tenantId: string, classGroup
   return row ?? null;
 }
 
+/** Which of the given classes have published their results of a term. */
+export async function listPublishedClassIds(db: DbClient, tenantId: string, classGroupIds: string[], academicPeriodId: string) {
+  if (classGroupIds.length === 0) return [];
+  const rows = await db.query.resultPublications.findMany({
+    where: {
+      tenantId,
+      classGroupId: { in: classGroupIds },
+      academicPeriodId,
+      status: "published",
+    },
+    columns: { classGroupId: true },
+  });
+  return rows.map(row => row.classGroupId);
+}
+
 /** A published class's frozen results with the scheme used. */
 export async function listSubjectResults(db: DbClient, tenantId: string, publicationId: string) {
   return db.query.subjectResults.findMany({

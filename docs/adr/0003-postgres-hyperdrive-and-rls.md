@@ -19,7 +19,7 @@ Objects, but no managed PostgreSQL. Hyperdrive provides pooling/acceleration to 
 - **Hyperdrive configs used by tenant-scoped services set caching disabled.** Hyperdrive has no
   per-statement cache toggle, and its cache key is the SQL text, not the session's tenant context.
 - The runtime role is `NOSUPERUSER NOBYPASSRLS`; missing tenant context returns zero rows. (Amended
-  2026-12-20 to match the implementation; see [multi-tenancy §3.3](../architecture/system/multi-tenancy.md).)
+  2026-12-20 to match the implementation; see [multi-tenancy, section 3.3](../architecture/system/multi-tenancy.md).)
 - Migrations run in CI with the migrator role using expand/contract; never from a Worker request.
 - **No D1 for core data** (see ADR-0010).
 - Read replicas serve reporting/search; read-your-writes goes to the primary.

@@ -157,6 +157,31 @@ export async function approvedAbsencesOn(
   return new Map(rows.map(row => [row.learnerId, row.reason]));
 }
 
+/** Approved absences that share a day with these dates. */
+export async function listApprovedAbsences(
+  db: DbClient,
+  tenantId: string,
+  learnerIds: string[],
+  range: { from: string; to: string },
+) {
+  if (learnerIds.length === 0) return [];
+  return db.query.absenceRequests.findMany({
+    where: {
+      tenantId,
+      learnerId: { in: learnerIds },
+      status: "approved",
+      startsOn: { lte: range.to },
+      endsOn: { gte: range.from },
+    },
+    columns: {
+      learnerId: true,
+      reason: true,
+      startsOn: true,
+      endsOn: true,
+    },
+  });
+}
+
 /** The guardian record of an account, for its email address. */
 export async function findGuardianByUser(db: DbClient, tenantId: string, userId: string) {
   const row = await db.query.guardians.findFirst({

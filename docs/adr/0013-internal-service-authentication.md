@@ -1,7 +1,7 @@
 # 0013 — Internal service authentication
 
 > **Status:** Accepted · **Date:** 2026-12-20 · **Owner:** Security & Architecture
-> **Amends:** [ADR-0005](0005-managed-identity-and-cedar.md) §Service-to-service (signed service JWT
+> **Amends:** [ADR-0005](0005-managed-identity-and-cedar.md) Service-to-service section (signed service JWT
 > remains the phase 2 target, not the current state)
 
 ## Context
@@ -85,7 +85,7 @@ every service rejects `/internal/**` without the header and with encoded-path va
 
 ## References
 
-- [Identity & access §2.3](../architecture/security/identity-and-access.md)
+- [Identity & access, section 2.3](../architecture/security/identity-and-access.md)
 - [Security architecture](../architecture/security/security-architecture.md)
 - [Integration & events](../architecture/system/integration-and-events.md)
 - [Hosting services](../guides/hosting-services.md)

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { AcademicPeriod, AssessmentComponent, AssessmentSummary, ClassGroup, Course } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
+import { uuidv7 } from "@athena/domain-kit";
 
 const {
   institutionId,
@@ -45,6 +46,12 @@ const { t } = useI18n();
 const confirmSave = useConfirmSave();
 const terms = useAcademicTerms();
 const { run, pending } = useApiAction();
+const { showResult } = useServerToast();
+const savedOnDevice = useSavedOnDevice();
+const { online, saveAssessment, queuedAssessment } = useOffline();
+const saving = ref<boolean>(false);
+/** Why it was not saved, shown in the form. */
+const problem = ref<{ title: string; description: string } | null>(null);
 
 function defaults(): State {
   return {
@@ -60,7 +67,11 @@ function defaults(): State {
 const state = reactive<State>(defaults());
 
 watch(open, (value) => {
-  if (value) Object.assign(state, defaults());
+  if (!value) return;
+  Object.assign(state, defaults());
+  problem.value = null;
+  chooseCourse();
+  chooseComponent();
 });
 
 const classItems = computed<SelectMenuItem[]>(() => classes.map(item => ({ label: item.name, value: item.id })));
@@ -75,11 +86,6 @@ const classCourses = computed<Course[]>(() => {
 });
 const courseItems = computed<SelectMenuItem[]>(() =>
   classCourses.value.map(item => ({ label: `${item.name} (${item.code})`, value: item.id })));
-
-watch(classCourses, (list) => {
-  if (!assessment && state.courseId && !list.some(item => item.id === state.courseId)) state.courseId = undefined;
-  if (!state.courseId && list.length === 1) state.courseId = list[0]!.id;
-});
 
 /** A level with its own components uses those; every other class uses the school's. */
 const classComponents = computed<AssessmentComponent[]>(() => {
@@ -98,16 +104,106 @@ const componentItems = computed<SelectMenuItem[]>(() =>
     value: item.id,
   })));
 
-watch(classComponents, (list) => {
-  if (!list.some(item => item.id === state.componentId)) state.componentId = list[0]?.id;
-}, { immediate: true });
+/** Leaves out a subject the class does not offer this person, and picks the only one there is. */
+function chooseCourse() {
+  const list = classCourses.value;
+  if (!assessment && state.courseId && !list.some(item => item.id === state.courseId)) state.courseId = undefined;
+  if (!state.courseId && list.length === 1) state.courseId = list[0]!.id;
+}
+function chooseComponent() {
+  if (!classComponents.value.some(item => item.id === state.componentId)) state.componentId = classComponents.value[0]?.id;
+}
+watch(classCourses, chooseCourse);
+watch(classComponents, chooseComponent, { immediate: true });
 
 const canSubmit = computed<boolean>(() =>
   Boolean(state.classId && state.courseId && state.componentId && state.title.trim() && state.maxScore > 0));
 
+/** What the list and mark sheet show until the server has it. */
+function draftAssessment(): AssessmentSummary | null {
+  const classGroup = classes.find(item => item.id === state.classId);
+  const course = courses.find(item => item.id === state.courseId);
+  const component = components.find(item => item.id === state.componentId);
+  if (!classGroup || !course || !component) return null;
+  return {
+    id: assessment?.id ?? uuidv7(),
+    institution_id: institutionId,
+    class_group_id: classGroup.id,
+    class_name: classGroup.name,
+    course_id: course.id,
+    course_name: course.name,
+    course_code: course.code,
+    academic_period_id: period.id,
+    period_name: period.name,
+    component_id: component.id,
+    component_name: component.name,
+    component_kind: component.kind,
+    component_weight: component.weight,
+    title: state.title.trim(),
+    max_score: state.maxScore,
+    held_on: state.heldOn || null,
+    status: "draft",
+    marked: 0,
+    roster: assessment?.roster ?? 0,
+    average_percent: null,
+    published_at: null,
+    updated_at: new Date().toISOString(),
+  };
+}
+
+function done(saved: AssessmentSummary) {
+  emit("saved", saved);
+  open.value = false;
+}
+
+/** Keeps it on this device until the server has answered. False when it has to be sent directly. */
+async function saveOnDevice(draft: AssessmentSummary): Promise<boolean> {
+  const outcome = await saveAssessment(draft);
+  if (outcome === "sending") {
+    problem.value = {
+      title: t("assessment.form.sending.title"),
+      description: t("assessment.form.sending.description"),
+    };
+    return true;
+  }
+  if (!outcome) {
+    if (online.value) return false;
+    problem.value = {
+      title: t("assessment.form.notOnDevice.title"),
+      description: t("assessment.form.notOnDevice.description"),
+    };
+    return true;
+  }
+  if (outcome.state === "sent") {
+    const result = outcome.result as { data: AssessmentSummary } | null;
+    showResult(result);
+    done(result?.data ?? draft);
+  }
+  else if (outcome.state === "refused") {
+    problem.value = outcome.change.problem;
+  }
+  else {
+    savedOnDevice.show();
+    done(draft);
+  }
+  return true;
+}
+
 async function submit() {
-  if (!canSubmit.value) return;
+  if (!canSubmit.value || saving.value) return;
   if (assessment && !(await confirmSave(assessment.title))) return;
+  problem.value = null;
+  const draft = draftAssessment();
+  // One the server already has is changed there.
+  if (draft && (!assessment || queuedAssessment(assessment.id))) {
+    saving.value = true;
+    try {
+      if (await saveOnDevice(draft)) return;
+    }
+    finally {
+      saving.value = false;
+    }
+  }
   const fields = {
     institution_id: institutionId,
     component_id: state.componentId,
@@ -126,10 +222,7 @@ async function submit() {
           academic_period_id: period.id,
         },
       })));
-  if (result) {
-    emit("saved", result.data);
-    open.value = false;
-  }
+  if (result) done(result.data);
 }
 </script>
 
@@ -243,6 +336,17 @@ async function submit() {
           </UFormField>
         </div>
 
+        <div v-auto-animate>
+          <UAlert
+            v-if="problem"
+            color="error"
+            variant="subtle"
+            icon="i-lucide-circle-alert"
+            :title="problem.title"
+            :description="problem.description"
+          />
+        </div>
+
         <div class="flex justify-end gap-2 pt-2">
           <UButton
             :label="t('common.cancel')"
@@ -254,7 +358,7 @@ async function submit() {
           <UButton
             type="submit"
             :label="assessment ? t('common.save') : t('common.create')"
-            :loading="pending"
+            :loading="pending || saving"
             :disabled="!canSubmit"
           />
         </div>

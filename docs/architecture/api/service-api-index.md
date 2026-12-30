@@ -1,6 +1,6 @@
 # Service API Explorer
 
-> **Status:** Living · **Owner:** API Guild · **Updated:** 2026-12-20
+> **Status:** Living · **Owner:** API Guild · **Updated:** 2026-12-29
 >
 > Every service generates its OpenAPI 3.1 document from **Nitro route metadata** and serves a
 > **Swagger UI** — in local development (`nitro dev`) only. Deployed Workers never serve
@@ -15,6 +15,7 @@ pnpm apis
 ```text
 Athena service APIs
 ===================
+academic         http://localhost:3008/openapi.json   http://localhost:3008/docs   http://localhost:3008/health
 audit            http://localhost:3005/openapi.json   http://localhost:3005/docs   http://localhost:3005/health
 authorization    http://localhost:3004/openapi.json   http://localhost:3004/docs   http://localhost:3004/health
 gateway          http://localhost:3001/openapi.json   http://localhost:3001/docs   http://localhost:3001/health
@@ -48,6 +49,7 @@ pnpm --filter @athena/tenant-service dev
 | audit         | 3005 | `/docs`    | `/openapi.json` | `/health`                   |
 | notification  | 3006 | `/docs`    | `/openapi.json` | `/health`                   |
 | translation   | 3007 | `/docs`    | `/openapi.json` | `/health`                   |
+| academic      | 3008 | `/docs`    | `/openapi.json` | `/health`                   |
 
 ## 3. How generation works
 
@@ -99,8 +101,8 @@ Works with Swagger UI, Scalar, Postman, Insomnia, VS Code REST Client and SDK ge
 
 ## 5. What is intentionally missing
 
-- Domain routes currently cover tenant resolution, authentication and mail; the other services expose
-  health and metadata until their domain slices land.
+- `gateway`, `authorization` and `audit` only answer health and metadata. School structure, learners, attendance,
+  assessment, fees, admissions, schedule and announcements are all in `academic`.
 - No authentication on `/docs` or `/openapi.json` in local development; they do not exist in
   production. Internal `/internal/**` routes require `x-athena-internal-token` even locally, so
   "Try it out" calls against them need the header from your local `.env`

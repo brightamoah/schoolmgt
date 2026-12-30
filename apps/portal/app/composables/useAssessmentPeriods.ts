@@ -1,6 +1,6 @@
 import type { AcademicPeriod, AcademicYear, AcademicYearListResponse, Institution } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
-import { localDate } from "@athena/contracts";
+import { currentTerm, localDate } from "@athena/contracts";
 
 /**
  * Terms (periods) of a school for assessment screens: every year's periods, newest year first,
@@ -32,15 +32,11 @@ export function useAssessmentPeriods(institution: () => Institution) {
           value: period.id,
         }))));
 
-  const defaultId = computed<string | undefined>(() => {
-    const today = localDate(institution().timezone);
-    const periods = [
-      ...(activeYear.value?.periods ?? []),
-    ].sort((a, b) => a.sequence - b.sequence);
-    return (periods.find(period => period.starts_on <= today && period.ends_on >= today)
-      ?? periods.filter(period => period.starts_on <= today).at(-1)
-      ?? periods[0])?.id;
-  });
+  const defaultId = computed<string | undefined>(() => currentTerm(
+    activeYear.value?.periods ?? [],
+    localDate(institution().timezone),
+    ({ starts_on, ends_on }) => ({ from: starts_on, to: ends_on }),
+  )?.id);
 
   function find(id: string | undefined): { period: AcademicPeriod; year: AcademicYear } | null {
     for (const year of years.value) {

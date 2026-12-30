@@ -1,0 +1,281 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "04807153-46b2-4f53-b96d-f0e97d43744f",
+  "prevIds": [
+    "a159eefc-db64-4b52-8880-f5e78f52a2cb"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "academic",
+        "change_kind"
+      ],
+      "writes": [
+        "s|enum|academic.change_kind",
+        "n|enum|academic.change_kind",
+        "e|enum|academic.change_kind",
+        "n|type|academic.change_kind"
+      ],
+      "reads": [
+        "n|sch|academic"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "academic",
+        "applied_changes"
+      ],
+      "writes": [
+        "s|tbl|academic.applied_changes",
+        "n|tbl|academic.applied_changes",
+        "e|tbl|academic.applied_changes",
+        "n|rel|academic.applied_changes",
+        "n|type|academic.applied_changes",
+        "n|rel|academic.applied_changes_pkey"
+      ],
+      "reads": [
+        "n|sch|academic",
+        "n|enum|academic.change_kind"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "academic",
+        "applied_changes",
+        "academic_applied_changes_unique"
+      ],
+      "writes": [
+        "s|idx|academic.academic_applied_changes_unique",
+        "n|idx|academic.academic_applied_changes_unique",
+        "e|idx|academic.academic_applied_changes_unique",
+        "n|rel|academic.academic_applied_changes_unique"
+      ],
+      "reads": [
+        "n|tbl|academic.applied_changes",
+        "n|sch|academic",
+        "n|col|academic.applied_changes.tenant_id",
+        "n|col|academic.applied_changes.change_id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "applied_changes"
+      ],
+      "writes": [
+        "s|pol|academic.applied_changes.tenant_isolation",
+        "n|pol|academic.applied_changes.tenant_isolation",
+        "e|pol|academic.applied_changes.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|academic.applied_changes",
+        "n|sch|academic",
+        "e|rls|academic.applied_changes"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "applied_changes",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "name": "change_kind",
+        "values": [
+          "attendance_register"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "change_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "kind",
+        "type": "change_kind",
+        "typeSchema": "academic",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "made_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "applied_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "academic_applied_changes_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "change_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "applied_changes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "applied_changes",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"academic\".\"applied_changes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"academic\".\"applied_changes\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

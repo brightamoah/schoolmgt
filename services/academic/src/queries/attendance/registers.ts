@@ -14,6 +14,14 @@ const rosterLearnerColumns = {
   status: true,
 } as const;
 
+type NamedLearner = { lastName: string; firstName: string; admissionNumber: string };
+
+function compareLearners(a: NamedLearner, b: NamedLearner): number {
+  return a.lastName.localeCompare(b.lastName)
+    || a.firstName.localeCompare(b.firstName)
+    || a.admissionNumber.localeCompare(b.admissionNumber);
+}
+
 /** Active classes of a year with their teachers and level, ordered like the Classes page. */
 export async function listRegisterClasses(db: DbClient, tenantId: string, academicYearId: string) {
   const rows = await db.query.classGroups.findMany({
@@ -91,10 +99,7 @@ export async function listRosterOn(db: DbClient, tenantId: string, classGroupIds
     },
   });
 
-  return rows.sort((a, b) =>
-    a.learner.lastName.localeCompare(b.learner.lastName)
-    || a.learner.firstName.localeCompare(b.learner.firstName)
-    || a.learner.admissionNumber.localeCompare(b.learner.admissionNumber));
+  return rows.sort((a, b) => compareLearners(a.learner, b.learner));
 }
 
 export type RosterOnRow = Awaited<ReturnType<typeof listRosterOn>>[number];
@@ -118,6 +123,64 @@ export async function listRegistersOn(db: DbClient, tenantId: string, classGroup
     with: {
       records: {
         columns: { learnerId: true, status: true },
+      },
+    },
+  });
+}
+
+/** Everyone who is in the given classes on any day between two dates, ordered like a register. */
+export async function listRosterBetween(
+  db: DbClient,
+  tenantId: string,
+  classGroupIds: string[],
+  range: { from: string; to: string },
+) {
+  if (classGroupIds.length === 0) return [];
+  const rows = await db.query.enrolments.findMany({
+    where: {
+      tenantId,
+      classGroupId: { in: classGroupIds },
+      enrolledOn: { lte: range.to },
+      OR: [
+        {
+          leftOn: { isNull: true },
+        },
+        {
+          leftOn: { gt: range.from },
+        },
+      ],
+    },
+    columns: { classGroupId: true, enrolledOn: true, leftOn: true },
+    with: {
+      learner: { columns: rosterLearnerColumns },
+    },
+  });
+  return rows.sort((a, b) => compareLearners(a.learner, b.learner));
+}
+
+/** The registers of the given classes between two dates with every mark. */
+export async function listRegistersBetween(
+  db: DbClient,
+  tenantId: string,
+  classGroupIds: string[],
+  range: { from: string; to: string },
+) {
+  if (classGroupIds.length === 0) return [];
+  return db.query.registers.findMany({
+    where: {
+      tenantId,
+      classGroupId: { in: classGroupIds },
+      date: { gte: range.from, lte: range.to },
+    },
+    with: {
+      records: {
+        columns: {
+          learnerId: true,
+          status: true,
+          reason: true,
+          minutesLate: true,
+          note: true,
+        },
       },
     },
   });

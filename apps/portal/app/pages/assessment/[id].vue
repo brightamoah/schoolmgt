@@ -3,6 +3,7 @@ import type { Institution, MarkFlag, MarkSheet, SheetLearner } from "@athena/con
 import type { SelectMenuItem } from "@nuxt/ui";
 import type { ImportedMark } from "~/utils/markSheet";
 import { markFlagSchema } from "@athena/contracts";
+import { mergeMarks, scoresOf, withMarksChange } from "~/lib/device/marksChange";
 
 const { institution } = defineProps<{
   institution: Institution;
@@ -23,6 +24,8 @@ const confirm = useConfirm();
 const localePath = useLocalePath();
 const route = useRoute();
 const { showResult } = useServerToast();
+const savedOnDevice = useSavedOnDevice();
+const { saveMarks, queuedMarks, queuedAssessment } = useOffline();
 const terms = useAcademicTerms();
 
 const assessmentId = computed<string>(() => String(route.params.id));
@@ -45,8 +48,41 @@ const errorMessage = ref<string>("");
 const conflict = ref<boolean>(false);
 const correctionOpen = ref<boolean>(false);
 const correctionReason = ref<string>("");
+/** The dialog where a person chooses between their marks and somebody else's. */
+const choosing = ref<boolean>(false);
 
-function load(value: MarkSheet) {
+/** What this person saved here and the server does not have yet, or refused. */
+const queued = computed(() => queuedMarks(assessmentId.value));
+
+/** Set while the assessment itself is only on this device. */
+const unsentAssessment = computed(() => queuedAssessment(assessmentId.value));
+// The device is opened after the page, and later the server gets it: then the sheet comes from somewhere else.
+watch(() => Boolean(unsentAssessment.value), () => {
+  if (!saving.value) void refreshAfterSending();
+});
+
+/** The server's sheet with this person's own unsent marks on top. */
+function withQueued(value: MarkSheet): MarkSheet {
+  const change = queued.value;
+  if (!change) return value;
+  if (change.state === "waiting") return withMarksChange(value, change.payload);
+  if (change.state === "conflict") return withMarksChange(value, { marks: change.payload.marks, submit: false });
+  const merged = mergeMarks(change.payload, value);
+  return withMarksChange(value, {
+    marks: "payload" in merged
+      ? merged.payload.marks
+      : merged.conflict.merged,
+    submit: false,
+  });
+}
+
+/** The next load follows a change that was sent, so what is being typed stays. */
+let keepTyping = false;
+
+function load(server: MarkSheet) {
+  const typed = marks.value;
+  const shown = JSON.parse(snapshot.value) as Record<string, MarkDraft>;
+  const value = withQueued(server);
   sheet.value = value;
   const next: Record<string, MarkDraft> = {};
   for (const learner of value.learners) {
@@ -57,17 +93,43 @@ function load(value: MarkSheet) {
     };
   }
   marks.value = next;
-  snapshot.value = JSON.stringify(next);
+  // A refused save still has to be saved again.
+  snapshot.value = queued.value?.state === "refused"
+    ? "{}"
+    : JSON.stringify(next);
+  if (keepTyping) marks.value = keepTyped(typed, shown, next);
 }
 
-watch(() => data.value?.data, (value) => {
-  if (value) load(value);
-}, { immediate: true });
+async function refreshAfterSending() {
+  keepTyping = true;
+  await refresh();
+  await nextTick();
+  keepTyping = false;
+}
+
+// Once the page is shown: the server renders it without the marks, and the first view has to match that.
+onMounted(() => {
+  watch(() => data.value?.data, (value) => {
+    if (value) load(value);
+  }, { immediate: true });
+});
 
 const loading = computed<boolean>(() => fetchStatus.value === "pending" && !sheet.value);
-const editable = computed<boolean>(() => Boolean(sheet.value?.editable));
+const editable = computed<boolean>(() => Boolean(sheet.value?.editable) && queued.value?.state !== "conflict");
 const published = computed<boolean>(() => sheet.value?.assessment.status === "published");
 const dirty = computed<boolean>(() => JSON.stringify(marks.value) !== snapshot.value);
+
+// It was sent, refused or discarded in the meantime, perhaps in another tab.
+watch(() => queued.value && `${queued.value.id}-${queued.value.state}`, async (now) => {
+  if (saving.value) return;
+  // Gone means the server has it: what this page loaded before is old now.
+  if (!now) {
+    savedOnDevice.hide();
+    await refreshAfterSending();
+  }
+  if (data.value && !dirty.value && !saving.value) load(data.value.data);
+});
+
 const maxScore = computed<number>(() => sheet.value?.assessment.max_score ?? 100);
 
 const learners = computed<SheetLearner[]>(() => sheet.value?.learners ?? []);
@@ -172,10 +234,12 @@ function focusNext(index: number) {
 
 /** Marks whose score or flag changed on a published assessment: these need a reason. */
 const changedCount = computed<number>(() => {
-  const before = JSON.parse(snapshot.value) as Record<string, MarkDraft>;
+  const before = data.value
+    ? scoresOf(data.value.data)
+    : {};
   return Object.entries(marks.value).filter(([learnerId, mark]) => {
     const old = before[learnerId];
-    return hasMark(old) && (old!.score !== mark.score || old!.flag !== mark.flag);
+    return old && (old.score !== null || old.flag !== null) && (old.score !== mark.score || old.flag !== mark.flag);
   }).length;
 });
 
@@ -207,6 +271,53 @@ async function requestSave(publish: boolean) {
   void save(publish, null);
 }
 
+/** Keeps the save on this device until the server has answered. False when this device cannot store it. */
+async function saveOnDevice(publish: boolean, reason: string | null): Promise<boolean> {
+  const server = data.value?.data;
+  if (!server) return false;
+  const { title, class_name, course_name } = server.assessment;
+  const outcome = await saveMarks({
+    institution_id: institution.id,
+    assessment_id: assessmentId.value,
+    title,
+    class_name,
+    course_name,
+    version: server.version,
+    base: scoresOf(server),
+    submit: publish,
+    correction_reason: reason,
+    marks: Object.fromEntries(Object.entries(marks.value).map(([learnerId, mark]) => [
+      learnerId,
+      { ...mark, comment: mark.comment.trim() || null },
+    ])),
+  });
+  if (!outcome) return false;
+
+  correctionOpen.value = false;
+  if (outcome.state === "sent") {
+    const result = outcome.result as { data: MarkSheet } | null;
+    if (!result) {
+      await refresh();
+      return true;
+    }
+    data.value = { data: result.data };
+    load(result.data);
+    showResult(result);
+  }
+  else if (outcome.state === "waiting") {
+    load(server);
+    savedOnDevice.show();
+  }
+  else if (outcome.state === "refused") {
+    errorMessage.value = outcome.change.problem?.description ?? t("assessment.sheet.saveError");
+  }
+  else {
+    load(server);
+    choosing.value = true;
+  }
+  return true;
+}
+
 async function save(publish: boolean, reason: string | null) {
   if (!sheet.value) return;
   saving.value = true;
@@ -214,6 +325,7 @@ async function save(publish: boolean, reason: string | null) {
   errorMessage.value = "";
   conflict.value = false;
   try {
+    if (await saveOnDevice(publish, reason)) return;
     const result = await $fetch<{ data: MarkSheet }>(`/api/assessment/assessments/${assessmentId.value}/sheet`, {
       method: "PUT",
       body: {
@@ -359,14 +471,58 @@ onBeforeRouteLeave(async () => {
         />
 
         <UAlert
-          v-else-if="sheet.requires_reason"
+          v-else-if="sheet.requires_reason && queued?.state !== 'conflict'"
           color="info"
           variant="subtle"
           icon="i-lucide-info"
           :title="t('assessment.sheet.publishedHint')"
         />
 
-        <div v-auto-animate>
+        <div
+          v-auto-animate
+          class="space-y-3"
+        >
+          <UAlert
+            v-if="queued?.state === 'conflict'"
+            key="conflict"
+            color="warning"
+            variant="subtle"
+            icon="i-lucide-git-compare-arrows"
+            :title="t('offline.changes.conflict')"
+            :actions="[{ label: t('offline.changes.choose'), color: 'warning', variant: 'outline', onClick: () => { choosing = true; } }]"
+          />
+
+          <UAlert
+            v-else-if="unsentAssessment?.state === 'refused'"
+            key="assessment-refused"
+            color="error"
+            variant="subtle"
+            icon="i-lucide-circle-alert"
+            :title="t('assessment.sheet.notAccepted')"
+            :description="unsentAssessment.problem?.description"
+            :actions="[{ label: t('offline.changes.correct'), color: 'error', variant: 'outline', to: localePath(unsentAssessmentPath(unsentAssessment.payload.assessment)) }]"
+          />
+
+          <UAlert
+            v-else-if="(queued?.state === 'waiting' || unsentAssessment) && !saving"
+            key="waiting"
+            color="info"
+            variant="subtle"
+            icon="i-lucide-hard-drive-download"
+            :title="t('offline.saved.title')"
+            :description="t('offline.saved.description')"
+          />
+
+          <UAlert
+            v-else-if="queued?.problem && !errorMessage"
+            key="refused"
+            color="error"
+            variant="subtle"
+            icon="i-lucide-circle-alert"
+            :title="queued.problem.title"
+            :description="queued.problem.description"
+          />
+
           <UAlert
             v-if="errorMessage"
             key="save-error"
@@ -595,6 +751,13 @@ onBeforeRouteLeave(async () => {
         </template>
       </div>
     </div>
+
+    <OfflineConflictDialog
+      v-if="queued?.state === 'conflict' && sheet"
+      v-model:open="choosing"
+      :change="queued"
+      :name="`${sheet.assessment.title} · ${sheet.assessment.class_name}`"
+    />
 
     <UModal
       v-model:open="correctionOpen"

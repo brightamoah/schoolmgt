@@ -3,6 +3,7 @@ import type { AttendanceDay, DayClass, Institution, RegisterSession, RegisterSum
 import type { TableColumn } from "@nuxt/ui";
 import { addDays, localDate } from "@athena/contracts";
 import { UButton } from "#components";
+import { withRegisterSummary } from "~/lib/device/registerChange";
 
 const { institution } = defineProps<{
   institution: Institution;
@@ -33,7 +34,7 @@ const shownDate = computed<string>(() => date.value ?? today);
 
 const { data, status, error, refresh } = useCachedFetch<{ data: AttendanceDay }>("/api/attendance/day", {
   key: () => `attendance-day-${institution.id}-${shownDate.value}`,
-  query: { institution_id: institution.id, date },
+  query: { institution_id: institution.id, date: shownDate },
 });
 
 const day = computed<AttendanceDay | null>(() => data.value?.data ?? null);
@@ -54,7 +55,8 @@ function onDateInput(value: unknown) {
 
 /** Registers of the day, summed over every class shown. */
 const totals = computed(() => {
-  const registers = day.value?.classes.flatMap(item => item.registers) ?? [];
+  const registers = day.value?.classes.flatMap(item =>
+    item.registers.map(register => registerOf(item, register.session)!)) ?? [];
   return {
     submitted: registers.filter(register => register.status === "submitted").length,
     total: registers.length,
@@ -111,8 +113,24 @@ const columns = computed<TableColumn<DayClass>[]>(() => [
   })),
 ]);
 
+const { changes, queuedRegister } = useOffline();
+
+// A change that is gone has reached the server, so this list is old.
+watch(() => changes.value.length, (count, before) => {
+  if (count < before) void refresh();
+});
+
+/** What this person saved here and the server does not have yet. */
+function unsent(item: DayClass, session: RegisterSession) {
+  return queuedRegister({ class_group_id: item.class_group_id, date: shownDate.value, session });
+}
+
 function registerOf(item: DayClass, session: RegisterSession): RegisterSummary | undefined {
-  return item.registers.find(register => register.session === session);
+  const register = item.registers.find(candidate => candidate.session === session);
+  const change = unsent(item, session);
+  return register && change?.state === "waiting"
+    ? withRegisterSummary(register, change.payload)
+    : register;
 }
 
 function registerLink(item: DayClass, session: RegisterSession) {
@@ -204,6 +222,8 @@ function action(item: DayClass, session: RegisterSession): RegisterAction {
         </template>
       </p>
     </div>
+
+    <OfflinePinHint />
 
     <div v-auto-animate>
       <SettingsSkeleton
@@ -319,6 +339,14 @@ function action(item: DayClass, session: RegisterSession): RegisterAction {
               <AttendanceRegisterState
                 v-if="registerOf(row.original, session)"
                 :register="registerOf(row.original, session)!"
+              />
+
+              <UBadge
+                v-if="unsent(row.original, session)"
+                :label="t(unsentUi[unsent(row.original, session)!.state].label)"
+                :color="unsentUi[unsent(row.original, session)!.state].color"
+                variant="subtle"
+                size="sm"
               />
 
               <UButton

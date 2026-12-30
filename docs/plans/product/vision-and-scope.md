@@ -1,6 +1,6 @@
 # Vision & Scope
 
-> **Status:** Accepted · **Owner:** Product · **Version:** 1.0 · **Last reviewed:** 2026-11-10
+> **Status:** Accepted · **Owner:** Product · **Version:** 1.0 · **Last reviewed:** 2026-12-29
 
 ## 1. Problem
 
@@ -39,9 +39,10 @@ consortium without forking the codebase.
 | P3  | **Money must reconcile**             | Every payment is allocated, every invoice is explainable, every adjustment is auditable.         |
 | P4  | **Teacher time is sacred**           | Any repetitive task must take fewer clicks than the spreadsheet it replaces.                     |
 | P5  | **Privacy by default**               | Children's data is the highest classification; minimum collection, strict purpose limitation.    |
-| P6  | **Works on a weak network**          | Portals remain usable on 3G and low-end Android; critical flows are offline-tolerant.            |
+| P6  | **Works without internet** | Almost everything can be done offline and reaches the cloud when the connection returns ([ADR-0014](../../adr/0014-offline-first.md)); usable on 3G and low-end Android. |
 | P7  | **Open by contract**                 | Everything a customer or partner needs is available through versioned APIs, events and webhooks. |
 | P8  | **Accessible to everyone**           | WCAG 2.2 AA is a release gate for all learner- and family-facing surfaces.                       |
+| P9  | **Only what a school needs** | Everything beyond the core is a module that each school switches on; the school type only suggests a set. |
 
 ## 3. Goals and non-goals
 
@@ -188,6 +189,9 @@ flowchart TB
 | Parent + student + teacher + admin portals       | ✅      | ✅      | ✅      |
 | Timetable & room scheduling                      | Partial | ✅      | ✅      |
 | HR, leave, payroll                               | —       | ✅      | ✅      |
+| Working offline with later sync | ✅ | ✅ | ✅ |
+| Modules per school, approvals, request forms, staff self-service | — | ✅ | ✅ |
+| Assets, stores, petty cash, expenses | — | ✅ | ✅ |
 | General ledger, procurement, budgets             | —       | ✅      | ✅      |
 | LMS (assignments, resources, quizzes)            | —       | ✅      | ✅      |
 | Library, transport, hostel, inventory            | —       | ✅      | ✅      |
@@ -216,7 +220,7 @@ flowchart TB
 | ----------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Regulatory  | Learner data includes minors; GDPR/UK GDPR, local data-protection acts and FERPA-style rules apply | Privacy-by-design, DPIA, parental consent, retention rules                               |
 | Regulatory  | Financial records must be auditable for 7+ years in most jurisdictions                             | Immutable ledger, WORM audit archive                                                     |
-| Market      | Customers have intermittent connectivity and low-end devices                                       | PWA, offline queues, small bundles                                                       |
+| Market      | Customers have intermittent connectivity and low-end devices | Offline first: installable app, data and queue on the device, small bundles |
 | Market      | Schools expect local payment methods (mobile money, bank transfer, cards)                          | Pluggable PSP adapters                                                                   |
 | Commercial  | Multi-tenant SaaS with enterprise dedicated-deployment option                                      | RLS default + "cell" isolation                                                           |
 | Operational | Small platform team initially                                                                      | Managed services, golden paths, automation over bespoke ops                              |
@@ -224,7 +228,7 @@ flowchart TB
 | Scale       | 1,000,000 daily active users; 100,000 peak concurrent sessions; 10,000 RPS sustained               | Edge-first Workers, read replicas, caching, cell sharding; confirm load model in Phase 1 |
 | Platform    | Cloudflare Workers, Durable Objects, KV, R2, Queues, Workflows, Hyperdrive, Analytics Engine       | Cloudflare-native services; PostgreSQL and identity are reviewed exceptions              |
 | Timeline    | 18 months to GA with a team of ~20                                                                 | Phased service delivery (ADR-0009)                                                       |
-| Existing    | Current repo is a Nuxt prototype                                                                   | Migrate to `apps/portal` in Phase 2                                                      |
+| Existing    | Setup, admissions, learners, attendance, assessment, fees and family access are built; staging is live | Phase 4 builds on them ([feature roadmap](../roadmap/feature-roadmap.md)) |
 
 ## 8. What "done" means for v1
 

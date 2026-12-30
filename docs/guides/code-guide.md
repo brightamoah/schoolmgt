@@ -15,9 +15,9 @@ services/                 Nitro Workers. Internal services are binding-only (wor
   identity/       :3003   Users, sessions, two-step sign-in, people, organogram, audit log
   authorization/  :3004   Stub (Cedar/ReBAC later)
   audit/          :3005   Stub (the audit log lives in identity for now)
-  notification/   :3006   Transactional email, tenant SMTP settings
+  notification/   :3006   Email queue, sent emails, invoice PDFs, tenant SMTP settings
   translation/    :3007   DeepL proxy for `pnpm i18n:sync`
-  academic/       :3008   School structure, learners, attendance, marks, fees, schedule
+  academic/       :3008   School structure, learners, attendance, marks, fees, schedule, admissions, announcements
 packages/
   contracts/              Zod schemas + inferred types shared by every app and service
   database/               Drizzle schema, relations, migrations, client, seed, doctor
@@ -113,9 +113,23 @@ the Workers Free plan, to be switched to 100,000 for production).
 | Client, transactions, tenant/user context | `packages/database/src/client.ts` |
 | Demo seed / health check | `packages/database/src/seed.ts`, `src/doctor.ts` |
 
-Schemas: `tenant` (tenants, domains — global), `identity` (users — global; memberships, sessions,
-auth_tokens — RLS), `notification` (mail_settings, mail_messages — RLS), `academic` and `student` (learners,
-guardians, enrolments, houses — RLS; see 6b).
+Schemas (tables that belong to a school are protected by row-level security):
+
+| Schema | Holds | Served by |
+|---|---|---|
+| `tenant` | Tenants, domains, schools, campuses | tenant |
+| `identity` | Users, memberships, sessions, two-step sign-in, roles, invitations, organogram | identity |
+| `audit` | The audit log, add only | identity |
+| `platform` | Owner console: accounts, sessions, school requests, its own log | identity |
+| `notification` | Mail settings, emails | notification |
+| `academic` | Years, periods, levels, programmes, subjects, classes, teachers | academic |
+| `student` | Learners, guardians, enrolments, houses | academic |
+| `attendance` | Registers, records, corrections, absence requests, settings | academic |
+| `assessment` | Grading, assessments, marks, results, remarks | academic |
+| `scheduling` | School day, timetables, activities | academic |
+| `admissions` | Intakes, applications, private links | academic |
+| `billing` | Fees, invoices, payments, reminders, number formats, invoice design | academic |
+| `communication` | Announcements | academic |
 
 Query style (Drizzle v1 relational API, see AGENTS.md):
 
@@ -288,7 +302,7 @@ Rules worth knowing:
 - **Roster on a date**: enrolments that started on or before the date and had not ended by then,
   so old registers keep the learners who were there.
 - **Saving** (`PUT register`) is one transaction: the client sends the `version` it loaded
-  (`REGISTER_CHANGED` when someone saved first), submitting needs a mark for everyone
+  (`REGISTER_CHANGED` when someone saved first; the page then combines both, section 6r), submitting needs a mark for everyone
   (`REGISTER_INCOMPLETE`), and changing a submitted mark needs `correction_reason`; every such
   change is kept in `attendance.corrections`.
 - **Counting**: present/late/remote attend; excused/sick/suspended are authorised absences;
@@ -725,6 +739,42 @@ every element it finds starts on a new page. The code is in `apps/portal/app/lib
 A new document needs no PDF code: design it in HTML, use `print:hidden` and `break-inside-avoid` as usual, and add the
 buttons. Gradients, shadows and rotated elements are not drawn.
 
+## 6r. Working offline
+
+Why: [ADR-0014](../adr/0014-offline-first.md). Registers, assessments, marks and reading the timetable use it; other modules follow.
+
+| Part | Where |
+|---|---|
+| What pages use | `composables/useOffline.ts`: save, what waits, PIN, clear this device |
+| Storage | `lib/device/store.ts` (the interface), `indexedDbStore.ts` (Dexie), `memoryStore.ts` (tests), `openStore.ts` (which one is used) |
+| Encryption and PIN | `lib/device/vault.ts`; the key for signed-in people comes from `server/api/account/device-key.get.ts` |
+| Queue of changes | `lib/device/queue.ts`: order, sending once, refusals, conflicts, one tab at a time (`locks.ts`) |
+| Combining two people's work | `lib/device/sheetChange.ts`: any list with one entry per learner; `registerChange.ts` and `marksChange.ts` say what an entry is and how it is sent |
+| Answers kept for later | `lib/device/answers.ts`, filled and used by `plugins/device.client.ts`, which wraps `fetch` |
+| Marks of this term | `GET /api/assessment/offline`: only subjects the person teaches; `sheetFromPack()` and `assessmentsFromPack()` answer like the server |
+| A new assessment | `lib/device/assessmentChange.ts`: its ID is made on the device, so it can be marked at once. `needs` in the queue holds its marks back until the server has it; `newSheetFromPack()` makes its mark sheet |
+| Lists and timetable | `loadLists()` in `useOffline.ts` asks for them every two hours; `answers.ts` keeps what was answered |
+| Registers of the coming days | `GET /api/attendance/offline`; `registerFromPack()` and `dayFromPack()` in contracts answer like the server |
+| Opening the app | `public/sw.js`, `modules/offlineFiles.ts` (which files), `/offline-app` in `routeRules`, `middleware/offline.global.ts` |
+| Screens | `pages/auth/offline.vue` (PIN), `pages/settings/offline.vue`, `components/offline/` |
+| Once on the server | `claimChange()` in `services/academic/src/utils/changes.ts`, table `academic.applied_changes` |
+
+**One change, from tap to server.** The page calls `saveRegister()` or `saveMarks()`. The change is encrypted and stored, then sent with its own ID.
+The server records the ID and the marks in one transaction. When the answer is lost, the same ID is sent again and the server
+answers without saving twice, without a second email and without a second line in the audit log.
+
+**Another storage.** Write a file next to `indexedDbStore.ts` that passes `test/device/storeContract.ts`, and return it from
+`openStore.ts`. Nothing else changes. Data already on devices is not moved, so let the queue empty first.
+
+**Another module.** Add its kind to `changeKindEnum` (`packages/database/src/schema/academic/appliedChanges.ts`) and call `claimChange()` in its route; write its
+`ChangeKind` beside `registerChange.ts` (with `createSheetKind()` when it has one entry per learner) and register it in `useOffline.ts`; then follow rule 9 of "Offline first" in `AGENTS.md`.
+
+**What counts as offline.** The browser says so, the portal does not answer, or it answers 502 or higher because its services or
+database cannot be reached. The last one also happens with `pnpm dev`, where the portal runs on your computer and the database does not.
+
+**While developing** the service worker keeps only the empty page (`prepare-development`); the code still comes from the development
+server, so `pnpm dev` has to keep running. A build keeps the code too.
+
 ## 7. Notification service
 
 `services/notification/src/`:
@@ -773,8 +823,12 @@ invitation and the owner console's own mail. See [ADR 0004](../adr/0004-queues-w
 | portal | `NUXT_INTERNAL_SERVICE_TOKEN` | equals the services' token |
 | portal | `NUXT_APP_SECRET` | 32+ chars; nuxt-auth-utils derives the cookie sealing key from it |
 | portal | `NUXT_*_SERVICE_URL` (tenant, identity, notification, academic) | dev only; production uses service bindings |
+| portal | `NUXT_CONSOLE_URL` | address of the owner console |
+| portal | `NUXT_CLOUDFLARE_ACCESS_TEAM`, `NUXT_CLOUDFLARE_ACCESS_AUDIENCE` | Cloudflare Access in front of the owner console |
+| portal | `NUXT_PUBLIC_TURNSTILE_SITE_KEY`, `NUXT_TURNSTILE_SECRET_KEY` | Turnstile; used only when both are set |
 | tenant, identity, notification, academic | `NITRO_DATABASE_URL` | dev; production uses `HYPERDRIVE` |
 | identity | `NITRO_NOTIFICATION_SERVICE_URL` | dev; production uses the `NOTIFICATION` binding |
+| identity | `NITRO_SCHOOL_HOST_SUFFIX` | how a new school's address is built from its short name |
 | identity | `NITRO_TWO_FACTOR_ENCRYPTION_KEY` | 32+ chars; encrypts two-step sign-in secrets. Never change it |
 | notification | `NITRO_MAIL_ENCRYPTION_KEY`, `…_KEY_VERSION`, `…_PREVIOUS_KEYS` | SMTP password keyring |
 | notification | `NITRO_DEFAULT_MAIL_FROM_ACCOUNT`, `…_INVITATION`, `…_ADMISSIONS`, `NITRO_DEFAULT_MAIL_REPLY_TO` | optional sender per kind of email |

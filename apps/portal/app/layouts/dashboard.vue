@@ -5,6 +5,9 @@ const { title, showHeading, widthClass } = useAppPageMeta();
 const { name: tenantName } = useTenant();
 const { sidebarGroups, sidebarGroupOpenValues, sidebarFooterLinks } = usePortalNavigation();
 
+const { user } = useUserSession();
+const offlineUse = computed<boolean>(() => canWorkOffline(user.value));
+
 const sidebarOpen = ref<boolean>(false);
 const sidebarCollapsed = ref<boolean>(false);
 const sidebarScrolled = ref<boolean>(false);
@@ -184,6 +187,8 @@ watch(sidebarGroupOpenValues, (next, prev) => {
               size="sm"
               class="md:hidden justify-center max-md:size-9"
             />
+
+            <OfflineIndicator v-if="offlineUse" />
 
             <AppRefreshButton />
 

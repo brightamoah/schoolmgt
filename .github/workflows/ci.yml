@@ -109,8 +109,12 @@ jobs:
         run: |
           psql "$MIGRATOR_URL" -v ON_ERROR_STOP=1 <<'SQL'
           create role athena_app login nosuperuser nobypassrls;
-          grant usage on schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
-          grant select, insert, update, delete on all tables in schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
+          grant usage on schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling, communication to athena_app;
+          grant select, insert, update, delete on all tables in schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling, communication to athena_app;
+          grant usage on schema platform to athena_app;
+          grant select, insert, update, delete on all tables in schema platform to athena_app;
+          revoke update, delete on platform.events from athena_app;
+          revoke update, delete on academic.applied_changes from athena_app;
           grant usage on schema audit to athena_app;
           grant select, insert on all tables in schema audit to athena_app;
           SQL

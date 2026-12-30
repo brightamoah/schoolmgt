@@ -1,6 +1,6 @@
 # Requirements
 
-> **Status:** Accepted baseline · **Owner:** Product & Architecture · **Version:** 1.0
+> **Status:** Accepted baseline · **Owner:** Product & Architecture · **Version:** 1.1
 >
 > Requirement IDs are permanent. They are referenced by tests, tickets, threat-model entries and
 > release gates. `FR` = functional, `NFR` = non-functional. Priority uses MoSCoW.
@@ -18,7 +18,7 @@ Domains: `TEN` tenancy, `IAM` identity/access, `ACA` academic, `ADM` admissions,
 `ENR` enrolment, `SCH` scheduling, `ATT` attendance, `ASM` assessment, `BIL` billing, `PAY` payments,
 `LED` ledger, `HR` human resources, `PRL` payroll, `COM` communication, `NOT` notifications,
 `DOC` documents, `LMS` learning, `LIB` library, `TRN` transport, `HOS` hostel, `INV` inventory,
-`HLT` health, `ENG` engagement, `RPT` reporting, `INT` integration, `AUD` audit, `PLT` platform.
+`HLT` health, `EYS` early years, `OFF` working offline, `REQ` requests and approvals, `EXP` spending and purchasing, `ENG` engagement, `RPT` reporting, `INT` integration, `AUD` audit, `PLT` platform.
 
 ## 2. Functional requirements
 
@@ -33,6 +33,9 @@ Domains: `TEN` tenancy, `IAM` identity/access, `ACA` academic, `ADM` admissions,
 | FR-TEN-005 | MUST     | Feature entitlements are enforced server-side per tenant and per institution.                                                                     |
 | FR-TEN-006 | SHOULD   | Enterprise tenants can be placed in a dedicated database/cell without code changes.                                                               |
 | FR-TEN-007 | MUST     | A tenant can export a complete, documented data bundle (CSV/JSON + documents) and receive a deletion certificate after offboarding.               |
+| FR-TEN-008 | MUST | Everything beyond the core is a module: allowed per tenant by the platform operator and switched on per institution by its administrator. The institution type only suggests a set. |
+| FR-TEN-009 | MUST | Switching a module off hides it and refuses its API, but never deletes its data; dependencies between modules are checked. |
+| FR-TEN-010 | MUST | Each institution chooses the format of its numbers (admission, staff, invoice, receipt and later kinds); a number is never given twice. |
 | FR-PLT-001 | MUST     | Every request carries a W3C `traceparent`; correlation is visible to support staff without exposing PII.                                          |
 | FR-PLT-002 | SHOULD   | A status page reports per-region availability and active incidents.                                                                               |
 
@@ -77,6 +80,7 @@ Domains: `TEN` tenancy, `IAM` identity/access, `ACA` academic, `ADM` admissions,
 | FR-ADM-005 | MUST     | Duplicate applicants are detected (email, phone, document number) without leaking existing records.             |
 | FR-ADM-006 | MUST     | Accepted applicants convert to students atomically, preserving the application as evidence.                     |
 | FR-ADM-007 | SHOULD   | Bulk import from CSV/OneRoster/Ed-Fi with validation, dry-run and error report.                                 |
+| FR-ADM-008 | SHOULD | Entrance tests and interviews can be scheduled and scored, with a ranked list. |
 
 ### 2.5 Student records & enrolment (`STU`, `ENR`)
 
@@ -88,6 +92,7 @@ Domains: `TEN` tenancy, `IAM` identity/access, `ACA` academic, `ADM` admissions,
 | FR-STU-004 | MUST     | A learner can progress across institutions/levels while retaining one global person identity.                      |
 | FR-STU-005 | MUST     | Support learner statuses: applicant, offered, enrolled, active, suspended, withdrawn, graduated, alumni, deceased. |
 | FR-STU-006 | MUST     | Maintain support plans/IEPs with review dates, accommodations and need-to-know access.                             |
+| FR-STU-007 | MUST | Safeguarding concerns are kept with a timeline, for named people only, and every opening is logged. |
 | FR-ENR-001 | MUST     | Enrol a learner into a programme/term/section with effective dates and audit trail.                                |
 | FR-ENR-002 | MUST     | Prevent over-capacity enrolment unless an authorised override is recorded with reason.                             |
 | FR-ENR-003 | MUST     | Transfers, withdrawals and mid-term changes preserve history (no destructive edits).                               |
@@ -102,6 +107,7 @@ Domains: `TEN` tenancy, `IAM` identity/access, `ACA` academic, `ADM` admissions,
 | FR-SCH-003 | MUST     | Detect and block conflicts at write time; surface soft-constraint warnings.                                      |
 | FR-SCH-004 | MUST     | Publish timetable views per learner, teacher, room and institution.                                              |
 | FR-SCH-005 | SHOULD   | Exam scheduling with seating capacity, invigilator allocation and clash detection.                               |
+| FR-SCH-006 | MUST | Lessons of an absent teacher are listed for cover, with suggestions of free teachers; cover is recorded and can be paid. |
 
 ### 2.7 Attendance (`ATT`)
 
@@ -154,11 +160,16 @@ Domains: `TEN` tenancy, `IAM` identity/access, `ACA` academic, `ADM` admissions,
 | FR-HR-001  | MUST     | Maintain staff records, contracts, qualifications, certifications and document expiry alerts.                      |
 | FR-HR-002  | MUST     | Leave types, balances, requests and approvals are configurable per institution and role.                           |
 | FR-HR-003  | MUST     | Recruitment pipeline from vacancy to offer, with equal-opportunity data segregation.                               |
+| FR-HR-004 | MUST | Staff receive a staff number in the institution’s own format; staff without an account can have a record. |
+| FR-HR-005 | MUST | Joining and leaving follow checklists; a leaver is cleared of assigned property, books and money owed. |
+| FR-HR-006 | SHOULD | Appraisals, training and disciplinary records are kept with restricted access. |
 | FR-PRL-001 | MUST     | Payroll runs are versioned, previewable, approved and locked; historical payslips are immutable.                   |
 | FR-PRL-002 | MUST     | Salary structures, allowances, deductions, loans and statutory contributions are configurable and effective-dated. |
 | FR-PRL-003 | MUST     | Payroll input changes are audited and reconciled to HR and finance.                                                |
 | FR-PRL-004 | MUST     | Produce bank payment files and statutory returns in jurisdiction-specific formats.                                 |
 | FR-PRL-005 | SHOULD   | Employee self-service for payslips, leave and personal data changes.                                               |
+| FR-PRL-006 | MUST | Access to salaries is a separate permission that no built-in role receives automatically. |
+| FR-PRL-007 | MUST | Loans and salary advances are requested, approved and repaid through payroll. |
 
 ### 2.11 Communication & notifications (`COM`, `NOT`)
 
@@ -167,10 +178,11 @@ Domains: `TEN` tenancy, `IAM` identity/access, `ACA` academic, `ADM` admissions,
 | FR-COM-001 | MUST     | Send announcements to audiences defined by institution, role, section, programme or custom list. |
 | FR-COM-002 | MUST     | Two-way guardian-teacher messaging with moderation, attachments and retention rules.             |
 | FR-COM-003 | MUST     | Message templates support variables, localization and approval before bulk send.                 |
-| FR-NOT-001 | MUST     | Deliver via email, SMS, push and in-app with per-user preferences and quiet hours.               |
+| FR-NOT-001 | MUST     | Deliver via email, SMS, WhatsApp, push and in-app with per-user preferences and quiet hours.               |
 | FR-NOT-002 | MUST     | Delivery attempts, bounces and failures are tracked; retries are bounded with a DLQ.             |
 | FR-NOT-003 | MUST     | Emergency broadcasts bypass quiet hours with explicit authorisation and audit.                   |
 | FR-NOT-004 | MUST     | Never include sensitive data in SMS/email bodies beyond what policy allows.                      |
+| FR-NOT-005 | MUST | Paid messages have a credit balance and a spending limit per institution; people can opt out, except from emergency messages. |
 
 ### 2.12 Documents (`DOC`)
 
@@ -180,6 +192,8 @@ Domains: `TEN` tenancy, `IAM` identity/access, `ACA` academic, `ADM` admissions,
 | FR-DOC-002 | MUST     | Access is granted by permission and relationship, never by guessable URL; signed URLs expire ≤ 15 min. |
 | FR-DOC-003 | MUST     | Retain documents per policy and legal hold; deletions are logged and irreversible after grace period.  |
 | FR-DOC-004 | SHOULD   | Generate PDFs (receipts, report cards, letters) server-side from versioned templates.                  |
+| FR-DOC-005 | MUST | Documents can have an expiry date, with reminders before it. |
+| FR-DOC-006 | MUST | Letters and certificates come from templates that each institution can design. |
 
 ### 2.13 Learning, library, transport, hostel, inventory, health (`LMS`…`HLT`)
 
@@ -191,7 +205,33 @@ Domains: `TEN` tenancy, `IAM` identity/access, `ACA` academic, `ADM` admissions,
 | FR-TRN-001 | MUST     | Manage routes, stops, vehicles, drivers, learner assignments and guardian visibility of trips.                 |
 | FR-HOS-001 | MUST     | Manage hostels, rooms, beds, allocations, roll-call and exeat/leave permissions.                               |
 | FR-INV-001 | MUST     | Track stock items, assets, locations, movements, reorder levels and maintenance.                               |
+| FR-INV-002 | MUST | Assets can be assigned to staff, learners, classes or rooms, with acknowledgement, due date, return, condition and loss. |
+| FR-INV-003 | SHOULD | Assets carry QR labels and can be counted by scanning. |
 | FR-HLT-001 | MUST     | Record clinic visits, medication administration and immunisations with strict need-to-know access and consent. |
+| FR-EYS-001 | SHOULD | Early years: a daily diary for guardians, staff-to-child ratios and pick-up by known people only. |
+
+### 2.13a Requests, spending and purchasing (`REQ`, `EXP`)
+
+| ID | Priority | Requirement |
+| -- | -------- | ----------- |
+| FR-REQ-001 | MUST | One approval engine serves every approval, with ordered steps, amount limits, stand-ins and a full history; nobody approves their own request. |
+| FR-REQ-002 | MUST | Institutions design request forms and choose who may send and who approves them. |
+| FR-REQ-003 | MUST | Each person sees what waits for them and the state of what they asked for. |
+| FR-EXP-001 | MUST | Petty cash floats have a holder, a limit, vouchers with receipts, top-ups and counts that must balance. |
+| FR-EXP-002 | MUST | Staff claim expenses and are paid back in cash or through payroll. |
+| FR-EXP-003 | SHOULD | Purchases go from request to quotation, order, delivery and supplier invoice, within a budget. |
+
+### 2.13b Working offline (`OFF`)
+
+| ID | Priority | Requirement |
+| -- | -------- | ----------- |
+| FR-OFF-001 | MUST | Almost every operation works without internet and reaches the cloud when the connection returns. A feature that needs the internet states why. |
+| FR-OFF-002 | MUST | A change made offline survives closing the app and counts exactly once, however often it is sent. |
+| FR-OFF-003 | MUST | The server checks access, modules and rules again when a change arrives; a refused change stays visible with its reason. |
+| FR-OFF-004 | MUST | When two people changed the same field, a person chooses; nothing is overwritten silently. |
+| FR-OFF-005 | MUST | People always see whether something is saved on the device or in the cloud, and what still waits. |
+| FR-OFF-006 | MUST | Data on a device is limited to what its user may see, encrypted, opened with a PIN, and cleared when access ends. |
+| FR-OFF-007 | MUST | Sensitive records are kept only on devices an administrator approved. |
 
 ### 2.14 Engagement (`ENG`)
 
@@ -268,7 +308,7 @@ Targets are measured at the gateway over a rolling 28 days unless stated otherwi
 | NFR-SEC-001 | Security standard         | OWASP ASVS Level 3 for auth, payments, PII; Level 2 minimum elsewhere                 |
 | NFR-SEC-002 | Encryption                | TLS 1.3 in transit (1.2 minimum for legacy devices); AES-256 at rest; per-tenant DEKs |
 | NFR-SEC-003 | Authentication            | MFA available for all; mandatory for privileged roles; passkey support                |
-| NFR-SEC-004 | Session                   | Access token ≤ 10 min; refresh rotation; idle timeout 30 min (admin 15 min)           |
+| NFR-SEC-004 | Session | Checked against the database, at most 30 s old; ends after 8 hours (owner console 4 hours); password change and sign-out revoke it. Offline use needs a PIN and ends after a set time without contact |
 | NFR-SEC-005 | Authorization             | Deny-by-default; 100% of routes covered; automated negative tests                     |
 | NFR-SEC-006 | Vulnerability remediation | Critical ≤ 7 days, High ≤ 30 days, Medium ≤ 90 days                                   |
 | NFR-SEC-007 | Secrets                   | No secrets in code/images; managed vault; rotation ≤ 90 days                          |

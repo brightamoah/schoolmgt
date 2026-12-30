@@ -1,10 +1,13 @@
 import type { DropdownMenuItem, FooterColumn, NavigationMenuItem } from "@nuxt/ui";
+import { SIGN_OUT_LATER } from "~/lib/device/person";
 
 export function usePortalNavigation() {
   const { t } = useI18n();
   const localePath = useLocalePath();
   const route = useRoute();
-  const { loggedIn, user, clear } = useUserSession();
+  const { loggedIn, user, session, clear } = useUserSession();
+  const offline = useOffline();
+  const confirm = useConfirm();
 
   const signingOut = ref<boolean>(false);
 
@@ -65,6 +68,12 @@ export function usePortalNavigation() {
         icon: "i-lucide-sliders-horizontal",
         path: "/settings/preferences",
         show: true,
+      },
+      {
+        key: "offline",
+        icon: "i-lucide-cloud-off",
+        path: "/settings/offline",
+        show: canWorkOffline(user.value),
       },
       {
         key: "institution",
@@ -635,10 +644,31 @@ export function usePortalNavigation() {
   ]);
 
   async function signOut() {
+    const unsent = offline.changes.value.length;
+    if (unsent > 0) {
+      const confirmed = await confirm({
+        type: "warning",
+        title: t("offline.signOut.title"),
+        description: t(offline.hasPin.value
+          ? "offline.signOut.description"
+          : "offline.signOut.noPin", { count: unsent }, unsent),
+        confirmLabel: t("common.signOut"),
+      });
+      if (!confirmed) return;
+    }
     signingOut.value = true;
 
     try {
+      if (!offline.online.value && !await offline.checkConnection()) {
+        // The session is ended as soon as the server can be reached (`plugins/device.client.ts`).
+        localStorage.setItem(SIGN_OUT_LATER, user.value?.id ?? "");
+        await offline.leaveDevice();
+        session.value = null;
+        await navigateTo(localePath("/auth/offline"), { external: true, replace: true });
+        return;
+      }
       await $fetch("/api/auth/logout", { method: "POST" });
+      await offline.leaveDevice();
       await clear();
       // A full page load, so nothing this person saw stays in memory for the next one.
       await navigateTo(localePath("/auth/login"), { external: true, replace: true });

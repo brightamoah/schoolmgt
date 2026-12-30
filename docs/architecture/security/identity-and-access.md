@@ -67,7 +67,7 @@ Rules:
   with a key derived from Nuxt's `appSecret` (**`NUXT_APP_SECRET`**, 32+ characters, validated at
   server start by `server/plugins/00.validateEnv.ts`). `NUXT_SESSION_PASSWORD` is not used.
 - The cookie carries `sessionId`, `user` and tenant context; `identity.sessions` is the revocation
-  authority and the portal re-validates it on every request (§3).
+  authority and the portal re-validates it on every request (section 3).
 - Login uses `replaceUserSession`, so a new sealed session replaces any previous one (no fixation).
 - Rate limiting is implemented in the portal (`enforceRateLimit`) for login, signup, forgot
   password, resend verification, reset password, verify email, change password and the admin mail
@@ -79,7 +79,7 @@ Rules:
   complete-signup mail to **3 per user and purpose per 15 minutes**.
 - Turnstile guards sign-up, password reset and applications once both keys are set. Each token is bound to
   its form and to the school's address (`server/utils/humanCheck.ts`).
-- Not yet implemented: audit events for auth actions. These are release gates for GA (see §4 and the roadmap).
+- Not yet implemented: audit events for auth actions. These are release gates for GA (see section 4 and the roadmap).
 
 ### 2.1.1 Implemented account lifecycle
 
@@ -118,7 +118,7 @@ changes it for every school the user belongs to, and revokes the user's sessions
 tenant for an existing verified email does not create a new password.
 
 > **Open decision — self-selected roles.** Self-signup currently lets the user choose `learner` or
-> `guardian`. This conflicts with §8.1 ("no self-claim") and with consent requirements for minors.
+> `guardian`. This conflicts with section 8.1 ("no self-claim") and with consent requirements for minors.
 > Until the product decision is made, the self-selected role grants no access to learner records
 > (`guardian_of` still requires institution approval), and `tenant.self_signup_enabled` should stay
 > off for production tenants. Options: (a) self-signup creates a role-less member that an admin

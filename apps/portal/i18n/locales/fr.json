@@ -1136,7 +1136,7 @@
     "GUARDIAN_ALREADY_LINKED": "Ce tuteur est déjà associé à l'apprenant.",
     "ALREADY_ENROLLED": "Cet élève fait déjà partie d'une classe pour cette année scolaire. Déplacez-le plutôt.",
     "CLASS_FULL": "Ce cours est complet. Augmentez sa capacité d'accueil, choisissez un autre cours ou inscrivez-vous quand même.",
-    "CLASS_ARCHIVED": "Ce cours est archivé et ne peut plus accueillir de nouveaux participants.",
+    "CLASS_ARCHIVED": "Cette classe est archivée ; elle ne peut donc plus être modifiée.",
     "LEARNER_NOT_ACTIVE": "Seuls les apprenants actuellement inscrits peuvent être affectés à une classe. Vous devez d'abord réinscrire l'apprenant.",
     "ENROLMENT_CLOSED": "Les inscriptions sont déjà closes.",
     "SAME_CLASS": "L'apprenant fait déjà partie de cette classe.",
@@ -1276,7 +1276,9 @@
     "MAIL_TOO_OLD": "Le lien figurant dans cet e-mail ne fonctionne plus. Demandez-en un nouveau à la place.",
     "MAIL_NOT_FAILED": "Cet e-mail a bien été envoyé ; il ne sera donc pas renvoyé.",
     "NUMBER_USED": "Le numéro {number} a déjà été utilisé. Choisissez un numéro supérieur.",
-    "NUMBERS_USED": "Les nombres suivants ont tous déjà été utilisés. Choisissez un nombre suivant plus élevé."
+    "NUMBERS_USED": "Les nombres suivants ont tous déjà été utilisés. Choisissez un nombre suivant plus élevé.",
+    "CHANGE_ID_USED": "Cette modification ne pouvait pas être distinguée d'une autre. Répétez la modification.",
+    "CHANGE_OF_SOMEONE_ELSE": "C'est quelqu'un d'autre qui a effectué cette modification sur cet appareil. Cette personne doit se connecter pour l'envoyer."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -1349,7 +1351,8 @@
       "numbering": "Numérotation",
       "attendance": "Présence",
       "assessment": "Évaluation",
-      "invoices": "Factures"
+      "invoices": "Factures",
+      "offline": "Hors ligne"
     },
     "profile": {
       "title": "Profil",
@@ -3134,6 +3137,7 @@
       }
     },
     "list": {
+      "offline": "Vous pouvez ajouter des évaluations et saisir des notes. Pour modifier ou supprimer une évaluation déjà enregistrée par l'établissement, vous devez disposer d'une connexion Internet.",
       "term": "Terme",
       "allClasses": "Tout {classes}",
       "allCourses": "Tout {courses}",
@@ -3183,9 +3187,18 @@
       "componentHint": "La partie de la note semestrielle à laquelle ce travail contribue.",
       "maxScore": "Sur un total de",
       "heldOn": "Date",
-      "noComponents": "Cette école ne comporte pas encore d'éléments d'évaluation. Demandez à un administrateur de les configurer dans les « Paramètres »."
+      "noComponents": "Cette école ne comporte pas encore d'éléments d'évaluation. Demandez à un administrateur de les configurer dans les « Paramètres ».",
+      "notOnDevice": {
+        "title": "Cette classe n'est pas disponible sur cet appareil",
+        "description": "Même sans connexion Internet, vous pouvez ajouter des évaluations pour les cours que vous dispensez au cours du trimestre en cours. Connectez-vous pour ajouter celle-ci."
+      },
+      "sending": {
+        "title": "Il est en route vers l'école",
+        "description": "Modifiez-le à nouveau dès qu'il sera arrivé."
+      }
     },
     "sheet": {
+      "notAccepted": "L'établissement n'a pas accepté cette évaluation.",
       "back": "Retour aux évaluations",
       "component": "Composant",
       "maxScore": "Sur un total de",
@@ -5857,5 +5870,135 @@
   },
   "charts": {
     "open": "Afficher ce qui se cache derrière {name}"
+  },
+  "offline": {
+    "title": "Travailler hors ligne",
+    "description": "Les registres, les évaluations et les notes de vos cours fonctionnent sans connexion Internet. Ils sont envoyés dès que la connexion est rétablie.",
+    "saved": {
+      "title": "Enregistré sur cet appareil",
+      "description": "Il est envoyé à l'école dès que le serveur est accessible."
+    },
+    "badge": {
+      "waiting": "Sur cet appareil",
+      "refused": "Non accepté",
+      "conflict": "Votre choix est demandé"
+    },
+    "hint": {
+      "title": "Travailler sans Internet",
+      "description": "Définissez un code PIN afin de pouvoir également accéder au portail sur cet appareil lorsqu'il n'y a pas de connexion."
+    },
+    "indicator": {
+      "offline": "Pas d'Internet",
+      "offlineWaiting": "Pas d'Internet, 1 modification en attente | Pas d'Internet, {count} modifications en attente",
+      "sending": "Envoi d'une modification | Envoi de {count} modifications",
+      "waiting": "1 modification en attente | {count} modifications en attente",
+      "attention": "1 changement a besoin de toi | {count} changements ont besoin de toi",
+      "signIn": "Connectez-vous pour envoyer vos modifications",
+      "pin": "Saisissez votre code PIN pour valider vos modifications"
+    },
+    "status": {
+      "upToDate": {
+        "title": "Tout est à jour",
+        "description": "Aucun message n'est en attente d'envoi sur cet appareil."
+      },
+      "waiting": {
+        "title": "Certaines modifications n'ont pas encore été transmises",
+        "description": "Ils restent sur cet appareil jusqu'à ce que le serveur les ait acceptés."
+      },
+      "offline": {
+        "title": "Pas d'Internet",
+        "description": "Continuez à travailler. Vos modifications sont enregistrées sur cet appareil et seront envoyées ultérieurement."
+      },
+      "unavailable": {
+        "title": "Ce navigateur ne peut pas enregistrer de données",
+        "description": "Utilisez une fenêtre normale d'un navigateur à jour. Les fenêtres privées ne le permettent souvent pas."
+      },
+      "signIn": "Se connecter",
+      "openWithPin": "Saisir le code PIN"
+    },
+    "changes": {
+      "register": "S'inscrire",
+      "marks": "Notes",
+      "assessment": "Nouvelle évaluation",
+      "waiting": "En attente d'envoi.",
+      "conflict": "Une autre personne a attribué des notes différentes à certains de ces mêmes apprenants.",
+      "madeAt": "Réalisé sur {time}",
+      "choose": "Choisissez",
+      "correct": "Correct",
+      "open": "Ouvrir",
+      "sendNow": "Envoyer maintenant"
+    },
+    "conflict": {
+      "title": "Quelles sont les bonnes réponses ?",
+      "description": "{name} : vous et une autre personne avez attribué des notes différentes à ces apprenants. Tout le reste a été regroupé.",
+      "mine": "Votre note",
+      "theirs": "Leur marque",
+      "noMark": "Pas de note",
+      "reason": "Motif de la modification",
+      "action": "Enregistrer les choix"
+    },
+    "discard": {
+      "title": "Ignorer cette modification ?",
+      "description": "Cette information n'a jamais été enregistrée à l'école et ne peut donc pas être récupérée. Les modifications apportées ultérieurement à ce même registre ou à ces notes sont également perdues.",
+      "assessment": "L'école ne l'a jamais reçu, et il est impossible de le récupérer. Les notes que vous avez saisies à ce sujet sur cet appareil seront également perdues.",
+      "action": "Ignorer"
+    },
+    "pin": {
+      "section": "Code PIN de cet appareil",
+      "sectionDescription": "Ouvre le portail sur cet appareil en l'absence de connexion Internet. Cela ne remplace pas votre mot de passe.",
+      "on": "Un code PIN est défini. Il reste valable pendant 7 jours après votre dernière connexion.",
+      "off": "Aucun code PIN n'est défini. Sans connexion Internet, cet appareil reste verrouillé une fois que vous avez quitté le portail.",
+      "set": "Définir un code PIN",
+      "change": "Modifier le code PIN",
+      "remove": "Supprimer le code PIN",
+      "removeTitle": "Supprimer le code PIN ?",
+      "removeDescription": "Vous ne pourrez alors accéder au portail que depuis cet appareil connecté à Internet.",
+      "title": "Choisissez un code PIN",
+      "description": "Six chiffres que personne d'autre ne peut deviner. Seul cet appareil les connaît.",
+      "new": "Nouveau code PIN",
+      "repeat": "Entrez à nouveau votre code PIN",
+      "save": "Enregistrer le code PIN",
+      "different": "Les deux codes PIN ne sont pas identiques.",
+      "easy": "Ce code PIN est facile à deviner. Choisissez-en un autre.",
+      "savedTitle": "Code PIN enregistré",
+      "savedDescription": "Vous pouvez ouvrir le portail sur cet appareil sans connexion Internet."
+    },
+    "clear": {
+      "section": "Données relatives à cet appareil",
+      "sectionDescription": "Les registres de vos cours des 7 derniers jours et des 7 prochains jours, les notes de ce trimestre pour les matières que vous enseignez, ainsi que l'emploi du temps, le tout sous forme cryptée. Supprimez-les de tout appareil que vous n'utilisez plus.",
+      "action": "Supprimer de cet appareil",
+      "title": "Souhaitez-vous supprimer vos données de cet appareil ?",
+      "description": "Les registres, les notes et votre code PIN sont supprimés de cet appareil. Rien ne change au sein de l'établissement.",
+      "unsent": "1 modification n'a jamais été envoyée et sera perdue. | {count} modifications n'ont jamais été envoyées et seront perdues.",
+      "doneTitle": "Données supprimées",
+      "doneDescription": "Vos registres, vos repères et votre code PIN ne se trouvent plus sur cet appareil."
+    },
+    "signOut": {
+      "title": "Voulez-vous vous déconnecter en conservant les modifications non enregistrées ?",
+      "description": "1 modification est conservée sur cet appareil et sera envoyée lorsque vous vous connecterez à nouveau ici. | {count} modifications sont conservées sur cet appareil et seront envoyées lorsque vous vous connecterez à nouveau ici.",
+      "noPin": "1 modification reste enregistrée sur cet appareil. Vous seul pouvez l'envoyer, en vous reconnectant ici. | {count} modifications restent enregistrées sur cet appareil. Vous seul pouvez les envoyer, en vous reconnectant ici."
+    },
+    "pageNeedsInternet": {
+      "title": "Cette page nécessite une connexion Internet",
+      "description": "Même sans connexion, vous pouvez consulter les registres, ajouter des évaluations, saisir des notes et consulter les horaires. Les autres pages s'ouvriront dès que la connexion sera rétablie."
+    },
+    "unlock": {
+      "title": "Ouvrir sans connexion Internet",
+      "description": "Saisissez le code PIN que vous avez défini sur cet appareil.",
+      "who": "Qui es-tu ?",
+      "pin": "Code PIN",
+      "action": "Ouvrir",
+      "wrong": "Ce code PIN n'est pas correct.",
+      "wait": "Trop de codes PIN incorrects. Veuillez réessayer après {time}.",
+      "expired": "Cet appareil n'a pas été connecté depuis 7 jours. Connectez-vous à Internet et identifiez-vous.",
+      "missing": "Cet appareil ne dispose pas de code PIN pour vous. Connectez-vous à Internet et identifiez-vous.",
+      "stillOffline": "Il n'y a toujours pas de connexion.",
+      "signIn": "Connectez-vous avec votre mot de passe",
+      "tryAgain": "Essayez de vous connecter",
+      "nobody": {
+        "title": "Ce terminal ne dispose pas de code PIN",
+        "description": "Pour ouvrir le portail sans connexion Internet, connectez-vous d'abord à Internet, puis définissez un code PIN dans la rubrique « Paramètres », sous « Hors ligne »."
+      }
+    }
   }
 }

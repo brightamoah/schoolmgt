@@ -162,14 +162,14 @@ create index identity_memberships_user_idx on identity.memberships (user_id);
 ```
 
 `identity.sessions` and `identity.auth_tokens` carry both `tenant_id` and `user_id` and use the same
-RLS policy as memberships (see [multi-tenancy §3.3](../system/multi-tenancy.md)).
+RLS policy as memberships (see [multi-tenancy, section 3.3](../system/multi-tenancy.md)).
 
 **Consequences of global accounts:**
 
 - One password spans every tenant the user belongs to; a password change or reset in one school
   changes it everywhere and revokes the user's sessions in every tenant.
 - Signup in another tenant with an existing verified email creates no new credentials (uniform
-  response; see [Identity & access §2.1.1](../security/identity-and-access.md)).
+  response; see [Identity & access, section 2.1.1](../security/identity-and-access.md)).
 - Email verification is per account, not per tenant.
 - Tenants needing separate credentials (e.g. strict data-controller separation) need enterprise SSO
   or a dedicated cell.

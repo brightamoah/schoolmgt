@@ -1,0 +1,569 @@
+import type { AssessmentSummary, ClassRegister, DeviceKeyResponse, Permission } from "@athena/contracts";
+import type { Packs } from "~/lib/device/answers";
+import type { AssessmentChange, SavedAssessment } from "~/lib/device/assessmentChange";
+import type { MarksChange, MarksConflict, SavedMarks } from "~/lib/device/marksChange";
+import type { SessionUser } from "~/lib/device/person";
+import type { ChangeOutcome, ChangeQueue, QueuedChange, SendFailure, SendReport } from "~/lib/device/queue";
+import type { RegisterChange, RegisterConflict, SavedRegister } from "~/lib/device/registerChange";
+import type { DeviceStore } from "~/lib/device/store";
+import type { DevicePerson, UnlockProblem, Vault } from "~/lib/device/vault";
+import { addDays, hasPermission, localDate, weekStart, withServerToastSchema } from "@athena/contracts";
+import { createAnswers, isKept, markSheetId } from "~/lib/device/answers";
+import { createAssessmentKind } from "~/lib/device/assessmentChange";
+import { createBrowserLocks } from "~/lib/device/locks";
+import { createMarksKind } from "~/lib/device/marksChange";
+import { openDeviceStore } from "~/lib/device/openStore";
+import { SIGN_OUT_LATER } from "~/lib/device/person";
+import { createChangeQueue } from "~/lib/device/queue";
+import { createRegisterKind, registerTarget } from "~/lib/device/registerChange";
+import { findPerson, listPeople, openSignedIn, openWithPin, removePin, setPin } from "~/lib/device/vault";
+
+export type RegisterQueued = QueuedChange<RegisterChange, RegisterConflict> & { kind: "register" };
+export type MarksQueued = QueuedChange<MarksChange, MarksConflict> & { kind: "marks" };
+export type AssessmentQueued = QueuedChange<AssessmentChange, never> & { kind: "assessment" };
+export type KnownChange = RegisterQueued | MarksQueued | AssessmentQueued;
+
+/** One device, so one state for the whole app. Only the browser ever changes it. */
+const online = ref<boolean>(true);
+const sending = ref<boolean>(false);
+const changes = shallowRef<QueuedChange[]>([]);
+/** The connection is there, but the server wants somebody to sign in first. */
+const needsSignIn = ref<boolean>(false);
+/** This person's data can only be opened with their PIN. */
+const needsPin = ref<boolean>(false);
+const hasPin = ref<boolean>(false);
+/** Opened with a PIN, without the server. */
+const openedOffline = ref<boolean>(false);
+/** False in browsers that refuse to store anything. */
+const available = ref<boolean>(false);
+
+let storing: Promise<DeviceStore | null> | undefined;
+let vault: Vault | null = null;
+let queue: ChangeQueue | null = null;
+let starting: Promise<void> | null = null;
+let tabs: BroadcastChannel | undefined;
+
+function getStore(): Promise<DeviceStore | null> {
+  storing ??= crypto.subtle
+    ? openDeviceStore().catch(() => null)
+    : Promise.resolve(null);
+  return storing;
+}
+
+const sheetPath = (assessmentId: string) => `/api/assessment/assessments/${assessmentId}/sheet`;
+
+const RETRY_MS = 30_000;
+const LONGEST_RETRY_MS = 300_000;
+const PACK_AGE_MS = 15 * 60_000;
+const CHECK_MS = 4000;
+/** Classes, subjects and the timetable change less often than marks. */
+const LISTS_AGE_MS = 2 * 60 * 60_000;
+const packLoadedAt = new Map<string, number>();
+const listsLoadedAt = new Map<string, number>();
+let retry: ReturnType<typeof setTimeout> | undefined;
+let wait = RETRY_MS;
+
+type Person = Pick<SessionUser, "permissions"> | null | undefined;
+
+function mayOne(user: Person, permissions: Permission[]) {
+  return Boolean(user && permissions.some(permission => hasPermission(user.permissions, permission)));
+}
+const takesRegisters = (user: Person) => mayOne(user, ["attendance.take", "attendance.manage"]);
+const entersMarks = (user: Person) => mayOne(user, ["assessment.enter", "assessment.manage"]);
+
+/** Who gets offline use: people who take registers or enter marks. More follow with every module that works offline. */
+export function canWorkOffline(user: Person): boolean {
+  return takesRegisters(user) || entersMarks(user);
+}
+
+/** The first page for somebody who opens the app without internet. */
+export function offlineHome(user: Person): string {
+  return takesRegisters(user) || !entersMarks(user)
+    ? "/attendance"
+    : "/assessment";
+}
+
+/**
+ * Everything pages need to work without internet. They never touch the device's storage: `saveRegister`,
+ * `saveMarks` and `saveAssessment` keep a change until the server has answered, and data loaded with `useCachedFetch` comes from the device by
+ * itself when there is no connection (`plugins/device.client.ts`).
+ */
+export function useOffline() {
+  // Also used where no component is being set up, such as plugins and guards.
+  const { $i18n } = useNuxtApp();
+  const session = useUserSession().session as Ref<{ user?: SessionUser } | null>;
+
+  const attention = computed<QueuedChange[]>(() => changes.value.filter(change => change.state !== "waiting"));
+  const waiting = computed<QueuedChange[]>(() => changes.value.filter(change => change.state === "waiting"));
+
+  function explain(error: unknown): SendFailure {
+    const { status, data } = error as { status?: number; data?: { statusText?: string; data?: unknown } };
+    if (!status) return { type: "offline" };
+    const code = data?.statusText ?? "";
+    if (status === 401 || code === "CHANGE_OF_SOMEONE_ELSE" || code === "TWO_FACTOR_SETUP_REQUIRED") return { type: "signIn" };
+    const answer = withServerToastSchema.safeParse(data?.data);
+    const problem = {
+      code,
+      title: answer.success
+        ? answer.data.toast.title
+        : $i18n.t("toasts.failed.server.title"),
+      description: answer.success
+        ? answer.data.toast.description
+        : $i18n.t("toasts.failed.server.description"),
+    };
+    return status >= 500 || status === 429 || status === 408
+      ? { type: "later", problem }
+      : { type: "refused", problem };
+  }
+
+  async function readChanges() {
+    changes.value = queue
+      ? await queue.list()
+      : [];
+  }
+
+  async function open(store: DeviceStore, opened: Vault) {
+    vault = opened;
+    queue = createChangeQueue({
+      store,
+      vault: opened,
+      locked: createBrowserLocks(),
+      connected: () => navigator.onLine,
+      explain,
+      kinds: {
+        register: createRegisterKind({
+          save: body => $fetch<SavedRegister>("/api/attendance/register", { method: "PUT", body, timeout: 20_000 }),
+          load: async key => (await $fetch<{ data: ClassRegister }>("/api/attendance/register", {
+            query: key,
+            // Never what this device kept: it has to be how the register is now.
+            headers: { "x-athena-live": "1" },
+          })).data,
+        }),
+        assessment: createAssessmentKind(body =>
+          $fetch<SavedAssessment>("/api/assessment/assessments", { method: "POST", body, timeout: 20_000 })),
+        marks: createMarksKind({
+          save: async (id, body) => {
+            const saved = await $fetch<SavedMarks>(sheetPath(id), { method: "PUT", body, timeout: 20_000 });
+            // Whoever opens this sheet offline next has to start from this version.
+            const url = new URL(sheetPath(id), location.origin);
+            url.searchParams.set("institution_id", String(body["institution_id"]));
+            await keepAnswer(url, { data: saved.data });
+            return saved;
+          },
+          load: ({ assessment_id, institution_id }) => $fetch<SavedMarks>(sheetPath(assessment_id), {
+            query: { institution_id },
+            headers: { "x-athena-live": "1" },
+          }),
+        }),
+      },
+      changed: () => {
+        void readChanges();
+        tabs?.postMessage("changed");
+      },
+    });
+    tabs?.close();
+    tabs = new BroadcastChannel(`athena-device-${opened.owner}`);
+    tabs.onmessage = () => void readChanges();
+    hasPin.value = Boolean((await findPerson(store, opened.owner))?.byPin);
+    needsPin.value = false;
+    available.value = true;
+    await createAnswers(store, opened).prune();
+    await readChanges();
+  }
+
+  /** Prepares this device for the signed-in person. */
+  function start(user: SessionUser): Promise<void> {
+    if (vault?.owner === user.id && !openedOffline.value) return Promise.resolve();
+    starting ??= (async () => {
+      const store = await getStore();
+      if (!store) return;
+      const { data } = await $fetch<DeviceKeyResponse>("/api/account/device-key");
+      if (data.user_id !== user.id) return;
+      const opened = await openSignedIn(store, {
+        id: user.id,
+        name: user.name,
+        profile: user,
+        serverKey: data.key,
+      });
+      if (!opened) {
+        needsPin.value = true;
+        available.value = true;
+        return;
+      }
+      await open(store, opened);
+      openedOffline.value = false;
+      needsSignIn.value = false;
+      void navigator.storage?.persist?.();
+      // Both arrive inside the first page the server renders, so nothing here has asked for them yet.
+      for (const path of ["/api/tenant/context", "/api/institutions"]) void $fetch(path).catch(() => undefined);
+      void send();
+    })().catch(() => {
+      // No connection, or no session any more: the page works as it does without a device.
+    }).finally(() => {
+      starting = null;
+    });
+    return starting;
+  }
+
+  /** Forgets who is working here. What is stored stays, encrypted. */
+  function lock() {
+    clearTimeout(retry);
+    tabs?.close();
+    tabs = undefined;
+    vault = null;
+    queue = null;
+    changes.value = [];
+    hasPin.value = false;
+    needsPin.value = false;
+    openedOffline.value = false;
+    needsSignIn.value = false;
+    packLoadedAt.clear();
+    listsLoadedAt.clear();
+  }
+
+  /** Opens this device with a PIN, when the server cannot say who somebody is. */
+  async function unlock(id: string, pin: string): Promise<{ problem: UnlockProblem; waitUntil?: number } | null> {
+    const store = await getStore();
+    if (!store) return { problem: "missing" };
+    const opened = await openWithPin<SessionUser>(store, id, pin);
+    if (!opened.ok) return opened;
+    await open(store, opened.vault);
+    if (localStorage.getItem(SIGN_OUT_LATER) === id) localStorage.removeItem(SIGN_OUT_LATER);
+    if (!session.value?.user) {
+      openedOffline.value = true;
+      session.value = { user: opened.profile };
+    }
+    return null;
+  }
+
+  /** Whether the server can be reached right now. */
+  async function checkConnection(): Promise<boolean> {
+    if (!navigator.onLine) online.value = false;
+    // The answer sets `online` (`plugins/device.client.ts`).
+    else await $fetch("/api/health", { timeout: CHECK_MS, retry: false }).catch(() => undefined);
+    return online.value;
+  }
+
+  /** After working offline: goes on with the real session when it is still there. */
+  async function restoreSession(): Promise<boolean> {
+    if (!openedOffline.value) return true;
+    const live = await $fetch<{ user?: SessionUser }>("/api/_auth/session").catch(() => null);
+    if (!live) return false;
+    if (live.user?.id !== vault?.owner) {
+      needsSignIn.value = true;
+      return false;
+    }
+    session.value = live;
+    await start(live.user!);
+    return true;
+  }
+
+  function sendLater() {
+    clearTimeout(retry);
+    if (!queue || (waiting.value.length === 0 && online.value)) return;
+    retry = setTimeout(() => void send(), wait);
+    wait = Math.min(wait * 2, LONGEST_RETRY_MS);
+  }
+
+  async function send(): Promise<SendReport | null> {
+    if (!queue) return null;
+    if (!online.value && !await checkConnection()) {
+      sendLater();
+      return null;
+    }
+    if (!await restoreSession()) {
+      sendLater();
+      return null;
+    }
+    await readChanges();
+    if (waiting.value.length === 0) return null;
+    sending.value = true;
+    try {
+      const report = await queue.send();
+      noteReport(report);
+      return report;
+    }
+    finally {
+      sending.value = false;
+      await readChanges();
+      sendLater();
+    }
+  }
+
+  function noteReport({ stopped, sent }: Pick<SendReport, "stopped"> & { sent?: Map<string, unknown> }) {
+    needsSignIn.value = stopped === "signIn";
+    if (!sent?.size) return;
+    wait = RETRY_MS;
+    // What is kept for later still shows how it was before.
+    for (const institutionId of [
+      ...packLoadedAt.keys(),
+    ]) {
+      packLoadedAt.delete(institutionId);
+      void loadPack(institutionId);
+    }
+  }
+
+  /**
+   * Saves a change on this device and sends it at once when that is possible. Null when the device cannot
+   * store anything: send it directly then.
+   */
+  async function save(kind: KnownChange["kind"], target: string, change: KnownChange["payload"]): Promise<ChangeOutcome | null> {
+    if (starting) await starting;
+    if (!queue) return null;
+    // A copy without Vue's proxies, which cannot be stored.
+    const payload = JSON.parse(JSON.stringify(change)) as typeof change;
+    const outcome = await queue.submit(kind, target, payload);
+    noteReport({
+      stopped: outcome.stopped,
+      sent: outcome.state === "sent"
+        ? new Map([
+            [target, outcome.result],
+          ])
+        : undefined,
+    });
+    await readChanges();
+    sendLater();
+    return outcome;
+  }
+
+  const saveRegister = (change: RegisterChange) => save("register", registerTarget(change), change);
+  const saveMarks = (change: MarksChange) => save("marks", change.assessment_id, change);
+
+  /** This person's own latest version of a register, while the server does not have it. */
+  function queuedRegister(key: Parameters<typeof registerTarget>[0]): RegisterQueued | null {
+    const target = registerTarget(key);
+    return (changes.value.findLast(change => change.kind === "register" && change.target === target) as RegisterQueued | undefined) ?? null;
+  }
+
+  /** The same for the marks of an assessment. */
+  function queuedMarks(assessmentId: string): MarksQueued | null {
+    return (changes.value.findLast(change => change.kind === "marks" && change.target === assessmentId) as MarksQueued | undefined) ?? null;
+  }
+
+  /** Assessments this person added here and the server does not have yet, newest first. */
+  const newAssessments = computed<AssessmentQueued[]>(() =>
+    (changes.value.filter(change => change.kind === "assessment") as AssessmentQueued[]).toReversed());
+
+  function queuedAssessment(assessmentId: string): AssessmentQueued | null {
+    return newAssessments.value.find(change => change.target === assessmentId) ?? null;
+  }
+
+  /**
+   * Adds an assessment, or corrects one the server does not have yet. Null when this device does not have its
+   * class: send it directly then. "sending" when it is on its way, so it cannot change now.
+   */
+  async function saveAssessment(assessment: AssessmentSummary): Promise<ChangeOutcome | "sending" | null> {
+    if (starting) await starting;
+    const store = await getStore();
+    if (!store || !vault || !queue) return null;
+    const sheet = await createAnswers(store, vault).newSheet(assessment);
+    const earlier = queuedAssessment(assessment.id);
+    if (!earlier) {
+      if (!sheet) return null;
+      const outcome = await save("assessment", assessment.id, { assessment: sheet.assessment });
+      // The form is still open and says why.
+      if (outcome?.state === "refused") await discard(outcome.change.id);
+      return outcome;
+    }
+
+    const change = await queue.replace(earlier.id, {
+      assessment: {
+        ...(sheet?.assessment ?? assessment),
+      },
+    });
+    await readChanges();
+    if (!change) return "sending";
+    const report = await send();
+    const kept = queuedAssessment(assessment.id);
+    return kept
+      ? { state: kept.state, change: kept }
+      : { state: "sent", result: report?.sent.get(change.id) ?? null };
+  }
+
+  async function discard(id: string) {
+    await queue?.discard(id);
+    await readChanges();
+  }
+
+  async function resolve(id: string, payload: unknown) {
+    await queue?.resolve(id, payload);
+    await send();
+  }
+
+  /** Loads what offline pages need onto the device: registers and marks at most every quarter of an hour. */
+  async function loadPack(institutionId: string, timezone?: string) {
+    const store = await getStore();
+    if (!store || !vault || !online.value || openedOffline.value) return;
+    if (timezone) void loadLists(institutionId, timezone);
+    if (Date.now() - (packLoadedAt.get(institutionId) ?? 0) < PACK_AGE_MS) return;
+    packLoadedAt.set(institutionId, Date.now());
+    const user = session.value?.user;
+    const load = async <K extends keyof Packs>(module: K) => {
+      const { data } = await $fetch<{ data: Packs[K] }>(`/api/${module}/offline`, {
+        query: { institution_id: institutionId },
+      });
+      if (vault) await createAnswers(store, vault).keepPack(module, data);
+    };
+    const loaded = await Promise.allSettled([
+      ...(takesRegisters(user)
+        ? [
+            load("attendance"),
+          ]
+        : []),
+      ...(entersMarks(user)
+        ? [
+            load("assessment"),
+          ]
+        : []),
+    ]);
+    if (loaded.some(({ status }) => status === "rejected")) packLoadedAt.delete(institutionId);
+  }
+
+  /** Lists those pages ask for by themselves. Asking is enough: `plugins/device.client.ts` keeps the answers. */
+  async function loadLists(institutionId: string, timezone: string) {
+    if (Date.now() - (listsLoadedAt.get(institutionId) ?? 0) < LISTS_AGE_MS) return;
+    listsLoadedAt.set(institutionId, Date.now());
+    const user = session.value?.user;
+    const week = weekStart(localDate(timezone));
+    const requests: [path: string, query?: Record<string, string>][] = [
+      ...(entersMarks(user)
+        ? [
+            ["/api/assessment/setup"] as [string],
+          ]
+        : []),
+      ...(mayOne(user, ["academics.view"])
+        ? [
+            ["/api/academics/years"] as [string],
+            ["/api/academics/classes"] as [string],
+            ["/api/academics/courses"] as [string],
+            [
+              "/api/schedule/week",
+              { date: week },
+            ] as [string, Record<string, string>],
+            [
+              "/api/schedule/week",
+              {
+                date: addDays(week, 7),
+              },
+            ] as [string, Record<string, string>],
+          ]
+        : []),
+    ];
+    const loaded = await Promise.allSettled(requests.map(([path, query]) =>
+      $fetch(path, {
+        query: { institution_id: institutionId, ...query },
+      })));
+    if (loaded.some(({ status }) => status === "rejected")) listsLoadedAt.delete(institutionId);
+  }
+
+  /** The mark sheet of an assessment the server does not have yet, also when there is a connection. */
+  async function findNewSheet(url: URL): Promise<unknown> {
+    const queued = queuedAssessment(markSheetId(url) ?? "");
+    const store = queued && await getStore();
+    const sheet = store && vault
+      ? await createAnswers(store, vault).newSheet(queued.payload.assessment).catch(() => null)
+      : null;
+    return sheet
+      ? { data: sheet }
+      : undefined;
+  }
+
+  async function findAnswer(url: URL): Promise<unknown> {
+    const store = isKept(url)
+      ? await getStore()
+      : null;
+    return store
+      ? createAnswers(store, vault).find(url).catch(() => undefined)
+      : undefined;
+  }
+
+  async function keepAnswer(url: URL, answer: unknown) {
+    const store = isKept(url)
+      ? await getStore()
+      : null;
+    // Keeping it is extra: the page has its answer.
+    if (store) await createAnswers(store, vault).keep(url, answer).catch(() => undefined);
+  }
+
+  async function people(): Promise<DevicePerson[]> {
+    const store = await getStore();
+    return store
+      ? (await listPeople(store)).filter(person => person.byPin)
+      : [];
+  }
+
+  async function changePin(pin: string | null) {
+    const store = await getStore();
+    if (!store || !vault) return;
+    if (pin === null) await removePin(store, vault.owner);
+    else await setPin(store, vault, pin);
+    hasPin.value = pin !== null;
+  }
+
+  /** Removes everything of this person from this device. */
+  async function forgetDevice() {
+    const store = await getStore();
+    const owner = vault?.owner ?? session.value?.user?.id;
+    if (!store || !owner) return;
+    const user = session.value?.user;
+    await store.forget(owner);
+    lock();
+    if (user && online.value) await start(user);
+  }
+
+  /** After signing out: without a PIN nothing here can be opened again, so only unsent changes stay. */
+  async function leaveDevice() {
+    const store = await getStore();
+    if (store && vault && !hasPin.value) {
+      const { owner } = vault;
+      if (changes.value.length === 0) {
+        await store.forget(owner);
+      }
+      else {
+        const answers = await store.list("answers", owner);
+        await store.write(answers.map(({ key }) => ({
+          type: "remove",
+          collection: "answers",
+          owner,
+          key,
+        })));
+      }
+    }
+    lock();
+  }
+
+  return {
+    online,
+    sending: readonly(sending),
+    changes: computed<QueuedChange[]>(() => changes.value),
+    waiting,
+    attention,
+    needsSignIn: readonly(needsSignIn),
+    needsPin: readonly(needsPin),
+    hasPin: readonly(hasPin),
+    openedOffline: readonly(openedOffline),
+    available: readonly(available),
+    start,
+    lock,
+    unlock,
+    send,
+    checkConnection,
+    saveRegister,
+    queuedRegister,
+    saveMarks,
+    queuedMarks,
+    saveAssessment,
+    queuedAssessment,
+    newAssessments,
+    discard,
+    resolve,
+    loadPack,
+    findNewSheet,
+    findAnswer,
+    keepAnswer,
+    people,
+    changePin,
+    forgetDevice,
+    leaveDevice,
+  };
+}

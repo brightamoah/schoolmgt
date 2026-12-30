@@ -188,6 +188,10 @@ export function rethrowStudentUnique(error: unknown): never {
   throw error;
 }
 
+export const changeErrors = {
+  idUsed: () => conflict("CHANGE_ID_USED", "This change has the ID of another one. Make the change again."),
+};
+
 export const attendanceErrors = {
   notClassTeacher: () =>
     forbidden("NOT_CLASS_TEACHER", "You can only take registers for the classes you are assigned to."),

@@ -69,6 +69,19 @@ export async function findYearWithPeriodOn(db: DbClient, tenantId: string, acade
   return year ?? null;
 }
 
+/** The terms of a year. */
+export async function listYearPeriods(db: DbClient, tenantId: string, academicYearId: string) {
+  return db.query.academicPeriods.findMany({
+    where: { tenantId, academicYearId },
+    columns: {
+      id: true,
+      name: true,
+      startsOn: true,
+      endsOn: true,
+    },
+  });
+}
+
 /** Whether the year is divided into terms at all. */
 export async function yearHasPeriods(db: DbClient, tenantId: string, academicYearId: string): Promise<boolean> {
   const period = await db.query.academicPeriods.findFirst({

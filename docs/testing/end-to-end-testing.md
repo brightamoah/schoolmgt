@@ -44,9 +44,13 @@ Do not test on a database you care about: these steps create people, marks and a
 
    ```sql
    -- create role athena_app login password '<strong password>' nosuperuser nobypassrls;
-   grant usage on schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
+   grant usage on schema tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling, communication to athena_app;
    grant select, insert, update, delete on all tables in schema
-     tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling to athena_app;
+     tenant, identity, notification, academic, student, attendance, assessment, billing, admissions, scheduling, communication to athena_app;
+   grant usage on schema platform to athena_app;
+   grant select, insert, update, delete on all tables in schema platform to athena_app;
+   revoke update, delete on platform.events from athena_app;
+   revoke update, delete on academic.applied_changes from athena_app;
    grant usage on schema audit to athena_app;
    grant select, insert on all tables in schema audit to athena_app;
    ```
@@ -320,11 +324,46 @@ Sign in as the **teacher**. Use a weekday that falls inside a term.
 | 8.3 | Mark Yaw sick; submit | Register submitted. 2 of 4 attended: **50%** |
 | 8.4 | Open tomorrow's register | Locked: "This day has not come yet" |
 | 8.5 | Change Esi to excused and save | Change history shows the old and new mark |
-| 8.6 | Open the register in two tabs, save in one, then the other | The second save is refused and asks you to reload |
+| 8.6 | Open the register in two tabs, save in one, then the other | Marks of different learners are put together. A learner marked differently in both is shown, and you choose |
 | 8.7 | As admin: Attendance › Reports for JHS 1 A | Matches the register; CSV export downloads |
 | 8.7a | Choose **All classes** | Every class adds up; the table names each class, and a bar of the chart opens that class. A class teacher only sees their own classes |
 | 8.7b | Change the day on Attendance › Registers, or a filter on any list | A skeleton shows until the new data is there, never the old rows. Going back to the first choice shows it at once |
 | 8.8 | Open Esi's profile › Attendance | Shows her absence |
+
+## 8a. Registers without internet
+
+Works on staging and with `pnpm dev` (keep it running and turn off the Wi-Fi). Sign in as a teacher who is the class teacher of a
+class: only their classes are kept on the device. Wait a few seconds on Attendance before turning the internet off.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Open Attendance, then Settings › Offline, and set a PIN | "A PIN is set" |
+| 2 | Turn the internet off, take a register and submit it | "Saved on this device"; the header shows one change waiting |
+| 3 | Close the browser, open the site again, enter the PIN | The list of registers opens, and yours is still there |
+| 4 | Enter a wrong PIN six times | You have to wait before trying again |
+| 5 | Open Reports | "This page needs internet" |
+| 6 | Turn the internet on | The change is sent by itself; the register is submitted, once, also in the audit log |
+| 7 | Without internet, mark a learner present; with another account mark the same learner absent; reconnect | You are asked which mark is right |
+| 8 | Without internet, sign out with a change waiting | You are warned; after signing in again the change is sent |
+| 9 | Settings › Offline › Remove from this device | The PIN, registers and marks are gone from this device |
+
+### 8b. Marks and timetable without internet
+
+Step 2 needs an assessment that already exists in a subject you teach. Open the portal with internet for a few seconds first, then turn it off.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Open Assessment | This term's assessments are listed; changing one the school already has needs internet |
+| 2 | Open one you never opened before, enter marks and save a draft | "Saved on this device"; the list shows the new progress and "On this device" |
+| 3 | Reload and enter the PIN | Your marks are still there |
+| 4 | Open Schedule, this week and next week | The timetable is shown |
+| 5 | With another account and internet, mark one of the same learners differently and another learner too; then reconnect | You are asked about the first learner only; the other mark is added by itself |
+| 6 | Without internet, change a mark of a published assessment | You are asked for a reason; after reconnecting it is in the history |
+| 7 | Without internet, enter marks while somebody publishes the class's results; reconnect | The change is refused with the reason, and stays in Settings › Offline until you discard it |
+| 8 | Without internet, add an assessment for a class you teach | Its mark sheet opens with the right learners; the list shows "On this device" |
+| 9 | Enter marks for it, close the browser, open it again with the PIN, then reconnect | The assessment arrives first and then its marks, each once, also in the audit log |
+| 10 | Without internet, add one for a class; with another account archive that class; reconnect | "Not accepted" with the reason; its marks wait. Correct or delete it in the list |
+| 11 | Save marks without internet, reconnect and go on typing while they are sent | What you are typing stays |
 
 ## 9. Assessment and report cards
 

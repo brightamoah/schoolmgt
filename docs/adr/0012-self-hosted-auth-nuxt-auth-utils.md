@@ -1,7 +1,7 @@
 # 0012 — Self-hosted auth with `nuxt-auth-utils`
 
 > **Status:** Accepted · **Date:** 2026-11-11 · **Owner:** Security & Architecture
-> **Supersedes:** [ADR-0005](0005-managed-identity-and-cedar.md) §Customer identity and §Sessions only.
+> **Supersedes:** [ADR-0005](0005-managed-identity-and-cedar.md) Customer identity and Sessions sections only.
 > ADR-0005's authorization decision (Cedar + RBAC/ABAC/ReBAC in `authorization-service`) remains in
 > force. Service-to-service authentication is decided in
 > [ADR-0013](0013-internal-service-authentication.md).

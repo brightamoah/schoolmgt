@@ -34,7 +34,7 @@ import { findPublication } from "../queries/assessment/results";
 import { listClassLearnersInRange, listRosterOn } from "../queries/attendance/registers";
 import { lockClass } from "../queries/student/enrolments";
 import { markChanges, marksValid, splitSheetEntries, unmarkedAfterSave } from "./assessmentRules";
-import { academicErrors, assessmentErrors } from "./errors";
+import { academicErrors, assessmentErrors, changeErrors } from "./errors";
 
 export type AssessmentActorContext = {
   userId: string;
@@ -116,7 +116,7 @@ function toSummary(
   };
 }
 
-async function summarise(db: DbClient, tenantId: string, rows: AssessmentWithNames[], period: { startsOn: string; endsOn: string }) {
+export async function summarise(db: DbClient, tenantId: string, rows: AssessmentWithNames[], period: { startsOn: string; endsOn: string }) {
   const classIds = [
     ...new Set(rows.map(row => row.classGroupId)),
   ];
@@ -197,6 +197,17 @@ export async function listAssessmentSummaries(
   return summarise(db, tenantId, visible, period);
 }
 
+/** One assessment as the list shows it, for somebody who may read its class. */
+export async function loadAssessment(
+  db: DbClient,
+  tenantId: string,
+  id: string,
+  institutionId: string,
+  actor: AssessmentActorContext,
+): Promise<AssessmentSummary> {
+  return (await loadMarkSheet(db, tenantId, id, institutionId, actor)).assessment;
+}
+
 async function loadSummary(db: DbClient, tenantId: string, id: string): Promise<AssessmentSummary> {
   const row = await findAssessment(db, tenantId, id);
   if (!row) throw assessmentErrors.assessmentNotFound();
@@ -251,6 +262,8 @@ export async function createAssessment(
     title: string;
     max_score: number;
     held_on: string | null;
+    /** Made on the device that sends it. */
+    id?: string | undefined;
   },
   actor: AssessmentActorContext,
 ): Promise<AssessmentSummary> {
@@ -279,7 +292,11 @@ export async function createAssessment(
     academicPeriodId: period.id,
     createdBy: actor.userId,
     ...fields,
+    ...(input.id
+      ? { id: input.id }
+      : {}),
   });
+  if (!created) throw changeErrors.idUsed();
   return loadSummary(db, tenantId, created.id);
 }
 
@@ -355,11 +372,21 @@ async function sheetLock(
   courseId: string,
 ): Promise<LockedReason | null> {
   if (!canWriteSubject(classGroup, actor, courseId)) return "not_your_class";
+  const publication = await findPublication(db, tenantId, classGroup.id, period.id);
+  return lockReason(classGroup, period, publication?.status === "published");
+}
+
+/** Why somebody who teaches a class cannot change its marks now. */
+export function lockReason(
+  classGroup: AssessmentClass,
+  period: PeriodWithYear,
+  resultsPublished: boolean,
+): LockedReason | null {
   if (period.academicYear.status === "closed") return "year_closed";
   if (classGroup.status === "archived") return "class_archived";
-  const publication = await findPublication(db, tenantId, classGroup.id, period.id);
-  if (publication?.status === "published") return "results_published";
-  return null;
+  return resultsPublished
+    ? "results_published"
+    : null;
 }
 
 export async function loadMarkSheet(
