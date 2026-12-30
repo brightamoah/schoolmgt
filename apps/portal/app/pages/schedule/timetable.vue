@@ -1,6 +1,8 @@
 <script lang="ts" setup>
-import type { ClassGroup, Institution, LessonChange, StaffOption, TimeSlot, TimetableEntry, TimetablePage } from "@athena/contracts";
+import type { ClassGroup, Institution, LessonChange, TimeSlot, TimetableEntry, TimetablePage } from "@athena/contracts";
 import type { DropdownMenuItem, SelectMenuItem } from "@nuxt/ui";
+import type { TimetableDrag } from "~/composables/useTimetableDrag";
+import { usualTeacher } from "@athena/contracts";
 
 const { institution } = defineProps<{ institution: Institution }>();
 definePageMeta({
@@ -12,6 +14,7 @@ const localePath = useLocalePath();
 const terms = useAcademicTerms();
 const confirm = useConfirm();
 const { run, pending } = useApiAction();
+const { show } = useServerToast();
 const { items: termItems, defaultId, find, loading: loadingTerms } = useAssessmentPeriods(() => institution);
 
 const chosenTerm = ref<string>("");
@@ -50,9 +53,7 @@ const { data: classData } = useCachedFetch<{ data: ClassGroup[] }>("/api/academi
     institution_id: computed(() => institution.id),
   },
 });
-const { data: staffData } = useCachedFetch<{ data: StaffOption[] }>("/api/academics/staff", {
-  key: "academic-staff",
-});
+const { staff, teachers: teachingStaff, subjects: teacherSubjects } = useTeachers(() => institution.id);
 
 const chosenClass = ref<string>("");
 const classId = computed<string>({
@@ -155,10 +156,8 @@ async function saveAll() {
   await refresh();
   discard();
 }
-const usualTeachers = computed(() => new Map(
-  (classData.value?.data.find(item => item.id === classId.value)?.subject_teachers ?? [])
-    .map(item => [item.course_id, item.user_id]),
-));
+/** The class's own record: it says who teaches what. */
+const classGroup = computed<ClassGroup | undefined>(() => classData.value?.data.find(item => item.id === classId.value));
 const closed = computed<boolean>(() => term.value?.period.status === "closed");
 
 const cell = ref<{ weekday: number; slot: TimeSlot; entry: TimetableEntry | null } | null>(null);
@@ -168,13 +167,66 @@ function edit(target: { weekday: number; slot: TimeSlot; entry: TimetableEntry |
   formOpen.value = true;
 }
 
+/** What a drop would change: a lesson moves or swaps, a subject becomes a lesson with its usual teacher. */
+function planDrop(drag: TimetableDrag, to: string): LessonChange[] {
+  if ("from" in drag) return moveLesson(entries.value, drag.from, to);
+  const lesson: LessonChange = {
+    ...parseCell(to),
+    course_id: drag.courseId,
+    teacher_user_id: classGroup.value
+      ? usualTeacher(classGroup.value, drag.courseId)
+      : null,
+    room: entries.value.find(entry => cellKeyOf(entry) === to)?.room ?? null,
+  };
+  // The usual teacher may be busy: the lesson is planned without one, as in the form.
+  return clashOf([lesson])?.kind === "teacher"
+    ? [
+        { ...lesson, teacher_user_id: null },
+      ]
+    : [lesson];
+}
+function clashOf(planned: LessonChange[]) {
+  return findClash(planned, timetable.value?.entries ?? [], classId.value);
+}
+
+function drop(drag: TimetableDrag, to: string) {
+  const planned = planDrop(drag, to);
+  const clash = clashOf(planned);
+  if (clash) {
+    show({
+      kind: "warning",
+      title: t("schedule.timetable.notMoved"),
+      description: t(`schedule.timetable.clash.${clash.kind}`, {
+        class: timetable.value?.classes.find(item => item.id === clash.classId)?.name ?? "",
+      }),
+    });
+    return;
+  }
+  change(planned);
+}
+
+const board = useTemplateRef<HTMLElement>("board");
+const grid = useTemplateRef<{ openDay: (weekday: number) => void }>("grid");
+const drag = useTimetableDrag(board, {
+  enabled: () => !closed.value,
+  isBlocked: (item, to) => clashOf(planDrop(item, to)) !== null,
+  drop,
+  openDay: weekday => grid.value?.openDay(weekday),
+});
+
+/** Subjects to drag into the week, with how often each is taught in it. */
+const palette = computed(() => (timetable.value?.courses ?? []).map(course => ({
+  ...course,
+  lessons: entries.value.filter(entry => entry.course_id === course.id).length,
+})));
+
 /** Names of teachers who are only in the changes so far. */
 const teachers = computed(() => {
   const known = timetable.value?.teachers ?? [];
   const added = new Set(Object.values(changes.value).flatMap(item => item.teacher_user_id ?? []));
   return [
     ...known,
-    ...(staffData.value?.data ?? [])
+    ...staff.value
       .filter(person => added.has(person.user_id) && !known.some(item => item.id === person.user_id))
       .map(person => ({ id: person.user_id, name: person.name })),
   ];
@@ -329,6 +381,7 @@ async function copy(fromId: string) {
 
       <div
         v-else
+        ref="board"
         key="grid"
         class="space-y-3"
       >
@@ -336,7 +389,32 @@ async function copy(fromId: string) {
           {{ closed ? t("schedule.timetable.closed") : timetable.published ? t("schedule.timetable.liveHint") : t("schedule.timetable.draftHint") }}
         </p>
 
+        <div
+          v-if="!closed && palette.length > 0"
+          class="space-y-2"
+        >
+          <p class="text-sm font-medium text-highlighted">
+            {{ terms.courses }}
+            <span class="font-normal text-muted">{{ t("schedule.timetable.paletteHint") }}</span>
+          </p>
+
+          <ul class="flex gap-2 overflow-x-auto pb-1 md:max-h-32 md:flex-wrap md:overflow-y-auto">
+            <li
+              v-for="course in palette"
+              :key="course.id"
+              :data-drag-course="course.id"
+              class="flex shrink-0 cursor-grab items-center gap-2 rounded-md bg-tone px-3 py-2 text-sm font-medium text-tone-strong select-none hover-tone"
+              :style="subjectTone(course.tone)"
+            >
+              {{ course.name }}
+              <span class="text-xs font-normal text-default tabular-nums">{{ course.lessons }}</span>
+            </li>
+          </ul>
+        </div>
+
         <ScheduleWeekGrid
+          ref="grid"
+          :drag="drag"
           :day="timetable.day"
           :entries="entries"
           :classes="timetable.classes"
@@ -346,6 +424,7 @@ async function copy(fromId: string) {
           show="class"
           :editable="!closed"
           @pick="edit"
+          @move="(from, to) => drop({ from }, to)"
         />
 
         <div
@@ -380,8 +459,10 @@ async function copy(fromId: string) {
       :cell="cell"
       :timetable="timetable"
       :entries="entries"
-      :staff="staffData?.data ?? []"
-      :usual-teachers="usualTeachers"
+      :staff="staff"
+      :teachers="teachingStaff"
+      :teacher-subjects="teacherSubjects"
+      :class-group="classGroup"
       @change="change"
     />
   </div>

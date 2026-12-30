@@ -142,27 +142,32 @@ function openAge(point: BarPoint) {
 </script>
 
 <template>
-  <div class="grid gap-4 lg:grid-cols-12">
-    <article class="surface space-y-4 p-5 lg:col-span-8">
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+    <article class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-8">
       <h3 class="font-semibold text-highlighted">
         {{ t("fees.overview.billedAndReceived") }}
       </h3>
 
-      <UChart
+      <ChartFill
         v-if="hasMonths"
-        type="bar"
-        class="cursor-pointer"
-        :data="months"
-        index="month"
-        :categories="[
-          { key: 'billed', label: t('fees.stats.billed'), color: 'info' },
-          { key: 'collected', label: t('fees.stats.collected'), color: 'success' },
-        ]"
-        :format="axis"
-        :height="250"
-        :aria-label="t('fees.overview.billedAndReceived')"
-        @select="openMonth"
-      />
+        v-slot="{ height }"
+        :min="250"
+      >
+        <UChart
+          type="bar"
+          class="cursor-pointer"
+          :data="months"
+          index="month"
+          :categories="[
+            { key: 'billed', label: t('fees.stats.billed'), color: 'info' },
+            { key: 'collected', label: t('fees.stats.collected'), color: 'success' },
+          ]"
+          :format="axis"
+          :height="height"
+          :aria-label="t('fees.overview.billedAndReceived')"
+          @select="openMonth"
+        />
+      </ChartFill>
 
       <AppEmpty
         v-else
@@ -174,7 +179,7 @@ function openAge(point: BarPoint) {
       />
     </article>
 
-    <article class="surface space-y-4 p-5 lg:col-span-4">
+    <article class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-4">
       <h3 class="font-semibold text-highlighted">
         {{ t("fees.overview.byState") }}
       </h3>
@@ -190,29 +195,34 @@ function openAge(point: BarPoint) {
       />
     </article>
 
-    <article class="surface space-y-4 p-5 lg:col-span-8">
+    <article class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-8">
       <h3 class="font-semibold text-highlighted">
         {{ t("fees.overview.byLevel", { level: terms.level.toLowerCase() }) }}
       </h3>
 
-      <UChart
-        type="bar"
-        stacked
-        class="cursor-pointer"
-        :data="levels"
-        index="level"
-        :categories="[
-          { key: 'paid', label: t('fees.states.paid'), color: 'success' },
-          { key: 'owed', label: t('fees.stats.owed'), color: 'warning' },
-        ]"
-        :format="axis"
-        :height="250"
-        :aria-label="t('fees.overview.byLevel', { level: terms.level.toLowerCase() })"
-        @select="openLevel"
-      />
+      <ChartFill
+        v-slot="{ height }"
+        :min="250"
+      >
+        <UChart
+          type="bar"
+          stacked
+          class="cursor-pointer"
+          :data="levels"
+          index="level"
+          :categories="[
+            { key: 'paid', label: t('fees.states.paid'), color: 'success' },
+            { key: 'owed', label: t('fees.stats.owed'), color: 'warning' },
+          ]"
+          :format="axis"
+          :height="height"
+          :aria-label="t('fees.overview.byLevel', { level: terms.level.toLowerCase() })"
+          @select="openLevel"
+        />
+      </ChartFill>
     </article>
 
-    <article class="surface space-y-4 p-5 lg:col-span-4">
+    <article class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-4">
       <h3 class="font-semibold text-highlighted">
         {{ t("fees.overview.byCategory") }}
       </h3>
@@ -228,24 +238,29 @@ function openAge(point: BarPoint) {
       />
     </article>
 
-    <article class="surface space-y-4 p-5 lg:col-span-6">
+    <article class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-6">
       <h3 class="font-semibold text-highlighted">
         {{ t("fees.overview.byAge") }}
       </h3>
 
-      <UChart
+      <ChartFill
         v-if="overview.summary.owed_minor > 0"
-        type="bar"
-        class="cursor-pointer"
-        :data="ages"
-        index="age"
-        :categories="[{ key: 'amount', label: t('fees.stats.owed'), color: 'warning' }]"
-        :format="axis"
-        :height="220"
-        :legend="false"
-        :aria-label="t('fees.overview.byAge')"
-        @select="openAge"
-      />
+        v-slot="{ height }"
+        :min="220"
+      >
+        <UChart
+          type="bar"
+          class="cursor-pointer"
+          :data="ages"
+          index="age"
+          :categories="[{ key: 'amount', label: t('fees.stats.owed'), color: 'warning' }]"
+          :format="axis"
+          :height="height"
+          :legend="false"
+          :aria-label="t('fees.overview.byAge')"
+          @select="openAge"
+        />
+      </ChartFill>
 
       <AppEmpty
         v-else
@@ -257,7 +272,7 @@ function openAge(point: BarPoint) {
       />
     </article>
 
-    <article class="surface space-y-4 p-5 lg:col-span-6">
+    <article class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-6">
       <h3 class="font-semibold text-highlighted">
         {{ t("fees.overview.byMethod") }}
       </h3>

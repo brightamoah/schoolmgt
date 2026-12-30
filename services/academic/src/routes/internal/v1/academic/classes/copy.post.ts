@@ -4,6 +4,7 @@ import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { readValidatedBody } from "nitro/h3";
 import { insertClasses, listClasses } from "../../../../../queries/academic/classes";
+import { listLevels } from "../../../../../queries/academic/levels";
 import { findYearHeader } from "../../../../../queries/academic/years";
 import { getDatabase } from "../../../../../utils/db";
 import { academicErrors, rethrowUnique } from "../../../../../utils/errors";
@@ -40,7 +41,7 @@ export default defineHandler(async (event): Promise<{ data: ClassGroup[] }> => {
         .filter(item => item.status === "active" && !existing.has(item.code));
       if (missing.length === 0) throw academicErrors.nothingToCopy();
 
-      return insertClasses(tx, missing.map(item => ({
+      const added = await insertClasses(tx, missing.map(item => ({
         tenantId,
         institutionId,
         academicYearId: to.id,
@@ -53,6 +54,8 @@ export default defineHandler(async (event): Promise<{ data: ClassGroup[] }> => {
         room: item.room,
         status: item.status,
       })));
+      const levels = new Map((await listLevels(tx, tenantId, institutionId)).map(level => [level.id, level]));
+      return added.map(row => ({ ...row, level: levels.get(row.levelId ?? "") ?? null }));
     });
 
     event.res.status = 201;

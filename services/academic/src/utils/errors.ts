@@ -55,6 +55,7 @@ export const academicErrors = {
   programmeNotFound: () => notFound("PROGRAMME_NOT_FOUND", "The programme was not found."),
   courseNotFound: () => notFound("COURSE_NOT_FOUND", "The course or subject was not found."),
   classNotFound: () => notFound("CLASS_NOT_FOUND", "The class was not found."),
+  teacherNotFound: () => notFound("TEACHER_NOT_FOUND", "This person is not on the list of teachers."),
   courseInUse: () => conflict("COURSE_IN_USE", "Lessons, marks or results use this subject. Archive it instead."),
   codeTaken: () => conflict("CODE_TAKEN", "This code is already used. Choose a different code."),
   yearNameTaken: () =>
@@ -190,6 +191,7 @@ export function rethrowStudentUnique(error: unknown): never {
 
 export const changeErrors = {
   idUsed: () => conflict("CHANGE_ID_USED", "This change has the ID of another one. Make the change again."),
+  madeBySomeoneElse: () => conflict("CHANGE_OF_SOMEONE_ELSE", "Someone else made this change. They have to sign in to send it."),
 };
 
 export const attendanceErrors = {

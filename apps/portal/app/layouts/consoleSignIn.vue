@@ -10,6 +10,7 @@ const { title, description } = useAppPageMeta();
       <div class="flex items-center gap-3">
         <AppLogo
           fallback-only
+          variant="mark"
           class="h-8 w-auto"
         />
 

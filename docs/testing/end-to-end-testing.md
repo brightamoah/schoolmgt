@@ -1,6 +1,6 @@
 # End-to-end testing guide
 
-> **Status:** Accepted · **Owner:** Engineering · **Updated:** 2026-12-27
+> **Status:** Accepted · **Owner:** Engineering · **Updated:** 2026-12-30
 >
 > A manual run through every built feature, in the order a real school would use them. Each step says
 > what to do and what you should see. Allow about two hours for the whole run.
@@ -260,6 +260,11 @@ Do this with a new test school, or save nothing: the preview already shows every
 |---|---|---|
 | 6.17 | Academics › Classes: make a second teacher the Mathematics teacher of JHS 1 A | Shown as a subject teacher |
 | 6.18 | As that teacher, open Assessment | Can enter Mathematics marks for JHS 1 A only |
+| 6.19 | Academics › Teachers: add two members of staff and choose the subjects they can teach | Both are listed with their subjects |
+| 6.20 | Open the teacher list of a lesson in Schedule › Timetables | Only teachers: first those of the class, then those who can teach the subject; no accountant or driver |
+| 6.21 | Academics › Levels: open Basic 4 and JHS 1 | "Who teaches" is a class teacher for Basic 4 and subject teachers for JHS 1; both can be changed |
+| 6.22 | As the class teacher of Basic 4, then of JHS 1 A, open Assessment | Every subject for Basic 4; for JHS 1 A only their own subjects and those nobody was given |
+| 6.23 | Remove a teacher who still has lessons | Refused, naming what they still teach |
 
 ## 7. Learners, guardians and enrolment
 
@@ -276,6 +281,7 @@ Sign in as the **registrar**.
 | 7.7 | Try to enrol Ama in a second class in the same year | Refused; you can move her instead |
 | 7.8 | Add a health note to Ama, then open her profile as the teacher | The teacher does not see the health note |
 | 7.9 | As the registrar, add a photo with the camera button on Ama's profile | It is cropped to a square and shows on the profile, the learners list and the class roster |
+| 7.9a | Open Ama's profile on a wide screen, then on a phone | Beside her details: attendance, latest results, what is owed and her guardians, each opening its tab. On a phone they come below |
 | 7.10 | Copy the photo's address and open it in a private window | Refused: the address alone gives nothing away |
 | 7.11 | Choose a PDF or an SVG as the photo | Refused with a clear message |
 | 7.12 | Replace the photo, then remove it | The new one appears at once; after removing, the initials return |
@@ -340,8 +346,8 @@ class: only their classes are kept on the device. Wait a few seconds on Attendan
 | 1 | Open Attendance, then Settings › Offline, and set a PIN | "A PIN is set" |
 | 2 | Turn the internet off, take a register and submit it | "Saved on this device"; the header shows one change waiting |
 | 3 | Close the browser, open the site again, enter the PIN | The list of registers opens, and yours is still there |
-| 4 | Enter a wrong PIN six times | You have to wait before trying again |
-| 5 | Open Reports | "This page needs internet" |
+| 4 | Enter a wrong PIN five times | You have to wait before trying again |
+| 5 | Look at the menu | "Works without internet" is at the top; everything else is greyed out below and does not open |
 | 6 | Turn the internet on | The change is sent by itself; the register is submitted, once, also in the audit log |
 | 7 | Without internet, mark a learner present; with another account mark the same learner absent; reconnect | You are asked which mark is right |
 | 8 | Without internet, sign out with a change waiting | You are warned; after signing in again the change is sent |
@@ -428,6 +434,9 @@ Sign in as the **administrator** (or a bursar).
 | 10.2 | Choose **Issue invoices** | You see how many learners and the total before you confirm |
 | 10.3 | Issue again | Nobody is invoiced twice |
 | 10.4 | Record a payment of 200 in cash for Ama | Invoice is **Part paid**; a numbered receipt opens and prints on its own |
+| 10.4a | Fees › Payments › Record payment: choose a learner who owes money | The amount owed is filled in; change it and the line below says what stays owed or becomes credit |
+| 10.4b | Choose another learner after typing your own amount | Your amount stays |
+| 10.4c | Open a receipt and choose **Download PDF** | One A5 page in the school's colour with logo, amount, learner, what was paid for and what is still owed |
 | 10.5 | Record 400 more | Invoice is **Paid**; the extra 100 stays as credit (day learner) |
 | 10.6 | Give Kofi a discount of 50 with a reason | Balance drops by 50 |
 | 10.7 | Reverse Ama's second payment | It stays on record as **Reversed**; the invoice is owed again |
@@ -499,6 +508,9 @@ Sign in as the **administrator** (or a bursar).
 | 12a.3a | Choose several days and times for one subject, then add another subject | Each lesson is marked "Not saved" and a bar counts the changes |
 | 12a.3b | Reload, then **Save changes** | The changes are still there after the reload; all are saved together, or none with the clash named |
 | 12a.3c | Choose **Days down**, then reload and open Week and Family › Schedule | Days are rows and periods run across the top, everywhere and after the reload. Adding a lesson works the same. **Days across** switches back; phones always show one day |
+| 12a.3d | Drag a subject from the list into the week, then drag a lesson to another time | Both are marked "Not saved"; nothing changes for others until you save |
+| 12a.3e | Drag a lesson to a time when its teacher has another class | It goes back, and you are told why |
+| 12a.3f | On a phone hold a lesson and drag it; on a keyboard use Shift and an arrow key | The lesson moves |
 | 12a.4 | Give the same teacher (then the same room) a lesson in another class at that time | Refused, naming the clash |
 | 12a.5 | Look at Schedule as that teacher before and after you **publish** | Nothing at first, then the lessons |
 | 12a.6 | Activities: add one for staff only, one for families, and one that repeats weekly | Each shows on the right days |

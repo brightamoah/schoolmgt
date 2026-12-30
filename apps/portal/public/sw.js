@@ -9,7 +9,8 @@ const SHELL = "/offline-app";
 const FILES = "/offline-files.json";
 const READY = "/offline-ready";
 /** A connection this slow is treated as none, when the app is on the device. */
-const PATIENCE_MS = 10_000;
+const PATIENCE_MS = 5000;
+const AT_ONCE = 6;
 
 globalThis.addEventListener("install", () => globalThis.skipWaiting());
 
@@ -41,17 +42,12 @@ async function openPage(request) {
   if (!navigator.onLine) return shell;
   // `pnpm dev` compiles a page when it is opened, which takes as long as it takes.
   const developing = await caches.has(DEVELOPMENT);
+  const controller = new AbortController();
+  const timer = developing
+    ? undefined
+    : setTimeout(() => controller.abort(), PATIENCE_MS);
   try {
-    const page = await Promise.race([
-      fetch(request),
-      ...(developing
-        ? []
-        : [
-            new Promise((_, reject) => {
-              setTimeout(() => reject(new Error("too slow")), PATIENCE_MS);
-            }),
-          ]),
-    ]);
+    const page = await fetch(request, { signal: controller.signal });
     // The portal answered, but its services or database did not.
     return page.status >= 502
       ? shell
@@ -59,6 +55,9 @@ async function openPage(request) {
   }
   catch {
     return shell;
+  }
+  finally {
+    clearTimeout(timer);
   }
 }
 
@@ -97,13 +96,18 @@ async function prepare(loaded) {
       ...loaded,
     ]),
   ];
-  for (const file of wanted) {
-    if (await cache.match(file)) continue;
-    const response = await caches.match(file) ?? await fetch(file);
-    if (response.ok) await cache.put(file, response);
-    else if (files.includes(file)) return;
-  }
-  if (complete) return;
+  let missing = false;
+  const load = async () => {
+    for (let file = wanted.pop(); file && !missing; file = wanted.pop()) {
+      if (await cache.match(file)) continue;
+      const response = await caches.match(file) ?? await fetch(file).catch(() => null);
+      if (response?.ok) await cache.put(file, response);
+      // What is loaded so far stays; the rest follows when the page asks again.
+      else if (files.includes(file)) missing = true;
+    }
+  };
+  await Promise.all(Array.from({ length: AT_ONCE }, load));
+  if (complete || missing) return;
 
   const shell = await fetch(SHELL, { cache: "no-store" });
   if (!shell.ok) return;

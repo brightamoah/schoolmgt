@@ -1,69 +1,43 @@
 <script lang="ts" setup>
-import type { LearnerListItem, LearnerListResponse } from "@athena/contracts";
-import type { AvatarProps, SelectMenuItem } from "@nuxt/ui";
-
 const { institutionId } = defineProps<{ institutionId: string }>();
 
 const learnerId = defineModel<string | undefined>();
 
 const { t } = useI18n();
 
-const term = ref<string>("");
-const found = ref<LearnerListItem[]>([]);
-const searching = ref<boolean>(false);
-let timer: ReturnType<typeof setTimeout> | undefined;
-let request = 0;
-
-async function search() {
-  const current = ++request;
-  searching.value = true;
-  try {
-    const result = await $fetch<LearnerListResponse>("/api/learners", {
-      query: { institution_id: institutionId, search: term.value.trim() || undefined, page_size: 20 },
-    });
-    // A slower earlier search must not replace a later one.
-    if (current === request) found.value = result.data;
-  }
-  catch {
-    if (current === request) found.value = [];
-  }
-  finally {
-    if (current === request) searching.value = false;
-  }
-}
-
-watch(term, () => {
-  clearTimeout(timer);
-  timer = setTimeout(() => void search(), 300);
+const { items, search, loading } = useLearnerChoices({
+  institutionId: () => institutionId,
 });
-onMounted(() => void search());
-onBeforeUnmount(() => clearTimeout(timer));
-
-const items = computed<SelectMenuItem[]>(() => found.value.map(item => ({
-  label: `${learnerFullName(item)} · ${item.admission_number}`,
-  value: item.id,
-  avatar: personAvatar(item.id, learnerFullName(item), learnerPhotoUrl(item.id, item.photo_version)),
-})));
-/** Kept after a new search no longer finds the chosen learner. */
-const avatar = shallowRef<AvatarProps | undefined>();
+/** Kept after a new search no longer finds the chosen learner; the menu would show their ID otherwise. */
+const chosen = shallowRef<LearnerChoice | undefined>();
 watch([learnerId, items], ([id]) => {
-  avatar.value = id
-    ? chosenAvatar(items.value, id) ?? avatar.value
+  chosen.value = id
+    ? items.value.find(item => item.value === id) ?? (chosen.value?.value === id
+      ? chosen.value
+      : undefined)
     : undefined;
-});
+}, { immediate: true });
 </script>
 
 <template>
   <USelectMenu
     v-model="learnerId"
-    v-model:search-term="term"
+    v-model:search-term="search"
     :items="items"
-    :avatar="avatar"
+    :avatar="chosen?.avatar"
     value-key="value"
     ignore-filter
-    :loading="searching"
+    virtualize
+    :loading="loading"
     :placeholder="t('fees.pickLearner')"
     :search-input="{ placeholder: t('fees.searchLearner') }"
     class="w-full"
-  />
+  >
+    <template
+      v-if="chosen"
+      #default
+    >
+      <span class="truncate">{{ chosen.label }}</span>
+    </template>
+  </USelectMenu>
 </template>

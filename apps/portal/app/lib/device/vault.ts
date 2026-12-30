@@ -24,6 +24,8 @@ export interface DevicePerson {
   /** Who they are and what they may do, for pages that open without internet. */
   profile: Sealed;
   lastContact: number;
+  /** The same time, encrypted: the one above can be changed with the browser's tools. */
+  contact?: Sealed;
   wrongPins: number;
   tryAgainAt: number;
 }
@@ -35,6 +37,14 @@ export interface Vault {
   open: <T>(sealed: Sealed, label: string) => Promise<T>;
   /** Locks this vault's own key with another key. */
   lockWith: (key: CryptoKey) => Promise<Sealed>;
+}
+
+interface SignedIn<P> {
+  id: string;
+  name: string;
+  profile: P;
+  serverKey: string;
+  now?: number;
 }
 
 export type UnlockProblem = "wrong" | "wait" | "expired" | "missing";
@@ -60,37 +70,45 @@ function savePerson(store: DeviceStore, person: DevicePerson): Promise<void> {
 
 /**
  * Opens the data of somebody who is signed in, or starts it on a new device. Null when it was locked by an
- * older server key: only the PIN opens it then.
+ * older server key: only the PIN opens it then. `previousKey` is there while the school's server changes
+ * its secret, so nobody loses what was not sent yet.
  */
 export async function openSignedIn<P>(
   store: DeviceStore,
-  { id, name, profile, serverKey, now = Date.now() }: { id: string; name: string; profile: P; serverKey: string; now?: number },
+  { id, name, profile, serverKey, previousKey = null, now = Date.now() }: SignedIn<P> & { previousKey?: string | null },
 ): Promise<Vault | null> {
   const lock = await importKey(bytesFromBase64(serverKey));
   const known = await findPerson(store, id);
   let vault: Vault | null = null;
   if (known) {
     vault = await openKey(id, known.byServer, lock);
+    if (!vault && previousKey) vault = await openKey(id, known.byServer, await importKey(bytesFromBase64(previousKey)));
     if (!vault && known.byPin) return null;
     // Nobody can open it any more, so nothing is lost by starting again.
     if (!vault) await store.forget(id);
   }
-  const before = vault
-    ? known
-    : null;
   vault ??= await createVault(id, await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]));
+  await renewContact(store, vault, { id, name, profile, serverKey, now });
+  return vault;
+}
 
+/** Notes that the server was reached, and locks the data with the key it gives now. */
+export async function renewContact<P>(
+  store: DeviceStore,
+  vault: Vault,
+  { id, name, profile, serverKey, now = Date.now() }: SignedIn<P>,
+): Promise<void> {
   await savePerson(store, {
     id,
     name,
-    byServer: await vault.lockWith(lock),
-    byPin: before?.byPin ?? null,
+    byServer: await vault.lockWith(await importKey(bytesFromBase64(serverKey))),
+    byPin: (await findPerson(store, id))?.byPin ?? null,
     profile: await vault.seal(profile, "profile"),
     lastContact: now,
+    contact: await vault.seal(now, "contact"),
     wrongPins: 0,
     tryAgainAt: 0,
   });
-  return vault;
 }
 
 export async function setPin(store: DeviceStore, vault: Vault, pin: string): Promise<void> {
@@ -123,7 +141,8 @@ export async function openWithPin<P>(
   const person = await findPerson(store, id);
   if (!person?.byPin) return { ok: false, problem: "missing" };
   // A clock that was set back does not make the time longer.
-  if (Math.abs(now - person.lastContact) > OFFLINE_LIMIT_DAYS * DAY_MS) return { ok: false, problem: "expired" };
+  const expired = (contact: number) => Math.abs(now - contact) > OFFLINE_LIMIT_DAYS * DAY_MS;
+  if (expired(person.lastContact)) return { ok: false, problem: "expired" };
   if (now < person.tryAgainAt) return { ok: false, problem: "wait", waitUntil: person.tryAgainAt };
 
   const { salt, rounds, key } = person.byPin;
@@ -139,6 +158,7 @@ export async function openWithPin<P>(
       ? { ok: false, problem: "wait", waitUntil: tryAgainAt }
       : { ok: false, problem: "wrong" };
   }
+  if (person.contact && expired(await vault.open<number>(person.contact, "contact"))) return { ok: false, problem: "expired" };
   await savePerson(store, { ...person, wrongPins: 0, tryAgainAt: 0 });
   return { ok: true, vault, profile: await vault.open<P>(person.profile, "profile") };
 }

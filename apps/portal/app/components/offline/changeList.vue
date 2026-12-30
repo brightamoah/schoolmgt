@@ -24,6 +24,11 @@ const looks = {
 /** Every kind of change that can wait here. */
 const known = (change: QueuedChange) => change as KnownChange;
 
+/** Marks of an assessment the school did not accept, or a change behind one that needs a person. */
+function held(change: QueuedChange): boolean {
+  return changes.value.some(other => other.id !== change.id && other.state !== "waiting" && other.target === change.target);
+}
+
 function name(item: QueuedChange): string {
   const change = known(item);
   if (change.kind === "marks") {
@@ -113,6 +118,10 @@ async function remove(change: QueuedChange) {
                 {{ change.problem.description }}
               </template>
 
+              <template v-else-if="held(change)">
+                {{ t("offline.changes.held") }}
+              </template>
+
               <template v-else>
                 {{ t("offline.changes.waiting") }}
               </template>
@@ -147,6 +156,7 @@ async function remove(change: QueuedChange) {
             variant="ghost"
             size="sm"
             :aria-label="t('offline.discard.action')"
+            :disabled="sending"
             @click="remove(change)"
           />
         </div>
@@ -160,7 +170,7 @@ async function remove(change: QueuedChange) {
       color="neutral"
       variant="outline"
       :loading="sending"
-      :disabled="!online && sending"
+      :disabled="!online || sending"
       @click="send()"
     />
 

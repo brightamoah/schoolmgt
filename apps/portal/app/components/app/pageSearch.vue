@@ -38,6 +38,7 @@ function toItem(link: NavigationMenuItem, parent?: NavigationMenuItem): CommandP
     suffix: parent?.label,
     icon: link.icon,
     to: link.to,
+    disabled: link.disabled,
     kbds: key
       ? [
           "G",
@@ -73,7 +74,7 @@ const shortcuts = computed(() => ({
   ...Object.fromEntries(
     groups.value
       .flatMap(group => group.items ?? [])
-      .filter(item => item.kbds)
+      .filter(item => item.kbds && !item.disabled)
       .map(item => [
         `g-${keyByPath.value.get(String(item.to))}`,
         () => navigateTo(String(item.to)),

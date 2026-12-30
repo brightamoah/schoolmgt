@@ -115,6 +115,18 @@ export const relations = defineRelations(schema, r => ({
       to: r.classGroups.id,
     }),
   },
+  subjectTeachers: {
+    classGroup: r.one.classGroups({
+      from: r.subjectTeachers.classGroupId,
+      to: r.classGroups.id,
+    }),
+  },
+  teachers: {
+    subjects: r.many.teacherSubjects({
+      from: r.teachers.id,
+      to: r.teacherSubjects.teacherId,
+    }),
+  },
   houses: {
     learners: r.many.learners({
       from: r.houses.id,

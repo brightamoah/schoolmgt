@@ -24,6 +24,10 @@ const subjectTeacherColumns = {
   columns: { userId: true, courseId: true },
 } as const;
 
+const levelColumns = {
+  columns: { sequence: true, stage: true, teachingMode: true },
+} as const;
+
 /**
  * Classes of an institution (optionally one year), ordered by level sequence then name. Classes
  * without a level come last. The relational API cannot order by a related column, so the level
@@ -42,26 +46,22 @@ export async function listClasses(
     with: {
       teachers: teacherColumns,
       subjectTeachers: subjectTeacherColumns,
-      level: {
-        columns: { sequence: true },
-      },
+      level: levelColumns,
     },
     orderBy: { name: "asc" },
   });
 
-  return rows
-    .sort((a, b) => {
-      const aSeq = a.level?.sequence ?? Number.MAX_SAFE_INTEGER;
-      const bSeq = b.level?.sequence ?? Number.MAX_SAFE_INTEGER;
-      return aSeq - bSeq || a.name.localeCompare(b.name, undefined, { numeric: true });
-    })
-    .map(({ level: _level, ...row }) => row);
+  return rows.sort((a, b) => {
+    const aSeq = a.level?.sequence ?? Number.MAX_SAFE_INTEGER;
+    const bSeq = b.level?.sequence ?? Number.MAX_SAFE_INTEGER;
+    return aSeq - bSeq || a.name.localeCompare(b.name, undefined, { numeric: true });
+  });
 }
 
 export async function findClass(db: DbClient, tenantId: string, id: string): Promise<ClassRowWithTeachers | null> {
   const row = await db.query.classGroups.findFirst({
     where: { tenantId, id },
-    with: { teachers: teacherColumns, subjectTeachers: subjectTeacherColumns },
+    with: { teachers: teacherColumns, subjectTeachers: subjectTeacherColumns, level: levelColumns },
   });
   return row ?? null;
 }

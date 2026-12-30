@@ -19,6 +19,8 @@ export const deviceKeyResponseSchema = z.object({
     user_id: uuidV7Schema,
     /** 32 bytes, base64. */
     key: z.string().length(44),
+    /** The key from before the server's secret was changed, while both are set. */
+    previous_key: z.string().length(44).nullable(),
   }),
 });
 export type DeviceKeyResponse = z.infer<typeof deviceKeyResponseSchema>;

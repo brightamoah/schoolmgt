@@ -1,5 +1,7 @@
 <script lang="ts" setup>
+import type { Permission } from "@athena/contracts";
 import type { DevicePerson } from "~/lib/device/vault";
+import { hasPermission } from "@athena/contracts";
 import { PIN_LENGTH } from "~/lib/device/vault";
 
 definePageMeta({
@@ -11,6 +13,7 @@ definePageMeta({
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
+const router = useRouter();
 const { user } = useUserSession();
 const { online, people, unlock, checkConnection } = useOffline();
 
@@ -22,17 +25,30 @@ const checking = ref<boolean>(false);
 const errorMessage = ref<string>("");
 
 onMounted(async () => {
-  known.value = await people();
+  // While somebody is signed in, only their own data may open: the rest belongs to colleagues.
+  known.value = (await people()).filter(person => !user.value || person.id === user.value.id);
   chosen.value = known.value[0]?.id;
 });
 
-/** Only pages of this site. */
-const target = computed<string>(() => {
+watch(chosen, () => {
+  errorMessage.value = "";
+  pin.value = [];
+});
+
+/** Only pages of this site that this person may open right now; a colleague may have asked for another one. */
+function target(): string {
   const to = String(route.query["to"] ?? "");
-  return /^\/(?![/\\])/.test(to)
+  const page = /^\/(?![/\\])/.test(to)
+    ? router.resolve(to)
+    : null;
+  const needed = [page?.meta.permission ?? []].flat() as Permission[];
+  const allowed = page
+    && (online.value || opensOffline(page.name))
+    && (needed.length === 0 || needed.some(permission => hasPermission(user.value?.permissions ?? [], permission)));
+  return allowed
     ? to
     : localePath(offlineHome(user.value));
-});
+}
 
 const items = computed(() => (known.value ?? []).map(person => ({
   label: person.name,
@@ -47,7 +63,7 @@ async function submit() {
   try {
     const refused = await unlock(chosen.value, pin.value.join(""));
     if (!refused) {
-      await navigateTo(target.value, { replace: true });
+      await navigateTo(target(), { replace: true });
       return;
     }
     errorMessage.value = refused.problem === "wait"
@@ -143,6 +159,13 @@ async function signIn() {
         block
       />
     </UForm>
+
+    <p
+      v-if="known?.length"
+      class="text-center text-sm text-muted text-pretty"
+    >
+      {{ t("offline.unlock.forgot") }}
+    </p>
 
     <UButton
       :label="t(online ? 'offline.unlock.signIn' : 'offline.unlock.tryAgain')"

@@ -5,6 +5,7 @@ export function usePortalNavigation() {
   const { t } = useI18n();
   const localePath = useLocalePath();
   const route = useRoute();
+  const router = useRouter();
   const { loggedIn, user, session, clear } = useUserSession();
   const offline = useOffline();
   const confirm = useConfirm();
@@ -20,6 +21,11 @@ export function usePortalNavigation() {
   function isActive(path: string): boolean {
     const target = localePath(path);
     return route.path === target || route.path.startsWith(`${target}/`);
+  }
+
+  /** Whether an entry's page is on this device. */
+  function opensNow(item: NavigationMenuItem): boolean {
+    return Boolean(item.to) && canWorkOffline(user.value) && opensOffline(router.resolve(item.to!).name);
   }
 
   const publicLinks = computed<NavigationMenuItem[]>(() =>
@@ -140,6 +146,11 @@ export function usePortalNavigation() {
       { key: "programmes", icon: "i-lucide-route", path: "/academics/programmes" },
       { key: "subjects", icon: "i-lucide-book-open", path: "/academics/subjects" },
       { key: "classes", icon: "i-lucide-users-round", path: "/academics/classes" },
+      ...(can("academics.manage")
+        ? [
+            { key: "teachers", icon: "i-lucide-presentation", path: "/academics/teachers" },
+          ]
+        : []),
       ...(can("learners.view")
         ? [
             { key: "houses", icon: "i-lucide-house", path: "/academics/houses" },
@@ -532,7 +543,13 @@ export function usePortalNavigation() {
       },
     ];
 
-    return groups.filter(group => group.items.length > 0);
+    const shown = groups.filter(group => group.items.length > 0);
+    return offline.online.value
+      ? shown
+      : offlineMenu(shown, opensNow, {
+          works: t("offline.menu.works"),
+          needsInternet: t("offline.menu.needsInternet"),
+        });
   });
 
   const sidebarLinks = computed<NavigationMenuItem[][]>(() =>
@@ -541,7 +558,7 @@ export function usePortalNavigation() {
   const sidebarGroupOpenValues = computed<string[][]>(() =>
     sidebarLinks.value.map(group =>
       group
-        .filter(item => Boolean(item.children?.length) && typeof item.value === "string")
+        .filter(item => Boolean(item.children?.length) && item.defaultOpen !== false && typeof item.value === "string")
         .map(item => String(item.value)),
     ),
   );
@@ -558,7 +575,9 @@ export function usePortalNavigation() {
       icon: "i-lucide-globe",
       to: localePath("/"),
     },
-  ]);
+  ].map(link => (offline.online.value
+    ? link
+    : closedLink(link))));
 
   /** Privacy and terms: the footer's bottom bar. */
   const policyLinks = computed<NavigationMenuItem[]>(() => [
@@ -644,7 +663,7 @@ export function usePortalNavigation() {
   ]);
 
   async function signOut() {
-    const unsent = offline.changes.value.length;
+    const unsent = offline.changes.value.length + offline.lockedChanges.value;
     if (unsent > 0) {
       const confirmed = await confirm({
         type: "warning",

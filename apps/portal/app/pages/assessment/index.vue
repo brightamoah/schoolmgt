@@ -7,6 +7,7 @@ import type {
   Institution,
 } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
+import { teachesCourse } from "@athena/contracts";
 import { UButton } from "#components";
 import { withMarksSummary } from "~/lib/device/marksChange";
 
@@ -80,12 +81,17 @@ function teaches(item: ClassGroup): boolean {
   return teachesClass(item) || item.subject_teachers.some(teacher => teacher.user_id === user.value?.id);
 }
 
+const courses = computed<Course[]>(() =>
+  (courseData.value?.data ?? [])
+    .filter(item => item.status !== "archived")
+    .sort((a, b) => a.name.localeCompare(b.name)));
+
 /** Null means every subject; subject teachers add work only for the subjects they teach. */
 function writableCourseIds(item: ClassGroup): string[] | null {
-  if (can("assessment.manage") || teachesClass(item)) return null;
-  return item.subject_teachers
-    .filter(teacher => teacher.user_id === user.value?.id)
-    .map(teacher => teacher.course_id);
+  if (can("assessment.manage")) return null;
+  const userId = user.value?.id ?? "";
+  // Where every subject has its own teacher, a class teacher marks only the subjects nobody was given.
+  return courses.value.filter(course => teachesCourse(item, userId, course.id)).map(course => course.id);
 }
 
 /** Classes of the term's year; teachers see only theirs. */
@@ -103,11 +109,6 @@ const writableClasses = computed<ClassGroup[]>(() =>
   can("assessment.manage") && online.value
     ? classes.value
     : classes.value.filter(teaches));
-
-const courses = computed<Course[]>(() =>
-  (courseData.value?.data ?? [])
-    .filter(item => item.status !== "archived")
-    .sort((a, b) => a.name.localeCompare(b.name)));
 
 const ALL = "__all__";
 

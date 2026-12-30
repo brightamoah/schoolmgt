@@ -9,8 +9,8 @@ export function createIndexedDbStore(name: string): DeviceStore {
   database.version(1).stores(Object.fromEntries(
     DEVICE_COLLECTIONS.map(collection => [collection, "[owner+key], owner"]),
   ));
-  // A newer version of the app wants to change the structure in another tab.
-  database.on("versionchange", () => database.close());
+  // A newer version of the app wants to change the structure in another tab. The next use opens it again.
+  database.on("versionchange", () => database.close({ disableAutoOpen: false }));
 
   const table = (collection: DeviceCollection): Table<DeviceEntry, [string, string]> => database.table(collection);
 

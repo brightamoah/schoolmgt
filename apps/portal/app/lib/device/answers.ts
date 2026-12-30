@@ -53,7 +53,7 @@ type Kept = { savedAt: number; value: unknown };
 
 /** What was loaded from the server, for one person. Without a vault only the public part can be used. */
 export function createAnswers(store: DeviceStore, vault: Vault | null) {
-  async function put(key: string, value: unknown) {
+  async function put(key: string, value: unknown, savedAt = Date.now()) {
     const owner = key.startsWith(PUBLIC_PATH)
       ? PUBLIC_OWNER
       : vault?.owner;
@@ -66,7 +66,7 @@ export function createAnswers(store: DeviceStore, vault: Vault | null) {
           owner,
           key,
           value: {
-            savedAt: Date.now(),
+            savedAt,
             value: owner === PUBLIC_OWNER
               ? value
               : await vault!.seal(value, `answers:${key}`),
@@ -117,6 +117,20 @@ export function createAnswers(store: DeviceStore, vault: Vault | null) {
       : opened?.value;
   }
 
+  /** An assessment made here is at the server now: the pack should know it until it is loaded again. */
+  async function addSheet(assessment: AssessmentSummary) {
+    const key = packKey("assessment", assessment.institution_id);
+    const pack = await getKept<AssessmentPack>(key);
+    if (!pack || pack.value.sheets.some(sheet => sheet.assessment.id === assessment.id)) return;
+    await put(key, {
+      ...pack.value,
+      sheets: [
+        { assessment, version: 1, marks: [] },
+        ...pack.value.sheets,
+      ],
+    } satisfies AssessmentPack, pack.savedAt);
+  }
+
   /** The empty sheet of an assessment made here; null when its class or term is not on this device. */
   async function newSheet(assessment: AssessmentSummary): Promise<MarkSheet | null> {
     const pack = await get<AssessmentPack>(packKey("assessment", assessment.institution_id));
@@ -130,7 +144,13 @@ export function createAnswers(store: DeviceStore, vault: Vault | null) {
     if (url.pathname.startsWith("/api/assessment/assessments")) return findMarks(url);
     const query = Object.fromEntries(url.searchParams);
     if (url.pathname.startsWith("/api/attendance/") && query["institution_id"]) {
-      const pack = await get<AttendancePack>(packKey("attendance", query["institution_id"]));
+      const [kept, opened] = await Promise.all([
+        getKept<AttendancePack>(packKey("attendance", query["institution_id"])),
+        getKept<unknown>(keyOf(url)),
+      ]);
+      // What somebody opened or saved after the pack was loaded is newer.
+      if (kept && opened && opened.savedAt >= kept.savedAt) return opened.value;
+      const pack = kept?.value;
       const schools = await get<{ data: Institution[] }>("/api/institutions?");
       const today = localDate(schools?.data.find(school => school.id === query["institution_id"])?.timezone ?? "UTC");
       const date = query["date"] ?? today;
@@ -164,6 +184,7 @@ export function createAnswers(store: DeviceStore, vault: Vault | null) {
   return {
     keep: (url: URL, answer: unknown) => put(keyOf(url), answer),
     keepPack: <K extends keyof Packs>(module: K, pack: Packs[K]) => put(packKey(module, pack.institution_id), pack),
+    addSheet,
     find,
     newSheet,
     prune,

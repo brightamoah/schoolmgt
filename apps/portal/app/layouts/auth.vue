@@ -48,7 +48,10 @@ const highlights = computed(() => [
               :aria-label="tenantName || t('app.name')"
               class="inline-block rounded-lg max-w-[65%] overflow-hidden"
             >
-              <AppLogo class="block rounded-lg w-auto max-w-full h-14 xl:h-16" />
+              <AppLogo
+                tone="ink"
+                class="block rounded-lg w-auto max-w-full h-14 xl:h-16"
+              />
             </ULink>
 
             <span class="text-ink-muted text-xs truncate">

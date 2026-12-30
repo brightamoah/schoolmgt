@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createMemoryStore } from "../../app/lib/device/memoryStore";
-import { findPerson, openSignedIn, openWithPin, removePin, setPin } from "../../app/lib/device/vault";
+import { findPerson, openSignedIn, openWithPin, removePin, renewContact, setPin } from "../../app/lib/device/vault";
 
 const AMA = "0190f2b4-7c1a-7d3e-8f00-000000000001";
 const key = (fill: number) => btoa(String.fromCharCode(...new Uint8Array(32).fill(fill)));
@@ -54,6 +54,52 @@ describe("vault", () => {
     expect(await openWithPin(store, AMA, "000000", now)).toMatchObject({ problem: "wait" });
     expect(await openWithPin(store, AMA, "204816", now + 1000)).toMatchObject({ problem: "wait" });
     expect(await openWithPin(store, AMA, "204816", now + 60_000)).toMatchObject({ ok: true });
+  });
+
+  it("keeps the data when the server's secret was changed and the old one is still known", async () => {
+    const { store, vault } = await device();
+    const sealed = await vault.seal(7, "x");
+    const opened = await openSignedIn(store, {
+      id: AMA,
+      name: "Ama",
+      profile: {},
+      serverKey: key(2),
+      previousKey: key(1),
+    });
+    expect(await opened!.open(sealed, "x")).toBe(7);
+  });
+
+  it("opens without the PIN again once the new secret is known", async () => {
+    const { store, signIn } = await device({ pin: "204816" });
+    expect(await signIn(key(2))).toBeNull();
+    const opened = await openWithPin(store, AMA, "204816");
+    if (!opened.ok) throw new Error("locked");
+    await renewContact(store, opened.vault, {
+      id: AMA,
+      name: "Ama",
+      profile: {},
+      serverKey: key(2),
+    });
+    expect(await signIn(key(2))).not.toBeNull();
+    expect(await openWithPin(store, AMA, "204816")).toMatchObject({ ok: true });
+  });
+
+  it("does not believe a changed date of the last contact", async () => {
+    const { store, now } = await device({ pin: "204816" });
+    const later = now + 8 * DAY;
+    const person = (await findPerson(store, AMA))!;
+    await store.write([
+      {
+        type: "put",
+        collection: "people",
+        entry: {
+          owner: AMA,
+          key: "person",
+          value: { ...person, lastContact: later },
+        },
+      },
+    ]);
+    expect(await openWithPin(store, AMA, "204816", later)).toMatchObject({ problem: "expired" });
   });
 
   it("stops after seven days without contact, also when the clock is set back", async () => {

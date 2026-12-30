@@ -1278,7 +1278,8 @@
     "NUMBER_USED": "Le numéro {number} a déjà été utilisé. Choisissez un numéro supérieur.",
     "NUMBERS_USED": "Les nombres suivants ont tous déjà été utilisés. Choisissez un nombre suivant plus élevé.",
     "CHANGE_ID_USED": "Cette modification ne pouvait pas être distinguée d'une autre. Répétez la modification.",
-    "CHANGE_OF_SOMEONE_ELSE": "C'est quelqu'un d'autre qui a effectué cette modification sur cet appareil. Cette personne doit se connecter pour l'envoyer."
+    "CHANGE_OF_SOMEONE_ELSE": "C'est quelqu'un d'autre qui a effectué cette modification sur cet appareil. Cette personne doit se connecter pour l'envoyer.",
+    "TEACHER_NOT_FOUND": "Cette personne ne figure pas sur la liste des enseignants."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -1880,7 +1881,8 @@
       "programmes": "Programmes",
       "subjects": "Matières",
       "classes": "Cours",
-      "houses": "Maisons"
+      "houses": "Maisons",
+      "teachers": "Enseignants"
     },
     "school": "École",
     "loadError": "Le chargement a échoué.",
@@ -2012,7 +2014,9 @@
         "activeHint": "Les niveaux cachés ne peuvent pas être sélectionnés pour les nouvelles classes.",
         "stage": "Scène",
         "exam": "Examen à la fin",
-        "examHint": "Par exemple, le BECE, le WASSCE, l'IGCSE ou le baccalauréat."
+        "examHint": "Par exemple, le BECE, le WASSCE, l'IGCSE ou le baccalauréat.",
+        "teaching": "Qui enseigne ?",
+        "teachingUsual": "Comme d'habitude pour cette étape ({mode})"
       },
       "setUpTitle": "Configurer {levels}",
       "setUpDescription": "Sélectionnez les niveaux proposés par cette école et le nom de chacun d'entre eux. Vous pourrez les renommer, les réorganiser ou les masquer ultérieurement.",
@@ -2134,9 +2138,15 @@
         },
         "subjects": {
           "title": "Professeurs de matière",
-          "description": "Ils ne saisissent que les notes de leurs propres matières. Les professeurs principaux peuvent saisir les notes de toutes les matières.",
+          "description": "Ils saisissent les notes de leurs propres élèves.",
           "choose": "Choisissez des matières",
           "add": "Ajouter un professeur de matière"
+        },
+        "noTeachers": "Il n'y a encore personne sur votre liste de professeurs.",
+        "goToTeachers": "Enseignants ouverts",
+        "hint": {
+          "class_teacher": "Ici, c'est le professeur principal qui enseigne toutes les matières. On ne fait appel à un professeur spécialisé que pour les matières enseignées par quelqu'un d'autre, comme le français.",
+          "subject_teachers": "Ici, chaque matière a son propre professeur. Le professeur principal tient le registre, note les remarques et s'occupe des matières qui n'ont pas de professeur attitré."
         }
       },
       "subjectTeachers": "{count}, professeur de matière | {count}, professeurs de matière"
@@ -2231,6 +2241,59 @@
           "one": "Module",
           "many": "Modules"
         }
+      }
+    },
+    "teachingModes": {
+      "class_teacher": "Un professeur titulaire pour chaque matière",
+      "subject_teachers": "Un professeur pour chaque matière"
+    },
+    "teachers": {
+      "title": "Enseignants",
+      "description": "Seules ces personnes sont proposées pour les cours, les matières et les séances.",
+      "add": "Ajouter des enseignants",
+      "search": "Recherche par nom ou par sujet",
+      "empty": {
+        "title": "Il n'y a pas encore d'enseignants",
+        "description": "Choisissez les membres de votre personnel qui dispenseront les cours. Attribuez-leur ensuite les matières et les classes."
+      },
+      "noMatch": "Aucun enseignant ne correspond à cette recherche",
+      "columns": {
+        "classes": "Enseignant(e) de la classe de",
+        "subjects": "Peut enseigner",
+        "taught": "Enseigne cette année"
+      },
+      "taught": "{subjects} dans {classes}",
+      "subjectCount": "{count}e matière | {count} matières",
+      "classCount": "classe {count} | classes {count}",
+      "more": "+{count} plus",
+      "former": "N'est plus actif",
+      "remove": "Retirer aux enseignants",
+      "removeConfirm": {
+        "title": "Faut-il supprimer {name}de la liste des enseignants ?",
+        "description": "Leur compte reste actif. Ils ne sont plus proposés pour des cours et des séances."
+      },
+      "addForm": {
+        "title": "Ajouter des enseignants",
+        "description": "Les membres du personnel ayant le rôle d'enseignant ont déjà été sélectionnés.",
+        "people": "Les enseignants",
+        "none": "Tous vos collaborateurs figurent déjà sur la liste.",
+        "invite": "Inviter le personnel",
+        "submit": "Ajouter un enseignant {count} | Ajouter des enseignants {count}"
+      },
+      "form": {
+        "subjects": "Matières qu'ils peuvent enseigner",
+        "subjectsHelp": "À utiliser pour proposer la personne la plus appropriée lorsque vous préparez vos cours.",
+        "classes": "Enseignant(e) de la classe de",
+        "classesHelp": "Il tient le registre et consigne les remarques. Dans les classes où il n'y a qu'un seul enseignant, il dispense également tous les cours.",
+        "year": "Cours sur {year}",
+        "yearHelp": "Choisissez une matière, puis toutes les classes dans lesquelles elle est enseignée.",
+        "subject": "Objet",
+        "groups": "Cours",
+        "addSubject": "Ajouter un sujet",
+        "now": "Maintenant {name}",
+        "withLead": "Avec {name}",
+        "noYear": "Mettre en place une année scolaire pour leur dispenser des cours.",
+        "closed": "Cette année scolaire est terminée, ses horaires ne peuvent donc plus être modifiés."
       }
     }
   },
@@ -2868,6 +2931,16 @@
       "loadError": "La carte d'identité n'a pas pu être lue.",
       "notActive": "Les cartes d'identité sont réservées aux élèves actuellement inscrits à l'établissement.",
       "tab": "Carte d'identité"
+    },
+    "summary": {
+      "title": "Résumé",
+      "open": "Ouvrir",
+      "results": "Derniers résultats",
+      "absent": "{absent}, absent ; {late}, en retard ce trimestre",
+      "passed": "{passed} sur {total} ont réussi. {term}",
+      "overdue": "{amount} est en retard",
+      "paid": "{paid} sur {billed} versé",
+      "failed": "Impossible de charger le fichier. Ouvrez-le pour réessayer."
     }
   },
   "attendance": {
@@ -3655,7 +3728,12 @@
       "empty": "Aucun paiement n'a encore été effectué",
       "from": "À compter du",
       "to": "À ce jour",
-      "emptyHint": "Les paiements apparaissent ici dès qu'ils ont été enregistrés."
+      "emptyHint": "Les paiements apparaissent ici dès qu'ils ont été enregistrés.",
+      "loadingOwed": "Vérifier le montant dû…",
+      "owesNothing": "Il n'y a plus rien à payer pour l'instant. Le paiement reste sous forme d'avoir.",
+      "leaves": "Dette de {owed}. La dette de {left} restera due.",
+      "credit": "Doit {owed}. {credit} reste au crédit.",
+      "settles": "Règle toutes ses dettes : {owed}."
     },
     "account": {
       "back": "Toutes les factures",
@@ -3673,7 +3751,12 @@
       "back": "Retour au compte",
       "reversed": "Ce paiement a été annulé",
       "many": "Reçus",
-      "printMany": "Imprimer les reçus"
+      "printMany": "Imprimer les reçus",
+      "for": "Reçu pour",
+      "from": "Reçu de",
+      "paidFor": "Payé par",
+      "credit": "Conservé à titre d'avoir pour la prochaine facture",
+      "thanks": "Merci pour votre paiement. Conservez ce reçu comme justificatif."
     },
     "discount": {
       "action": "Accorder une remise",
@@ -4115,7 +4198,7 @@
       "addLesson": "Ajouter une leçon",
       "closed": "Ce trimestre est terminé, son emploi du temps ne peut donc plus être modifié.",
       "liveHint": "Les enseignants et les familles voient immédiatement vos modifications.",
-      "draftHint": "Choisissez une case pour ajouter une leçon. Personne d'autre ne verra ces leçons tant que vous ne les aurez pas publiées.",
+      "draftHint": "Choisissez une case pour ajouter une leçon, ou faites glisser les leçons pour les déplacer. Personne d'autre ne verra ces leçons tant que vous ne les aurez pas publiées.",
       "noTerm": {
         "title": "Aucune condition pour l'instant",
         "description": "Un emploi du temps est associé à un trimestre. Commencez par ajouter une année scolaire avec ses trimestres.",
@@ -4127,7 +4210,13 @@
       },
       "unsaved": "{count} : modification non encore enregistrée | {count} : modification non encore enregistrée | {count} : modifications non encore enregistrées",
       "unsavedBadge": "Non enregistré",
-      "saveAll": "Enregistrer les modifications"
+      "saveAll": "Enregistrer les modifications",
+      "paletteHint": "Faites-en glisser un dans la semaine. Le chiffre correspond au nombre de cours par semaine.",
+      "notMoved": "Le cours n'a pas été déplacé",
+      "clash": {
+        "teacher": "L'enseignant a {class} en ce moment.",
+        "room": "{class} utilise la salle en ce moment."
+      }
     },
     "lesson": {
       "subject": "Objet",
@@ -4141,7 +4230,10 @@
       "times": "Jours et horaires",
       "timesHint": "Sélectionnez toutes les fois où cette matière est enseignée au cours de la semaine.",
       "apply": "Ajouter à l'emploi du temps",
-      "applyMany": "Ajouter les leçons {count}"
+      "applyMany": "Ajouter les leçons {count}",
+      "teachesSubject": "Enseigne cette matière",
+      "classTeacher": "Enseigne ce cours",
+      "otherTeachers": "Autres enseignants"
     },
     "day": {
       "title": "Journée scolaire",
@@ -4439,7 +4531,10 @@
       "fees_reminders_post": "Envoi de rappels de paiement",
       "platform_schools_status_put": "Modification des droits d'accès d'un établissement scolaire",
       "admin_mail_messages_retry_post": "J'ai de nouveau envoyé un e-mail qui n'est pas arrivé à destination",
-      "admin_numbering_put": "Modification de la numérotation des établissements scolaires"
+      "admin_numbering_put": "Modification de la numérotation des établissements scolaires",
+      "academics_teachers_post": "Ajout d'enseignants",
+      "academics_teachers_put": "A modifié le contenu des cours dispensés par un enseignant",
+      "academics_teachers_delete": "Suppression d'un enseignant"
     },
     "exportLimitTitle": "L'exportation est incomplète",
     "details": "Quelles informations ont été consignées concernant cette modification ?"
@@ -5153,6 +5248,18 @@
       "admin_numbering_put": {
         "title": "Numérotation enregistrée",
         "description": "Les nouvelles fiches utiliseront désormais ce format de numérotation."
+      },
+      "academics_teachers_post": {
+        "title": "Enseignants ajoutés",
+        "description": "Vous pouvez désormais leur attribuer des matières et des cours."
+      },
+      "academics_teachers_put": {
+        "title": "Un enseignant a été sauvé",
+        "description": "Leurs matières et leurs cours sont à jour."
+      },
+      "academics_teachers_delete": {
+        "title": "Enseignant révoqué",
+        "description": "Ils ne sont plus proposés dans le cadre des cours et des séances."
       }
     },
     "failed": {
@@ -5299,7 +5406,10 @@
     "invoiceNote": "Par exemple : le bureau est ouvert jusqu'à 16 h pour les paiements.",
     "numberFormat": "par exemple : INV/ et les éléments ci-dessous",
     "nextNumber": "par exemple 1",
-    "digits": "par exemple 5"
+    "digits": "par exemple 5",
+    "subjectsTaught": "par exemple : mathématiques, sciences intégrées",
+    "classesTaught": "par exemple : JHS 1 A, JHS 2 B",
+    "staffMany": "Sélectionnez une ou plusieurs personnes"
   },
   "confirm": {
     "confirm": {
@@ -5914,7 +6024,12 @@
         "description": "Utilisez une fenêtre normale d'un navigateur à jour. Les fenêtres privées ne le permettent souvent pas."
       },
       "signIn": "Se connecter",
-      "openWithPin": "Saisir le code PIN"
+      "openWithPin": "Saisir le code PIN",
+      "locked": {
+        "title": "Cet appareil est verrouillé",
+        "description": "Saisissez votre code PIN pour accéder au contenu de ce coffre-fort.",
+        "waiting": "1 modification en attente ici. Saisissez votre code PIN pour la consulter et l'envoyer. | {count} modifications en attente ici. Saisissez votre code PIN pour les consulter et les envoyer."
+      }
     },
     "changes": {
       "register": "S'inscrire",
@@ -5926,7 +6041,8 @@
       "choose": "Choisissez",
       "correct": "Correct",
       "open": "Ouvrir",
-      "sendNow": "Envoyer maintenant"
+      "sendNow": "Envoyer maintenant",
+      "held": "Attend que la modification soit effective avant d'être validée."
     },
     "conflict": {
       "title": "Quelles sont les bonnes réponses ?",
@@ -5935,7 +6051,13 @@
       "theirs": "Leur marque",
       "noMark": "Pas de note",
       "reason": "Motif de la modification",
-      "action": "Enregistrer les choix"
+      "action": "Enregistrer les choix",
+      "all": {
+        "mine": "Garde tout ce qui est à moi",
+        "theirs": "Gardez tout ce qui leur appartient"
+      },
+      "minutesLate": "1 minute de retard | {count} minutes de retard",
+      "failed": "Vos choix n'ont pas pu être enregistrés sur cet appareil. Veuillez réessayer."
     },
     "discard": {
       "title": "Ignorer cette modification ?",
@@ -5961,7 +6083,10 @@
       "different": "Les deux codes PIN ne sont pas identiques.",
       "easy": "Ce code PIN est facile à deviner. Choisissez-en un autre.",
       "savedTitle": "Code PIN enregistré",
-      "savedDescription": "Vous pouvez ouvrir le portail sur cet appareil sans connexion Internet."
+      "savedDescription": "Vous pouvez ouvrir le portail sur cet appareil sans connexion Internet.",
+      "notOpen": "Cet appareil n'est pas accessible pour vous. Connectez-vous d'abord à Internet.",
+      "removedTitle": "Code PIN supprimé",
+      "removedDescription": "Cet appareil ne s'allume désormais qu'avec une connexion Internet."
     },
     "clear": {
       "section": "Données relatives à cet appareil",
@@ -5998,7 +6123,12 @@
       "nobody": {
         "title": "Ce terminal ne dispose pas de code PIN",
         "description": "Pour ouvrir le portail sans connexion Internet, connectez-vous d'abord à Internet, puis définissez un code PIN dans la rubrique « Paramètres », sous « Hors ligne »."
-      }
+      },
+      "forgot": "Vous avez oublié votre code PIN ? Connectez-vous via Internet et choisissez-en un nouveau dans la rubrique « Paramètres », sous « Hors ligne »."
+    },
+    "menu": {
+      "works": "Fonctionne sans Internet",
+      "needsInternet": "Nécessite une connexion Internet"
     }
   }
 }

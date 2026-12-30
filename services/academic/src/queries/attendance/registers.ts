@@ -22,10 +22,19 @@ function compareLearners(a: NamedLearner, b: NamedLearner): number {
     || a.admissionNumber.localeCompare(b.admissionNumber);
 }
 
-/** Active classes of a year with their teachers and level, ordered like the Classes page. */
-export async function listRegisterClasses(db: DbClient, tenantId: string, academicYearId: string) {
+/** Active classes of a year (or only a teacher's own) with their teachers and level, ordered like the Classes page. */
+export async function listRegisterClasses(db: DbClient, tenantId: string, academicYearId: string, teacherId?: string) {
   const rows = await db.query.classGroups.findMany({
-    where: { tenantId, academicYearId, status: "active" },
+    where: {
+      tenantId,
+      academicYearId,
+      status: "active",
+      ...(teacherId
+        ? {
+            teachers: { userId: teacherId },
+          }
+        : {}),
+    },
     columns: {
       id: true,
       name: true,

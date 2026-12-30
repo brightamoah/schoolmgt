@@ -117,7 +117,7 @@ See [Identity & access](identity-and-access.md) for the full model. Summary:
 - Portal re-validates every request with `identity-service` (30 s cache): revocation, suspension
   and role changes apply within 30 s.
 - Rate limits on every auth endpoint (see section 3); identity throttles reset/verification mail.
-- Not yet implemented: audit events for auth actions.
+- Sign-in and account changes are recorded in the audit log.
 - Step-up authentication for money, roles, transcripts, bulk export.
 - SCIM provisioning/deprovisioning.
 - Break-glass with ticket, MFA, time bound, audit.
@@ -187,7 +187,8 @@ target once payment/SMS providers are added.
 - **Mail encryption key:** rotate via `NITRO_MAIL_ENCRYPTION_KEY` + `NITRO_MAIL_ENCRYPTION_KEY_VERSION`,
   keeping old keys in `NITRO_MAIL_ENCRYPTION_PREVIOUS_KEYS` until rows are re-encrypted.
 - **Session sealing secret** (`NUXT_APP_SECRET`, from which `nuxt-auth-utils` derives the cookie key):
-  rotating it logs every user out. Escrow it with
+  rotating it logs every user out. It also protects what devices keep: put the old value in
+  `NUXT_PREVIOUS_APP_SECRET` for 7 days, so unsent changes can still be opened. Escrow it with
   the mail master key; the mail key must be escrowed so restored ciphertexts remain decryptable.
 - Secrets are validated at server start (fail closed), never required at build time.
 - Least privilege: one secret per provider/service; no shared "master" tokens.

@@ -50,6 +50,8 @@ const { showResult } = useServerToast();
 const savedOnDevice = useSavedOnDevice();
 const { online, saveAssessment, queuedAssessment } = useOffline();
 const saving = ref<boolean>(false);
+/** The school does not have it yet, so its class and subject can still be corrected. */
+const unsent = computed<boolean>(() => Boolean(assessment && queuedAssessment(assessment.id)));
 /** Why it was not saved, shown in the form. */
 const problem = ref<{ title: string; description: string } | null>(null);
 
@@ -69,6 +71,8 @@ const state = reactive<State>(defaults());
 watch(open, (value) => {
   if (!value) return;
   Object.assign(state, defaults());
+  // Its class may have been closed in the meantime: then another one has to be chosen.
+  if (unsent.value && !classes.some(item => item.id === state.classId)) state.classId = undefined;
   problem.value = null;
   chooseCourse();
   chooseComponent();
@@ -107,7 +111,7 @@ const componentItems = computed<SelectMenuItem[]>(() =>
 /** Leaves out a subject the class does not offer this person, and picks the only one there is. */
 function chooseCourse() {
   const list = classCourses.value;
-  if (!assessment && state.courseId && !list.some(item => item.id === state.courseId)) state.courseId = undefined;
+  if ((!assessment || unsent.value) && state.courseId && !list.some(item => item.id === state.courseId)) state.courseId = undefined;
   if (!state.courseId && list.length === 1) state.courseId = list[0]!.id;
 }
 function chooseComponent() {
@@ -194,8 +198,9 @@ async function submit() {
   if (assessment && !(await confirmSave(assessment.title))) return;
   problem.value = null;
   const draft = draftAssessment();
-  // One the server already has is changed there.
-  if (draft && (!assessment || queuedAssessment(assessment.id))) {
+  // One the server already has is changed there, and one it does not have never is.
+  if (unsent.value && !draft) return;
+  if (draft && (!assessment || unsent.value)) {
     saving.value = true;
     try {
       if (await saveOnDevice(draft)) return;
@@ -257,7 +262,7 @@ async function submit() {
               :placeholder="t('placeholders.choose')"
               :items="classItems"
               value-key="value"
-              :disabled="Boolean(assessment)"
+              :disabled="Boolean(assessment) && !unsent"
               class="w-full"
             />
           </UFormField>
@@ -271,7 +276,7 @@ async function submit() {
               v-model="state.courseId"
               :items="courseItems"
               value-key="value"
-              :disabled="Boolean(assessment)"
+              :disabled="Boolean(assessment) && !unsent"
               :placeholder="t('assessment.form.pickCourse', { course: terms.course.toLowerCase() })"
               class="w-full"
             />

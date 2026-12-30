@@ -56,11 +56,11 @@ const axis = (value: number) => formatMoneyCompact(value, summary.currency, loca
 
 <template>
   <div class="space-y-4">
-    <dl class="surface grid grid-cols-2 overflow-hidden rounded-xl lg:grid-cols-4 lg:divide-x lg:divide-default">
+    <dl class="surface grid grid-cols-1 overflow-hidden rounded-xl max-sm:divide-y max-sm:divide-default sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-default">
       <div
         v-for="stat in stats"
         :key="stat.key"
-        class="space-y-1 p-5"
+        class="min-w-0 max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:justify-between max-sm:gap-x-3 max-sm:px-5 max-sm:py-3 sm:space-y-1 sm:p-5"
       >
         <dt class="flex items-center gap-2 text-sm text-muted">
           <UIcon
@@ -71,13 +71,13 @@ const axis = (value: number) => formatMoneyCompact(value, summary.currency, loca
           {{ t(`fees.stats.${stat.key}`) }}
         </dt>
 
-        <dd class="text-xl font-semibold tracking-tight text-highlighted tabular-nums sm:text-2xl">
+        <dd class="text-lg font-semibold tracking-tight text-highlighted tabular-nums sm:text-2xl">
           {{ stat.value }}
         </dd>
 
         <dd
           v-if="stat.key === 'owed'"
-          class="text-xs text-muted"
+          class="text-xs text-muted max-sm:w-full"
         >
           {{ t("fees.stats.learnersOwing", { count: summary.learners_owing }) }}
         </dd>
@@ -86,26 +86,31 @@ const axis = (value: number) => formatMoneyCompact(value, summary.currency, loca
 
     <div
       v-if="charts && summary.collected_minor > 0"
-      class="grid gap-4 lg:grid-cols-12"
+      class="grid grid-cols-1 gap-4 lg:grid-cols-12"
     >
-      <article class="surface space-y-4 p-5 lg:col-span-8">
+      <article class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-8">
         <h3 class="font-semibold text-highlighted">
           {{ t("fees.overview.byMonth") }}
         </h3>
 
-        <UChart
-          type="bar"
-          :data="months"
-          index="month"
-          :categories="[{ key: 'amount', label: t('fees.stats.collected'), color: 'primary' }]"
-          :format="axis"
-          :height="240"
-          :legend="false"
-          :aria-label="t('fees.overview.byMonth')"
-        />
+        <ChartFill
+          v-slot="{ height }"
+          :min="240"
+        >
+          <UChart
+            type="bar"
+            :data="months"
+            index="month"
+            :categories="[{ key: 'amount', label: t('fees.stats.collected'), color: 'primary' }]"
+            :format="axis"
+            :height="height"
+            :legend="false"
+            :aria-label="t('fees.overview.byMonth')"
+          />
+        </ChartFill>
       </article>
 
-      <article class="surface space-y-4 p-5 lg:col-span-4">
+      <article class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-4">
         <h3 class="font-semibold text-highlighted">
           {{ t("fees.overview.byMethod") }}
         </h3>

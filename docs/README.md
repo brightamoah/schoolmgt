@@ -156,7 +156,7 @@ flowchart LR
 6. **Security, privacy and accessibility are release gates.**
 7. **Build for failure** — a failed notification, reporting or AI dependency must never block enrolment, attendance or payment capture.
 8. **Cloudflare is the platform, not the whole stack** — PostgreSQL, identity and money movement are deliberate, reviewed exceptions (see section 5).
-9. **Offline first** — almost every operation works without internet and reaches the cloud later ([ADR-0014](adr/0014-offline-first.md)). Not built yet; it is the first part of the [feature roadmap](plans/roadmap/feature-roadmap.md).
+9. **Offline first** — almost every operation works without internet and reaches the cloud later ([ADR-0014](adr/0014-offline-first.md)). Built for registers, assessments, marks and reading the timetable; the rest follows the [feature roadmap](plans/roadmap/feature-roadmap.md).
 
 ---
 

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { PaymentListResponse } from "@athena/contracts";
+import type { InvoiceDesign, PaymentListResponse } from "@athena/contracts";
 
 /** Receipts to print together: the payments in `ids`, or everything a filter finds. */
 definePageMeta({
@@ -48,6 +48,16 @@ const { data, status, error, refresh } = useFetch<PaymentListResponse>("/api/fee
   immediate: Boolean(schoolId.value),
 });
 useWhenSchoolKnown(schoolId, [refresh]);
+const { data: designData } = useCachedFetch<{ data: InvoiceDesign }>("/api/fees/invoice-design", {
+  key: () => `invoice-design-${schoolId.value}`,
+  query: { institution_id: schoolId },
+  immediate: Boolean(schoolId.value),
+});
+useHead({
+  style: [
+    { key: "receipt-paper", innerHTML: "@page { size: A5; margin: 0; }", tagPriority: "low" },
+  ],
+});
 const payments = computed(() => data.value?.data ?? []);
 const total = computed<number>(() => data.value?.meta.total ?? 0);
 const loading = computed<boolean>(() => (status.value === "pending" || status.value === "idle") && !data.value);
@@ -67,7 +77,8 @@ const loading = computed<boolean>(() => (status.value === "pending" || status.va
       </div>
 
       <AppPdfActions
-        sheets=".print-sheet"
+        sheets=".sheet-frame > .sheet"
+        :options="{ paper: 'a5', fillPage: true }"
         :name="t('fees.receipt.many')"
         :disabled="payments.length === 0"
       />
@@ -101,15 +112,15 @@ const loading = computed<boolean>(() => (status.value === "pending" || status.va
         class="flex justify-end print:hidden"
       />
 
-      <div class="light space-y-6 print:space-y-0">
+      <FeesSheetFrame paper="a5">
         <FeesReceipt
           v-for="payment in payments"
           :key="payment.id"
           :payment="payment"
           :institution="institution"
-          class="break-after-page last:break-after-auto print:border-0 print:shadow-none"
+          :design="designData?.data"
         />
-      </div>
+      </FeesSheetFrame>
     </template>
   </div>
 </template>

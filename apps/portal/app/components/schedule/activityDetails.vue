@@ -12,6 +12,7 @@ const open = defineModel<boolean>("open", { default: false });
 const { t, locale } = useI18n();
 const confirm = useConfirm();
 const { run, pending } = useApiAction();
+const { online } = useOffline();
 
 const facts = computed(() => {
   const { starts_on: from, ends_on: to, starts_at: start, ends_at: end } = activity;
@@ -118,6 +119,7 @@ async function remove() {
             color="error"
             variant="ghost"
             :loading="pending"
+            :disabled="!online"
             @click="remove"
           />
 
@@ -126,6 +128,7 @@ async function remove() {
             icon="i-lucide-pencil"
             color="neutral"
             variant="outline"
+            :disabled="!online"
             @click="edit"
           />
         </div>

@@ -1278,7 +1278,8 @@
     "NUMBER_USED": "El número {number} ya se ha utilizado. Elige un número superior.",
     "NUMBERS_USED": "Los siguientes números ya se han utilizado todos. Elige un número siguiente más alto.",
     "CHANGE_ID_USED": "Este cambio no se podía distinguir de otro. Vuelve a realizar el cambio.",
-    "CHANGE_OF_SOMEONE_ELSE": "Otra persona ha realizado este cambio en este dispositivo. Esa persona tiene que iniciar sesión para enviarlo."
+    "CHANGE_OF_SOMEONE_ELSE": "Otra persona ha realizado este cambio en este dispositivo. Esa persona tiene que iniciar sesión para enviarlo.",
+    "TEACHER_NOT_FOUND": "Esta persona no figura en la lista de profesores."
   },
   "recordUses": {
     "lessons": "clases del horario",
@@ -1880,7 +1881,8 @@
       "programmes": "Programas",
       "subjects": "Temas",
       "classes": "Clases",
-      "houses": "Casas"
+      "houses": "Casas",
+      "teachers": "Profesores"
     },
     "school": "Colegio",
     "loadError": "No se ha podido cargar.",
@@ -2012,7 +2014,9 @@
         "activeHint": "Los niveles ocultos no se pueden elegir para las nuevas clases.",
         "stage": "Escenario",
         "exam": "Examen al final",
-        "examHint": "Por ejemplo, el BECE, el WASSCE, el IGCSE o el Bachillerato."
+        "examHint": "Por ejemplo, el BECE, el WASSCE, el IGCSE o el Bachillerato.",
+        "teaching": "¿Quién imparte las clases?",
+        "teachingUsual": "Como es habitual en esta etapa ({mode})"
       },
       "setUpTitle": "Configurar {levels}",
       "setUpDescription": "Selecciona las etapas que ofrece este centro educativo y el nombre de cada una de ellas. Más adelante podrás cambiar los nombres, reordenarlas u ocultarlas.",
@@ -2134,9 +2138,15 @@
         },
         "subjects": {
           "title": "Profesores de asignaturas",
-          "description": "Solo introducen las notas de sus propias asignaturas. Los tutores pueden introducir las notas de todas las asignaturas.",
+          "description": "Introducen las calificaciones de sus propios alumnos.",
           "choose": "Elige asignaturas",
           "add": "Añadir profesor de la asignatura"
+        },
+        "noTeachers": "Todavía no hay nadie en tu lista de profesores.",
+        "goToTeachers": "Profesores de Open",
+        "hint": {
+          "class_teacher": "Aquí, el tutor imparte todas las asignaturas. Solo se incorpora un profesor de asignatura específica para aquellas materias que imparte otra persona, como el francés.",
+          "subject_teachers": "Aquí cada asignatura tiene su propio profesor. El tutor se encarga del registro de asistencia, de las observaciones y de las asignaturas que no tienen profesor."
         }
       },
       "subjectTeachers": "{count}, profesor de la asignatura | {count}, profesores de la asignatura"
@@ -2231,6 +2241,59 @@
           "one": "Módulo",
           "many": "Módulos"
         }
+      }
+    },
+    "teachingModes": {
+      "class_teacher": "Un profesor por cada asignatura",
+      "subject_teachers": "Un profesor para cada asignatura"
+    },
+    "teachers": {
+      "title": "Profesores",
+      "description": "Solo estas personas están disponibles para impartir clases, asignaturas y sesiones.",
+      "add": "Añadir profesores",
+      "search": "Buscar por nombre o tema",
+      "empty": {
+        "title": "Aún no hay profesores",
+        "description": "Elige qué miembros de tu plantilla impartirán clases. A continuación, asígnales las asignaturas y las clases."
+      },
+      "noMatch": "No hay ningún profesor que coincida con esta búsqueda",
+      "columns": {
+        "classes": "Profesor tutor de",
+        "subjects": "Puede dar clases",
+        "taught": "Imparte clases este año"
+      },
+      "taught": "{subjects} en {classes}",
+      "subjectCount": "{count} tema | {count} temas",
+      "classCount": "Clase {count} | Clases {count}",
+      "more": "+{count} más",
+      "former": "Ya no está activo",
+      "remove": "Retirar a los profesores",
+      "removeConfirm": {
+        "title": "¿Se debe eliminar {name}de la lista de profesores?",
+        "description": "Su cuenta sigue activa. Ya no se les ofrecen clases ni cursos."
+      },
+      "addForm": {
+        "title": "Añadir profesores",
+        "description": "El personal con el rol de «Profesor» ya ha sido seleccionado.",
+        "people": "El personal docente",
+        "none": "Todo tu personal ya figura en la lista.",
+        "invite": "Invitar al personal",
+        "submit": "Añadir profesor {count} | Añadir profesores {count}"
+      },
+      "form": {
+        "subjects": "Asignaturas que pueden impartir",
+        "subjectsHelp": "Se utiliza para sugerir a la persona adecuada a la hora de planificar las clases.",
+        "classes": "Profesor tutor de",
+        "classesHelp": "Lleva el registro y anota los comentarios. En las clases con un solo profesor, también imparte todas las asignaturas.",
+        "year": "Lecciones en {year}",
+        "yearHelp": "Elige una asignatura y, a continuación, todas las clases en las que se imparte.",
+        "subject": "Asunto",
+        "groups": "Clases",
+        "addSubject": "Añadir asunto",
+        "now": "Ahora {name}",
+        "withLead": "Con {name}",
+        "noYear": "Establecer un curso académico para impartirles clases.",
+        "closed": "Este curso académico ya ha finalizado, por lo que no se pueden modificar las clases."
       }
     }
   },
@@ -2868,6 +2931,16 @@
       "loadError": "No se ha podido cargar la tarjeta de identificación.",
       "notActive": "Las tarjetas de identificación son solo para los alumnos que están actualmente en el centro.",
       "tab": "Tarjeta de identificación"
+    },
+    "summary": {
+      "title": "Resumen",
+      "open": "Abrir",
+      "results": "Últimos resultados",
+      "absent": "{absent}, ausente; {late}, ha llegado tarde este trimestre",
+      "passed": "{passed} de {total} alumnos han aprobado. {term}",
+      "overdue": "{amount} está vencido",
+      "paid": "{paid} de {billed} pagado",
+      "failed": "No se ha podido cargar. Ábrelo para volver a intentarlo."
     }
   },
   "attendance": {
@@ -3655,7 +3728,12 @@
       "empty": "Aún no se han realizado pagos",
       "from": "Desde el día",
       "to": "Hasta la fecha",
-      "emptyHint": "Los pagos aparecen aquí una vez que se han contabilizado."
+      "emptyHint": "Los pagos aparecen aquí una vez que se han contabilizado.",
+      "loadingOwed": "Comprobar lo que se debe…",
+      "owesNothing": "Ahora no se debe nada. El pago se mantiene como crédito.",
+      "leaves": "Se debe {owed}. {left} seguirá pendiente de pago.",
+      "credit": "Deuda: {owed}. {credit} se mantiene como crédito.",
+      "settles": "Paga todo lo que debe: {owed}."
     },
     "account": {
       "back": "Todas las facturas",
@@ -3673,7 +3751,12 @@
       "back": "Volver a la cuenta",
       "reversed": "Este pago se ha anulado",
       "many": "Recibos",
-      "printMany": "Imprimir recibos"
+      "printMany": "Imprimir recibos",
+      "for": "Recibido para",
+      "from": "Recibido de",
+      "paidFor": "Pagado por",
+      "credit": "Se retiene como crédito para la próxima factura",
+      "thanks": "Gracias por tu pago. Guarda este recibo como justificante."
     },
     "discount": {
       "action": "Ofrecer un descuento",
@@ -4115,7 +4198,7 @@
       "addLesson": "Añadir una lección",
       "closed": "Este trimestre ya ha finalizado, por lo que su horario ya no puede modificarse.",
       "liveHint": "Los profesores y las familias ven vuestros cambios al instante.",
-      "draftHint": "Elige un recuadro para añadir una lección. Nadie más verá las lecciones hasta que las publiques.",
+      "draftHint": "Elige un recuadro para añadir una lección, o arrastra las lecciones para cambiarlas de sitio. Nadie más verá las lecciones hasta que las publiques.",
       "noTerm": {
         "title": "Aún no hay condiciones",
         "description": "Un horario pertenece a un período lectivo. Añade primero un curso académico con sus períodos lectivos.",
@@ -4127,7 +4210,13 @@
       },
       "unsaved": "{count}: el cambio aún no se ha guardado | {count}: el cambio aún no se ha guardado | {count}: los cambios aún no se han guardado",
       "unsavedBadge": "No guardado",
-      "saveAll": "Guardar cambios"
+      "saveAll": "Guardar cambios",
+      "paletteHint": "Arrastra uno a la semana. El número indica el número de clases por semana.",
+      "notMoved": "La clase no se ha trasladado",
+      "clash": {
+        "teacher": "El profesor tiene {class} en este momento.",
+        "room": "{class} está utilizando la sala en este momento."
+      }
     },
     "lesson": {
       "subject": "Asunto",
@@ -4141,7 +4230,10 @@
       "times": "Días y horarios",
       "timesHint": "Selecciona todas las veces que se imparta esta asignatura a lo largo de la semana.",
       "apply": "Añadir al horario",
-      "applyMany": "Añadir lecciones de {count}"
+      "applyMany": "Añadir lecciones de {count}",
+      "teachesSubject": "Imparte esta asignatura",
+      "classTeacher": "Imparte esta asignatura",
+      "otherTeachers": "Otros profesores"
     },
     "day": {
       "title": "Día escolar",
@@ -4439,7 +4531,10 @@
       "fees_reminders_post": "Se han enviado recordatorios de pago",
       "platform_schools_status_put": "Se ha modificado el acceso de un colegio",
       "admin_mail_messages_retry_post": "Me ha vuelto a fallar el envío del correo electrónico",
-      "admin_numbering_put": "Se ha modificado la numeración de los colegios"
+      "admin_numbering_put": "Se ha modificado la numeración de los colegios",
+      "academics_teachers_post": "Se han incorporado nuevos profesores",
+      "academics_teachers_put": "Ha cambiado lo que enseña un profesor",
+      "academics_teachers_delete": "Se ha eliminado a un profesor"
     },
     "exportLimitTitle": "La exportación está incompleta",
     "details": "¿Qué se registró en relación con este cambio?"
@@ -5153,6 +5248,18 @@
       "admin_numbering_put": {
         "title": "Numeración guardada",
         "description": "A partir de ahora, los nuevos registros utilizarán este formato de numeración."
+      },
+      "academics_teachers_post": {
+        "title": "Se han añadido profesores",
+        "description": "Ahora puedes asignarles asignaturas y clases."
+      },
+      "academics_teachers_put": {
+        "title": "El profesor se salvó",
+        "description": "Sus asignaturas y clases están actualizadas."
+      },
+      "academics_teachers_delete": {
+        "title": "Se ha destituido al profesor",
+        "description": "Ya no se ofrecen para clases ni cursos."
       }
     },
     "failed": {
@@ -5299,7 +5406,10 @@
     "invoiceNote": "Por ejemplo: La oficina está abierta hasta las 16:00 h para realizar pagos.",
     "numberFormat": "p. ej., INV/ y las partes que aparecen a continuación",
     "nextNumber": "p. ej., 1",
-    "digits": "p. ej., 5"
+    "digits": "p. ej., 5",
+    "subjectsTaught": "p. ej., Matemáticas, Ciencias integradas",
+    "classesTaught": "p. ej., 1.º de ESO A, 2.º de ESO B",
+    "staffMany": "Elige una o varias personas"
   },
   "confirm": {
     "confirm": {
@@ -5914,7 +6024,12 @@
         "description": "Utiliza una ventana normal de un navegador actualizado. Las ventanas privadas suelen no permitirlo."
       },
       "signIn": "Iniciar sesión",
-      "openWithPin": "Introduce el PIN"
+      "openWithPin": "Introduce el PIN",
+      "locked": {
+        "title": "Este dispositivo está bloqueado",
+        "description": "Introduce tu PIN para abrir lo que hay guardado aquí.",
+        "waiting": "Hay 1 cambio pendiente aquí. Introduce tu PIN para verlo y enviarlo. | {count} Hay cambios pendientes aquí. Introduce tu PIN para verlos y enviarlos."
+      }
     },
     "changes": {
       "register": "Registrarse",
@@ -5926,7 +6041,8 @@
       "choose": "Elige",
       "correct": "Correcto",
       "open": "Abrir",
-      "sendNow": "Enviar ahora"
+      "sendNow": "Enviar ahora",
+      "held": "Espera hasta que se produzca el cambio antes de que se haga efectivo."
     },
     "conflict": {
       "title": "¿Qué respuestas son correctas?",
@@ -5935,7 +6051,13 @@
       "theirs": "Su marca",
       "noMark": "Sin nota",
       "reason": "Motivo del cambio",
-      "action": "Guardar opciones"
+      "action": "Guardar opciones",
+      "all": {
+        "mine": "Quédate con todo lo mío",
+        "theirs": "Quédate con todo lo suyo"
+      },
+      "minutesLate": "1 minuto de retraso | {count} minutos de retraso",
+      "failed": "No se han podido guardar tus opciones en este dispositivo. Inténtalo de nuevo."
     },
     "discard": {
       "title": "¿Deseas descartar este cambio?",
@@ -5961,7 +6083,10 @@
       "different": "Los dos códigos PIN no son iguales.",
       "easy": "Este PIN es fácil de adivinar. Elige otro.",
       "savedTitle": "PIN guardado",
-      "savedDescription": "Puedes abrir el portal en este dispositivo sin conexión a Internet."
+      "savedDescription": "Puedes abrir el portal en este dispositivo sin conexión a Internet.",
+      "notOpen": "Este dispositivo no está disponible para ti. Inicia sesión primero a través de Internet.",
+      "removedTitle": "Se ha eliminado el PIN",
+      "removedDescription": "Ahora este dispositivo solo se enciende con conexión a Internet."
     },
     "clear": {
       "section": "Datos sobre este dispositivo",
@@ -5998,7 +6123,12 @@
       "nobody": {
         "title": "Este dispositivo no tiene código PIN",
         "description": "Para abrir el portal sin conexión a Internet, primero inicia sesión con una conexión y configura un PIN en «Configuración», en la sección «Sin conexión»."
-      }
+      },
+      "forgot": "¿Has olvidado tu PIN? Inicia sesión a través de Internet y elige uno nuevo en «Configuración», en la sección «Sin conexión»."
+    },
+    "menu": {
+      "works": "Funciona sin conexión a Internet",
+      "needsInternet": "Requiere conexión a Internet"
     }
   }
 }

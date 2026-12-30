@@ -101,7 +101,7 @@ flowchart TB
 | **Data / analytics**            | [Data architecture](architecture/data/data-architecture.md) → [DB conventions](architecture/data/database-conventions.md) → [Core schema](architecture/data/schema-core.md) → [Finance & assessment schema](architecture/data/schema-finance-assessment.md) → [Operations schema](architecture/data/schema-operations.md) → [Domain model](architecture/domain/domain-model.md)                                                                                                             |
 | **Compliance / auditor**        | [Threat model, privacy & compliance](architecture/security/threat-model-privacy-compliance.md) → [Security architecture](architecture/security/security-architecture.md) → [Audit requirements](plans/product/requirements.md#216-audit-aud) → [Data retention](architecture/data/data-architecture.md#6-data-lifecycle)                                                                                                                                         |
 | **Integrator / partner**        | [API & event contracts](architecture/api/api-and-event-contracts.md) → [Extensibility](architecture/system/extensibility.md) → [Service catalog](architecture/system/service-catalog.md) → [Security](architecture/security/security-architecture.md)                                                                                                                                                                                                       |
-| **Customer success / training** | [Vision & scope](plans/product/vision-and-scope.md) → [Requirements](plans/product/requirements.md) → [SDLC pilot & UAT](plans/delivery/sdlc-plan.md#9-phase-6--pilot--uat) → [Roadmap](plans/roadmap/roadmap-risks-cost.md) → [Operations](architecture/domain/operations-and-engagement.md)                                                                                                                                                                 |
+| **Customer success / training** | [Vision & scope](plans/product/vision-and-scope.md) → [Requirements](plans/product/requirements.md) → [SDLC pilot & UAT](plans/delivery/sdlc-plan.md#phase-6-pilot-uat) → [Roadmap](plans/roadmap/roadmap-risks-cost.md) → [Operations](architecture/domain/operations-and-engagement.md)                                                                                                                                                                 |
 
 ### By SDLC phase
 
@@ -113,7 +113,7 @@ flowchart TB
 | **3 Core MVP**     | [Domain model](architecture/domain/domain-model.md), [Academics](architecture/domain/academics-and-assessment.md), [Finance](architecture/domain/finance.md), [Core schema](architecture/data/schema-core.md), [Finance schema](architecture/data/schema-finance-assessment.md), [API](architecture/api/api-and-event-contracts.md)                 |
 | **4 Expansion**    | [Operations & engagement](architecture/domain/operations-and-engagement.md), [Operations schema](architecture/data/schema-operations.md), [Extensibility](architecture/system/extensibility.md), [Frontend](architecture/system/frontend-architecture.md)                                                           |
 | **5 Hardening**    | [Security architecture](architecture/security/security-architecture.md), [Threat model](architecture/security/threat-model-privacy-compliance.md), [Test strategy](testing/test-strategy.md), [Observability & DR](operations/observability-sre-dr.md)                                                    |
-| **6 Pilot & UAT**  | [SDLC phase 6](plans/delivery/sdlc-plan.md#9-phase-6--pilot--uat), [Test strategy UAT](testing/test-strategy.md#14-uat), [Data migration](plans/delivery/sdlc-plan.md#15-data-migration-strategy)                                                                                                      |
+| **6 Pilot & UAT**  | [SDLC phase 6](plans/delivery/sdlc-plan.md#phase-6-pilot-uat), [Test strategy UAT](testing/test-strategy.md#14-uat), [Data migration](plans/delivery/sdlc-plan.md#15-data-migration-strategy)                                                                                                      |
 | **7 GA & operate** | [Observability & DR](operations/observability-sre-dr.md), [Roadmap](plans/roadmap/roadmap-risks-cost.md), [Security](architecture/security/security-architecture.md), [Compliance](architecture/security/threat-model-privacy-compliance.md)                                                                    |
 
 ## 4. Fast lookup — “I need to know…”
@@ -262,6 +262,8 @@ flowchart TB
 | [0011](adr/0011-strict-typescript-policy.md)         | Strict TypeScript policy                    |
 | [0012](adr/0012-self-hosted-auth-nuxt-auth-utils.md) | Self-hosted auth with nuxt-auth-utils       |
 | [0013](adr/0013-internal-service-authentication.md)  | Internal service authentication             |
+| [0014](adr/0014-offline-first.md)                  | Offline first                               |
+| [0015](adr/0015-fewer-services.md)                 | Fewer services                              |
 
 ## 6. Conventions for using the map
 

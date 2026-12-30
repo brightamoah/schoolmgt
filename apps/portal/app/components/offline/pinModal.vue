@@ -38,7 +38,10 @@ async function save() {
   }
   saving.value = true;
   try {
-    await changePin(pin.value.join(""));
+    if (!await changePin(pin.value.join(""))) {
+      errorMessage.value = t("offline.pin.notOpen");
+      return;
+    }
     open.value = false;
     show({
       kind: "success",

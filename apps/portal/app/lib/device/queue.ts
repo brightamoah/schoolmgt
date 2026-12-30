@@ -37,6 +37,11 @@ export interface ChangeKind<P, R, C> {
   reconcile: (payload: P, code: string) => Promise<Reconciled<P, C> | null>;
   /** Prepares the next change of the same record, now that `sent` was answered with `result`. */
   follow: (next: P, sent: P, result: R) => Reconciled<P, C>;
+  /**
+   * Brings a later, unsent change of the same record up to date when the content of the one before it was
+   * changed from `before` to `after`, so it does not bring back what was just settled.
+   */
+  rebase?: (next: P, before: P, after: P) => P;
   /** The record (`kind:target`) that has to reach the server first, when it is still on this device. */
   needs?: (payload: P) => string;
 }
@@ -176,9 +181,12 @@ export function createChangeQueue({
 
   const list = async () => (await load()).map(entry => entry.change);
 
-  /** Removes a change and what was built on it: later changes of the same record, and what needs it. */
+  /**
+   * Removes a change and what was built on it: later changes of the same record, and what needs it. Waits
+   * while changes are being sent, so nothing disappears that the server is saving.
+   */
   async function discard(id: string): Promise<void> {
-    await edit(async () => {
+    await locked(`athena-send-${owner}`, () => edit(async () => {
       const entries = await load();
       const from = entries.findIndex(entry => entry.change.id === id);
       if (from === -1) return;
@@ -187,7 +195,7 @@ export function createChangeQueue({
         .filter(({ change }, index) => (index >= from && recordOf(change) === record)
           || kinds[change.kind]!.needs?.(change.payload) === record)
         .map(remove));
-    });
+    }));
     changed();
   }
 
@@ -202,10 +210,25 @@ export function createChangeQueue({
 
   async function update(id: string, edited: (change: QueuedChange) => QueuedChange): Promise<QueuedChange | null> {
     return edit(async () => {
-      const entry = (await load()).find(item => item.change.id === id);
+      const entries = await load();
+      const at = entries.findIndex(item => item.change.id === id);
+      const entry = entries[at];
       if (!entry) return null;
       const change = edited(entry.change);
-      await store.write([await put({ key: entry.key, change })]);
+      const { rebase } = kinds[change.kind]!;
+      const later = rebase && change.payload !== entry.change.payload
+        ? entries.slice(at + 1).filter(item => recordOf(item.change) === recordOf(change) && !item.change.attempted)
+        : [];
+      await store.write(await Promise.all([
+        put({ key: entry.key, change }),
+        ...later.map(item => put({
+          key: item.key,
+          change: {
+            ...item.change,
+            payload: rebase!(item.change.payload, entry.change.payload, change.payload),
+          },
+        })),
+      ]));
       return change;
     });
   }

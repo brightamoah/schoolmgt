@@ -16,6 +16,15 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   const { user, clear } = useUserSession();
   const send = window.fetch.bind(window);
 
+  /** The server names a blocked account in a cookie, on whatever answer notices it first. */
+  async function removeBlocked() {
+    const blocked = new RegExp(`(?:^|; )${BLOCKED_COOKIE}=([\\w-]+)`).exec(document.cookie)?.[1];
+    if (!blocked) return;
+    document.cookie = `${BLOCKED_COOKIE}=; path=/; max-age=0`;
+    await offline.removePerson(blocked);
+  }
+  void removeBlocked();
+
   let checkedAt = 0;
   /** One part of the server failing is not the same as no connection, so that is asked separately. */
   function checkSoon() {
@@ -74,6 +83,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       return await fromDevice() ?? response;
     }
     offline.online.value = true;
+    void removeBlocked();
     if (reads && response.ok) {
       void response.clone().json().then(answer => offline.keepAnswer(url, answer), () => undefined);
     }
@@ -110,7 +120,12 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     }, { immediate: true });
   });
 
-  window.addEventListener("online", () => void offline.send());
+  // The files of the page may be more than the browser lists by default (`utils/appFiles.ts`).
+  performance.setResourceTimingBufferSize(2000);
+  window.addEventListener("online", () => {
+    void offline.send();
+    if (canWorkOffline(user.value)) void prepareAppFiles();
+  });
   window.addEventListener("offline", () => {
     offline.online.value = false;
   });

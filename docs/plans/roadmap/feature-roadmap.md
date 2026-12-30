@@ -353,9 +353,9 @@ Until then staff record payments by hand, and nothing in stages 1 to 11 waits fo
 | 5 | One WhatsApp number for Athena, or one per school? | Stage 7 | One per school, because families know their school. Each needs Meta's verification |
 | 6 | May leaders read conversations between teachers and guardians? | Stage 7 | Only after a report, with a reason, and it is logged |
 | 7 | When do we move to the paid Workers plan? | First real school | Before real learner or staff data goes in |
-| 8 | How long may a device work without contact? | Stage 1 | 7 days, changeable per school |
+| 8 | How long may a device work without contact? | Stage 1 | Decided: 7 days. Changing it per school is not built |
 | 9 | May sensitive records (salaries, health, safeguarding) be on devices? | Stage 1 | Only on devices an administrator approves |
-| 10 | Own sync code, or an existing library? | Stage 1 | Compare first; a small library for the browser database at least |
+| 10 | Own sync code, or an existing library? | Stage 1 | Decided: own sync code, with Dexie for the browser database |
 
 ## 19. Not planned
 

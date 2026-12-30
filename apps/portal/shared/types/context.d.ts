@@ -14,6 +14,8 @@ type PortalContext = {
   cloudflareEnv?: Record<string, unknown>;
   /** Who made the request, for the audit log. */
   auditActor?: { id: string; name: string };
+  /** The session belongs to somebody the school blocked (`utils/session.ts`). */
+  accountBlocked?: boolean;
   /** The request only previewed a change, so there is nothing to record. */
   auditSkip?: boolean;
   /** What the audit log shows for a route that changed several entries at once. */

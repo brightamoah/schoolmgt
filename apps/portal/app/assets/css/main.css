@@ -521,6 +521,22 @@ h3 {
 }
 
 /* Drag and drop (components/form/sortableList.vue): the entry's new place, and the copy under the pointer. */
+/* The lesson under the pointer while a timetable is rearranged (useTimetableDrag). */
+.timetable-ghost {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 100;
+  margin: 0;
+  background-color: var(--ui-bg-elevated);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  cursor: grabbing;
+  pointer-events: none;
+}
+
+.timetable-ghost.bg-tone {
+  background-color: color-mix(in oklab, var(--tone) 30%, var(--ui-bg));
+}
+
 .sortable-placeholder {
   opacity: 0.35;
 }

@@ -4,6 +4,7 @@ import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { readValidatedBody } from "nitro/h3";
 import { insertClasses, takenClassCodes } from "../../../../../queries/academic/classes";
+import { listLevels } from "../../../../../queries/academic/levels";
 import { assertClassReferences } from "../../../../../utils/classes";
 import { getDatabase } from "../../../../../utils/db";
 import { academicErrors, assertCodesFree, rethrowUnique } from "../../../../../utils/errors";
@@ -42,7 +43,7 @@ export default defineHandler(async (event): Promise<{ data: ClassGroup[] }> => {
       }
       assertCodesFree(await takenClassCodes(tx, tenantId, institutionId, academicYearId, items.map(item => item.code)));
 
-      return insertClasses(tx, items.map(item => ({
+      const added = await insertClasses(tx, items.map(item => ({
         tenantId,
         institutionId,
         academicYearId,
@@ -55,6 +56,8 @@ export default defineHandler(async (event): Promise<{ data: ClassGroup[] }> => {
         room: item.room,
         status: item.status,
       })));
+      const levels = new Map((await listLevels(tx, tenantId, institutionId)).map(level => [level.id, level]));
+      return added.map(row => ({ ...row, level: levels.get(row.levelId ?? "") ?? null }));
     });
 
     event.res.status = 201;

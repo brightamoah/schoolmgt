@@ -234,8 +234,12 @@ function focusNext(index: number) {
 
 /** Marks whose score or flag changed on a published assessment: these need a reason. */
 const changedCount = computed<number>(() => {
-  const before = data.value
-    ? scoresOf(data.value.data)
+  // What waits to be sent counts as saved; what the school refused does not.
+  const saved = queued.value?.state === "refused"
+    ? data.value?.data
+    : sheet.value;
+  const before = saved
+    ? scoresOf(saved)
     : {};
   return Object.entries(marks.value).filter(([learnerId, mark]) => {
     const old = before[learnerId];

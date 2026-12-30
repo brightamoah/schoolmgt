@@ -52,6 +52,7 @@ const links = computed<NavigationMenuItem[]>(() => [
         <div class="flex min-w-0 items-center gap-3">
           <AppLogo
             fallback-only
+            variant="mark"
             class="h-8 w-auto shrink-0"
           />
 

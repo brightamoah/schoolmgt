@@ -57,6 +57,7 @@ export async function checkIdentitySession(
   catch (error) {
     if (error && typeof error === "object" && "status" in error && error.status === 404) {
       sessionCache.delete(sessionId);
+      if ("statusText" in error && error.statusText === "ACCOUNT_BLOCKED") event.context.accountBlocked = true;
       return null;
     }
     // Identity unavailable: fail closed for this request without clearing the cookie.

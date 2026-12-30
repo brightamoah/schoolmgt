@@ -325,6 +325,42 @@ describe("when a colleague changed the same register", () => {
     expect(statuses()).toEqual(["absent", "present", null]);
   });
 
+  /** Two saves on this device: the first may have arrived, so the second waits behind it. */
+  async function twoSaves() {
+    const made = await setup();
+    made.server.state.online = false;
+    await made.save({ [ADWOA]: "present" });
+    await made.save({ [ADWOA]: "present", [BABA]: "late" });
+    expect(await made.queue.list()).toHaveLength(2);
+    return made;
+  }
+
+  it("does not undo a choice with a later save that still had the old mark", async () => {
+    const { server, queue, statuses } = await twoSaves();
+    server.colleague({ [ADWOA]: "absent" });
+    server.state.online = true;
+    await queue.send();
+    const [change] = await queue.list();
+    await queue.resolve(change!.id, resolveSheet(change!.payload as RegisterChange, change!.conflict as RegisterConflict, new Set(), null));
+    await queue.send();
+    expect(statuses()).toEqual(["absent", "late", null]);
+    expect(await queue.list()).toEqual([]);
+  });
+
+  it("does not undo a colleague's mark that was joined, with a later save", async () => {
+    const made = await setup();
+    const { server, queue, save, statuses } = made;
+    await save(ALL);
+    const from = structuredClone(server.register);
+    server.state.online = false;
+    await save({ ...ALL, [ADWOA]: "late" }, {}, from);
+    await save({ ...ALL, [ADWOA]: "late", [BABA]: "sick" }, {}, from);
+    server.colleague({ [CARL]: "excused" });
+    server.state.online = true;
+    await queue.send();
+    expect(statuses()).toEqual(["late", "sick", "excused"]);
+  });
+
   it("asks for a reason when the register was submitted in the meantime", async () => {
     const { server, queue, save, statuses } = await setup();
     server.state.online = false;

@@ -5,6 +5,7 @@ import { defineHandler, defineRouteMeta } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { findClass, replaceClassTeachers, replaceSubjectTeachers } from "../../../../../../queries/academic/classes";
 import { listCourses } from "../../../../../../queries/academic/courses";
+import { insertTeachers } from "../../../../../../queries/academic/teachers";
 import { getDatabase } from "../../../../../../utils/db";
 import { academicErrors, assessmentErrors } from "../../../../../../utils/errors";
 import { toClassGroup } from "../../../../../../utils/mappers";
@@ -37,6 +38,10 @@ export default defineHandler(async (event): Promise<{ data: ClassGroup }> => {
       if (input.subject_teachers.some(teacher => !known.has(teacher.course_id))) throw assessmentErrors.courseNotFound();
     }
 
+    await insertTeachers(tx, tenantId, classGroup.institutionId, [
+      ...input.teachers,
+      ...input.subject_teachers,
+    ].map(teacher => teacher.user_id));
     await replaceClassTeachers(
       tx,
       tenantId,

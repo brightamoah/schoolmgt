@@ -31,7 +31,7 @@ export default defineHandler(async (event) => {
   const db = getDatabase(event);
   const result = await withTenant(db, input.tenant_id, async (tx) => {
     const actor = assessmentActorFrom(input);
-    if (input.change && !await claimChange(tx, input.tenant_id, "mark_sheet", input.change)) {
+    if (input.change && !await claimChange(tx, input.tenant_id, "mark_sheet", input.change, { userId: actor.userId, target: id })) {
       return {
         data: await loadMarkSheet(tx, input.tenant_id, id, input.institution_id, actor),
         repeated: true,

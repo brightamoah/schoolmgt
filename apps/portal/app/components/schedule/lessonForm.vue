@@ -1,17 +1,23 @@
 <script lang="ts" setup>
-import type { LessonChange, StaffOption, TimeSlot, TimetableEntry, TimetablePage } from "@athena/contracts";
+import type { ClassGroup, LessonChange, StaffOption, TimeSlot, TimetableEntry, TimetablePage } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
+import { usualTeacher } from "@athena/contracts";
 
 /** Plans a lesson at one or more times. Nothing is saved here: the page saves every change together. */
-const { classId, cell, timetable, entries, staff, usualTeachers } = defineProps<{
+const { classId, cell, timetable, entries, staff, teachers, teacherSubjects, classGroup } = defineProps<{
   classId: string;
   cell: { weekday: number; slot: TimeSlot; entry: TimetableEntry | null };
   timetable: TimetablePage;
   /** The class's week with the changes that are not saved yet. */
   entries: TimetableEntry[];
+  /** Everybody, for the name of somebody chosen earlier who no longer teaches. */
   staff: StaffOption[];
-  /** Who teaches each subject to this class, from its class record. */
-  usualTeachers: Map<string, string>;
+  /** Only these are offered. */
+  teachers: StaffOption[];
+  /** The subjects each of them can teach. */
+  teacherSubjects: ReadonlyMap<string, ReadonlySet<string>>;
+  /** Says who teaches this class, and which subjects. */
+  classGroup: ClassGroup | undefined;
 }>();
 
 const emit = defineEmits<{ change: [changes: LessonChange[]] }>();
@@ -68,25 +74,57 @@ const roomItems = computed<string[]>(() =>
     ...timetable.entries,
     ...entries,
   ].map(entry => entry.room)));
-const teacherItems = computed<SelectMenuItem[]>(() => [
-  {
-    label: t("schedule.lesson.noTeacher"),
-    value: NOBODY,
-  },
-  ...staff.map((person) => {
-    const busy = sameTime.value.find(entry => entry.teacher_user_id === person.user_id);
-    return {
-      label: person.name,
-      value: person.user_id,
-      avatar: personAvatar(person.user_id, person.name),
-      description: busy
-        ? t("schedule.lesson.busyWith", {
-            class: className(busy.class_group_id),
-          })
-        : undefined,
-      disabled: Boolean(busy),
-    };
-  }),
+function teacherItem(person: StaffOption): SelectMenuItem {
+  const busy = sameTime.value.find(entry => entry.teacher_user_id === person.user_id);
+  return {
+    label: person.name,
+    value: person.user_id,
+    avatar: personAvatar(person.user_id, person.name),
+    description: busy
+      ? t("schedule.lesson.busyWith", {
+          class: className(busy.class_group_id),
+        })
+      : undefined,
+    disabled: Boolean(busy),
+  };
+}
+
+/** This class's teachers first, then who can teach the subject, then the other teachers. */
+const teacherGroups = computed<{ label: string; people: StaffOption[] }[]>(() => {
+  const own = new Set([
+    ...(classGroup?.teachers ?? []),
+    ...(classGroup?.subject_teachers ?? []).filter(item => item.course_id === state.courseId),
+  ].map(item => item.user_id));
+  const offered = new Set(teachers.map(person => person.user_id));
+  const people = staff.filter(person => offered.has(person.user_id) || person.user_id === state.teacherId);
+  const rank = (person: StaffOption) => {
+    if (own.has(person.user_id)) return 0;
+    return teacherSubjects.get(person.user_id)?.has(state.courseId)
+      ? 1
+      : 2;
+  };
+  return [
+    t("schedule.lesson.classTeacher"),
+    t("schedule.lesson.teachesSubject"),
+    t("schedule.lesson.otherTeachers"),
+  ]
+    .map((label, index) => ({
+      label,
+      people: people.filter(person => rank(person) === index),
+    }))
+    .filter(group => group.people.length > 0);
+});
+const teacherItems = computed<SelectMenuItem[][]>(() => [
+  [
+    {
+      label: t("schedule.lesson.noTeacher"),
+      value: NOBODY,
+    },
+  ],
+  ...teacherGroups.value.map(group => [
+    { type: "label" as const, label: group.label },
+    ...group.people.map(teacherItem),
+  ]),
 ]);
 const roomClash = computed<string>(() => {
   const room = state.room.trim().toLowerCase();
@@ -102,7 +140,7 @@ const roomClash = computed<string>(() => {
 
 function chooseCourse(id: string) {
   state.courseId = id;
-  const usual = usualTeachers.get(id);
+  const usual = classGroup && usualTeacher(classGroup, id);
   if (usual && !sameTime.value.some(entry => entry.teacher_user_id === usual)) state.teacherId = usual;
 }
 
@@ -117,20 +155,36 @@ const teacherClash = computed<string>(() => {
 });
 
 function apply(courseId: string | null) {
-  emit("change", state.times.map((time) => {
-    const [weekday, slotId] = time.split(":") as [string, string];
-    return {
-      weekday: Number(weekday),
-      slot_id: slotId,
-      course_id: courseId,
-      teacher_user_id: courseId === null || state.teacherId === NOBODY
-        ? null
-        : state.teacherId,
-      room: courseId === null
-        ? null
-        : state.room.trim() || null,
-    };
-  }));
+  const own = timeKey(cell.weekday, cell.slot.id);
+  // Taking a lesson's own time away moves it.
+  const left: LessonChange[] = cell.entry && !state.times.includes(own)
+    ? [
+        {
+          weekday: cell.weekday,
+          slot_id: cell.slot.id,
+          course_id: null,
+          teacher_user_id: null,
+          room: null,
+        },
+      ]
+    : [];
+  emit("change", [
+    ...left,
+    ...state.times.map((time): LessonChange => {
+      const [weekday, slotId] = time.split(":") as [string, string];
+      return {
+        weekday: Number(weekday),
+        slot_id: slotId,
+        course_id: courseId,
+        teacher_user_id: courseId === null || state.teacherId === NOBODY
+          ? null
+          : state.teacherId,
+        room: courseId === null
+          ? null
+          : state.room.trim() || null,
+      };
+    }),
+  ]);
   open.value = false;
 }
 
@@ -190,7 +244,7 @@ function clear() {
           <USelectMenu
             v-model="state.teacherId"
             :items="teacherItems"
-            :avatar="chosenAvatar(teacherItems, state.teacherId)"
+            :avatar="chosenAvatar(teacherItems.flat(), state.teacherId)"
             value-key="value"
             class="w-full"
           />

@@ -6,7 +6,6 @@ import type {
   EducationLevel,
   Institution,
   LearnerAudienceInput,
-  LearnerListResponse,
 } from "@athena/contracts";
 import type { RadioGroupItem, SelectMenuItem } from "@nuxt/ui";
 
@@ -53,52 +52,34 @@ const residencyItems = computed<SelectMenuItem[]>(() => (["all", "day", "boardin
   value,
 })));
 
-const found = ref<{ id: string; name: string }[]>([]);
-const names = reactive(new Map<string, string>());
-const photos = new Map<string, string | undefined>();
-function learnerItem(id: string): SelectMenuItem {
-  const name = names.get(id) ?? "–";
-  return {
-    label: name,
+const { items: learnerItems, search, loading: searching } = useLearnerChoices({
+  institutionId: () => institution.id,
+  status: "active",
+  ready: () => audience.value.scope === "learners",
+});
+/** Everybody seen so far, so a chosen learner keeps their name while a search hides them. */
+const seen = shallowReactive(new Map<string, LearnerChoice>());
+watch(() => known, (people) => {
+  for (const { id, name } of people) {
+    if (!seen.has(id)) {
+      seen.set(id, {
+        label: name,
+        value: id,
+        avatar: personAvatar(id, name),
+      });
+    }
+  }
+}, { immediate: true });
+watch(learnerItems, (people) => {
+  for (const item of people) seen.set(item.value, item);
+}, { immediate: true });
+function learnerItem(id: string): LearnerChoice {
+  return seen.get(id) ?? {
+    label: "–",
     value: id,
-    avatar: personAvatar(id, name, photos.get(id)),
+    avatar: personAvatar(id, ""),
   };
 }
-watch(() => known, (items) => {
-  for (const item of items) names.set(item.id, item.name);
-}, { immediate: true });
-
-const search = ref<string>("");
-const term = useDebounced(search);
-const searching = ref<boolean>(false);
-let request = 0;
-async function find() {
-  const current = ++request;
-  searching.value = true;
-  const result = await $fetch<LearnerListResponse>("/api/learners", {
-    query: {
-      institution_id: institution.id,
-      status: "active",
-      search: term.value.trim() || undefined,
-      page_size: 20,
-    },
-  }).catch(() => null);
-  // A slower earlier search must not replace a later one.
-  if (current !== request) return;
-  found.value = (result?.data ?? []).map(item => ({
-    id: item.id,
-    name: `${learnerFullName(item)} · ${item.admission_number}`,
-  }));
-  for (const item of result?.data ?? []) photos.set(item.id, learnerPhotoUrl(item.id, item.photo_version));
-  for (const item of found.value) names.set(item.id, item.name);
-  searching.value = false;
-}
-watch([
-  term,
-  () => audience.value.scope,
-], ([, scope]) => {
-  if (scope === "learners") void find();
-}, { immediate: true });
 
 const items = computed<SelectMenuItem[]>(() => {
   if (audience.value.scope === "levels") {
@@ -113,11 +94,11 @@ const items = computed<SelectMenuItem[]>(() => {
       .filter(item => item.academic_year_id === year?.id && item.status === "active")
       .map(item => ({ label: item.name, value: item.id }));
   }
-  const chosen = audience.value.ids ?? [];
+  const chosen = new Set(audience.value.ids ?? []);
   return [
-    ...chosen.map(learnerItem),
+    ...[...chosen].map(learnerItem),
     // While searching, only what was found and what is chosen already.
-    ...found.value.filter(item => !chosen.includes(item.id)).map(item => learnerItem(item.id)),
+    ...learnerItems.value.filter(item => !chosen.has(item.value)),
   ];
 });
 const label = computed<string>(() => ({
@@ -169,6 +150,7 @@ function setScope(scope: AudienceScope) {
           value-key="value"
           multiple
           ignore-filter
+          virtualize
           :loading="searching"
           :placeholder="t('audience.searchLearners')"
           :search-input="{ placeholder: t('fees.searchLearner') }"

@@ -105,6 +105,7 @@ describe("catalog mappers", () => {
       ageFrom: 9,
       ageTo: 10,
       stage: "primary",
+      teachingMode: null,
       externalExam: null,
       isActive: true,
       createdAt: now,
@@ -183,6 +184,7 @@ describe("toClassGroup", () => {
       subjectTeachers: [
         { userId: "0193d1a0-0000-7000-8000-000000000062", courseId: "0193d1a0-0000-7000-8000-000000000070" },
       ],
+      level: null,
     });
     expect(classGroupSchema.parse(dto)).toEqual(dto);
     expect(dto.teachers).toEqual([

@@ -54,33 +54,38 @@ function onSelect(point: { datum: unknown } | null) {
 </script>
 
 <template>
-  <div class="space-y-4">
-    <UChart
-      type="donut"
-      :data="rows"
-      index="label"
-      :categories="[{ key: 'value', label }]"
-      :colors="rows.map(row => row.fill)"
-      :format="format"
-      :height="height"
-      :thickness="variant === 'pie' ? FILLED : RING"
-      :legend="false"
-      :aria-label="label"
-      :class="[
-        selectable ? 'cursor-pointer' : '',
-        rows.length > 1 ? '[&_path]:stroke-(--ui-bg) [&_path]:stroke-2' : '',
-      ]"
-      @select="onSelect"
+  <div class="flex min-w-0 flex-1 flex-col gap-4">
+    <ChartFill
+      v-slot="{ height: free }"
+      :min="height"
     >
-      <template
-        v-if="variant === 'donut' && total"
-        #center
+      <UChart
+        type="donut"
+        :data="rows"
+        index="label"
+        :categories="[{ key: 'value', label }]"
+        :colors="rows.map(row => row.fill)"
+        :format="format"
+        :height="free"
+        :thickness="variant === 'pie' ? FILLED : RING"
+        :legend="false"
+        :aria-label="label"
+        :class="[
+          selectable ? 'cursor-pointer' : '',
+          rows.length > 1 ? '[&_path]:stroke-(--ui-bg) [&_path]:stroke-2' : '',
+        ]"
+        @select="onSelect"
       >
-        <span class="max-w-28 text-center text-lg font-semibold leading-tight tabular-nums text-highlighted">{{ total }}</span>
+        <template
+          v-if="variant === 'donut' && total"
+          #center
+        >
+          <span class="max-w-28 text-center text-lg font-semibold leading-tight tabular-nums text-highlighted">{{ total }}</span>
 
-        <span class="max-w-28 text-center text-xs text-muted">{{ totalLabel }}</span>
-      </template>
-    </UChart>
+          <span class="max-w-28 text-center text-xs text-muted">{{ totalLabel }}</span>
+        </template>
+      </UChart>
+    </ChartFill>
 
     <ul class="space-y-0.5 text-sm">
       <li

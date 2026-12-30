@@ -16,7 +16,7 @@ import { openDeviceStore } from "~/lib/device/openStore";
 import { SIGN_OUT_LATER } from "~/lib/device/person";
 import { createChangeQueue } from "~/lib/device/queue";
 import { createRegisterKind, registerTarget } from "~/lib/device/registerChange";
-import { findPerson, listPeople, openSignedIn, openWithPin, removePin, setPin } from "~/lib/device/vault";
+import { findPerson, listPeople, openSignedIn, openWithPin, removePin, renewContact, setPin } from "~/lib/device/vault";
 
 export type RegisterQueued = QueuedChange<RegisterChange, RegisterConflict> & { kind: "register" };
 export type MarksQueued = QueuedChange<MarksChange, MarksConflict> & { kind: "marks" };
@@ -31,6 +31,8 @@ const changes = shallowRef<QueuedChange[]>([]);
 const needsSignIn = ref<boolean>(false);
 /** This person's data can only be opened with their PIN. */
 const needsPin = ref<boolean>(false);
+/** How many changes wait behind that PIN. They can be counted, not read. */
+const lockedChanges = ref<number>(0);
 const hasPin = ref<boolean>(false);
 /** Opened with a PIN, without the server. */
 const openedOffline = ref<boolean>(false);
@@ -128,19 +130,35 @@ export function useOffline() {
       store,
       vault: opened,
       locked: createBrowserLocks(),
-      connected: () => navigator.onLine,
+      // Wi-Fi without internet counts as no connection too, or every save would wait for an answer.
+      connected: () => navigator.onLine && online.value,
       explain,
       kinds: {
         register: createRegisterKind({
-          save: body => $fetch<SavedRegister>("/api/attendance/register", { method: "PUT", body, timeout: 20_000 }),
+          save: async (body) => {
+            const saved = await $fetch<SavedRegister>("/api/attendance/register", { method: "PUT", body, timeout: 20_000 });
+            const { institution_id, class_group_id, date, session: part } = saved.data;
+            const url = new URL("/api/attendance/register", location.origin);
+            url.search = String(new URLSearchParams({
+              institution_id,
+              class_group_id,
+              date,
+              session: part,
+            }));
+            await keepAnswer(url, { data: saved.data });
+            return saved;
+          },
           load: async key => (await $fetch<{ data: ClassRegister }>("/api/attendance/register", {
             query: key,
             // Never what this device kept: it has to be how the register is now.
             headers: { "x-athena-live": "1" },
           })).data,
         }),
-        assessment: createAssessmentKind(body =>
-          $fetch<SavedAssessment>("/api/assessment/assessments", { method: "POST", body, timeout: 20_000 })),
+        assessment: createAssessmentKind(async (body) => {
+          const saved = await $fetch<SavedAssessment>("/api/assessment/assessments", { method: "POST", body, timeout: 20_000 });
+          await createAnswers(store, opened).addSheet(saved.data).catch(() => undefined);
+          return saved;
+        }),
         marks: createMarksKind({
           save: async (id, body) => {
             const saved = await $fetch<SavedMarks>(sheetPath(id), { method: "PUT", body, timeout: 20_000 });
@@ -166,6 +184,7 @@ export function useOffline() {
     tabs.onmessage = () => void readChanges();
     hasPin.value = Boolean((await findPerson(store, opened.owner))?.byPin);
     needsPin.value = false;
+    lockedChanges.value = 0;
     available.value = true;
     await createAnswers(store, opened).prune();
     await readChanges();
@@ -184,9 +203,12 @@ export function useOffline() {
         name: user.name,
         profile: user,
         serverKey: data.key,
+        previousKey: data.previous_key,
       });
       if (!opened) {
+        lockedChanges.value = (await store.list("changes", user.id)).length;
         needsPin.value = true;
+        hasPin.value = true;
         available.value = true;
         return;
       }
@@ -215,6 +237,7 @@ export function useOffline() {
     changes.value = [];
     hasPin.value = false;
     needsPin.value = false;
+    lockedChanges.value = 0;
     openedOffline.value = false;
     needsSignIn.value = false;
     packLoadedAt.clear();
@@ -224,14 +247,29 @@ export function useOffline() {
   /** Opens this device with a PIN, when the server cannot say who somebody is. */
   async function unlock(id: string, pin: string): Promise<{ problem: UnlockProblem; waitUntil?: number } | null> {
     const store = await getStore();
-    if (!store) return { problem: "missing" };
-    const opened = await openWithPin<SessionUser>(store, id, pin);
+    const signedIn = session.value?.user;
+    // Never one person's data under another person's name.
+    if (!store || (signedIn && signedIn.id !== id)) return { problem: "missing" };
+    // One try at a time over all tabs, so the wait after wrong PINs cannot be avoided.
+    const opened = await createBrowserLocks()(`athena-pin-${id}`, () => openWithPin<SessionUser>(store, id, pin));
     if (!opened.ok) return opened;
     await open(store, opened.vault);
     if (localStorage.getItem(SIGN_OUT_LATER) === id) localStorage.removeItem(SIGN_OUT_LATER);
-    if (!session.value?.user) {
+    if (!signedIn) {
       openedOffline.value = true;
       session.value = { user: opened.profile };
+    }
+    else if (!openedOffline.value) {
+      // The server's key had changed. From now on the new one opens this device, without the PIN.
+      await $fetch<DeviceKeyResponse>("/api/account/device-key")
+        .then(({ data }) => renewContact(store, opened.vault, {
+          id,
+          name: signedIn.name,
+          profile: signedIn,
+          serverKey: data.key,
+        }))
+        .catch(() => undefined);
+      void send();
     }
     return null;
   }
@@ -247,6 +285,12 @@ export function useOffline() {
   /** After working offline: goes on with the real session when it is still there. */
   async function restoreSession(): Promise<boolean> {
     if (!openedOffline.value) return true;
+    // Somebody signed out here without internet: their session ends before anything else happens.
+    if (localStorage.getItem(SIGN_OUT_LATER)) {
+      const ended = await $fetch("/api/auth/logout", { method: "POST" }).then(() => true, () => false);
+      if (!ended) return false;
+      localStorage.removeItem(SIGN_OUT_LATER);
+    }
     const live = await $fetch<{ user?: SessionUser }>("/api/_auth/session").catch(() => null);
     if (!live) return false;
     if (live.user?.id !== vault?.owner) {
@@ -322,8 +366,23 @@ export function useOffline() {
         : undefined,
     });
     await readChanges();
-    sendLater();
+    // The connection may be back without anybody having noticed.
+    if (outcome.state === "waiting" && !online.value && navigator.onLine) void send();
+    else sendLater();
     return outcome;
+  }
+
+  /**
+   * The change to show for a record. One that needs a person comes before those waiting behind it; a refused
+   * one is shown with what was entered since.
+   */
+  function shownChange(kind: KnownChange["kind"], target: string): QueuedChange | null {
+    const own = changes.value.filter(change => change.kind === kind && change.target === target);
+    const blocking = own.find(change => change.state !== "waiting");
+    if (!blocking) return own.at(-1) ?? null;
+    return blocking.state === "refused"
+      ? { ...blocking, payload: own.at(-1)!.payload }
+      : blocking;
   }
 
   const saveRegister = (change: RegisterChange) => save("register", registerTarget(change), change);
@@ -331,13 +390,12 @@ export function useOffline() {
 
   /** This person's own latest version of a register, while the server does not have it. */
   function queuedRegister(key: Parameters<typeof registerTarget>[0]): RegisterQueued | null {
-    const target = registerTarget(key);
-    return (changes.value.findLast(change => change.kind === "register" && change.target === target) as RegisterQueued | undefined) ?? null;
+    return shownChange("register", registerTarget(key)) as RegisterQueued | null;
   }
 
   /** The same for the marks of an assessment. */
   function queuedMarks(assessmentId: string): MarksQueued | null {
-    return (changes.value.findLast(change => change.kind === "marks" && change.target === assessmentId) as MarksQueued | undefined) ?? null;
+    return shownChange("marks", assessmentId) as MarksQueued | null;
   }
 
   /** Assessments this person added here and the server does not have yet, newest first. */
@@ -492,12 +550,23 @@ export function useOffline() {
       : [];
   }
 
-  async function changePin(pin: string | null) {
+  /** False when this device is not open, so nothing was changed. */
+  async function changePin(pin: string | null): Promise<boolean> {
     const store = await getStore();
-    if (!store || !vault) return;
+    if (!store || !vault) return false;
     if (pin === null) await removePin(store, vault.owner);
     else await setPin(store, vault, pin);
     hasPin.value = pin !== null;
+    return true;
+  }
+
+  /** The school blocked this account: nothing of it stays here, also not what was never sent. */
+  async function removePerson(id: string) {
+    const store = await getStore();
+    await store?.forget(id);
+    if (vault?.owner !== id) return;
+    lock();
+    available.value = false;
   }
 
   /** Removes everything of this person from this device. */
@@ -508,6 +577,7 @@ export function useOffline() {
     const user = session.value?.user;
     await store.forget(owner);
     lock();
+    available.value = false;
     if (user && online.value) await start(user);
   }
 
@@ -540,6 +610,7 @@ export function useOffline() {
     attention,
     needsSignIn: readonly(needsSignIn),
     needsPin: readonly(needsPin),
+    lockedChanges: readonly(lockedChanges),
     hasPin: readonly(hasPin),
     openedOffline: readonly(openedOffline),
     available: readonly(available),
@@ -563,6 +634,7 @@ export function useOffline() {
     keepAnswer,
     people,
     changePin,
+    removePerson,
     forgetDevice,
     leaveDevice,
   };

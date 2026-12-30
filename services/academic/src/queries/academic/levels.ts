@@ -1,4 +1,4 @@
-import type { EducationStage } from "@athena/contracts";
+import type { EducationStage, TeachingMode } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { classGroups, educationLevels } from "@athena/database";
 import { and, eq } from "drizzle-orm";
@@ -9,6 +9,7 @@ export type LevelValues = {
   ageFrom: number | null;
   ageTo: number | null;
   stage: EducationStage | null;
+  teachingMode?: TeachingMode | null;
   externalExam: string | null;
   isActive: boolean;
 };

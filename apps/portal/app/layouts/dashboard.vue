@@ -81,6 +81,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
           class="block flex-1 rounded-lg w-full min-w-0 overflow-hidden"
         >
           <AppLogo
+            :variant="collapsed ? 'mark' : 'full'"
             :fit="collapsed ? 'contain' : 'cover'"
             class="block rounded-lg transition-[height,max-height] duration-300 ease-out-expo"
             :class="collapsed ? 'h-11 w-full' : ['h-auto w-full', sidebarScrolled ? 'max-h-16' : 'max-h-28']"

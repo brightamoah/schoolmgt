@@ -251,7 +251,7 @@ WhatsApp and the in-app list are not built; the table above is the target.
 > **Also here today (2026-12-29):** learners, attendance, assessment, admissions, schedule, fees and announcements, each in
 > its own schema, with a workflow that sends announcement emails.
 >
-> **Built so far:** `services/academic` on port 3008 implements academic years with periods (term, semester, trimester, quarter, block, intake, session), education levels with per-school-type templates, programmes, courses/subjects and class groups with teachers, under `/internal/v1/academic/*`. Curricula, rooms, holidays and events are not built yet.
+> **Built so far:** `services/academic` on port 3008 implements academic years with periods (term, semester, trimester, quarter, block, intake, session), education levels with per-school-type templates, programmes, courses/subjects and class groups with teachers, under `/internal/v1/academic/*`. Holidays and events are activities of the schedule. Curricula and rooms are not built yet.
 
 ### `admissions-service`
 
@@ -313,8 +313,8 @@ WhatsApp and the in-app list are not built; the table above is the target.
 > **Current state (interim).** Class registers are built in the `attendance` PostgreSQL schema
 > (registers, records, corrections, settings, absence requests) and served by **academic-service** under
 > `/internal/v1/attendance/**`, because a register needs the class, year and enrolment rows that
-> service owns. Saves are one transaction with a version check instead of a DO lock; offline capture,
-> escalation, events and staff clock events are not built yet.
+> service owns. Saves are one transaction with a version check instead of a DO lock. Registers can be taken
+> offline (ADR-0014). Escalation, events and staff clock events are not built yet.
 
 ### `assessment-service`
 

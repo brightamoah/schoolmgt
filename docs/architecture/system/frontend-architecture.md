@@ -95,7 +95,7 @@ generated from OpenAPI/contracts. They must not contain SQL or Drizzle.
 | Client state | Pinia for UI/session-adjacent state only; no duplicated server truth              |
 | Forms        | Zod schema shared with server; validate on blur + submit; server is authoritative |
 | Realtime     | SSE/WebSocket to a DO (messaging, live trip, presence) with reconnect/backoff     |
-| Offline      | IndexedDB queue for attendance/marks; service worker sync; conflict surfaced      |
+| Offline      | IndexedDB queue for attendance/marks; sent by the open app, not by the service worker; conflicts are shown      |
 | Pagination   | Cursor-based; virtualized tables for large lists                                  |
 | Errors       | Problem Details → user-friendly message + recovery action + trace ID              |
 
@@ -113,8 +113,9 @@ write succeeded because the request returned 200 without a body. Show "processin
 - The standalone Nitro services are **not** Nuxt apps, so they import `defineHandler` from
   `nitro` explicitly. Portal server routes import theirs from `nuxt/server`. That is a runtime/type requirement, not a frontend convention.
 
-## 6. Rendering and performance| Technique | Use |
+## 6. Rendering and performance
 
+| Technique | Use |
 |---|---|
 | SSR | Authenticated first paint, SEO for public pages |
 | Streaming | Large dashboards; shell first, data streams |

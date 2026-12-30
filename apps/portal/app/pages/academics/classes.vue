@@ -5,7 +5,6 @@ import type {
   ClassGroup,
   EducationLevel,
   Programme,
-  StaffOption,
 } from "@athena/contracts";
 import type { DropdownMenuItem, SelectMenuItem, TableColumn } from "@nuxt/ui";
 import { UButton } from "#components";
@@ -40,15 +39,11 @@ const { data: programmeData } = useCachedFetch<{ data: Programme[] }>("/api/acad
   key: () => `academic-programmes-${institutionId.value}`,
   query: { institution_id: institutionId },
 });
-const { data: staffData } = useCachedFetch<{ data: StaffOption[] }>("/api/academics/staff", {
-  key: "academic-staff",
-  immediate: canManage.value,
-});
+const { staff, teachers, subjects: teacherSubjects } = useTeachers(() => institutionId.value, { immediate: canManage.value });
 
 const years = computed<AcademicYear[]>(() => yearData.value?.data ?? []);
 const levels = computed<EducationLevel[]>(() => levelData.value?.data ?? []);
 const programmes = computed<Programme[]>(() => programmeData.value?.data ?? []);
-const staff = computed<StaffOption[]>(() => staffData.value?.data ?? []);
 
 // Default to the current year, else the most recent one.
 watch(years, (list) => {
@@ -359,8 +354,9 @@ function onSaved(academicYearId: string) {
         v-if="editing && institutionId"
         v-model:open="teachersOpen"
         :class-group="editing"
-        :classes="classes"
         :staff="staff"
+        :teachers="teachers"
+        :teacher-subjects="teacherSubjects"
         :institution-id="institutionId"
         @saved="refresh()"
       />

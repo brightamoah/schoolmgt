@@ -646,8 +646,9 @@ Nothing to switch on: the service worker (`/sw.js`) is part of the portal, and i
 - **New versions:** the next visit with internet shows the new version and replaces the kept files. Unsent changes stay.
 - **Migrations before code:** the server records each change in `academic.applied_changes`. The deployment workflow applies
   migrations first; do the same by hand.
-- **Keep `NUXT_APP_SECRET`.** The key that opens a device comes from it. After a change, devices without a PIN cannot open what they
-  kept, including unsent changes, so let people send those first.
+- **Changing `NUXT_APP_SECRET`.** The key that opens a device comes from it. Put the old value in the secret
+  `NUXT_PREVIOUS_APP_SECRET` for 7 days, so devices can still open what they kept, including unsent changes; then remove it.
+  Everybody has to sign in again.
 - **Free Workers plan:** the marks and registers of a teacher are prepared in one request to academic-service. Look for
   "exceeded CPU" in its logs with a full school before relying on it.
 

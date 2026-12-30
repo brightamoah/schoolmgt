@@ -24,7 +24,7 @@ definePageMeta({
   middleware: ["auth", "permission"],
   permission: "learners.view",
   pageTitle: "learners.profile.title",
-  pageWidth: "lg",
+  pageWidth: "xl",
 });
 
 const { t, locale } = useI18n();
@@ -705,92 +705,102 @@ function flags(link: LearnerGuardian) {
           :ui="{ list: ['overflow-x-auto overflow-y-hidden [scrollbar-width:none] border-b border-default', isMobile ? 'hidden' : ''], trigger: 'shrink-0', content: 'md:pt-6' }"
         >
           <template #overview>
-            <div class="grid gap-6 lg:grid-cols-2">
-              <section
-                v-for="section in [
-                  { key: 'personal', icon: 'i-lucide-user-round', rows: personal },
-                  { key: 'school', icon: 'i-lucide-graduation-cap', rows: school },
-                ]"
-                :key="section.key"
-                class="surface overflow-hidden"
-              >
-                <h3 class="flex items-center gap-2 border-b border-default px-5 py-3 text-sm font-semibold text-highlighted">
-                  <UIcon
-                    :name="section.icon"
-                    class="size-5 text-primary"
-                  />
-                  {{ t(`learners.form.sections.${section.key}`) }}
-                </h3>
-
-                <dl class="divide-y divide-default">
-                  <div
-                    v-for="row in section.rows"
-                    :key="row.label"
-                    class="grid gap-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,12rem)_1fr] sm:gap-4 sm:px-5"
-                  >
-                    <dt class="flex items-center gap-2 text-muted">
-                      <UIcon
-                        :name="row.icon"
-                        class="size-4 shrink-0 text-dimmed"
-                      />
-                      {{ row.label }}
-                    </dt>
-
-                    <dd
-                      class="min-w-0 break-words text-default"
-                      :class="{ 'text-xs leading-5': 'mono' in row && row.mono }"
-                    >
-                      {{ row.value }}
-                    </dd>
-                  </div>
-                </dl>
-              </section>
-
-              <section
-                v-if="learner.health"
-                class="surface overflow-hidden lg:col-span-2"
-              >
-                <div class="flex items-center justify-between gap-3 border-b border-default px-5 py-3">
-                  <h3 class="flex items-center gap-2 text-sm font-semibold text-highlighted">
+            <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] 2xl:grid-cols-[minmax(0,1fr)_24rem]">
+              <div class="min-w-0 space-y-6">
+                <section
+                  v-for="section in [
+                    { key: 'personal', icon: 'i-lucide-user-round', rows: personal },
+                    { key: 'school', icon: 'i-lucide-graduation-cap', rows: school },
+                  ]"
+                  :key="section.key"
+                  class="surface overflow-hidden"
+                >
+                  <h3 class="flex items-center gap-2 border-b border-default px-5 py-3 text-sm font-semibold text-highlighted">
                     <UIcon
-                      name="i-lucide-heart-pulse"
+                      :name="section.icon"
                       class="size-5 text-primary"
                     />
-                    {{ t("learners.form.sections.health") }}
+                    {{ t(`learners.form.sections.${section.key}`) }}
                   </h3>
 
-                  <span class="flex items-center gap-1.5 text-xs text-muted">
-                    <UIcon
-                      name="i-lucide-lock"
-                      class="size-3.5 text-muted"
-                    />
-                    {{ t("learners.profile.restricted") }}
-                  </span>
-                </div>
+                  <dl class="divide-y divide-default">
+                    <div
+                      v-for="row in section.rows"
+                      :key="row.label"
+                      class="grid gap-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,12rem)_1fr] sm:gap-4 sm:px-5"
+                    >
+                      <dt class="flex items-center gap-2 text-muted">
+                        <UIcon
+                          :name="row.icon"
+                          class="size-4 shrink-0 text-dimmed"
+                        />
+                        {{ row.label }}
+                      </dt>
 
-                <dl class="divide-y divide-default">
-                  <div
-                    v-for="row in [
-                      { icon: 'i-lucide-stethoscope', label: t('learners.form.medicalNotes'), value: learner.health.medical_notes },
-                      { icon: 'i-lucide-accessibility', label: t('learners.form.specialNeeds'), value: learner.health.special_needs },
-                    ]"
-                    :key="row.label"
-                    class="grid gap-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,12rem)_1fr] sm:gap-4 sm:px-5"
-                  >
-                    <dt class="flex items-center gap-2 text-muted">
+                      <dd
+                        class="min-w-0 break-words text-default"
+                        :class="{ 'text-xs leading-5': 'mono' in row && row.mono }"
+                      >
+                        {{ row.value }}
+                      </dd>
+                    </div>
+                  </dl>
+                </section>
+
+                <section
+                  v-if="learner.health"
+                  class="surface overflow-hidden"
+                >
+                  <div class="flex items-center justify-between gap-3 border-b border-default px-5 py-3">
+                    <h3 class="flex items-center gap-2 text-sm font-semibold text-highlighted">
                       <UIcon
-                        :name="row.icon"
-                        class="size-4 shrink-0 text-dimmed"
+                        name="i-lucide-heart-pulse"
+                        class="size-5 text-primary"
                       />
-                      {{ row.label }}
-                    </dt>
+                      {{ t("learners.form.sections.health") }}
+                    </h3>
 
-                    <dd class="min-w-0 whitespace-pre-line break-words text-default">
-                      {{ show(row.value) }}
-                    </dd>
+                    <span class="flex items-center gap-1.5 text-xs text-muted">
+                      <UIcon
+                        name="i-lucide-lock"
+                        class="size-3.5 text-muted"
+                      />
+                      {{ t("learners.profile.restricted") }}
+                    </span>
                   </div>
-                </dl>
-              </section>
+
+                  <dl class="divide-y divide-default">
+                    <div
+                      v-for="row in [
+                        { icon: 'i-lucide-stethoscope', label: t('learners.form.medicalNotes'), value: learner.health.medical_notes },
+                        { icon: 'i-lucide-accessibility', label: t('learners.form.specialNeeds'), value: learner.health.special_needs },
+                      ]"
+                      :key="row.label"
+                      class="grid gap-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,12rem)_1fr] sm:gap-4 sm:px-5"
+                    >
+                      <dt class="flex items-center gap-2 text-muted">
+                        <UIcon
+                          :name="row.icon"
+                          class="size-4 shrink-0 text-dimmed"
+                        />
+                        {{ row.label }}
+                      </dt>
+
+                      <dd class="min-w-0 whitespace-pre-line break-words text-default">
+                        {{ show(row.value) }}
+                      </dd>
+                    </div>
+                  </dl>
+                </section>
+              </div>
+
+              <LearnersSummary
+                v-if="institution"
+                :learner="learner"
+                :institution="institution"
+                :assessment="canSeeAssessment"
+                @open="tab = $event"
+              />
             </div>
           </template>
 

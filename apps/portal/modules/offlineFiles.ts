@@ -17,6 +17,9 @@ const STARTS = [
   /^(?:app\/)?lib\/device\/indexedDbStore\.ts$/,
 ];
 
+/** Loaded only when something goes wrong, which is likelier without internet. */
+const ALSO = /^(?:app\/)?error\.vue$/;
+
 type Chunk = { file: string; isEntry?: boolean; imports?: string[]; css?: string[]; assets?: string[] };
 
 /** Writes `offline-files.json`: the files the service worker keeps so those pages open without internet. */
@@ -54,7 +57,7 @@ export default defineNuxtModule({
         chunk.imports?.forEach(visit);
       };
       for (const [key, chunk] of Object.entries(chunks)) {
-        if (chunk.isEntry || STARTS.some(start => start.test(key))) visit(key);
+        if (chunk.isEntry || ALSO.test(key) || STARTS.some(start => start.test(key))) visit(key);
       }
 
       await mkdir(directory, { recursive: true });

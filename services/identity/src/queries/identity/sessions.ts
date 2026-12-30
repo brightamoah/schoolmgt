@@ -64,6 +64,28 @@ export async function findActiveSession(db: DbClient, sessionId: string, tenantI
   return session ?? null;
 }
 
+/** Whether the person behind this session, ended or not, may no longer use this tenant. */
+export async function isSessionOwnerBlocked(db: DbClient, sessionId: string, tenantId: string): Promise<boolean> {
+  const session = await db.query.sessions.findFirst({
+    where: { id: sessionId, tenantId },
+    columns: { id: true },
+    with: {
+      user: {
+        columns: { status: true },
+        with: {
+          memberships: {
+            where: { tenantId },
+            columns: { status: true },
+            limit: 1,
+          },
+        },
+      },
+    },
+  });
+  if (!session) return false;
+  return ["suspended", "deactivated"].includes(session.user?.status ?? "") || session.user?.memberships[0]?.status === "disabled";
+}
+
 export async function touchSession(db: DbClient, sessionId: string) {
   await db.update(sessions).set({
     lastSeenAt: new Date(),

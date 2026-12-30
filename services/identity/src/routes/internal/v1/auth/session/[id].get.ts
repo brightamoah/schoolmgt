@@ -2,7 +2,7 @@ import { sessionCheckQuerySchema, sessionParamsSchema } from "@athena/contracts"
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { getValidatedQuery, getValidatedRouterParams } from "nitro/h3";
-import { findActiveSession, touchSession } from "../../../../../queries/identity/sessions";
+import { findActiveSession, isSessionOwnerBlocked, touchSession } from "../../../../../queries/identity/sessions";
 import { memberPermissions } from "../../../../../utils/access";
 import { getDatabase } from "../../../../../utils/db";
 import { twoFactorSetupRequired } from "../../../../../utils/twoFactorPolicy";
@@ -17,7 +17,7 @@ defineRouteMeta({
     operationId: "getSession",
     responses: {
       200: { description: "Session state" },
-      404: { description: "Session not found, expired, revoked or no longer authorised" },
+      404: { description: "SESSION_INVALID (not found, expired or revoked) or ACCOUNT_BLOCKED" },
     },
   },
 });
@@ -45,6 +45,14 @@ export default defineHandler(async (event) => {
   });
 
   if (!session) {
+    // Devices of somebody who was blocked remove what they kept.
+    if (await withTenant(db, tenantId, tx => isSessionOwnerBlocked(tx, id, tenantId))) {
+      throw new HTTPError({
+        status: 404,
+        statusText: "ACCOUNT_BLOCKED",
+        message: "This account can no longer be used here.",
+      });
+    }
     throw new HTTPError({
       status: 404,
       statusText: "SESSION_INVALID",

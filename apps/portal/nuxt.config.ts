@@ -85,6 +85,9 @@ export default defineNuxtConfig({
     // nuxt-auth-utils seals the session cookie with a key derived from this (NUXT_APP_SECRET,
     // 32+ chars, validated at server start).
     appSecret: "",
+    // The secret before it was changed, so devices can still open what they keep (NUXT_PREVIOUS_APP_SECRET).
+    // Remove it a week after the change.
+    previousAppSecret: "",
     // Shared secret presented on every internal service call (NUXT_INTERNAL_SERVICE_TOKEN).
     internalServiceToken: "",
     // Cloudflare Turnstile on public forms; off while empty (NUXT_TURNSTILE_SECRET_KEY).

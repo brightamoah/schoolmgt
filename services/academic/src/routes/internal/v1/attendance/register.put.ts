@@ -30,8 +30,10 @@ defineRouteMeta({
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, saveRegisterWithTenantRequestSchema.parse);
   const db = getDatabase(event);
+  const actor = actorFrom(input);
+  const target = `${input.class_group_id}:${input.date}:${input.session}`;
   const result = await withTenant(db, input.tenant_id, async (tx) => {
-    if (input.change && !await claimChange(tx, input.tenant_id, "attendance_register", input.change)) {
+    if (input.change && !await claimChange(tx, input.tenant_id, "attendance_register", input.change, { userId: actor.userId, target })) {
       const register = await loadClassRegister(
         tx,
         input.tenant_id,
@@ -41,7 +43,7 @@ export default defineHandler(async (event) => {
           date: input.date,
           session: input.session,
         },
-        actorFrom(input),
+        actor,
         input.today,
       );
       return { data: register, notices: [], repeated: true };
@@ -60,7 +62,7 @@ export default defineHandler(async (event) => {
         correctionReason: input.correction_reason,
         marks: input.marks,
       },
-      actorFrom(input),
+      actor,
       input.today,
     );
     return {

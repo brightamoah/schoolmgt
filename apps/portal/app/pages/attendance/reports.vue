@@ -524,9 +524,9 @@ function exportCsv() {
 
         <div
           v-else
-          class="grid gap-6 lg:grid-cols-12"
+          class="grid grid-cols-1 gap-6 lg:grid-cols-12"
         >
-          <section class="surface space-y-4 p-5 lg:col-span-5">
+          <section class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-5">
             <header>
               <h3 class="font-semibold tracking-tight text-highlighted">
                 {{ t("attendance.reports.charts.mixTitle") }}
@@ -545,7 +545,7 @@ function exportCsv() {
             />
           </section>
 
-          <section class="surface space-y-4 p-5 lg:col-span-7">
+          <section class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-7">
             <header class="flex flex-wrap items-baseline justify-between gap-2">
               <h3 class="font-semibold tracking-tight text-highlighted">
                 {{ showsAll
@@ -558,33 +558,43 @@ function exportCsv() {
               </span>
             </header>
 
-            <UChart
+            <ChartFill
               v-if="showsAll"
-              type="bar"
-              :data="classRateData"
-              index="class"
-              :categories="[{ key: 'rate', label: t('attendance.reports.rate'), color: 'primary' }]"
-              :format="formatPercent"
-              :height="220"
-              :legend="false"
-              :aria-label="t('attendance.reports.charts.classesTitle', { class: terms.class.toLowerCase() })"
-              class="cursor-pointer"
-              @select="openClass"
-            />
+              v-slot="{ height }"
+              :min="220"
+            >
+              <UChart
+                type="bar"
+                :data="classRateData"
+                index="class"
+                :categories="[{ key: 'rate', label: t('attendance.reports.rate'), color: 'primary' }]"
+                :format="formatPercent"
+                :height="height"
+                :legend="false"
+                :aria-label="t('attendance.reports.charts.classesTitle', { class: terms.class.toLowerCase() })"
+                class="cursor-pointer"
+                @select="openClass"
+              />
+            </ChartFill>
 
-            <UChart
+            <ChartFill
               v-else-if="learnerRateData.length > 0"
-              type="bar"
-              :data="learnerRateData"
-              index="learner"
-              :categories="[{ key: 'rate', label: t('attendance.reports.rate'), color: 'primary' }]"
-              :format="formatPercent"
-              :height="220"
-              :legend="false"
-              :aria-label="t('attendance.reports.charts.learnersTitle')"
-              :class="openLearner ? 'cursor-pointer' : ''"
-              @select="openRate"
-            />
+              v-slot="{ height }"
+              :min="220"
+            >
+              <UChart
+                type="bar"
+                :data="learnerRateData"
+                index="learner"
+                :categories="[{ key: 'rate', label: t('attendance.reports.rate'), color: 'primary' }]"
+                :format="formatPercent"
+                :height="height"
+                :legend="false"
+                :aria-label="t('attendance.reports.charts.learnersTitle')"
+                :class="openLearner ? 'cursor-pointer' : ''"
+                @select="openRate"
+              />
+            </ChartFill>
           </section>
         </div>
 

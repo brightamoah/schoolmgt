@@ -7,7 +7,7 @@ import type {
 import type { DbClient } from "@athena/database";
 import type { AssessmentClass, AssessmentWithNames, PeriodWithYear } from "../queries/assessment/assessments";
 import type { StoredMark } from "./assessmentRules";
-import { roundTo } from "@athena/contracts";
+import { roundTo, teachesCourse } from "@athena/contracts";
 import {
   advanceAssessment,
   countMarks,
@@ -35,6 +35,7 @@ import { listClassLearnersInRange, listRosterOn } from "../queries/attendance/re
 import { lockClass } from "../queries/student/enrolments";
 import { markChanges, marksValid, splitSheetEntries, unmarkedAfterSave } from "./assessmentRules";
 import { academicErrors, assessmentErrors, changeErrors } from "./errors";
+import { teachingModeOf } from "./mappers";
 
 export type AssessmentActorContext = {
   userId: string;
@@ -55,10 +56,20 @@ export function assertCanRead(classGroup: AssessmentClass, actor: AssessmentActo
   if (actor.scope === "assigned" && !teachesClass(classGroup, actor)) throw assessmentErrors.notClassTeacher();
 }
 
-/** Class teachers cover every subject; subject teachers only their own. */
+/**
+ * The subjects somebody may mark. A class teacher has every subject, or only those without a teacher of their own
+ * where the level is taught by subject teachers (`teachesCourse`).
+ */
 export function teachesSubject(classGroup: AssessmentClass, actor: AssessmentActorContext, courseId: string): boolean {
-  return teachesClass(classGroup, actor)
-    || classGroup.subjectTeachers.some(teacher => teacher.userId === actor.userId && teacher.courseId === courseId);
+  return teachesCourse(
+    {
+      teaching_mode: teachingModeOf(classGroup.level),
+      teachers: classGroup.teachers.map(teacher => ({ user_id: teacher.userId })),
+      subject_teachers: classGroup.subjectTeachers.map(teacher => ({ user_id: teacher.userId, course_id: teacher.courseId })),
+    },
+    actor.userId,
+    courseId,
+  );
 }
 
 /** Who may add and mark a subject's assessments: assessment managers, class and subject teachers. */
@@ -397,7 +408,8 @@ export async function loadMarkSheet(
   actor: AssessmentActorContext,
 ): Promise<MarkSheet> {
   const { row, classGroup, period } = await loadOwnedAssessment(db, tenantId, institutionId, id);
-  if (actor.scope === "assigned" && !teachesSubject(classGroup, actor, row.courseId)) {
+  // A class teacher may read every subject of their class, also those they do not mark.
+  if (actor.scope === "assigned" && !teachesClass(classGroup, actor) && !teachesSubject(classGroup, actor, row.courseId)) {
     throw assessmentErrors.notClassTeacher();
   }
 

@@ -3,6 +3,7 @@ export * from "./academic/drafts";
 export * from "./academic/periodPlan";
 export * from "./academic/structure";
 export * from "./academic/systems";
+export * from "./academic/teachers";
 export * from "./admissions/applications";
 export * from "./admissions/intakes";
 export * from "./assessment/assessments";

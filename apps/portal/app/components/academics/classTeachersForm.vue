@@ -3,10 +3,15 @@ import type { ClassGroup, ClassTeacher, ClassTeacherRole, Course, StaffOption } 
 import type { SelectMenuItem } from "@nuxt/ui";
 import { classTeacherRoleSchema } from "@athena/contracts";
 
-const { classGroup, staff, institutionId } = defineProps<{
+const { classGroup, staff, teachers, teacherSubjects, institutionId } = defineProps<{
   classGroup: ClassGroup;
   institutionId: string;
+  /** Everybody, for the names of people assigned earlier. */
   staff: StaffOption[];
+  /** Only these can be chosen. */
+  teachers: StaffOption[];
+  /** The subjects each of them can teach. */
+  teacherSubjects: ReadonlyMap<string, ReadonlySet<string>>;
 }>();
 
 const emit = defineEmits<{
@@ -22,6 +27,7 @@ interface TeacherRow {
 }
 
 const { t } = useI18n();
+const localePath = useLocalePath();
 const confirmSave = useConfirmSave();
 const { run, pending } = useApiAction();
 
@@ -80,14 +86,26 @@ const roleItems = computed<SelectMenuItem[]>(() =>
 
 function staffItems(row: TeacherRow | SubjectRow, list: (TeacherRow | SubjectRow)[]): SelectMenuItem[] {
   const taken = new Set(list.filter(other => other.key !== row.key).map(other => other.userId));
+  const offered = new Set(teachers.map(person => person.user_id));
   return staff
-    .filter(person => !taken.has(person.user_id))
+    .filter(person => (offered.has(person.user_id) || person.user_id === row.userId) && !taken.has(person.user_id))
     .map(person => ({
       label: person.name,
       value: person.user_id,
       avatar: personAvatar(person.user_id, person.name),
       description: t(`roles.${person.role}`),
     }));
+}
+
+/** Somebody new gets the subjects they can teach and nobody else takes here yet. */
+function choosePerson(row: SubjectRow, userId: string) {
+  row.userId = userId;
+  if (row.courseIds.length > 0) return;
+  const taken = new Set(subjectRows.value.flatMap(other => other.courseIds));
+  const can = teacherSubjects.get(userId);
+  row.courseIds = courseItems.value
+    .map(item => (item as { value: string }).value)
+    .filter(id => can?.has(id) && !taken.has(id));
 }
 
 function addRow() {
@@ -142,11 +160,12 @@ async function submit() {
   >
     <template #body>
       <UAlert
-        v-if="staff.length === 0"
+        v-if="teachers.length === 0 && rows.length + subjectRows.length === 0"
         color="neutral"
         variant="subtle"
         icon="i-lucide-info"
-        :title="t('academics.classes.teachers.noStaff')"
+        :title="t('academics.classes.teachers.noTeachers')"
+        :actions="[{ label: t('academics.classes.teachers.goToTeachers'), to: localePath('/academics/teachers'), color: 'neutral', variant: 'outline' }]"
       />
 
       <UForm
@@ -155,6 +174,10 @@ async function submit() {
         class="space-y-4"
         @submit="submit"
       >
+        <p class="text-sm text-muted">
+          {{ t(`academics.classes.teachers.hint.${classGroup.teaching_mode}`) }}
+        </p>
+
         <ul
           v-auto-animate
           class="space-y-2"
@@ -233,13 +256,14 @@ async function submit() {
               class="grid items-center gap-2 border-b border-default pb-3 sm:grid-cols-[1fr_1fr_auto] sm:border-0 sm:pb-0"
             >
               <USelectMenu
-                v-model="row.userId"
+                :model-value="row.userId"
                 :items="staffItems(row, subjectRows)"
                 :avatar="chosenAvatar(staffItems(row, subjectRows), row.userId)"
                 value-key="value"
                 :placeholder="t('academics.classes.teachers.person')"
                 :aria-label="t('academics.classes.teachers.person')"
                 class="w-full"
+                @update:model-value="choosePerson(row, String($event))"
               />
 
               <USelectMenu

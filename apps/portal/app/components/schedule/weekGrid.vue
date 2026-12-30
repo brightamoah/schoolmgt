@@ -2,6 +2,7 @@
 // Nuxt UI has no timetable; this is a plain table on wide screens and one day at a time on phones.
 import type { Activity, NamedItem, ScheduledCourse, SchoolDay, TimeSlot, TimetableEntry } from "@athena/contracts";
 import type { TabsItem } from "@nuxt/ui";
+import type { TimetableDragState } from "~/composables/useTimetableDrag";
 import { activityOccurrences, addDays, isoWeekday, isSchoolHoliday } from "@athena/contracts";
 
 const {
@@ -18,6 +19,7 @@ const {
   timeZone,
   editable = false,
   unsaved = [],
+  drag = null,
 } = defineProps<{
   day: SchoolDay;
   entries: TimetableEntry[];
@@ -36,11 +38,15 @@ const {
   editable?: boolean;
   /** `weekday:slot` of lessons with changes that are not saved yet. */
   unsaved?: string[];
+  /** A lesson being dragged (`useTimetableDrag`). */
+  drag?: TimetableDragState | null;
 }>();
 
 const emit = defineEmits<{
   pick: [cell: { weekday: number; slot: TimeSlot; entry: TimetableEntry | null }];
   activity: [activity: Activity];
+  /** A lesson moved with the keyboard, by `weekday:slot`. */
+  move: [from: string, to: string];
 }>();
 
 const { t, locale } = useI18n();
@@ -225,13 +231,47 @@ function lesson(weekday: number, slot: TimeSlot) {
   };
 }
 
+function dropTarget(key: string): "free" | "blocked" | null {
+  if (drag?.over !== key) return null;
+  return drag.blocked
+    ? "blocked"
+    : "free";
+}
+
+const grid = useTemplateRef<HTMLElement>("grid");
+/** One square further, skipping breaks. With a day per row the arrows follow what is on screen. */
+async function step(weekday: number, slot: TimeSlot, across: number, down: number, rows: boolean) {
+  const [dayStep, slotStep] = rows
+    ? [down, across]
+    : [across, down];
+  const lessons = day.slots.filter(item => item.kind === "lesson");
+  const nextDay = day.weekdays[day.weekdays.indexOf(weekday) + dayStep];
+  const nextSlot = lessons[lessons.findIndex(item => item.id === slot.id) + slotStep];
+  if (!nextDay || !nextSlot) return;
+  const to = `${nextDay}:${nextSlot.id}`;
+  emit("move", `${weekday}:${slot.id}`, to);
+  phoneDay.value = nextDay;
+  await nextTick();
+  // Only one layout is on screen.
+  [
+    ...grid.value?.querySelectorAll<HTMLElement>(`[data-drop-cell="${to}"]`) ?? [],
+  ]
+    .find(item => item.offsetParent !== null)
+    ?.focus();
+}
+defineExpose({
+  openDay: (weekday: number) => {
+    phoneDay.value = weekday;
+  },
+});
+
 function pick(weekday: number, slot: TimeSlot) {
   emit("pick", { weekday, slot, entry: byCell.value.get(`${weekday}:${slot.id}`) ?? null });
 }
 </script>
 
 <template>
-  <div>
+  <div ref="grid">
     <div class="mb-3 flex gap-1 md:hidden print:hidden">
       <UButton
         v-for="item in days"
@@ -240,6 +280,7 @@ function pick(weekday: number, slot: TimeSlot) {
         :variant="item.weekday === phoneDays[0]?.weekday ? 'solid' : 'ghost'"
         :aria-label="[item.name, item.shortDate].filter(Boolean).join(', ')"
         :aria-pressed="item.weekday === phoneDays[0]?.weekday"
+        :data-drag-day="item.weekday"
         class="min-w-0 flex-1 flex-col gap-0 px-1 py-2"
         @click="phoneDay = item.weekday"
       >
@@ -401,7 +442,11 @@ function pick(weekday: number, slot: TimeSlot) {
                   :editable="editable"
                   :unsaved="unsaved.includes(`${item.weekday}:${slot.id}`)"
                   :now="item.isToday && slot.id === currentSlotId"
+                  :cell="`${item.weekday}:${slot.id}`"
+                  :dragging="drag?.source === `${item.weekday}:${slot.id}`"
+                  :target="dropTarget(`${item.weekday}:${slot.id}`)"
                   @pick="pick(item.weekday, slot)"
+                  @step="(across, down) => step(item.weekday, slot, across, down, true)"
                 />
               </td>
 
@@ -580,7 +625,11 @@ function pick(weekday: number, slot: TimeSlot) {
                   :editable="editable"
                   :unsaved="unsaved.includes(`${cell.day.weekday}:${slot.id}`)"
                   :now="cell.day.isToday && slot.id === currentSlotId"
+                  :cell="`${cell.day.weekday}:${slot.id}`"
+                  :dragging="drag?.source === `${cell.day.weekday}:${slot.id}`"
+                  :target="dropTarget(`${cell.day.weekday}:${slot.id}`)"
                   @pick="pick(cell.day.weekday, slot)"
+                  @step="(across, down) => step(cell.day.weekday, slot, across, down, false)"
                 />
               </td>
             </template>

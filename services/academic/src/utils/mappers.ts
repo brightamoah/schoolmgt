@@ -5,6 +5,7 @@ import type {
   Course,
   EducationLevel,
   Programme,
+  TeachingMode,
 } from "@athena/contracts";
 import type {
   AcademicPeriod as AcademicPeriodRow,
@@ -15,6 +16,8 @@ import type {
   EducationLevel as EducationLevelRow,
   Programme as ProgrammeRow,
 } from "@athena/database";
+
+import { usualTeachingMode } from "@athena/contracts";
 
 /** Postgres `numeric` arrives as a string; the API speaks numbers. */
 export function numericToNumber(value: string | null): number | null {
@@ -83,6 +86,7 @@ export function toEducationLevel(row: EducationLevelRow): EducationLevel {
     age_from: row.ageFrom,
     age_to: row.ageTo,
     stage: row.stage,
+    teaching_mode: row.teachingMode,
     external_exam: row.externalExam,
     is_active: row.isActive,
   };
@@ -118,7 +122,12 @@ export function toCourse(row: CourseRow): Course {
 export type ClassRowWithTeachers = ClassGroupRow & {
   teachers: Pick<ClassTeacherRow, "userId" | "role">[];
   subjectTeachers: { userId: string; courseId: string }[];
+  level: Pick<EducationLevelRow, "stage" | "teachingMode"> | null;
 };
+
+export function teachingModeOf(level: Pick<EducationLevelRow, "stage" | "teachingMode"> | null): TeachingMode {
+  return level?.teachingMode ?? usualTeachingMode(level?.stage);
+}
 
 const teacherRoleOrder = { lead: 0, co_teacher: 1, assistant: 2 } as const;
 
@@ -135,6 +144,7 @@ export function toClassGroup(row: ClassRowWithTeachers): ClassGroup {
     capacity: row.capacity,
     room: row.room,
     status: row.status,
+    teaching_mode: teachingModeOf(row.level),
     teachers: [...row.teachers]
       .sort((a, b) => teacherRoleOrder[a.role] - teacherRoleOrder[b.role])
       .map(teacher => ({ user_id: teacher.userId, role: teacher.role })),

@@ -9,6 +9,7 @@ import {
 } from "../common";
 import { levelDraftSchema, newItemsSchema, programmeDraftSchema, uniqueCodes } from "./drafts";
 import { educationStageSchema } from "./systems";
+import { teachingModeSchema } from "./teachers";
 
 /** Mirrors `academic.catalog_status`. */
 export const catalogStatusSchema = z.enum(["draft", "active", "archived"]);
@@ -35,6 +36,8 @@ export const educationLevelSchema = z.object({
   age_from: z.number().int().nullable(),
   age_to: z.number().int().nullable(),
   stage: educationStageSchema.nullable(),
+  /** Null: taught the usual way for its stage. */
+  teaching_mode: teachingModeSchema.nullable(),
   external_exam: z.string().nullable(),
   is_active: z.boolean(),
 });
@@ -50,6 +53,7 @@ const levelFields = {
   age_from: optionalAge,
   age_to: optionalAge,
   stage: educationStageSchema.nullish().transform(value => value ?? null),
+  teaching_mode: teachingModeSchema.nullish().transform(value => value ?? null),
   external_exam: optionalTextSchema(60),
   is_active: z.boolean().default(true),
 };
@@ -221,6 +225,8 @@ export const classGroupSchema = z.object({
   capacity: z.number().int().nullable(),
   room: z.string().nullable(),
   status: classStatusSchema,
+  /** From its level: decides who may mark which subject (`teachesCourse`). */
+  teaching_mode: teachingModeSchema,
   teachers: z.array(classTeacherSchema),
   subject_teachers: z.array(subjectTeacherSchema),
 });

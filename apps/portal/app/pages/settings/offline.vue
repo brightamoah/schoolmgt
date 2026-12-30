@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { SIGN_OUT_LATER } from "~/lib/device/person";
+
 definePageMeta({
   middleware: ["auth", "permission"],
   permission: [
@@ -19,8 +21,10 @@ const {
   changes,
   needsSignIn,
   needsPin,
+  lockedChanges,
   hasPin,
   available,
+  openedOffline,
   changePin,
   forgetDevice,
 } = useOffline();
@@ -34,6 +38,16 @@ const status = computed<{ icon: string; text: string; title: string; description
       text: "text-muted",
       title: t("offline.status.unavailable.title"),
       description: t("offline.status.unavailable.description"),
+    };
+  }
+  if (needsPin.value) {
+    return {
+      icon: "i-lucide-lock",
+      text: "text-warning",
+      title: t("offline.status.locked.title"),
+      description: lockedChanges.value > 0
+        ? t("offline.status.locked.waiting", { count: lockedChanges.value }, lockedChanges.value)
+        : t("offline.status.locked.description"),
     };
   }
   if (!online.value) {
@@ -60,8 +74,15 @@ const status = computed<{ icon: string; text: string; title: string; description
   };
 });
 
-/** This page was opened with a PIN, so sign-in would otherwise send people back here. */
+/**
+ * This page was opened with a PIN, so sign-in would otherwise send people back here. The browser may still hold
+ * a colleague's session: that one ends first, or this person would go on under the colleague's name.
+ */
 async function signIn() {
+  localStorage.setItem(SIGN_OUT_LATER, "other");
+  await $fetch("/api/auth/logout", { method: "POST" })
+    .then(() => localStorage.removeItem(SIGN_OUT_LATER))
+    .catch(() => undefined);
   session.value = null;
   await navigateTo(localePath("/auth/login"), { external: true });
 }
@@ -82,11 +103,17 @@ async function turnOffPin() {
     description: t("offline.pin.removeDescription"),
     confirmLabel: t("offline.pin.remove"),
   });
-  if (confirmed) await changePin(null);
+  if (!confirmed || !await changePin(null)) return;
+  show({
+    kind: "deleted",
+    title: t("offline.pin.removedTitle"),
+    description: t("offline.pin.removedDescription"),
+  });
 }
 
 async function clearDevice() {
-  const count = changes.value.length;
+  const count = changes.value.length + lockedChanges.value;
+  const hadPage = openedOffline.value;
   const confirmed = await confirm({
     type: "delete",
     title: t("offline.clear.title"),
@@ -102,6 +129,11 @@ async function clearDevice() {
     title: t("offline.clear.doneTitle"),
     description: t("offline.clear.doneDescription"),
   });
+  // Opened with a PIN that is gone now, so nobody is known here any more.
+  if (hadPage) {
+    session.value = null;
+    await navigateTo(localePath("/auth/offline"));
+  }
 }
 </script>
 

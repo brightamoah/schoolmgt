@@ -1,6 +1,6 @@
 import type { AttendanceDay, ClassRegister, RegisterSession, RegisterSummary } from "./registers";
 import { z } from "zod";
-import { apiEnvelopeSchema, institutionScopeSchema, isoDateSchema, uuidV7Schema } from "../common";
+import { apiEnvelopeSchema, compiled, institutionScopeSchema, isoDateSchema, uuidV7Schema } from "../common";
 import {
   absenceReasonSchema,
   attendanceActorSchema,
@@ -77,7 +77,7 @@ export const attendancePackSchema = z.object({
 });
 export type AttendancePack = z.infer<typeof attendancePackSchema>;
 
-export const attendancePackResponseSchema = apiEnvelopeSchema(attendancePackSchema);
+export const attendancePackResponseSchema = compiled(apiEnvelopeSchema(attendancePackSchema));
 
 type PackClass = AttendancePack["classes"][number];
 

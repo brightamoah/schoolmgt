@@ -146,6 +146,18 @@ export function createSheetKind<M, P extends SheetChange<M>, R>({ rules, stale, 
         ? mergeSheet(payload, now(await load(payload)), rules)
         : null;
     },
+    rebase: (next, before, after) => ({
+      ...next,
+      marks: Object.fromEntries(Object.entries({
+        ...after.marks,
+        ...next.marks,
+      }).map(([id, mark]) => [
+        id,
+        rules.same(mark, before.marks[id])
+          ? after.marks[id] ?? mark
+          : mark,
+      ])),
+    }),
     follow: (next, sent, result) => mergeSheet({ ...next, base: sent.marks }, now(result), rules),
   };
 }

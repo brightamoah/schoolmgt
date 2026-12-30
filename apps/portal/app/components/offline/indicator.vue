@@ -78,6 +78,11 @@ const state = computed<State | null>(() => {
         :ui="{ leadingIcon: state.spin ? 'animate-spin' : '' }"
       >
         <span class="hidden xl:inline">{{ state.label }}</span>
+
+        <span
+          v-if="changes.length > 0"
+          class="tabular-nums xl:hidden"
+        >{{ attention.length || changes.length }}</span>
       </UButton>
     </UTooltip>
   </ClientOnly>

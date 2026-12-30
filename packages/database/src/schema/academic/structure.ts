@@ -14,6 +14,9 @@ export const classTeacherRoleEnum = academicSchema.enum("class_teacher_role", [
   "assistant",
 ]);
 
+/** Whether one teacher takes a class for every subject, or each subject has its own teacher. */
+export const teachingModeEnum = academicSchema.enum("teaching_mode", ["class_teacher", "subject_teachers"]);
+
 /** An ordered stage of study: Nursery 1, Grade 4, Year 9, Level 3, Year 2 of a degree. */
 export const educationLevels = academicSchema.table(
   "education_levels",
@@ -29,6 +32,8 @@ export const educationLevels = academicSchema.table(
     ageTo: t.smallint(),
     /** Which stage the level belongs to (Primary, JHS…); groups levels on screen and in reports. */
     stage: educationStageEnum(),
+    /** Null means the usual way for the stage (`usualTeachingMode` in contracts). */
+    teachingMode: teachingModeEnum(),
     /** National or board exam at the end of the level, for example `BECE` or `WASSCE`. */
     externalExam: t.text(),
     isActive: t.boolean().notNull().default(true),

@@ -41,6 +41,7 @@ export default defineHandler(async (event): Promise<{ data: EducationLevel }> =>
         ageFrom: input.age_from,
         ageTo: input.age_to,
         stage: input.stage,
+        teachingMode: input.teaching_mode,
         externalExam: input.external_exam,
         isActive: input.is_active,
       }));

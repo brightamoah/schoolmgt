@@ -225,7 +225,8 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     `UInputDate` + `UCalendar` adapter for ISO `YYYY-MM-DD` strings), never `<input type="date">`;
     colours use `UColorPicker`; charts use `UChart` (`line`, `area`, `bar`, `donut`) with theme
     colours (`primary`, `success`, `warning`, `error`, `info`) or the default `--ui-chart-*`
-    series colours. Shares of a whole use `<ChartShare>` (never a bare donut): a `donut` when the total matters, a
+    series colours. A chart beside another card goes in `<ChartFill v-slot="{ height }">`, so it fills
+    the card, and such grids start with `grid-cols-1`, or they grow wider than a phone. Shares of a whole use `<ChartShare>` (never a bare donut): a `donut` when the total matters, a
     `pie` otherwise, always with names, values and percentages. A part of a chart opens what is behind it wherever
     that can be listed, and the list adds up to the value shown. Never native `<input>`, `<button>`, `<select>` or `<textarea>`.
     **Dates on screen are day first, `26/12/2026`**, always through `formatDay`, `formatDayShort`,

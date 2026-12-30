@@ -17,12 +17,17 @@ const { resolve } = useOffline();
 const choices = ref<Record<string, "mine" | "theirs">>({});
 const reason = ref<string>("");
 const saving = ref<boolean>(false);
+const failed = ref<boolean>(false);
 
-const learners = computed<{ learner_id: string; name: string; mine: string; theirs: string }[]>(() => (change.kind === "marks"
+const empty = (mark: ScoreMark | null) => !mark || (mark.score === null && mark.flag === null);
+
+const learners = computed<{ learner_id: string; name: string; mine: string; theirs: string; onlyTheirs?: boolean }[]>(() => (change.kind === "marks"
   ? change.conflict?.learners.map(item => ({
       ...item,
       mine: describeScore(item.mine),
       theirs: describeScore(item.theirs),
+      // A published mark can be corrected, not removed.
+      onlyTheirs: Boolean(change.conflict?.submitted) && empty(item.mine),
     }))
   : change.conflict?.learners.map(item => ({
       ...item,
@@ -43,6 +48,11 @@ function describe(mark: Mark | null): string {
           t(`attendance.reasons.${mark.reason}`),
         ]
       : []),
+    ...(mark.minutes_late
+      ? [
+          t("offline.conflict.minutesLate", { count: mark.minutes_late }, mark.minutes_late),
+        ]
+      : []),
     ...(mark.note
       ? [mark.note]
       : []),
@@ -50,7 +60,7 @@ function describe(mark: Mark | null): string {
 }
 
 function describeScore(mark: ScoreMark | null): string {
-  if (!mark || (mark.score === null && mark.flag === null)) return t("offline.conflict.noMark");
+  if (!mark || empty(mark)) return t("offline.conflict.noMark");
   return [
     mark.flag
       ? t(`assessment.flags.${mark.flag}`)
@@ -67,6 +77,7 @@ function options(learner: (typeof learners.value)[number]) {
       value: "mine",
       label: t("offline.conflict.mine"),
       description: learner.mine,
+      disabled: learner.onlyTheirs,
     },
     {
       value: "theirs",
@@ -76,9 +87,19 @@ function options(learner: (typeof learners.value)[number]) {
   ];
 }
 
+function chooseAll(choice: "mine" | "theirs") {
+  choices.value = Object.fromEntries(learners.value.map(learner => [
+    learner.learner_id,
+    learner.onlyTheirs
+      ? "theirs"
+      : choice,
+  ]));
+}
+
 async function save() {
   if (!change.conflict || !complete.value || (needsReason.value && !reason.value.trim())) return;
   saving.value = true;
+  failed.value = false;
   const keepMine = new Set(Object.entries(choices.value).filter(([, choice]) => choice === "mine").map(([id]) => id));
   const because = needsReason.value
     ? reason.value.trim()
@@ -88,6 +109,9 @@ async function save() {
       ? resolveSheet(toRaw(change.payload), toRaw(change.conflict), keepMine, because)
       : resolveSheet(toRaw(change.payload), toRaw(change.conflict), keepMine, because));
     open.value = false;
+  }
+  catch {
+    failed.value = true;
   }
   finally {
     saving.value = false;
@@ -108,6 +132,29 @@ async function save() {
         class="space-y-6"
         @submit="save"
       >
+        <UAlert
+          v-if="failed"
+          color="error"
+          variant="subtle"
+          icon="i-lucide-circle-alert"
+          :title="t('offline.conflict.failed')"
+        />
+
+        <div
+          v-if="learners.length > 1"
+          class="flex flex-wrap gap-2"
+        >
+          <UButton
+            v-for="choice in (['mine', 'theirs'] as const)"
+            :key="choice"
+            :label="t(`offline.conflict.all.${choice}`)"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            @click="chooseAll(choice)"
+          />
+        </div>
+
         <UFormField
           v-for="learner in learners"
           :key="learner.learner_id"

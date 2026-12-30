@@ -39,6 +39,7 @@ export default defineHandler(async (event): Promise<{ data: EducationLevel[] }> 
         ageFrom: item.age_from,
         ageTo: item.age_to,
         stage: item.stage,
+        teachingMode: item.teaching_mode,
         externalExam: item.external_exam,
         isActive: item.is_active,
         sequence: next + index,

@@ -171,11 +171,11 @@ const visible = computed<boolean>(() =>
       />
     </div>
 
-    <div class="grid gap-4 lg:grid-cols-12">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
       <!-- Attendance trend: the headline chart -->
       <article
         v-if="loading || showAttendance"
-        class="surface space-y-4 p-5 lg:col-span-8"
+        class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-8"
       >
         <header class="flex items-start justify-between gap-3">
           <h4 class="font-semibold text-highlighted">
@@ -206,19 +206,24 @@ const visible = computed<boolean>(() =>
           class="h-60 w-full"
         />
 
-        <UChart
+        <ChartFill
           v-else-if="trend.length > 1"
-          type="line"
-          points
-          :data="trend"
-          index="day"
-          :categories="[{ key: 'rate', label: t('admin.dashboard.analytics.series.rate'), color: 'primary' }]"
-          :format="percent"
-          curve="monotone"
-          :height="240"
-          :legend="false"
-          :aria-label="t('admin.dashboard.analytics.trendTitle')"
-        />
+          v-slot="{ height }"
+          :min="240"
+        >
+          <UChart
+            type="line"
+            points
+            :data="trend"
+            index="day"
+            :categories="[{ key: 'rate', label: t('admin.dashboard.analytics.series.rate'), color: 'primary' }]"
+            :format="percent"
+            curve="monotone"
+            :height="height"
+            :legend="false"
+            :aria-label="t('admin.dashboard.analytics.trendTitle')"
+          />
+        </ChartFill>
 
         <AppEmpty
           v-else
@@ -240,7 +245,7 @@ const visible = computed<boolean>(() =>
       <!-- Community mix -->
       <article
         v-if="canViewPeople && (loading || people)"
-        class="surface space-y-4 p-5"
+        class="surface flex min-w-0 flex-col gap-4 p-5"
         :class="loading || showAttendance ? 'lg:col-span-4' : 'lg:col-span-6'"
       >
         <header>
@@ -287,7 +292,7 @@ const visible = computed<boolean>(() =>
       <!-- Today by class -->
       <article
         v-if="!loading && showAttendance"
-        class="surface space-y-4 p-5 lg:col-span-12"
+        class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-12"
       >
         <header>
           <h4 class="font-semibold text-highlighted">
@@ -295,23 +300,28 @@ const visible = computed<boolean>(() =>
           </h4>
         </header>
 
-        <UChart
+        <ChartFill
           v-if="byClass.length > 0"
-          type="bar"
-          :data="byClass"
-          index="name"
-          :categories="[
-            { key: 'onTime', label: t('admin.dashboard.analytics.series.onTime'), color: 'success' },
-            { key: 'late', label: t('attendance.statuses.late'), color: 'warning' },
-            { key: 'authorised', label: t('attendance.reports.authorised'), color: 'info' },
-            { key: 'absent', label: t('attendance.statuses.absent'), color: 'error' },
-          ]"
-          stacked
-          :height="260"
-          :aria-label="t('admin.dashboard.analytics.attendanceTitle')"
-          class="cursor-pointer"
-          @select="openClass"
-        />
+          v-slot="{ height }"
+          :min="260"
+        >
+          <UChart
+            type="bar"
+            :data="byClass"
+            index="name"
+            :categories="[
+              { key: 'onTime', label: t('admin.dashboard.analytics.series.onTime'), color: 'success' },
+              { key: 'late', label: t('attendance.statuses.late'), color: 'warning' },
+              { key: 'authorised', label: t('attendance.reports.authorised'), color: 'info' },
+              { key: 'absent', label: t('attendance.statuses.absent'), color: 'error' },
+            ]"
+            stacked
+            :height="height"
+            :aria-label="t('admin.dashboard.analytics.attendanceTitle')"
+            class="cursor-pointer"
+            @select="openClass"
+          />
+        </ChartFill>
 
         <AppEmpty
           v-else
@@ -333,7 +343,7 @@ const visible = computed<boolean>(() =>
       <!-- Learners by level -->
       <article
         v-if="loading || showLearners"
-        class="surface space-y-4 p-5 lg:col-span-8"
+        class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-8"
       >
         <header>
           <h4 class="font-semibold text-highlighted">
@@ -346,18 +356,23 @@ const visible = computed<boolean>(() =>
           class="h-56 w-full"
         />
 
-        <UChart
+        <ChartFill
           v-else-if="byLevel.length > 0"
-          type="bar"
-          :data="byLevel"
-          index="level"
-          :categories="[{ key: 'learners', label: t('admin.dashboard.analytics.series.learners'), color: 'primary' }]"
-          :height="224"
-          :legend="false"
-          :aria-label="t('admin.dashboard.analytics.levelsTitle')"
-          class="cursor-pointer"
-          @select="openLevel"
-        />
+          v-slot="{ height }"
+          :min="224"
+        >
+          <UChart
+            type="bar"
+            :data="byLevel"
+            index="level"
+            :categories="[{ key: 'learners', label: t('admin.dashboard.analytics.series.learners'), color: 'primary' }]"
+            :height="height"
+            :legend="false"
+            :aria-label="t('admin.dashboard.analytics.levelsTitle')"
+            class="cursor-pointer"
+            @select="openLevel"
+          />
+        </ChartFill>
 
         <AppEmpty
           v-else
@@ -381,7 +396,7 @@ const visible = computed<boolean>(() =>
       <!-- Learners by sex -->
       <article
         v-if="loading || showLearners"
-        class="surface space-y-4 p-5 lg:col-span-4"
+        class="surface flex min-w-0 flex-col gap-4 p-5 lg:col-span-4"
       >
         <header>
           <h4 class="font-semibold text-highlighted">

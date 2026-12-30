@@ -93,15 +93,15 @@ const newAssessmentFields = {
   course_id: uuidV7Schema,
   academic_period_id: uuidV7Schema,
   ...assessmentFields,
-  /** Set by devices, which mark an assessment before the server has it. */
+  /** Set by devices, which mark an assessment before the server has it. Only together with `change`. */
   id: uuidV7Schema.optional(),
-  /** Set by devices, which may send the same assessment twice. Needs `id`. */
+  /** Set by devices, which may send the same assessment twice. */
   change: deviceChangeSchema.optional(),
 };
 
-const changeHasId = (input: { id?: string | undefined; change?: unknown }) => !input.change || Boolean(input.id);
+const changeHasId = (input: { id?: string | undefined; change?: unknown }) => Boolean(input.change) === Boolean(input.id);
 const changeNeedsId = {
-  message: "A change from a device needs the ID it gave the assessment.",
+  message: "A change from a device and the ID it gave the assessment come together.",
   path: ["id"],
 };
 

@@ -59,7 +59,7 @@
 password hashing (needs the paid plan), production’s own Turnstile widget, internal token rotation tooling, automated session/token invalidation after a PITR restore.
 
 **Databases:** each one needs `pnpm db:migrate` before it runs this code; the newest migration is
-`school_numbering_kinds`. Until then learners and applications cannot be given a number.
+`teachers`. Until then classes, levels, teachers and changes sent from a device cannot be loaded or saved.
 
 **Current phase:** Phase 4 — Expansion, starting with stage 1 of the
 [feature roadmap](../roadmap/feature-roadmap.md). Online payments (phase 3) are on hold; they will use Paystack’s
@@ -80,7 +80,7 @@ test mode on local and staging. Open foundation items are in [Phase 2 status](ph
 | Log in with school SSO (SAML/OIDC)        | Staff/learner      | ⬜     | Optional enterprise federation; self-hosted login is primary                  |
 | Enrol MFA (passkey/TOTP)                  | All                | 🟡     | Authenticator app and recovery codes; no passkeys                             |
 | Reset password / recover account          | All                | 🔵     | Forgot/reset/change implemented; revokes sessions in all tenants; audited     |
-| Switch tenant/institution                 | Multi-tenant user  | ⬜     | No session/tenant context                                                     |
+| Switch tenant/institution                 | Multi-tenant user  | 🟡     | Switching between schools of one tenant is built; each tenant has its own address and sign-in |
 | Update own profile                        | All                | 🟡     | Settings › Profile: name |
 | Invite user / resend invite / revoke      | Admin              | 🔵     | One or many in one request; edit sends a new link and revokes the old one |
 | Assign/remove roles and scopes            | Admin              | 🟡     | Default roles can be changed, own roles created, several per person; a role for chosen schools only: stage 1 |
@@ -116,7 +116,7 @@ test mode on local and staging. Open foundation items are in [Phase 2 status](ph
 | Create courses/subjects with credits             | Registrar         | 🔵     | Built (setup foundation) |
 | Version a curriculum/framework                   | Academic lead     | ⬜     | Not built |
 | Create sections/classes with capacity            | Registrar         | 🔵     | Built (setup foundation) |
-| Assign teachers to sections                      | Registrar         | 🔵     | Class teachers and subject teachers |
+| Assign teachers to sections                      | Registrar         | 🔵     | Academics › Teachers: who teaches, what they can teach and take this year; per level a class teacher or subject teachers |
 | Create rooms and resources                       | Operations        | 🟡     | Room names are typed on classes and lessons, with clash checks; no room records, sizes or equipment |
 | Configure grading schemes                        | Academic lead     | 🔵     | Settings › Assessment |
 | Set the formats of numbers | Admin | 🔵 | Settings › Numbering: admission, application, staff, invoice and receipt numbers; the staff format is not used yet |
@@ -176,7 +176,7 @@ test mode on local and staging. Open foundation items are in [Phase 2 status](ph
 | ------------------------------------ | ---------------- | ------ | ----------------------- |
 | Define periods/day structure         | Registrar        | 🔵     | Schedule › School day |
 | Generate a timetable                 | Scheduler        | ⬜     | Feature roadmap, stage 6 |
-| Manually edit and validate timetable | Scheduler        | 🔵     | Schedule › Timetables |
+| Manually edit and validate timetable | Scheduler        | 🔵     | Schedule › Timetables; drag and drop, or Shift and the arrow keys |
 | Detect teacher/room/learner clashes  | Scheduler        | 🔵     | Teacher and room, across schools; one lesson per class and period |
 | Publish a timetable                  | Scheduler        | 🔵     | Per term, for the whole school; hidden until published |
 | View timetable by learner            | Learner/guardian | 🔵     | Family › Schedule |
@@ -245,7 +245,7 @@ test mode on local and staging. Open foundation items are in [Phase 2 status](ph
 | Pay by card                       | Guardian         | ⬜     | No PSP integration      |
 | Pay by bank transfer              | Guardian         | ⬜     | No reconciliation       |
 | Pay by mobile money               | Guardian         | ⬜     | No PSP integration      |
-| Record a cash/cheque receipt      | Cashier          | 🔵     | Cash, mobile money, bank, card, cheque; printable receipt |
+| Record a cash/cheque receipt      | Cashier          | 🔵     | Cash, mobile money, bank, card, cheque; the amount owed is filled in; A5 receipt in the school’s invoice design |
 | Receive and verify a PSP webhook  | System           | ⬜     | No payments service     |
 | Allocate a payment to an invoice  | System/finance   | 🔵     | Oldest first, credit kept |
 | Handle an unmatched payment       | Finance          | ⬜     | No reconciliation queue |

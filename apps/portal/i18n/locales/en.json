@@ -1278,7 +1278,8 @@
     "NUMBER_USED": "The number {number} was already used. Choose a higher next number.",
     "NUMBERS_USED": "The next numbers were all used already. Choose a higher next number.",
     "CHANGE_ID_USED": "This change could not be told apart from another one. Make the change again.",
-    "CHANGE_OF_SOMEONE_ELSE": "Someone else made this change on this device. They have to sign in to send it."
+    "CHANGE_OF_SOMEONE_ELSE": "Someone else made this change on this device. They have to sign in to send it.",
+    "TEACHER_NOT_FOUND": "This person is not on the list of teachers."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -1880,7 +1881,8 @@
       "programmes": "Programmes",
       "subjects": "Subjects",
       "classes": "Classes",
-      "houses": "Houses"
+      "houses": "Houses",
+      "teachers": "Teachers"
     },
     "school": "School",
     "loadError": "This could not be loaded.",
@@ -2012,7 +2014,9 @@
         "activeHint": "Hidden levels can't be chosen for new classes.",
         "stage": "Stage",
         "exam": "Exam at the end",
-        "examHint": "For example BECE, WASSCE, IGCSE or Baccalauréat."
+        "examHint": "For example BECE, WASSCE, IGCSE or Baccalauréat.",
+        "teaching": "Who teaches",
+        "teachingUsual": "As usual for the stage ({mode})"
       },
       "setUpTitle": "Set up {levels}",
       "setUpDescription": "Pick the stages this school runs and how each one is named. You can rename, reorder or hide anything later.",
@@ -2134,9 +2138,15 @@
         },
         "subjects": {
           "title": "Subject teachers",
-          "description": "They enter marks for their own subjects only. Class teachers can enter every subject.",
+          "description": "They enter the marks of their own subjects.",
           "choose": "Choose subjects",
           "add": "Add subject teacher"
+        },
+        "noTeachers": "Nobody is on your list of teachers yet.",
+        "goToTeachers": "Open teachers",
+        "hint": {
+          "class_teacher": "The class teacher teaches every subject here. Add a subject teacher only for subjects somebody else takes, such as French.",
+          "subject_teachers": "Each subject has its own teacher here. The class teacher keeps the register, the remarks and any subject without a teacher."
         }
       },
       "subjectTeachers": "{count} subject teacher | {count} subject teachers"
@@ -2231,6 +2241,59 @@
           "one": "Module",
           "many": "Modules"
         }
+      }
+    },
+    "teachingModes": {
+      "class_teacher": "One class teacher for every subject",
+      "subject_teachers": "A teacher for each subject"
+    },
+    "teachers": {
+      "title": "Teachers",
+      "description": "Only these people are offered for classes, subjects and lessons.",
+      "add": "Add teachers",
+      "search": "Search by name or subject",
+      "empty": {
+        "title": "No teachers yet",
+        "description": "Choose which of your staff teach. Then give them subjects and classes."
+      },
+      "noMatch": "No teacher matches this search",
+      "columns": {
+        "classes": "Class teacher of",
+        "subjects": "Can teach",
+        "taught": "Teaches this year"
+      },
+      "taught": "{subjects} in {classes}",
+      "subjectCount": "{count} subject | {count} subjects",
+      "classCount": "{count} class | {count} classes",
+      "more": "+{count} more",
+      "former": "No longer active",
+      "remove": "Remove from teachers",
+      "removeConfirm": {
+        "title": "Remove {name} from the teachers?",
+        "description": "Their account stays. They are no longer offered for classes and lessons."
+      },
+      "addForm": {
+        "title": "Add teachers",
+        "description": "Staff with the Teacher role are already chosen.",
+        "people": "Staff who teach",
+        "none": "All your staff are already on the list.",
+        "invite": "Invite staff",
+        "submit": "Add {count} teacher | Add {count} teachers"
+      },
+      "form": {
+        "subjects": "Subjects they can teach",
+        "subjectsHelp": "Used to suggest the right person when you plan lessons.",
+        "classes": "Class teacher of",
+        "classesHelp": "Takes the register and writes remarks. In classes with one teacher, also teaches every subject.",
+        "year": "Lessons in {year}",
+        "yearHelp": "Choose a subject, then every class they teach it to.",
+        "subject": "Subject",
+        "groups": "Classes",
+        "addSubject": "Add subject",
+        "now": "Now {name}",
+        "withLead": "With {name}",
+        "noYear": "Create an academic year to give them classes.",
+        "closed": "This academic year is closed, so its classes cannot change."
       }
     }
   },
@@ -2868,6 +2931,16 @@
       "loadError": "The ID card could not be loaded.",
       "notActive": "ID cards are only for learners who are at the school now",
       "tab": "ID card"
+    },
+    "summary": {
+      "title": "Summary",
+      "open": "Open",
+      "results": "Latest results",
+      "absent": "{absent} absent, {late} late this term",
+      "passed": "{passed} of {total} subjects passed. {term}",
+      "overdue": "{amount} is overdue",
+      "paid": "{paid} of {billed} paid",
+      "failed": "Could not be loaded. Open it to try again."
     }
   },
   "attendance": {
@@ -3655,7 +3728,12 @@
       "empty": "No payments yet",
       "from": "From date",
       "to": "To date",
-      "emptyHint": "Payments show here once they are recorded."
+      "emptyHint": "Payments show here once they are recorded.",
+      "loadingOwed": "Looking up what is owed…",
+      "owesNothing": "Nothing is owed now. The payment stays as credit.",
+      "leaves": "Owes {owed}. {left} will still be owed.",
+      "credit": "Owes {owed}. {credit} stays as credit.",
+      "settles": "Pays everything owed: {owed}."
     },
     "account": {
       "back": "All invoices",
@@ -3673,7 +3751,12 @@
       "back": "Back to the account",
       "reversed": "This payment was reversed",
       "many": "Receipts",
-      "printMany": "Print receipts"
+      "printMany": "Print receipts",
+      "for": "Received for",
+      "from": "Received from",
+      "paidFor": "Paid for",
+      "credit": "Kept as credit for the next invoice",
+      "thanks": "Thank you for your payment. Keep this receipt as proof."
     },
     "discount": {
       "action": "Give a discount",
@@ -4115,7 +4198,7 @@
       "addLesson": "Add a lesson",
       "closed": "This term is closed, so its timetable can no longer change.",
       "liveHint": "Teachers and families see your changes at once.",
-      "draftHint": "Choose a square to add a lesson. Nobody else sees the lessons until you publish.",
+      "draftHint": "Choose a square to add a lesson, or drag lessons to move them. Nobody else sees the lessons until you publish.",
       "noTerm": {
         "title": "No terms yet",
         "description": "A timetable belongs to a term. Add an academic year with its terms first.",
@@ -4127,7 +4210,13 @@
       },
       "unsaved": "{count} change not saved yet | {count} change not saved yet | {count} changes not saved yet",
       "unsavedBadge": "Not saved",
-      "saveAll": "Save changes"
+      "saveAll": "Save changes",
+      "paletteHint": "Drag one into the week. The number is its lessons per week.",
+      "notMoved": "Lesson not moved",
+      "clash": {
+        "teacher": "The teacher has {class} at this time.",
+        "room": "{class} uses the room at this time."
+      }
     },
     "lesson": {
       "subject": "Subject",
@@ -4141,7 +4230,10 @@
       "times": "Days and times",
       "timesHint": "Choose every time this subject is taught in the week.",
       "apply": "Add to timetable",
-      "applyMany": "Add {count} lessons"
+      "applyMany": "Add {count} lessons",
+      "teachesSubject": "Teaches this subject",
+      "classTeacher": "Teaches this class",
+      "otherTeachers": "Other teachers"
     },
     "day": {
       "title": "School day",
@@ -4439,7 +4531,10 @@
       "fees_reminders_post": "Sent fee reminders",
       "platform_schools_status_put": "Changed a school's access",
       "admin_mail_messages_retry_post": "Sent a failed email again",
-      "admin_numbering_put": "Changed the school numbering"
+      "admin_numbering_put": "Changed the school numbering",
+      "academics_teachers_post": "Added teachers",
+      "academics_teachers_put": "Changed what a teacher teaches",
+      "academics_teachers_delete": "Removed a teacher"
     },
     "exportLimitTitle": "The export is incomplete",
     "details": "What was recorded for this change."
@@ -5153,6 +5248,18 @@
       "admin_numbering_put": {
         "title": "Numbering saved",
         "description": "New records use this numbering format from now on."
+      },
+      "academics_teachers_post": {
+        "title": "Teachers added",
+        "description": "You can now give them subjects and classes."
+      },
+      "academics_teachers_put": {
+        "title": "Teacher saved",
+        "description": "Their subjects and classes are up to date."
+      },
+      "academics_teachers_delete": {
+        "title": "Teacher removed",
+        "description": "They are no longer offered for classes and lessons."
       }
     },
     "failed": {
@@ -5299,7 +5406,10 @@
     "invoiceNote": "e.g. The office is open until 4 pm for payments.",
     "numberFormat": "e.g. INV/ and the parts below",
     "nextNumber": "e.g. 1",
-    "digits": "e.g. 5"
+    "digits": "e.g. 5",
+    "subjectsTaught": "e.g. Mathematics, Integrated Science",
+    "classesTaught": "e.g. JHS 1 A, JHS 2 B",
+    "staffMany": "Choose one or more people"
   },
   "confirm": {
     "confirm": {
@@ -5914,7 +6024,12 @@
         "description": "Use a normal window of an up-to-date browser. Private windows often do not allow it."
       },
       "signIn": "Sign in",
-      "openWithPin": "Enter PIN"
+      "openWithPin": "Enter PIN",
+      "locked": {
+        "title": "This device is locked",
+        "description": "Enter your PIN to open what is kept here.",
+        "waiting": "1 change waits here. Enter your PIN to see and send it. | {count} changes wait here. Enter your PIN to see and send them."
+      }
     },
     "changes": {
       "register": "Register",
@@ -5926,7 +6041,8 @@
       "choose": "Choose",
       "correct": "Correct",
       "open": "Open",
-      "sendNow": "Send now"
+      "sendNow": "Send now",
+      "held": "Waits until the change before it is settled."
     },
     "conflict": {
       "title": "Which marks are right?",
@@ -5935,7 +6051,13 @@
       "theirs": "Their mark",
       "noMark": "No mark",
       "reason": "Reason for the change",
-      "action": "Save choices"
+      "action": "Save choices",
+      "all": {
+        "mine": "Keep all mine",
+        "theirs": "Keep all theirs"
+      },
+      "minutesLate": "1 minute late | {count} minutes late",
+      "failed": "Your choices could not be kept on this device. Try again."
     },
     "discard": {
       "title": "Discard this change?",
@@ -5961,7 +6083,10 @@
       "different": "The two PINs are not the same.",
       "easy": "This PIN is easy to guess. Choose another one.",
       "savedTitle": "PIN saved",
-      "savedDescription": "You can open the portal on this device without internet."
+      "savedDescription": "You can open the portal on this device without internet.",
+      "notOpen": "This device is not open for you. Sign in with internet first.",
+      "removedTitle": "PIN removed",
+      "removedDescription": "This device now only opens with internet."
     },
     "clear": {
       "section": "Data on this device",
@@ -5998,7 +6123,12 @@
       "nobody": {
         "title": "No PIN on this device",
         "description": "To open the portal without internet, first sign in with a connection and set a PIN under Settings, Offline."
-      }
+      },
+      "forgot": "Forgot your PIN? Sign in with internet and choose a new one under Settings, Offline."
+    },
+    "menu": {
+      "works": "Works without internet",
+      "needsInternet": "Needs internet"
     }
   }
 }

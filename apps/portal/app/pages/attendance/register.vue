@@ -137,7 +137,10 @@ function load(server: ClassRegister) {
     stored[learner.learner_id] = learner.mark.status;
   }
   marks.value = next;
-  saved.value = stored;
+  // What waits to be sent counts as saved; what the school refused does not.
+  saved.value = queued.value?.state === "refused"
+    ? Object.fromEntries(Object.entries(marksOf(server)).map(([learnerId, mark]) => [learnerId, mark.status]))
+    : stored;
   // A refused save still has to be saved again.
   snapshot.value = queued.value?.state === "refused"
     ? "{}"

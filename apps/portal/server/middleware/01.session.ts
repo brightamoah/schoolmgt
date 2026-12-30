@@ -1,4 +1,4 @@
-import { createError, defineHandler } from "nuxt/server";
+import { createError, defineHandler, setCookie } from "nuxt/server";
 
 /** What someone may still use while their school waits for them to set up two-step sign-in. */
 const SETUP_PATHS = [
@@ -49,6 +49,15 @@ export default defineHandler(async (event) => {
   const check = await checkIdentitySession(event, session.sessionId, tenant.id);
 
   if (!check || check.user_id !== session.user.id) {
+    // `plugins/device.client.ts` reads it and removes what this person's device kept.
+    if (event.context.accountBlocked) {
+      setCookie(event, BLOCKED_COOKIE, session.user.id, {
+        path: "/",
+        sameSite: "lax",
+        secure: true,
+        maxAge: 7 * 86_400,
+      });
+    }
     await clearUserSession(event);
     return;
   }

@@ -19,6 +19,8 @@ export const appliedChanges = academicSchema.table(
     changeId: t.uuid().notNull(),
     kind: changeKindEnum().notNull(),
     userId: t.uuid().notNull(),
+    /** The record it changed. Empty for changes from before this was kept. */
+    target: t.text(),
     /** When the person made it, by the clock of their device. */
     madeAt: t.timestamp({ withTimezone: true }).notNull(),
     appliedAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),

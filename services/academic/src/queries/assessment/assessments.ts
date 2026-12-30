@@ -20,7 +20,7 @@ const assessmentClassConfig = {
       columns: { userId: true, courseId: true },
     },
     level: {
-      columns: { name: true },
+      columns: { name: true, stage: true, teachingMode: true },
     },
   },
 } as const;
@@ -36,12 +36,13 @@ export async function findAssessmentClass(db: DbClient, tenantId: string, id: st
 
 export type AssessmentClass = NonNullable<Awaited<ReturnType<typeof findAssessmentClass>>>;
 
-/** The same for every class of a year in which the user teaches the class or a subject. */
+/** The same for every active class of a year in which the user teaches the class or a subject. */
 export async function listTaughtClasses(db: DbClient, tenantId: string, academicYearId: string, userId: string) {
   return db.query.classGroups.findMany({
     where: {
       tenantId,
       academicYearId,
+      status: "active",
       OR: [
         {
           teachers: { userId },

@@ -46,8 +46,8 @@ export async function loadAttendancePack(
   const to = earlierOf(addDays(today, OFFLINE_DAYS), year.endsOn);
   const range = { from, to };
 
-  const classes = (await listRegisterClasses(db, tenantId, year.id))
-    .filter(item => item.institutionId === institutionId && item.teachers.some(teacher => teacher.userId === actor.userId));
+  const classes = (await listRegisterClasses(db, tenantId, year.id, actor.userId))
+    .filter(item => item.institutionId === institutionId);
   if (classes.length === 0) return pack;
 
   const ids = classes.map(item => item.id);
@@ -77,12 +77,13 @@ export async function loadAttendancePack(
     });
   }
 
+  const rosterOf = Map.groupBy(roster, row => row.classGroupId);
   pack.classes = classes.map(item => ({
     class_group_id: item.id,
     name: item.name,
     code: item.code,
     level_name: item.level?.name ?? null,
-    learners: roster.filter(row => row.classGroupId === item.id).map(({ learner, enrolledOn, leftOn }) => ({
+    learners: (rosterOf.get(item.id) ?? []).map(({ learner, enrolledOn, leftOn }) => ({
       learner_id: learner.id,
       admission_number: learner.admissionNumber,
       first_name: learner.firstName,

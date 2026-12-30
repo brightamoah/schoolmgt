@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-import type { EducationLevel, EducationStage } from "@athena/contracts";
+import type { EducationLevel, EducationStage, TeachingMode } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
 import type { BatchField, BatchValue } from "~/utils/batchRows";
-import { educationStageSchema, systemStages } from "@athena/contracts";
+import { educationStageSchema, systemStages, teachingModeSchema, usualTeachingMode } from "@athena/contracts";
 
 const { institutionId, level = null, codes = [], exams = [] } = defineProps<{
   institutionId: string;
@@ -25,6 +25,7 @@ interface LevelState {
   ageFrom: number | null;
   ageTo: number | null;
   stage: EducationStage | typeof NOT_SET;
+  teachingMode: TeachingMode | typeof NOT_SET;
   externalExam: string;
   isActive: boolean;
 }
@@ -60,6 +61,7 @@ function defaults(): LevelState {
     ageFrom: level?.age_from ?? null,
     ageTo: level?.age_to ?? null,
     stage: level?.stage ?? NOT_SET,
+    teachingMode: level?.teaching_mode ?? NOT_SET,
     externalExam: level?.external_exam ?? "",
     isActive: level?.is_active ?? true,
   };
@@ -81,6 +83,9 @@ async function submit() {
     stage: state.stage === NOT_SET
       ? null
       : state.stage,
+    teaching_mode: state.teachingMode === NOT_SET
+      ? null
+      : state.teachingMode,
     external_exam: state.externalExam,
     is_active: state.isActive,
   };
@@ -91,6 +96,24 @@ async function submit() {
     open.value = false;
   }
 }
+
+const teachingItems = computed<SelectMenuItem[]>(() => {
+  const usual = usualTeachingMode(state.stage === NOT_SET
+    ? null
+    : state.stage);
+  return [
+    {
+      label: t("academics.levels.form.teachingUsual", {
+        mode: t(`academics.teachingModes.${usual}`).toLowerCase(),
+      }),
+      value: NOT_SET,
+    },
+    ...teachingModeSchema.options.map(value => ({
+      label: t(`academics.teachingModes.${value}`),
+      value,
+    })),
+  ];
+});
 
 const examItems = computed<string[]>(() => mergeSuggestions(exams, examSuggestions(current.value?.education_system)));
 
@@ -257,6 +280,18 @@ async function addAll(rows: Record<string, BatchValue>[]) {
             />
           </UFormField>
         </div>
+
+        <UFormField
+          :label="t('academics.levels.form.teaching')"
+          name="teachingMode"
+        >
+          <USelectMenu
+            v-model="state.teachingMode"
+            :items="teachingItems"
+            value-key="value"
+            class="w-full"
+          />
+        </UFormField>
 
         <USwitch
           v-model="state.isActive"

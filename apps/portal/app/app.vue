@@ -9,6 +9,7 @@ const uiLocale = computed(() => ({ en: en_gb, fr, es })[locale.value]);
 const { title, description } = useAppPageMeta();
 const { tenant } = useTenant();
 const { initTheme, syncTenantTheme } = useSchoolTheme();
+const requestUrl = useRequestURL();
 
 initTheme();
 
@@ -18,22 +19,61 @@ watch(tenant, (value) => {
   }
 }, { immediate: true });
 
+const ogImageUrl = computed<string>(() => new URL("/og-image.png", requestUrl.origin).href);
+
 useHead({
   titleTemplate: (pageTitle?: string) =>
     pageTitle
       ? `${pageTitle} · ${t("app.name")}`
       : `${t("app.name")} · ${t("app.tagline")}`,
-  // The installed app has the school's name, so only a school's address offers it.
-  link: () => (tenant.value
-    ? [
-        { rel: "manifest", href: "/api/tenant/manifest" },
-      ]
-    : []),
+  meta: [
+    { name: "theme-color", content: "#ffffff", media: "(prefers-color-scheme: light)" },
+    { name: "theme-color", content: "#121815", media: "(prefers-color-scheme: dark)" },
+  ],
+  link: () => [
+    { rel: "icon", type: "image/svg+xml", href: "/svgs/favicon.svg" },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "32x32",
+      href: "/icons/favicon-32x32.png",
+    },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "16x16",
+      href: "/icons/favicon-16x16.png",
+    },
+    { rel: "icon", href: "/favicon.ico", sizes: "any" },
+    { rel: "apple-touch-icon", sizes: "180x180", href: "/icons/apple-touch-icon.png" },
+    // The installed app has the school's name, so only a school's address offers it.
+    ...(tenant.value
+      ? [
+          { rel: "manifest" as const, href: "/api/tenant/manifest" },
+        ]
+      : []),
+  ],
 });
 
 useSeoMeta({
   title: () => title.value ?? "",
   description: () => description.value ?? t("app.tagline"),
+  ogSiteName: () => tenant.value?.name || t("app.name"),
+  ogType: "website",
+  ogTitle: () => (title.value
+    ? `${title.value} · ${tenant.value?.name || t("app.name")}`
+    : `${tenant.value?.name || t("app.name")} · ${t("app.tagline")}`),
+  ogDescription: () => description.value ?? t("app.tagline"),
+  ogImage: () => ogImageUrl.value,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: () => `${t("app.name")} — ${t("app.tagline")}`,
+  twitterCard: "summary_large_image",
+  twitterTitle: () => (title.value
+    ? `${title.value} · ${tenant.value?.name || t("app.name")}`
+    : `${tenant.value?.name || t("app.name")} · ${t("app.tagline")}`),
+  twitterDescription: () => description.value ?? t("app.tagline"),
+  twitterImage: () => ogImageUrl.value,
 });
 </script>
 

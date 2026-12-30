@@ -21,11 +21,21 @@ export function markRepeated(event: RequestEvent): void {
  * The key that opens what one person keeps on their devices, so a signed-in person never has to type their
  * PIN. It is calculated, never stored: nobody gets it without a live session.
  */
-export async function deviceKey(tenantId: string, userId: string): Promise<string> {
+export async function deviceKeys(tenantId: string, userId: string): Promise<{ key: string; previous_key: string | null }> {
+  const { appSecret, previousAppSecret } = useRuntimeConfig();
+  return {
+    key: await deviceKey(appSecret, tenantId, userId),
+    previous_key: previousAppSecret
+      ? await deviceKey(previousAppSecret, tenantId, userId)
+      : null,
+  };
+}
+
+async function deviceKey(appSecret: string, tenantId: string, userId: string): Promise<string> {
   const encoder = new TextEncoder();
   const secret = await crypto.subtle.importKey(
     "raw",
-    encoder.encode(useRuntimeConfig().appSecret),
+    encoder.encode(appSecret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],

@@ -7441,8 +7441,8 @@
       "value": "Professeurs de matière"
     },
     "academics.classes.teachers.subjects.description": {
-      "sourceHash": "07117f11c43156d5f6ae5b272d46b8329c1665bd36267c09265b1f6bc032411d",
-      "value": "Ils ne saisissent que les notes de leurs propres matières. Les professeurs principaux peuvent saisir les notes de toutes les matières."
+      "sourceHash": "b6c5252481603b2efe916172156910618358cda2b67af35beded3ec7378b85cd",
+      "value": "Ils saisissent les notes de leurs propres élèves."
     },
     "academics.classes.teachers.subjects.choose": {
       "sourceHash": "a95eae100d233ef82b4900ae5d7569b97ad5353a1f446f13d51a0aa6d1bf7d10",
@@ -9741,8 +9741,8 @@
       "value": "Les enseignants et les familles voient immédiatement vos modifications."
     },
     "schedule.timetable.draftHint": {
-      "sourceHash": "4dc5a7a0aef28774f29be61022cafc6de65d499bf2a8a245963510214c9b990b",
-      "value": "Choisissez une case pour ajouter une leçon. Personne d'autre ne verra ces leçons tant que vous ne les aurez pas publiées."
+      "sourceHash": "7cb12191881c7090cffdd758e86f35ab0e4b4b4068c9a0a9146b43ebab6f2b09",
+      "value": "Choisissez une case pour ajouter une leçon, ou faites glisser les leçons pour les déplacer. Personne d'autre ne verra ces leçons tant que vous ne les aurez pas publiées."
     },
     "schedule.timetable.noTerm.title": {
       "sourceHash": "e640dbef07be3ff5ca4d6b31fc6574433b904b35e534083fd8a3da79594d5111",
@@ -16983,6 +16983,398 @@
     "offline.discard.assessment": {
       "sourceHash": "32523ed7cf5c732b23ac663af9afabc46d38c2baa6a7d765b10e0528ae328a2b",
       "value": "L'école ne l'a jamais reçu, et il est impossible de le récupérer. Les notes que vous avez saisies à ce sujet sur cet appareil seront également perdues."
+    },
+    "apiErrors.TEACHER_NOT_FOUND": {
+      "sourceHash": "59eeec4412ecc9be6f7572b751c810953df2b0d4aedb209eeabc574893164b99",
+      "value": "Cette personne ne figure pas sur la liste des enseignants."
+    },
+    "academics.tabs.teachers": {
+      "sourceHash": "33c512c6eec15be4ada588c8bc60c21b51565cebea3723b1f6232d7384cad37d",
+      "value": "Enseignants"
+    },
+    "academics.levels.form.teaching": {
+      "sourceHash": "a56c2fd2b7a796c3f935064b4e107c0a098087d2a9ba6e14a7ed0bb83bd80c29",
+      "value": "Qui enseigne ?"
+    },
+    "academics.levels.form.teachingUsual": {
+      "sourceHash": "89bb86edbc13c6233b9ed83b9fe774af6c4824dbf0ab9d8c00456c5a929cb24d",
+      "value": "Comme d'habitude pour cette étape ({mode})"
+    },
+    "academics.classes.teachers.noTeachers": {
+      "sourceHash": "38ce9b9e7d8d4ce6efcc2c8e5b066482cefa2b637a71eebba77bfa1bad046216",
+      "value": "Il n'y a encore personne sur votre liste de professeurs."
+    },
+    "academics.classes.teachers.goToTeachers": {
+      "sourceHash": "d54707e56136c7bb92bc7e21311fde8ffb659336c93799c31399559df6c06a6c",
+      "value": "Enseignants ouverts"
+    },
+    "academics.classes.teachers.hint.class_teacher": {
+      "sourceHash": "be421092332201fc8d765de31382f628e7f8cbe22db28930b8f78602c456027a",
+      "value": "Ici, c'est le professeur principal qui enseigne toutes les matières. On ne fait appel à un professeur spécialisé que pour les matières enseignées par quelqu'un d'autre, comme le français."
+    },
+    "academics.classes.teachers.hint.subject_teachers": {
+      "sourceHash": "6d396d08ceaee2dafac2c1638982eca35d197c18ff998fc9890bf8a4bad065ea",
+      "value": "Ici, chaque matière a son propre professeur. Le professeur principal tient le registre, note les remarques et s'occupe des matières qui n'ont pas de professeur attitré."
+    },
+    "academics.teachingModes.class_teacher": {
+      "sourceHash": "e9b266c3c52e080cf0ca98fb2c079c3e80e01f9dfc0360fffcb764bce5b0c51c",
+      "value": "Un professeur titulaire pour chaque matière"
+    },
+    "academics.teachingModes.subject_teachers": {
+      "sourceHash": "0726d9763089aebd6d2a45444ae700237460939265f04fb4672bc834f2a58289",
+      "value": "Un professeur pour chaque matière"
+    },
+    "academics.teachers.title": {
+      "sourceHash": "33c512c6eec15be4ada588c8bc60c21b51565cebea3723b1f6232d7384cad37d",
+      "value": "Enseignants"
+    },
+    "academics.teachers.description": {
+      "sourceHash": "3243155701edd6900cec16ffbca8908669a23f007467d612011527f5938515dc",
+      "value": "Seules ces personnes sont proposées pour les cours, les matières et les séances."
+    },
+    "academics.teachers.add": {
+      "sourceHash": "229c1ee05b9afe3ec02f9c7b3641f6ce54e9c9823ec09ee12d95cbc59a3077b0",
+      "value": "Ajouter des enseignants"
+    },
+    "academics.teachers.search": {
+      "sourceHash": "121d28a58c10b550634901a867700a698a8b0929bfca59dc2c5190c503fa51e4",
+      "value": "Recherche par nom ou par sujet"
+    },
+    "academics.teachers.empty.title": {
+      "sourceHash": "92bb21db5437231232627abbe0c69ab012e3c2ceab686afb2d1c66ee6dcc6c70",
+      "value": "Il n'y a pas encore d'enseignants"
+    },
+    "academics.teachers.empty.description": {
+      "sourceHash": "6d7992ac3b5de2485905134ac836bc2ee7510bf63e33549723b69ddd9b77361d",
+      "value": "Choisissez les membres de votre personnel qui dispenseront les cours. Attribuez-leur ensuite les matières et les classes."
+    },
+    "academics.teachers.noMatch": {
+      "sourceHash": "c376fd2206800575d728e5415547bb91d720a7b9467711bb7ba1dcf967de5f23",
+      "value": "Aucun enseignant ne correspond à cette recherche"
+    },
+    "academics.teachers.columns.classes": {
+      "sourceHash": "83968820c4a1609969f1161d6305c73b6e073f6d7303e5ea82ccfbcc3ad87bb0",
+      "value": "Enseignant(e) de la classe de"
+    },
+    "academics.teachers.columns.subjects": {
+      "sourceHash": "f5d5dcb384a27fc15fcc42f4f1a3657628a78e61beab15adbbb7cce7a1a18e32",
+      "value": "Peut enseigner"
+    },
+    "academics.teachers.columns.taught": {
+      "sourceHash": "4d239f3c0d5142d5bc4416d19eb4ce41e39375c672722d9b42277024aea68236",
+      "value": "Enseigne cette année"
+    },
+    "academics.teachers.taught": {
+      "sourceHash": "861420acbce8d380baf099fc035e047dbb012625aa431bc9f80ff4e88f1d714b",
+      "value": "{subjects} dans {classes}"
+    },
+    "academics.teachers.subjectCount": {
+      "sourceHash": "aecdf78f11cfa3b5182419680f550fc5dc3d44b67558ee6ddcc5d467363bced0",
+      "value": "{count}e matière | {count} matières"
+    },
+    "academics.teachers.classCount": {
+      "sourceHash": "73bf434691bf8d8b244c56cbf90a967efe4f88bbe2a341de38e60a7ceff20644",
+      "value": "classe {count} | classes {count}"
+    },
+    "academics.teachers.more": {
+      "sourceHash": "ecccea94c62457a718fff608b635a8fdeb2a9d43b60a9db2680fa35e800b5dd6",
+      "value": "+{count} plus"
+    },
+    "academics.teachers.former": {
+      "sourceHash": "b3839e7c0b517bcd6ca3c4784f86db1958501f709eb3f2d97308bdf4d103bd05",
+      "value": "N'est plus actif"
+    },
+    "academics.teachers.remove": {
+      "sourceHash": "14a405ec49fa92f9adad4a0ec8bd3030ced83c60b64b7056135153195e83bc9c",
+      "value": "Retirer aux enseignants"
+    },
+    "academics.teachers.removeConfirm.title": {
+      "sourceHash": "ea8bf4d2c2f20b2ec57b0be8a6ad46d860d92ffc8421adc4ac9689e397e11bde",
+      "value": "Faut-il supprimer {name}de la liste des enseignants ?"
+    },
+    "academics.teachers.removeConfirm.description": {
+      "sourceHash": "867d263baf83d8699de48c8452658b0b4aea97ea2efd654f8151bb3059181e7b",
+      "value": "Leur compte reste actif. Ils ne sont plus proposés pour des cours et des séances."
+    },
+    "academics.teachers.addForm.title": {
+      "sourceHash": "229c1ee05b9afe3ec02f9c7b3641f6ce54e9c9823ec09ee12d95cbc59a3077b0",
+      "value": "Ajouter des enseignants"
+    },
+    "academics.teachers.addForm.description": {
+      "sourceHash": "cae1d9a888dee968039f524de19c02e70a2774d001e7cd336042886df5df99bf",
+      "value": "Les membres du personnel ayant le rôle d'enseignant ont déjà été sélectionnés."
+    },
+    "academics.teachers.addForm.people": {
+      "sourceHash": "e97d3394fc3c71f95995aff03be2777d435ca54576074272854b3989b635037f",
+      "value": "Les enseignants"
+    },
+    "academics.teachers.addForm.none": {
+      "sourceHash": "b02cb40a98641bbc18b09eb3a9d5e2acfd7eaf27266f2b404d1f9086be9478a0",
+      "value": "Tous vos collaborateurs figurent déjà sur la liste."
+    },
+    "academics.teachers.addForm.invite": {
+      "sourceHash": "981038b9aea98b698850580da08026efdae405f5edd094d7346fa685791c66f8",
+      "value": "Inviter le personnel"
+    },
+    "academics.teachers.addForm.submit": {
+      "sourceHash": "d79ed43185b281b607af922c7b9c6779be7b8096e165931daa154de2f6a612ca",
+      "value": "Ajouter un enseignant {count} | Ajouter des enseignants {count}"
+    },
+    "academics.teachers.form.subjects": {
+      "sourceHash": "28751ea39d4c075f92e3376b0779fbe9a06b455ed77e8c464882ab37ab3152c3",
+      "value": "Matières qu'ils peuvent enseigner"
+    },
+    "academics.teachers.form.subjectsHelp": {
+      "sourceHash": "923d8643648e039b3d78d7de0cdfeb9120ae2e26494b6e42134d244476d57798",
+      "value": "À utiliser pour proposer la personne la plus appropriée lorsque vous préparez vos cours."
+    },
+    "academics.teachers.form.classes": {
+      "sourceHash": "83968820c4a1609969f1161d6305c73b6e073f6d7303e5ea82ccfbcc3ad87bb0",
+      "value": "Enseignant(e) de la classe de"
+    },
+    "academics.teachers.form.classesHelp": {
+      "sourceHash": "c05eb7d1f8f24f2c1737870f88a084ec6ab414a5c8173e2e9fe52be073d1d2ab",
+      "value": "Il tient le registre et consigne les remarques. Dans les classes où il n'y a qu'un seul enseignant, il dispense également tous les cours."
+    },
+    "academics.teachers.form.year": {
+      "sourceHash": "3c379d596362aafe615df53a99b407bb3442f2316205f04e6f133b82915ab53b",
+      "value": "Cours sur {year}"
+    },
+    "academics.teachers.form.yearHelp": {
+      "sourceHash": "f4e58c0d35ebc91bc3ff931bbf0eac46ccaec52b85647d52e1d633b95784c583",
+      "value": "Choisissez une matière, puis toutes les classes dans lesquelles elle est enseignée."
+    },
+    "academics.teachers.form.subject": {
+      "sourceHash": "68971283841aecdf1da48428849b3b33164ec5c41d0f3c4d6cea624db5aff8f2",
+      "value": "Objet"
+    },
+    "academics.teachers.form.groups": {
+      "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
+      "value": "Cours"
+    },
+    "academics.teachers.form.addSubject": {
+      "sourceHash": "428012ea33bed51e7e4c61233aa7e8f6fee300a95d6648571d8b27ee2e94e560",
+      "value": "Ajouter un sujet"
+    },
+    "academics.teachers.form.now": {
+      "sourceHash": "7949e96aea7e74c34d19156bcb5c96e4b09f3d225521110892e21ca4ddad1bfc",
+      "value": "Maintenant {name}"
+    },
+    "academics.teachers.form.withLead": {
+      "sourceHash": "66a6e495e0b65fbf51b43847e994c0671aaab197a7ea70ef64641cf39b4841b1",
+      "value": "Avec {name}"
+    },
+    "academics.teachers.form.noYear": {
+      "sourceHash": "3bb5a74aa131fd55dbeee4baa01c4d3a6d2acf5350e23eb1ce31f80960da64d8",
+      "value": "Mettre en place une année scolaire pour leur dispenser des cours."
+    },
+    "academics.teachers.form.closed": {
+      "sourceHash": "b58a24b7e3fa896bb3195644414e562aef58f50723e781264efbe6500acd6e6d",
+      "value": "Cette année scolaire est terminée, ses horaires ne peuvent donc plus être modifiés."
+    },
+    "learners.summary.title": {
+      "sourceHash": "8e76a94ac8320d515375e625bef1829238b097ecbd33611b59eeefd4ffefebfb",
+      "value": "Résumé"
+    },
+    "learners.summary.open": {
+      "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "value": "Ouvrir"
+    },
+    "learners.summary.results": {
+      "sourceHash": "977dbaf2d1f691a57be26c03d5c0a629c90627a7f56df3ef5206dd9407259e2c",
+      "value": "Derniers résultats"
+    },
+    "learners.summary.absent": {
+      "sourceHash": "e35715153beaaba4cfbb9141232108b8f853c43db39225ddae9486e4605daadb",
+      "value": "{absent}, absent ; {late}, en retard ce trimestre"
+    },
+    "learners.summary.passed": {
+      "sourceHash": "2a9cbc8446083030b127884bc6d3816cf015cabb6584057990160fc7f2105a28",
+      "value": "{passed} sur {total} ont réussi. {term}"
+    },
+    "learners.summary.overdue": {
+      "sourceHash": "ace4b1997cef01fe4b753cd5dd2432dc5000b7b9680b6a5169e6ee38ae9db51e",
+      "value": "{amount} est en retard"
+    },
+    "learners.summary.paid": {
+      "sourceHash": "68cf8436e82f8c98e7e30dc0d900226991473c2df82274dec2fe33fc5d5441dd",
+      "value": "{paid} sur {billed} versé"
+    },
+    "learners.summary.failed": {
+      "sourceHash": "ced823d3c783df4197ecb78486e60984db650bddad282610a4547da7a4c65aa0",
+      "value": "Impossible de charger le fichier. Ouvrez-le pour réessayer."
+    },
+    "fees.payment.loadingOwed": {
+      "sourceHash": "384fcb6ca7203600a3a1504215a15af660438566f2d69f0274b5dddf9b23d9fc",
+      "value": "Vérifier le montant dû…"
+    },
+    "fees.payment.owesNothing": {
+      "sourceHash": "ead05d4b520e5ec0c77288501ec0e08af111ddee420aaf954d1b8a6be1fd8004",
+      "value": "Il n'y a plus rien à payer pour l'instant. Le paiement reste sous forme d'avoir."
+    },
+    "fees.payment.leaves": {
+      "sourceHash": "28c63237072f582597fbe74383ac2657c60b10994a1e0f32094a3a8d10f0a779",
+      "value": "Dette de {owed}. La dette de {left} restera due."
+    },
+    "fees.payment.credit": {
+      "sourceHash": "47f87142052963e6f628f7eb432f4ea0b43f6be1ae93a9683608db01f4fea8f0",
+      "value": "Doit {owed}. {credit} reste au crédit."
+    },
+    "fees.payment.settles": {
+      "sourceHash": "7bbb91645d8a07c5a8840f09ea9063ba297277cbfc7670523a552b45905d1e44",
+      "value": "Règle toutes ses dettes : {owed}."
+    },
+    "fees.receipt.for": {
+      "sourceHash": "7d72d12af237f8e2a709c818a11a80b733038073df5a63f42d6d70c86827ebe2",
+      "value": "Reçu pour"
+    },
+    "fees.receipt.from": {
+      "sourceHash": "08849d7d137f1dcba602f1d7fb6c2c87ea5dd46462aec36a306d6f1bfe4d8603",
+      "value": "Reçu de"
+    },
+    "fees.receipt.paidFor": {
+      "sourceHash": "cbd3d917731022e25f85ae8d1314564aeb3d30bfc8fbf69c90cac7658f3d7cb9",
+      "value": "Payé par"
+    },
+    "fees.receipt.credit": {
+      "sourceHash": "92f5de06673738ad85e6ca9bddcbd873b10c61e9206824c7a805a9608824f41d",
+      "value": "Conservé à titre d'avoir pour la prochaine facture"
+    },
+    "fees.receipt.thanks": {
+      "sourceHash": "49f5ead331369c9c97e4b49c42c34656771ee221d350115b6f3929d2b47f1ff7",
+      "value": "Merci pour votre paiement. Conservez ce reçu comme justificatif."
+    },
+    "schedule.timetable.paletteHint": {
+      "sourceHash": "efb01ad013b14fad116a7c5f292195c0707d3d17a92e6c0bff2b35817fcab60a",
+      "value": "Faites-en glisser un dans la semaine. Le chiffre correspond au nombre de cours par semaine."
+    },
+    "schedule.timetable.notMoved": {
+      "sourceHash": "d220886bab38c9baf0618ea5255d7c33c290f45d528768924f2c3dc0ae035ac0",
+      "value": "Le cours n'a pas été déplacé"
+    },
+    "schedule.timetable.clash.teacher": {
+      "sourceHash": "4463b7ed642c8c7d31048d8db318093db89a003cd63e5ce319a39fe9d6ca1c0b",
+      "value": "L'enseignant a {class} en ce moment."
+    },
+    "schedule.timetable.clash.room": {
+      "sourceHash": "66f7bee17d339fb0c6efde0125e61e5f736682af7bf14fd5e86363295f0e95a0",
+      "value": "{class} utilise la salle en ce moment."
+    },
+    "schedule.lesson.teachesSubject": {
+      "sourceHash": "fa29b3d29b9770de69652d31899b1c447de83b2284ce3d34a22a649fd42f4444",
+      "value": "Enseigne cette matière"
+    },
+    "schedule.lesson.classTeacher": {
+      "sourceHash": "7d3ff08663c6aeddb820b418eb8224cf92d727ef7769c0148bcaf6cbb9333588",
+      "value": "Enseigne ce cours"
+    },
+    "schedule.lesson.otherTeachers": {
+      "sourceHash": "1c19a58c28278ba4940c767047468aded71cf8e4cf47f54439bdf6b08449ecb1",
+      "value": "Autres enseignants"
+    },
+    "audit.actions.academics_teachers_post": {
+      "sourceHash": "514223ba1cd40f9d4d59b3f4c360ed1e4551a45c1a801c3703fdb224aac63544",
+      "value": "Ajout d'enseignants"
+    },
+    "audit.actions.academics_teachers_put": {
+      "sourceHash": "c88dd3752a77ae9a48716583b453dca2a812ddbe7966901325342f0360f7a3ee",
+      "value": "A modifié le contenu des cours dispensés par un enseignant"
+    },
+    "audit.actions.academics_teachers_delete": {
+      "sourceHash": "8496737fffa5b70366036c47e772b618d84d8d0c22715966573f3357dc2bd4df",
+      "value": "Suppression d'un enseignant"
+    },
+    "toasts.done.academics_teachers_post.title": {
+      "sourceHash": "c57d7aa33899e6690a23ee5677dc92554d8af0236bc2030dbb83af90f4698e59",
+      "value": "Enseignants ajoutés"
+    },
+    "toasts.done.academics_teachers_post.description": {
+      "sourceHash": "6f50b2e7f977e117731e530b135e52b15f3ffd57d51865980ecf22d186cec927",
+      "value": "Vous pouvez désormais leur attribuer des matières et des cours."
+    },
+    "toasts.done.academics_teachers_put.title": {
+      "sourceHash": "2ae84e9046d12147d9915d2591639a979b659d15ea47e036447de496818c6b1c",
+      "value": "Un enseignant a été sauvé"
+    },
+    "toasts.done.academics_teachers_put.description": {
+      "sourceHash": "f5f77adaeeba3cbbb558b0cadf43ed4b2e30211a9306164cdf678c44831c019c",
+      "value": "Leurs matières et leurs cours sont à jour."
+    },
+    "toasts.done.academics_teachers_delete.title": {
+      "sourceHash": "77dbaa1026b1160932acd36b16d59e4f4511c19e8171005cd7a9c90b678243e8",
+      "value": "Enseignant révoqué"
+    },
+    "toasts.done.academics_teachers_delete.description": {
+      "sourceHash": "6d3f91926104332fef04d04dc2985a4ab2f7afb5740e9a0e1addcecafaacb1bf",
+      "value": "Ils ne sont plus proposés dans le cadre des cours et des séances."
+    },
+    "placeholders.subjectsTaught": {
+      "sourceHash": "63eb05216728df7f1517a43f5d0f7dc9f7ade5f3400ec88fc413cc24e8f5ca4e",
+      "value": "par exemple : mathématiques, sciences intégrées"
+    },
+    "placeholders.classesTaught": {
+      "sourceHash": "c92283334d941f9e4e08c24e3c47cf5efab95556ede46687d0330e904e6f41fd",
+      "value": "par exemple : JHS 1 A, JHS 2 B"
+    },
+    "placeholders.staffMany": {
+      "sourceHash": "71e68d8639824aa365d97b9164775ff8c06a281461e7599695ec1a4038f52a2c",
+      "value": "Sélectionnez une ou plusieurs personnes"
+    },
+    "offline.status.locked.title": {
+      "sourceHash": "641b2fb55e91a03c02f392ffcc575f83281b1c44ea0b25179977dceb042a52b7",
+      "value": "Cet appareil est verrouillé"
+    },
+    "offline.status.locked.description": {
+      "sourceHash": "df45dfa098b21b913e04330c14dde3466ce4459264b508b13bd12817c626c22c",
+      "value": "Saisissez votre code PIN pour accéder au contenu de ce coffre-fort."
+    },
+    "offline.status.locked.waiting": {
+      "sourceHash": "b37d51c01ea4f394691c7aaf5e77ad2359ea1ae5104b7c157330b2ae49156129",
+      "value": "1 modification en attente ici. Saisissez votre code PIN pour la consulter et l'envoyer. | {count} modifications en attente ici. Saisissez votre code PIN pour les consulter et les envoyer."
+    },
+    "offline.changes.held": {
+      "sourceHash": "5c1f06648ff1a00563bbe243cb57c8415b18dafa4b4dc393d7c458903360e096",
+      "value": "Attend que la modification soit effective avant d'être validée."
+    },
+    "offline.conflict.all.mine": {
+      "sourceHash": "bad057d7fc5dd83764bfbe1eea7acc136643c78bf2f6cc720078bf096867541b",
+      "value": "Garde tout ce qui est à moi"
+    },
+    "offline.conflict.all.theirs": {
+      "sourceHash": "1e1655c09b0cc3bd9f0f38aeecc879ee54440d04b1b786a1c38605e243be1c82",
+      "value": "Gardez tout ce qui leur appartient"
+    },
+    "offline.conflict.minutesLate": {
+      "sourceHash": "423dbfc67a9539c6ac1ab8242836da407788b3c1ecaa6d4aba85ea870e118415",
+      "value": "1 minute de retard | {count} minutes de retard"
+    },
+    "offline.conflict.failed": {
+      "sourceHash": "1db2d3392e62f75c142f770e0c1d41e5a596e491ee0009e7c82081b8c27fb033",
+      "value": "Vos choix n'ont pas pu être enregistrés sur cet appareil. Veuillez réessayer."
+    },
+    "offline.pin.notOpen": {
+      "sourceHash": "33c0e7f623e32ca70df06cb71d24fdc8e1834978e2332b510d5dbee082a0d23c",
+      "value": "Cet appareil n'est pas accessible pour vous. Connectez-vous d'abord à Internet."
+    },
+    "offline.pin.removedTitle": {
+      "sourceHash": "636a917c0ee93357704854225e071613a6b0d4288c345e094481521073b9e2c8",
+      "value": "Code PIN supprimé"
+    },
+    "offline.pin.removedDescription": {
+      "sourceHash": "27c4aa91ced1a1fd9578e9a69a9cd6c6c3786fa7c73a73b5822508ce37f2d651",
+      "value": "Cet appareil ne s'allume désormais qu'avec une connexion Internet."
+    },
+    "offline.unlock.forgot": {
+      "sourceHash": "13ec112252b236b07217f01a3ba93f07d5747c49248034d554f9d80347ea642e",
+      "value": "Vous avez oublié votre code PIN ? Connectez-vous via Internet et choisissez-en un nouveau dans la rubrique « Paramètres », sous « Hors ligne »."
+    },
+    "offline.menu.works": {
+      "sourceHash": "886421162a44528b2b20e34b715ce0ad597db49b0dd4702cacfe7685b28302df",
+      "value": "Fonctionne sans Internet"
+    },
+    "offline.menu.needsInternet": {
+      "sourceHash": "1901ac0b9ff20327fde7e6e2defed9e28337ceb5eb2255e40eaf36abebcdf491",
+      "value": "Nécessite une connexion Internet"
     }
   },
   "es": {
@@ -24427,8 +24819,8 @@
       "value": "Profesores de asignaturas"
     },
     "academics.classes.teachers.subjects.description": {
-      "sourceHash": "07117f11c43156d5f6ae5b272d46b8329c1665bd36267c09265b1f6bc032411d",
-      "value": "Solo introducen las notas de sus propias asignaturas. Los tutores pueden introducir las notas de todas las asignaturas."
+      "sourceHash": "b6c5252481603b2efe916172156910618358cda2b67af35beded3ec7378b85cd",
+      "value": "Introducen las calificaciones de sus propios alumnos."
     },
     "academics.classes.teachers.subjects.choose": {
       "sourceHash": "a95eae100d233ef82b4900ae5d7569b97ad5353a1f446f13d51a0aa6d1bf7d10",
@@ -26727,8 +27119,8 @@
       "value": "Los profesores y las familias ven vuestros cambios al instante."
     },
     "schedule.timetable.draftHint": {
-      "sourceHash": "4dc5a7a0aef28774f29be61022cafc6de65d499bf2a8a245963510214c9b990b",
-      "value": "Elige un recuadro para añadir una lección. Nadie más verá las lecciones hasta que las publiques."
+      "sourceHash": "7cb12191881c7090cffdd758e86f35ab0e4b4b4068c9a0a9146b43ebab6f2b09",
+      "value": "Elige un recuadro para añadir una lección, o arrastra las lecciones para cambiarlas de sitio. Nadie más verá las lecciones hasta que las publiques."
     },
     "schedule.timetable.noTerm.title": {
       "sourceHash": "e640dbef07be3ff5ca4d6b31fc6574433b904b35e534083fd8a3da79594d5111",
@@ -33969,6 +34361,398 @@
     "offline.discard.assessment": {
       "sourceHash": "32523ed7cf5c732b23ac663af9afabc46d38c2baa6a7d765b10e0528ae328a2b",
       "value": "El colegio nunca lo recibió y ya no se puede recuperar. Las notas que introdujiste para esa asignatura en este dispositivo también se perderán."
+    },
+    "apiErrors.TEACHER_NOT_FOUND": {
+      "sourceHash": "59eeec4412ecc9be6f7572b751c810953df2b0d4aedb209eeabc574893164b99",
+      "value": "Esta persona no figura en la lista de profesores."
+    },
+    "academics.tabs.teachers": {
+      "sourceHash": "33c512c6eec15be4ada588c8bc60c21b51565cebea3723b1f6232d7384cad37d",
+      "value": "Profesores"
+    },
+    "academics.levels.form.teaching": {
+      "sourceHash": "a56c2fd2b7a796c3f935064b4e107c0a098087d2a9ba6e14a7ed0bb83bd80c29",
+      "value": "¿Quién imparte las clases?"
+    },
+    "academics.levels.form.teachingUsual": {
+      "sourceHash": "89bb86edbc13c6233b9ed83b9fe774af6c4824dbf0ab9d8c00456c5a929cb24d",
+      "value": "Como es habitual en esta etapa ({mode})"
+    },
+    "academics.classes.teachers.noTeachers": {
+      "sourceHash": "38ce9b9e7d8d4ce6efcc2c8e5b066482cefa2b637a71eebba77bfa1bad046216",
+      "value": "Todavía no hay nadie en tu lista de profesores."
+    },
+    "academics.classes.teachers.goToTeachers": {
+      "sourceHash": "d54707e56136c7bb92bc7e21311fde8ffb659336c93799c31399559df6c06a6c",
+      "value": "Profesores de Open"
+    },
+    "academics.classes.teachers.hint.class_teacher": {
+      "sourceHash": "be421092332201fc8d765de31382f628e7f8cbe22db28930b8f78602c456027a",
+      "value": "Aquí, el tutor imparte todas las asignaturas. Solo se incorpora un profesor de asignatura específica para aquellas materias que imparte otra persona, como el francés."
+    },
+    "academics.classes.teachers.hint.subject_teachers": {
+      "sourceHash": "6d396d08ceaee2dafac2c1638982eca35d197c18ff998fc9890bf8a4bad065ea",
+      "value": "Aquí cada asignatura tiene su propio profesor. El tutor se encarga del registro de asistencia, de las observaciones y de las asignaturas que no tienen profesor."
+    },
+    "academics.teachingModes.class_teacher": {
+      "sourceHash": "e9b266c3c52e080cf0ca98fb2c079c3e80e01f9dfc0360fffcb764bce5b0c51c",
+      "value": "Un profesor por cada asignatura"
+    },
+    "academics.teachingModes.subject_teachers": {
+      "sourceHash": "0726d9763089aebd6d2a45444ae700237460939265f04fb4672bc834f2a58289",
+      "value": "Un profesor para cada asignatura"
+    },
+    "academics.teachers.title": {
+      "sourceHash": "33c512c6eec15be4ada588c8bc60c21b51565cebea3723b1f6232d7384cad37d",
+      "value": "Profesores"
+    },
+    "academics.teachers.description": {
+      "sourceHash": "3243155701edd6900cec16ffbca8908669a23f007467d612011527f5938515dc",
+      "value": "Solo estas personas están disponibles para impartir clases, asignaturas y sesiones."
+    },
+    "academics.teachers.add": {
+      "sourceHash": "229c1ee05b9afe3ec02f9c7b3641f6ce54e9c9823ec09ee12d95cbc59a3077b0",
+      "value": "Añadir profesores"
+    },
+    "academics.teachers.search": {
+      "sourceHash": "121d28a58c10b550634901a867700a698a8b0929bfca59dc2c5190c503fa51e4",
+      "value": "Buscar por nombre o tema"
+    },
+    "academics.teachers.empty.title": {
+      "sourceHash": "92bb21db5437231232627abbe0c69ab012e3c2ceab686afb2d1c66ee6dcc6c70",
+      "value": "Aún no hay profesores"
+    },
+    "academics.teachers.empty.description": {
+      "sourceHash": "6d7992ac3b5de2485905134ac836bc2ee7510bf63e33549723b69ddd9b77361d",
+      "value": "Elige qué miembros de tu plantilla impartirán clases. A continuación, asígnales las asignaturas y las clases."
+    },
+    "academics.teachers.noMatch": {
+      "sourceHash": "c376fd2206800575d728e5415547bb91d720a7b9467711bb7ba1dcf967de5f23",
+      "value": "No hay ningún profesor que coincida con esta búsqueda"
+    },
+    "academics.teachers.columns.classes": {
+      "sourceHash": "83968820c4a1609969f1161d6305c73b6e073f6d7303e5ea82ccfbcc3ad87bb0",
+      "value": "Profesor tutor de"
+    },
+    "academics.teachers.columns.subjects": {
+      "sourceHash": "f5d5dcb384a27fc15fcc42f4f1a3657628a78e61beab15adbbb7cce7a1a18e32",
+      "value": "Puede dar clases"
+    },
+    "academics.teachers.columns.taught": {
+      "sourceHash": "4d239f3c0d5142d5bc4416d19eb4ce41e39375c672722d9b42277024aea68236",
+      "value": "Imparte clases este año"
+    },
+    "academics.teachers.taught": {
+      "sourceHash": "861420acbce8d380baf099fc035e047dbb012625aa431bc9f80ff4e88f1d714b",
+      "value": "{subjects} en {classes}"
+    },
+    "academics.teachers.subjectCount": {
+      "sourceHash": "aecdf78f11cfa3b5182419680f550fc5dc3d44b67558ee6ddcc5d467363bced0",
+      "value": "{count} tema | {count} temas"
+    },
+    "academics.teachers.classCount": {
+      "sourceHash": "73bf434691bf8d8b244c56cbf90a967efe4f88bbe2a341de38e60a7ceff20644",
+      "value": "Clase {count} | Clases {count}"
+    },
+    "academics.teachers.more": {
+      "sourceHash": "ecccea94c62457a718fff608b635a8fdeb2a9d43b60a9db2680fa35e800b5dd6",
+      "value": "+{count} más"
+    },
+    "academics.teachers.former": {
+      "sourceHash": "b3839e7c0b517bcd6ca3c4784f86db1958501f709eb3f2d97308bdf4d103bd05",
+      "value": "Ya no está activo"
+    },
+    "academics.teachers.remove": {
+      "sourceHash": "14a405ec49fa92f9adad4a0ec8bd3030ced83c60b64b7056135153195e83bc9c",
+      "value": "Retirar a los profesores"
+    },
+    "academics.teachers.removeConfirm.title": {
+      "sourceHash": "ea8bf4d2c2f20b2ec57b0be8a6ad46d860d92ffc8421adc4ac9689e397e11bde",
+      "value": "¿Se debe eliminar {name}de la lista de profesores?"
+    },
+    "academics.teachers.removeConfirm.description": {
+      "sourceHash": "867d263baf83d8699de48c8452658b0b4aea97ea2efd654f8151bb3059181e7b",
+      "value": "Su cuenta sigue activa. Ya no se les ofrecen clases ni cursos."
+    },
+    "academics.teachers.addForm.title": {
+      "sourceHash": "229c1ee05b9afe3ec02f9c7b3641f6ce54e9c9823ec09ee12d95cbc59a3077b0",
+      "value": "Añadir profesores"
+    },
+    "academics.teachers.addForm.description": {
+      "sourceHash": "cae1d9a888dee968039f524de19c02e70a2774d001e7cd336042886df5df99bf",
+      "value": "El personal con el rol de «Profesor» ya ha sido seleccionado."
+    },
+    "academics.teachers.addForm.people": {
+      "sourceHash": "e97d3394fc3c71f95995aff03be2777d435ca54576074272854b3989b635037f",
+      "value": "El personal docente"
+    },
+    "academics.teachers.addForm.none": {
+      "sourceHash": "b02cb40a98641bbc18b09eb3a9d5e2acfd7eaf27266f2b404d1f9086be9478a0",
+      "value": "Todo tu personal ya figura en la lista."
+    },
+    "academics.teachers.addForm.invite": {
+      "sourceHash": "981038b9aea98b698850580da08026efdae405f5edd094d7346fa685791c66f8",
+      "value": "Invitar al personal"
+    },
+    "academics.teachers.addForm.submit": {
+      "sourceHash": "d79ed43185b281b607af922c7b9c6779be7b8096e165931daa154de2f6a612ca",
+      "value": "Añadir profesor {count} | Añadir profesores {count}"
+    },
+    "academics.teachers.form.subjects": {
+      "sourceHash": "28751ea39d4c075f92e3376b0779fbe9a06b455ed77e8c464882ab37ab3152c3",
+      "value": "Asignaturas que pueden impartir"
+    },
+    "academics.teachers.form.subjectsHelp": {
+      "sourceHash": "923d8643648e039b3d78d7de0cdfeb9120ae2e26494b6e42134d244476d57798",
+      "value": "Se utiliza para sugerir a la persona adecuada a la hora de planificar las clases."
+    },
+    "academics.teachers.form.classes": {
+      "sourceHash": "83968820c4a1609969f1161d6305c73b6e073f6d7303e5ea82ccfbcc3ad87bb0",
+      "value": "Profesor tutor de"
+    },
+    "academics.teachers.form.classesHelp": {
+      "sourceHash": "c05eb7d1f8f24f2c1737870f88a084ec6ab414a5c8173e2e9fe52be073d1d2ab",
+      "value": "Lleva el registro y anota los comentarios. En las clases con un solo profesor, también imparte todas las asignaturas."
+    },
+    "academics.teachers.form.year": {
+      "sourceHash": "3c379d596362aafe615df53a99b407bb3442f2316205f04e6f133b82915ab53b",
+      "value": "Lecciones en {year}"
+    },
+    "academics.teachers.form.yearHelp": {
+      "sourceHash": "f4e58c0d35ebc91bc3ff931bbf0eac46ccaec52b85647d52e1d633b95784c583",
+      "value": "Elige una asignatura y, a continuación, todas las clases en las que se imparte."
+    },
+    "academics.teachers.form.subject": {
+      "sourceHash": "68971283841aecdf1da48428849b3b33164ec5c41d0f3c4d6cea624db5aff8f2",
+      "value": "Asunto"
+    },
+    "academics.teachers.form.groups": {
+      "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
+      "value": "Clases"
+    },
+    "academics.teachers.form.addSubject": {
+      "sourceHash": "428012ea33bed51e7e4c61233aa7e8f6fee300a95d6648571d8b27ee2e94e560",
+      "value": "Añadir asunto"
+    },
+    "academics.teachers.form.now": {
+      "sourceHash": "7949e96aea7e74c34d19156bcb5c96e4b09f3d225521110892e21ca4ddad1bfc",
+      "value": "Ahora {name}"
+    },
+    "academics.teachers.form.withLead": {
+      "sourceHash": "66a6e495e0b65fbf51b43847e994c0671aaab197a7ea70ef64641cf39b4841b1",
+      "value": "Con {name}"
+    },
+    "academics.teachers.form.noYear": {
+      "sourceHash": "3bb5a74aa131fd55dbeee4baa01c4d3a6d2acf5350e23eb1ce31f80960da64d8",
+      "value": "Establecer un curso académico para impartirles clases."
+    },
+    "academics.teachers.form.closed": {
+      "sourceHash": "b58a24b7e3fa896bb3195644414e562aef58f50723e781264efbe6500acd6e6d",
+      "value": "Este curso académico ya ha finalizado, por lo que no se pueden modificar las clases."
+    },
+    "learners.summary.title": {
+      "sourceHash": "8e76a94ac8320d515375e625bef1829238b097ecbd33611b59eeefd4ffefebfb",
+      "value": "Resumen"
+    },
+    "learners.summary.open": {
+      "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "value": "Abrir"
+    },
+    "learners.summary.results": {
+      "sourceHash": "977dbaf2d1f691a57be26c03d5c0a629c90627a7f56df3ef5206dd9407259e2c",
+      "value": "Últimos resultados"
+    },
+    "learners.summary.absent": {
+      "sourceHash": "e35715153beaaba4cfbb9141232108b8f853c43db39225ddae9486e4605daadb",
+      "value": "{absent}, ausente; {late}, ha llegado tarde este trimestre"
+    },
+    "learners.summary.passed": {
+      "sourceHash": "2a9cbc8446083030b127884bc6d3816cf015cabb6584057990160fc7f2105a28",
+      "value": "{passed} de {total} alumnos han aprobado. {term}"
+    },
+    "learners.summary.overdue": {
+      "sourceHash": "ace4b1997cef01fe4b753cd5dd2432dc5000b7b9680b6a5169e6ee38ae9db51e",
+      "value": "{amount} está vencido"
+    },
+    "learners.summary.paid": {
+      "sourceHash": "68cf8436e82f8c98e7e30dc0d900226991473c2df82274dec2fe33fc5d5441dd",
+      "value": "{paid} de {billed} pagado"
+    },
+    "learners.summary.failed": {
+      "sourceHash": "ced823d3c783df4197ecb78486e60984db650bddad282610a4547da7a4c65aa0",
+      "value": "No se ha podido cargar. Ábrelo para volver a intentarlo."
+    },
+    "fees.payment.loadingOwed": {
+      "sourceHash": "384fcb6ca7203600a3a1504215a15af660438566f2d69f0274b5dddf9b23d9fc",
+      "value": "Comprobar lo que se debe…"
+    },
+    "fees.payment.owesNothing": {
+      "sourceHash": "ead05d4b520e5ec0c77288501ec0e08af111ddee420aaf954d1b8a6be1fd8004",
+      "value": "Ahora no se debe nada. El pago se mantiene como crédito."
+    },
+    "fees.payment.leaves": {
+      "sourceHash": "28c63237072f582597fbe74383ac2657c60b10994a1e0f32094a3a8d10f0a779",
+      "value": "Se debe {owed}. {left} seguirá pendiente de pago."
+    },
+    "fees.payment.credit": {
+      "sourceHash": "47f87142052963e6f628f7eb432f4ea0b43f6be1ae93a9683608db01f4fea8f0",
+      "value": "Deuda: {owed}. {credit} se mantiene como crédito."
+    },
+    "fees.payment.settles": {
+      "sourceHash": "7bbb91645d8a07c5a8840f09ea9063ba297277cbfc7670523a552b45905d1e44",
+      "value": "Paga todo lo que debe: {owed}."
+    },
+    "fees.receipt.for": {
+      "sourceHash": "7d72d12af237f8e2a709c818a11a80b733038073df5a63f42d6d70c86827ebe2",
+      "value": "Recibido para"
+    },
+    "fees.receipt.from": {
+      "sourceHash": "08849d7d137f1dcba602f1d7fb6c2c87ea5dd46462aec36a306d6f1bfe4d8603",
+      "value": "Recibido de"
+    },
+    "fees.receipt.paidFor": {
+      "sourceHash": "cbd3d917731022e25f85ae8d1314564aeb3d30bfc8fbf69c90cac7658f3d7cb9",
+      "value": "Pagado por"
+    },
+    "fees.receipt.credit": {
+      "sourceHash": "92f5de06673738ad85e6ca9bddcbd873b10c61e9206824c7a805a9608824f41d",
+      "value": "Se retiene como crédito para la próxima factura"
+    },
+    "fees.receipt.thanks": {
+      "sourceHash": "49f5ead331369c9c97e4b49c42c34656771ee221d350115b6f3929d2b47f1ff7",
+      "value": "Gracias por tu pago. Guarda este recibo como justificante."
+    },
+    "schedule.timetable.paletteHint": {
+      "sourceHash": "efb01ad013b14fad116a7c5f292195c0707d3d17a92e6c0bff2b35817fcab60a",
+      "value": "Arrastra uno a la semana. El número indica el número de clases por semana."
+    },
+    "schedule.timetable.notMoved": {
+      "sourceHash": "d220886bab38c9baf0618ea5255d7c33c290f45d528768924f2c3dc0ae035ac0",
+      "value": "La clase no se ha trasladado"
+    },
+    "schedule.timetable.clash.teacher": {
+      "sourceHash": "4463b7ed642c8c7d31048d8db318093db89a003cd63e5ce319a39fe9d6ca1c0b",
+      "value": "El profesor tiene {class} en este momento."
+    },
+    "schedule.timetable.clash.room": {
+      "sourceHash": "66f7bee17d339fb0c6efde0125e61e5f736682af7bf14fd5e86363295f0e95a0",
+      "value": "{class} está utilizando la sala en este momento."
+    },
+    "schedule.lesson.teachesSubject": {
+      "sourceHash": "fa29b3d29b9770de69652d31899b1c447de83b2284ce3d34a22a649fd42f4444",
+      "value": "Imparte esta asignatura"
+    },
+    "schedule.lesson.classTeacher": {
+      "sourceHash": "7d3ff08663c6aeddb820b418eb8224cf92d727ef7769c0148bcaf6cbb9333588",
+      "value": "Imparte esta asignatura"
+    },
+    "schedule.lesson.otherTeachers": {
+      "sourceHash": "1c19a58c28278ba4940c767047468aded71cf8e4cf47f54439bdf6b08449ecb1",
+      "value": "Otros profesores"
+    },
+    "audit.actions.academics_teachers_post": {
+      "sourceHash": "514223ba1cd40f9d4d59b3f4c360ed1e4551a45c1a801c3703fdb224aac63544",
+      "value": "Se han incorporado nuevos profesores"
+    },
+    "audit.actions.academics_teachers_put": {
+      "sourceHash": "c88dd3752a77ae9a48716583b453dca2a812ddbe7966901325342f0360f7a3ee",
+      "value": "Ha cambiado lo que enseña un profesor"
+    },
+    "audit.actions.academics_teachers_delete": {
+      "sourceHash": "8496737fffa5b70366036c47e772b618d84d8d0c22715966573f3357dc2bd4df",
+      "value": "Se ha eliminado a un profesor"
+    },
+    "toasts.done.academics_teachers_post.title": {
+      "sourceHash": "c57d7aa33899e6690a23ee5677dc92554d8af0236bc2030dbb83af90f4698e59",
+      "value": "Se han añadido profesores"
+    },
+    "toasts.done.academics_teachers_post.description": {
+      "sourceHash": "6f50b2e7f977e117731e530b135e52b15f3ffd57d51865980ecf22d186cec927",
+      "value": "Ahora puedes asignarles asignaturas y clases."
+    },
+    "toasts.done.academics_teachers_put.title": {
+      "sourceHash": "2ae84e9046d12147d9915d2591639a979b659d15ea47e036447de496818c6b1c",
+      "value": "El profesor se salvó"
+    },
+    "toasts.done.academics_teachers_put.description": {
+      "sourceHash": "f5f77adaeeba3cbbb558b0cadf43ed4b2e30211a9306164cdf678c44831c019c",
+      "value": "Sus asignaturas y clases están actualizadas."
+    },
+    "toasts.done.academics_teachers_delete.title": {
+      "sourceHash": "77dbaa1026b1160932acd36b16d59e4f4511c19e8171005cd7a9c90b678243e8",
+      "value": "Se ha destituido al profesor"
+    },
+    "toasts.done.academics_teachers_delete.description": {
+      "sourceHash": "6d3f91926104332fef04d04dc2985a4ab2f7afb5740e9a0e1addcecafaacb1bf",
+      "value": "Ya no se ofrecen para clases ni cursos."
+    },
+    "placeholders.subjectsTaught": {
+      "sourceHash": "63eb05216728df7f1517a43f5d0f7dc9f7ade5f3400ec88fc413cc24e8f5ca4e",
+      "value": "p. ej., Matemáticas, Ciencias integradas"
+    },
+    "placeholders.classesTaught": {
+      "sourceHash": "c92283334d941f9e4e08c24e3c47cf5efab95556ede46687d0330e904e6f41fd",
+      "value": "p. ej., 1.º de ESO A, 2.º de ESO B"
+    },
+    "placeholders.staffMany": {
+      "sourceHash": "71e68d8639824aa365d97b9164775ff8c06a281461e7599695ec1a4038f52a2c",
+      "value": "Elige una o varias personas"
+    },
+    "offline.status.locked.title": {
+      "sourceHash": "641b2fb55e91a03c02f392ffcc575f83281b1c44ea0b25179977dceb042a52b7",
+      "value": "Este dispositivo está bloqueado"
+    },
+    "offline.status.locked.description": {
+      "sourceHash": "df45dfa098b21b913e04330c14dde3466ce4459264b508b13bd12817c626c22c",
+      "value": "Introduce tu PIN para abrir lo que hay guardado aquí."
+    },
+    "offline.status.locked.waiting": {
+      "sourceHash": "b37d51c01ea4f394691c7aaf5e77ad2359ea1ae5104b7c157330b2ae49156129",
+      "value": "Hay 1 cambio pendiente aquí. Introduce tu PIN para verlo y enviarlo. | {count} Hay cambios pendientes aquí. Introduce tu PIN para verlos y enviarlos."
+    },
+    "offline.changes.held": {
+      "sourceHash": "5c1f06648ff1a00563bbe243cb57c8415b18dafa4b4dc393d7c458903360e096",
+      "value": "Espera hasta que se produzca el cambio antes de que se haga efectivo."
+    },
+    "offline.conflict.all.mine": {
+      "sourceHash": "bad057d7fc5dd83764bfbe1eea7acc136643c78bf2f6cc720078bf096867541b",
+      "value": "Quédate con todo lo mío"
+    },
+    "offline.conflict.all.theirs": {
+      "sourceHash": "1e1655c09b0cc3bd9f0f38aeecc879ee54440d04b1b786a1c38605e243be1c82",
+      "value": "Quédate con todo lo suyo"
+    },
+    "offline.conflict.minutesLate": {
+      "sourceHash": "423dbfc67a9539c6ac1ab8242836da407788b3c1ecaa6d4aba85ea870e118415",
+      "value": "1 minuto de retraso | {count} minutos de retraso"
+    },
+    "offline.conflict.failed": {
+      "sourceHash": "1db2d3392e62f75c142f770e0c1d41e5a596e491ee0009e7c82081b8c27fb033",
+      "value": "No se han podido guardar tus opciones en este dispositivo. Inténtalo de nuevo."
+    },
+    "offline.pin.notOpen": {
+      "sourceHash": "33c0e7f623e32ca70df06cb71d24fdc8e1834978e2332b510d5dbee082a0d23c",
+      "value": "Este dispositivo no está disponible para ti. Inicia sesión primero a través de Internet."
+    },
+    "offline.pin.removedTitle": {
+      "sourceHash": "636a917c0ee93357704854225e071613a6b0d4288c345e094481521073b9e2c8",
+      "value": "Se ha eliminado el PIN"
+    },
+    "offline.pin.removedDescription": {
+      "sourceHash": "27c4aa91ced1a1fd9578e9a69a9cd6c6c3786fa7c73a73b5822508ce37f2d651",
+      "value": "Ahora este dispositivo solo se enciende con conexión a Internet."
+    },
+    "offline.unlock.forgot": {
+      "sourceHash": "13ec112252b236b07217f01a3ba93f07d5747c49248034d554f9d80347ea642e",
+      "value": "¿Has olvidado tu PIN? Inicia sesión a través de Internet y elige uno nuevo en «Configuración», en la sección «Sin conexión»."
+    },
+    "offline.menu.works": {
+      "sourceHash": "886421162a44528b2b20e34b715ce0ad597db49b0dd4702cacfe7685b28302df",
+      "value": "Funciona sin conexión a Internet"
+    },
+    "offline.menu.needsInternet": {
+      "sourceHash": "1901ac0b9ff20327fde7e6e2defed9e28337ceb5eb2255e40eaf36abebcdf491",
+      "value": "Requiere conexión a Internet"
     }
   }
 }

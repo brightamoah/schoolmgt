@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Institution, LearnerAccount, Payment } from "@athena/contracts";
+import type { Institution, InvoiceDesign, LearnerAccount, Payment } from "@athena/contracts";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
@@ -17,10 +17,16 @@ const { data, status, error, refresh } = useCachedFetch<{ data: LearnerAccount }
   key: () => `fees-account-${learnerId.value}`,
   query: { institution_id: institution.id },
 });
+const { data: designData, status: designStatus } = useCachedFetch<{ data: InvoiceDesign }>("/api/fees/invoice-design", {
+  key: () => `invoice-design-${institution.id}`,
+  query: { institution_id: institution.id },
+});
 const account = computed<LearnerAccount | null>(() => data.value?.data ?? null);
 const payment = computed<Payment | null>(() =>
   account.value?.payments.find(item => item.id === route.query.payment) ?? null);
-const loading = computed<boolean>(() => (status.value === "pending" || status.value === "idle") && !data.value);
+const loading = computed<boolean>(() => ((status.value === "pending" || status.value === "idle") && !data.value)
+  // The colours must not change while somebody looks at it.
+  || (designStatus.value === "pending" && !designData.value));
 </script>
 
 <template>
@@ -37,7 +43,8 @@ const loading = computed<boolean>(() => (status.value === "pending" || status.va
 
       <AppPdfActions
         v-if="payment"
-        sheets=".print-sheet"
+        sheets=".sheet-frame > .sheet"
+        :options="{ paper: 'a5', fillPage: true }"
         :name="`${payment.receipt_number} ${payment.learner.name}`"
       />
     </div>
@@ -57,13 +64,18 @@ const loading = computed<boolean>(() => (status.value === "pending" || status.va
         @retry="refresh()"
       />
 
-      <FeesReceipt
+      <FeesSheetFrame
         v-else-if="payment && account"
         key="receipt"
-        :payment="payment"
-        :institution="institution"
-        :owed-minor="account.owed_minor"
-      />
+        paper="a5"
+      >
+        <FeesReceipt
+          :payment="payment"
+          :institution="institution"
+          :design="designData?.data"
+          :owed-minor="account.owed_minor"
+        />
+      </FeesSheetFrame>
 
       <AppEmpty
         v-else
@@ -75,26 +87,3 @@ const loading = computed<boolean>(() => (status.value === "pending" || status.va
     </div>
   </div>
 </template>
-
-<style>
-/* Print only the receipt: the dashboard chrome stays on screen. */
-@media print {
-  body:has(.print-sheet) * {
-    visibility: hidden;
-  }
-
-  .print-sheet,
-  .print-sheet * {
-    visibility: visible !important;
-  }
-
-  .print-sheet {
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: 100%;
-    max-width: none;
-    border: 0;
-    box-shadow: none;
-  }
-}
-</style>

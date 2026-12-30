@@ -224,6 +224,7 @@ calendar → profile and contact. The catalogue only suggests; nothing is hard-c
 | Education systems | `packages/contracts/src/schemas/academic/systems.ts`: `stageCatalog`, `suggestLevels`, `suggestProgrammes`, `defaultStages`, `defaultVocabulary`; `suggestCalendarStructure` in `tenant/institutions.ts` (Ghana SHS → semesters, basic → terms); tests in `services/academic/test/systems.test.ts` |
 | Level and programme creation | `levels/template` and `programmes/template` take the confirmed drafts (`academic/drafts.ts`) |
 | Terms and vacations | `planPeriods`, `hasBreak` in `contracts/.../academic/periodPlan.ts` suggest the dates; `yearForm.vue`, `periodForm.vue` and `usePeriodBreaks()` let people change them. The year is the outer limit, set separately from its terms |
+| Who teaches what | `contracts/.../academic/teachers.ts`: `usualTeachingMode()`, `teachesCourse()`, `usualTeacher()`. Tables `academic.teachers` and `teacher_subjects`; service `utils/teachers.ts`; `pages/academics/teachers.vue`, `useTeachers()` |
 | Why a delete is refused | `recordInUse()` in `services/academic/src/utils/errors.ts`; `middleware/recordInUse.ts` covers every other blocked delete |
 | Setup UI | `pages/settings/schools/{index,new}.vue`, `components/schools/{levelPlanner,wordingFields,profileFields,contactFields,schoolForm}.vue`, `composables/useSchoolForm.ts`; Academics › Levels reuses the planner in `components/academics/levelSetup.vue` |
 | Institutions API | `services/tenant/src/routes/internal/v1/institutions/**` |
@@ -231,6 +232,11 @@ calendar → profile and contact. The catalogue only suggests; nothing is hard-c
 | People API | `services/identity/src/routes/internal/v1/people/**` |
 | Portal proxy | `apps/portal/server/api/{institutions.get.ts,admin/institutions,academics,people,auth/invitation}` |
 | Current school | `useCurrentInstitution()`: cookie `athena_institution`; every academic call sends `institution_id` and the portal checks it belongs to the tenant (`requireInstitution`) |
+
+**Teachers.** A level is taught by a **class teacher** (every subject; usual up to primary) or by **subject teachers** (usual from
+lower secondary); schools can change it per level. In the second case the class teacher keeps registers, remarks and any subject
+nobody was given. Ask `teachesCourse()`, never the lists, whether somebody may teach a subject. Lists of teachers to choose from
+come from `useTeachers()`, which leaves out staff who do not teach.
 
 Cross-service ids (`institution_id`, `campus_id`, `user_id`) are stored by value with no foreign
 key; the owning service validates them.
@@ -446,6 +452,7 @@ and any number of the school's own roles, and may do what any of them allows.
 - Staff need `finance.view`. Families only get learners whose fees they may see, without staff reasons.
 - An invoice is drawn twice: `invoiceSheet.vue` on screen and `services/notification/src/utils/pdf/invoice.ts` for
   emails. Change both together. To add a layout, also extend `invoiceLayoutSchema` and `billing.invoice_layout`.
+- A receipt (`receipt.vue`) is A5 and uses the colour, logo and contact details of the invoice design.
 - `amountColors()` gives the colours of paid and owed amounts: the school's own, or green and red.
 
 **Numbering**
@@ -529,6 +536,8 @@ routes `student/learners/[id]/photo`, and in the portal `server/utils/photos.ts`
   current filters, so a new filter shows a skeleton and one used before shows at once.
 - **Related data:** after a save, `utils/relatedData.ts` loads what other pages keep of the same or a related area
   again (at most 12 requests, 3 at a time). `ALSO_CHANGES` says which areas belong together.
+- **Choosing learners:** `composables/useLearnerChoices.ts` gives a select menu every learner of the school, searched in
+  the browser. It shares its rows with the Learners page. Never ask the server for a few learners at a time in a menu.
 - **Long lists:** `composables/usePagedList.ts` with `utils/pagedList.ts`. The server sends 200 rows, the table shows
   20 per page, and page 8 of 10 asks for the next 200. Search and sorting run in the browser. The server is asked
   when a search starts before every row is loaded; sorting first loads the rest, up to 2,000 rows.
@@ -612,6 +621,8 @@ record) come from the service as `data.params` and are written in the reader's l
 
 - `components/schedule/weekGrid.vue` draws both layouts (`useTimetableLayout()`, a cookie); `lessonCell.vue` is one
   square of either. The strength of the colours is `--tone-tint` in `main.css`.
+- Drag and drop: `useTimetableDrag()` (mouse, touch and pen) says what was dropped where; `utils/timetableMoves.ts` (tested)
+  works out the move or the clash. Moves are kept with the other unsaved changes. Shift and the arrow keys do the same.
 - Subjects take one of eight colours in the order they were created (`tone`, set by the service), so a
   subject looks the same in every view. The colours are `--tone-*` in `main.css`.
 - Anyone with `academics.view` sees the week and activities; `schedule.manage` edits them.
@@ -768,6 +779,9 @@ answers without saving twice, without a second email and without a second line i
 
 **Another module.** Add its kind to `changeKindEnum` (`packages/database/src/schema/academic/appliedChanges.ts`) and call `claimChange()` in its route; write its
 `ChangeKind` beside `registerChange.ts` (with `createSheetKind()` when it has one entry per learner) and register it in `useOffline.ts`; then follow rule 9 of "Offline first" in `AGENTS.md`.
+
+**The menu.** Without internet `offlineMenu()` (`utils/offlineMenu.ts`) puts the pages that open first and greys out the rest below. It asks `opensOffline()`,
+so a new offline page moves up by itself.
 
 **What counts as offline.** The browser says so, the portal does not answer, or it answers 502 or higher because its services or
 database cannot be reached. The last one also happens with `pnpm dev`, where the portal runs on your computer and the database does not.
