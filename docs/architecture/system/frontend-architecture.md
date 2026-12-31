@@ -202,7 +202,7 @@ sequenceDiagram
 | Working offline | Service worker, device database and a queue of changes | Reads come from the device; changes wait and are sent later |
 | Notifications      | Web Push + in-app inbox              | In-app always available                |
 
-**Offline first ([ADR-0014](../../adr/0014-offline-first.md)). Built for registers, assessments, marks and reading the timetable; the other modules follow.** Every feature states its group: works
+**Offline first ([ADR-0014](../../adr/0014-offline-first.md)). Built for registers, assessments, marks, the timetable, learners and receiving payments; the other modules follow.** Every feature states its group: works
 offline, prepared offline and completed when connected, or needs internet (with a reason).
 
 - Changes carry an ID made on the device; the server applies each ID once.

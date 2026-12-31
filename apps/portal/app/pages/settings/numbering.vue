@@ -8,6 +8,7 @@ definePageMeta({
 
 const { t } = useI18n();
 const { current, loading: schoolLoading } = useCurrentInstitution();
+const { can } = usePermissions();
 const institutionId = computed<string | undefined>(() => current.value?.id);
 
 const { data, status, error, refresh } = useCachedFetch<{ data: Numbering }>("/api/admin/numbering", {
@@ -54,5 +55,11 @@ const loading = computed<boolean>(() => schoolLoading.value || (status.value ===
         @saved="data = { data: $event }"
       />
     </div>
+
+    <SettingsUnusedReceipts
+      v-if="current && can('finance.view')"
+      :key="current.id"
+      :institution-id="current.id"
+    />
   </div>
 </template>

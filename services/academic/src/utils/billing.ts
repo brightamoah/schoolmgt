@@ -68,8 +68,10 @@ import {
   replaceFeeDetails,
   updateFeeStructure,
 } from "../queries/billing/fees";
+import { lockReservedReceipt, markReceiptUsed } from "../queries/billing/reservedReceipts";
 import { takeNumbers } from "./billingNumbers";
 import { discountAmount, lastMonths, linesFor, planAllocations } from "./billingRules";
+import { claimChange } from "./changes";
 import { academicErrors, billingErrors, studentErrors } from "./errors";
 
 type LearnerSummaryRow = Pick<InvoiceRow["learner"], "id" | "firstName" | "middleName" | "lastName" | "admissionNumber"> & {
@@ -592,15 +594,35 @@ export async function discountInvoices(
 export async function recordPayment(
   db: DbClient,
   input: z.output<typeof recordPaymentRequestSchema> & BillingContext,
-): Promise<Payment> {
+): Promise<{ data: Payment; repeated: boolean }> {
   const tenantId = input.tenant_id;
   if (input.received_on > input.today) throw billingErrors.paymentInFuture();
   await lockAccount(db, tenantId, input.learner_id, input.institution_id);
+  if (input.change) {
+    await claimChange(db, tenantId, "payment", input.change, { userId: input.actor_user_id, target: input.request_id });
+  }
 
+  // Also when the change itself is new: a payment is only ever recorded once per form.
   const repeated = await findPaymentByRequest(db, tenantId, input.request_id);
-  if (repeated) return samePayment(repeated, input);
+  if (repeated) {
+    return {
+      data: samePayment(repeated, input),
+      repeated: true,
+    };
+  }
 
-  const [number] = await takeNumbers(db, "receipt", input, 1);
+  // Already on the receipt the payer holds. The money counts either way, so an unknown number gets a new one.
+  const reserved = input.receipt_number
+    ? await lockReservedReceipt(db, {
+        tenantId,
+        institutionId: input.institution_id,
+        reservedBy: input.actor_user_id,
+        receiptNumber: input.receipt_number,
+      })
+    : null;
+  const [number] = reserved
+    ? [input.receipt_number]
+    : await takeNumbers(db, "receipt", input, 1);
   const created = await insertPayment(db, {
     tenantId,
     institutionId: input.institution_id,
@@ -618,8 +640,12 @@ export async function recordPayment(
   });
   // The same request id was used for another learner at the same moment.
   if (!created) throw billingErrors.paymentRepeated();
+  if (reserved) await markReceiptUsed(db, tenantId, reserved.id, created.id);
   await settle(db, tenantId, input.learner_id, input.currency);
-  return toPayment((await findPayment(db, tenantId, created.id))!);
+  return {
+    data: toPayment((await findPayment(db, tenantId, created.id))!),
+    repeated: false,
+  };
 }
 
 function samePayment(row: PaymentRow, input: { learner_id: string; amount_minor: number }): Payment {

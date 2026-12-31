@@ -21,6 +21,50 @@ function usePaperRules(rules: CSSRuleList) {
   }
 }
 
+/** The letters nearly every document uses; `modules/offlineFiles.ts` keeps the same files on the device. */
+const USUAL_FONT = /latin-(?:\d+|wght)-normal[^/]*\.woff2$/;
+
+async function asDataUrl(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} could not be loaded (${response.status}).`);
+  const file = await response.blob();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * The app's styles as text. The service worker does not answer for the hidden page, so without internet
+ * that page can load nothing itself: this page loads the styles and puts the usual fonts inside them.
+ */
+async function readStyles(node: HTMLElement): Promise<string> {
+  const link = node instanceof HTMLLinkElement
+    ? node
+    : null;
+  let css = node.textContent ?? "";
+  if (link) {
+    const response = await fetch(link.href);
+    if (!response.ok) throw new Error(`The styles could not be loaded (${response.status}).`);
+    css = await response.text();
+  }
+  const base = link?.href ?? document.baseURI;
+  const addresses = new Map<string, string>();
+  await Promise.all([
+    ...css.matchAll(/url\((["']?)([^"')]+)\1\)/g),
+  ].map(async ([found, , address = ""]) => {
+    if (addresses.has(found) || /^(?:data:|blob:|#)/.test(address)) return;
+    const url = new URL(address, base).href;
+    addresses.set(found, `url("${url}")`);
+    if (!USUAL_FONT.test(new URL(url).pathname)) return;
+    const font = await asDataUrl(url).catch(() => null);
+    if (font) addresses.set(found, `url("${font}")`);
+  }));
+  return css.replace(/url\((["']?)[^"')]+\1\)/g, found => addresses.get(found) ?? found);
+}
+
 export async function openStage(): Promise<Stage> {
   const frame = document.createElement("iframe");
   frame.setAttribute("aria-hidden", "true");
@@ -37,15 +81,17 @@ export async function openStage(): Promise<Stage> {
   root.style.cssText = document.documentElement.style.cssText;
   root.className = [...document.documentElement.classList].filter(name => name !== "dark").concat("light").join(" ");
 
-  const loading: Promise<unknown>[] = [];
-  for (const node of document.querySelectorAll<HTMLElement>("link[rel=stylesheet], style")) {
-    const copy = page.importNode(node, true);
-    if (copy.tagName === "LINK") {
-      loading.push(new Promise(resolve => ["load", "error"].forEach(type => copy.addEventListener(type, resolve))));
-    }
-    page.head.append(copy);
+  const styles = await Promise.all([
+    ...document.querySelectorAll<HTMLElement>("link[rel=stylesheet], style"),
+  ].map(readStyles)).catch((error: unknown) => {
+    frame.remove();
+    throw error;
+  });
+  for (const css of styles) {
+    const style = page.createElement("style");
+    style.textContent = css;
+    page.head.append(style);
   }
-  await Promise.all(loading);
   for (const sheet of page.styleSheets) usePaperRules(sheet.cssRules);
   const still = page.createElement("style");
   still.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0}"

@@ -1,4 +1,4 @@
-import { createLearnerRequestSchema, learnerResponseSchema } from "@athena/contracts";
+import { createLearnerRequestSchema, savedLearnerResponseSchema } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
 
@@ -12,21 +12,23 @@ defineRouteMeta({
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "learners.manage");
   const input = await readValidatedBody(event, createLearnerRequestSchema.parse);
+  assertOwnChange(input.change, session.user.id);
   const institution = await requireInstitution(event, session.tenant.id, input.institution_id);
 
-  const result = await studentRequest(
+  const { data, repeated } = await studentRequest(
     event,
     session.tenant.id,
     // The school code comes from the tenant service, never the browser.
     {
       method: "POST",
       path: "learners",
-      body: { ...input, institution_code: institution.code },
+      body: { ...input, institution_code: institution.code, actor_user_id: session.user.id },
     },
-    payload => learnerResponseSchema.parse(payload),
+    payload => savedLearnerResponseSchema.parse(payload),
   );
+  if (repeated) markRepeated(event);
   setToast(event, "", {
-    params: { number: result.data.admission_number },
+    params: { number: data.admission_number },
   });
-  return result;
+  return { data };
 });

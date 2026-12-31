@@ -1,13 +1,14 @@
 <script lang="ts" setup>
-import type { KnownChange, MarksQueued, RegisterQueued } from "~/composables/useOffline";
+import type { KnownChange, LearnerQueued, MarksQueued, RegisterQueued } from "~/composables/useOffline";
+import type { PaymentChange } from "~/lib/device/paymentChange";
 import type { QueuedChange } from "~/lib/device/queue";
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const confirm = useConfirm();
-const { changes, sending, online, send, discard } = useOffline();
+const { changes, sending, online, send, discard, newPayments } = useOffline();
 
-const resolving = ref<RegisterQueued | MarksQueued | null>(null);
+const resolving = ref<RegisterQueued | MarksQueued | LearnerQueued | null>(null);
 const resolverOpen = computed<boolean>({
   get: () => resolving.value !== null,
   set: (open) => {
@@ -26,7 +27,13 @@ const known = (change: QueuedChange) => change as KnownChange;
 
 /** Marks of an assessment the school did not accept, or a change behind one that needs a person. */
 function held(change: QueuedChange): boolean {
-  return changes.value.some(other => other.id !== change.id && other.state !== "waiting" && other.target === change.target);
+  const records = [
+    change.target,
+    ...(change.kind === "payment"
+      ? [known(change).payload as PaymentChange].map(({ body }) => body.learner_id)
+      : []),
+  ];
+  return changes.value.some(other => other.id !== change.id && other.state !== "waiting" && records.includes(other.target));
 }
 
 function name(item: QueuedChange): string {
@@ -38,6 +45,21 @@ function name(item: QueuedChange): string {
   if (change.kind === "assessment") {
     const { title, class_name, course_name } = change.payload.assessment;
     return [title, class_name, course_name].join(" · ");
+  }
+  if (change.kind === "admission") {
+    const { learner } = change.payload;
+    return [
+      learnerFullName(learner),
+      learner.current_enrolment?.class_name,
+    ].filter(Boolean).join(" · ");
+  }
+  if (change.kind === "learner") return change.payload.name;
+  if (change.kind === "payment") {
+    const { payment } = change.payload;
+    return [
+      payment.learner.name,
+      formatMoney(payment.amount_minor, payment.currency, locale.value),
+    ].join(" · ");
   }
   const { class_name, date, session } = change.payload;
   return [
@@ -59,6 +81,13 @@ function link(item: QueuedChange): string {
       : `/assessment/${change.target}`);
   }
   if (change.kind === "marks") return localePath(`/assessment/${change.payload.assessment_id}`);
+  if (change.kind === "admission" || change.kind === "learner") return localePath(`/learners/${change.target}`);
+  if (change.kind === "payment") {
+    return localePath({
+      path: "/fees/receipt",
+      query: { learner: change.payload.body.learner_id, payment: change.target },
+    });
+  }
   const { class_group_id, date, session } = change.payload;
   return localePath({
     path: "/attendance/register",
@@ -66,13 +95,22 @@ function link(item: QueuedChange): string {
   });
 }
 
+/** What goes with it. Money that was received needs a warning of its own. */
+function lost(change: QueuedChange): string {
+  if (change.kind === "assessment") return t("offline.discard.assessment");
+  if (change.kind === "payment") return t("offline.discard.payment");
+  if (change.kind !== "admission") return t("offline.discard.description");
+  const count = newPayments.value.filter(({ payload }) => payload.body.learner_id === change.target).length;
+  return count > 0
+    ? t("offline.discard.admissionPaid", { count }, count)
+    : t("offline.discard.admission");
+}
+
 async function remove(change: QueuedChange) {
   const confirmed = await confirm({
     type: "delete",
     title: t("offline.discard.title"),
-    description: t(change.kind === "assessment"
-      ? "offline.discard.assessment"
-      : "offline.discard.description"),
+    description: lost(change),
     details: [
       {
         label: t(`offline.changes.${known(change).kind}`),
@@ -111,7 +149,7 @@ async function remove(change: QueuedChange) {
 
             <p class="text-sm text-muted">
               <template v-if="change.state === 'conflict'">
-                {{ t("offline.changes.conflict") }}
+                {{ t(change.kind === "learner" ? "offline.changes.learnerConflict" : "offline.changes.conflict") }}
               </template>
 
               <template v-else-if="change.problem">
@@ -138,7 +176,7 @@ async function remove(change: QueuedChange) {
             v-if="change.state === 'conflict'"
             :label="t('offline.changes.choose')"
             size="sm"
-            @click="resolving = change as RegisterQueued | MarksQueued"
+            @click="resolving = change as RegisterQueued | MarksQueued | LearnerQueued"
           />
 
           <UButton
@@ -174,8 +212,14 @@ async function remove(change: QueuedChange) {
       @click="send()"
     />
 
+    <OfflineLearnerConflict
+      v-if="resolving?.kind === 'learner'"
+      v-model:open="resolverOpen"
+      :change="resolving"
+    />
+
     <OfflineConflictDialog
-      v-if="resolving"
+      v-else-if="resolving"
       v-model:open="resolverOpen"
       :change="resolving"
       :name="name(resolving)"

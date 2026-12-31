@@ -1311,7 +1311,9 @@
     "SCHOOL_NOT_ALLOWED": "Además, esto afecta a un colegio al que no perteneces. Pregunta a un responsable de alquileres.",
     "SCHOOL_REQUIRED": "Elige al menos un colegio para esta persona.",
     "EVERY_SCHOOL_NEEDED": "Esto es cosa de todos los colegios de aquí. Pregúntale a un administrador de alquileres.",
-    "TENANT_ADMIN_NEEDED": "Solo un administrador de inquilinos puede añadir otro centro educativo."
+    "TENANT_ADMIN_NEEDED": "Solo un administrador de inquilinos puede añadir otro centro educativo.",
+    "LEARNER_CHANGED": "Otra persona ha modificado este alumno mientras trabajabas. Vuelve a cargar el registro para verlo.",
+    "LEARNER_ALREADY_ADDED": "Este alumno ya está matriculado en el centro. Ábrelo en la lista para modificar algún dato."
   },
   "recordUses": {
     "lessons": "clases del horario",
@@ -1913,7 +1915,20 @@
         "year": "Añade el año o elige no volver a empezar nunca más. De lo contrario, el año que viene se repetirán los mismos números."
       },
       "confirmTitle": "¿Cambiamos la numeración?",
-      "confirmText": "A partir de ahora, los nuevos registros utilizarán este formato. Los números ya existentes no sufrirán cambios."
+      "confirmText": "A partir de ahora, los nuevos registros utilizarán este formato. Los números ya existentes no sufrirán cambios.",
+      "unused": {
+        "title": "Números de recibo sin pago",
+        "description": "Reservado para dispositivos que reciben pagos sin conexión a Internet. Explican las diferencias entre los recibos.",
+        "person": "Apartado por",
+        "since": "Dado que",
+        "numbers": "Números",
+        "left": "Antiguo miembro",
+        "loadError": "No se han podido cargar los números no utilizados.",
+        "states": {
+          "held": "En un dispositivo",
+          "released": "No se utiliza"
+        }
+      }
     }
   },
   "academics": {
@@ -2598,7 +2613,15 @@
       "healthHelp": "Solo pueden ver esto las personas que supervisan a los alumnos.",
       "medicalNotes": "Notas médicas",
       "medicalNotesHint": "Alergias, enfermedades, medicación, datos de contacto del médico",
-      "specialNeeds": "Necesidades educativas especiales"
+      "specialNeeds": "Necesidades educativas especiales",
+      "sending": "Este alumno está siendo enviado al colegio. Inténtalo de nuevo dentro de un momento.",
+      "healthNeedsInternet": "Las notas de salud nunca se guardan en el dispositivo. Conéctate a Internet para guardarlas, o bórralas y guarda el resto.",
+      "offlineNew": "Se pueden añadir fotos y notas sobre la salud cuando hay conexión a Internet. No se guardan en este dispositivo.",
+      "offlineEdit": "Las notas sobre salud necesitan conexión a Internet. Se mantienen tal y como están.",
+      "photoLater": {
+        "title": "No se conservó la foto",
+        "description": "Vuelve a añadirlo en la página del alumno cuando tengas conexión a Internet."
+      }
     },
     "guardian": {
       "add": "Añadir tutor",
@@ -3006,6 +3029,13 @@
       "overdue": "{amount} está vencido",
       "paid": "{paid} de {billed} pagado",
       "failed": "No se ha podido cargar. Ábrelo para volver a intentarlo."
+    },
+    "numberLater": "A continuación, el número",
+    "offline": {
+      "all": "Sin conexión a Internet: aquí puedes ver los alumnos que están registrados actualmente en este dispositivo. Puedes añadir alumnos y modificar sus datos.",
+      "own": "Sin Internet: ves a los alumnos de las clases que impartes.",
+      "unsent": "Aún no ha llegado al colegio",
+      "profile": "Sin conexión a Internet, puedes editar los datos. La foto, las notas sobre la salud, los tutores, la clase y el estado requieren conexión a Internet."
     }
   },
   "attendance": {
@@ -3798,7 +3828,11 @@
       "owesNothing": "Ahora no se debe nada. El pago se mantiene como crédito.",
       "leaves": "Se debe {owed}. {left} seguirá pendiente de pago.",
       "credit": "Deuda: {owed}. {credit} se mantiene como crédito.",
-      "settles": "Paga todo lo que debe: {owed}."
+      "settles": "Paga todo lo que debe: {owed}.",
+      "balanceAsOf": "Saldo a fecha de {time}.",
+      "offlineNumber": "En el recibo se asigna un número específico para este dispositivo.",
+      "offlineReference": "Al recibo se le asigna una referencia temporal. Su número se indica al enviar el pago.",
+      "unsent": "Aún no ha llegado al colegio"
     },
     "account": {
       "back": "Todas las facturas",
@@ -3822,7 +3856,13 @@
       "paidFor": "Pagado por",
       "credit": "Saldo a favor",
       "thanks": "Conserve este recibo como comprobante de pago.",
-      "details": "Detalles del pago"
+      "details": "Detalles del pago",
+      "temporary": "Referencia {reference}",
+      "backToPayments": "Volver a los pagos",
+      "unsent": "El colegio aún no ha recibido este pago. El recibo recibe su número en el momento de su envío.",
+      "unsentNumbered": "El colegio aún no ha recibido este pago. El número de recibo ya es definitivo.",
+      "noteNumbered": "Emitido sin conexión a Internet. El saldo se actualiza cuando el centro educativo recibe este pago.",
+      "noteTemporary": "Emitido sin conexión a Internet. Solicita a la escuela el número de recibo definitivo."
     },
     "discount": {
       "action": "Ofrecer un descuento",
@@ -4602,7 +4642,9 @@
       "admin_numbering_put": "Se ha modificado la numeración de los colegios",
       "academics_teachers_post": "Se han incorporado nuevos profesores",
       "academics_teachers_put": "Ha cambiado lo que enseña un profesor",
-      "academics_teachers_delete": "Se ha eliminado a un profesor"
+      "academics_teachers_delete": "Se ha eliminado a un profesor",
+      "fees_receipts_reserve_post": "Reserva los números de recibo para un dispositivo",
+      "fees_receipts_release_post": "Se han facilitado los números de recibo de un dispositivo"
     },
     "exportLimitTitle": "La exportación está incompleta",
     "details": "¿Qué se registró en relación con este cambio?"
@@ -5344,6 +5386,18 @@
       "academics_teachers_delete": {
         "title": "Se ha destituido al profesor",
         "description": "Ya no se ofrecen para clases ni cursos."
+      },
+      "fees_receipts_reserve_post": {
+        "title": "Números de recibo listos",
+        "description": "Este dispositivo almacena los números {count} de los recibos sin conexión a Internet."
+      },
+      "fees_receipts_release_post": {
+        "title": "Números de recibo devueltos",
+        "description": "Los nuevos recibos de este dispositivo reciben su número en el momento en que se conecta."
+      },
+      "fees_payments_post_renumbered": {
+        "title": "Se ha modificado el número de recibo",
+        "description": "El pago se registra como {number}. Entrega al pagador un nuevo recibo."
       }
     },
     "failed": {
@@ -6074,7 +6128,7 @@
   },
   "offline": {
     "title": "Trabajar sin conexión",
-    "description": "Los registros, las evaluaciones y las notas de tus clases funcionan sin conexión a Internet. Se envían cuando se restablece la conexión.",
+    "description": "Los registros, las calificaciones, los alumnos y los pagos funcionan sin conexión a Internet. Se envían cuando se restablece la conexión.",
     "saved": {
       "title": "Guardado en este dispositivo",
       "description": "Se envía al colegio en cuanto se puede acceder al servidor."
@@ -6133,7 +6187,11 @@
       "correct": "Correcto",
       "open": "Abrir",
       "sendNow": "Enviar ahora",
-      "held": "Espera hasta que se produzca el cambio antes de que se haga efectivo."
+      "held": "Espera hasta que se produzca el cambio antes de que se haga efectivo.",
+      "admission": "Estudiante nuevo",
+      "learner": "Datos del alumno",
+      "payment": "Pago",
+      "learnerConflict": "Otra persona ha modificado los mismos datos de este alumno."
     },
     "conflict": {
       "title": "¿Qué respuestas son correctas?",
@@ -6154,7 +6212,10 @@
       "title": "¿Deseas descartar este cambio?",
       "description": "Nunca se guardó en el colegio y no se puede recuperar. Tampoco se conservan los cambios posteriores realizados en ese mismo registro ni las notas.",
       "assessment": "El colegio nunca lo recibió y ya no se puede recuperar. Las notas que introdujiste para esa asignatura en este dispositivo también se perderán.",
-      "action": "Descartar"
+      "action": "Descartar",
+      "payment": "El colegio nunca recibió este pago. Si te entregaron el dinero, vuelve a registrarlo: el recibo que emitiste no es válido sin él.",
+      "admission": "El centro nunca recibió a este alumno y ya no es posible que vuelva.",
+      "admissionPaid": "El centro nunca recibió a este alumno. También se ha eliminado el único pago registrado a su nombre en este dispositivo. | El centro nunca recibió a este alumno. También se han eliminado los pagos registrados a su nombre en este dispositivo con el código {count}."
     },
     "pin": {
       "section": "Código PIN de este dispositivo",
@@ -6181,13 +6242,13 @@
     },
     "clear": {
       "section": "Datos sobre este dispositivo",
-      "sectionDescription": "Los registros de tus clases de los últimos y los próximos 7 días, las notas de este trimestre de las asignaturas que impartes y el horario, todo ello cifrado. Elimínalos del dispositivo que ya no utilices.",
+      "sectionDescription": "Lo que necesitas para trabajar sin conexión a Internet, cifrado: registros, calificaciones y horarios, así como los datos de los alumnos, los saldos y los números de recibo a los que tu puesto te da acceso. Nunca las notas sobre la salud. Elimínalas del dispositivo que ya no utilices.",
       "action": "Eliminar de este dispositivo",
       "title": "¿Quieres borrar tus datos de este dispositivo?",
-      "description": "Los registros, las marcas y tu PIN se eliminan de este dispositivo. En el colegio no cambia nada.",
+      "description": "Todo lo que se guarda aquí y tu código PIN se borran de este dispositivo. En el colegio no cambia nada.",
       "unsent": "1 cambio nunca se envió y se perderá. | {count} cambios nunca se enviaron y se perderán.",
       "doneTitle": "Datos eliminados",
-      "doneDescription": "Tus registros, marcas y PIN ya no se encuentran en este dispositivo."
+      "doneDescription": "Tus datos y tu PIN ya no se encuentran en este dispositivo."
     },
     "signOut": {
       "title": "¿Cerrar sesión con cambios sin guardar?",
@@ -6196,7 +6257,7 @@
     },
     "pageNeedsInternet": {
       "title": "Esta página necesita conexión a Internet",
-      "description": "Sin conexión, puedes gestionar los registros, añadir evaluaciones, introducir notas y consultar el horario. El resto de páginas se abrirán cuando vuelvas a tener conexión."
+      "description": "Los registros, las calificaciones, el horario, los alumnos y los pagos se pueden consultar sin conexión. El resto de páginas se abren cuando se restablece la conexión."
     },
     "unlock": {
       "title": "Abrir sin conexión a Internet",
@@ -6220,6 +6281,23 @@
     "menu": {
       "works": "Funciona sin conexión a Internet",
       "needsInternet": "Requiere conexión a Internet"
+    },
+    "learnerConflict": {
+      "title": "¿Qué datos son correctos?",
+      "description": "Tú y otra persona habéis modificado los mismos datos de {name}. El resto se ha completado.",
+      "mine": "Atentamente",
+      "theirs": "De ellos",
+      "otherHouse": "Otra casa"
+    },
+    "receipts": {
+      "section": "Recibos sin conexión a Internet",
+      "description": "Almacena algunos números de recibo en este dispositivo, de modo que los recibos reciben su número definitivo de inmediato. Sin ello, primero se les asigna una referencia provisional.",
+      "switch": "Conserva los números de recibo de {school}",
+      "left": "No quedan números. Se añadirán más cuando te conectes. | Queda 1 número. Se añadirán más cuando te conectes. | Quedan {count} números. Se añadirán más cuando te conectes.",
+      "off": "Actívalo mientras estés conectado.",
+      "offTitle": "¿Devuelves los números de los recibos?",
+      "offDescription": "Los números no utilizados nunca se vuelven a emplear. El colegio los ve en la lista de «Configuración», en la sección «Numeración», por lo que se puede explicar ese hueco.",
+      "offAction": "Contribuir"
     }
   },
   "schoolMenu": {

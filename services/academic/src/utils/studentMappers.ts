@@ -290,6 +290,7 @@ export function toLearner(row: LearnerDetailLike, includeHealth: boolean): Learn
           health: { medical_notes: row.medicalNotes, special_needs: row.specialNeeds },
         }
       : {}),
+    version: row.version,
     created_at: row.createdAt.toISOString(),
     guardians: toLearnerGuardians(row.guardianLinks),
     enrolments: row.enrolments.map(toEnrolment),

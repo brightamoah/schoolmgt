@@ -19,7 +19,7 @@ export function useLearnerChoices(options: {
   ready?: MaybeRefOrGetter<boolean>;
 }) {
   // The same name and filters as the Learners page, so both use the same rows.
-  const { rows, search, sorting, loading, updating } = usePagedList<LearnerListResponse>("/api/learners", {
+  const { rows, search, sorting, loading, updating, refresh } = usePagedList<LearnerListResponse>("/api/learners", {
     name: "learners",
     filters: () => ({
       institution_id: options.institutionId(),
@@ -49,6 +49,7 @@ export function useLearnerChoices(options: {
   return {
     items,
     search,
+    refresh,
     loading: computed<boolean>(() => loading.value || updating.value),
   };
 }

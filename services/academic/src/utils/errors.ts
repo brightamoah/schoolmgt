@@ -138,6 +138,8 @@ export function violatedConstraint(error: unknown, depth = 0): string | null {
 
 export const studentErrors = {
   learnerNotFound: () => notFound("LEARNER_NOT_FOUND", "The learner was not found."),
+  learnerChanged: () =>
+    conflict("LEARNER_CHANGED", "Someone else changed this learner while you were working. Load the record again."),
   guardianNotFound: () => notFound("GUARDIAN_NOT_FOUND", "The guardian was not found."),
   accessAlreadyLinked: () => conflict("ACCESS_ALREADY_LINKED", "This record or account is already linked to someone else."),
   enrolmentNotFound: () => notFound("ENROLMENT_NOT_FOUND", "The enrolment was not found."),
@@ -171,6 +173,8 @@ export const studentErrors = {
 };
 
 const uniqueConstraintErrors: Record<string, () => Error> = {
+  // The answer to an admission got lost, and the same learner was then sent as a new one.
+  learners_pkey: () => conflict("LEARNER_ALREADY_ADDED", "This learner is already at the school. Open them to change something."),
   student_learners_admission_number_unique: studentErrors.admissionNumberTaken,
   student_learner_guardians_unique: studentErrors.guardianAlreadyLinked,
   student_enrolments_one_active: studentErrors.alreadyEnrolled,

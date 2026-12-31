@@ -1311,7 +1311,9 @@
     "SCHOOL_NOT_ALLOWED": "Cela concerne également un établissement scolaire dont vous ne faites pas partie. Renseignez-vous auprès d'un responsable des locations.",
     "SCHOOL_REQUIRED": "Choisissez au moins un établissement scolaire pour cette personne.",
     "EVERY_SCHOOL_NEEDED": "Cela concerne toutes les écoles d'ici. Demandez à un responsable des locations.",
-    "TENANT_ADMIN_NEEDED": "Seul un administrateur de locataires peut ajouter un autre établissement scolaire."
+    "TENANT_ADMIN_NEEDED": "Seul un administrateur de locataires peut ajouter un autre établissement scolaire.",
+    "LEARNER_CHANGED": "Une autre personne a modifié ce profil d'apprenant pendant que vous travailliez. Rechargez la fiche pour le voir.",
+    "LEARNER_ALREADY_ADDED": "Cet élève est déjà inscrit à l'école. Cliquez sur son nom dans la liste pour modifier ses informations."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -1913,7 +1915,20 @@
         "year": "Ajoutez l'année, ou choisissez de ne jamais recommencer. Sinon, l'année suivante, les mêmes chiffres s'afficheront à nouveau."
       },
       "confirmTitle": "Modifier la numérotation ?",
-      "confirmText": "Les nouvelles entrées adopteront désormais ce format. Les numéros existants resteront inchangés."
+      "confirmText": "Les nouvelles entrées adopteront désormais ce format. Les numéros existants resteront inchangés.",
+      "unused": {
+        "title": "Numéros de reçu sans paiement",
+        "description": "À réserver aux appareils qui reçoivent des paiements sans connexion Internet. Cela explique les écarts entre les reçus.",
+        "person": "Mis de côté par",
+        "since": "Depuis que",
+        "numbers": "Chiffres",
+        "left": "Ancien membre",
+        "loadError": "Les numéros non utilisés n'ont pas pu être chargés.",
+        "states": {
+          "held": "Sur un appareil",
+          "released": "Non utilisé"
+        }
+      }
     }
   },
   "academics": {
@@ -2598,7 +2613,15 @@
       "healthHelp": "Seules les personnes chargées de la gestion des apprenants peuvent voir cette information.",
       "medicalNotes": "Notes médicales",
       "medicalNotesHint": "Allergies, pathologies, traitements médicamenteux, coordonnées du médecin",
-      "specialNeeds": "Besoins éducatifs particuliers"
+      "specialNeeds": "Besoins éducatifs particuliers",
+      "sending": "Cet élève est en train d'être envoyé à l'école. Veuillez réessayer dans quelques instants.",
+      "healthNeedsInternet": "Les notes de santé ne sont jamais conservées sur l'appareil. Connectez-vous à Internet pour les enregistrer, ou effacez-les et enregistrez le reste.",
+      "offlineNew": "Il est possible d'ajouter des photos et des notes médicales lorsque l'on dispose d'une connexion Internet. Elles ne sont pas conservées sur cet appareil.",
+      "offlineEdit": "Les fiches santé nécessitent une connexion Internet. Elles restent inchangées.",
+      "photoLater": {
+        "title": "La photo n'a pas été conservée",
+        "description": "Ajoute-le à nouveau sur la page de l'apprenant dès que tu auras une connexion Internet."
+      }
     },
     "guardian": {
       "add": "Ajouter un tuteur",
@@ -3006,6 +3029,13 @@
       "overdue": "{amount} est en retard",
       "paid": "{paid} sur {billed} versé",
       "failed": "Impossible de charger le fichier. Ouvrez-le pour réessayer."
+    },
+    "numberLater": "Le numéro suit",
+    "offline": {
+      "all": "Pas d'accès à Internet : vous pouvez voir la liste des apprenants actuellement enregistrés sur cet appareil. Vous pouvez ajouter des apprenants et modifier leurs informations.",
+      "own": "Pas d'Internet : vous voyez les élèves des classes que vous enseignez.",
+      "unsent": "Pas encore à l'école",
+      "profile": "Sans connexion Internet, vous pouvez modifier les informations. La photo, les notes médicales, les tuteurs, la classe et le statut nécessitent une connexion."
     }
   },
   "attendance": {
@@ -3798,7 +3828,11 @@
       "owesNothing": "Il n'y a plus rien à payer pour l'instant. Le paiement reste sous forme d'avoir.",
       "leaves": "Dette de {owed}. La dette de {left} restera due.",
       "credit": "Doit {owed}. {credit} reste au crédit.",
-      "settles": "Règle toutes ses dettes : {owed}."
+      "settles": "Règle toutes ses dettes : {owed}.",
+      "balanceAsOf": "Solde au {time}.",
+      "offlineNumber": "Le ticket de caisse se voit attribuer un numéro réservé à cet appareil.",
+      "offlineReference": "Le reçu se voit attribuer une référence temporaire. Son numéro est indiqué lors de l'envoi du paiement.",
+      "unsent": "Pas encore à l'école"
     },
     "account": {
       "back": "Toutes les factures",
@@ -3822,7 +3856,13 @@
       "paidFor": "Payé par",
       "credit": "Solde créditeur",
       "thanks": "Conservez ce reçu comme preuve de paiement.",
-      "details": "Détails du paiement"
+      "details": "Détails du paiement",
+      "temporary": "Référence {reference}",
+      "backToPayments": "Retour à la page « Paiements »",
+      "unsent": "L'établissement n'a pas encore reçu ce paiement. Le numéro du reçu est attribué au moment de son envoi.",
+      "unsentNumbered": "L'établissement n'a pas encore reçu ce paiement. Le numéro de reçu est déjà définitif.",
+      "noteNumbered": "Émis sans connexion Internet. Le solde est mis à jour dès que l'établissement reçoit ce paiement.",
+      "noteTemporary": "Émis sans connexion Internet. Demandez à l'établissement le numéro de reçu définitif."
     },
     "discount": {
       "action": "Accorder une remise",
@@ -4602,7 +4642,9 @@
       "admin_numbering_put": "Modification de la numérotation des établissements scolaires",
       "academics_teachers_post": "Ajout d'enseignants",
       "academics_teachers_put": "A modifié le contenu des cours dispensés par un enseignant",
-      "academics_teachers_delete": "Suppression d'un enseignant"
+      "academics_teachers_delete": "Suppression d'un enseignant",
+      "fees_receipts_reserve_post": "Réserver des numéros de reçu pour un appareil",
+      "fees_receipts_release_post": "A renvoyé les numéros de reçu d'un appareil"
     },
     "exportLimitTitle": "L'exportation est incomplète",
     "details": "Quelles informations ont été consignées concernant cette modification ?"
@@ -5344,6 +5386,18 @@
       "academics_teachers_delete": {
         "title": "Enseignant révoqué",
         "description": "Ils ne sont plus proposés dans le cadre des cours et des séances."
+      },
+      "fees_receipts_reserve_post": {
+        "title": "Numéros de reçu disponibles",
+        "description": "Cet appareil permet de stocker les numéros {count} des reçus sans connexion Internet."
+      },
+      "fees_receipts_release_post": {
+        "title": "Numéros de reçu restitués",
+        "description": "Les nouveaux reçus provenant de cet appareil se voient attribuer un numéro dès qu'il est connecté."
+      },
+      "fees_payments_post_renumbered": {
+        "title": "Le numéro de reçu a été modifié",
+        "description": "Le paiement est enregistré sous la référence {number}. Remettez un nouveau reçu au payeur."
       }
     },
     "failed": {
@@ -6074,7 +6128,7 @@
   },
   "offline": {
     "title": "Travailler hors ligne",
-    "description": "Les registres, les évaluations et les notes de vos cours fonctionnent sans connexion Internet. Ils sont envoyés dès que la connexion est rétablie.",
+    "description": "Les registres, les notes, les élèves et les paiements fonctionnent sans connexion Internet. Ils sont envoyés dès que la connexion est rétablie.",
     "saved": {
       "title": "Enregistré sur cet appareil",
       "description": "Il est envoyé à l'école dès que le serveur est accessible."
@@ -6133,7 +6187,11 @@
       "correct": "Correct",
       "open": "Ouvrir",
       "sendNow": "Envoyer maintenant",
-      "held": "Attend que la modification soit effective avant d'être validée."
+      "held": "Attend que la modification soit effective avant d'être validée.",
+      "admission": "Nouvel apprenant",
+      "learner": "Informations sur l'apprenant",
+      "payment": "Paiement",
+      "learnerConflict": "Une autre personne a modifié les mêmes informations concernant cet apprenant."
     },
     "conflict": {
       "title": "Quelles sont les bonnes réponses ?",
@@ -6154,7 +6212,10 @@
       "title": "Ignorer cette modification ?",
       "description": "Cette information n'a jamais été enregistrée à l'école et ne peut donc pas être récupérée. Les modifications apportées ultérieurement à ce même registre ou à ces notes sont également perdues.",
       "assessment": "L'école ne l'a jamais reçu, et il est impossible de le récupérer. Les notes que vous avez saisies à ce sujet sur cet appareil seront également perdues.",
-      "action": "Ignorer"
+      "action": "Ignorer",
+      "payment": "L'école n'a jamais reçu ce paiement. Si vous avez reçu cette somme, enregistrez-la à nouveau : le reçu que vous avez remis n'est pas valable sans ce paiement.",
+      "admission": "L'établissement n'a jamais accueilli cet élève, et il n'est plus possible de le réintégrer.",
+      "admissionPaid": "L'établissement n'a jamais accueilli cet élève. Le seul paiement enregistré à son nom sur cet appareil est également supprimé. | L'établissement n'a jamais accueilli cet élève. Les paiements {count} enregistrés à son nom sur cet appareil sont également supprimés."
     },
     "pin": {
       "section": "Code PIN de cet appareil",
@@ -6181,13 +6242,13 @@
     },
     "clear": {
       "section": "Données relatives à cet appareil",
-      "sectionDescription": "Les registres de vos cours des 7 derniers jours et des 7 prochains jours, les notes de ce trimestre pour les matières que vous enseignez, ainsi que l'emploi du temps, le tout sous forme cryptée. Supprimez-les de tout appareil que vous n'utilisez plus.",
+      "sectionDescription": "Ce dont vous avez besoin pour travailler sans connexion Internet, de manière cryptée : les registres, les notes et les emplois du temps, ainsi que les informations relatives aux apprenants, aux soldes et aux numéros de reçu auxquelles votre fonction vous donne accès. En aucun cas les certificats médicaux. Supprimez-les de tout appareil que vous n'utilisez plus.",
       "action": "Supprimer de cet appareil",
       "title": "Souhaitez-vous supprimer vos données de cet appareil ?",
-      "description": "Les registres, les notes et votre code PIN sont supprimés de cet appareil. Rien ne change au sein de l'établissement.",
+      "description": "Tout ce qui est stocké ici, ainsi que votre code PIN, sont supprimés de cet appareil. Rien ne change au niveau de l'établissement.",
       "unsent": "1 modification n'a jamais été envoyée et sera perdue. | {count} modifications n'ont jamais été envoyées et seront perdues.",
       "doneTitle": "Données supprimées",
-      "doneDescription": "Vos registres, vos repères et votre code PIN ne se trouvent plus sur cet appareil."
+      "doneDescription": "Vos données et votre code PIN ne se trouvent plus sur cet appareil."
     },
     "signOut": {
       "title": "Voulez-vous vous déconnecter en conservant les modifications non enregistrées ?",
@@ -6196,7 +6257,7 @@
     },
     "pageNeedsInternet": {
       "title": "Cette page nécessite une connexion Internet",
-      "description": "Même sans connexion, vous pouvez consulter les registres, ajouter des évaluations, saisir des notes et consulter les horaires. Les autres pages s'ouvriront dès que la connexion sera rétablie."
+      "description": "Les registres, les notes, les horaires, les élèves et les paiements s'affichent sans connexion. Les autres pages s'affichent une fois la connexion rétablie."
     },
     "unlock": {
       "title": "Ouvrir sans connexion Internet",
@@ -6220,6 +6281,23 @@
     "menu": {
       "works": "Fonctionne sans Internet",
       "needsInternet": "Nécessite une connexion Internet"
+    },
+    "learnerConflict": {
+      "title": "Quelles informations sont exactes ?",
+      "description": "Vous et une autre personne avez modifié les mêmes informations concernant {name}. Tout le reste a été regroupé.",
+      "mine": "Cordialement",
+      "theirs": "Le leur",
+      "otherHouse": "Une autre maison"
+    },
+    "receipts": {
+      "section": "Reçus sans connexion Internet",
+      "description": "Cet appareil conserve certains numéros de ticket ; ainsi, les tickets reçoivent directement leur numéro définitif. Sans cela, ils se voient d'abord attribuer une référence provisoire.",
+      "switch": "Conservez les numéros de reçu pour {school}",
+      "left": "Il ne reste plus de numéros. D'autres seront ajoutés lorsque vous serez connecté. | Il reste 1 numéro. D'autres seront ajoutés lorsque vous serez connecté. | Il reste {count} numéros. D'autres seront ajoutés lorsque vous serez connecté.",
+      "off": "Activez cette option lorsque vous êtes connecté.",
+      "offTitle": "Rendre les numéros de reçu ?",
+      "offDescription": "Les numéros non utilisés ne sont jamais réutilisés. L'établissement peut les consulter dans la rubrique « Paramètres », sous « Numérotation », ce qui permet d'expliquer cette lacune.",
+      "offAction": "Donner en retour"
     }
   },
   "schoolMenu": {

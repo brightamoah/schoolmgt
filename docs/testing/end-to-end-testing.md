@@ -381,6 +381,38 @@ Step 2 needs an assessment that already exists in a subject you teach. Open the 
 | 10 | Without internet, add one for a class; with another account archive that class; reconnect | "Not accepted" with the reason; its marks wait. Correct or delete it in the list |
 | 11 | Save marks without internet, reconnect and go on typing while they are sent | What you are typing stays |
 
+### 8c. Learners and classes without internet
+
+Sign in as an administrator or registrar and open the portal with internet for a few seconds first. Also try step 1 to 5 on a phone.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Turn the internet off, open Learners, search and filter by class | The current learners are listed; Export and Invite families cannot be used |
+| 2 | Open a learner you never opened before | Details and guardians are shown, no health notes; a line says what needs internet |
+| 3 | Edit the learner's preferred name and national ID | "Saved on this device"; the page shows the new values |
+| 4 | With another account and internet, change the same learner's preferred name and previous school; reconnect the first | You are asked about the preferred name only; the other two changes are both kept |
+| 5 | Without internet, add a learner with a guardian and a class | They appear under "Not at the school yet" with "Number follows" |
+| 6 | Reconnect | They move into the list with an admission number, once, also in the audit log |
+| 7 | Without internet, add a learner with an admission number that is taken; reconnect | "Not accepted" with the reason; Correct opens the form with everything filled in |
+| 8 | Open Academics › Classes without internet and open a class | Its learners are listed; nothing can be changed |
+| 9 | Sign in as a teacher without `learners.manage` and repeat step 1 | Only learners of the classes they teach |
+
+### 8d. Receiving payments without internet
+
+Sign in as somebody who may receive payments.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | With internet, turn on "Keep receipt numbers" in Settings › Offline | "Receipt numbers ready"; 30 numbers left |
+| 2 | Turn the internet off, open Payments and record a payment | The amount owed is filled in, with the time it was true. The receipt has its final number and can be printed or saved as PDF |
+| 3 | Record a second, equal payment for the same learner | Another receipt number; both wait |
+| 4 | Reconnect | Both are recorded once, with the numbers on the receipts; the balance is right |
+| 5 | Without internet, add a learner and record a payment for them; reconnect | The learner arrives first, then the payment |
+| 6 | Without internet, record a payment; with another account change the receipt format; reconnect | The payment keeps the number on the receipt; the next receipt uses the new format |
+| 7 | Turn the numbers off and record a payment without internet | The receipt shows a temporary reference; it gets its number after reconnecting |
+| 8 | Open Settings › Numbering | Numbers without a payment are listed with who set them aside |
+| 9 | Discard a waiting payment in Settings › Offline | You are warned that the receipt you gave out is not valid without it |
+
 ## 9. Assessment and report cards
 
 ### Set the rules (admin)

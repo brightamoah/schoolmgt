@@ -11,8 +11,12 @@ import type {
   Residency,
 } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
+import type { LearnerFields } from "~/lib/device/learnerChange";
+import type { ChangeOutcome } from "~/lib/device/queue";
 import type { GuardianDraft } from "~/utils/guardianDraft";
 import { learnerSexSchema, residencySchema } from "@athena/contracts";
+import { uuidv7 } from "@athena/domain-kit";
+import { learnerFields } from "~/lib/device/learnerChange";
 
 const {
   institution,
@@ -68,14 +72,25 @@ const optionWords = useOptionWords();
 const confirmSave = useConfirmSave();
 const terms = useAcademicTerms();
 const { can } = usePermissions();
-const { showResult, showError } = useServerToast();
+const { show, showResult, showError } = useServerToast();
+const { user } = useUserSession();
+const savedOnDevice = useSavedOnDevice();
+const { online, saveAdmission, queuedAdmission, saveLearner, queuedLearner, discard } = useOffline();
+
+/** Admitted on this device and not at the school yet, so everything can still be corrected. */
+const admission = computed(() => (learner && queuedAdmission(learner.id)) || null);
+const admitting = computed<boolean>(() => !learner || Boolean(admission.value));
+/** Made once for each new learner, so trying again never admits them twice. */
+const ids = ref<{ learner: string; change: string; madeAt: string }>({ learner: "", change: "", madeAt: "" });
 
 const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
 const photo = ref<Blob | null>(null);
 const guardians = ref<GuardianDraft[]>([]);
 
-const canSeeHealth = computed<boolean>(() => can("learners.manage"));
+/** Health notes are never kept on a device, so they can only be written while there is a connection. */
+const canSeeHealth = computed<boolean>(() =>
+  can("learners.manage") && online.value && (!learner || Boolean(learner.health)));
 const boardingOffered = computed<boolean>(() =>
   institution.boarding === "boarding" || institution.boarding === "day_and_boarding");
 
@@ -101,8 +116,8 @@ function defaults(): LearnerState {
     examIndexNumber: learner?.exam_index_number ?? "",
     medicalNotes: learner?.health?.medical_notes ?? "",
     specialNeeds: learner?.health?.special_needs ?? "",
-    classGroupId: NONE,
-    overrideCapacity: false,
+    classGroupId: admission.value?.payload.body.enrolment?.class_group_id ?? NONE,
+    overrideCapacity: admission.value?.payload.body.enrolment?.override_capacity ?? false,
   };
 }
 
@@ -113,12 +128,17 @@ watch(open, (value) => {
   Object.assign(state, defaults());
   photo.value = null;
   guardians.value = learner
-    ? []
+    ? structuredClone(toRaw(admission.value?.payload.guardians) ?? [])
     : [
         newGuardianDraft(true),
       ];
   errorMessage.value = "";
-});
+  ids.value = {
+    learner: uuidv7(),
+    change: uuidv7(),
+    madeAt: new Date().toISOString(),
+  };
+}, { immediate: true });
 
 const sexItems = computed<SelectMenuItem[]>(() => [
   {
@@ -204,6 +224,12 @@ watch(
   },
 );
 
+function healthChanged(): boolean {
+  return canSeeHealth.value
+    && (state.medicalNotes.trim() !== (learner?.health?.medical_notes ?? "")
+      || state.specialNeeds.trim() !== (learner?.health?.special_needs ?? ""));
+}
+
 function body() {
   return {
     first_name: state.firstName,
@@ -211,7 +237,9 @@ function body() {
     last_name: state.lastName,
     preferred_name: state.preferredName,
     date_of_birth: state.dateOfBirth || null,
-    sex: orNull(state.sex),
+    sex: state.sex === NONE
+      ? null
+      : state.sex,
     admission_date: state.admissionDate,
     nationality: state.nationality,
     national_id: state.nationalId,
@@ -221,8 +249,67 @@ function body() {
     house_id: orNull(state.houseId),
     previous_school: state.previousSchool,
     exam_index_number: state.examIndexNumber,
-    medical_notes: state.medicalNotes,
-    special_needs: state.specialNeeds,
+  };
+}
+
+const health = () => ({ medical_notes: state.medicalNotes, special_needs: state.specialNeeds });
+
+function admissionBody() {
+  return {
+    ...body(),
+    institution_id: institution.id,
+    admission_number: state.admissionNumber.trim().toUpperCase(),
+    guardians: guardians.value.map(draft => draftToLink(draft, institution.country_code)),
+    enrolment: state.classGroupId === NONE
+      ? null
+      : { class_group_id: state.classGroupId, override_capacity: state.overrideCapacity },
+  };
+}
+
+/** The new learner as pages show them until the school has them. */
+function draftLearner(): Learner {
+  const id = admission.value?.target ?? ids.value.learner;
+  const placed = selectedClass.value;
+  const level = levels.find(item => item.id === placed?.level_id);
+  const enrolment = placed && {
+    id: ids.value.change,
+    academic_year_id: placed.academic_year_id,
+    class_group_id: placed.id,
+    class_name: placed.name,
+    education_level_id: placed.level_id,
+    level_name: level?.name ?? null,
+  };
+  return {
+    ...learnerFields({
+      ...body(),
+      admission_number: state.admissionNumber.trim().toUpperCase(),
+    } as LearnerFields),
+    id,
+    institution_id: institution.id,
+    status: "active",
+    status_reason: null,
+    left_on: null,
+    photo_version: null,
+    has_portal_access: false,
+    version: 1,
+    created_at: ids.value.madeAt,
+    current_enrolment: enrolment ?? null,
+    guardians: guardians.value.map(draftAsLink),
+    enrolments: enrolment
+      ? [
+          {
+            ...enrolment,
+            learner_id: id,
+            academic_year_name: years.find(year => year.id === enrolment.academic_year_id)?.name ?? "",
+            programme_id: null,
+            programme_name: null,
+            status: "active",
+            enrolled_on: state.admissionDate,
+            left_on: null,
+            reason: null,
+          },
+        ]
+      : [],
   };
 }
 
@@ -243,42 +330,122 @@ async function uploadPhoto(created: Learner): Promise<Learner> {
   }
 }
 
+async function finish(saved: Learner, answer: unknown = null) {
+  const shown = learner
+    ? saved
+    : await uploadPhoto(saved);
+  if (answer) showResult(answer);
+  emit("saved", shown);
+  open.value = false;
+}
+
+/** Goes on with what became of a change. False when this device keeps nothing, so it has to be sent directly. */
+async function settle(outcome: ChangeOutcome | "sending" | null, draft: Learner): Promise<boolean> {
+  if (!outcome) return false;
+  if (outcome === "sending") {
+    errorMessage.value = t("learners.form.sending");
+    return true;
+  }
+  if (outcome.state === "refused") {
+    errorMessage.value = outcome.change.problem?.description ?? t("learners.saveError");
+    return true;
+  }
+  if (outcome.state === "sent") {
+    const answer = outcome.result as LearnerResponse | null;
+    await finish(answer?.data ?? draft, answer);
+    return true;
+  }
+  // Somebody else changed the same details: the learner's page asks which are right.
+  if (outcome.state === "waiting") savedOnDevice.show();
+  if (photo.value) {
+    show({
+      kind: "warning",
+      title: t("learners.form.photoLater.title"),
+      description: t("learners.form.photoLater.description"),
+    });
+  }
+  emit("saved", draft);
+  open.value = false;
+  return true;
+}
+
+async function admit() {
+  const draft = draftLearner();
+  if (!healthChanged()) {
+    const kept = await saveAdmission({
+      learner: draft,
+      body: admissionBody(),
+      guardians: guardians.value,
+    });
+    if (await settle(kept, draft)) return;
+  }
+  const answer = await $fetch<LearnerResponse>("/api/learners", {
+    method: "POST",
+    body: {
+      ...admissionBody(),
+      ...health(),
+      id: draft.id,
+      change: { id: ids.value.change, made_by: user.value!.id, made_at: ids.value.madeAt },
+    },
+  });
+  if (admission.value) await discard(admission.value.id);
+  await finish(answer.data, answer);
+}
+
+async function change(current: Learner) {
+  const fields = learnerFields({
+    ...body(),
+    admission_number: state.admissionNumber.trim().toUpperCase(),
+  } as LearnerFields);
+  const earlier = queuedLearner(current.id);
+  const { version, base } = earlier?.payload ?? {
+    version: current.version,
+    base: learnerFields(current),
+  };
+  if (!healthChanged()) {
+    const kept = await saveLearner({
+      learner_id: current.id,
+      institution_id: institution.id,
+      name: learnerFullName({
+        ...current,
+        ...fields,
+      }),
+      version,
+      base,
+      fields,
+    });
+    if (await settle(kept, {
+      ...current,
+      ...fields,
+    })) {
+      return;
+    }
+  }
+  const answer = await $fetch<LearnerResponse>(`/api/learners/${current.id}`, {
+    method: "PUT",
+    body: {
+      ...fields,
+      ...(canSeeHealth.value && health()),
+      version,
+    },
+  });
+  // This answer has what still waited on the device.
+  if (earlier) await discard(earlier.id);
+  await finish(answer.data, answer);
+}
+
 async function submit() {
   if (learner && !(await confirmSave(`${learner.first_name} ${learner.last_name}`))) return;
   pending.value = true;
   errorMessage.value = "";
   try {
-    const result = learner
-      ? await $fetch<LearnerResponse>(`/api/learners/${learner.id}`, {
-          method: "PUT",
-          body: {
-            ...body(),
-            admission_number: state.admissionNumber,
-          },
-        })
-      : await $fetch<LearnerResponse>("/api/learners", {
-          method: "POST",
-          body: {
-            ...body(),
-            institution_id: institution.id,
-            admission_number: state.admissionNumber,
-            guardians: guardians.value.map(draft => draftToLink(draft, institution.country_code)),
-            enrolment: state.classGroupId === NONE
-              ? null
-              : { class_group_id: state.classGroupId, override_capacity: state.overrideCapacity },
-          },
-        });
-
-    const saved = learner
-      ? result.data
-      : await uploadPhoto(result.data);
-
-    showResult(result);
-    emit("saved", saved);
-    open.value = false;
+    if (learner && !admission.value) await change(learner);
+    else await admit();
   }
   catch (error) {
-    errorMessage.value = messageFromError(error, t("learners.saveError"));
+    errorMessage.value = (error as { status?: number }).status || !healthChanged()
+      ? messageFromError(error, t("learners.saveError"))
+      : t("learners.form.healthNeedsInternet");
   }
   finally {
     pending.value = false;
@@ -306,7 +473,7 @@ async function submit() {
           </h3>
 
           <LearnersPhotoField
-            v-if="!learner"
+            v-if="!learner && online"
             v-model="photo"
             :name="`${state.firstName} ${state.lastName}`"
           />
@@ -423,14 +590,14 @@ async function submit() {
           <div class="grid gap-4 sm:grid-cols-2">
             <UFormField
               :label="t('learners.form.admissionNumber')"
-              :required="Boolean(learner)"
-              :help="learner ? undefined : t('learners.form.admissionNumberHelp', { example: admissionExample })"
+              :required="!admitting"
+              :help="!admitting ? undefined : t('learners.form.admissionNumberHelp', { example: admissionExample })"
             >
               <UInput
                 v-model="state.admissionNumber"
                 :placeholder="t('placeholders.admissionNumber')"
                 :maxlength="40"
-                :required="Boolean(learner)"
+                :required="!admitting"
                 autocomplete="off"
                 class="w-full uppercase"
               />
@@ -447,7 +614,7 @@ async function submit() {
             </UFormField>
 
             <UFormField
-              v-if="!learner"
+              v-if="admitting"
               :label="terms.class"
               class="sm:col-span-2"
             >
@@ -461,7 +628,7 @@ async function submit() {
             </UFormField>
 
             <UCheckbox
-              v-if="!learner && selectedClass?.capacity"
+              v-if="admitting && selectedClass?.capacity"
               v-model="state.overrideCapacity"
               :label="t('learners.form.overrideCapacity')"
               class="sm:col-span-2"
@@ -518,7 +685,7 @@ async function submit() {
         </section>
 
         <section
-          v-if="!learner"
+          v-if="admitting"
           class="space-y-4 p-4 sm:p-6"
         >
           <div class="flex items-start justify-between gap-4">
@@ -610,6 +777,13 @@ async function submit() {
             />
           </UFormField>
         </section>
+
+        <p
+          v-else-if="!online"
+          class="p-4 text-sm text-muted sm:p-6"
+        >
+          {{ t(learner ? "learners.form.offlineEdit" : "learners.form.offlineNew") }}
+        </p>
       </UForm>
     </template>
 

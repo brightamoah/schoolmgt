@@ -255,6 +255,7 @@ const learnerRow = {
   photoRef: `r2://files/tenants/${tenantId}/learners/0b7e2c14-5d1f-4c8e-9a55-3f1f0a3b2c1d.webp`,
   userId: null,
   createdAt: now,
+  version: 1,
   updatedAt: now,
 };
 

@@ -11,6 +11,7 @@ import {
   setLastNumber,
   upsertNumberFormat,
 } from "../queries/billing/numbering";
+import { releaseSchoolReceipts } from "../queries/billing/reservedReceipts";
 import { billingErrors } from "./errors";
 
 /** Numbers looked at together when some were used before, and how often. */
@@ -98,6 +99,10 @@ export async function saveNumbering(
     const scope: NumberScope = { tenantId: input.tenant_id, institutionId: input.institution_id, kind };
     const year = counterYear(format, input.today);
     await upsertNumberFormat(db, scope, format);
+    // Devices get numbers in the new format. One that is on a receipt already is still accepted.
+    if (kind === "receipt" && (["pattern", "digits"] as const).some(key => format[key] !== before.receipt[key])) {
+      await releaseSchoolReceipts(db, input.tenant_id, input.institution_id);
+    }
 
     // Another counter carries on from the one in use, instead of starting at 1 in the middle of a year.
     const next = chosen ?? (year === counterYear(before[kind], input.today)

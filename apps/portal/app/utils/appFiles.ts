@@ -30,6 +30,11 @@ const OFFLINE_PAGES = new Set([
   "assessment",
   "assessment-id",
   "schedule",
+  "learners",
+  "learners-id",
+  "academics-classes",
+  "fees-payments",
+  "fees-receipt",
   "settings-offline",
   "auth-offline",
 ]);

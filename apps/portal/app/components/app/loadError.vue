@@ -7,11 +7,13 @@ const { title, error = null } = defineProps<{
 const emit = defineEmits<{ retry: [] }>();
 
 const { t } = useI18n();
+const { online } = useOffline();
 
 type Reason = "offline" | "signedOut" | "forbidden" | "missing" | "server";
 const reason = computed<Reason>(() => {
   const status = (error as { status?: number } | null)?.status;
-  if (!status) return "offline";
+  // `useFetch` gives a request that never arrived the status 500.
+  if (!status || (!online.value && status >= 500)) return "offline";
   if (status === 401) return "signedOut";
   if (status === 403) return "forbidden";
   return status === 404

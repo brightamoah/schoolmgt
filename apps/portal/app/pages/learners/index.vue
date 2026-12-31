@@ -30,6 +30,7 @@ const localePath = useLocalePath();
 const terms = useAcademicTerms();
 const { current, loading: schoolLoading, error: schoolError, refresh: refreshSchools } = useCurrentInstitution();
 const { can } = usePermissions();
+const { online, newLearners, withUnsent } = useOffline();
 
 /** Filters use "all" because Reka UI selects cannot hold an empty value. */
 const ALL = "all";
@@ -121,7 +122,7 @@ const listFilters = computed(() => ({
 }));
 
 const {
-  rows: learners,
+  rows,
   total,
   error,
   refresh,
@@ -145,6 +146,23 @@ const {
   id: learner => learner.id,
   ready: () => Boolean(institutionId.value),
 });
+const learners = computed<LearnerListItem[]>(() => rows.value.map(withUnsent));
+watch(newLearners, (now, before) => {
+  // The school has them now, so they belong in the list.
+  if (now.length < before.length) void refresh();
+});
+const unsent = computed(() => newLearners.value
+  .filter(({ payload }) => payload.learner.institution_id === institutionId.value)
+  .map(({ id, state, payload: { learner } }) => ({
+    id,
+    state,
+    title: learnerFullName(learner),
+    description: [
+      learner.admission_number || t("learners.numberLater"),
+      placement(learner),
+    ].join(" · "),
+    to: localePath(`/learners/${learner.id}`),
+  })));
 const filtered = computed<boolean>(() =>
   Boolean(search.value.trim())
   || levelFilter.value !== ALL
@@ -333,7 +351,7 @@ async function exportList() {
   }
 }
 
-function placement(learner: LearnerListItem): string {
+function placement(learner: Pick<LearnerListItem, "current_enrolment">): string {
   const enrolment = learner.current_enrolment;
   if (!enrolment) return t("learners.notPlaced");
   return enrolment.level_name && !enrolment.class_name.includes(enrolment.level_name)
@@ -424,7 +442,7 @@ function onSaved(learner: Learner) {
           color="neutral"
           variant="outline"
           :loading="exporting"
-          :disabled="total === 0"
+          :disabled="total === 0 || !online"
           @click="exportList"
         />
 
@@ -434,6 +452,7 @@ function onSaved(learner: Learner) {
           icon="i-lucide-mail-plus"
           color="neutral"
           variant="outline"
+          :disabled="!online"
           @click="inviteOpen = true"
         />
 
@@ -445,6 +464,19 @@ function onSaved(learner: Learner) {
         />
       </div>
     </div>
+
+    <p
+      v-if="!online"
+      class="text-sm text-muted"
+    >
+      {{ t(canManage ? "learners.offline.all" : "learners.offline.own") }}
+    </p>
+
+    <OfflineWaitingList
+      v-if="unsent.length > 0"
+      :title="t('learners.offline.unsent')"
+      :items="unsent"
+    />
 
     <div v-auto-animate>
       <SettingsSkeleton
@@ -592,7 +624,7 @@ function onSaved(learner: Learner) {
         color="neutral"
         variant="outline"
         size="sm"
-        :disabled="selectedIds.length > MAX_CARDS"
+        :disabled="selectedIds.length > MAX_CARDS || !online"
       />
 
       <UButton
@@ -600,7 +632,7 @@ function onSaved(learner: Learner) {
         :label="t('learners.invite.action')"
         icon="i-lucide-mail-plus"
         size="sm"
-        :disabled="selectedIds.length > MAX_CARDS"
+        :disabled="selectedIds.length > MAX_CARDS || !online"
         @click="inviteOpen = true"
       />
     </AppSelectionBar>

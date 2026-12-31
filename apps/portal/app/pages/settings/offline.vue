@@ -8,6 +8,8 @@ definePageMeta({
     "attendance.manage",
     "assessment.enter",
     "assessment.manage",
+    "learners.view",
+    "finance.collect",
   ],
 });
 
@@ -16,6 +18,7 @@ const localePath = useLocalePath();
 const confirm = useConfirm();
 const { show } = useServerToast();
 const { session } = useUserSession();
+const { can } = usePermissions();
 const {
   online,
   changes,
@@ -225,6 +228,8 @@ async function clearDevice() {
             </div>
           </UPageCard>
         </section>
+
+        <OfflineReceiptNumbers v-if="available && !needsPin && can('finance.collect')" />
 
         <section
           v-if="available"

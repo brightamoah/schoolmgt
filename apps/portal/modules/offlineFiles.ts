@@ -10,11 +10,17 @@ const STARTS = [
   /^(?:app\/)?pages\/assessment\/(?:index|\[id\])\.vue$/,
   /^(?:app\/)?pages\/schedule\.vue$/,
   /^(?:app\/)?pages\/schedule\/index\.vue$/,
+  /^(?:app\/)?pages\/learners\/(?:index|\[id\])\.vue$/,
+  /^(?:app\/)?pages\/academics\.vue$/,
+  /^(?:app\/)?pages\/academics\/classes\.vue$/,
+  /^(?:app\/)?pages\/fees\.vue$/,
+  /^(?:app\/)?pages\/fees\/(?:payments|receipt)\.vue$/,
   /^(?:app\/)?pages\/settings\.vue$/,
   /^(?:app\/)?pages\/settings\/offline\.vue$/,
   /^(?:app\/)?pages\/auth\/offline\.vue$/,
   /^(?:app\/)?layouts\/(?:dashboard|auth)\.vue$/,
   /^(?:app\/)?lib\/device\/indexedDbStore\.ts$/,
+  /^(?:app\/)?lib\/pdf\/index\.ts$/,
 ];
 
 /** Loaded only when something goes wrong, which is likelier without internet. */
@@ -52,7 +58,8 @@ export default defineNuxtModule({
         ]) wanted.add(file);
         // Other alphabets and older font formats load when they are needed.
         for (const file of chunk.assets ?? []) {
-          if (/latin-(?:\d+|wght)-normal.*\.woff2$/.test(file) && !file.includes("-ext-")) wanted.add(file);
+          const inPdf = /lib\/pdf\//.test(key) && file.endsWith(".woff");
+          if (inPdf || (/latin-(?:\d+|wght)-normal.*\.woff2$/.test(file) && !file.includes("-ext-"))) wanted.add(file);
         }
         chunk.imports?.forEach(visit);
       };

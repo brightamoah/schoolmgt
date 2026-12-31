@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { BilledLearner, Institution, LearnerAccount, Payment, PaymentMethod } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
+import type { PaymentChange } from "~/lib/device/paymentChange";
 import { localDate, paymentMethodSchema } from "@athena/contracts";
 
 const { institution, learner = null, suggestedMinor = null } = defineProps<{
@@ -24,10 +25,16 @@ type State = {
   receivedOn: string;
 };
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const money = useMoney(() => institution.currency);
 const confirm = useConfirm();
 const { run, pending } = useApiAction();
+const { showResult } = useServerToast();
+const savedOnDevice = useSavedOnDevice();
+const { online, balances, savePayment, receiptsLeft } = useOffline();
+const saving = ref<boolean>(false);
+/** Why it was not saved, shown in the form. */
+const problem = ref<{ title: string; description: string } | null>(null);
 
 const today = computed<string>(() => localDate(institution.timezone));
 /** The same id is sent again after a failed or repeated submit, so a payment is recorded once. */
@@ -50,12 +57,39 @@ watch(open, (value) => {
   if (!value) return;
   Object.assign(state, defaults());
   requestId.value = crypto.randomUUID();
-});
+  problem.value = null;
+}, { immediate: true });
 
 /** What the chosen learner owes, as the amount to start from. An amount somebody typed is never replaced. */
-const account = shallowRef<LearnerAccount | null>(null);
+type Known = { learner: BilledLearner; owed_minor: number; as_of?: string };
+const account = shallowRef<Known | null>(null);
 const loadingOwed = ref<boolean>(false);
 let filled: number | null = null;
+
+/** From the school, or what this device knows when the school cannot be reached or does not have the learner yet. */
+async function findAccount(id: string): Promise<Known | null> {
+  if (online.value) {
+    const answer = await $fetch<{ data: LearnerAccount }>(`/api/fees/accounts/${id}`, {
+      query: { institution_id: institution.id },
+      headers: { "x-athena-live": "1" },
+    }).catch(() => null);
+    if (answer) return answer.data;
+  }
+  const balance = (await balances(institution.id)).find(item => item.id === id);
+  return balance
+    ? {
+        learner: {
+          id,
+          name: balance.name,
+          admission_number: balance.admission_number,
+          class_name: balance.class_name,
+        },
+        owed_minor: balance.owed_minor,
+        as_of: balance.as_of,
+      }
+    : null;
+}
+
 watch(() => state.learnerId, async (id) => {
   account.value = null;
   if (learner || !open.value) return;
@@ -63,23 +97,14 @@ watch(() => state.learnerId, async (id) => {
   filled = null;
   if (!id) return;
   loadingOwed.value = true;
-  try {
-    const { data } = await $fetch<{ data: LearnerAccount }>(`/api/fees/accounts/${id}`, {
-      query: { institution_id: institution.id },
-    });
-    // Somebody else may have been chosen while it loaded.
-    if (state.learnerId !== id) return;
-    account.value = data;
-    if (state.amount === null) {
-      filled = data.owed_minor || null;
-      state.amount = filled;
-    }
-  }
-  catch {
-    // The amount can still be typed.
-  }
-  finally {
-    if (state.learnerId === id) loadingOwed.value = false;
+  const found = await findAccount(id);
+  // Somebody else may have been chosen while it loaded.
+  if (state.learnerId !== id) return;
+  loadingOwed.value = false;
+  account.value = found;
+  if (found && state.amount === null) {
+    filled = found.owed_minor || null;
+    state.amount = filled;
   }
 });
 
@@ -106,6 +131,23 @@ const owedHint = computed<string | undefined>(() => {
       });
 });
 
+/** Without internet the balance may be out of date, and the receipt may not have its number yet. */
+const deviceHint = computed<string | null>(() => {
+  if (online.value) return null;
+  return [
+    ...(account.value?.as_of
+      ? [
+          t("fees.payment.balanceAsOf", {
+            time: formatDateTime(account.value.as_of, locale.value),
+          }),
+        ]
+      : []),
+    t((receiptsLeft.value[institution.id] ?? 0) > 0
+      ? "fees.payment.offlineNumber"
+      : "fees.payment.offlineReference"),
+  ].join(" ");
+});
+
 const methodItems = computed<SelectMenuItem[]>(() =>
   paymentMethodSchema.options.map(value => ({
     label: t(`fees.methods.${value}`),
@@ -113,18 +155,59 @@ const methodItems = computed<SelectMenuItem[]>(() =>
   })));
 const canSubmit = computed<boolean>(() => Boolean(state.learnerId && state.amount && state.receivedOn));
 
+function done(payment: Payment) {
+  open.value = false;
+  emit("saved", payment);
+}
+
+/** Keeps it on this device until the school has it. False when it has to be sent directly. */
+async function saveOnDevice(body: PaymentChange["body"], payer: BilledLearner): Promise<boolean> {
+  const payment: Payment = {
+    id: body.request_id,
+    institution_id: institution.id,
+    receipt_number: "",
+    currency: institution.currency,
+    amount_minor: body.amount_minor,
+    method: body.method,
+    reference: body.reference ?? null,
+    paid_by: body.paid_by ?? null,
+    note: body.note ?? null,
+    received_on: body.received_on,
+    status: "recorded",
+    reversal_reason: null,
+    allocations: [],
+    learner: payer,
+  };
+  const outcome = await savePayment({ payment, body }, today.value);
+  if (!outcome) return false;
+  if (outcome.state === "sent") {
+    const answer = outcome.result as { data: Payment } | null;
+    showResult(answer);
+    done(answer?.data ?? payment);
+  }
+  else if (outcome.state === "refused") {
+    problem.value = outcome.change.problem;
+  }
+  else {
+    savedOnDevice.show();
+    done((outcome.change.payload as PaymentChange).payment);
+  }
+  return true;
+}
+
 async function submit() {
-  if (!canSubmit.value || !state.amount) return;
+  if (!canSubmit.value || !state.amount || !state.learnerId || saving.value) return;
+  const payer = learner ?? account.value?.learner;
   const confirmed = await confirm({
     icon: "i-lucide-banknote",
     title: t("confirm.payment.title"),
     description: t("confirm.payment.description"),
     details: [
-      ...(learner ?? account.value
+      ...(payer
         ? [
             {
               label: t("fees.learner"),
-              value: (learner ?? account.value!.learner).name,
+              value: payer.name,
             },
           ]
         : []),
@@ -140,23 +223,26 @@ async function submit() {
     confirmLabel: t("fees.payment.record"),
   });
   if (!confirmed) return;
-  const result = await run(() => $fetch<{ data: Payment }>("/api/fees/payments", {
-    method: "POST",
-    body: {
-      institution_id: institution.id,
-      learner_id: state.learnerId,
-      request_id: requestId.value,
-      amount_minor: state.amount,
-      method: state.method,
-      reference: state.reference || null,
-      paid_by: state.paidBy || null,
-      note: state.note || null,
-      received_on: state.receivedOn,
-    },
-  }));
-  if (result) {
-    open.value = false;
-    emit("saved", result.data);
+  const body = {
+    institution_id: institution.id,
+    learner_id: state.learnerId,
+    request_id: requestId.value,
+    amount_minor: state.amount,
+    method: state.method,
+    reference: state.reference.trim() || null,
+    paid_by: state.paidBy.trim() || null,
+    note: state.note.trim() || null,
+    received_on: state.receivedOn,
+  };
+  problem.value = null;
+  saving.value = true;
+  try {
+    if (payer && await saveOnDevice(body, payer)) return;
+    const result = await run(() => $fetch<{ data: Payment }>("/api/fees/payments", { method: "POST", body }));
+    if (result) done(result.data);
+  }
+  finally {
+    saving.value = false;
   }
 }
 </script>
@@ -173,6 +259,15 @@ async function submit() {
         class="space-y-5"
         @submit="submit"
       >
+        <UAlert
+          v-if="problem"
+          color="error"
+          variant="subtle"
+          icon="i-lucide-circle-alert"
+          :title="problem.title"
+          :description="problem.description"
+        />
+
         <UFormField
           :label="t('fees.learner')"
           name="learnerId"
@@ -268,6 +363,13 @@ async function submit() {
           />
         </UFormField>
 
+        <p
+          v-if="deviceHint"
+          class="text-sm text-muted"
+        >
+          {{ deviceHint }}
+        </p>
+
         <div class="flex justify-end gap-2 pt-2">
           <UButton
             :label="t('common.cancel')"
@@ -279,7 +381,7 @@ async function submit() {
           <UButton
             type="submit"
             :label="t('fees.payment.submit')"
-            :loading="pending"
+            :loading="pending || saving"
             :disabled="!canSubmit"
           />
         </div>

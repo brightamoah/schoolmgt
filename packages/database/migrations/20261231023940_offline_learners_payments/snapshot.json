@@ -1,0 +1,551 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "44026aa4-28cd-43cc-b4e6-a43bdb7f1768",
+  "prevIds": [
+    "5dcc2944-f5e9-4a9a-b50e-eec83f8476b7"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "academic",
+        "change_kind"
+      ],
+      "writes": [
+        "s|enum|academic.change_kind"
+      ],
+      "reads": [
+        "n|sch|academic"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "billing",
+        "reserved_receipts"
+      ],
+      "writes": [
+        "s|tbl|billing.reserved_receipts",
+        "n|tbl|billing.reserved_receipts",
+        "e|tbl|billing.reserved_receipts",
+        "n|rel|billing.reserved_receipts",
+        "n|type|billing.reserved_receipts",
+        "n|rel|billing.reserved_receipts_pkey"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "student",
+        "learners",
+        "version"
+      ],
+      "writes": [
+        "s|col|student.learners.version",
+        "n|col|student.learners.version",
+        "e|col|student.learners.version"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "reserved_receipts",
+        "billing_reserved_receipts_number_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_reserved_receipts_number_unique",
+        "n|idx|billing.billing_reserved_receipts_number_unique",
+        "e|idx|billing.billing_reserved_receipts_number_unique",
+        "n|rel|billing.billing_reserved_receipts_number_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.reserved_receipts",
+        "n|sch|billing",
+        "n|col|billing.reserved_receipts.tenant_id",
+        "n|col|billing.reserved_receipts.institution_id",
+        "n|col|billing.reserved_receipts.receipt_number"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "reserved_receipts",
+        "billing_reserved_receipts_payment_unique"
+      ],
+      "writes": [
+        "s|idx|billing.billing_reserved_receipts_payment_unique",
+        "n|idx|billing.billing_reserved_receipts_payment_unique",
+        "e|idx|billing.billing_reserved_receipts_payment_unique",
+        "n|rel|billing.billing_reserved_receipts_payment_unique"
+      ],
+      "reads": [
+        "n|tbl|billing.reserved_receipts",
+        "n|sch|billing",
+        "n|col|billing.reserved_receipts.payment_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "billing",
+        "reserved_receipts",
+        "billing_reserved_receipts_device_idx"
+      ],
+      "writes": [
+        "s|idx|billing.billing_reserved_receipts_device_idx",
+        "n|idx|billing.billing_reserved_receipts_device_idx",
+        "e|idx|billing.billing_reserved_receipts_device_idx",
+        "n|rel|billing.billing_reserved_receipts_device_idx"
+      ],
+      "reads": [
+        "n|tbl|billing.reserved_receipts",
+        "n|sch|billing",
+        "n|col|billing.reserved_receipts.tenant_id",
+        "n|col|billing.reserved_receipts.reserved_by",
+        "n|col|billing.reserved_receipts.device_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "billing",
+        "reserved_receipts"
+      ],
+      "writes": [
+        "s|fk|billing.reserved_receipts.reserved_receipts_payment_id_payments_id_fkey",
+        "n|fk|billing.reserved_receipts.reserved_receipts_payment_id_payments_id_fkey",
+        "e|fk|billing.reserved_receipts.reserved_receipts_payment_id_payments_id_fkey",
+        "n|con|billing.reserved_receipts.reserved_receipts_payment_id_payments_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|billing.reserved_receipts",
+        "n|sch|billing",
+        "n|tbl|billing.payments",
+        "n|sch|billing",
+        "n|col|billing.reserved_receipts.payment_id",
+        "n|col|billing.payments.id",
+        "e|uniqueness|billing.payments.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "reserved_receipts"
+      ],
+      "writes": [
+        "s|pol|billing.reserved_receipts.tenant_isolation",
+        "n|pol|billing.reserved_receipts.tenant_isolation",
+        "e|pol|billing.reserved_receipts.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|billing.reserved_receipts",
+        "n|sch|billing",
+        "e|rls|billing.reserved_receipts"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "reserved_receipts"
+      ],
+      "writes": [
+        "s|pol|billing.reserved_receipts.school_scope",
+        "n|pol|billing.reserved_receipts.school_scope",
+        "e|pol|billing.reserved_receipts.school_scope"
+      ],
+      "reads": [
+        "n|tbl|billing.reserved_receipts",
+        "n|sch|billing",
+        "e|rls|billing.reserved_receipts"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "reserved_receipts",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "receipt_number",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "device_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "reserved_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "reserved_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "payment_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "released_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "billing_reserved_receipts_number_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "receipt_number",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "billing_reserved_receipts_payment_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "payment_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "billing_reserved_receipts_device_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "reserved_by",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "device_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "reserved_receipts_payment_id_payments_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "payment_id"
+        ],
+        "schemaTo": "billing",
+        "tableTo": "payments",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "reserved_receipts_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"billing\".\"reserved_receipts\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"billing\".\"reserved_receipts\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reserved_receipts",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"reserved_receipts\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"reserved_receipts\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"academic\",\"change_kind\"]",
+      "set": {
+        "values": [
+          "attendance_register",
+          "mark_sheet",
+          "assessment",
+          "learner_admission",
+          "learner_details",
+          "payment"
+        ]
+      }
+    }
+  ]
+}

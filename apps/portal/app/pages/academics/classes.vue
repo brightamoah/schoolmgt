@@ -16,8 +16,10 @@ const terms = useAcademicTerms();
 const { current } = useCurrentInstitution();
 const { can } = usePermissions();
 const confirm = useConfirm();
+const { online } = useOffline();
 
-const canManage = computed<boolean>(() => can("academics.manage"));
+/** Without internet classes can be looked at, not changed. */
+const canManage = computed<boolean>(() => can("academics.manage") && online.value);
 const canViewLearners = computed<boolean>(() => can("learners.view"));
 const institutionId = computed(() => current.value?.id);
 
@@ -236,7 +238,10 @@ function onSaved(academicYearId: string) {
           class="w-full sm:w-56"
         />
 
-        <SetupImportButton list="classes" />
+        <SetupImportButton
+          v-if="online"
+          list="classes"
+        />
 
         <UButton
           v-if="canManage && !yearClosed && classes.length > 0"

@@ -1,13 +1,25 @@
-import type { AssessmentPack, AssessmentSummary, AttendancePack, Institution, MarkSheet } from "@athena/contracts";
+import type {
+  AssessmentPack,
+  AssessmentSummary,
+  AttendancePack,
+  FeesPack,
+  HeldReceipts,
+  Institution,
+  Learner,
+  LearnersPack,
+  MarkSheet,
+} from "@athena/contracts";
 import type { DeviceStore } from "./store";
 import type { Sealed, Vault } from "./vault";
 import {
   assessmentsFromPack,
   dayFromPack,
+  learnerListFromPack,
   localDate,
   newSheetFromPack,
   registerFromPack,
   registerSessionSchema,
+  rosterFromPack,
   sheetFromPack,
 } from "@athena/contracts";
 import { OFFLINE_LIMIT_DAYS } from "./vault";
@@ -27,16 +39,30 @@ const KEPT_PATHS = new Set([
   "/api/academics/years",
   "/api/academics/classes",
   "/api/academics/courses",
+  "/api/academics/levels",
   "/api/assessment/setup",
   "/api/assessment/assessments",
   "/api/schedule/week",
+  "/api/learners/houses",
+  "/api/fees/invoice-design",
+  "/api/fees/payments",
 ]);
+const LEARNER = /^\/api\/learners\/([\da-f]{8}-[\da-f-]{27})$/;
+const ACCOUNT = /^\/api\/fees\/accounts\/[\da-f-]{36}$/;
+/** Only ever answered from the pack, so a device holds no other learners, and no health notes. */
+const isLearners = (path: string) => path === "/api/learners" || path === "/api/learners/roster" || LEARNER.test(path);
+
+/** The learner a request is about. */
+export const learnerIdIn = (url: URL) => LEARNER.exec(url.pathname)?.[1];
 const MARK_SHEET = /^\/api\/assessment\/assessments\/([\w-]+)\/sheet$/;
 
 /** The assessment whose mark sheet is asked for. */
 export const markSheetId = (url: URL) => MARK_SHEET.exec(url.pathname)?.[1];
 
-export const isKept = (url: URL) => KEPT_PATHS.has(url.pathname) || MARK_SHEET.test(url.pathname);
+export function isKept(url: URL) {
+  return KEPT_PATHS.has(url.pathname)
+    || MARK_SHEET.test(url.pathname) || ACCOUNT.test(url.pathname) || isLearners(url.pathname);
+}
 
 function keyOf(url: URL) {
   url.searchParams.sort();
@@ -46,11 +72,14 @@ function keyOf(url: URL) {
 export interface Packs {
   attendance: AttendancePack;
   assessment: AssessmentPack;
+  learners: LearnersPack;
+  fees: FeesPack;
 }
 const packKey = (module: keyof Packs, institutionId: string) => `${module}-pack:${institutionId}`;
 
 /** The school in the key of an answer or a pack. */
-const SCHOOL_IN_KEY = /(?:[?&]institution_id=|-pack:)([\w-]+)/;
+const SCHOOL_IN_KEY = /(?:[?&]institution_id=|-pack:|^receipts:)([\w-]+)/;
+const receiptsKey = (institutionId: string) => `receipts:${institutionId}`;
 
 type Kept = { savedAt: number; value: unknown };
 
@@ -142,8 +171,55 @@ export function createAnswers(store: DeviceStore, vault: Vault | null) {
       : null;
   }
 
+  /** The pack a learner is in. Their own address does not name the school. */
+  async function packWith(learnerId: string): Promise<LearnersPack | undefined> {
+    if (!vault) return undefined;
+    const prefix = packKey("learners", "");
+    for (const { key } of await store.list("answers", vault.owner)) {
+      const pack = key.startsWith(prefix)
+        ? await get<LearnersPack>(key)
+        : undefined;
+      if (pack?.learners.some(learner => learner.id === learnerId)) return pack;
+    }
+    return undefined;
+  }
+
+  async function findLearners(url: URL): Promise<unknown> {
+    const learnerId = learnerIdIn(url);
+    if (learnerId) {
+      const found = (await packWith(learnerId))?.learners.find(learner => learner.id === learnerId);
+      return found && { data: found };
+    }
+    const query = Object.fromEntries(url.searchParams);
+    const pack = await get<LearnersPack>(packKey("learners", query["institution_id"] ?? ""));
+    if (!pack) return undefined;
+    if (url.pathname === "/api/learners") return learnerListFromPack(pack, query) ?? undefined;
+    const roster = rosterFromPack(pack, query["class_group_id"] ?? "");
+    return roster
+      ? { data: roster }
+      : undefined;
+  }
+
+  /** The server just answered with this learner: the pack should know them before it is loaded again. */
+  async function putLearner({ health: _health, ...learner }: Learner) {
+    const key = packKey("learners", learner.institution_id);
+    const pack = await getKept<LearnersPack>(key);
+    if (!pack) return;
+    const others = pack.value.learners.filter(item => item.id !== learner.id);
+    const known = others.length < pack.value.learners.length;
+    const stays = learner.status === "active" || learner.status === "suspended";
+    if (!known && !pack.value.every_learner) return;
+    await put(key, {
+      ...pack.value,
+      learners: stays
+        ? [...others, learner]
+        : others,
+    } satisfies LearnersPack, pack.savedAt);
+  }
+
   /** An answer for `url` from this device, in the shape the server uses. */
   async function find(url: URL): Promise<unknown> {
+    if (isLearners(url.pathname)) return findLearners(url);
     if (url.pathname.startsWith("/api/assessment/assessments")) return findMarks(url);
     const query = Object.fromEntries(url.searchParams);
     if (url.pathname.startsWith("/api/attendance/") && query["institution_id"]) {
@@ -208,12 +284,20 @@ export function createAnswers(store: DeviceStore, vault: Vault | null) {
 
   return {
     keep: async (url: URL, answer: unknown) => {
+      if (isLearners(url.pathname)) {
+        if (learnerIdIn(url)) await putLearner((answer as { data: Learner }).data);
+        return;
+      }
       await put(keyOf(url), answer);
       if (url.pathname === "/api/institutions") {
         await keepOnlySchools((answer as { data: Institution[] }).data.map(school => school.id));
       }
     },
     keepPack: <K extends keyof Packs>(module: K, pack: Packs[K]) => put(packKey(module, pack.institution_id), pack),
+    findPack: <K extends keyof Packs>(module: K, institutionId: string) => get<Packs[K]>(packKey(module, institutionId)),
+    findReceipts: (institutionId: string) => get<HeldReceipts>(receiptsKey(institutionId)),
+    keepReceipts: (held: HeldReceipts) => put(receiptsKey(held.institution_id), held),
+    putLearner,
     addSheet,
     find,
     newSheet,

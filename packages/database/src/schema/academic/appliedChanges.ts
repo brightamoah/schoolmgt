@@ -4,7 +4,14 @@ import { tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { academicSchema } from "./calendar";
 
 /** What a device may send later. Each kind has its own route. */
-export const changeKindEnum = academicSchema.enum("change_kind", ["attendance_register", "mark_sheet", "assessment"]);
+export const changeKindEnum = academicSchema.enum("change_kind", [
+  "attendance_register",
+  "mark_sheet",
+  "assessment",
+  "learner_admission",
+  "learner_details",
+  "payment",
+]);
 
 /**
  * Changes from devices that were already carried out. The row is written in the same transaction as the

@@ -237,6 +237,7 @@ export async function findLearner(db: DbClient, tenantId: string, id: string) {
       admissionNumber: true,
       status: true,
       admissionDate: true,
+      version: true,
     },
   });
   return row ?? null;
@@ -404,18 +405,31 @@ export async function graduateLearners(db: DbClient, tenantId: string, ids: stri
 
 export async function insertLearner(
   db: DbClient,
-  values: LearnerValues & { tenantId: string; institutionId: string },
+  values: LearnerValues & { id?: string; tenantId: string; institutionId: string },
 ) {
   const [row] = await db.insert(learners).values(values).returning({ id: learners.id });
   if (!row) throw new Error("Learner insert returned no row.");
   return row;
 }
 
-export async function updateLearner(db: DbClient, tenantId: string, id: string, values: Partial<LearnerValues>) {
+/** Null when the learner is gone or, with `version`, when somebody else changed the details first. */
+export async function updateLearner(
+  db: DbClient,
+  tenantId: string,
+  id: string,
+  values: Partial<LearnerValues>,
+  version?: number,
+) {
   const [row] = await db
     .update(learners)
-    .set(values)
-    .where(and(eq(learners.tenantId, tenantId), eq(learners.id, id)))
+    .set({ ...values, version: sql`${learners.version} + 1` })
+    .where(and(
+      eq(learners.tenantId, tenantId),
+      eq(learners.id, id),
+      version === undefined
+        ? undefined
+        : eq(learners.version, version),
+    ))
     .returning({ id: learners.id });
   return row ?? null;
 }

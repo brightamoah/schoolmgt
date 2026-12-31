@@ -771,7 +771,7 @@ buttons. Gradients, shadows and rotated elements are not drawn.
 
 ## 6r. Working offline
 
-Why: [ADR-0014](../adr/0014-offline-first.md). Registers, assessments, marks and reading the timetable use it; other modules follow.
+Why: [ADR-0014](../adr/0014-offline-first.md). Registers, assessments, marks, the timetable, learners with their classes, and receiving payments use it; other modules follow.
 
 | Part | Where |
 |---|---|
@@ -783,6 +783,9 @@ Why: [ADR-0014](../adr/0014-offline-first.md). Registers, assessments, marks and
 | Answers kept for later | `lib/device/answers.ts`, filled and used by `plugins/device.client.ts`, which wraps `fetch` |
 | Marks of this term | `GET /api/assessment/offline`: only subjects the person teaches; `sheetFromPack()` and `assessmentsFromPack()` answer like the server |
 | A new assessment | `lib/device/assessmentChange.ts`: its ID is made on the device, so it can be marked at once. `needs` in the queue holds its marks back until the server has it; `newSheetFromPack()` makes its mark sheet |
+| Learners | `lib/device/learnerChange.ts`: a new learner (`admission`) and edited details (`learner`), joined field by field. `GET /api/learners/offline` fills the pack; `learnerListFromPack()` and `rosterFromPack()` answer like the server |
+| Payments | `lib/device/paymentChange.ts`; `GET /api/fees/offline` holds what each learner owes and when that was true |
+| Receipt numbers | `lib/device/receipts.ts` on the device, `utils/receiptNumbers.ts` in the service, table `billing.reserved_receipts` |
 | Lists and timetable | `loadLists()` in `useOffline.ts` asks for them every two hours; `answers.ts` keeps what was answered |
 | Registers of the coming days | `GET /api/attendance/offline`; `registerFromPack()` and `dayFromPack()` in contracts answer like the server |
 | Opening the app | `public/sw.js`, `modules/offlineFiles.ts` (which files), `/offline-app` in `routeRules`, `middleware/offline.global.ts` |
@@ -792,6 +795,22 @@ Why: [ADR-0014](../adr/0014-offline-first.md). Registers, assessments, marks and
 **One change, from tap to server.** The page calls `saveRegister()` or `saveMarks()`. The change is encrypted and stored, then sent with its own ID.
 The server records the ID and the marks in one transaction. When the answer is lost, the same ID is sent again and the server
 answers without saving twice, without a second email and without a second line in the audit log.
+
+**Learners.** A pack holds the current learners somebody may see: all with `learners.manage`, otherwise those of the classes they
+teach. It comes in parts of 100 and never has health notes; the answer schema removes them. Health notes, photos, guardians of an
+existing learner, class and status need internet. Edits carry the version they started from (`LEARNER_CHANGED`); different
+fields are put together, the same field is shown to a person (`learnerConflict.vue`). Changes for a learner the school does not have
+yet wait for their admission (`needs`).
+
+**Payments.** Each one is a change of its own and is never joined with another. `request_id` makes sure it is recorded once. Money is
+divided over invoices only on the server, so an offline receipt shows no invoices and no balance.
+
+**Receipt numbers.** Somebody with `finance.collect` turns them on per device in Settings › Offline. The device then holds 30 numbers,
+topped up while connected, and they belong to that person. A number used once is remembered outside the encrypted data, so
+signing out or removing the data never hands it out twice. Numbers given back are never issued again, but are accepted when a
+late payment used them. The number
+on a receipt stays valid when the format changes. Only when the server does not know it for this person, or another payment
+already has it, does the payment get a new number, and the person is told. Settings › Numbering lists numbers without a payment, which explains the gaps.
 
 **Another storage.** Write a file next to `indexedDbStore.ts` that passes `test/device/storeContract.ts`, and return it from
 `openStore.ts`. Nothing else changes. Data already on devices is not moved, so let the queue empty first.

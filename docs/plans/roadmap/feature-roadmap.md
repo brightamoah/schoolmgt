@@ -108,9 +108,10 @@ Built in two parts, offline first, because every later screen is built on it.
 
 ### 3.1 Part A: Offline
 
-**Status:** the shared parts, registers, adding assessments, marks and reading the timetable are built. Next: learners and classes,
-then the order below. Not built yet: the list of devices an
-administrator can clear, refused changes shown to an administrator, and reserved receipt numbers.
+**Status:** the shared parts, registers, adding assessments, marks, reading the timetable, learners with their classes, and
+receiving payments with reserved receipt numbers are built. Next: the school calendar, then everything else that is read.
+Not built yet: the list of devices an administrator can clear, refused changes shown to an administrator, and moving learners
+between classes, guardians, photos and health notes without internet.
 
 | Feature | What it does |
 |---|---|

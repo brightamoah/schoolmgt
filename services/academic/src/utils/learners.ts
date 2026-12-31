@@ -30,6 +30,11 @@ type LearnerFieldsInput = {
   medical_notes: string | null;
   special_needs: string | null;
 };
+/** An edit leaves out the health notes it does not know, so they stay as they are. */
+type LearnerEditInput = Omit<LearnerFieldsInput, "medical_notes" | "special_needs"> & {
+  medical_notes?: string | null | undefined;
+  special_needs?: string | null | undefined;
+};
 
 export function learnerValues(input: LearnerFieldsInput, admissionNumber: string): LearnerValues {
   return {
@@ -51,6 +56,23 @@ export function learnerValues(input: LearnerFieldsInput, admissionNumber: string
     examIndexNumber: input.exam_index_number,
     medicalNotes: input.medical_notes,
     specialNeeds: input.special_needs,
+  };
+}
+
+export function learnerEdits(input: LearnerEditInput, admissionNumber: string): Partial<LearnerValues> {
+  const { medicalNotes, specialNeeds, ...values } = learnerValues({
+    ...input,
+    medical_notes: input.medical_notes ?? null,
+    special_needs: input.special_needs ?? null,
+  }, admissionNumber);
+  return {
+    ...values,
+    ...(input.medical_notes === undefined
+      ? {}
+      : { medicalNotes }),
+    ...(input.special_needs === undefined
+      ? {}
+      : { specialNeeds }),
   };
 }
 

@@ -150,7 +150,7 @@ test mode on local and staging. Open foundation items are in [Phase 2 status](ph
 | Action                                 | Persona            | Status | Notes                   |
 | -------------------------------------- | ------------------ | ------ | ----------------------- |
 | Create a learner record                | Registrar          | 🔵     | Learners page + `POST student/learners` (guardians and first class in one transaction) |
-| Edit learner profile                   | Registrar          | 🔵     | Profile page with Overview / Guardians / Enrolment history; health notes only for `learners.manage` |
+| Edit learner profile                   | Registrar          | 🔵     | Profile page with Overview / Guardians / Enrolment history; health notes only for `learners.manage`; details also without internet |
 | Generate/assign a student number       | Registrar          | 🔵     | In the school’s own format from Settings › Numbering, or typed by the school |
 | Link a guardian to a learner           | Registrar          | 🔵     | New or existing guardian (found by phone, shared by siblings); relationship, primary, emergency, fee payer, pick-up, lives with |
 | Verify guardian relationship           | Registrar          | ⬜     | No verification flow    |
@@ -387,14 +387,14 @@ Used by every module. Stage 1 of the [feature roadmap](../roadmap/feature-roadma
 
 | Action | Persona | Status | Notes |
 | ------ | ------- | ------ | ----- |
-| Open and install the app without internet | All | 🟡 | People who take registers or enter marks; attendance, assessments, the week's timetable and offline settings |
-| Read own data without internet | All | 🟡 | Registers, this term's marks of the subjects somebody teaches, this and next week's timetable |
-| Save changes without internet and send them later | All | 🟡 | Registers, new assessments and marks; unfinished forms keep a draft on the server |
+| Open and install the app without internet | All | 🟡 | People who take registers, enter marks, see learners or receive payments; attendance, assessments, timetable, learners, classes and payments |
+| Read own data without internet | All | 🟡 | Registers, this term's marks of the subjects somebody teaches, this and next week's timetable, current learners without health notes, balances |
+| Save changes without internet and send them later | All | 🟡 | Registers, new assessments, marks, new learners, learner details and payments; unfinished forms keep a draft on the server |
 | See what waits, was sent or was refused | All | 🟡 | Header and Settings › Offline show what waits or was refused; no list of what was sent |
-| Settle a conflict between two changes | Staff | 🟡 | Registers and marks: per learner, your mark or theirs |
+| Settle a conflict between two changes | Staff | 🟡 | Registers and marks: per learner, your mark or theirs; learner details: per field |
 | Unlock the app offline on a shared device | All | 🔵 | 6-digit PIN per person and device, works 7 days without contact |
 | Clear a lost device | Admin | ⬜ | Stage 1, part A; people can clear the device they are using |
-| Collect cash offline with final receipt numbers | Cashier | ⬜ | Stage 1, part A |
+| Collect cash offline with final receipt numbers | Cashier | 🔵 | Numbers set aside per device in Settings › Offline; unused ones are listed in Settings › Numbering |
 | Design a request form and its approval steps | Admin | ⬜ | Stage 1, part B |
 | Send, approve and follow a request | Staff/guardian | ⬜ | Stage 1, part B |
 | Keep documents with an expiry date | Staff | ⬜ | Stage 1, part B |
@@ -460,7 +460,7 @@ An action may be marked ✅ only when all of the following exist:
 
 The order of features is in the [feature roadmap](../roadmap/feature-roadmap.md). Next:
 
-1. Stage 1, part A: working offline. Registers, assessments, marks and reading the timetable are built; next: learners and classes.
+1. Stage 1, part A: working offline. Registers, assessments, marks, the timetable, learners and payments are built; next: the school calendar and everything else that is read.
 2. Stage 1, part B: modules per school, different roles in different schools (access per school is built), requests, documents, letters, consent, notifications.
 3. Stage 2: staff records and IDs, contracts, leave and staff self-service.
 

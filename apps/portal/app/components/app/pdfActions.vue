@@ -15,7 +15,6 @@ const { sheets, name, options = {}, disabled = false, compact = false } = define
 
 const { t } = useI18n();
 const { show } = useServerToast();
-const { online } = useOffline();
 
 const busy = ref<"save" | "print" | null>(null);
 const progress = ref<string>("");
@@ -85,7 +84,7 @@ async function run(action: "save" | "print") {
       icon="i-lucide-printer"
       color="neutral"
       variant="outline"
-      :disabled="disabled || !online || busy !== null"
+      :disabled="disabled || busy !== null"
       :loading="busy === 'print'"
       @click="run('print')"
     />
@@ -95,7 +94,7 @@ async function run(action: "save" | "print") {
       icon="i-lucide-download"
       :color="compact ? 'neutral' : 'primary'"
       :variant="compact ? 'outline' : 'solid'"
-      :disabled="disabled || !online || busy !== null"
+      :disabled="disabled || busy !== null"
       :loading="busy === 'save'"
       @click="run('save')"
     />

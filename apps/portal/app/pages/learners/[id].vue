@@ -35,6 +35,7 @@ const { institutions } = useCurrentInstitution();
 const { can } = usePermissions();
 const confirm = useConfirm();
 const { run } = useApiAction();
+const { online, queuedAdmission, queuedLearner, withUnsent } = useOffline();
 
 const canManage = computed<boolean>(() => can("learners.manage"));
 const canSeeAssessment = computed<boolean>(() =>
@@ -57,7 +58,17 @@ const { data, status, error, refresh } = useCachedFetch<LearnerResponse>(() => `
   key: () => `learner-${learnerId.value}`,
 });
 
-const learner = computed<Learner | null>(() => data.value?.data ?? null);
+/** As this person last saved them, also when the school does not have that yet. */
+const learner = computed<Learner | null>(() => data.value
+  ? withUnsent(data.value.data)
+  : null);
+const admission = computed(() => queuedAdmission(learnerId.value));
+const edit = computed(() => queuedLearner(learnerId.value));
+const choosing = ref<boolean>(false);
+watch([admission, edit], (now, before) => {
+  // It arrived at the school, was corrected, or was discarded.
+  if (now.some((change, index) => change?.id !== before[index]?.id)) void refresh();
+});
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);
 const institutionId = computed<string | undefined>(() => learner.value?.institution_id);
 const institution = computed<Institution | null>(() =>
@@ -96,7 +107,7 @@ const externalExam = computed<string | null>(() =>
   levels.value.find(level => level.id === learner.value?.current_enrolment?.education_level_id)?.external_exam ?? null);
 
 const { isMobile } = useScreen();
-const tabs = computed<TabsItem[]>(() => [
+const allTabs = computed<TabsItem[]>(() => [
   {
     label: t("learners.profile.tabs.overview"),
     icon: "i-lucide-layout-list",
@@ -149,6 +160,10 @@ const tabs = computed<TabsItem[]>(() => [
       ]
     : []),
 ]);
+/** The school knows nothing about somebody who is only on this device. */
+const tabs = computed<TabsItem[]>(() => (admission.value
+  ? allTabs.value.filter(item => item.value === "overview" || item.value === "guardians")
+  : allTabs.value));
 const sections = computed(() => tabs.value.map(item => ({
   label: item.label ?? "",
   value: String(item.value ?? ""),
@@ -475,7 +490,9 @@ function openGuardian(link: LearnerGuardian | null) {
 }
 
 function replace(value: Learner) {
-  data.value = { data: value };
+  // Without its own changes: `learner` puts those on top.
+  if (online.value && !admission.value && !edit.value) data.value = { data: value };
+  else void refresh();
 }
 
 function guardianSubject(link: LearnerGuardian): AccessSubject {
@@ -600,7 +617,7 @@ function flags(link: LearnerGuardian) {
               </div>
 
               <p class="flex flex-wrap items-center gap-x-2 text-sm text-muted">
-                <span class="">{{ learner.admission_number }}</span>
+                <span>{{ learner.admission_number || t("learners.numberLater") }}</span>
 
                 <span class="text-dimmed">·</span>
 
@@ -627,7 +644,10 @@ function flags(link: LearnerGuardian) {
               @click="editOpen = true"
             />
 
-            <UPopover :content="{ align: 'end' }">
+            <UPopover
+              v-if="online && !admission"
+              :content="{ align: 'end' }"
+            >
               <UButton
                 icon="i-lucide-camera"
                 color="neutral"
@@ -647,6 +667,7 @@ function flags(link: LearnerGuardian) {
             </UPopover>
 
             <UDropdownMenu
+              v-if="online && !admission"
               :items="actionItems"
               :content="{ align: 'end' }"
             >
@@ -659,6 +680,41 @@ function flags(link: LearnerGuardian) {
             </UDropdownMenu>
           </div>
         </header>
+
+        <UAlert
+          v-if="edit?.state === 'conflict'"
+          color="warning"
+          variant="subtle"
+          icon="i-lucide-git-compare-arrows"
+          :title="t('offline.changes.learnerConflict')"
+          :actions="[{ label: t('offline.changes.choose'), color: 'warning', variant: 'outline', onClick: () => { choosing = true; } }]"
+        />
+
+        <UAlert
+          v-else-if="(admission ?? edit)?.state === 'refused'"
+          color="error"
+          variant="subtle"
+          icon="i-lucide-circle-alert"
+          :title="(admission ?? edit)?.problem?.title"
+          :description="(admission ?? edit)?.problem?.description"
+          :actions="[{ label: t('offline.changes.correct'), color: 'error', variant: 'outline', onClick: () => { editOpen = true; } }]"
+        />
+
+        <UAlert
+          v-else-if="admission || edit"
+          color="info"
+          variant="subtle"
+          icon="i-lucide-hard-drive-download"
+          :title="t('offline.saved.title')"
+          :description="t('offline.saved.description')"
+        />
+
+        <p
+          v-if="!online && canManage"
+          class="text-sm text-muted"
+        >
+          {{ t("learners.offline.profile") }}
+        </p>
 
         <dl class="surface grid grid-cols-2 overflow-hidden xl:grid-cols-4 xl:divide-x xl:divide-default">
           <div
@@ -795,7 +851,7 @@ function flags(link: LearnerGuardian) {
               </div>
 
               <LearnersSummary
-                v-if="institution"
+                v-if="institution && online && !admission"
                 :learner="learner"
                 :institution="institution"
                 :assessment="canSeeAssessment"
@@ -866,7 +922,7 @@ function flags(link: LearnerGuardian) {
           <template #guardians>
             <div class="space-y-4">
               <div
-                v-if="canManage && learner.guardians.length > 0"
+                v-if="canManage && online && !admission && learner.guardians.length > 0"
                 class="flex justify-end"
               >
                 <UButton
@@ -883,7 +939,7 @@ function flags(link: LearnerGuardian) {
                   icon="i-lucide-users"
                   :title="t('learners.guardian.none.title')"
                   :description="t('learners.guardian.none.description')"
-                  :actions="canManage ? [{ label: t('learners.guardian.add'), icon: 'i-lucide-plus', onClick: () => openGuardian(null) }] : []"
+                  :actions="canManage && online && !admission ? [{ label: t('learners.guardian.add'), icon: 'i-lucide-plus', onClick: () => openGuardian(null) }] : []"
                   class="surface py-12"
                 />
 
@@ -959,7 +1015,7 @@ function flags(link: LearnerGuardian) {
                     </div>
 
                     <div
-                      v-if="canManage"
+                      v-if="canManage && online && !admission"
                       class="flex gap-1"
                     >
                       <UButton
@@ -997,7 +1053,7 @@ function flags(link: LearnerGuardian) {
           <template #enrolments>
             <div class="space-y-4">
               <div
-                v-if="canManage && !learner.current_enrolment && !['graduated', 'transferred', 'withdrawn', 'deceased'].includes(learner.status)"
+                v-if="canManage && online && !learner.current_enrolment && !['graduated', 'transferred', 'withdrawn', 'deceased'].includes(learner.status)"
                 class="flex justify-end"
               >
                 <UButton
@@ -1096,6 +1152,12 @@ function flags(link: LearnerGuardian) {
             :classes="classes"
             :houses="houses"
             @saved="replace"
+          />
+
+          <OfflineLearnerConflict
+            v-if="edit?.state === 'conflict'"
+            v-model:open="choosing"
+            :change="edit"
           />
 
           <LearnersStatusForm

@@ -1,27 +1,39 @@
-import type { AssessmentSummary, ClassRegister, DeviceKeyResponse, Permission } from "@athena/contracts";
+import type { AssessmentSummary, ClassRegister, DeviceKeyResponse, HeldReceipts, Learner, LearnerBalance, LearnerListItem, Permission } from "@athena/contracts";
 import type { Packs } from "~/lib/device/answers";
 import type { AssessmentChange, SavedAssessment } from "~/lib/device/assessmentChange";
+import type { AdmissionChange, LearnerChange, LearnerConflict, LearnerFields, SavedLearner } from "~/lib/device/learnerChange";
 import type { MarksChange, MarksConflict, SavedMarks } from "~/lib/device/marksChange";
+import type { PaymentChange, SavedPayment } from "~/lib/device/paymentChange";
 import type { SessionUser } from "~/lib/device/person";
 import type { ChangeOutcome, ChangeQueue, QueuedChange, SendFailure, SendReport } from "~/lib/device/queue";
 import type { RegisterChange, RegisterConflict, SavedRegister } from "~/lib/device/registerChange";
 import type { DeviceStore } from "~/lib/device/store";
 import type { DevicePerson, UnlockProblem, Vault } from "~/lib/device/vault";
-import { addDays, hasPermission, localDate, weekStart, withServerToastSchema } from "@athena/contracts";
-import { createAnswers, isKept, markSheetId } from "~/lib/device/answers";
+import { addDays, balanceAfter, hasPermission, localDate, weekStart, withServerToastSchema } from "@athena/contracts";
+import { createAnswers, isKept, learnerIdIn, markSheetId } from "~/lib/device/answers";
 import { createAssessmentKind } from "~/lib/device/assessmentChange";
+import { createAdmissionKind, createLearnerKind, withLearnerChange } from "~/lib/device/learnerChange";
 import { createBrowserLocks } from "~/lib/device/locks";
 import { createMarksKind } from "~/lib/device/marksChange";
 import { openDeviceStore } from "~/lib/device/openStore";
+import { createPaymentKind } from "~/lib/device/paymentChange";
 import { SIGN_OUT_LATER } from "~/lib/device/person";
 import { createChangeQueue } from "~/lib/device/queue";
+import { createReceipts } from "~/lib/device/receipts";
 import { createRegisterKind, registerTarget } from "~/lib/device/registerChange";
 import { findPerson, listPeople, openSignedIn, openWithPin, removePin, renewContact, setPin } from "~/lib/device/vault";
 
 export type RegisterQueued = QueuedChange<RegisterChange, RegisterConflict> & { kind: "register" };
 export type MarksQueued = QueuedChange<MarksChange, MarksConflict> & { kind: "marks" };
 export type AssessmentQueued = QueuedChange<AssessmentChange, never> & { kind: "assessment" };
-export type KnownChange = RegisterQueued | MarksQueued | AssessmentQueued;
+export type AdmissionQueued = QueuedChange<AdmissionChange, never> & { kind: "admission" };
+export type LearnerQueued = QueuedChange<LearnerChange, LearnerConflict> & { kind: "learner" };
+export type PaymentQueued = QueuedChange<PaymentChange, never> & { kind: "payment" };
+export type KnownChange
+  = RegisterQueued | MarksQueued | AssessmentQueued | AdmissionQueued | LearnerQueued | PaymentQueued;
+
+/** What a learner owes as far as this device knows, and when that was right. */
+export type DeviceBalance = LearnerBalance & { as_of: string };
 
 /** One device, so one state for the whole app. Only the browser ever changes it. */
 const online = ref<boolean>(true);
@@ -38,10 +50,16 @@ const hasPin = ref<boolean>(false);
 const openedOffline = ref<boolean>(false);
 /** False in browsers that refuse to store anything. */
 const available = ref<boolean>(false);
+/** Receipt numbers left on this device, for each school that sets some aside for it. */
+const receiptsLeft = ref<Record<string, number>>({});
+
+/** Payments sent since the app opened: the ID made here and the one the server gave. */
+const sentPayments = shallowRef<Record<string, string>>({});
 
 let storing: Promise<DeviceStore | null> | undefined;
 let vault: Vault | null = null;
 let queue: ChangeQueue | null = null;
+let receipts: ReturnType<typeof createReceipts> | null = null;
 let starting: Promise<void> | null = null;
 let tabs: BroadcastChannel | undefined;
 
@@ -73,26 +91,32 @@ function mayOne(user: Person, permissions: Permission[]) {
 const takesRegisters = (user: Person) => mayOne(user, ["attendance.take", "attendance.manage"]);
 const entersMarks = (user: Person) => mayOne(user, ["assessment.enter", "assessment.manage"]);
 
-/** Who gets offline use: people who take registers or enter marks. More follow with every module that works offline. */
+const seesLearners = (user: Person) => mayOne(user, ["learners.view"]);
+const receivesPayments = (user: Person) => mayOne(user, ["finance.collect"]);
+
+/** Who gets offline use: more people follow with every module that works offline. */
 export function canWorkOffline(user: Person): boolean {
-  return takesRegisters(user) || entersMarks(user);
+  return takesRegisters(user) || entersMarks(user) || seesLearners(user) || receivesPayments(user);
 }
 
 /** The first page for somebody who opens the app without internet. */
 export function offlineHome(user: Person): string {
-  return takesRegisters(user) || !entersMarks(user)
-    ? "/attendance"
-    : "/assessment";
+  if (takesRegisters(user)) return "/attendance";
+  if (entersMarks(user)) return "/assessment";
+  return receivesPayments(user)
+    ? "/fees/payments"
+    : "/learners";
 }
 
 /**
- * Everything pages need to work without internet. They never touch the device's storage: `saveRegister`,
- * `saveMarks` and `saveAssessment` keep a change until the server has answered, and data loaded with `useCachedFetch` comes from the device by
+ * Everything pages need to work without internet. They never touch the device's storage: `saveRegister`
+ * and the other `save…` functions keep a change until the server has answered, and data loaded with `useCachedFetch` comes from the device by
  * itself when there is no connection (`plugins/device.client.ts`).
  */
 export function useOffline() {
   // Also used where no component is being set up, such as plugins and guards.
-  const { $i18n } = useNuxtApp();
+  const nuxtApp = useNuxtApp();
+  const { $i18n } = nuxtApp;
   const session = useUserSession().session as Ref<{ user?: SessionUser } | null>;
 
   const attention = computed<QueuedChange[]>(() => changes.value.filter(change => change.state !== "waiting"));
@@ -126,6 +150,14 @@ export function useOffline() {
 
   async function open(store: DeviceStore, opened: Vault) {
     vault = opened;
+    const answers = createAnswers(store, opened);
+    receipts = createReceipts({
+      owner: opened.owner,
+      storage: localStorage,
+      locked: createBrowserLocks(),
+      read: answers.findReceipts,
+      write: answers.keepReceipts,
+    });
     queue = createChangeQueue({
       store,
       vault: opened,
@@ -156,7 +188,43 @@ export function useOffline() {
         }),
         assessment: createAssessmentKind(async (body) => {
           const saved = await $fetch<SavedAssessment>("/api/assessment/assessments", { method: "POST", body, timeout: 20_000 });
-          await createAnswers(store, opened).addSheet(saved.data).catch(() => undefined);
+          await answers.addSheet(saved.data).catch(() => undefined);
+          return saved;
+        }),
+        admission: createAdmissionKind(async (body) => {
+          const saved = await $fetch<SavedLearner>("/api/learners", { method: "POST", body, timeout: 20_000 });
+          await answers.putLearner(saved.data).catch(() => undefined);
+          return saved;
+        }),
+        learner: createLearnerKind({
+          save: async (id, body) => {
+            const saved = await $fetch<SavedLearner>(`/api/learners/${id}`, { method: "PUT", body, timeout: 20_000 });
+            await answers.putLearner(saved.data).catch(() => undefined);
+            return saved;
+          },
+          load: async id => (await $fetch<{ data: Learner }>(`/api/learners/${id}`, {
+            headers: { "x-athena-live": "1" },
+          })).data,
+        }),
+        payment: createPaymentKind(async (body) => {
+          const saved = await $fetch<SavedPayment>("/api/fees/payments", { method: "POST", body, timeout: 20_000 });
+          sentPayments.value = { ...sentPayments.value, [String(body["request_id"])]: saved.data.id };
+          const number = body["receipt_number"];
+          if (typeof number === "string") {
+            receipts?.settled(number);
+            // The payer has the other number on paper, so this stays until somebody has read it.
+            const answer = withServerToastSchema.safeParse(saved);
+            if (number !== saved.data.receipt_number && answer.success) {
+              const { title, description } = answer.data.toast;
+              void nuxtApp.runWithContext(() => useToast().add({
+                title,
+                description,
+                icon: "i-lucide-triangle-alert",
+                color: "warning",
+                duration: 0,
+              }));
+            }
+          }
           return saved;
         }),
         marks: createMarksKind({
@@ -186,8 +254,9 @@ export function useOffline() {
     needsPin.value = false;
     lockedChanges.value = 0;
     available.value = true;
-    await createAnswers(store, opened).prune();
+    await answers.prune();
     await readChanges();
+    await countReceipts();
   }
 
   /** Prepares this device for the signed-in person. */
@@ -234,6 +303,8 @@ export function useOffline() {
     tabs = undefined;
     vault = null;
     queue = null;
+    receipts = null;
+    receiptsLeft.value = {};
     changes.value = [];
     hasPin.value = false;
     needsPin.value = false;
@@ -438,6 +509,140 @@ export function useOffline() {
       : { state: "sent", result: report?.sent.get(change.id) ?? null };
   }
 
+  /** Learners admitted here that the server does not have yet, newest first. */
+  const newLearners = computed<AdmissionQueued[]>(() =>
+    (changes.value.filter(change => change.kind === "admission") as AdmissionQueued[]).toReversed());
+
+  function queuedAdmission(learnerId: string): AdmissionQueued | null {
+    return newLearners.value.find(change => change.target === learnerId) ?? null;
+  }
+
+  /** Changed details of a learner that the server does not have yet. */
+  function queuedLearner(learnerId: string): LearnerQueued | null {
+    return shownChange("learner", learnerId) as LearnerQueued | null;
+  }
+
+  /** A learner, or their line in a list, as this person last saved them here. */
+  function withUnsent<T extends LearnerFields & { id: string } | LearnerListItem>(learner: T): T {
+    const change = queuedLearner(learner.id);
+    return change
+      ? withLearnerChange(learner, change.payload)
+      : learner;
+  }
+
+  /** Admits a learner, or corrects one the server does not have yet. Like `saveAssessment`. */
+  async function saveAdmission(admission: AdmissionChange): Promise<ChangeOutcome | "sending" | null> {
+    if (starting) await starting;
+    if (!queue) return null;
+    const { id } = admission.learner;
+    const earlier = queuedAdmission(id);
+    if (!earlier) {
+      const outcome = await save("admission", id, admission);
+      if (outcome?.state === "refused") await discard(outcome.change.id);
+      return outcome;
+    }
+    const change = await queue.replace(earlier.id, JSON.parse(JSON.stringify(admission)));
+    await readChanges();
+    if (!change) return "sending";
+    const report = await send();
+    const kept = queuedAdmission(id);
+    return kept
+      ? { state: kept.state, change: kept }
+      : { state: "sent", result: report?.sent.get(change.id) ?? null };
+  }
+
+  async function saveLearner(change: LearnerChange): Promise<ChangeOutcome | null> {
+    const earlier = queuedLearner(change.learner_id);
+    const outcome = await save("learner", change.learner_id, change);
+    // The form is still open and says why. What waited before has to stay.
+    if (outcome?.state === "refused" && !earlier) await discard(outcome.change.id);
+    return outcome;
+  }
+
+  /** Payments received here that the server does not have yet, newest first. */
+  const newPayments = computed<PaymentQueued[]>(() =>
+    (changes.value.filter(change => change.kind === "payment") as PaymentQueued[]).toReversed());
+
+  /** Keeps a payment until the server has it. Without internet its receipt gets a number set aside for this device. */
+  async function savePayment({ payment, body }: PaymentChange, today: string): Promise<ChangeOutcome | null> {
+    if (starting) await starting;
+    if (!queue) return null;
+    const number = online.value && navigator.onLine
+      ? null
+      : await receipts?.take(body.institution_id, today) ?? null;
+    await countReceipts();
+    const outcome = await save("payment", body.request_id, {
+      payment: { ...payment, receipt_number: number ?? "" },
+      body: number
+        ? { ...body, receipt_number: number }
+        : body,
+    });
+    if (outcome?.state === "refused") await discard(outcome.change.id);
+    return outcome;
+  }
+
+  /** Learners and what they owe, as this device knows it, less the money that waits here. */
+  async function balances(institutionId: string): Promise<DeviceBalance[]> {
+    const store = await getStore();
+    const pack = store && vault
+      ? await createAnswers(store, vault).findPack("fees", institutionId).catch(() => undefined)
+      : undefined;
+    const waitingFor = new Map<string, number>();
+    for (const { payload: { body } } of newPayments.value) {
+      waitingFor.set(body.learner_id, (waitingFor.get(body.learner_id) ?? 0) + body.amount_minor);
+    }
+    return [
+      ...newLearners.value.filter(({ payload }) => payload.learner.institution_id === institutionId).map(({ payload, madeAt }) => ({
+        id: payload.learner.id,
+        name: learnerFullName(payload.learner),
+        admission_number: payload.learner.admission_number,
+        class_name: payload.learner.current_enrolment?.class_name ?? null,
+        owed_minor: 0,
+        credit_minor: 0,
+        as_of: madeAt,
+      })),
+      ...pack?.learners.map(learner => ({ ...learner, as_of: pack.as_of })) ?? [],
+    ].map(learner => ({
+      ...learner,
+      ...balanceAfter(learner, waitingFor.get(learner.id) ?? 0),
+    }));
+  }
+
+  async function countReceipts() {
+    const own = receipts;
+    receiptsLeft.value = own
+      ? Object.fromEntries(await Promise.all(own.schools().map(async id => [id, await own.left(id)] as const)))
+      : {};
+  }
+
+  /** Sets receipt numbers aside for this device, or adds to them. Needs a connection. */
+  async function reserveReceipts(institutionId: string) {
+    const own = receipts;
+    if (!own) return null;
+    const answer = await $fetch<{ data: HeldReceipts }>("/api/fees/receipts/reserve", {
+      method: "POST",
+      body: own.request(institutionId),
+      timeout: 20_000,
+    });
+    await own.fill(answer.data);
+    await countReceipts();
+    return answer;
+  }
+
+  /** Gives unused numbers back. They are never used again, so the school can explain the gap. */
+  async function releaseReceipts(institutionId: string) {
+    const own = receipts;
+    if (!own) return null;
+    const answer = await $fetch<{ data: { released: number } }>("/api/fees/receipts/release", {
+      method: "POST",
+      body: own.request(institutionId),
+      timeout: 20_000,
+    });
+    await own.stop(institutionId);
+    await countReceipts();
+    return answer;
+  }
+
   async function discard(id: string) {
     await queue?.discard(id);
     await readChanges();
@@ -448,7 +653,7 @@ export function useOffline() {
     await send();
   }
 
-  /** Loads what offline pages need onto the device: registers and marks at most every quarter of an hour. */
+  /** Loads what offline pages need onto the device: registers, marks and balances at most every quarter of an hour. */
   async function loadPack(institutionId: string, timezone?: string) {
     const store = await getStore();
     if (!store || !vault || !online.value || openedOffline.value) return;
@@ -462,6 +667,7 @@ export function useOffline() {
       });
       if (vault) await createAnswers(store, vault).keepPack(module, data);
     };
+    if (receivesPayments(user) && receipts?.uses(institutionId)) void reserveReceipts(institutionId).catch(() => undefined);
     const loaded = await Promise.allSettled([
       ...(takesRegisters(user)
         ? [
@@ -473,8 +679,32 @@ export function useOffline() {
             load("assessment"),
           ]
         : []),
+      ...(receivesPayments(user)
+        ? [
+            loadPages("fees", institutionId),
+          ]
+        : []),
     ]);
     if (loaded.some(({ status }) => status === "rejected")) packLoadedAt.delete(institutionId);
+  }
+
+  /** Learners and balances come in parts, so a big school does not have to answer everything at once. */
+  async function loadPages(module: "learners" | "fees", institutionId: string) {
+    const owner = vault?.owner;
+    const answers = createAnswers((await getStore())!, vault);
+    const load = async (after?: string) => (await $fetch<{ data: Packs["learners"] | Packs["fees"] }>(`/api/${module}/offline`, {
+      query: { institution_id: institutionId, after },
+    })).data;
+    const pack = await load();
+    const learners: unknown[] = [...pack.learners];
+    let { next } = pack;
+    while (next) {
+      const page = await load(next);
+      learners.push(...page.learners);
+      next = page.next;
+    }
+    // Somebody else may have signed in while it loaded.
+    if (owner && vault?.owner === owner) await answers.keepPack(module, { ...pack, next: null, learners } as Packs[typeof module]);
   }
 
   /** Lists those pages ask for by themselves. Asking is enough: `plugins/device.client.ts` keeps the answers. */
@@ -494,6 +724,7 @@ export function useOffline() {
             ["/api/academics/years"] as [string],
             ["/api/academics/classes"] as [string],
             ["/api/academics/courses"] as [string],
+            ["/api/academics/levels"] as [string],
             [
               "/api/schedule/week",
               { date: week },
@@ -506,16 +737,43 @@ export function useOffline() {
             ] as [string, Record<string, string>],
           ]
         : []),
+      ...(seesLearners(user)
+        ? [
+            ["/api/learners/houses"] as [string],
+          ]
+        : []),
+      ...(receivesPayments(user)
+        ? [
+            ["/api/fees/invoice-design"] as [string],
+            // The newest ones, asked for like the Payments page does, so it finds this answer.
+            [
+              "/api/fees/payments",
+              {
+                page: "1",
+                page_size: String(LIST_CHUNK),
+              },
+            ] as [string, Record<string, string>],
+          ]
+        : []),
     ];
-    const loaded = await Promise.allSettled(requests.map(([path, query]) =>
-      $fetch(path, {
-        query: { institution_id: institutionId, ...query },
-      })));
+    const loaded = await Promise.allSettled([
+      ...requests.map(([path, query]) =>
+        $fetch(path, {
+          query: { institution_id: institutionId, ...query },
+        })),
+      ...(seesLearners(user)
+        ? [
+            loadPages("learners", institutionId),
+          ]
+        : []),
+    ]);
     if (loaded.some(({ status }) => status === "rejected")) listsLoadedAt.delete(institutionId);
   }
 
-  /** The mark sheet of an assessment the server does not have yet, also when there is a connection. */
-  async function findNewSheet(url: URL): Promise<unknown> {
+  /** A record the server does not have yet, also when there is a connection: a new learner or mark sheet. */
+  async function findUnsent(url: URL): Promise<unknown> {
+    const admission = queuedAdmission(learnerIdIn(url) ?? "");
+    if (admission) return { data: admission.payload.learner };
     const queued = queuedAssessment(markSheetId(url) ?? "");
     const store = queued && await getStore();
     const sheet = store && vault
@@ -575,6 +833,8 @@ export function useOffline() {
     const owner = vault?.owner ?? session.value?.user?.id;
     if (!store || !owner) return;
     const user = session.value?.user;
+    // Without a connection the numbers stay listed as set aside for this device.
+    if (online.value) await Promise.allSettled(receipts?.schools().map(releaseReceipts) ?? []);
     await store.forget(owner);
     lock();
     available.value = false;
@@ -626,10 +886,23 @@ export function useOffline() {
     saveAssessment,
     queuedAssessment,
     newAssessments,
+    saveAdmission,
+    queuedAdmission,
+    newLearners,
+    saveLearner,
+    queuedLearner,
+    withUnsent,
+    savePayment,
+    newPayments,
+    sentPayments,
+    balances,
+    receiptsLeft: readonly(receiptsLeft),
+    reserveReceipts,
+    releaseReceipts,
     discard,
     resolve,
     loadPack,
-    findNewSheet,
+    findUnsent,
     findAnswer,
     keepAnswer,
     people,

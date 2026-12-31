@@ -1311,7 +1311,9 @@
     "SCHOOL_NOT_ALLOWED": "This also concerns a school you do not belong to. Ask a tenant administrator.",
     "SCHOOL_REQUIRED": "Choose at least one school for this person.",
     "EVERY_SCHOOL_NEEDED": "This belongs to every school here. Ask a tenant administrator.",
-    "TENANT_ADMIN_NEEDED": "Only a tenant administrator can add another school."
+    "TENANT_ADMIN_NEEDED": "Only a tenant administrator can add another school.",
+    "LEARNER_CHANGED": "Someone else changed this learner while you were working. Load the record again to see it.",
+    "LEARNER_ALREADY_ADDED": "This learner is already at the school. Open them in the list to change something."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -1913,7 +1915,20 @@
         "year": "Add the year, or choose to never start again. Otherwise next year repeats the same numbers."
       },
       "confirmTitle": "Change the numbering?",
-      "confirmText": "New records use this format from now on. Existing numbers stay unchanged."
+      "confirmText": "New records use this format from now on. Existing numbers stay unchanged.",
+      "unused": {
+        "title": "Receipt numbers without a payment",
+        "description": "Set aside for devices that receive payments without internet. They explain gaps between receipts.",
+        "person": "Set aside by",
+        "since": "Since",
+        "numbers": "Numbers",
+        "left": "Former member",
+        "loadError": "The unused numbers could not be loaded.",
+        "states": {
+          "held": "On a device",
+          "released": "Not used"
+        }
+      }
     }
   },
   "academics": {
@@ -2598,7 +2613,15 @@
       "healthHelp": "Only people who manage learners can see this.",
       "medicalNotes": "Medical notes",
       "medicalNotesHint": "Allergies, conditions, medication, doctor's contact",
-      "specialNeeds": "Special educational needs"
+      "specialNeeds": "Special educational needs",
+      "sending": "This learner is being sent to the school. Try again in a moment.",
+      "healthNeedsInternet": "Health notes are never kept on a device. Connect to the internet to save them, or clear them and save the rest.",
+      "offlineNew": "Photo and health notes can be added when there is internet. They are not kept on this device.",
+      "offlineEdit": "Health notes need internet. They stay as they are.",
+      "photoLater": {
+        "title": "The photo was not kept",
+        "description": "Add it again on the learner's page when there is internet."
+      }
     },
     "guardian": {
       "add": "Add guardian",
@@ -3006,6 +3029,13 @@
       "overdue": "{amount} is overdue",
       "paid": "{paid} of {billed} paid",
       "failed": "Could not be loaded. Open it to try again."
+    },
+    "numberLater": "Number follows",
+    "offline": {
+      "all": "No internet: you see the current learners kept on this device. You can add learners and edit their details.",
+      "own": "No internet: you see the learners of the classes you teach.",
+      "unsent": "Not at the school yet",
+      "profile": "Without internet you can edit the details. Photo, health notes, guardians, class and status need a connection."
     }
   },
   "attendance": {
@@ -3798,7 +3828,11 @@
       "owesNothing": "Nothing is owed now. The payment stays as credit.",
       "leaves": "Owes {owed}. {left} will still be owed.",
       "credit": "Owes {owed}. {credit} stays as credit.",
-      "settles": "Pays everything owed: {owed}."
+      "settles": "Pays everything owed: {owed}.",
+      "balanceAsOf": "Balance as of {time}.",
+      "offlineNumber": "The receipt gets a number set aside for this device.",
+      "offlineReference": "The receipt gets a temporary reference. Its number follows when the payment is sent.",
+      "unsent": "Not at the school yet"
     },
     "account": {
       "back": "All invoices",
@@ -3822,7 +3856,13 @@
       "paidFor": "Paid for",
       "credit": "Credit balance",
       "thanks": "Keep this receipt as proof of payment.",
-      "details": "Payment details"
+      "details": "Payment details",
+      "temporary": "Reference {reference}",
+      "backToPayments": "Back to payments",
+      "unsent": "The school does not have this payment yet. The receipt gets its number when it is sent.",
+      "unsentNumbered": "The school does not have this payment yet. The receipt number is already final.",
+      "noteNumbered": "Issued without internet. The balance is updated when the school receives this payment.",
+      "noteTemporary": "Issued without internet. Ask the school for the final receipt number."
     },
     "discount": {
       "action": "Give a discount",
@@ -4602,7 +4642,9 @@
       "admin_numbering_put": "Changed the school numbering",
       "academics_teachers_post": "Added teachers",
       "academics_teachers_put": "Changed what a teacher teaches",
-      "academics_teachers_delete": "Removed a teacher"
+      "academics_teachers_delete": "Removed a teacher",
+      "fees_receipts_reserve_post": "Set receipt numbers aside for a device",
+      "fees_receipts_release_post": "Gave back receipt numbers of a device"
     },
     "exportLimitTitle": "The export is incomplete",
     "details": "What was recorded for this change."
@@ -5344,6 +5386,18 @@
       "academics_teachers_delete": {
         "title": "Teacher removed",
         "description": "They are no longer offered for classes and lessons."
+      },
+      "fees_receipts_reserve_post": {
+        "title": "Receipt numbers ready",
+        "description": "This device holds {count} numbers for receipts without internet."
+      },
+      "fees_receipts_release_post": {
+        "title": "Receipt numbers given back",
+        "description": "New receipts from this device get their number when it is connected."
+      },
+      "fees_payments_post_renumbered": {
+        "title": "Receipt number changed",
+        "description": "The payment is recorded as {number}. Give the payer a new receipt."
       }
     },
     "failed": {
@@ -6074,7 +6128,7 @@
   },
   "offline": {
     "title": "Working offline",
-    "description": "Registers, assessments and marks of your classes work without internet. They are sent when the connection returns.",
+    "description": "Registers, marks, learners and payments work without internet. They are sent when the connection returns.",
     "saved": {
       "title": "Saved on this device",
       "description": "It is sent to the school as soon as the server can be reached."
@@ -6133,7 +6187,11 @@
       "correct": "Correct",
       "open": "Open",
       "sendNow": "Send now",
-      "held": "Waits until the change before it is settled."
+      "held": "Waits until the change before it is settled.",
+      "admission": "New learner",
+      "learner": "Learner details",
+      "payment": "Payment",
+      "learnerConflict": "Someone else changed the same details of this learner."
     },
     "conflict": {
       "title": "Which marks are right?",
@@ -6154,7 +6212,10 @@
       "title": "Discard this change?",
       "description": "It was never saved at the school, and it cannot be brought back. Later changes to the same register or marks go too.",
       "assessment": "The school never received it, and it cannot be brought back. Marks you entered for it on this device go too.",
-      "action": "Discard"
+      "action": "Discard",
+      "payment": "The school never received this payment. If you were given the money, record it again: the receipt you gave out is not valid without it.",
+      "admission": "The school never received this learner, and they cannot be brought back.",
+      "admissionPaid": "The school never received this learner. 1 payment recorded for them on this device goes too. | The school never received this learner. {count} payments recorded for them on this device go too."
     },
     "pin": {
       "section": "PIN for this device",
@@ -6181,13 +6242,13 @@
     },
     "clear": {
       "section": "Data on this device",
-      "sectionDescription": "Registers of your classes for the last and next 7 days, this term's marks for the subjects you teach, and the timetable, encrypted. Remove them from a device you no longer use.",
+      "sectionDescription": "What you need to work without internet, encrypted: registers, marks and timetable, and the learners, balances and receipt numbers your role may see. Never health notes. Remove them from a device you no longer use.",
       "action": "Remove from this device",
       "title": "Remove your data from this device?",
-      "description": "Registers, marks and your PIN are removed from this device. Nothing changes at the school.",
+      "description": "Everything kept here and your PIN are removed from this device. Nothing changes at the school.",
       "unsent": "1 change was never sent and will be lost. | {count} changes were never sent and will be lost.",
       "doneTitle": "Data removed",
-      "doneDescription": "Your registers, marks and PIN are no longer on this device."
+      "doneDescription": "Your data and PIN are no longer on this device."
     },
     "signOut": {
       "title": "Sign out with unsent changes?",
@@ -6196,7 +6257,7 @@
     },
     "pageNeedsInternet": {
       "title": "This page needs internet",
-      "description": "Without a connection you can take registers, add assessments, enter marks and see the timetable. The other pages open when it returns."
+      "description": "Registers, marks, the timetable, learners and payments open without a connection. The other pages open when it returns."
     },
     "unlock": {
       "title": "Open without internet",
@@ -6220,6 +6281,23 @@
     "menu": {
       "works": "Works without internet",
       "needsInternet": "Needs internet"
+    },
+    "learnerConflict": {
+      "title": "Which details are right?",
+      "description": "You and someone else changed the same details of {name}. Everything else was put together.",
+      "mine": "Yours",
+      "theirs": "Theirs",
+      "otherHouse": "Another house"
+    },
+    "receipts": {
+      "section": "Receipts without internet",
+      "description": "Keeps some receipt numbers on this device, so receipts have their final number at once. Without it they get a temporary reference first.",
+      "switch": "Keep receipt numbers for {school}",
+      "left": "No numbers left. More are added when you are connected. | 1 number left. More are added when you are connected. | {count} numbers left. More are added when you are connected.",
+      "off": "Turn this on while you are connected.",
+      "offTitle": "Give the receipt numbers back?",
+      "offDescription": "Unused numbers are never used again. The school sees them listed under Settings, Numbering, so the gap can be explained.",
+      "offAction": "Give back"
     }
   },
   "schoolMenu": {

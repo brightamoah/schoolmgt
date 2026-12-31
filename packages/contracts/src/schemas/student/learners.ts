@@ -11,6 +11,7 @@ import {
   tenantScopeSchema,
   uuidV7Schema,
 } from "../common";
+import { deviceChangeSchema } from "../system/deviceChange";
 import { countryCodeSchema } from "../tenant/institutions";
 import { enrolmentSchema } from "./enrolments";
 import { guardianLinkInputSchema, guardianRelationshipSchema, learnerGuardianSchema } from "./guardians";
@@ -126,6 +127,8 @@ export const learnerSchema = z.object({
   exam_index_number: z.string().nullable(),
   has_portal_access: z.boolean(),
   health: learnerHealthSchema.optional(),
+  /** Goes up with every change of the details; an edit sends the one it started from. */
+  version: z.number().int().positive(),
   created_at: z.iso.datetime(),
   guardians: z.array(learnerGuardianSchema),
   enrolments: z.array(enrolmentSchema),
@@ -135,6 +138,11 @@ export type Learner = z.infer<typeof learnerSchema>;
 
 export const learnerResponseSchema = apiEnvelopeSchema(learnerSchema);
 export type LearnerResponse = z.infer<typeof learnerResponseSchema>;
+
+/** `repeated`: a device had already sent this change, so nothing was saved again. */
+export const savedLearnerResponseSchema = learnerResponseSchema.extend({
+  repeated: z.boolean(),
+});
 
 const optionalDate = isoDateSchema.nullish().transform(value => value ?? null);
 
@@ -197,8 +205,28 @@ const primaryIssue = {
   path: ["guardians"],
 };
 
+/** Sent by a device: the learner's ID is made there, so the change can arrive late and more than once. */
+const deviceFields = {
+  id: uuidV7Schema.optional(),
+  change: deviceChangeSchema.optional(),
+};
+
+function changeHasId(value: { id?: string | undefined; change?: unknown }): boolean {
+  return !value.change || Boolean(value.id);
+}
+
+const changeIssue = {
+  message: "A change from a device needs the ID of the learner.",
+  path: ["id"],
+};
+
 export const createLearnerRequestSchema = z
-  .object({ institution_id: uuidV7Schema, ...createFields })
+  .object({
+    institution_id: uuidV7Schema,
+    ...deviceFields,
+    ...createFields,
+  })
+  .refine(changeHasId, changeIssue)
   .refine(birthBeforeAdmission, birthIssue)
   .refine(onePrimary, primaryIssue);
 
@@ -219,14 +247,32 @@ export const createLearnerWithTenantRequestSchema = z
     ...tenantScopeSchema.shape,
     institution_id: uuidV7Schema,
     institution_code: z.string().trim().min(1).max(24),
+    actor_user_id: uuidV7Schema,
+    ...deviceFields,
     ...createFields,
   })
+  .refine(changeHasId, changeIssue)
   .refine(birthBeforeAdmission, birthIssue)
   .refine(onePrimary, primaryIssue);
 
+/** Left out means unchanged: health notes are never on a device, so an edit made there cannot blank them. */
+const keptTextSchema = z
+  .string()
+  .trim()
+  .max(2000)
+  .nullish()
+  .transform(value => (value === undefined
+    ? undefined
+    : value || null));
+
 const updateFields = {
   ...learnerFields,
+  medical_notes: keptTextSchema,
+  special_needs: keptTextSchema,
   admission_number: admissionNumberSchema,
+  /** The version the edit started from. A newer one on the server refuses it with `LEARNER_CHANGED`. */
+  version: z.number().int().positive().optional(),
+  change: deviceChangeSchema.optional(),
 };
 
 export const updateLearnerRequestSchema = z.object(updateFields).refine(birthBeforeAdmission, birthIssue);
@@ -234,6 +280,7 @@ export type UpdateLearnerInput = z.input<typeof updateLearnerRequestSchema>;
 export const updateLearnerWithTenantRequestSchema = z
   .object({
     ...tenantScopeSchema.shape,
+    actor_user_id: uuidV7Schema,
     ...updateFields,
   })
   .refine(birthBeforeAdmission, birthIssue);

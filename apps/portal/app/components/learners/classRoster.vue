@@ -17,6 +17,7 @@ const localePath = useLocalePath();
 const terms = useAcademicTerms();
 const { can } = usePermissions();
 const { showResult } = useServerToast();
+const { online } = useOffline();
 
 const canManage = computed<boolean>(() => can("learners.manage"));
 const picking = ref<boolean>(false);
@@ -284,7 +285,7 @@ async function enrol() {
     </template>
 
     <template
-      v-if="canManage && !yearClosed && classGroup.status === 'active'"
+      v-if="canManage && online && !yearClosed && classGroup.status === 'active'"
       #footer
     >
       <div class="flex w-full justify-end gap-2">

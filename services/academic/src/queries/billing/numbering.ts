@@ -131,7 +131,19 @@ export async function listUsedNumbers(
       },
       columns: { receiptNumber: true },
     });
-    return new Set(rows.map(row => row.receiptNumber));
+    // Set aside for a device: it may already be on a receipt that was given out.
+    const reserved = await db.query.reservedReceipts.findMany({
+      where: {
+        tenantId,
+        institutionId,
+        receiptNumber: { in: numbers },
+      },
+      columns: { receiptNumber: true },
+    });
+    return new Set([
+      ...rows,
+      ...reserved,
+    ].map(row => row.receiptNumber));
   }
   if (kind === "admission") {
     const rows = await db.query.learners.findMany({

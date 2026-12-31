@@ -348,7 +348,7 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 ## Offline first
 
 The decision and its reasons are in `docs/adr/0014-offline-first.md`. The shared parts (device database, queue, sync) are
-stage 1 of `docs/plans/roadmap/feature-roadmap.md`. Registers and marks use them; how is in `docs/guides/code-guide.md`, section 6r.
+stage 1 of `docs/plans/roadmap/feature-roadmap.md`. Registers, marks, learners and payments use them; how is in `docs/guides/code-guide.md`, section 6r.
 
 1. **Every feature works offline unless there is a written reason.** Say in its design which group it is in: works offline,
    prepared offline and completed when connected, or needs internet.

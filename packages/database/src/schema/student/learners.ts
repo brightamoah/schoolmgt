@@ -42,6 +42,8 @@ export const learners = studentSchema.table(
     photoRef: t.text(),
     /** identity.users id (by value) once the learner has their own portal account. */
     userId: t.uuid(),
+    /** Goes up with every change of the details, so an edit made without internet never overwrites a newer one. */
+    version: t.integer().notNull().default(1),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: t
       .timestamp({ withTimezone: true })

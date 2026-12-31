@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { Institution, InvoiceDesign, LearnerAccount, Payment } from "@athena/contracts";
+import { temporaryReference } from "~/lib/device/paymentChange";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
@@ -11,7 +12,12 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
 
+const { newPayments, sentPayments } = useOffline();
+
 const learnerId = computed<string>(() => String(route.query.learner ?? ""));
+const paymentId = computed<string>(() => String(route.query.payment ?? ""));
+/** Received on this device and not at the school yet. */
+const unsent = computed(() => newPayments.value.find(change => change.target === paymentId.value) ?? null);
 
 const { data, status, error, refresh } = useCachedFetch<{ data: LearnerAccount }>(() => `/api/fees/accounts/${learnerId.value}`, {
   key: () => `fees-account-${learnerId.value}`,
@@ -33,9 +39,18 @@ useHead({
     },
   ],
 });
-const payment = computed<Payment | null>(() =>
-  account.value?.payments.find(item => item.id === route.query.payment) ?? null);
-const loading = computed<boolean>(() => ((status.value === "pending" || status.value === "idle") && !data.value)
+const payment = computed<Payment | null>(() => unsent.value?.payload.payment
+  ?? account.value?.payments.find(item => item.id === paymentId.value)
+  ?? null);
+watch(() => sentPayments.value[paymentId.value], async (id) => {
+  if (!id) return;
+  // The school has it now, with what it paid for and its final number.
+  await refresh();
+  await navigateTo({
+    query: { ...route.query, payment: id },
+  }, { replace: true });
+}, { immediate: import.meta.client });
+const loading = computed<boolean>(() => (!unsent.value && (status.value === "pending" || status.value === "idle") && !data.value)
   // The colours must not change while somebody looks at it.
   || (designStatus.value === "pending" && !designData.value));
 </script>
@@ -44,8 +59,8 @@ const loading = computed<boolean>(() => ((status.value === "pending" || status.v
   <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
       <UButton
-        :label="t('fees.receipt.back')"
-        :to="localePath(`/fees/accounts/${learnerId}`)"
+        :label="t(unsent ? 'fees.receipt.backToPayments' : 'fees.receipt.back')"
+        :to="localePath(unsent ? '/fees/payments' : `/fees/accounts/${learnerId}`)"
         icon="i-lucide-arrow-left"
         color="neutral"
         variant="ghost"
@@ -56,9 +71,19 @@ const loading = computed<boolean>(() => ((status.value === "pending" || status.v
         v-if="payment"
         sheets=".sheet-frame > .sheet"
         :options="receiptPdf"
-        :name="`${payment.receipt_number} ${payment.learner.name}`"
+        :name="`${payment.receipt_number || temporaryReference(payment.id)} ${payment.learner.name}`"
       />
     </div>
+
+    <UAlert
+      v-if="unsent"
+      :color="unsent.state === 'refused' ? 'error' : 'info'"
+      variant="subtle"
+      :icon="unsent.state === 'refused' ? 'i-lucide-circle-alert' : 'i-lucide-hard-drive-download'"
+      :title="unsent.problem?.title ?? t('offline.saved.title')"
+      :description="unsent.problem?.description ?? t(unsent.payload.payment.receipt_number ? 'fees.receipt.unsentNumbered' : 'fees.receipt.unsent')"
+      class="print:hidden"
+    />
 
     <div v-auto-animate>
       <SettingsSkeleton
@@ -68,7 +93,7 @@ const loading = computed<boolean>(() => ((status.value === "pending" || status.v
       />
 
       <AppLoadError
-        v-else-if="error"
+        v-else-if="error && !unsent"
         key="error"
         :title="t('fees.loadError')"
         :error="error"
@@ -76,7 +101,7 @@ const loading = computed<boolean>(() => ((status.value === "pending" || status.v
       />
 
       <FeesSheetFrame
-        v-else-if="payment && account"
+        v-else-if="payment"
         key="receipt"
         :paper="receiptPaper"
       >
@@ -84,7 +109,8 @@ const loading = computed<boolean>(() => ((status.value === "pending" || status.v
           :payment="payment"
           :institution="institution"
           :design="designData?.data"
-          :owed-minor="account.owed_minor"
+          :owed-minor="unsent ? null : account?.owed_minor"
+          :unsent="Boolean(unsent)"
         />
       </FeesSheetFrame>
 

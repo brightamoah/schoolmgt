@@ -10,6 +10,7 @@ import {
   uuidV7Schema,
 } from "../common";
 import { idListSchema } from "../student/audience";
+import { deviceChangeSchema } from "../system/deviceChange";
 import { billingContextSchema, feeCategorySchema } from "./fees";
 import { billedLearnerSchema, invoiceDetailSchema, invoiceSchema } from "./invoices";
 import { minorAmountSchema, positiveMinorAmountSchema } from "./money";
@@ -49,6 +50,10 @@ export const paymentSchema = z.object({
 export type Payment = z.infer<typeof paymentSchema>;
 
 export const paymentResponseSchema = apiEnvelopeSchema(paymentSchema);
+/** `repeated`: the payment was recorded before, so nothing was saved again. */
+export const savedPaymentResponseSchema = paymentResponseSchema.extend({
+  repeated: z.boolean(),
+});
 export const paymentListResponseSchema = paginatedSchema(paymentSchema);
 export type PaymentListResponse = z.infer<typeof paymentListResponseSchema>;
 
@@ -75,6 +80,9 @@ export const recordPaymentRequestSchema = z.object({
   paid_by: optionalTextSchema(120),
   note: optionalTextSchema(240),
   received_on: isoDateSchema,
+  /** A number set aside for this person's device, already on the receipt they gave out. */
+  receipt_number: z.string().trim().min(1).max(80).optional(),
+  change: deviceChangeSchema.optional(),
 });
 export type RecordPaymentRequest = z.input<typeof recordPaymentRequestSchema>;
 export const recordPaymentWithContextRequestSchema = recordPaymentRequestSchema.extend(billingContextSchema.shape);

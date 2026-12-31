@@ -2,12 +2,14 @@
 import type { Institution, Payment, PaymentListResponse, PaymentMethod } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
 import { paymentMethodSchema } from "@athena/contracts";
+import { temporaryReference } from "~/lib/device/paymentChange";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const { can } = usePermissions();
+const { online, newPayments } = useOffline();
 
 const formOpen = ref<boolean>(false);
 const ANY = "any";
@@ -43,6 +45,28 @@ const {
     payment.reference,
   ],
   id: payment => payment.id,
+});
+
+/** Received here and not at the school yet. */
+const unsent = computed(() => newPayments.value
+  .filter(({ payload }) => payload.body.institution_id === institution.id)
+  .map(({ id, state, payload: { payment } }) => ({
+    id,
+    state,
+    title: payment.learner.name,
+    description: [
+      payment.receipt_number || t("fees.receipt.temporary", {
+        reference: temporaryReference(payment.id),
+      }),
+      formatDay(payment.received_on, locale.value),
+      t(`fees.methods.${payment.method}`),
+    ].join(" · "),
+    value: formatMoney(payment.amount_minor, payment.currency, locale.value),
+    to: receiptLink(payment),
+  })));
+watch(newPayments, (now, before) => {
+  // The school has them now, so they belong in the list.
+  if (now.length < before.length) void refresh();
 });
 
 const filterItems = computed<SelectMenuItem[]>(() => [
@@ -110,7 +134,7 @@ function receiptLink(payment: Payment) {
 }
 
 async function onPaid(payment: Payment) {
-  await refresh();
+  if (online.value) await refresh();
   await navigateTo(receiptLink(payment));
 }
 </script>
@@ -159,6 +183,12 @@ async function onPaid(payment: Payment) {
         @click="formOpen = true"
       />
     </div>
+
+    <OfflineWaitingList
+      v-if="unsent.length > 0"
+      :title="t('fees.payment.unsent')"
+      :items="unsent"
+    />
 
     <div v-auto-animate>
       <SettingsSkeleton
@@ -259,7 +289,7 @@ async function onPaid(payment: Payment) {
         :label="t('fees.receipt.printMany')"
         icon="i-lucide-printer"
         size="sm"
-        :disabled="selectedIds.length > MAX_PRINT"
+        :disabled="selectedIds.length > MAX_PRINT || !online"
       />
     </AppSelectionBar>
 

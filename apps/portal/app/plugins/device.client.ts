@@ -51,10 +51,10 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         : Response.json(answer);
     };
 
-    const newSheet = reads && !live
-      ? await offline.findNewSheet(url)
+    const unsent = reads && !live
+      ? await offline.findUnsent(url)
       : undefined;
-    if (newSheet) return Response.json(newSheet);
+    if (unsent) return Response.json(unsent);
 
     // Also when the server runs on this computer: its database is still somewhere else.
     if (!navigator.onLine) {

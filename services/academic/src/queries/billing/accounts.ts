@@ -765,3 +765,64 @@ export async function listBreakdownPayments(db: DbClient, tenantId: string, ids:
     with: { learner: learnerSummary },
   });
 }
+
+/** What current learners owe and have left over, after `after`, for a device that receives payments. */
+export async function listBalances(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+  currency: string,
+  { after, limit }: { after: string | undefined; limit: number },
+) {
+  const rows = await db.query.learners.findMany({
+    where: {
+      tenantId,
+      institutionId,
+      status: {
+        in: ["active", "suspended"],
+      },
+      ...(after
+        ? {
+            id: { gt: after },
+          }
+        : {}),
+    },
+    ...learnerSummary,
+    orderBy: { id: "asc" },
+    limit,
+  });
+  if (rows.length === 0) return [];
+  const ids = rows.map(row => row.id);
+  const billed = await db
+    .select({
+      learnerId: invoices.learnerId,
+      owed: sum(invoices.balanceMinor),
+      paid: sum(invoices.paidMinor),
+    })
+    .from(invoices)
+    .where(and(issuedInvoices(tenantId, institutionId, currency), inArray(invoices.learnerId, ids)))
+    .groupBy(invoices.learnerId);
+  const received = await db
+    .select({
+      learnerId: payments.learnerId,
+      amount: sum(payments.amountMinor),
+    })
+    .from(payments)
+    .where(and(
+      eq(payments.tenantId, tenantId),
+      eq(payments.currency, currency),
+      eq(payments.status, "recorded"),
+      inArray(payments.learnerId, ids),
+    ))
+    .groupBy(payments.learnerId);
+  const billedOf = new Map(billed.map(row => [row.learnerId, row]));
+  const receivedOf = new Map(received.map(row => [
+    row.learnerId,
+    Number(row.amount ?? 0),
+  ]));
+  return rows.map(learner => ({
+    learner,
+    owedMinor: Number(billedOf.get(learner.id)?.owed ?? 0),
+    creditMinor: (receivedOf.get(learner.id) ?? 0) - Number(billedOf.get(learner.id)?.paid ?? 0),
+  }));
+}

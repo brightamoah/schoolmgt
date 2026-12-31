@@ -1,17 +1,20 @@
 <script lang="ts" setup>
 import type { Institution, InvoiceDesign, Payment } from "@athena/contracts";
 import { amountColors, DEFAULT_INVOICE_DESIGN } from "@athena/contracts";
+import { temporaryReference } from "~/lib/device/paymentChange";
 
 /**
  * One payment receipt, in the colours, logo, layout and receipt paper size of the school's billing design.
  * Always light: it is meant to be printed. No shadows, gradients or rotated parts, which the PDF does not draw.
  */
-const { payment, institution, design = DEFAULT_INVOICE_DESIGN, owedMinor = null } = defineProps<{
+const { payment, institution, design = DEFAULT_INVOICE_DESIGN, owedMinor = null, unsent = false } = defineProps<{
   payment: Payment;
   institution: Institution;
   design?: InvoiceDesign;
   /** What the learner owes now; left out when several receipts are printed together. */
   owedMinor?: number | null;
+  /** Made without internet: what it pays for is not known yet, and maybe not its number either. */
+  unsent?: boolean;
 }>();
 
 const { t, locale } = useI18n();
@@ -50,8 +53,20 @@ const contact = computed<string[]>(() => design.show_contact
 const reversed = computed<boolean>(() => payment.status === "reversed");
 const colors = computed(() => amountColors(design, owedMinor ?? 0));
 /** What no invoice has used yet. */
-const unusedMinor = computed<number>(() =>
-  payment.amount_minor - payment.allocations.reduce((sum, item) => sum + item.amount_minor, 0));
+const unusedMinor = computed<number>(() => unsent
+  ? 0
+  : payment.amount_minor - payment.allocations.reduce((sum, item) => sum + item.amount_minor, 0));
+
+const number = computed<string>(() => payment.receipt_number
+  || t("fees.receipt.temporary", {
+    reference: temporaryReference(payment.id),
+  }));
+const thanks = computed<string>(() => {
+  if (!unsent) return t("fees.receipt.thanks");
+  return t(payment.receipt_number
+    ? "fees.receipt.noteNumbered"
+    : "fees.receipt.noteTemporary");
+});
 
 const learnerSubtitle = computed<string>(() => [
   payment.learner.class_name,
@@ -168,7 +183,7 @@ const modernRows = computed(() => [
           </h1>
 
           <p class="mt-[0.2em] text-[1.15em] font-semibold leading-tight tabular-nums text-highlighted">
-            {{ payment.receipt_number }}
+            {{ number }}
           </p>
         </div>
       </header>
@@ -321,7 +336,7 @@ const modernRows = computed(() => [
         </div>
 
         <p class="mt-[1.3em] border-t border-default pt-[0.85em] text-center text-[0.85em] text-muted">
-          {{ t("fees.receipt.thanks") }}
+          {{ thanks }}
         </p>
       </footer>
     </div>
@@ -379,7 +394,7 @@ const modernRows = computed(() => [
         </h1>
 
         <p class="mt-[0.2em] tabular-nums">
-          {{ payment.receipt_number }}
+          {{ number }}
         </p>
       </div>
     </header>
@@ -548,7 +563,7 @@ const modernRows = computed(() => [
       </p>
 
       <p class="border-t border-default pt-[1em] text-center text-muted">
-        {{ t("fees.receipt.thanks") }}
+        {{ thanks }}
       </p>
     </footer>
   </article>

@@ -113,3 +113,24 @@ export function draftToLink(draft: GuardianDraft, country: string | null): Guard
         ...draftFlags(draft),
       };
 }
+
+/** A typed guardian as a learner's page shows them, before the server has them. */
+export function draftAsLink(draft: GuardianDraft): LearnerGuardian {
+  return {
+    guardian: {
+      // Only tells entries apart until the server gives an ID.
+      id: draft.guardianId ?? draft.key,
+      title: draft.title || null,
+      first_name: draft.firstName,
+      last_name: draft.lastName,
+      phone: draft.phone,
+      alt_phone: draft.altPhone || null,
+      email: draft.email || null,
+      occupation: draft.occupation || null,
+      address: draft.address || null,
+      preferred_language: draft.preferredLanguage || null,
+      has_portal_access: false,
+    },
+    ...draftFlags(draft),
+  };
+}

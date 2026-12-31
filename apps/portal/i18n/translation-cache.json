@@ -16597,8 +16597,8 @@
       "value": "Travailler hors ligne"
     },
     "offline.description": {
-      "sourceHash": "aac928f790c1392e3a80ec9c59629701f8d05a858ccc65cb25ca31139774f2a9",
-      "value": "Les registres, les évaluations et les notes de vos cours fonctionnent sans connexion Internet. Ils sont envoyés dès que la connexion est rétablie."
+      "sourceHash": "9699755a4191fdcbd4cf1dfc8c055d5d5f05eb8965439ab63d0599ab1e698465",
+      "value": "Les registres, les notes, les élèves et les paiements fonctionnent sans connexion Internet. Ils sont envoyés dès que la connexion est rétablie."
     },
     "offline.saved.title": {
       "sourceHash": "ade5400f2170d79f7ea73f31931d0061eab6a8f1245a9724a8831f49a4d16ff2",
@@ -16841,8 +16841,8 @@
       "value": "Données relatives à cet appareil"
     },
     "offline.clear.sectionDescription": {
-      "sourceHash": "fa9996ae7c973a8139307ac096b4d4d93782555bb19169f2075f572705753557",
-      "value": "Les registres de vos cours des 7 derniers jours et des 7 prochains jours, les notes de ce trimestre pour les matières que vous enseignez, ainsi que l'emploi du temps, le tout sous forme cryptée. Supprimez-les de tout appareil que vous n'utilisez plus."
+      "sourceHash": "7f4fcd5274bee2adbea3f2ef0df2f8293dae3298fba00759f6c9ba64f8018e44",
+      "value": "Ce dont vous avez besoin pour travailler sans connexion Internet, de manière cryptée : les registres, les notes et les emplois du temps, ainsi que les informations relatives aux apprenants, aux soldes et aux numéros de reçu auxquelles votre fonction vous donne accès. En aucun cas les certificats médicaux. Supprimez-les de tout appareil que vous n'utilisez plus."
     },
     "offline.clear.action": {
       "sourceHash": "43b9a522b0eb267db088908a156e56b10e9f48a4bb926f0fb195b040f89a4a2f",
@@ -16853,8 +16853,8 @@
       "value": "Souhaitez-vous supprimer vos données de cet appareil ?"
     },
     "offline.clear.description": {
-      "sourceHash": "a92a8d23e0b25e81ae0af42b432c64a1d3575a7f650c4b54a22616b741288481",
-      "value": "Les registres, les notes et votre code PIN sont supprimés de cet appareil. Rien ne change au sein de l'établissement."
+      "sourceHash": "9cba0df309224940e7998e09f386da7e9e3b9ee0460243c7113326fb4e076730",
+      "value": "Tout ce qui est stocké ici, ainsi que votre code PIN, sont supprimés de cet appareil. Rien ne change au niveau de l'établissement."
     },
     "offline.clear.unsent": {
       "sourceHash": "a3e85aaffd6de832d9d55d90f453abfbe2a53a899674b1ecf869587fbdeeaff9",
@@ -16865,8 +16865,8 @@
       "value": "Données supprimées"
     },
     "offline.clear.doneDescription": {
-      "sourceHash": "e696cf9f54599a8074eec277c87bf11c577b9264ffc269d193667eb1efd7d46e",
-      "value": "Vos registres, vos repères et votre code PIN ne se trouvent plus sur cet appareil."
+      "sourceHash": "94329c3e2a2eae626267aa8ca0e643ae9a847ab7385df559d0a3e6fc40f68a43",
+      "value": "Vos données et votre code PIN ne se trouvent plus sur cet appareil."
     },
     "offline.signOut.title": {
       "sourceHash": "4c8e184d30382e8185623e0ac5f76f423dfd53cee6017e65b88f4c4e28e2bb84",
@@ -16885,8 +16885,8 @@
       "value": "Cette page nécessite une connexion Internet"
     },
     "offline.pageNeedsInternet.description": {
-      "sourceHash": "b83c78b2bcbddf670e66ab8ff15a2373b21e38af2e8a37baafe117c0f012844e",
-      "value": "Même sans connexion, vous pouvez consulter les registres, ajouter des évaluations, saisir des notes et consulter les horaires. Les autres pages s'ouvriront dès que la connexion sera rétablie."
+      "sourceHash": "eeebe40c22d7f7bf8e12910f3fba161f9980132cde4b7d3d53fa2ac9d3568c1e",
+      "value": "Les registres, les notes, les horaires, les élèves et les paiements s'affichent sans connexion. Les autres pages s'affichent une fois la connexion rétablie."
     },
     "offline.unlock.title": {
       "sourceHash": "e83bd42a9bf24201fd7fbd18ae051421ff92f7dde79783d44e74bbcb9b51d5b4",
@@ -17667,6 +17667,246 @@
     "settings.invoices.papers.thermal_80": {
       "sourceHash": "4fdcbf017c795fb1d8b763fd9e34d1329e1259f9e06c9e7ca0f751490ea893c5",
       "value": "Rouleau de reçu 80 mm"
+    },
+    "apiErrors.LEARNER_CHANGED": {
+      "sourceHash": "4943f11258befacf62bc438763156092c09c5eaf5b6f1092ff3d33e035fde74a",
+      "value": "Une autre personne a modifié ce profil d'apprenant pendant que vous travailliez. Rechargez la fiche pour le voir."
+    },
+    "settings.numbering.unused.title": {
+      "sourceHash": "00154bc8c866e2ba6c9dc64edb1851d71f62a83e7ae7834c86080dc0f9e9603d",
+      "value": "Numéros de reçu sans paiement"
+    },
+    "settings.numbering.unused.description": {
+      "sourceHash": "095b12c722c91123dc3d79b65646256b64aa74f06382538ac75d5b10ba4549d5",
+      "value": "À réserver aux appareils qui reçoivent des paiements sans connexion Internet. Cela explique les écarts entre les reçus."
+    },
+    "settings.numbering.unused.person": {
+      "sourceHash": "06f740a4c813092698a8f9664305fc863f2398d77aa03e04acff58cd0549aac5",
+      "value": "Mis de côté par"
+    },
+    "settings.numbering.unused.since": {
+      "sourceHash": "98af1ed61831e6ab92bbb2a4d429344c8d0581c77d5c85311c5ed8a3207d2eea",
+      "value": "Depuis que"
+    },
+    "settings.numbering.unused.numbers": {
+      "sourceHash": "b0640f0fc46040e7139bbbc43e0a75dc914c6cab74f344cee2c597f1d6b476df",
+      "value": "Chiffres"
+    },
+    "settings.numbering.unused.left": {
+      "sourceHash": "1ef1541722cf6680420e942edad0d9c13dfecaa87e9a94d6420ba2f3e1f4c4b3",
+      "value": "Ancien membre"
+    },
+    "settings.numbering.unused.loadError": {
+      "sourceHash": "8512e3c26a089845324d174ef1d219f982e1b52989d7dc43a869d5aa83d702bb",
+      "value": "Les numéros non utilisés n'ont pas pu être chargés."
+    },
+    "settings.numbering.unused.states.held": {
+      "sourceHash": "a683c188efde3b9a94b71e352fa3c6cc2244c75d5291080bf592cb427d9d8200",
+      "value": "Sur un appareil"
+    },
+    "settings.numbering.unused.states.released": {
+      "sourceHash": "dccafe55abe3dd9828919e60e5d9eb7c4a5a166a3232f05476feb51671d40cb1",
+      "value": "Non utilisé"
+    },
+    "learners.form.sending": {
+      "sourceHash": "50ddce67d4289096d272754838dc16200585d67781ee8c1f8dd7076615058ed5",
+      "value": "Cet élève est en train d'être envoyé à l'école. Veuillez réessayer dans quelques instants."
+    },
+    "learners.form.healthNeedsInternet": {
+      "sourceHash": "813a8fffa79a27ea54d28a0312fa964e2ea87f86e2edaf84ff3ec612dd72b4d7",
+      "value": "Les notes de santé ne sont jamais conservées sur l'appareil. Connectez-vous à Internet pour les enregistrer, ou effacez-les et enregistrez le reste."
+    },
+    "learners.form.offlineNew": {
+      "sourceHash": "d7e8b3d463f2dabbc7ecbeeebfb5311ce96087a1a116485924f3d2523f3c0ac1",
+      "value": "Il est possible d'ajouter des photos et des notes médicales lorsque l'on dispose d'une connexion Internet. Elles ne sont pas conservées sur cet appareil."
+    },
+    "learners.form.offlineEdit": {
+      "sourceHash": "098ad2808b8031ccbddaefbe68463964b0e4e12d8b9d159a362fff272178ee40",
+      "value": "Les fiches santé nécessitent une connexion Internet. Elles restent inchangées."
+    },
+    "learners.form.photoLater.title": {
+      "sourceHash": "d75bd5c6a3cfdc3903f822deacb9fb5cfcbf1dbfeb8bd3a27b3f263bf0c4b51f",
+      "value": "La photo n'a pas été conservée"
+    },
+    "learners.form.photoLater.description": {
+      "sourceHash": "e2cb29dd7733ed9d8127f34dbcf1a6e2d2a95d375765f375905699e1016978ec",
+      "value": "Ajoute-le à nouveau sur la page de l'apprenant dès que tu auras une connexion Internet."
+    },
+    "learners.numberLater": {
+      "sourceHash": "36e1ec33359d22d417797de2f2d88c42e67bc8a185b533814ba8a071e9791ef6",
+      "value": "Le numéro suit"
+    },
+    "learners.offline.all": {
+      "sourceHash": "825d22f67d66e145aa63692fa773b16b610c4930d0c756e22ac68343ee71f7ac",
+      "value": "Pas d'accès à Internet : vous pouvez voir la liste des apprenants actuellement enregistrés sur cet appareil. Vous pouvez ajouter des apprenants et modifier leurs informations."
+    },
+    "learners.offline.own": {
+      "sourceHash": "3ce8787b0077b03d3a1d22738090642ebb787b8e139c58114fdd8f0462b22289",
+      "value": "Pas d'Internet : vous voyez les élèves des classes que vous enseignez."
+    },
+    "learners.offline.unsent": {
+      "sourceHash": "87a65f1fb2075a59a0b8ed17a35c1fb9580d4875062b0e37a76a4407cee6f094",
+      "value": "Pas encore à l'école"
+    },
+    "learners.offline.profile": {
+      "sourceHash": "206deec7d0b60d120e5a52c0b75c0c08fb9679c4d2f21b23772b2b01ebe54822",
+      "value": "Sans connexion Internet, vous pouvez modifier les informations. La photo, les notes médicales, les tuteurs, la classe et le statut nécessitent une connexion."
+    },
+    "fees.payment.balanceAsOf": {
+      "sourceHash": "b66c4532083ea635df1f5f07093520a3763045aad72db27d7d9b2dc67b9b9304",
+      "value": "Solde au {time}."
+    },
+    "fees.payment.offlineNumber": {
+      "sourceHash": "1d60c1fcd530c025d3fadb1f9360f1f256664d6946fa82e37f460adb94ec9310",
+      "value": "Le ticket de caisse se voit attribuer un numéro réservé à cet appareil."
+    },
+    "fees.payment.offlineReference": {
+      "sourceHash": "4914d20449ca11ddbb2d4aad9c4debe2e5a3ece9a960b48dcf62e86889e46541",
+      "value": "Le reçu se voit attribuer une référence temporaire. Son numéro est indiqué lors de l'envoi du paiement."
+    },
+    "fees.payment.unsent": {
+      "sourceHash": "87a65f1fb2075a59a0b8ed17a35c1fb9580d4875062b0e37a76a4407cee6f094",
+      "value": "Pas encore à l'école"
+    },
+    "fees.receipt.temporary": {
+      "sourceHash": "737333f13c3eaad48aeced38f0475173e4c6f1416078f449aefbed48be02d5bf",
+      "value": "Référence {reference}"
+    },
+    "fees.receipt.backToPayments": {
+      "sourceHash": "c2c4dc4523848507e546cb3b50556450c4f68d3dfa682a74bce1d31dcc3f38f9",
+      "value": "Retour à la page « Paiements »"
+    },
+    "fees.receipt.unsent": {
+      "sourceHash": "874c36b20927bf51afb9bd1799ddeeabfae9b7d58b3f9a02d2d53e6c276137be",
+      "value": "L'établissement n'a pas encore reçu ce paiement. Le numéro du reçu est attribué au moment de son envoi."
+    },
+    "fees.receipt.unsentNumbered": {
+      "sourceHash": "5c3d176fe919d2d5356bb2953175d7a68938045895c090e25407b8a755212f7b",
+      "value": "L'établissement n'a pas encore reçu ce paiement. Le numéro de reçu est déjà définitif."
+    },
+    "fees.receipt.noteNumbered": {
+      "sourceHash": "e3e9dbfc3b80800287d8de0a256ef5a406058de7dbec61e180f4d97ed46933bf",
+      "value": "Émis sans connexion Internet. Le solde est mis à jour dès que l'établissement reçoit ce paiement."
+    },
+    "fees.receipt.noteTemporary": {
+      "sourceHash": "6a37827645010bd6459dddb3bb66c9caf9781132c79b742ae2ed210185cfa159",
+      "value": "Émis sans connexion Internet. Demandez à l'établissement le numéro de reçu définitif."
+    },
+    "audit.actions.fees_receipts_reserve_post": {
+      "sourceHash": "76a0d4085fae2ef691a436ea190e75d4069c803803186b54bdd4bccb5110a36a",
+      "value": "Réserver des numéros de reçu pour un appareil"
+    },
+    "audit.actions.fees_receipts_release_post": {
+      "sourceHash": "050a852bbaae145502bad515299a380d16a96201dbea3744e7595436fd7886fa",
+      "value": "A renvoyé les numéros de reçu d'un appareil"
+    },
+    "toasts.done.fees_receipts_reserve_post.title": {
+      "sourceHash": "cb19ba13a7c88c80efda023ba68a44317080f905cc8d36bef36a5fc4504bc088",
+      "value": "Numéros de reçu disponibles"
+    },
+    "toasts.done.fees_receipts_reserve_post.description": {
+      "sourceHash": "553d09f04f0ab80017437f24aa47cf96448b2456727e030a1591570c4b896d97",
+      "value": "Cet appareil permet de stocker les numéros {count} des reçus sans connexion Internet."
+    },
+    "toasts.done.fees_receipts_release_post.title": {
+      "sourceHash": "b3a8bb0bad54537fe699c1fdec5e4bf98555487f4d50d7a3e26627ff5db70dc6",
+      "value": "Numéros de reçu restitués"
+    },
+    "toasts.done.fees_receipts_release_post.description": {
+      "sourceHash": "261228f5f708a60bff512c8187a53b48cc0201715273f0ed7f1db2e10fffd56a",
+      "value": "Les nouveaux reçus provenant de cet appareil se voient attribuer un numéro dès qu'il est connecté."
+    },
+    "toasts.done.fees_payments_post_renumbered.title": {
+      "sourceHash": "9ea2b3115d41407e019a1cfa3298b91718d2dc8306edccd4d73f219030569d58",
+      "value": "Le numéro de reçu a été modifié"
+    },
+    "toasts.done.fees_payments_post_renumbered.description": {
+      "sourceHash": "8ff5166c7a32ddfbee5531252c76392a555193203112c93c76bdd9059eef2ddb",
+      "value": "Le paiement est enregistré sous la référence {number}. Remettez un nouveau reçu au payeur."
+    },
+    "offline.changes.admission": {
+      "sourceHash": "c96a7b1c6994aeb90ab5615abd5232d18548bef0b52fcb47b90725a2e3a81e94",
+      "value": "Nouvel apprenant"
+    },
+    "offline.changes.learner": {
+      "sourceHash": "fed3c19ba8714629baa4b9c7040cdbf603e27acbf5119e659be7ea28a7ddb97b",
+      "value": "Informations sur l'apprenant"
+    },
+    "offline.changes.payment": {
+      "sourceHash": "7048f38b33f135df36b3d9d382f167d45cfdda857b616899c9d8c9acd2751f64",
+      "value": "Paiement"
+    },
+    "offline.changes.learnerConflict": {
+      "sourceHash": "04e799a64f0c889a0bdac3feaf385d03ee4f5ff5acd88fbc490e6bf8d821ade2",
+      "value": "Une autre personne a modifié les mêmes informations concernant cet apprenant."
+    },
+    "offline.discard.payment": {
+      "sourceHash": "9f81fe1582a892c9d2cef20308e12d8af7e2230a7bab73e071d95b160f6f5fad",
+      "value": "L'école n'a jamais reçu ce paiement. Si vous avez reçu cette somme, enregistrez-la à nouveau : le reçu que vous avez remis n'est pas valable sans ce paiement."
+    },
+    "offline.discard.admission": {
+      "sourceHash": "9c3b3b97de35f531836a14a367ceeb6b22e41d979bd4b47453e815484e9b5cd2",
+      "value": "L'établissement n'a jamais accueilli cet élève, et il n'est plus possible de le réintégrer."
+    },
+    "offline.discard.admissionPaid": {
+      "sourceHash": "34569c626e4dc560b2cdc4c161554d3fbe46bf519b29b5abb64e789b93b516e6",
+      "value": "L'établissement n'a jamais accueilli cet élève. Le seul paiement enregistré à son nom sur cet appareil est également supprimé. | L'établissement n'a jamais accueilli cet élève. Les paiements {count} enregistrés à son nom sur cet appareil sont également supprimés."
+    },
+    "offline.learnerConflict.title": {
+      "sourceHash": "b912bc9d651e8c4d71dca572a74e0b158ab43a7424d84096f1bffdbb39d0980d",
+      "value": "Quelles informations sont exactes ?"
+    },
+    "offline.learnerConflict.description": {
+      "sourceHash": "17d84fd4c80bd91d9fbf060a6dda2337ddb4086d5d1ad201dce52c55f278b457",
+      "value": "Vous et une autre personne avez modifié les mêmes informations concernant {name}. Tout le reste a été regroupé."
+    },
+    "offline.learnerConflict.mine": {
+      "sourceHash": "54b26f7d3d0ddc663e4c70e3b258a424af7930131b8c43384b0e9086f2a8b32a",
+      "value": "Cordialement"
+    },
+    "offline.learnerConflict.theirs": {
+      "sourceHash": "a96dc0ae2a9f4ad683bdf6aba9b932109ea7edcafa673faef0ef1f1618e3ea48",
+      "value": "Le leur"
+    },
+    "offline.learnerConflict.otherHouse": {
+      "sourceHash": "2ca31a55dcbcd266dfa2846139dcf094d0f40e65b21b10bb372d577a4ea88602",
+      "value": "Une autre maison"
+    },
+    "offline.receipts.section": {
+      "sourceHash": "3c1239efbeb0d0a041d533df808d905f2b32a3e4181b8edb0e5ffd8d8f1a5540",
+      "value": "Reçus sans connexion Internet"
+    },
+    "offline.receipts.description": {
+      "sourceHash": "4592a28ed0d2011bed8d956a8e6a306cfbd6e4cc38cfb8da3424b3127c149e10",
+      "value": "Cet appareil conserve certains numéros de ticket ; ainsi, les tickets reçoivent directement leur numéro définitif. Sans cela, ils se voient d'abord attribuer une référence provisoire."
+    },
+    "offline.receipts.switch": {
+      "sourceHash": "53414305a68782f5ce08ab1660417c4dd6243ee46d204bd6681a8dc90ecb3c50",
+      "value": "Conservez les numéros de reçu pour {school}"
+    },
+    "offline.receipts.left": {
+      "sourceHash": "6ecf861ee0ebd627627a26f9b79ebf99ca09ae36ece5969175ea66942f3fbd7d",
+      "value": "Il ne reste plus de numéros. D'autres seront ajoutés lorsque vous serez connecté. | Il reste 1 numéro. D'autres seront ajoutés lorsque vous serez connecté. | Il reste {count} numéros. D'autres seront ajoutés lorsque vous serez connecté."
+    },
+    "offline.receipts.off": {
+      "sourceHash": "3b178cd4dc871d02cdbca6415c677c9372f133fc8c794e2b59bc5d1f32f6dfbe",
+      "value": "Activez cette option lorsque vous êtes connecté."
+    },
+    "offline.receipts.offTitle": {
+      "sourceHash": "14dc53b2c7f0c8498e96d1c157d69e92c40b084d7e3757d252d6f1821512bb72",
+      "value": "Rendre les numéros de reçu ?"
+    },
+    "offline.receipts.offDescription": {
+      "sourceHash": "eefd37a52455932c8ca5499c6afa3884bee7d9fa0397d1d65caf5f74dde693bf",
+      "value": "Les numéros non utilisés ne sont jamais réutilisés. L'établissement peut les consulter dans la rubrique « Paramètres », sous « Numérotation », ce qui permet d'expliquer cette lacune."
+    },
+    "offline.receipts.offAction": {
+      "sourceHash": "d5c64095e2d11b407b10ede2cfa050d8b01ac87d435b0d15e148ad7a15ebfa60",
+      "value": "Donner en retour"
+    },
+    "apiErrors.LEARNER_ALREADY_ADDED": {
+      "sourceHash": "0fc57489737c1991ec62fed46e635101a244312a873ccfbc589d920f6c8cef58",
+      "value": "Cet élève est déjà inscrit à l'école. Cliquez sur son nom dans la liste pour modifier ses informations."
     }
   },
   "es": {
@@ -34267,8 +34507,8 @@
       "value": "Trabajar sin conexión"
     },
     "offline.description": {
-      "sourceHash": "aac928f790c1392e3a80ec9c59629701f8d05a858ccc65cb25ca31139774f2a9",
-      "value": "Los registros, las evaluaciones y las notas de tus clases funcionan sin conexión a Internet. Se envían cuando se restablece la conexión."
+      "sourceHash": "9699755a4191fdcbd4cf1dfc8c055d5d5f05eb8965439ab63d0599ab1e698465",
+      "value": "Los registros, las calificaciones, los alumnos y los pagos funcionan sin conexión a Internet. Se envían cuando se restablece la conexión."
     },
     "offline.saved.title": {
       "sourceHash": "ade5400f2170d79f7ea73f31931d0061eab6a8f1245a9724a8831f49a4d16ff2",
@@ -34511,8 +34751,8 @@
       "value": "Datos sobre este dispositivo"
     },
     "offline.clear.sectionDescription": {
-      "sourceHash": "fa9996ae7c973a8139307ac096b4d4d93782555bb19169f2075f572705753557",
-      "value": "Los registros de tus clases de los últimos y los próximos 7 días, las notas de este trimestre de las asignaturas que impartes y el horario, todo ello cifrado. Elimínalos del dispositivo que ya no utilices."
+      "sourceHash": "7f4fcd5274bee2adbea3f2ef0df2f8293dae3298fba00759f6c9ba64f8018e44",
+      "value": "Lo que necesitas para trabajar sin conexión a Internet, cifrado: registros, calificaciones y horarios, así como los datos de los alumnos, los saldos y los números de recibo a los que tu puesto te da acceso. Nunca las notas sobre la salud. Elimínalas del dispositivo que ya no utilices."
     },
     "offline.clear.action": {
       "sourceHash": "43b9a522b0eb267db088908a156e56b10e9f48a4bb926f0fb195b040f89a4a2f",
@@ -34523,8 +34763,8 @@
       "value": "¿Quieres borrar tus datos de este dispositivo?"
     },
     "offline.clear.description": {
-      "sourceHash": "a92a8d23e0b25e81ae0af42b432c64a1d3575a7f650c4b54a22616b741288481",
-      "value": "Los registros, las marcas y tu PIN se eliminan de este dispositivo. En el colegio no cambia nada."
+      "sourceHash": "9cba0df309224940e7998e09f386da7e9e3b9ee0460243c7113326fb4e076730",
+      "value": "Todo lo que se guarda aquí y tu código PIN se borran de este dispositivo. En el colegio no cambia nada."
     },
     "offline.clear.unsent": {
       "sourceHash": "a3e85aaffd6de832d9d55d90f453abfbe2a53a899674b1ecf869587fbdeeaff9",
@@ -34535,8 +34775,8 @@
       "value": "Datos eliminados"
     },
     "offline.clear.doneDescription": {
-      "sourceHash": "e696cf9f54599a8074eec277c87bf11c577b9264ffc269d193667eb1efd7d46e",
-      "value": "Tus registros, marcas y PIN ya no se encuentran en este dispositivo."
+      "sourceHash": "94329c3e2a2eae626267aa8ca0e643ae9a847ab7385df559d0a3e6fc40f68a43",
+      "value": "Tus datos y tu PIN ya no se encuentran en este dispositivo."
     },
     "offline.signOut.title": {
       "sourceHash": "4c8e184d30382e8185623e0ac5f76f423dfd53cee6017e65b88f4c4e28e2bb84",
@@ -34555,8 +34795,8 @@
       "value": "Esta página necesita conexión a Internet"
     },
     "offline.pageNeedsInternet.description": {
-      "sourceHash": "b83c78b2bcbddf670e66ab8ff15a2373b21e38af2e8a37baafe117c0f012844e",
-      "value": "Sin conexión, puedes gestionar los registros, añadir evaluaciones, introducir notas y consultar el horario. El resto de páginas se abrirán cuando vuelvas a tener conexión."
+      "sourceHash": "eeebe40c22d7f7bf8e12910f3fba161f9980132cde4b7d3d53fa2ac9d3568c1e",
+      "value": "Los registros, las calificaciones, el horario, los alumnos y los pagos se pueden consultar sin conexión. El resto de páginas se abren cuando se restablece la conexión."
     },
     "offline.unlock.title": {
       "sourceHash": "e83bd42a9bf24201fd7fbd18ae051421ff92f7dde79783d44e74bbcb9b51d5b4",
@@ -35337,6 +35577,246 @@
     "settings.invoices.papers.thermal_80": {
       "sourceHash": "4fdcbf017c795fb1d8b763fd9e34d1329e1259f9e06c9e7ca0f751490ea893c5",
       "value": "Rollo de recibo de 80 mm"
+    },
+    "apiErrors.LEARNER_CHANGED": {
+      "sourceHash": "4943f11258befacf62bc438763156092c09c5eaf5b6f1092ff3d33e035fde74a",
+      "value": "Otra persona ha modificado este alumno mientras trabajabas. Vuelve a cargar el registro para verlo."
+    },
+    "settings.numbering.unused.title": {
+      "sourceHash": "00154bc8c866e2ba6c9dc64edb1851d71f62a83e7ae7834c86080dc0f9e9603d",
+      "value": "Números de recibo sin pago"
+    },
+    "settings.numbering.unused.description": {
+      "sourceHash": "095b12c722c91123dc3d79b65646256b64aa74f06382538ac75d5b10ba4549d5",
+      "value": "Reservado para dispositivos que reciben pagos sin conexión a Internet. Explican las diferencias entre los recibos."
+    },
+    "settings.numbering.unused.person": {
+      "sourceHash": "06f740a4c813092698a8f9664305fc863f2398d77aa03e04acff58cd0549aac5",
+      "value": "Apartado por"
+    },
+    "settings.numbering.unused.since": {
+      "sourceHash": "98af1ed61831e6ab92bbb2a4d429344c8d0581c77d5c85311c5ed8a3207d2eea",
+      "value": "Dado que"
+    },
+    "settings.numbering.unused.numbers": {
+      "sourceHash": "b0640f0fc46040e7139bbbc43e0a75dc914c6cab74f344cee2c597f1d6b476df",
+      "value": "Números"
+    },
+    "settings.numbering.unused.left": {
+      "sourceHash": "1ef1541722cf6680420e942edad0d9c13dfecaa87e9a94d6420ba2f3e1f4c4b3",
+      "value": "Antiguo miembro"
+    },
+    "settings.numbering.unused.loadError": {
+      "sourceHash": "8512e3c26a089845324d174ef1d219f982e1b52989d7dc43a869d5aa83d702bb",
+      "value": "No se han podido cargar los números no utilizados."
+    },
+    "settings.numbering.unused.states.held": {
+      "sourceHash": "a683c188efde3b9a94b71e352fa3c6cc2244c75d5291080bf592cb427d9d8200",
+      "value": "En un dispositivo"
+    },
+    "settings.numbering.unused.states.released": {
+      "sourceHash": "dccafe55abe3dd9828919e60e5d9eb7c4a5a166a3232f05476feb51671d40cb1",
+      "value": "No se utiliza"
+    },
+    "learners.form.sending": {
+      "sourceHash": "50ddce67d4289096d272754838dc16200585d67781ee8c1f8dd7076615058ed5",
+      "value": "Este alumno está siendo enviado al colegio. Inténtalo de nuevo dentro de un momento."
+    },
+    "learners.form.healthNeedsInternet": {
+      "sourceHash": "813a8fffa79a27ea54d28a0312fa964e2ea87f86e2edaf84ff3ec612dd72b4d7",
+      "value": "Las notas de salud nunca se guardan en el dispositivo. Conéctate a Internet para guardarlas, o bórralas y guarda el resto."
+    },
+    "learners.form.offlineNew": {
+      "sourceHash": "d7e8b3d463f2dabbc7ecbeeebfb5311ce96087a1a116485924f3d2523f3c0ac1",
+      "value": "Se pueden añadir fotos y notas sobre la salud cuando hay conexión a Internet. No se guardan en este dispositivo."
+    },
+    "learners.form.offlineEdit": {
+      "sourceHash": "098ad2808b8031ccbddaefbe68463964b0e4e12d8b9d159a362fff272178ee40",
+      "value": "Las notas sobre salud necesitan conexión a Internet. Se mantienen tal y como están."
+    },
+    "learners.form.photoLater.title": {
+      "sourceHash": "d75bd5c6a3cfdc3903f822deacb9fb5cfcbf1dbfeb8bd3a27b3f263bf0c4b51f",
+      "value": "No se conservó la foto"
+    },
+    "learners.form.photoLater.description": {
+      "sourceHash": "e2cb29dd7733ed9d8127f34dbcf1a6e2d2a95d375765f375905699e1016978ec",
+      "value": "Vuelve a añadirlo en la página del alumno cuando tengas conexión a Internet."
+    },
+    "learners.numberLater": {
+      "sourceHash": "36e1ec33359d22d417797de2f2d88c42e67bc8a185b533814ba8a071e9791ef6",
+      "value": "A continuación, el número"
+    },
+    "learners.offline.all": {
+      "sourceHash": "825d22f67d66e145aa63692fa773b16b610c4930d0c756e22ac68343ee71f7ac",
+      "value": "Sin conexión a Internet: aquí puedes ver los alumnos que están registrados actualmente en este dispositivo. Puedes añadir alumnos y modificar sus datos."
+    },
+    "learners.offline.own": {
+      "sourceHash": "3ce8787b0077b03d3a1d22738090642ebb787b8e139c58114fdd8f0462b22289",
+      "value": "Sin Internet: ves a los alumnos de las clases que impartes."
+    },
+    "learners.offline.unsent": {
+      "sourceHash": "87a65f1fb2075a59a0b8ed17a35c1fb9580d4875062b0e37a76a4407cee6f094",
+      "value": "Aún no ha llegado al colegio"
+    },
+    "learners.offline.profile": {
+      "sourceHash": "206deec7d0b60d120e5a52c0b75c0c08fb9679c4d2f21b23772b2b01ebe54822",
+      "value": "Sin conexión a Internet, puedes editar los datos. La foto, las notas sobre la salud, los tutores, la clase y el estado requieren conexión a Internet."
+    },
+    "fees.payment.balanceAsOf": {
+      "sourceHash": "b66c4532083ea635df1f5f07093520a3763045aad72db27d7d9b2dc67b9b9304",
+      "value": "Saldo a fecha de {time}."
+    },
+    "fees.payment.offlineNumber": {
+      "sourceHash": "1d60c1fcd530c025d3fadb1f9360f1f256664d6946fa82e37f460adb94ec9310",
+      "value": "En el recibo se asigna un número específico para este dispositivo."
+    },
+    "fees.payment.offlineReference": {
+      "sourceHash": "4914d20449ca11ddbb2d4aad9c4debe2e5a3ece9a960b48dcf62e86889e46541",
+      "value": "Al recibo se le asigna una referencia temporal. Su número se indica al enviar el pago."
+    },
+    "fees.payment.unsent": {
+      "sourceHash": "87a65f1fb2075a59a0b8ed17a35c1fb9580d4875062b0e37a76a4407cee6f094",
+      "value": "Aún no ha llegado al colegio"
+    },
+    "fees.receipt.temporary": {
+      "sourceHash": "737333f13c3eaad48aeced38f0475173e4c6f1416078f449aefbed48be02d5bf",
+      "value": "Referencia {reference}"
+    },
+    "fees.receipt.backToPayments": {
+      "sourceHash": "c2c4dc4523848507e546cb3b50556450c4f68d3dfa682a74bce1d31dcc3f38f9",
+      "value": "Volver a los pagos"
+    },
+    "fees.receipt.unsent": {
+      "sourceHash": "874c36b20927bf51afb9bd1799ddeeabfae9b7d58b3f9a02d2d53e6c276137be",
+      "value": "El colegio aún no ha recibido este pago. El recibo recibe su número en el momento de su envío."
+    },
+    "fees.receipt.unsentNumbered": {
+      "sourceHash": "5c3d176fe919d2d5356bb2953175d7a68938045895c090e25407b8a755212f7b",
+      "value": "El colegio aún no ha recibido este pago. El número de recibo ya es definitivo."
+    },
+    "fees.receipt.noteNumbered": {
+      "sourceHash": "e3e9dbfc3b80800287d8de0a256ef5a406058de7dbec61e180f4d97ed46933bf",
+      "value": "Emitido sin conexión a Internet. El saldo se actualiza cuando el centro educativo recibe este pago."
+    },
+    "fees.receipt.noteTemporary": {
+      "sourceHash": "6a37827645010bd6459dddb3bb66c9caf9781132c79b742ae2ed210185cfa159",
+      "value": "Emitido sin conexión a Internet. Solicita a la escuela el número de recibo definitivo."
+    },
+    "audit.actions.fees_receipts_reserve_post": {
+      "sourceHash": "76a0d4085fae2ef691a436ea190e75d4069c803803186b54bdd4bccb5110a36a",
+      "value": "Reserva los números de recibo para un dispositivo"
+    },
+    "audit.actions.fees_receipts_release_post": {
+      "sourceHash": "050a852bbaae145502bad515299a380d16a96201dbea3744e7595436fd7886fa",
+      "value": "Se han facilitado los números de recibo de un dispositivo"
+    },
+    "toasts.done.fees_receipts_reserve_post.title": {
+      "sourceHash": "cb19ba13a7c88c80efda023ba68a44317080f905cc8d36bef36a5fc4504bc088",
+      "value": "Números de recibo listos"
+    },
+    "toasts.done.fees_receipts_reserve_post.description": {
+      "sourceHash": "553d09f04f0ab80017437f24aa47cf96448b2456727e030a1591570c4b896d97",
+      "value": "Este dispositivo almacena los números {count} de los recibos sin conexión a Internet."
+    },
+    "toasts.done.fees_receipts_release_post.title": {
+      "sourceHash": "b3a8bb0bad54537fe699c1fdec5e4bf98555487f4d50d7a3e26627ff5db70dc6",
+      "value": "Números de recibo devueltos"
+    },
+    "toasts.done.fees_receipts_release_post.description": {
+      "sourceHash": "261228f5f708a60bff512c8187a53b48cc0201715273f0ed7f1db2e10fffd56a",
+      "value": "Los nuevos recibos de este dispositivo reciben su número en el momento en que se conecta."
+    },
+    "toasts.done.fees_payments_post_renumbered.title": {
+      "sourceHash": "9ea2b3115d41407e019a1cfa3298b91718d2dc8306edccd4d73f219030569d58",
+      "value": "Se ha modificado el número de recibo"
+    },
+    "toasts.done.fees_payments_post_renumbered.description": {
+      "sourceHash": "8ff5166c7a32ddfbee5531252c76392a555193203112c93c76bdd9059eef2ddb",
+      "value": "El pago se registra como {number}. Entrega al pagador un nuevo recibo."
+    },
+    "offline.changes.admission": {
+      "sourceHash": "c96a7b1c6994aeb90ab5615abd5232d18548bef0b52fcb47b90725a2e3a81e94",
+      "value": "Estudiante nuevo"
+    },
+    "offline.changes.learner": {
+      "sourceHash": "fed3c19ba8714629baa4b9c7040cdbf603e27acbf5119e659be7ea28a7ddb97b",
+      "value": "Datos del alumno"
+    },
+    "offline.changes.payment": {
+      "sourceHash": "7048f38b33f135df36b3d9d382f167d45cfdda857b616899c9d8c9acd2751f64",
+      "value": "Pago"
+    },
+    "offline.changes.learnerConflict": {
+      "sourceHash": "04e799a64f0c889a0bdac3feaf385d03ee4f5ff5acd88fbc490e6bf8d821ade2",
+      "value": "Otra persona ha modificado los mismos datos de este alumno."
+    },
+    "offline.discard.payment": {
+      "sourceHash": "9f81fe1582a892c9d2cef20308e12d8af7e2230a7bab73e071d95b160f6f5fad",
+      "value": "El colegio nunca recibió este pago. Si te entregaron el dinero, vuelve a registrarlo: el recibo que emitiste no es válido sin él."
+    },
+    "offline.discard.admission": {
+      "sourceHash": "9c3b3b97de35f531836a14a367ceeb6b22e41d979bd4b47453e815484e9b5cd2",
+      "value": "El centro nunca recibió a este alumno y ya no es posible que vuelva."
+    },
+    "offline.discard.admissionPaid": {
+      "sourceHash": "34569c626e4dc560b2cdc4c161554d3fbe46bf519b29b5abb64e789b93b516e6",
+      "value": "El centro nunca recibió a este alumno. También se ha eliminado el único pago registrado a su nombre en este dispositivo. | El centro nunca recibió a este alumno. También se han eliminado los pagos registrados a su nombre en este dispositivo con el código {count}."
+    },
+    "offline.learnerConflict.title": {
+      "sourceHash": "b912bc9d651e8c4d71dca572a74e0b158ab43a7424d84096f1bffdbb39d0980d",
+      "value": "¿Qué datos son correctos?"
+    },
+    "offline.learnerConflict.description": {
+      "sourceHash": "17d84fd4c80bd91d9fbf060a6dda2337ddb4086d5d1ad201dce52c55f278b457",
+      "value": "Tú y otra persona habéis modificado los mismos datos de {name}. El resto se ha completado."
+    },
+    "offline.learnerConflict.mine": {
+      "sourceHash": "54b26f7d3d0ddc663e4c70e3b258a424af7930131b8c43384b0e9086f2a8b32a",
+      "value": "Atentamente"
+    },
+    "offline.learnerConflict.theirs": {
+      "sourceHash": "a96dc0ae2a9f4ad683bdf6aba9b932109ea7edcafa673faef0ef1f1618e3ea48",
+      "value": "De ellos"
+    },
+    "offline.learnerConflict.otherHouse": {
+      "sourceHash": "2ca31a55dcbcd266dfa2846139dcf094d0f40e65b21b10bb372d577a4ea88602",
+      "value": "Otra casa"
+    },
+    "offline.receipts.section": {
+      "sourceHash": "3c1239efbeb0d0a041d533df808d905f2b32a3e4181b8edb0e5ffd8d8f1a5540",
+      "value": "Recibos sin conexión a Internet"
+    },
+    "offline.receipts.description": {
+      "sourceHash": "4592a28ed0d2011bed8d956a8e6a306cfbd6e4cc38cfb8da3424b3127c149e10",
+      "value": "Almacena algunos números de recibo en este dispositivo, de modo que los recibos reciben su número definitivo de inmediato. Sin ello, primero se les asigna una referencia provisional."
+    },
+    "offline.receipts.switch": {
+      "sourceHash": "53414305a68782f5ce08ab1660417c4dd6243ee46d204bd6681a8dc90ecb3c50",
+      "value": "Conserva los números de recibo de {school}"
+    },
+    "offline.receipts.left": {
+      "sourceHash": "6ecf861ee0ebd627627a26f9b79ebf99ca09ae36ece5969175ea66942f3fbd7d",
+      "value": "No quedan números. Se añadirán más cuando te conectes. | Queda 1 número. Se añadirán más cuando te conectes. | Quedan {count} números. Se añadirán más cuando te conectes."
+    },
+    "offline.receipts.off": {
+      "sourceHash": "3b178cd4dc871d02cdbca6415c677c9372f133fc8c794e2b59bc5d1f32f6dfbe",
+      "value": "Actívalo mientras estés conectado."
+    },
+    "offline.receipts.offTitle": {
+      "sourceHash": "14dc53b2c7f0c8498e96d1c157d69e92c40b084d7e3757d252d6f1821512bb72",
+      "value": "¿Devuelves los números de los recibos?"
+    },
+    "offline.receipts.offDescription": {
+      "sourceHash": "eefd37a52455932c8ca5499c6afa3884bee7d9fa0397d1d65caf5f74dde693bf",
+      "value": "Los números no utilizados nunca se vuelven a emplear. El colegio los ve en la lista de «Configuración», en la sección «Numeración», por lo que se puede explicar ese hueco."
+    },
+    "offline.receipts.offAction": {
+      "sourceHash": "d5c64095e2d11b407b10ede2cfa050d8b01ac87d435b0d15e148ad7a15ebfa60",
+      "value": "Contribuir"
+    },
+    "apiErrors.LEARNER_ALREADY_ADDED": {
+      "sourceHash": "0fc57489737c1991ec62fed46e635101a244312a873ccfbc589d920f6c8cef58",
+      "value": "Este alumno ya está matriculado en el centro. Ábrelo en la lista para modificar algún dato."
     }
   }
 }

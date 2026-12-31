@@ -125,6 +125,8 @@ export const auditActionSchema = z.enum([
   "fees_reminders_post",
   "fees_payments_post",
   "fees_payments_reverse_post",
+  "fees_receipts_release_post",
+  "fees_receipts_reserve_post",
   "fees_structures_delete",
   "fees_structures_issue_post",
   "fees_structures_post",
