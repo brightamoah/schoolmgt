@@ -1,7 +1,15 @@
 import type { Invitation } from "@athena/contracts";
 import { hasPermission, idParamsSchema, updatedInvitationResponseSchema, updateInvitationRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["People"],
+    summary: "Update an invitation",
+  },
+});
 
 /** Corrects an open invitation: a new link goes to the new address and the old link stops working. */
 export default defineHandler(async (event): Promise<{ data: Invitation }> => {

@@ -7,6 +7,7 @@ definePageMeta({
   layout: "dashboard",
   middleware: ["auth", "permission"],
   permission: "audit.view",
+  everySchool: true,
   pageTitle: "audit.title",
   pageDescription: "audit.description",
   pageWidth: "xl",

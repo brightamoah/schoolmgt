@@ -377,4 +377,39 @@ describe("marks kept on the device", () => {
     expect(await list(`academic_period_id=${id(53)}&class_group_id=${id(99)}`)).toEqual({ data: [] });
     expect(await list(`academic_period_id=${id(98)}`)).toBeUndefined();
   });
+
+  it("removes what it kept of a school somebody lost", async () => {
+    const { store, vault } = await school();
+    const answers = createAnswers(store, vault);
+    const other = id(97);
+    const list = (institution: string) => url(`/api/academics/classes?institution_id=${institution}`);
+    await answers.keepPack("assessment", packOf(newSheet()));
+    await answers.keep(list(SCHOOL), {
+      data: ["ours"],
+    });
+    await answers.keep(list(other), {
+      data: ["theirs"],
+    });
+
+    await answers.keep(url("/api/institutions"), {
+      data: [
+        { id: SCHOOL },
+        { id: other },
+      ],
+    });
+    expect(await answers.find(list(SCHOOL))).toEqual({
+      data: ["ours"],
+    });
+
+    await answers.keep(url("/api/institutions"), {
+      data: [
+        { id: other },
+      ],
+    });
+    expect(await answers.find(list(SCHOOL))).toBeUndefined();
+    expect(await answers.find(url(SHEET_URL))).toBeUndefined();
+    expect(await answers.find(list(other))).toEqual({
+      data: ["theirs"],
+    });
+  });
 });

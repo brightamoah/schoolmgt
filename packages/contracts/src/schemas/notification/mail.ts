@@ -127,6 +127,17 @@ export const mailMessageSchema = z.object({
   sent_at: z.iso.datetime().nullable(),
 });
 export type MailMessage = z.infer<typeof mailMessageSchema>;
+/** How one email is doing, for the screen of whatever it was sent for. */
+export const mailProgressSchema = mailMessageSchema.pick({ status: true, last_error: true, created_at: true });
+export type MailProgress = z.infer<typeof mailProgressSchema>;
+export const latestMailRequestSchema = z.object({
+  tenant_id: uuidV7Schema,
+  template: mailTemplateSchema,
+  recipients: z.array(z.string()).min(1).max(500),
+});
+export const latestMailResponseSchema = apiEnvelopeSchema(z.array(mailProgressSchema.extend({
+  recipient: z.string(),
+})));
 export const mailMessageListQuerySchema = paginationQuerySchema.extend({
   status: mailMessageStatusSchema.optional(),
 });

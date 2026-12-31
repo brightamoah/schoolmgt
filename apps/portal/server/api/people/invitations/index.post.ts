@@ -1,6 +1,14 @@
 import type { InvitePeopleResponse } from "@athena/contracts";
 import { invitePeopleRequestSchema, invitePeopleResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["People"],
+    summary: "Send invitations",
+  },
+});
 
 /** Invites one person or a whole team in one request. The emails go to the queue, so nobody waits for them. */
 export default defineHandler(async (event): Promise<InvitePeopleResponse> => {

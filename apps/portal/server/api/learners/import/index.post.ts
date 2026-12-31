@@ -1,5 +1,13 @@
 import { importLearnersRequestSchema, importLearnersResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Import learners from spreadsheet",
+  },
+});
 
 /** One batch of a spreadsheet. The page shows the progress of the whole file, so no toast. */
 export default defineHandler(async (event) => {

@@ -1,5 +1,13 @@
 import { logoLinkQuerySchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { createError, defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Tenant & Public"],
+    summary: "Get school logo image",
+  },
+});
 
 /**
  * The school comes from the address being visited, never from the request, so one school's site can

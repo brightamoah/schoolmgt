@@ -106,7 +106,7 @@ const db = createDatabase(connectionString)
 
 - **Local service runtime:** `NITRO_DATABASE_URL` → `runtimeConfig.databaseUrl`.
 - **Drizzle CLI/seed:** `DATABASE_URL`.
-- **Cloudflare:** `event.context.cloudflare.env.HYPERDRIVE.connectionString` (preferred).
+- **Cloudflare:** `event.req.runtime?.cloudflare?.env.HYPERDRIVE.connectionString` (preferred, via `getBindings(event)`).
 - The service `getDatabase(event)` helper prefers Hyperdrive and falls back to Nitro
   `runtimeConfig.databaseUrl` (env `NITRO_DATABASE_URL`).
 - Write transactions are short; no network calls inside a transaction.
@@ -166,9 +166,26 @@ alter default privileges in schema tenant, identity, notification
   `identity.memberships` returns zero rows without tenant context.
 - The Neon default role `neondb_owner` has `BYPASSRLS`; RLS is not enforced while the runtime uses
   it. Create `athena_app` on the branch for realistic local testing.
+- Because that role would show a member the other schools of the tenant, `withTenant` **refuses** to work for somebody
+  limited to some schools while row-level security is off. Tenant administrators and families are not affected.
 - `FORCE ROW LEVEL SECURITY` also applies to the table owner (unless it is a superuser or has
   `BYPASSRLS`), so seed and backfill scripts write tenant rows inside `withTenant` (as `seed.ts`
   does).
+
+### Schools inside a tenant
+
+A second, restrictive policy, `school_scope`, hides the rows of other schools (`schema/shared/tenantIsolation.ts`). It can only
+take away from what `tenant_isolation` shows.
+
+| Policy | For tables with |
+|---|---|
+| `schoolScopePolicy(t.institutionId)` | a school (`shared: true` also shows rows that belong to no school) |
+| `learnerScopePolicy(t.learnerId)` | a learner, but no school |
+| `peopleScopePolicy(t.institutionIds)` | a list of schools: `memberships`, `invitations` |
+
+They read `app.institution_ids`, which `withTenant` sets from `forSchools(db, schools)`. Not set means every school (tenant
+administrators, families, jobs); an empty list means none. `acrossSchools(tx, step)` lifts it for one step that has to see
+more, such as checking that a guardian has no child in another school. `pnpm db:rls-check` lists tables without the policy.
 
 ### Seed safety
 

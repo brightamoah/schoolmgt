@@ -16,10 +16,10 @@ export type Notice = {
 };
 
 /**
- * Queues an email for each notice and says which ones were accepted. They are sent in the background and tried
+ * Queues an email for each notice, in the name of `school`, and says which ones were accepted. They are sent in the background and tried
  * again after a fault; Settings › Email shows how each one went. Emails are in English, like all others.
  */
-export async function sendNotices(event: RequestEvent, notices: Notice[]): Promise<boolean[]> {
+export async function sendNotices(event: RequestEvent, school: string, notices: Notice[]): Promise<boolean[]> {
   const tenant = await resolveTenant(event);
   const appUrl = getTenantAppUrl(event, tenant);
   const accepted: boolean[] = [];
@@ -33,7 +33,7 @@ export async function sendNotices(event: RequestEvent, notices: Notice[]): Promi
           to: notice.to,
           template: "notice",
           data: {
-            tenant_name: tenant.name,
+            tenant_name: school,
             name: notice.name,
             subject: notice.subject,
             heading: notice.heading,
@@ -61,9 +61,9 @@ export async function sendNotices(event: RequestEvent, notices: Notice[]): Promi
 }
 
 /** Queues after the answer, for emails nobody waits for. */
-export function sendNoticesLater(event: RequestEvent, notices: Notice[]): void {
+export function sendNoticesLater(event: RequestEvent, school: string, notices: Notice[]): void {
   if (notices.length === 0) return;
-  const sending = sendNotices(event, notices).catch((error: unknown) => {
+  const sending = sendNotices(event, school, notices).catch((error: unknown) => {
     console.error("[portal] notices could not be sent", error);
   });
   void (event as H3Event).req.waitUntil?.(sending);

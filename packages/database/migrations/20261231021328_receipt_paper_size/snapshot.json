@@ -1,0 +1,80 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "5dcc2944-f5e9-4a9a-b50e-eec83f8476b7",
+  "prevIds": [
+    "9d01dc56-b63f-4aa3-8853-b61930a8c49f"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "receipt_paper_size"
+      ],
+      "writes": [
+        "s|enum|billing.receipt_paper_size",
+        "n|enum|billing.receipt_paper_size",
+        "e|enum|billing.receipt_paper_size",
+        "n|type|billing.receipt_paper_size"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "billing",
+        "invoice_designs",
+        "receipt_paper_size"
+      ],
+      "writes": [
+        "s|col|billing.invoice_designs.receipt_paper_size",
+        "n|col|billing.invoice_designs.receipt_paper_size",
+        "e|col|billing.invoice_designs.receipt_paper_size"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_designs",
+        "n|sch|billing",
+        "n|enum|billing.receipt_paper_size"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "name": "receipt_paper_size",
+        "values": [
+          "a5",
+          "a6",
+          "thermal_80",
+          "a4",
+          "letter"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "receipt_paper_size",
+        "type": "receipt_paper_size",
+        "typeSchema": "billing",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'a5'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

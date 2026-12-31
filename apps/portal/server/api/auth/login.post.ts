@@ -1,5 +1,13 @@
 import { identityLoginResultSchema, loginRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Auth"],
+    summary: "Sign in with email and password",
+  },
+});
 
 /** Signs in, or answers with a challenge when the account also needs a code. */
 export default defineHandler(async (event) => {

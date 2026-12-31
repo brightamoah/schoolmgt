@@ -1,5 +1,13 @@
 import { institutionIdQuerySchema, teacherListResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Academics"],
+    summary: "List teacher profiles",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "academics.manage", "schedule.manage");

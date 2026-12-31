@@ -1,6 +1,14 @@
 import { idParamsSchema, PHOTO_MAX_BYTES } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Upload learner photo",
+  },
+});
 
 /** The body is the image itself, so there is no JSON schema; academic-service checks the actual bytes. */
 export default defineHandler(async (event) => {

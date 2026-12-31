@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { index, snakeCase, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { ownRow, peopleScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 
 export const identitySchema = snakeCase.schema("identity");
 
@@ -68,6 +68,8 @@ export const memberships = identitySchema.table(
       .references(() => users.id, { onDelete: "cascade" }),
     role: membershipRoleEnum().notNull().default("learner"),
     status: membershipStatusEnum().notNull().default("active"),
+    /** Schools (`tenant.institutions.id`, by value) this person belongs to. Tenant admins belong to all, whatever is here. */
+    institutionIds: t.uuid().array().notNull().default(sql`'{}'`),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: t
       .timestamp({ withTimezone: true })
@@ -79,6 +81,7 @@ export const memberships = identitySchema.table(
     uniqueIndex("identity_memberships_tenant_user_unique").on(table.tenantId, table.userId),
     index("identity_memberships_user_idx").on(table.userId),
     tenantIsolationPolicy(table.tenantId, table.userId),
+    peopleScopePolicy(table.institutionIds, sql`${table.role} = 'tenant_admin' or ${ownRow(table.userId)}`),
   ],
 );
 

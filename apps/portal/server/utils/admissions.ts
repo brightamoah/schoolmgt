@@ -70,6 +70,8 @@ const statusTexts: Record<ApplicationStatus, string> = {
 };
 
 type ApplicationMail = {
+  /** The school the family applied to. */
+  school: string;
   to: string | null;
   recipient: string;
   learner: string;
@@ -94,7 +96,7 @@ export async function mailApplicant(event: RequestEvent, mail: ApplicationMail):
             ? "application_update"
             : "application_received",
           data: {
-            tenant_name: tenant.name,
+            tenant_name: mail.school,
             name: mail.recipient,
             learner_name: mail.learner,
             reference: mail.reference,

@@ -12,10 +12,10 @@ const siteName = computed<string>(() => tenantName.value || t("app.name"));
 <template>
   <UFooter
     :ui="{
-      root: 'border-t border-default',
-      top: 'border-b border-default py-12 lg:py-16',
+      root: 'panel-ink border-0 border-t border-ink-default text-ink-default',
+      top: 'border-b border-ink-default py-12 lg:py-16',
       container: 'gap-y-4 py-6 lg:py-6',
-      left: 'mt-0 text-xs text-muted',
+      left: 'mt-0 text-xs text-ink-muted',
       right: 'flex-wrap gap-x-1',
     }"
   >
@@ -27,9 +27,9 @@ const siteName = computed<string>(() => tenantName.value || t("app.name"));
             root: 'xl:gap-16',
             left: 'mb-12',
             center: 'grid grid-flow-row grid-cols-2 gap-8 sm:grid-cols-3 xl:col-span-2',
-            label: 'text-sm font-semibold text-highlighted',
+            label: 'text-sm font-semibold text-ink-highlighted',
             list: 'mt-4 space-y-3',
-            link: 'hover:text-highlighted',
+            link: 'text-ink-muted transition-colors hover:text-ink-highlighted',
           }"
         >
           <template #left>
@@ -39,16 +39,19 @@ const siteName = computed<string>(() => tenantName.value || t("app.name"));
                 :aria-label="siteName"
                 class="inline-block max-w-full overflow-hidden rounded-lg"
               >
-                <AppLogo class="block h-16 sm:h-20 w-auto max-w-full rounded-lg" />
+                <AppLogo
+                  tone="ink"
+                  class="block h-10 sm:h-12 w-auto max-w-full rounded-lg"
+                />
               </ULink>
 
-              <p class="text-sm leading-relaxed text-muted">
+              <p class="text-sm leading-relaxed text-ink-muted">
                 {{ t("app.tagline") }}
               </p>
 
               <p
                 v-if="tenantHost"
-                class="text-xs text-dimmed"
+                class="text-xs text-ink-dimmed"
               >
                 {{ tenantHost }}
               </p>
@@ -72,22 +75,24 @@ const siteName = computed<string>(() => tenantName.value || t("app.name"));
         v-for="link in policyLinks"
         :key="String(link.to)"
         :to="link.to"
-        class="px-2 text-xs text-muted transition-colors hover:text-highlighted"
+        class="px-2 text-xs text-ink-muted transition-colors hover:text-ink-highlighted"
       >
         {{ link.label }}
       </ULink>
 
       <USeparator
         orientation="vertical"
+        :ui="{ border: 'border-ink-default' }"
         class="mx-1.5 hidden h-4 sm:block"
       />
 
-      <AppLocaleSwitcher />
+      <AppLocaleSwitcher tone="ink" />
 
       <UColorModeButton
         color="neutral"
         variant="ghost"
         size="sm"
+        class="text-ink-muted hover:text-ink-highlighted hover:bg-ink-elevated"
       />
     </template>
   </UFooter>

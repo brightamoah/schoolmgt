@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { index } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "../student/learners";
 import { billingSchema } from "./schema";
 
@@ -21,6 +21,7 @@ export const feeReminders = billingSchema.table(
   table => [
     index("billing_reminders_learner_idx").on(table.tenantId, table.learnerId, table.sentAt),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

@@ -1,6 +1,14 @@
 import { idParamsSchema, reportCardQuerySchema, reportCardResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Get learner academic report",
+  },
+});
 
 /** The learner profile's summary: the latest published report card, never draft results. */
 export default defineHandler(async (event) => {

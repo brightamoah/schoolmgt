@@ -1,26 +1,23 @@
 import type { ActivityCategory, Institution, SlotKind } from "@athena/contracts";
 import { addDays } from "@athena/contracts";
+import { generateColor } from "./user";
 
-/** The colours of the schedule, in the order subjects take them. See `--tone-*` in main.css. */
-const scheduleTones = [
-  "blue",
-  "orange",
-  "aqua",
-  "yellow",
-  "magenta",
-  "green",
-  "violet",
-  "red",
-] as const;
+/** The colours of activities and of the parts of a day. See `--tone-*` in main.css. */
+type ScheduleTone = "blue" | "orange" | "aqua" | "yellow" | "magenta" | "green" | "violet" | "red";
 type ToneStyle = { "--tone": string };
 
-function toneStyle(tone: typeof scheduleTones[number]): ToneStyle {
+function toneStyle(tone: ScheduleTone): ToneStyle {
   return { "--tone": `var(--tone-${tone})` };
 }
 
-/** The colour of a subject, for `bg-tone`, `text-tone` and the like. */
-export function subjectTone(tone: number): ToneStyle {
-  return toneStyle(scheduleTones[tone % scheduleTones.length] ?? "blue");
+/**
+ * The colour of a subject, from its id, so it is the same everywhere. Dark enough for light words: use it with
+ * `bg-tone-solid` and `text-ink-highlighted`.
+ */
+export function subjectTone(courseId: string): ToneStyle {
+  return {
+    "--tone": generateColor(courseId),
+  };
 }
 
 /** Colour and icon of each kind of activity; the label always accompanies them. */

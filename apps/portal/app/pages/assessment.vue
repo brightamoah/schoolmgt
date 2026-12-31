@@ -17,13 +17,11 @@ const { can } = usePermissions();
 
 <template>
   <div class="space-y-8">
-    <div class="flex flex-wrap items-center justify-between gap-4 print:hidden">
+    <div class="print:hidden">
       <AppPageTabs
         :items="assessmentLinks"
         :label="t('assessment.title')"
       />
-
-      <AcademicsSchoolSwitcher />
     </div>
 
     <div v-auto-animate>

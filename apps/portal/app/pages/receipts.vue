@@ -53,9 +53,15 @@ const { data: designData } = useCachedFetch<{ data: InvoiceDesign }>("/api/fees/
   query: { institution_id: schoolId },
   immediate: Boolean(schoolId.value),
 });
+const receiptPaper = computed(() => designData.value?.data.receipt_paper_size ?? "a5");
+const receiptPdf = computed(() => receiptPdfOptions(receiptPaper.value));
 useHead({
   style: [
-    { key: "receipt-paper", innerHTML: "@page { size: A5; margin: 0; }", tagPriority: "low" },
+    {
+      key: "receipt-paper",
+      innerHTML: computed<string>(() => `@page { size: ${PAPER[receiptPaper.value].css}; margin: 0; }`),
+      tagPriority: "low",
+    },
   ],
 });
 const payments = computed(() => data.value?.data ?? []);
@@ -78,7 +84,7 @@ const loading = computed<boolean>(() => (status.value === "pending" || status.va
 
       <AppPdfActions
         sheets=".sheet-frame > .sheet"
-        :options="{ paper: 'a5', fillPage: true }"
+        :options="receiptPdf"
         :name="t('fees.receipt.many')"
         :disabled="payments.length === 0"
       />
@@ -112,7 +118,7 @@ const loading = computed<boolean>(() => (status.value === "pending" || status.va
         class="flex justify-end print:hidden"
       />
 
-      <FeesSheetFrame paper="a5">
+      <FeesSheetFrame :paper="receiptPaper">
         <FeesReceipt
           v-for="payment in payments"
           :key="payment.id"

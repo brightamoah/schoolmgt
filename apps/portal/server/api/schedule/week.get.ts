@@ -1,5 +1,13 @@
 import { hasPermission, scheduleWeekQuerySchema, scheduleWeekResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Schedule"],
+    summary: "Get weekly school schedule",
+  },
+});
 
 /** One week: lessons, activities and names in a single request. */
 export default defineHandler(async (event) => {

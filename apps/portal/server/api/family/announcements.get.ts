@@ -1,5 +1,13 @@
 import { announcementListResponseSchema, localDate } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Family"],
+    summary: "List announcements for family",
+  },
+});
 
 /**
  * Announcements for the learners linked to the signed-in account; empty for everyone else. One day for all

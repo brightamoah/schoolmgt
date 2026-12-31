@@ -71,7 +71,12 @@ function invoiceMail(change: Partial<MailInvoice["invoice"]> = {}, design: Parti
 }
 
 describe("invoice pdf", () => {
-  it.each(["classic", "banner", "centered"] as const)("draws the %s layout on one page", (layout) => {
+  it.each([
+    "classic",
+    "banner",
+    "centered",
+    "modern",
+  ] as const)("draws the %s layout on one page", (layout) => {
     const pdf = invoicePdf(invoiceMail({}, { layout, signature_label: "Bursar", footer_note: "Thank you" }), "#2c6c50", null);
     const text = pdf.toString("latin1");
     expect(text.startsWith("%PDF-1.7")).toBe(true);

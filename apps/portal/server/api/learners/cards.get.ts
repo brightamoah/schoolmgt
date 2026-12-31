@@ -1,5 +1,13 @@
 import { idCardQuerySchema, idCardResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "List learner ID card records",
+  },
+});
 
 /** What goes on student ID cards. Printing several at once is recorded; one card or a preview is not. */
 export default defineHandler(async (event) => {

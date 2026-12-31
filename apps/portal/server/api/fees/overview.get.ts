@@ -1,5 +1,13 @@
 import { billingOverviewResponseSchema, billingSummaryQuerySchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Fees"],
+    summary: "Get fees overview",
+  },
+});
 
 /** The whole fees overview in one request. */
 export default defineHandler(async (event) => {

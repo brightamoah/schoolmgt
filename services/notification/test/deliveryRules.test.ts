@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chunk, mailJobIds, nextRetry } from "../src/utils/deliveryRules";
+import { chunk, mailJobIds, nextRetry, whyNotSentInDev } from "../src/utils/deliveryRules";
 
 const now = new Date("2026-12-28T12:00:00Z");
 const minutesAgo = (minutes: number) => new Date(now.getTime() - minutes * 60_000);
@@ -27,6 +27,14 @@ describe("retries", () => {
       createdAt: minutesAgo(50),
     }, now)).toBe(1200);
   });
+});
+
+it("only really sends in development with a real server and a real address", () => {
+  expect(whyNotSentInDev("smtp.invalid", "ama@gmail.com")).toContain("no mail server");
+  expect(whyNotSentInDev("smtp.example.com", "ama@gmail.com")).toContain("no mail server");
+  expect(whyNotSentInDev("smtp.resend.com", "teacher@akoma.localhost")).toContain("made-up address");
+  expect(whyNotSentInDev("smtp.resend.com", "ama@gmail.com")).toBeNull();
+  expect(whyNotSentInDev("localhost", "ama@latest.com")).toBeNull();
 });
 
 it("splits a list into parts", () => {

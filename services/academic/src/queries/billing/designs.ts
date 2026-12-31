@@ -5,6 +5,7 @@ export type InvoiceDesignValues = Pick<
   typeof invoiceDesigns.$inferSelect,
   | "layout"
   | "paperSize"
+  | "receiptPaperSize"
   | "accentColor"
   | "paidColor"
   | "balanceColor"

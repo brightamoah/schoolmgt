@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { studentSchema } from "./schema";
 
 /** A boarding or sports house (Aggrey House, Red House) that learners belong to. */
@@ -23,6 +23,7 @@ export const houses = studentSchema.table(
   table => [
     uniqueIndex("student_houses_institution_code_unique").on(table.tenantId, table.institutionId, table.code),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

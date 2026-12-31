@@ -90,6 +90,9 @@ See [Drizzle & migrations](../data/drizzle-and-migrations.md).
 
 ### 3.3 Row-level security
 
+Schools (institutions) of one tenant share its address and are kept apart by a second policy, `school_scope`; see
+[Drizzle and migrations](../data/drizzle-and-migrations.md#schools-inside-a-tenant).
+
 Every tenant-scoped table has `tenant_id uuid not null`. RLS is enabled and forced. The implemented
 policy (migration `20261220151523_tenant_rls_and_locale`) is:
 

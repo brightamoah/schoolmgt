@@ -43,6 +43,7 @@ export async function emptyTemplate(): Promise<TemplateWorkbook> {
     }),
     useCurrentInstitution: () => ({
       current: ref<unknown>(null),
+      institutions: ref([]),
     }),
     useSchoolForm: () => ({
       defaults: () => ({}),

@@ -1,6 +1,14 @@
 import { decideApplicationRequestSchema, decidedApplicationResponseSchema, idParamsSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admissions"],
+    summary: "Record an admission decision",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "admissions.manage");
@@ -25,6 +33,7 @@ export default defineHandler(async (event) => {
 
   const { application, token } = data;
   await mailApplicant(event, {
+    school: institution.name,
     to: application.guardian_email,
     recipient: application.guardian_name,
     learner: `${application.first_name} ${application.last_name}`,

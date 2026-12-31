@@ -49,6 +49,9 @@ export interface Packs {
 }
 const packKey = (module: keyof Packs, institutionId: string) => `${module}-pack:${institutionId}`;
 
+/** The school in the key of an answer or a pack. */
+const SCHOOL_IN_KEY = /(?:[?&]institution_id=|-pack:)([\w-]+)/;
+
 type Kept = { savedAt: number; value: unknown };
 
 /** What was loaded from the server, for one person. Without a vault only the public part can be used. */
@@ -181,8 +184,35 @@ export function createAnswers(store: DeviceStore, vault: Vault | null) {
     })));
   }
 
+  /** Removes what belongs to a school this person can no longer see. Changes waiting to be sent stay. */
+  async function keepOnlySchools(ids: string[]) {
+    if (!vault) return;
+    const kept = await store.list("answers", vault.owner);
+    const left = kept.filter(({ key }) => {
+      const school = SCHOOL_IN_KEY.exec(key)?.[1];
+      return school !== undefined && !ids.includes(school);
+    });
+    if (left.length === 0) return;
+    // A mark sheet does not name its school, so all of them go; the others are loaded again.
+    const sheets = kept.filter(({ key }) => MARK_SHEET.test(key.split("?")[0]!));
+    await store.write([
+      ...left,
+      ...sheets,
+    ].map(({ owner, key }) => ({
+      type: "remove",
+      collection: "answers",
+      owner,
+      key,
+    })));
+  }
+
   return {
-    keep: (url: URL, answer: unknown) => put(keyOf(url), answer),
+    keep: async (url: URL, answer: unknown) => {
+      await put(keyOf(url), answer);
+      if (url.pathname === "/api/institutions") {
+        await keepOnlySchools((answer as { data: Institution[] }).data.map(school => school.id));
+      }
+    },
     keepPack: <K extends keyof Packs>(module: K, pack: Packs[K]) => put(packKey(module, pack.institution_id), pack),
     addSheet,
     find,

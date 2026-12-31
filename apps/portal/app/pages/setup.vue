@@ -16,7 +16,7 @@ definePageMeta({
 
 const { t } = useI18n();
 const route = useRoute();
-const { current, loading: schoolLoading, error: schoolError, refresh: refreshSchools, select } = useCurrentInstitution();
+const { institutions, current, loading: schoolLoading, error: schoolError, refresh: refreshSchools, select } = useCurrentInstitution();
 const { words, allowed, canAddLearners, downloadList, downloadAll } = useSetupSheets();
 const { choiceLabel, countries } = useLearnerSheet();
 
@@ -160,6 +160,7 @@ const entries = computed<SetupEntry[]>(() => compared.value
       words,
       dateOrder: dateOrder.value,
       periodKind: defaultPeriodPlan[compared.value.institution?.calendar_structure ?? "terms"].kind,
+      schools: institutions.value,
     })
   : []);
 
@@ -205,8 +206,6 @@ async function onSaved(id: string) {
       <p class="max-w-2xl text-sm text-pretty text-muted">
         {{ list ? t("setup.introList", { list: t(setupSheets[list].name) }) : t("setup.intro") }}
       </p>
-
-      <AcademicsSchoolSwitcher v-if="step === 'file'" />
     </div>
 
     <div v-auto-animate>

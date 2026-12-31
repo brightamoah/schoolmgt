@@ -2,8 +2,9 @@
 import type { InvitationRefusal } from "@athena/contracts";
 
 /** Who could not be invited, and why. */
-const { refused } = defineProps<{
+const { refused, title } = defineProps<{
   refused: { name: string; code: InvitationRefusal }[];
+  title?: string;
 }>();
 
 const { t } = useI18n();
@@ -14,7 +15,7 @@ const { t } = useI18n();
     color="warning"
     variant="subtle"
     icon="i-lucide-triangle-alert"
-    :title="t('people.invitations.refused', { count: refused.length }, refused.length)"
+    :title="title ?? t('people.invitations.refused', { count: refused.length }, refused.length)"
   >
     <template #description>
       <ul class="max-h-48 space-y-1 overflow-y-auto">

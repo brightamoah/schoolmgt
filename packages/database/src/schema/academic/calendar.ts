@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, index, snakeCase, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 
 /**
  * Academic configuration owned by academic-service. `institution_id` and `campus_id` refer to
@@ -50,6 +50,7 @@ export const academicYears = academicSchema.table(
       .where(sql`${table.status} = 'active'`),
     check("academic_years_dates_check", sql`${table.endsOn} > ${table.startsOn}`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

@@ -1,7 +1,15 @@
 import type { DraftResponse } from "@athena/contracts";
 import { draftParamsSchema, saveDraftRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Drafts"],
+    summary: "Save a form draft",
+  },
+});
 
 /** Keeps what someone is typing. Runs by itself, so it answers without a toast. */
 export default defineHandler(async (event): Promise<DraftResponse> => {

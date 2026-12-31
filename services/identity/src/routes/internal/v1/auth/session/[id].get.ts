@@ -5,6 +5,7 @@ import { getValidatedQuery, getValidatedRouterParams } from "nitro/h3";
 import { findActiveSession, isSessionOwnerBlocked, touchSession } from "../../../../../queries/identity/sessions";
 import { memberPermissions } from "../../../../../utils/access";
 import { getDatabase } from "../../../../../utils/db";
+import { schoolScopeOf } from "../../../../../utils/schools";
 import { twoFactorSetupRequired } from "../../../../../utils/twoFactorPolicy";
 
 defineRouteMeta({
@@ -40,6 +41,7 @@ export default defineHandler(async (event) => {
       ...found,
       role: membership.role,
       permissions: memberPermissions(membership),
+      schools: schoolScopeOf(membership),
       twoFactorSetupRequired: await twoFactorSetupRequired(tx, tenantId, found.userId, membership),
     };
   });
@@ -67,6 +69,7 @@ export default defineHandler(async (event) => {
       user_id: session.userId,
       role: session.role,
       permissions: session.permissions,
+      institution_ids: session.schools,
       two_factor_setup_required: session.twoFactorSetupRequired,
       expires_at: session.expiresAt.toISOString(),
     },

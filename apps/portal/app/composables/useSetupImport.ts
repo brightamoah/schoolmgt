@@ -269,7 +269,7 @@ export function useSetupImport() {
       // ── Invitations last: they reach people, and may have to wait ──
       const staff = of("staff");
       for (let start = 0; start < staff.length; start += MAX_NEW_ITEMS) {
-        await invite(staff.slice(start, start + MAX_NEW_ITEMS));
+        await invite(staff.slice(start, start + MAX_NEW_ITEMS), institutionId);
       }
       return institutionId;
     }
@@ -280,13 +280,20 @@ export function useSetupImport() {
   }
 
   /** One request for all of them; whoever is refused is kept with the reason. */
-  async function invite(entries: SetupEntry[]) {
+  async function invite(entries: SetupEntry[], institutionId: string) {
     for (let tries = 1; ; tries++) {
       try {
         const { data } = await $fetch<InvitePeopleResponse>("/api/people/invitations", {
           method: "POST",
           body: {
-            items: entries.map(entry => entry.body),
+            items: entries.map(({ body }) => ({
+              ...body,
+              institution_ids: [
+                ...new Set((body.institution_ids as string[]).map(id => id === LATER
+                  ? institutionId
+                  : id)),
+              ],
+            })),
           },
         });
         const reasons = new Map(data.refused.map(item => [

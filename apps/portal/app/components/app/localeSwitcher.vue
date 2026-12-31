@@ -2,6 +2,11 @@
 import type { AppLocale } from "@athena/contracts";
 import type { DropdownMenuItem } from "@nuxt/ui";
 
+const { tone = "default" } = defineProps<{
+  /** Use `ink` on always-dark `.panel-ink` surfaces (such as the footer). */
+  tone?: "default" | "ink";
+}>();
+
 const FLAGS: Record<AppLocale, string> = {
   en: "i-circle-flags-gb",
   fr: "i-circle-flags-fr",
@@ -40,6 +45,7 @@ const currentFlag = computed<string>(
       variant="ghost"
       size="sm"
       class="max-md:h-9"
+      :class="tone === 'ink' ? 'text-ink-muted hover:text-ink-highlighted hover:bg-ink-elevated' : ''"
     />
   </UDropdownMenu>
 </template>

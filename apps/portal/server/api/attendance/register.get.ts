@@ -1,5 +1,13 @@
 import { classRegisterResponseSchema, registerQuerySchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Attendance"],
+    summary: "Get class attendance register",
+  },
+});
 
 export default defineHandler(async (event) => {
   const { session, actor } = await requireAttendanceActor(event, { write: false });

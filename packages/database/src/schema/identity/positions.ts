@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, foreignKey, index, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { identitySchema, memberships } from "./users";
 
 /** A post in the organogram. It exists whether or not somebody holds it. */
@@ -33,6 +33,7 @@ export const positions = identitySchema.table(
     }),
     check("identity_positions_parent_check", sql`${table.parentId} <> ${table.id}`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId, { shared: true }),
   ],
 );
 

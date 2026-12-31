@@ -1,7 +1,15 @@
 import type { InvoiceExportPage } from "@athena/contracts";
 import { familyInvoiceExportQuerySchema, idParamsSchema, invoiceExportResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Family"],
+    summary: "List learner fee invoices",
+  },
+});
 
 /** Invoices to print, for the guardians who may see this learner's fees. */
 export default defineHandler(async (event): Promise<{ data: InvoiceExportPage }> => {

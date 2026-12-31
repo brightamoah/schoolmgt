@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { educationLevels } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { assessmentSchema, gradingPresetEnum, gradingSchemeStatusEnum } from "./schema";
 
 /**
@@ -33,6 +33,7 @@ export const gradingSchemes = assessmentSchema.table(
     index("assessment_grading_schemes_institution_idx").on(table.tenantId, table.institutionId, table.status),
     check("assessment_grading_schemes_version_check", sql`${table.version} > 0`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -85,6 +86,7 @@ export const assessmentSettings = assessmentSchema.table(
   table => [
     uniqueIndex("assessment_settings_institution_unique").on(table.tenantId, table.institutionId),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -108,6 +110,7 @@ export const levelGradingSchemes = assessmentSchema.table(
   table => [
     uniqueIndex("assessment_level_schemes_level_unique").on(table.tenantId, table.levelId),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

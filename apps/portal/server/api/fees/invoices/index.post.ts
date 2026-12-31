@@ -1,5 +1,13 @@
 import { createInvoiceRequestSchema, invoiceDetailResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Fees"],
+    summary: "Create an invoice",
+  },
+});
 
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, createInvoiceRequestSchema.parse);

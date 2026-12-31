@@ -55,11 +55,11 @@ function classes(year: string, ...values: (string | number)[][]) {
 /** The people every school needs to try its permissions with. */
 function staff(slug: string, first: string, second: string, registrar: string, bursar: string): Cells[] {
   return rows(
-    "name email role",
-    [first, `teacher@${slug}.localhost`, "teacher"],
-    [second, `teacher2@${slug}.localhost`, "teacher"],
-    [registrar, `registrar@${slug}.localhost`, "registrar"],
-    [bursar, `bursar@${slug}.localhost`, "bursar"],
+    "name email role institution_ids",
+    [first, `teacher@${slug}.localhost`, "teacher", "This school"],
+    [second, `teacher2@${slug}.localhost`, "teacher", "This school"],
+    [registrar, `registrar@${slug}.localhost`, "registrar", "This school"],
+    [bursar, `bursar@${slug}.localhost`, "bursar", "This school"],
   );
 }
 

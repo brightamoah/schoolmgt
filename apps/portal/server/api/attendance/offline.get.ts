@@ -1,5 +1,13 @@
 import { attendanceOfflineQuerySchema, attendancePackResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Attendance"],
+    summary: "Download offline attendance bundle",
+  },
+});
 
 /** What a device keeps to take registers without internet: only the classes this person teaches. */
 export default defineHandler(async (event) => {

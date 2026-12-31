@@ -48,7 +48,9 @@ const { data: staffData, status: staffStatus } = useCachedFetch<{ data: StaffOpt
   key: "academic-staff",
 });
 const staffItems = computed<SelectMenuItem[]>(() =>
-  (staffData.value?.data ?? []).map(person => ({
+  (staffData.value?.data ?? []).filter(({ user_id, institution_ids: schools }) =>
+    state.institutionId === NONE || schools === null || schools.includes(state.institutionId)
+    || state.holderIds.includes(user_id)).map(person => ({
     label: person.name,
     value: person.user_id,
     avatar: personAvatar(person.user_id, person.name),

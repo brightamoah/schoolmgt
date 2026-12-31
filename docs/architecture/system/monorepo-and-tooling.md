@@ -217,7 +217,7 @@ Enforcement:
 | Source         | Type mechanism                                                      |
 | -------------- | ------------------------------------------------------------------- |
 | HTTP request   | `readValidatedBody(event, schema.parse)` → `z.infer<typeof schema>` |
-| Query string   | `readValidatedQuery(event, schema.parse)`                           |
+| Query string   | `getValidatedQuery(event, schema.parse)`                            |
 | Database row   | `InferSelectModel<typeof table>`                                    |
 | Insert         | `InferInsertModel<typeof table>`                                    |
 | Domain entity  | Explicit class/interface; no Drizzle leakage                        |

@@ -1,6 +1,14 @@
 import type { OperatorSignedInResponse } from "@athena/contracts";
 import { operatorSessionStartedResponseSchema, operatorVerifyRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Owner Console"],
+    summary: "Verify an operator sign-in code",
+  },
+});
 
 export default defineHandler(async (event): Promise<OperatorSignedInResponse> => {
   requireConsole(event);

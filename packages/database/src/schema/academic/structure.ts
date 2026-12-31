@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { educationStageEnum } from "../tenant/institutions";
 import { academicSchema, academicYears } from "./calendar";
 
@@ -56,6 +56,7 @@ export const educationLevels = academicSchema.table(
       sql`${table.ageFrom} is null or ${table.ageTo} is null or ${table.ageTo} >= ${table.ageFrom}`,
     ),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -93,6 +94,7 @@ export const programmes = academicSchema.table(
       sql`${table.durationPeriods} is null or ${table.durationPeriods} > 0`,
     ),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -124,6 +126,7 @@ export const courses = academicSchema.table(
     ),
     check("academic_courses_credits_check", sql`${table.credits} is null or ${table.credits} >= 0`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -169,6 +172,7 @@ export const classGroups = academicSchema.table(
       sql`${table.capacity} is null or ${table.capacity} > 0`,
     ),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

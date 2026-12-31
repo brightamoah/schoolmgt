@@ -1,3 +1,4 @@
+import type { SQL } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { pgPolicy } from "drizzle-orm/pg-core";
@@ -37,4 +38,48 @@ export function userOwnedPolicy(userId: AnyPgColumn) {
     using: predicate,
     withCheck: predicate,
   });
+}
+
+/** The schools the caller may work with, set by `withTenant` and `setSchoolScope`. NULL means every school. */
+const schoolScope = sql`nullif(current_setting('app.institution_ids', true), '')`;
+
+function restrictive(predicate: SQL) {
+  return pgPolicy("school_scope", {
+    as: "restrictive",
+    for: "all",
+    using: predicate,
+    withCheck: predicate,
+  });
+}
+
+/**
+ * Hides other schools' rows from members of some schools. Restrictive, so it only ever takes rows away from
+ * what `tenant_isolation` shows. Every table with an `institution_id` needs it. With `shared`, a row
+ * without a school belongs to all of them.
+ */
+export function schoolScopePolicy(institutionId: AnyPgColumn, options: { shared?: boolean } = {}) {
+  const match = sql`${institutionId} = any(${schoolScope}::uuid[])`;
+  return restrictive(options.shared
+    ? sql`(${schoolScope} is null or ${institutionId} is null or ${match})`
+    : sql`(${schoolScope} is null or ${match})`);
+}
+
+/** For rows that belong to a learner and have no school of their own. */
+export function learnerScopePolicy(learnerId: AnyPgColumn) {
+  return restrictive(sql`(${schoolScope} is null or exists (select 1 from "student"."learners" l where l.id = ${learnerId}))`);
+}
+
+/**
+ * For people: they share a school with the caller, or have none yet. `also` names rows everybody may see,
+ * such as administrators of the whole organisation.
+ */
+export function peopleScopePolicy(institutionIds: AnyPgColumn, also?: SQL) {
+  return restrictive(sql`(${schoolScope} is null or ${institutionIds} = '{}' or ${institutionIds} && ${schoolScope}::uuid[]${also
+    ? sql` or ${also}`
+    : sql``})`);
+}
+
+/** The account the transaction acts for (`setUserContext`) always sees its own rows. */
+export function ownRow(userId: AnyPgColumn): SQL {
+  return sql`${userId} = nullif(current_setting('app.user_id', true), '')::uuid`;
 }

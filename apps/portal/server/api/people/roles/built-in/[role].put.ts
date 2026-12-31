@@ -1,9 +1,18 @@
 import { builtInRoleParamsSchema, okResponseSchema, saveBuiltInRoleRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
 
+defineRouteMeta({
+  openAPI: {
+    tags: ["People"],
+    summary: "Update built-in role permissions",
+  },
+});
+
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "roles.manage");
+  await requireEverySchool(event, session.tenant.id);
   const { role } = await getValidatedRouterParams(event, builtInRoleParamsSchema.parse);
   const input = await readValidatedBody(event, saveBuiltInRoleRequestSchema.parse);
 

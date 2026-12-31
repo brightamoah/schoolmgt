@@ -1,5 +1,13 @@
 import { institutionIdQuerySchema, learnerCountsResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Get learner counts",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "learners.view");

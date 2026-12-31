@@ -1,10 +1,16 @@
 import type { SchoolRecords, SetupInput, SetupKey } from "../app/utils/setupSheets";
 import { describe, expect, it } from "vitest";
 import { placeWords } from "../app/utils/places";
-import { planSetup, setupCells, setupKeys, setupSheets } from "../app/utils/setupSheets";
+import { LATER, planSetup, setupCells, setupKeys, setupSheets } from "../app/utils/setupSheets";
 import en from "../i18n/locales/en.json";
 
 const id = (n: number) => `01900000-0000-7000-8000-0000000000${String(n).padStart(2, "0")}`;
+const SCHOOL = id(1);
+const OTHER = {
+  id: id(91),
+  name: "Akoma Nursery",
+  code: "ANUR",
+};
 
 function words(key: string): string {
   const place = placeWords(key, "en");
@@ -132,7 +138,18 @@ const records = {
     },
   ],
   staff: [
-    { email: "ama@akoma.localhost", name: "Ama", role: "teacher" },
+    {
+      email: "ama@akoma.localhost",
+      name: "Ama",
+      role: "teacher",
+      institution_ids: [SCHOOL],
+    },
+    {
+      email: "esi@akoma.localhost",
+      name: "Esi",
+      role: "teacher",
+      institution_ids: [OTHER.id],
+    },
   ],
 } as unknown as SchoolRecords;
 const empty = {
@@ -151,7 +168,12 @@ function plan(sheets: Partial<Record<SetupKey, Record<string, string>[]>>, from 
     key: key as SetupKey,
     rows: rows.map((cells, index) => ({ row: index + 6, cells })),
   }));
-  return planSetup(inputs, from, { words, dateOrder: "day", periodKind: "term" });
+  return planSetup(inputs, from, {
+    words,
+    dateOrder: "day",
+    periodKind: "term",
+    schools: [OTHER],
+  });
 }
 function brief(sheets: Parameters<typeof plan>[0], from = records) {
   return plan(sheets, from)
@@ -436,4 +458,53 @@ it("invites only people who are not here, and says when their role differs", () 
     ["same", "other_role"],
     ["new", null],
   ]);
+});
+
+describe("the schools of new staff", () => {
+  const schoolsOf = (cell?: string, from = records) => {
+    const [entry] = plan({
+      staff: [
+        {
+          name: "Kofi Owusu",
+          email: "kofi@akoma.localhost",
+          role: "Teacher",
+          ...(cell === undefined
+            ? {}
+            : { institution_ids: cell }),
+        },
+      ],
+    }, from).filter(item => item.sheet === "staff");
+    return entry!.issues.length > 0
+      ? entry!.issues
+      : entry!.body.institution_ids;
+  };
+
+  it("are the school of the file when nothing is chosen, also in a file without the column", () => {
+    expect(schoolsOf()).toEqual([LATER]);
+    expect(schoolsOf("")).toEqual([LATER]);
+    expect(schoolsOf("This school")).toEqual([LATER]);
+    expect(schoolsOf(undefined, empty)).toEqual([LATER]);
+  });
+
+  it("can be another school, several or all", () => {
+    expect(schoolsOf(OTHER.name)).toEqual([OTHER.id]);
+    expect(schoolsOf(`this school, ${OTHER.code}`)).toEqual([LATER, OTHER.id]);
+    expect(schoolsOf("All schools")).toEqual([LATER, OTHER.id]);
+  });
+
+  it("must be known", () => {
+    expect(schoolsOf("This school, Nowhere")).toEqual([
+      { column: "institution_ids", problem: "unknown" },
+    ]);
+  });
+
+  it("says when somebody only works at another school", () => {
+    expect(plan({
+      staff: [
+        { name: "Esi", email: "esi@akoma.localhost", role: "Teacher" },
+      ],
+    }).map(entry => [entry.state, entry.note])).toEqual([
+      ["same", "other_school"],
+    ]);
+  });
 });

@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { academicYears } from "../academic/calendar";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "../student/learners";
 import { feeStructures } from "./fees";
 import {
@@ -58,6 +58,7 @@ export const invoices = billingSchema.table(
       sql`${table.status} = 'issued' or (${table.cancelReason} is not null and ${table.paidMinor} = 0)`,
     ),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -97,6 +98,7 @@ export const billingCounters = billingSchema.table(
   table => [
     uniqueIndex("billing_number_counters_unique").on(table.tenantId, table.institutionId, table.kind, table.year),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

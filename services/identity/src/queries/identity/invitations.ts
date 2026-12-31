@@ -1,13 +1,14 @@
 import type { AssignableRole, FamilySubjectType } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { invitations } from "@athena/database";
-import { and, eq, gt, inArray, isNull, lte } from "drizzle-orm";
+import { and, eq, gt, inArray, isNull, lte, sql } from "drizzle-orm";
 
 export type CreateInvitationInput = {
   tenantId: string;
   email: string;
   name: string;
   role: AssignableRole;
+  institutionIds?: string[];
   /** Null when the owner console sent it: its people have no school account. */
   invitedByUserId: string | null;
   tokenHash: string;
@@ -43,6 +44,17 @@ export async function findInvitationById(db: DbClient, tenantId: string, id: str
   });
 
   return invitation ?? null;
+}
+
+export async function listInvitationsById(db: DbClient, tenantId: string, ids: string[]) {
+  return db.query.invitations.findMany({
+    where: {
+      id: { in: ids },
+      tenantId,
+    },
+    with: { invitedBy: inviterColumns },
+    orderBy: { createdAt: "desc", id: "desc" },
+  });
 }
 
 /** The invitation that is neither accepted nor revoked (expired ones included) for the address. */
@@ -158,6 +170,34 @@ export async function rotateInvitationToken(
     .returning();
 
   return invitation ?? null;
+}
+
+/** The same for many at once, each with its own token. Answers only those that were really renewed. */
+export async function rotateInvitationTokens(
+  db: DbClient,
+  input: { tenantId: string; tokenHashes: Map<string, string>; expiresAt: Date; sentBefore: Date },
+) {
+  if (input.tokenHashes.size === 0) return [];
+  const choices = [...input.tokenHashes].map(([id, hash]) => sql`when ${invitations.id} = ${id}::uuid then ${hash}::text`);
+  return db
+    .update(invitations)
+    .set({
+      tokenHash: sql`case ${sql.join(choices, sql` `)} end`,
+      expiresAt: input.expiresAt,
+      lastSentAt: new Date(),
+    })
+    .where(
+      and(
+        inArray(invitations.id, [
+          ...input.tokenHashes.keys(),
+        ]),
+        eq(invitations.tenantId, input.tenantId),
+        isNull(invitations.acceptedAt),
+        isNull(invitations.revokedAt),
+        lte(invitations.lastSentAt, input.sentBefore),
+      ),
+    )
+    .returning();
 }
 
 /** Revokes an open invitation; returns false when it was already accepted or revoked. */

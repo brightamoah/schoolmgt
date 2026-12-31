@@ -1,9 +1,14 @@
 import type { AssignableRole, FamilySubjectType, InvitationRefusal, QueueMailRequest } from "@athena/contracts";
-import type { DbClient, Invitation } from "@athena/database";
+import type { DatabaseTransaction, Invitation } from "@athena/database";
+import type { SchoolScope } from "./schools";
+import { acrossSchools } from "@athena/database";
 import { createInvitations, listOpenInvitationsByEmail, revokeInvitations } from "../queries/identity/invitations";
+import { listSchoolNames } from "../queries/identity/schools";
 import { listUsersByEmail } from "../queries/identity/users";
 import { createInvitationToken, INVITATION_EXPIRES_IN, INVITATION_TTL_MS } from "./authTokens";
 import { buildAuthLink } from "./notify";
+import { invitationStatus } from "./people";
+import { coversSchools, joinedNames } from "./schools";
 
 export const RESEND_COOLDOWN_MS = 60 * 1000;
 
@@ -11,6 +16,8 @@ export type Invitee = {
   email: string;
   name: string;
   role: AssignableRole;
+  /** Schools the person gets on accepting; none for a tenant administrator, who has all. */
+  institutionIds: string[];
   subject?: { type: FamilySubjectType; id: string };
 };
 export type InviteOutcome
@@ -19,8 +26,23 @@ export type InviteOutcome
     | { kind: "linked"; userId: string }
     | { kind: "refused"; code: InvitationRefusal };
 
+/** Why an invitation cannot be sent again, or null when it can. */
+export function resendRefusal(
+  invitation: Pick<Invitation, "acceptedAt" | "revokedAt" | "expiresAt" | "lastSentAt" | "institutionIds">,
+  { schools, mayAssign, now }: { schools: SchoolScope; mayAssign: boolean; now: Date },
+): InvitationRefusal | null {
+  if (!coversSchools(schools, invitation.institutionIds)) return "SCHOOL_NOT_ALLOWED";
+  const status = invitationStatus(invitation, now);
+  if (status !== "pending" && status !== "expired") return "INVITATION_CLOSED";
+  // Sending again extends a grant, so the same role rule as inviting applies.
+  if (!mayAssign) return "ROLE_NOT_ALLOWED";
+  return now.getTime() - invitation.lastSentAt.getTime() < RESEND_COOLDOWN_MS
+    ? "RESEND_TOO_SOON"
+    : null;
+}
+
 type Known = {
-  user: { id: string; verified: boolean; membership: "invited" | "active" | "disabled" | null } | null;
+  user: { id: string; verified: boolean; membership: "invited" | "active" | "disabled" | null; elsewhere?: boolean } | null;
   open: { subjectType: FamilySubjectType | null; subjectId: string | null; lastSentAt: Date } | null;
 };
 
@@ -39,7 +61,14 @@ export function decideInvitation(invitee: Invitee, { user, open }: Known, now: D
       ? { kind: "refused", code: "RESEND_TOO_SOON" }
       : { kind: "invite", replaces: true };
   }
-  if (user?.membership && user.membership !== "invited") return { kind: "refused", code: "ALREADY_MEMBER" };
+  if (user?.membership && user.membership !== "invited") {
+    return {
+      kind: "refused",
+      code: user.elsewhere
+        ? "MEMBER_ELSEWHERE"
+        : "ALREADY_MEMBER",
+    };
+  }
   return open
     ? { kind: "refused", code: "INVITATION_EXISTS" }
     : { kind: "invite", replaces: false };
@@ -50,16 +79,21 @@ export function decideInvitation(invitee: Invitee, { user, open }: Known, now: D
  * same address twice is invited once.
  */
 export async function inviteMany(
-  tx: DbClient,
-  { tenantId, invitedByUserId }: { tenantId: string; invitedByUserId: string },
+  tx: DatabaseTransaction,
+  { tenantId, invitedByUserId, schools }: { tenantId: string; invitedByUserId: string; schools: SchoolScope },
   invitees: Invitee[],
 ): Promise<InviteOutcome[]> {
   const now = new Date();
   const emails = [
     ...new Set(invitees.map(invitee => invitee.email)),
   ];
-  const users = new Map((await listUsersByEmail(tx, tenantId, emails)).map(user => [user.email, user]));
-  const open = new Map((await listOpenInvitationsByEmail(tx, tenantId, emails)).map(item => [item.email, item]));
+  // An address is used once in the whole organisation, so other schools count too.
+  const [foundUsers, foundOpen] = await acrossSchools(tx, async () => [
+    await listUsersByEmail(tx, tenantId, emails),
+    await listOpenInvitationsByEmail(tx, tenantId, emails),
+  ] as const);
+  const users = new Map(foundUsers.map(user => [user.email, user]));
+  const open = new Map(foundOpen.map(item => [item.email, item]));
 
   const seen = new Set<string>();
   const decisions = invitees.map((invitee) => {
@@ -70,6 +104,11 @@ export async function inviteMany(
             id: user.id,
             verified: user.emailVerifiedAt !== null,
             membership: user.memberships[0]?.status ?? null,
+            // The inviter cannot see this person in the list, so the refusal says why.
+            elsewhere: schools !== null
+              && user.memberships[0]?.role !== "tenant_admin"
+              && (user.memberships[0]?.institutionIds.length ?? 0) > 0
+              && !user.memberships[0]!.institutionIds.some(id => schools.includes(id)),
           }
         : null,
       open: open.get(invitee.email) ?? null,
@@ -89,13 +128,14 @@ export async function inviteMany(
     : null));
   const saved = await createInvitations(tx, tokens.flatMap((token, index) => {
     if (!token) return [];
-    const { email, name, role, subject } = invitees[index]!;
+    const { email, name, role, institutionIds, subject } = invitees[index]!;
     return [
       {
         tenantId,
         email,
         name,
         role,
+        institutionIds,
         invitedByUserId,
         tokenHash: token.tokenHash,
         expiresAt: new Date(now.getTime() + INVITATION_TTL_MS),
@@ -118,15 +158,26 @@ export async function inviteMany(
   });
 }
 
+/** Also the schools the inviter cannot see: "every school" would otherwise mean only theirs. */
+export function invitationSchools(tx: DatabaseTransaction, tenantId: string): Promise<{ id: string; name: string }[]> {
+  return acrossSchools(tx, () => listSchoolNames(tx, tenantId));
+}
+
 export function invitationMail(
-  { invitation, token }: { invitation: Pick<Invitation, "email" | "name">; token: string },
-  { tenantName, inviterName, origin }: { tenantName: string; inviterName: string | null; origin: string },
+  { invitation, token }: { invitation: Pick<Invitation, "email" | "name" | "institutionIds">; token: string },
+  { tenantName, schools, inviterName, origin }: {
+    tenantName: string;
+    /** Every school of the tenant, from `invitationSchools()`. */
+    schools: { id: string; name: string }[];
+    inviterName: string | null;
+    origin: string;
+  },
 ): QueueMailRequest["messages"][number] {
   return {
     to: invitation.email,
     template: "invitation",
     data: {
-      tenant_name: tenantName,
+      tenant_name: new Intl.ListFormat("en").format(joinedNames(invitation.institutionIds, { schools, tenantName })),
       name: invitation.name,
       ...(inviterName
         ? { inviter_name: inviterName }

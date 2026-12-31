@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { academicPeriods } from "../academic/calendar";
 import { classGroups, courses } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { schedulingSchema, slotKindEnum } from "./schema";
 
 /** The weekdays a school teaches on (ISO: 1 = Monday). A missing row means Monday to Friday. */
@@ -23,6 +23,7 @@ export const scheduleSettings = schedulingSchema.table(
   table => [
     uniqueIndex("scheduling_settings_institution_unique").on(table.tenantId, table.institutionId),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -48,6 +49,7 @@ export const timeSlots = schedulingSchema.table(
     index("scheduling_time_slots_institution_idx").on(table.tenantId, table.institutionId, table.startsAt),
     check("scheduling_time_slots_order_check", sql`${table.endsAt} > ${table.startsAt}`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -105,6 +107,7 @@ export const timetableEntries = schedulingSchema.table(
     index("scheduling_entries_course_idx").on(table.courseId),
     check("scheduling_entries_weekday_check", sql`${table.weekday} between 1 and 7`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -126,6 +129,7 @@ export const timetablePublications = schedulingSchema.table(
   table => [
     uniqueIndex("scheduling_publications_period_unique").on(table.tenantId, table.academicPeriodId),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

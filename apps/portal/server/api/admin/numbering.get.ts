@@ -1,5 +1,13 @@
 import { numberingQuerySchema, numberingResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admin"],
+    summary: "Get document numbering formats",
+  },
+});
 
 export default defineHandler(async (event) => {
   const query = await getValidatedQuery(event, numberingQuerySchema.parse);

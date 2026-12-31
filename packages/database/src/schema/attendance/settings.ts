@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { attendanceSchema, registersPerDayEnum } from "./schema";
 
 /** Register rules for one institution. A missing row means the defaults below. */
@@ -31,6 +31,7 @@ export const attendanceSettings = attendanceSchema.table(
     check("attendance_settings_window_check", sql`${table.editWindowDays} between 0 and 60`),
     check("attendance_settings_low_check", sql`${table.lowAttendancePercent} between 0 and 100`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

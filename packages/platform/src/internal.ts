@@ -5,6 +5,24 @@ export const INTERNAL_TOKEN_HEADER = "x-athena-internal-token";
 export const CLIENT_IP_HEADER = "x-athena-client-ip";
 export const CLIENT_USER_AGENT_HEADER = "x-athena-client-user-agent";
 
+/**
+ * The schools the signed-in person may work with: `all`, or ids separated by commas (empty: none). The portal
+ * sets it on every call; the services limit the database to these schools.
+ */
+export const SCHOOL_SCOPE_HEADER = "x-athena-schools";
+
+export function formatSchoolScope(schools: readonly string[] | null): string {
+  return schools
+    ? schools.join(",")
+    : "all";
+}
+
+/** `null` means every school. A call without the header comes from another service or a job, for no person. */
+export function parseSchoolScope(header: string | null): string[] | null {
+  if (header === null || header === "all") return null;
+  return header.split(",").map(id => id.trim()).filter(Boolean);
+}
+
 /** Minimum length for the shared internal service token. */
 export const INTERNAL_TOKEN_MIN_LENGTH = 32;
 

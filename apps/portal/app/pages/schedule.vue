@@ -22,8 +22,6 @@ const { can } = usePermissions();
         :items="scheduleLinks"
         :label="t('schedule.title')"
       />
-
-      <AcademicsSchoolSwitcher />
     </div>
 
     <div v-auto-animate>

@@ -2,7 +2,7 @@ import { guardianContactsRequestSchema, guardianContactsResponseSchema } from "@
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { readValidatedBody } from "nitro/h3";
-import { listGuardianContacts } from "../../../../../queries/student/family";
+import { listGuardianContacts, schoolsOf } from "../../../../../queries/student/family";
 import { getDatabase } from "../../../../../utils/db";
 
 defineRouteMeta({
@@ -26,6 +26,7 @@ export default defineHandler(async (event) => {
       name: `${row.firstName} ${row.lastName}`,
       email: row.email,
       user_id: row.userId,
+      institution_ids: schoolsOf(row),
     })),
   });
 });

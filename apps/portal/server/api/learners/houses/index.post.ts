@@ -1,5 +1,13 @@
 import { createHouseRequestSchema, houseListResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Create houses",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "learners.manage");

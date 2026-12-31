@@ -1,6 +1,14 @@
 import { revokeSessionParamsSchema, revokeSessionsResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Account"],
+    summary: "Revoke a session",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requireAuthenticatedSession(event);

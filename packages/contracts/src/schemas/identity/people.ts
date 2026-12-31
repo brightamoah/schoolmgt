@@ -20,6 +20,9 @@ export type MembershipStatus = z.infer<typeof membershipStatusSchema>;
 
 // ── Members ─────────────────────────────────────────────────────────────────────────────────────
 
+/** Schools of a member. Left empty, a tenant with one school fills it in itself. */
+export const memberSchoolsSchema = z.array(uuidV7Schema).max(200);
+
 /** A custom role held by a member. */
 export const memberCustomRoleSchema = z.object({
   id: uuidV7Schema,
@@ -33,6 +36,8 @@ export const memberSchema = z.object({
   email: z.email(),
   role: membershipRoleSchema,
   custom_roles: z.array(memberCustomRoleSchema),
+  /** Tenant administrators have every school, whatever is listed. */
+  institution_ids: z.array(uuidV7Schema),
   status: membershipStatusSchema,
   email_verified: z.boolean(),
   last_login_at: z.iso.datetime().nullable(),
@@ -72,9 +77,10 @@ export const updateMemberRequestSchema = z
   .object({
     role: assignableRoleSchema.optional(),
     status: z.enum(["active", "disabled"]).optional(),
+    institution_ids: memberSchoolsSchema.optional(),
   })
-  .refine(value => value.role !== undefined || value.status !== undefined, {
-    message: "Change the role or the status.",
+  .refine(value => value.role !== undefined || value.status !== undefined || value.institution_ids !== undefined, {
+    message: "Change the role, the status or the schools.",
   });
 
 export type UpdateMemberRequest = z.infer<typeof updateMemberRequestSchema>;
@@ -84,9 +90,10 @@ export const updateMemberWithSessionRequestSchema = z
     ...accountSessionSchema.shape,
     role: assignableRoleSchema.optional(),
     status: z.enum(["active", "disabled"]).optional(),
+    institution_ids: memberSchoolsSchema.optional(),
   })
-  .refine(value => value.role !== undefined || value.status !== undefined, {
-    message: "Change the role or the status.",
+  .refine(value => value.role !== undefined || value.status !== undefined || value.institution_ids !== undefined, {
+    message: "Change the role, the status or the schools.",
   });
 
 export const memberResponseSchema = apiEnvelopeSchema(memberSchema);
@@ -96,6 +103,8 @@ export const staffOptionSchema = z.object({
   user_id: uuidV7Schema,
   name: z.string(),
   role: membershipRoleSchema,
+  /** `null` for every school. */
+  institution_ids: z.array(uuidV7Schema).nullable(),
 });
 
 export type StaffOption = z.infer<typeof staffOptionSchema>;
@@ -124,6 +133,7 @@ export const invitationSchema = z.object({
   created_at: z.iso.datetime(),
   /** Belongs to a guardian or learner record, so its role is fixed. */
   family: z.boolean(),
+  institution_ids: z.array(uuidV7Schema),
 });
 
 export type Invitation = z.infer<typeof invitationSchema>;
@@ -144,6 +154,7 @@ export const createInvitationRequestSchema = z.object({
   email: emailSchema,
   name: z.string().trim().min(2).max(120),
   role: assignableRoleSchema,
+  institution_ids: memberSchoolsSchema.default([]),
 });
 
 export type CreateInvitationRequest = z.infer<typeof createInvitationRequestSchema>;
@@ -164,9 +175,13 @@ export const invitationRefusalSchema = z.enum([
   "ACCOUNT_DISABLED",
   "ALREADY_MEMBER",
   "GUARDIAN_NO_EMAIL",
+  "INVITATION_CLOSED",
   "INVITATION_EXISTS",
+  "MEMBER_ELSEWHERE",
   "RESEND_TOO_SOON",
   "ROLE_NOT_ALLOWED",
+  "SCHOOL_NOT_ALLOWED",
+  "SCHOOL_REQUIRED",
 ]);
 export type InvitationRefusal = z.infer<typeof invitationRefusalSchema>;
 
@@ -189,6 +204,7 @@ export const updateInvitationRequestSchema = z.object({
   email: emailSchema,
   name: z.string().trim().min(2).max(120),
   role: assignableRoleSchema.optional(),
+  institution_ids: memberSchoolsSchema.optional(),
 });
 export type UpdateInvitationRequest = z.infer<typeof updateInvitationRequestSchema>;
 export const updateInvitationWithSessionRequestSchema = updateInvitationRequestSchema.extend({
@@ -199,6 +215,26 @@ export const updateInvitationWithSessionRequestSchema = updateInvitationRequestS
 export const invitationActionWithSessionRequestSchema = accountSessionSchema.extend({
   app_url: appUrlSchema,
 });
+
+/** As many as the list of invitations shows at once. */
+export const resendInvitationsRequestSchema = z.object({
+  ids: z.array(uuidV7Schema).min(1).max(500),
+});
+export const resendInvitationsWithSessionRequestSchema = resendInvitationsRequestSchema.extend({
+  ...accountSessionSchema.shape,
+  app_url: appUrlSchema,
+});
+export const resendInvitationsResponseSchema = apiEnvelopeSchema(z.object({
+  resent: z.array(z.object({
+    id: uuidV7Schema,
+    name: z.string(),
+  })),
+  refused: z.array(z.object({
+    name: z.string(),
+    code: invitationRefusalSchema,
+  })),
+}));
+export type ResendInvitationsResponse = z.infer<typeof resendInvitationsResponseSchema>;
 
 export const invitationRevokeWithSessionRequestSchema = accountSessionSchema;
 
@@ -222,7 +258,8 @@ export const invitationPreviewSchema = z.object({
   email: z.email(),
   name: z.string(),
   role: membershipRoleSchema,
-  tenant_name: z.string(),
+  /** The schools chosen for the person, or the organisation when that is all of them. */
+  school_names: z.array(z.string()).min(1),
   /** False when the address already has a verified account: the invitee signs in with it. */
   needs_password: z.boolean(),
   expires_at: z.iso.datetime(),

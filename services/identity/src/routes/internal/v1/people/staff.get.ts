@@ -5,6 +5,7 @@ import { getValidatedQuery } from "nitro/h3";
 import { listActiveStaff } from "../../../../queries/identity/memberships";
 import { requirePermission, requireSessionUser } from "../../../../utils/accountSession";
 import { getDatabase } from "../../../../utils/db";
+import { schoolScopeOf } from "../../../../utils/schools";
 
 defineRouteMeta({
   openAPI: {
@@ -35,7 +36,12 @@ export default defineHandler(async (event) => {
       const membership = row.memberships[0];
       return membership
         ? [
-            { user_id: row.id, name: row.name, role: membership.role },
+            {
+              user_id: row.id,
+              name: row.name,
+              role: membership.role,
+              institution_ids: schoolScopeOf(membership),
+            },
           ]
         : [];
     }),

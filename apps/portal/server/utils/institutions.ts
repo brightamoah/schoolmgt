@@ -36,7 +36,7 @@ export async function listTenantInstitutions(event: RequestEvent, tenantId: stri
 
 /**
  * Institution ids arrive from the browser: confirm the institution belongs to the signed-in
- * tenant before any academic call uses it.
+ * tenant, and is one of the schools of this person, before any academic call uses it.
  */
 export async function requireInstitution(
   event: RequestEvent,
@@ -51,7 +51,8 @@ export async function requireInstitution(
     institution = await find();
   }
 
-  if (!institution) {
+  // The same answer as for a school that does not exist.
+  if (!institution || !mayUseSchool(event, institution.id)) {
     throw createError({
       status: 404,
       statusText: "INSTITUTION_NOT_FOUND",

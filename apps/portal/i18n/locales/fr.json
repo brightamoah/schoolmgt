@@ -50,6 +50,9 @@
     "previous": "Précédent",
     "next": "Suivant",
     "pickDate": "Choisissez une date",
+    "pickTime": "Choisissez une heure",
+    "hour": "Heure",
+    "minute": "Procès-verbal",
     "clearDate": "Effacer la date",
     "print": "Imprimer",
     "refresh": "Actualiser cette page",
@@ -780,7 +783,31 @@
         "courses": "Matières",
         "classes": "Cours"
       },
-      "partialError": "Certaines sections du tableau de bord n'ont pas pu être chargées. Veuillez réessayer dans quelques instants."
+      "partialError": "Certaines sections du tableau de bord n'ont pas pu être chargées. Veuillez réessayer dans quelques instants.",
+      "allSchools": {
+        "title": "Toutes les écoles",
+        "loadError": "Les établissements scolaires n'ont pas pu être chargés.",
+        "failed": "{names} n'a pas pu être chargé ; ces données ne sont donc pas prises en compte dans les totaux.",
+        "learners": "Apprenants",
+        "learnersMeta": "{count} dans une classe",
+        "classes": "Cours",
+        "classesMeta": "à l'école {count} | dans les écoles {count}",
+        "attendance": "Présences d'aujourd'hui",
+        "attendanceMeta": "{submitted} sur {total} registres soumis",
+        "owed": "Frais dus",
+        "collected": "Frais perçus",
+        "learnersChart": "Élèves par établissement scolaire",
+        "attendanceChart": "Présence aujourd'hui, par établissement scolaire",
+        "feesChart": "Frais par établissement ({currency})",
+        "noAttendance": "Aucune inscription pour l'instant aujourd'hui",
+        "noAttendanceHint": "Le taux s'affiche dès qu'un établissement scolaire transmet son premier registre.",
+        "noLearners": "Aucun apprenant pour l'instant",
+        "noLearnersHint": "Ouvrir une école pour accueillir ses premiers élèves.",
+        "table": "Écoles",
+        "school": "École",
+        "rate": "Présences d'aujourd'hui",
+        "open": "Choisissez une école pour y travailler"
+      }
     },
     "mail": {
       "title": "E-mail de l'établissement",
@@ -804,7 +831,7 @@
       "testSubmit": "Envoyer l'e-mail de test",
       "testing": "Envoi…",
       "testSuccess": "E-mail de test envoyé via la configuration SMTP {source}.",
-      "testLog": "E-mail de test affiché dans le journal de développement ; SMTP n'est disponible que sur Cloudflare.",
+      "testLog": "Non envoyé : il s'agit d'un serveur de développement dépourvu de serveur de messagerie, ou bien l'adresse est fictive. Le message s'affiche dans le terminal.",
       "testError": "Le test SMTP a échoué.",
       "loadError": "Impossible de charger les paramètres d'e-mail.",
       "loading": "Chargement des paramètres d'e-mail…",
@@ -1279,7 +1306,12 @@
     "NUMBERS_USED": "Les nombres suivants ont tous déjà été utilisés. Choisissez un nombre suivant plus élevé.",
     "CHANGE_ID_USED": "Cette modification ne pouvait pas être distinguée d'une autre. Répétez la modification.",
     "CHANGE_OF_SOMEONE_ELSE": "C'est quelqu'un d'autre qui a effectué cette modification sur cet appareil. Cette personne doit se connecter pour l'envoyer.",
-    "TEACHER_NOT_FOUND": "Cette personne ne figure pas sur la liste des enseignants."
+    "TEACHER_NOT_FOUND": "Cette personne ne figure pas sur la liste des enseignants.",
+    "MEMBER_ELSEWHERE": "Cette personne est déjà inscrite dans un autre établissement scolaire ici. Demandez à un responsable des inscriptions d'ajouter votre établissement.",
+    "SCHOOL_NOT_ALLOWED": "Cela concerne également un établissement scolaire dont vous ne faites pas partie. Renseignez-vous auprès d'un responsable des locations.",
+    "SCHOOL_REQUIRED": "Choisissez au moins un établissement scolaire pour cette personne.",
+    "EVERY_SCHOOL_NEEDED": "Cela concerne toutes les écoles d'ici. Demandez à un responsable des locations.",
+    "TENANT_ADMIN_NEEDED": "Seul un administrateur de locataires peut ajouter un autre établissement scolaire."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -1790,13 +1822,19 @@
         "centered": {
           "label": "Papier à en-tête",
           "description": "Logo et nom de l'établissement au centre"
+        },
+        "modern": {
+          "label": "Moderne",
+          "description": "Barre d'accent en haut, cartes de résumé et tableau nuancé"
         }
       },
-      "paper": "Format du papier",
+      "paper": "Format du papier (factures)",
       "papers": {
         "a4": "A4",
         "a5": "A5 (la moitié d'un A4)",
-        "letter": "Format US Letter"
+        "letter": "Format US Letter",
+        "a6": "A6 (quart d'A4)",
+        "thermal_80": "Rouleau de reçu 80 mm"
       },
       "show_logo": "Afficher le logo",
       "show_contact": "Afficher l'adresse et les coordonnées",
@@ -1811,14 +1849,20 @@
       "sample": {
         "title": "Frais d'inscription pour le 1er trimestre",
         "learner": "Ama Mensah",
-        "class": "CM1"
+        "class": "CM1",
+        "paidBy": "Kofi Mensah"
       },
       "accent_color": "Couleur principale",
       "paid_color": "Montant versé",
       "balance_color": "Solde restant dû",
       "schoolColour": "Couleur de l'école",
       "defaultPaid": "Vert",
-      "defaultBalance": "Rouge"
+      "defaultBalance": "Rouge",
+      "previewKind": {
+        "invoice": "Facture",
+        "receipt": "Reçu"
+      },
+      "receiptPaper": "Format du papier (reçus)"
     },
     "numbering": {
       "title": "Numérotation",
@@ -2317,7 +2361,8 @@
         "name": "Nom",
         "role": "Fonction",
         "status": "Statut",
-        "lastLogin": "Dernière connexion"
+        "lastLogin": "Dernière connexion",
+        "schools": "Écoles"
       },
       "never": "Jamais",
       "you": "Toi",
@@ -2355,6 +2400,11 @@
     },
     "invitations": {
       "invite": "Inviter des personnes",
+      "mail": {
+        "waiting": "L'e-mail est en cours d'envoi.",
+        "retrying": "L'e-mail n'a pas encore pu être envoyé ; une nouvelle tentative est en cours.",
+        "failed": "L'e-mail n'a pas été envoyé."
+      },
       "showClosed": "Afficher les acceptations et les révocations",
       "empty": {
         "title": "Aucune invitation en attente",
@@ -2370,6 +2420,16 @@
       "expires": "Expiration {date}",
       "sentAt": "Envoyé {date}",
       "resend": "Renvoyer",
+      "resendAll": "Renvoyer les messages non envoyés ({count})",
+      "resendConfirm": {
+        "title": "Envoyer à nouveau l'invitation à {name} ?",
+        "description": "Un nouveau lien redirige vers {email}. Le lien figurant dans l'e-mail précédent ne fonctionne plus."
+      },
+      "resendAllConfirm": {
+        "title": "Renvoyer l'invitation {count} ? | Renvoyer l'invitation {count} ? | Renvoyer les invitations {count} ?",
+        "description": "Toutes les personnes dont l'e-mail n'a pas été envoyé reçoivent un nouveau lien. Les liens précédents ne fonctionnent plus."
+      },
+      "notResent": "{count} : l'invitation n'a pas été renvoyée | {count} : l'invitation n'a pas été renvoyée | {count} : les invitations n'ont pas été renvoyées",
       "revoke": "Révoquer",
       "revokeConfirm": {
         "title": "Annuler l'invitation de {email} ?",
@@ -2430,6 +2490,11 @@
         "namePlaceholder": "Par exemple, le service des frais",
         "about": "À quoi ça sert ?"
       }
+    },
+    "schools": {
+      "label": "Écoles",
+      "description": "Ils ne s'intéressent qu'à ces écoles et ne travaillent qu'avec elles.",
+      "required": "Choisissez au moins un établissement scolaire."
     }
   },
   "learners": {
@@ -3746,7 +3811,7 @@
     "receipt": {
       "title": "Reçu de paiement",
       "amount": "Montant reçu",
-      "owed": "Toujours en attente de paiement aujourd'hui",
+      "owed": "Solde restant",
       "print": "Imprimer le reçu",
       "back": "Retour au compte",
       "reversed": "Ce paiement a été annulé",
@@ -3755,8 +3820,9 @@
       "for": "Reçu pour",
       "from": "Reçu de",
       "paidFor": "Payé par",
-      "credit": "Conservé à titre d'avoir pour la prochaine facture",
-      "thanks": "Merci pour votre paiement. Conservez ce reçu comme justificatif."
+      "credit": "Solde créditeur",
+      "thanks": "Conservez ce reçu comme preuve de paiement.",
+      "details": "Détails du paiement"
     },
     "discount": {
       "action": "Accorder une remise",
@@ -4240,6 +4306,8 @@
       "description": "Les jours où l'école assure des cours, ainsi que les cours et les pauses de chaque journée.",
       "weekdays": "Les jours d'école",
       "kind": "Type",
+      "duration": "Durée",
+      "timesHint": "Si vous modifiez une date de début, une date de fin ou une durée, toutes les périodes suivantes sont décalées en conséquence.",
       "kinds": {
         "lesson": "Leçon",
         "break": "Pause",
@@ -4963,7 +5031,23 @@
       },
       "people_invitations_resend_post": {
         "title": "Invitation renvoyée",
-        "description": "Le lien précédent ne fonctionne plus."
+        "description": "Le nouveau lien va vous être envoyé par e-mail. L'ancien ne fonctionne plus."
+      },
+      "people_invitations_resend_post_one": {
+        "title": "Invitation renvoyée",
+        "description": "{name} reçoit un nouveau lien par e-mail."
+      },
+      "people_invitations_resend_post_many": {
+        "title": "Les invitations ont été renvoyées",
+        "description": "{count} personnes reçoivent un nouveau lien par e-mail."
+      },
+      "people_invitations_resend_post_some": {
+        "title": "Certains n'ont pas été renvoyés",
+        "description": "Renvoyé : {count}. Non envoyé : {refused}."
+      },
+      "people_invitations_resend_post_nobody": {
+        "title": "Rien n'a été renvoyé",
+        "description": "Les raisons sont indiquées au-dessus des invitations."
       },
       "people_invitations_revoke_post": {
         "title": "Invitation annulée",
@@ -5409,7 +5493,8 @@
     "digits": "par exemple 5",
     "subjectsTaught": "par exemple : mathématiques, sciences intégrées",
     "classesTaught": "par exemple : JHS 1 A, JHS 2 B",
-    "staffMany": "Sélectionnez une ou plusieurs personnes"
+    "staffMany": "Sélectionnez une ou plusieurs personnes",
+    "minutes": "par exemple 40"
   },
   "confirm": {
     "confirm": {
@@ -5664,7 +5749,8 @@
       "code": "Court et sans espaces. Il identifie l'entrée ; ainsi, un nouveau code crée une nouvelle entrée.",
       "timezone": "par exemple : Afrique/Accra",
       "website": "par exemple : https://school.edu.gh",
-      "current": "Cochez « Oui » pour l'année en cours. Les années suivantes sont mises à jour sur la page « Calendrier »."
+      "current": "Cochez « Oui » pour l'année en cours. Les années suivantes sont mises à jour sur la page « Calendrier ».",
+      "schools": "Laissez ce champ vide pour cet établissement. Choisissez un autre établissement dans la liste ou saisissez-en plusieurs en les séparant par des virgules."
     },
     "languages": {
       "en": "Anglais",
@@ -5723,7 +5809,8 @@
       "year_change": "Une clause qui ne figure pas dans la liste des conditions ne serait pas couverte par ces dates."
     },
     "notes": {
-      "other_role": "Cette personne fait déjà partie de votre équipe, mais occupe un autre poste. Modifiez cette information dans la rubrique « Personnel »."
+      "other_role": "Cette personne fait déjà partie de votre équipe, mais occupe un autre poste. Modifiez cette information dans la rubrique « Personnel ».",
+      "other_school": "Il travaille déjà dans un autre établissement de la région. Ajoutez cet établissement dans la rubrique « Personnes », « Membres »."
     },
     "schoolFirst": {
       "title": "La fiche scolaire passe en premier",
@@ -5746,6 +5833,10 @@
       "learners": "Aucun apprenant à ajouter. | Ensuite, vérifiez l'apprenant figurant dans ce fichier. | Ensuite, vérifiez les apprenants {count} figurant dans ce fichier.",
       "continue": "Continuer avec les apprenants",
       "open": "Voir {list}"
+    },
+    "thisSchool": "Cette école",
+    "hints": {
+      "schools": "« Vide » désigne cette école"
     }
   },
   "audience": {
@@ -6129,6 +6220,16 @@
     "menu": {
       "works": "Fonctionne sans Internet",
       "needsInternet": "Nécessite une connexion Internet"
+    }
+  },
+  "schoolMenu": {
+    "label": "En cours : {name}. Choisissez un autre établissement",
+    "all": "Toutes les écoles",
+    "search": "Rechercher des établissements scolaires",
+    "unsaved": {
+      "title": "Changer d'école sans enregistrer ?",
+      "description": "Les modifications que vous n'avez pas enregistrées sur cette page seront perdues.",
+      "confirm": "Changer quand même"
     }
   }
 }

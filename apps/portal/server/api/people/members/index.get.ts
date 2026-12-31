@@ -1,5 +1,13 @@
 import { memberListQuerySchema, memberListResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["People"],
+    summary: "List staff and members",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "people.view");

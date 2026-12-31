@@ -1,5 +1,13 @@
 import { operatorChallengeResponseSchema, operatorLoginRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Owner Console"],
+    summary: "Sign in to the owner console",
+  },
+});
 
 /** First step into the owner console; the answer is always a challenge for the code. */
 export default defineHandler(async (event) => {

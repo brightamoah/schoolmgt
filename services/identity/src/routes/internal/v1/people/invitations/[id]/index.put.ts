@@ -6,9 +6,10 @@ import { findInvitationById, revokeInvitation } from "../../../../../../queries/
 import { findRoleOverride } from "../../../../../../queries/identity/roles";
 import { requirePermission, requireSessionUser } from "../../../../../../utils/accountSession";
 import { getDatabase } from "../../../../../../utils/db";
-import { invitationMail, inviteMany } from "../../../../../../utils/invitations";
+import { invitationMail, invitationSchools, inviteMany } from "../../../../../../utils/invitations";
 import { sendAuthMails } from "../../../../../../utils/notify";
 import { invitationStatus, toInvitation } from "../../../../../../utils/people";
+import { requireSchools, resolveSchools } from "../../../../../../utils/schools";
 import { requireOpenTenant, requireTenantOrigin } from "../../../../../../utils/tenantAccess";
 
 defineRouteMeta({
@@ -32,6 +33,7 @@ defineRouteMeta({
 
 const refusals: Record<string, string> = {
   ALREADY_MEMBER: "This person is already a member of the institution.",
+  MEMBER_ELSEWHERE: "This person already belongs to another school here. Ask a tenant administrator to add your school.",
   ACCOUNT_DISABLED: "This person's account is disabled. An administrator can enable it under People.",
   INVITATION_EXISTS: "This email address already has an open invitation.",
 };
@@ -51,7 +53,7 @@ export default defineHandler(async (event) => {
   const tenant = await requireOpenTenant(db, input.tenant_id);
 
   const result = await withTenant(db, tenant.id, async (tx) => {
-    const { user: actor, membership, permissions } = await requireSessionUser(tx, input.session_id, tenant.id);
+    const { user: actor, membership, permissions, schools } = await requireSessionUser(tx, input.session_id, tenant.id);
     requirePermission(permissions, "people.manage");
 
     const existing = await findInvitationById(tx, tenant.id, params.id);
@@ -64,6 +66,7 @@ export default defineHandler(async (event) => {
     }
     const status = invitationStatus(existing);
     if (status !== "pending" && status !== "expired") throw closed();
+    requireSchools(schools, existing.institutionIds);
 
     const subject = existing.subjectType && existing.subjectId
       ? { type: existing.subjectType, id: existing.subjectId }
@@ -91,13 +94,24 @@ export default defineHandler(async (event) => {
     }
     const origin = await requireTenantOrigin(tx, tenant.id, input.app_url);
 
+    // A family's schools follow from the learner; tenant administrators have all.
+    const institutionIds = subject
+      ? existing.institutionIds
+      : role === "tenant_admin"
+        ? []
+        : await resolveSchools(tx, tenant.id, {
+            scope: schools,
+            requested: input.institution_ids ?? existing.institutionIds,
+          });
+
     // Accepted or revoked in the meantime: the conditional update decides who was first.
     if (!await revokeInvitation(tx, tenant.id, existing.id)) throw closed();
-    const [outcome] = await inviteMany(tx, { tenantId: tenant.id, invitedByUserId: actor.id }, [
+    const [outcome] = await inviteMany(tx, { tenantId: tenant.id, invitedByUserId: actor.id, schools }, [
       {
         email: input.email,
         name: input.name,
         role: role as NonNullable<typeof input.role>,
+        institutionIds,
         ...(subject
           ? { subject }
           : {}),
@@ -112,16 +126,22 @@ export default defineHandler(async (event) => {
     }
     return {
       outcome,
+      schools: await invitationSchools(tx, tenant.id),
       origin,
       inviterName: actor.name,
       previousEmail: existing.email,
     };
   });
 
-  const { outcome, origin, inviterName, previousEmail } = result;
+  const { outcome, schools, origin, inviterName, previousEmail } = result;
   const { invitation } = outcome;
   sendAuthMails(event, tenant.id, [
-    invitationMail(outcome, { tenantName: tenant.name, inviterName, origin }),
+    invitationMail(outcome, {
+      tenantName: tenant.name,
+      schools,
+      inviterName,
+      origin,
+    }),
   ]);
 
   return updatedInvitationResponseSchema.parse({

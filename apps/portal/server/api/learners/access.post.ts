@@ -1,6 +1,14 @@
 import type { GrantFamilyAccessResponse } from "@athena/contracts";
 import { familySubjectStateResponseSchema, grantFamilyAccessRequestSchema, inviteFamilyResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { createError, defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Grant family portal access",
+  },
+});
 
 /** Gives a guardian or learner portal access: links an existing account or emails an invitation. */
 export default defineHandler(async (event): Promise<GrantFamilyAccessResponse> => {
@@ -35,6 +43,7 @@ export default defineHandler(async (event): Promise<GrantFamilyAccessResponse> =
       body: {
         ...input,
         name: subject.name,
+        institution_ids: subject.institution_ids,
         tenant_id: session.tenant.id,
         session_id: session.sessionId,
         app_url: getTenantAppUrl(event, await resolveTenant(event)),

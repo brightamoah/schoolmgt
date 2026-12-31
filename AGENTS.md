@@ -87,8 +87,11 @@ These rules are mandatory for all code in this repository. They are also reflect
 
 1. **Import explicitly.** Services: `defineHandler`, `defineMiddleware`, `definePlugin`, `HTTPError` and
    `defineRouteMeta` from `nitro`, request helpers from `nitro/h3`, `useRuntimeConfig` from
-   `nitro/runtime-config`. Portal server code: everything from `nuxt/server`, and
-   `getValidatedRouterParams` from `nitro/h3`. Never import from `nitropack` or `h3`.
+   `nitro/runtime-config`, `useKV` from `nitro/kv` (never deprecated `useStorage` / `nitro/storage`).
+   Portal server code: everything from `nuxt/server`, `defineRouteMeta` (and middleware/error helpers)
+   from `nitro`, `useKV` from `nitro/kv`, and `getValidatedRouterParams` from `nitro/h3`. Never
+   import from `nitropack` or `h3`. Every portal API route in `apps/portal/server/api/**` declares
+   `defineRouteMeta({ openAPI: { tags: ["..."], summary: "..." } })` so `/docs` stays grouped.
 2. **Errors have `status` and `statusText`**, never `statusCode` / `statusMessage`: `statusText` is the
    `UPPER_SNAKE` code, `message` the plain sentence, `data.params` the facts.
 3. Use the web request: `event.req.method`, `event.url.pathname`, `event.res.status`, `event.res.headers`.
@@ -256,7 +259,8 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     dark mode. Learner photos are shown with `<LearnersAvatar>`, never a bare `UAvatar`.
 25. **The schedule has its own colours.** `subjectTone()` and `activityCategoryUi` in
     `app/utils/schedule.ts` set `--tone`; use it through `bg-tone`, `text-tone` (icons) and
-    `text-tone-strong` (words), always with the name beside the colour. Do not use tones elsewhere.
+    `text-tone-strong` (words), always with the name beside the colour. Do not use tones elsewhere. A subject's colour comes
+    from its id (`generateColor()`): `bg-tone-solid` with `text-ink-highlighted`. Times use `<FormTimePicker>`.
 26. **Important actions ask first.** Every edit calls `useConfirmSave()` before its request
     (`if (item && !(await confirmSave(item.name))) return;`). Deleting, publishing, closing, payments and
     anything hard to undo use `useConfirm()` with the matching `type` (`confirm`, `delete`, `warning`,
@@ -329,7 +333,8 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     Labels stay short enough for one line at 360 px, and touch targets are at least 36 px.
 42. **Mail goes through the queue.** Portal code uses `sendNotices()` for families (`server/utils/notices.ts`) or
     `queueMail()`; identity uses `sendAuthMail()`. Only call `mail/send` when somebody waits for the mail server's
-    answer. Addresses stay on the server. Say that emails are on their way, never that they arrived.
+    answer. An email about a school carries that school's name (`institution.name`), not the organisation's; only account mail
+    (passwords, verification) uses the organisation. Addresses stay on the server. Say that emails are on their way, never that they arrived.
     An invoice is drawn by `invoiceSheet.vue` on screen and by `services/notification/src/utils/pdf/invoice.ts` in
     emails: change both together. Emails greet first (`greetingHtml()`), then say why they were sent, then give a short
     summary; full details belong in the attached document. Fonts are `FONT` in `emailLayout.ts`. Invoice and receipt numbers only come from `takeNumbers()`.
@@ -431,6 +436,11 @@ stage 1 of `docs/plans/roadmap/feature-roadmap.md`. Registers and marks use them
 5. **The owner console is separate from every school.** Its routes live under `/api/platform` and call
    `requireOperator` in identity; its tables (schema `platform`) are read and written only inside
    `withConsole(db, tx => …)`. A school's account, role or page never leads there.
+6. **People belong to schools.** Only tenant administrators have every school of a tenant. A table with `institution_id` gets
+   `schoolScopePolicy()`, one with `learner_id` `learnerScopePolicy()`, beside `tenantIsolationPolicy`; a portal route that takes
+   a school calls `requireInstitution()`; what all schools share (organisation, email, roles, audit log) also calls
+   `requireEverySchool()`, and `canEverywhere()` or `everySchool: true` in the app. The school people work on is chosen in the
+   header (`<AppSchoolMenu>`) and read with `useCurrentInstitution()`; pages never add a switcher.
 
 ## Tests
 

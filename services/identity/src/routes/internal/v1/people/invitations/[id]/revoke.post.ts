@@ -5,6 +5,7 @@ import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { findInvitationById, revokeInvitation } from "../../../../../../queries/identity/invitations";
 import { requirePermission, requireSessionUser } from "../../../../../../utils/accountSession";
 import { getDatabase } from "../../../../../../utils/db";
+import { requireSchools } from "../../../../../../utils/schools";
 
 defineRouteMeta({
   openAPI: {
@@ -27,16 +28,19 @@ export default defineHandler(async (event) => {
   const db = getDatabase(event);
 
   await withTenant(db, input.tenant_id, async (tx) => {
-    const { permissions } = await requireSessionUser(tx, input.session_id, input.tenant_id);
+    const { permissions, schools } = await requireSessionUser(tx, input.session_id, input.tenant_id);
     requirePermission(permissions, "people.manage");
 
-    if (!(await findInvitationById(tx, input.tenant_id, params.id))) {
+    const existing = await findInvitationById(tx, input.tenant_id, params.id);
+    if (!existing) {
       throw new HTTPError({
         status: 404,
         statusText: "INVITATION_NOT_FOUND",
         message: "This invitation does not exist.",
       });
     }
+
+    requireSchools(schools, existing.institutionIds);
 
     if (!(await revokeInvitation(tx, input.tenant_id, params.id))) {
       throw new HTTPError({

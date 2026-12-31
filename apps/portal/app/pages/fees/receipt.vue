@@ -22,6 +22,17 @@ const { data: designData, status: designStatus } = useCachedFetch<{ data: Invoic
   query: { institution_id: institution.id },
 });
 const account = computed<LearnerAccount | null>(() => data.value?.data ?? null);
+const receiptPaper = computed(() => designData.value?.data.receipt_paper_size ?? "a5");
+const receiptPdf = computed(() => receiptPdfOptions(receiptPaper.value));
+useHead({
+  style: [
+    {
+      key: "receipt-paper",
+      innerHTML: computed<string>(() => `@page { size: ${PAPER[receiptPaper.value].css}; margin: 0; }`),
+      tagPriority: "low",
+    },
+  ],
+});
 const payment = computed<Payment | null>(() =>
   account.value?.payments.find(item => item.id === route.query.payment) ?? null);
 const loading = computed<boolean>(() => ((status.value === "pending" || status.value === "idle") && !data.value)
@@ -44,7 +55,7 @@ const loading = computed<boolean>(() => ((status.value === "pending" || status.v
       <AppPdfActions
         v-if="payment"
         sheets=".sheet-frame > .sheet"
-        :options="{ paper: 'a5', fillPage: true }"
+        :options="receiptPdf"
         :name="`${payment.receipt_number} ${payment.learner.name}`"
       />
     </div>
@@ -67,7 +78,7 @@ const loading = computed<boolean>(() => ((status.value === "pending" || status.v
       <FeesSheetFrame
         v-else-if="payment && account"
         key="receipt"
-        paper="a5"
+        :paper="receiptPaper"
       >
         <FeesReceipt
           :payment="payment"

@@ -13,7 +13,15 @@ import {
   setupRecordsQuerySchema,
   setupRecordsResponseSchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admin"],
+    summary: "Get current school setup snapshot",
+  },
+});
 
 /** One page of members is at most this long. */
 const MEMBER_PAGE = 100;
@@ -51,7 +59,7 @@ async function listStaff(event: RequestEvent, tenantId: string, sessionId: strin
   return [
     ...people,
     ...invitations.data,
-  ].map(({ email, name, role }) => ({ email, name, role }));
+  ].map(({ email, name, role, institution_ids }) => ({ email, name, role, institution_ids }));
 }
 
 /** What the school has now, to fill in the setup template and to compare a file with. */

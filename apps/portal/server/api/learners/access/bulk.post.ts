@@ -5,7 +5,15 @@ import {
   inviteGuardiansIdentityResponseSchema,
   inviteGuardiansRequestSchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Grant family portal access in bulk",
+  },
+});
 
 /** Invites many guardians at the addresses on their records. The emails go to the queue. */
 export default defineHandler(async (event): Promise<InviteGuardiansResponse> => {
@@ -38,7 +46,12 @@ export default defineHandler(async (event): Promise<InviteGuardiansResponse> => 
       return [];
     }
     return [
-      { subject_id: contact.id, name: contact.name, email: email.data },
+      {
+        subject_id: contact.id,
+        name: contact.name,
+        email: email.data,
+        institution_ids: contact.institution_ids,
+      },
     ];
   });
 

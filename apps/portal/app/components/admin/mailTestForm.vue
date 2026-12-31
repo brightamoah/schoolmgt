@@ -23,11 +23,14 @@ const purposeItems = computed<SelectMenuItem[]>(() =>
 const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
 const successMessage = ref<string>("");
+/** Development only: the message was printed instead of sent. */
+const notSent = ref<boolean>(false);
 
 async function submit() {
   pending.value = true;
   errorMessage.value = "";
   successMessage.value = "";
+  notSent.value = false;
 
   try {
     const result = await $fetch<{ data: MailDeliveryResult }>("/api/admin/mail-settings/test", {
@@ -35,9 +38,8 @@ async function submit() {
       body: { to: state.to, purpose: state.purpose },
     });
 
-    successMessage.value = result.data.delivered
-      ? t("admin.mail.testSuccess", { source: result.data.source })
-      : t("admin.mail.testLog");
+    if (result.data.delivered) successMessage.value = t("admin.mail.testSuccess", { source: result.data.source });
+    else notSent.value = true;
   }
   catch (error) {
     errorMessage.value = messageFromError(error, t("admin.mail.testError"));
@@ -59,6 +61,14 @@ async function submit() {
       variant="subtle"
       icon="i-lucide-send"
       :title="successMessage"
+    />
+
+    <UAlert
+      v-if="notSent"
+      color="warning"
+      variant="subtle"
+      icon="i-lucide-triangle-alert"
+      :title="t('admin.mail.testLog')"
     />
 
     <UAlert

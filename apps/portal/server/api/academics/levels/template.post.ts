@@ -2,7 +2,15 @@ import {
   educationLevelListResponseSchema,
   levelTemplateRequestSchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Academics"],
+    summary: "Apply education level template",
+  },
+});
 
 /**
  * Creates an institution's first set of levels from the list the admin confirmed (suggested from

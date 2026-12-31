@@ -136,3 +136,26 @@ export type Dashboard = z.infer<typeof dashboardSchema>;
 export const dashboardResponseSchema = apiEnvelopeSchema(dashboardSchema);
 
 export type DashboardResponse = z.infer<typeof dashboardResponseSchema>;
+
+/** One school in the summary of all schools. Its figures are null when they could not be loaded. */
+export const schoolFiguresSchema = z.object({
+  institution_id: uuidV7Schema,
+  name: z.string(),
+  code: z.string(),
+  currency: z.string().length(3),
+  figures: z.object({
+    learners: z.number().int().nonnegative(),
+    enrolled: z.number().int().nonnegative(),
+    classes: z.number().int().nonnegative(),
+    /** Learners on the registers taken today, and how many of them came. */
+    expected: z.number().int().nonnegative(),
+    attended: z.number().int().nonnegative(),
+    registers: z.number().int().nonnegative(),
+    submitted: z.number().int().nonnegative(),
+    billed_minor: z.number().int(),
+    collected_minor: z.number().int(),
+    owed_minor: z.number().int(),
+  }).nullable(),
+});
+export type SchoolFigures = z.infer<typeof schoolFiguresSchema>;
+export type AllSchoolsResponse = { data: SchoolFigures[] };

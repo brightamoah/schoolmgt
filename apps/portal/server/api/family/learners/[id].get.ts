@@ -4,8 +4,16 @@ import {
   familyOverviewResponseSchema,
   idParamsSchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Family"],
+    summary: "Get family learner details",
+  },
+});
 
 /** One linked learner: published results, attendance and fees in one response. */
 export default defineHandler(async (event): Promise<{ data: FamilyPage }> => {

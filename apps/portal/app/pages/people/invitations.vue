@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import type { Invitation, InvitationListResponse, InvitationStatus } from "@athena/contracts";
+import type { Invitation, InvitationListWithMailResponse, InvitationStatus, MailProgress, ResendInvitationsResponse } from "@athena/contracts";
 import type { BadgeProps, DropdownMenuItem } from "@nuxt/ui";
+import { useTimeoutFn } from "@vueuse/core";
 
 const { t, locale } = useI18n();
 const optimistic = useOptimistic();
@@ -18,15 +19,80 @@ function edit(invitation: Invitation) {
   editOpen.value = true;
 }
 
-const { data, status, error, refresh } = useCachedFetch<InvitationListResponse>("/api/people/invitations", {
+const { data, status, error, refresh } = useCachedFetch<InvitationListWithMailResponse>("/api/people/invitations", {
   key: () => `people-invitations-${showClosed.value}`,
   query: {
     include_closed: computed(() => String(showClosed.value)),
   },
+  // Emails are sent in the background, while nobody saves anything here.
+  live: true,
 });
 
 const invitations = computed<Invitation[]>(() => data.value?.data ?? []);
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);
+
+function mailOf(invitation: Invitation): MailProgress | undefined {
+  return data.value?.mail?.[invitation.id];
+}
+
+/** Sent again just now, with the time of the email before: the list may still know only that one. */
+const resent = ref<Record<string, string | null>>({});
+function awaitsNewMail(invitation: Invitation): boolean {
+  const before = resent.value[invitation.id];
+  return before !== undefined && (mailOf(invitation)?.created_at ?? null) === before;
+}
+
+type MailNote = { text: string; reason: string | null; look: string };
+/** What there is to say about the email of an open invitation. Nothing once it was sent. */
+function mailNote(invitation: Invitation): MailNote | null {
+  if (awaitsNewMail(invitation)) {
+    return {
+      text: t("people.invitations.mail.waiting"),
+      reason: null,
+      look: "text-muted",
+    };
+  }
+  const mail = mailOf(invitation);
+  if (!mail || mail.status === "sent" || (invitation.status !== "pending" && invitation.status !== "expired")) return null;
+  if (mail.status === "failed") {
+    return {
+      text: t("people.invitations.mail.failed"),
+      reason: mail.last_error,
+      look: "text-error",
+    };
+  }
+  return mail.last_error
+    ? {
+        text: t("people.invitations.mail.retrying"),
+        reason: mail.last_error,
+        look: "text-warning",
+      }
+    : {
+        text: t("people.invitations.mail.waiting"),
+        reason: null,
+        look: "text-muted",
+      };
+}
+
+// A new email is sent within seconds, so the list looks again a few times while one is on its way.
+const LOOK_AGAIN_MS = 4000;
+const MAX_LOOKS = 5;
+const looks = ref<number>(0);
+const underway = computed<boolean>(() => invitations.value.some((invitation) => {
+  if (awaitsNewMail(invitation)) return true;
+  const mail = mailOf(invitation);
+  return mail?.last_error === null && (mail.status === "queued" || mail.status === "sending");
+}));
+const { start: lookAgain } = useTimeoutFn(async () => {
+  looks.value += 1;
+  await refresh();
+}, LOOK_AGAIN_MS, { immediate: false });
+watch(data, () => {
+  if (import.meta.server) return;
+  if (!underway.value) looks.value = 0;
+  else if (looks.value < MAX_LOOKS) lookAgain();
+  else resent.value = {};
+}, { immediate: true });
 
 const STATUS_COLOR: Record<InvitationStatus, BadgeProps["color"]> = {
   pending: "info",
@@ -35,9 +101,60 @@ const STATUS_COLOR: Record<InvitationStatus, BadgeProps["color"]> = {
   revoked: "neutral",
 };
 
+/** Longer than any email needs, so one that still waits is stuck. */
+const STUCK_AFTER_MS = 2 * 60 * 1000;
+/** Open invitations whose email did not go out, except those being sent right now. */
+const unsent = computed<Invitation[]>(() => invitations.value.filter((invitation) => {
+  const mail = mailOf(invitation);
+  if (!mail || mail.status === "sent" || awaitsNewMail(invitation)) return false;
+  if (invitation.status !== "pending" && invitation.status !== "expired") return false;
+  return mail.last_error !== null || Date.now() - Date.parse(mail.created_at) > STUCK_AFTER_MS;
+}));
+const refused = ref<ResendInvitationsResponse["data"]["refused"]>([]);
+
+/** Says at once that the emails are on their way, and looks until the list knows it too. */
+function watchNewMail(ids: string[]) {
+  resent.value = {
+    ...resent.value,
+    ...Object.fromEntries(ids.map(id => [id, data.value?.mail?.[id]?.created_at ?? null])),
+  };
+  looks.value = 0;
+  void refresh();
+}
+
 async function resend(invitation: Invitation) {
-  const result = await run(() => $fetch<{ data: Invitation }>(`/api/people/invitations/${invitation.id}/resend`, { method: "POST" }));
-  if (result) void refresh();
+  await confirm({
+    icon: "i-lucide-send",
+    title: t("people.invitations.resendConfirm.title", { name: invitation.name }),
+    description: t("people.invitations.resendConfirm.description", { email: invitation.email }),
+    confirmLabel: t("people.invitations.resend"),
+    action: async () => {
+      const result = await run(() => $fetch<{ data: Invitation }>(`/api/people/invitations/${invitation.id}/resend`, { method: "POST" }));
+      if (result) watchNewMail([invitation.id]);
+      return result;
+    },
+  });
+}
+
+async function resendUnsent() {
+  const ids = unsent.value.map(item => item.id);
+  await confirm({
+    icon: "i-lucide-send",
+    title: t("people.invitations.resendAllConfirm.title", { count: ids.length }, ids.length),
+    description: t("people.invitations.resendAllConfirm.description"),
+    confirmLabel: t("people.invitations.resend"),
+    action: async () => {
+      const result = await run(() => $fetch<ResendInvitationsResponse>("/api/people/invitations/resend", {
+        method: "POST",
+        body: { ids },
+      }));
+      if (result) {
+        refused.value = result.data.refused;
+        watchNewMail(result.data.resent.map(item => item.id));
+      }
+      return result;
+    },
+  });
 }
 
 async function revoke(invitation: Invitation) {
@@ -99,6 +216,15 @@ function actions(invitation: Invitation): DropdownMenuItem[][] {
       />
 
       <div class="flex flex-wrap gap-2">
+        <UButton
+          v-if="canManage && unsent.length > 0"
+          :label="t('people.invitations.resendAll', { count: unsent.length })"
+          icon="i-lucide-send"
+          color="neutral"
+          variant="outline"
+          @click="resendUnsent"
+        />
+
         <SetupImportButton list="staff" />
 
         <UButton
@@ -111,6 +237,16 @@ function actions(invitation: Invitation): DropdownMenuItem[][] {
     </div>
 
     <div v-auto-animate>
+      <InviteRefusals
+        v-if="refused.length > 0"
+        key="refused"
+        :refused="refused"
+        :title="t('people.invitations.notResent', { count: refused.length }, refused.length)"
+        close
+        class="mb-4"
+        @update:open="refused = []"
+      />
+
       <SettingsSkeleton
         v-if="loading"
         key="loading"
@@ -168,6 +304,17 @@ function actions(invitation: Invitation): DropdownMenuItem[][] {
               <template v-else>
                 {{ t("people.invitations.sentAt", { date: formatDate(invitation.last_sent_at, locale) }) }}
               </template>
+            </p>
+
+            <p
+              v-if="mailNote(invitation)"
+              class="text-xs text-muted"
+            >
+              <span
+                class="font-medium"
+                :class="mailNote(invitation)?.look"
+              >{{ mailNote(invitation)?.text }}</span>
+              {{ mailNote(invitation)?.reason }}
             </p>
           </div>
 

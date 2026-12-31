@@ -35,7 +35,7 @@ const terms = useAcademicTerms();
 const { user } = useUserSession();
 const { isAdmin } = usePortalNavigation();
 const { can } = usePermissions();
-const { institutions, current: currentSchool } = useCurrentInstitution();
+const { institutions, current: currentSchool, showsAll } = useCurrentInstitution();
 const { name: tenantName, host: tenantHost } = useTenant();
 
 const canViewAcademics = computed<boolean>(() => can("academics.view"));
@@ -416,7 +416,7 @@ const shortcuts = computed(() => {
     <section class="flex flex-wrap justify-between items-end gap-4 animate-rise">
       <div class="space-y-1">
         <p class="font-medium text-muted text-xs">
-          {{ [tenantName, currentSchool?.name, activeTermLine].filter(Boolean).join(" · ") }}
+          {{ (showsAll ? [tenantName, t('admin.dashboard.allSchools.title')] : [tenantName, currentSchool?.name, activeTermLine]).filter(Boolean).join(" · ") }}
         </p>
 
         <h1 class="inline-flex items-center gap-2 font-semibold text-highlighted text-3xl tracking-tight">
@@ -439,7 +439,7 @@ const shortcuts = computed(() => {
         />
 
         <UButton
-          v-if="canUseAttendance"
+          v-if="canUseAttendance && !showsAll"
           :label="t('admin.dashboard.actions.takeAttendance')"
           :to="localePath('/attendance')"
           icon="i-lucide-clipboard-check"
@@ -467,403 +467,407 @@ const shortcuts = computed(() => {
       </div>
     </section>
 
-    <!-- 4-column school-first executive KPI strip -->
-    <section
-      class="gap-3 grid grid-cols-2 md:grid-cols-4 animate-rise"
-      style="--delay: 1"
-    >
-      <ULink
-        v-for="kpi in kpis"
-        :key="kpi.key"
-        :to="kpi.to"
-        class="block space-y-1 p-3.5 sm:p-4 surface hover-lift"
+    <DashboardAllSchools v-if="showsAll" />
+
+    <template v-else>
+      <!-- 4-column school-first executive KPI strip -->
+      <section
+        class="gap-3 grid grid-cols-2 md:grid-cols-4 animate-rise"
+        style="--delay: 1"
       >
-        <div class="flex justify-between items-center gap-2">
-          <span class="font-medium text-muted text-xs truncate">
-            {{ kpi.label }}
-          </span>
-
-          <UIcon
-            :name="kpi.icon"
-            class="size-4 shrink-0"
-            :class="kpi.tone === 'success' ? 'text-success' : kpi.tone === 'warning' ? 'text-warning' : 'text-primary'"
-          />
-        </div>
-
-        <USkeleton
-          v-if="kpi.loading"
-          class="w-16 h-7"
-        />
-
-        <p
-          v-else
-          class="font-semibold tabular-nums text-highlighted text-2xl truncate tracking-tight"
+        <ULink
+          v-for="kpi in kpis"
+          :key="kpi.key"
+          :to="kpi.to"
+          class="block space-y-1 p-3.5 sm:p-4 surface hover-lift"
         >
-          {{ kpi.value }}
-        </p>
-
-        <USkeleton
-          v-if="kpi.loading"
-          class="w-24 h-3.5"
-        />
-
-        <p
-          v-else-if="kpi.meta"
-          class="text-dimmed text-xs truncate"
-        >
-          {{ kpi.meta }}
-        </p>
-      </ULink>
-    </section>
-
-    <!-- Analytics charts -->
-    <section
-      v-if="dashboard?.school?.finance && dashboard.school.finance.billed_minor > 0"
-      class="space-y-4"
-    >
-      <div class="flex flex-wrap justify-between items-center gap-3">
-        <h3 class="text-highlighted type-card-title">
-          {{ t("nav.fees") }}
-        </h3>
-
-        <UButton
-          :label="t('fees.overview.open')"
-          :to="localePath('/fees')"
-          color="neutral"
-          variant="link"
-          size="sm"
-          trailing-icon="i-lucide-arrow-right"
-        />
-      </div>
-
-      <FeesSummary :summary="dashboard.school.finance" />
-    </section>
-
-    <DashboardAnalyticsOverview
-      class="animate-rise"
-      style="--delay: 2"
-    />
-
-    <!-- Operations & Governance 12-column workspace -->
-    <section
-      class="space-y-4 animate-rise"
-      style="--delay: 3"
-    >
-      <h3 class="text-highlighted type-card-title">
-        {{ t("admin.dashboard.sections.operationsTitle") }}
-      </h3>
-
-      <div class="items-start gap-6 grid xl:grid-cols-12">
-        <!-- Left column: daily operations & school pulse -->
-        <div class="space-y-6 xl:col-span-7">
-          <DashboardAttendanceToday v-if="canUseAttendance" />
-
-          <DashboardAcademicSnapshot v-if="canViewAcademics" />
-
-          <DashboardPeoplePulse v-if="canViewPeople" />
-
-          <div
-            class="gap-6 grid"
-            :class="isAdmin ? 'md:grid-cols-2' : ''"
-          >
-            <DashboardSummary
-              :title="t('admin.dashboard.accountTitle')"
-              :to="localePath('/settings')"
-              :link-label="t('admin.dashboard.manage')"
-              :items="accountItems"
-              :loading="loading"
-            />
-
-            <DashboardSummary
-              v-if="isAdmin"
-              :title="t('admin.dashboard.institutionTitle')"
-              :to="localePath('/settings/institution')"
-              :link-label="t('admin.dashboard.manage')"
-              :items="institutionItems"
-              :loading="loading"
-            />
-          </div>
-        </div>
-
-        <!-- Right column: setup, schools, readiness, devices & domains -->
-        <div class="space-y-6 xl:col-span-5">
-          <DashboardSetupChecklist v-if="isAdmin" />
-
-          <DashboardSchoolsOverview v-if="institutions.length > 0" />
-
-          <section class="overflow-hidden surface">
-            <header class="flex justify-between items-center gap-3 px-5 py-3.5 border-default border-b">
-              <h3 class="font-semibold text-highlighted">
-                {{ t("admin.dashboard.readinessTitle") }}
-              </h3>
-
-              <USkeleton
-                v-if="loading"
-                class="w-20 h-4"
-              />
-
-              <span
-                v-else
-                class="tabular-nums text-muted text-xs"
-              >
-                {{ t("admin.dashboard.readinessComplete", { done: readinessDone, total: readinessItems.length }) }}
-              </span>
-            </header>
-
-            <div class="px-5 py-4 border-default border-b">
-              <DoodleEditorialScene
-                variant="workspace"
-                class="mx-auto w-56 sm:w-64 text-muted"
-              />
-            </div>
-
-            <ul
-              v-if="loading"
-              class="divide-y divide-default"
-            >
-              <li
-                v-for="row in 4"
-                :key="row"
-                class="flex justify-between items-center gap-4 px-5 py-3.5"
-              >
-                <USkeleton class="w-44 h-4" />
-
-                <USkeleton class="w-16 h-4" />
-              </li>
-            </ul>
-
-            <ul
-              v-else
-              class="divide-y divide-default"
-            >
-              <li
-                v-for="item in readinessItems"
-                :key="item.key"
-              >
-                <ULink
-                  :to="item.to"
-                  class="group flex items-center gap-3 hover:bg-muted/40 px-5 py-3.5 transition-colors"
-                >
-                  <UIcon
-                    :name="item.done ? 'i-lucide-circle-check' : 'i-lucide-circle-alert'"
-                    class="size-4 shrink-0"
-                    :class="item.done ? 'text-success' : 'text-warning'"
-                  />
-
-                  <span class="flex-1 min-w-0 font-medium text-highlighted text-sm truncate">
-                    {{ item.label }}
-                  </span>
-
-                  <span class="text-muted text-xs shrink-0">
-                    {{ item.status }}
-                  </span>
-
-                  <UIcon
-                    name="i-lucide-arrow-right"
-                    class="size-4 text-dimmed group-hover:text-primary transition-[color,transform] group-hover:translate-x-0.5 shrink-0"
-                  />
-                </ULink>
-              </li>
-            </ul>
-          </section>
-
-          <!-- Active devices -->
-          <section class="overflow-hidden surface">
-            <header class="flex justify-between items-center gap-3 px-5 py-3.5 border-default border-b">
-              <h3 class="font-semibold text-highlighted">
-                {{ t("admin.dashboard.devicesTitle") }}
-              </h3>
-
-              <UButton
-                :label="t('admin.dashboard.manage')"
-                :to="localePath('/settings/security')"
-                color="neutral"
-                variant="link"
-                size="sm"
-                trailing-icon="i-lucide-arrow-right"
-                class="-me-2"
-              />
-            </header>
-
-            <ul
-              v-if="loading"
-              class="divide-y divide-default"
-            >
-              <li
-                v-for="row in 2"
-                :key="row"
-                class="flex items-center gap-4 px-5 py-4"
-              >
-                <USkeleton class="size-5 shrink-0" />
-
-                <div class="flex-1 space-y-2">
-                  <USkeleton class="w-40 h-4" />
-
-                  <USkeleton class="w-56 h-3" />
-                </div>
-              </li>
-            </ul>
-
-            <ul
-              v-else
-              class="divide-y divide-default"
-            >
-              <li
-                v-for="session in activeSessions"
-                :key="session.id"
-                class="flex flex-wrap items-center gap-3.5 hover:bg-muted/40 px-5 py-3.5 transition-colors"
-              >
-                <UIcon
-                  :name="session.device.icon"
-                  class="size-4 shrink-0"
-                  :class="session.current ? 'text-primary' : 'text-muted'"
-                />
-
-                <div class="flex-1 space-y-0.5 min-w-0">
-                  <p class="flex flex-wrap items-center gap-2 font-medium text-highlighted text-sm">
-                    <span class="truncate">
-                      {{ session.name }}
-                    </span>
-
-                    <UBadge
-                      v-if="session.current"
-                      :label="t('settings.sessions.current')"
-                      color="primary"
-                      variant="subtle"
-                      size="sm"
-                    />
-                  </p>
-
-                  <p class="text-muted text-xs truncate">
-                    {{ [session.ip, t("settings.sessions.lastActive", { time: session.lastSeen })].filter(Boolean).join(" · ") }}
-                  </p>
-                </div>
-              </li>
-            </ul>
-          </section>
-
-          <!-- Verified web addresses (admin only) -->
-          <section
-            v-if="isAdmin"
-            class="overflow-hidden surface"
-          >
-            <header class="flex justify-between items-center gap-3 px-5 py-3.5 border-default border-b">
-              <h3 class="font-semibold text-highlighted">
-                {{ t("admin.dashboard.domainsTitle") }}
-              </h3>
-
-              <UButton
-                :label="t('admin.dashboard.manage')"
-                :to="localePath('/settings/institution')"
-                color="neutral"
-                variant="link"
-                size="sm"
-                trailing-icon="i-lucide-arrow-right"
-                class="-me-2"
-              />
-            </header>
-
-            <ul
-              v-if="loading"
-              class="divide-y divide-default"
-            >
-              <li
-                v-for="row in 3"
-                :key="row"
-                class="flex justify-between items-center gap-3 px-5 py-3.5"
-              >
-                <USkeleton class="w-40 h-4" />
-
-                <USkeleton class="w-16 h-5" />
-              </li>
-            </ul>
-
-            <ul
-              v-else
-              class="divide-y divide-default"
-            >
-              <li
-                v-for="domain in domains"
-                :key="domain.host"
-                class="flex flex-wrap items-center gap-2.5 hover:bg-muted/40 px-5 py-3.5 transition-colors"
-              >
-                <UIcon
-                  name="i-lucide-globe"
-                  class="size-4 text-primary shrink-0"
-                />
-
-                <span class="flex-1 min-w-0 text-highlighted text-sm truncate">
-                  {{ domain.host }}
-                </span>
-
-                <UBadge
-                  v-if="domain.is_primary"
-                  :label="t('settings.institution.primary')"
-                  color="primary"
-                  variant="subtle"
-                  size="sm"
-                />
-
-                <UBadge
-                  :label="domain.verified ? t('settings.institution.verified') : t('settings.institution.pending')"
-                  :color="domain.verified ? 'success' : 'warning'"
-                  variant="subtle"
-                  size="sm"
-                />
-              </li>
-
-              <li
-                v-if="domains.length === 0"
-                class="px-5 py-4 text-muted text-sm"
-              >
-                {{ t("settings.institution.noDomains") }}
-              </li>
-            </ul>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <!-- Full-width 4-column operational quick actions -->
-    <section
-      class="space-y-4 animate-rise"
-      style="--delay: 4"
-    >
-      <h3 class="text-highlighted type-card-title">
-        {{ t("admin.dashboard.quickActions") }}
-      </h3>
-
-      <ul class="gap-4 grid sm:grid-cols-2 xl:grid-cols-4">
-        <li
-          v-for="shortcut in shortcuts"
-          :key="shortcut.key"
-        >
-          <ULink
-            :to="shortcut.to"
-            class="group flex items-start gap-3.5 p-5 h-full surface hover-lift"
-          >
-            <UIcon
-              :name="shortcut.icon"
-              class="mt-0.5 size-5 text-primary shrink-0"
-            />
-
-            <span class="flex-1 space-y-0.5 min-w-0">
-              <span class="block font-semibold text-highlighted text-sm">
-                {{ shortcut.title }}
-              </span>
-
-              <span class="block text-muted text-xs leading-relaxed">
-                {{ shortcut.description }}
-              </span>
+          <div class="flex justify-between items-center gap-2">
+            <span class="font-medium text-muted text-xs truncate">
+              {{ kpi.label }}
             </span>
 
             <UIcon
-              name="i-lucide-arrow-right"
-              class="mt-0.5 size-4 text-dimmed group-hover:text-primary transition-[color,transform] group-hover:translate-x-0.5 shrink-0"
+              :name="kpi.icon"
+              class="size-4 shrink-0"
+              :class="kpi.tone === 'success' ? 'text-success' : kpi.tone === 'warning' ? 'text-warning' : 'text-primary'"
             />
-          </ULink>
-        </li>
-      </ul>
-    </section>
+          </div>
+
+          <USkeleton
+            v-if="kpi.loading"
+            class="w-16 h-7"
+          />
+
+          <p
+            v-else
+            class="font-semibold tabular-nums text-highlighted text-2xl truncate tracking-tight"
+          >
+            {{ kpi.value }}
+          </p>
+
+          <USkeleton
+            v-if="kpi.loading"
+            class="w-24 h-3.5"
+          />
+
+          <p
+            v-else-if="kpi.meta"
+            class="text-dimmed text-xs truncate"
+          >
+            {{ kpi.meta }}
+          </p>
+        </ULink>
+      </section>
+
+      <!-- Analytics charts -->
+      <section
+        v-if="dashboard?.school?.finance && dashboard.school.finance.billed_minor > 0"
+        class="space-y-4"
+      >
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <h3 class="text-highlighted type-card-title">
+            {{ t("nav.fees") }}
+          </h3>
+
+          <UButton
+            :label="t('fees.overview.open')"
+            :to="localePath('/fees')"
+            color="neutral"
+            variant="link"
+            size="sm"
+            trailing-icon="i-lucide-arrow-right"
+          />
+        </div>
+
+        <FeesSummary :summary="dashboard.school.finance" />
+      </section>
+
+      <DashboardAnalyticsOverview
+        class="animate-rise"
+        style="--delay: 2"
+      />
+
+      <!-- Operations & Governance 12-column workspace -->
+      <section
+        class="space-y-4 animate-rise"
+        style="--delay: 3"
+      >
+        <h3 class="text-highlighted type-card-title">
+          {{ t("admin.dashboard.sections.operationsTitle") }}
+        </h3>
+
+        <div class="items-start gap-6 grid xl:grid-cols-12">
+          <!-- Left column: daily operations & school pulse -->
+          <div class="space-y-6 xl:col-span-7">
+            <DashboardAttendanceToday v-if="canUseAttendance" />
+
+            <DashboardAcademicSnapshot v-if="canViewAcademics" />
+
+            <DashboardPeoplePulse v-if="canViewPeople" />
+
+            <div
+              class="gap-6 grid"
+              :class="isAdmin ? 'md:grid-cols-2' : ''"
+            >
+              <DashboardSummary
+                :title="t('admin.dashboard.accountTitle')"
+                :to="localePath('/settings')"
+                :link-label="t('admin.dashboard.manage')"
+                :items="accountItems"
+                :loading="loading"
+              />
+
+              <DashboardSummary
+                v-if="isAdmin"
+                :title="t('admin.dashboard.institutionTitle')"
+                :to="localePath('/settings/institution')"
+                :link-label="t('admin.dashboard.manage')"
+                :items="institutionItems"
+                :loading="loading"
+              />
+            </div>
+          </div>
+
+          <!-- Right column: setup, schools, readiness, devices & domains -->
+          <div class="space-y-6 xl:col-span-5">
+            <DashboardSetupChecklist v-if="isAdmin" />
+
+            <DashboardSchoolsOverview v-if="institutions.length > 0" />
+
+            <section class="overflow-hidden surface">
+              <header class="flex justify-between items-center gap-3 px-5 py-3.5 border-default border-b">
+                <h3 class="font-semibold text-highlighted">
+                  {{ t("admin.dashboard.readinessTitle") }}
+                </h3>
+
+                <USkeleton
+                  v-if="loading"
+                  class="w-20 h-4"
+                />
+
+                <span
+                  v-else
+                  class="tabular-nums text-muted text-xs"
+                >
+                  {{ t("admin.dashboard.readinessComplete", { done: readinessDone, total: readinessItems.length }) }}
+                </span>
+              </header>
+
+              <div class="px-5 py-4 border-default border-b">
+                <DoodleEditorialScene
+                  variant="workspace"
+                  class="mx-auto w-56 sm:w-64 text-muted"
+                />
+              </div>
+
+              <ul
+                v-if="loading"
+                class="divide-y divide-default"
+              >
+                <li
+                  v-for="row in 4"
+                  :key="row"
+                  class="flex justify-between items-center gap-4 px-5 py-3.5"
+                >
+                  <USkeleton class="w-44 h-4" />
+
+                  <USkeleton class="w-16 h-4" />
+                </li>
+              </ul>
+
+              <ul
+                v-else
+                class="divide-y divide-default"
+              >
+                <li
+                  v-for="item in readinessItems"
+                  :key="item.key"
+                >
+                  <ULink
+                    :to="item.to"
+                    class="group flex items-center gap-3 hover:bg-muted/40 px-5 py-3.5 transition-colors"
+                  >
+                    <UIcon
+                      :name="item.done ? 'i-lucide-circle-check' : 'i-lucide-circle-alert'"
+                      class="size-4 shrink-0"
+                      :class="item.done ? 'text-success' : 'text-warning'"
+                    />
+
+                    <span class="flex-1 min-w-0 font-medium text-highlighted text-sm truncate">
+                      {{ item.label }}
+                    </span>
+
+                    <span class="text-muted text-xs shrink-0">
+                      {{ item.status }}
+                    </span>
+
+                    <UIcon
+                      name="i-lucide-arrow-right"
+                      class="size-4 text-dimmed group-hover:text-primary transition-[color,transform] group-hover:translate-x-0.5 shrink-0"
+                    />
+                  </ULink>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Active devices -->
+            <section class="overflow-hidden surface">
+              <header class="flex justify-between items-center gap-3 px-5 py-3.5 border-default border-b">
+                <h3 class="font-semibold text-highlighted">
+                  {{ t("admin.dashboard.devicesTitle") }}
+                </h3>
+
+                <UButton
+                  :label="t('admin.dashboard.manage')"
+                  :to="localePath('/settings/security')"
+                  color="neutral"
+                  variant="link"
+                  size="sm"
+                  trailing-icon="i-lucide-arrow-right"
+                  class="-me-2"
+                />
+              </header>
+
+              <ul
+                v-if="loading"
+                class="divide-y divide-default"
+              >
+                <li
+                  v-for="row in 2"
+                  :key="row"
+                  class="flex items-center gap-4 px-5 py-4"
+                >
+                  <USkeleton class="size-5 shrink-0" />
+
+                  <div class="flex-1 space-y-2">
+                    <USkeleton class="w-40 h-4" />
+
+                    <USkeleton class="w-56 h-3" />
+                  </div>
+                </li>
+              </ul>
+
+              <ul
+                v-else
+                class="divide-y divide-default"
+              >
+                <li
+                  v-for="session in activeSessions"
+                  :key="session.id"
+                  class="flex flex-wrap items-center gap-3.5 hover:bg-muted/40 px-5 py-3.5 transition-colors"
+                >
+                  <UIcon
+                    :name="session.device.icon"
+                    class="size-4 shrink-0"
+                    :class="session.current ? 'text-primary' : 'text-muted'"
+                  />
+
+                  <div class="flex-1 space-y-0.5 min-w-0">
+                    <p class="flex flex-wrap items-center gap-2 font-medium text-highlighted text-sm">
+                      <span class="truncate">
+                        {{ session.name }}
+                      </span>
+
+                      <UBadge
+                        v-if="session.current"
+                        :label="t('settings.sessions.current')"
+                        color="primary"
+                        variant="subtle"
+                        size="sm"
+                      />
+                    </p>
+
+                    <p class="text-muted text-xs truncate">
+                      {{ [session.ip, t("settings.sessions.lastActive", { time: session.lastSeen })].filter(Boolean).join(" · ") }}
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Verified web addresses (admin only) -->
+            <section
+              v-if="isAdmin"
+              class="overflow-hidden surface"
+            >
+              <header class="flex justify-between items-center gap-3 px-5 py-3.5 border-default border-b">
+                <h3 class="font-semibold text-highlighted">
+                  {{ t("admin.dashboard.domainsTitle") }}
+                </h3>
+
+                <UButton
+                  :label="t('admin.dashboard.manage')"
+                  :to="localePath('/settings/institution')"
+                  color="neutral"
+                  variant="link"
+                  size="sm"
+                  trailing-icon="i-lucide-arrow-right"
+                  class="-me-2"
+                />
+              </header>
+
+              <ul
+                v-if="loading"
+                class="divide-y divide-default"
+              >
+                <li
+                  v-for="row in 3"
+                  :key="row"
+                  class="flex justify-between items-center gap-3 px-5 py-3.5"
+                >
+                  <USkeleton class="w-40 h-4" />
+
+                  <USkeleton class="w-16 h-5" />
+                </li>
+              </ul>
+
+              <ul
+                v-else
+                class="divide-y divide-default"
+              >
+                <li
+                  v-for="domain in domains"
+                  :key="domain.host"
+                  class="flex flex-wrap items-center gap-2.5 hover:bg-muted/40 px-5 py-3.5 transition-colors"
+                >
+                  <UIcon
+                    name="i-lucide-globe"
+                    class="size-4 text-primary shrink-0"
+                  />
+
+                  <span class="flex-1 min-w-0 text-highlighted text-sm truncate">
+                    {{ domain.host }}
+                  </span>
+
+                  <UBadge
+                    v-if="domain.is_primary"
+                    :label="t('settings.institution.primary')"
+                    color="primary"
+                    variant="subtle"
+                    size="sm"
+                  />
+
+                  <UBadge
+                    :label="domain.verified ? t('settings.institution.verified') : t('settings.institution.pending')"
+                    :color="domain.verified ? 'success' : 'warning'"
+                    variant="subtle"
+                    size="sm"
+                  />
+                </li>
+
+                <li
+                  v-if="domains.length === 0"
+                  class="px-5 py-4 text-muted text-sm"
+                >
+                  {{ t("settings.institution.noDomains") }}
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-width 4-column operational quick actions -->
+      <section
+        class="space-y-4 animate-rise"
+        style="--delay: 4"
+      >
+        <h3 class="text-highlighted type-card-title">
+          {{ t("admin.dashboard.quickActions") }}
+        </h3>
+
+        <ul class="gap-4 grid sm:grid-cols-2 xl:grid-cols-4">
+          <li
+            v-for="shortcut in shortcuts"
+            :key="shortcut.key"
+          >
+            <ULink
+              :to="shortcut.to"
+              class="group flex items-start gap-3.5 p-5 h-full surface hover-lift"
+            >
+              <UIcon
+                :name="shortcut.icon"
+                class="mt-0.5 size-5 text-primary shrink-0"
+              />
+
+              <span class="flex-1 space-y-0.5 min-w-0">
+                <span class="block font-semibold text-highlighted text-sm">
+                  {{ shortcut.title }}
+                </span>
+
+                <span class="block text-muted text-xs leading-relaxed">
+                  {{ shortcut.description }}
+                </span>
+              </span>
+
+              <UIcon
+                name="i-lucide-arrow-right"
+                class="mt-0.5 size-4 text-dimmed group-hover:text-primary transition-[color,transform] group-hover:translate-x-0.5 shrink-0"
+              />
+            </ULink>
+          </li>
+        </ul>
+      </section>
+    </template>
   </div>
 </template>

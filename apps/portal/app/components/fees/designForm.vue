@@ -1,13 +1,20 @@
 <script lang="ts" setup>
-import type { Institution, InvoiceDesign, InvoiceDetail, NumberFormat } from "@athena/contracts";
-import type { RadioGroupItem, SelectMenuItem } from "@nuxt/ui";
-import { DEFAULT_BALANCE_COLOR, DEFAULT_INVOICE_DESIGN, DEFAULT_NUMBER_FORMATS, DEFAULT_PAID_COLOR, formatDocumentNumber, invoiceLayoutSchema, paperSizeSchema } from "@athena/contracts";
+import type { Institution, InvoiceDesign, InvoiceDetail, NumberFormat, Payment } from "@athena/contracts";
+import type { RadioGroupItem, SelectMenuItem, TabsItem } from "@nuxt/ui";
+import { DEFAULT_BALANCE_COLOR, DEFAULT_INVOICE_DESIGN, DEFAULT_NUMBER_FORMATS, DEFAULT_PAID_COLOR, formatDocumentNumber, invoiceLayoutSchema, paperSizeSchema, receiptPaperSizeSchema } from "@athena/contracts";
 
-const { institution, design, numberFormat, admissionFormat = DEFAULT_NUMBER_FORMATS.admission } = defineProps<{
+const {
+  institution,
+  design,
+  numberFormat,
+  receiptFormat = DEFAULT_NUMBER_FORMATS.receipt,
+  admissionFormat = DEFAULT_NUMBER_FORMATS.admission,
+} = defineProps<{
   institution: Institution;
   design: InvoiceDesign;
   /** So the preview shows the school's own numbers. */
   numberFormat: NumberFormat;
+  receiptFormat?: NumberFormat;
   admissionFormat?: NumberFormat;
 }>();
 
@@ -22,6 +29,7 @@ const { showResult } = useServerToast();
 const state = reactive<InvoiceDesign>({ ...design });
 const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
+const previewTab = ref<"invoice" | "receipt">("invoice");
 
 watch(() => design, (value) => {
   Object.assign(state, value);
@@ -47,6 +55,23 @@ const paperItems = computed<SelectMenuItem[]>(() =>
     label: t(`settings.invoices.papers.${value}`),
     value,
   })));
+const receiptPaperItems = computed<SelectMenuItem[]>(() =>
+  receiptPaperSizeSchema.options.map(value => ({
+    label: t(`settings.invoices.papers.${value}`),
+    value,
+  })));
+const previewItems = computed<TabsItem[]>(() => [
+  {
+    label: t("settings.invoices.previewKind.invoice"),
+    value: "invoice",
+    icon: "i-lucide-file-text",
+  },
+  {
+    label: t("settings.invoices.previewKind.receipt"),
+    value: "receipt",
+    icon: "i-lucide-receipt",
+  },
+]);
 const switches = ["show_logo", "show_contact", "show_balance"] as const;
 
 const colours = computed(() => [
@@ -109,6 +134,38 @@ const sample = computed<InvoiceDetail>(() => {
       description: t(`fees.categories.${line.category}`),
       amount_minor: line.amount * unit,
     })),
+  };
+});
+
+/** Matching sample payment so administrators can compare the receipt designs alongside invoices. */
+const samplePayment = computed<Payment>(() => {
+  const unit = 10 ** currencyDigits(institution.currency);
+  return {
+    id: "sample-payment",
+    institution_id: institution.id,
+    receipt_number: formatDocumentNumber(receiptFormat, {
+      code: institution.code,
+      date: todayIsoDate(),
+      sequence: 1,
+    }),
+    currency: institution.currency,
+    amount_minor: 500 * unit,
+    method: "mobile_money",
+    received_on: todayIsoDate(),
+    reference: "MM-482910",
+    paid_by: t("settings.invoices.sample.paidBy"),
+    note: null,
+    status: "recorded",
+    reversal_reason: null,
+    learner: sample.value.learner,
+    allocations: [
+      {
+        invoice_id: sample.value.id,
+        invoice_number: sample.value.invoice_number,
+        title: sample.value.title,
+        amount_minor: 500 * unit,
+      },
+    ],
   };
 });
 
@@ -208,6 +265,19 @@ async function submit() {
         </UFormField>
 
         <UFormField
+          :label="t('settings.invoices.receiptPaper')"
+          name="receipt_paper_size"
+          required
+        >
+          <USelectMenu
+            v-model="state.receipt_paper_size"
+            :items="receiptPaperItems"
+            value-key="value"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
           v-for="colour in colours"
           :key="colour.key"
           :label="t(`settings.invoices.${colour.key}`)"
@@ -286,15 +356,39 @@ async function submit() {
       </UPageCard>
 
       <section class="space-y-3 xl:sticky xl:top-0">
-        <h3 class="text-sm font-medium text-muted">
-          {{ t("settings.invoices.preview") }}
-        </h3>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-medium text-muted">
+            {{ t("settings.invoices.preview") }}
+          </h3>
 
-        <FeesSheetFrame :paper="state.paper_size">
+          <UTabs
+            v-model="previewTab"
+            :items="previewItems"
+            :content="false"
+            size="sm"
+          />
+        </div>
+
+        <FeesSheetFrame
+          v-if="previewTab === 'invoice'"
+          :paper="state.paper_size"
+        >
           <FeesInvoiceSheet
             :invoice="sample"
             :institution="institution"
             :design="current"
+          />
+        </FeesSheetFrame>
+
+        <FeesSheetFrame
+          v-else
+          :paper="state.receipt_paper_size"
+        >
+          <FeesReceipt
+            :payment="samplePayment"
+            :institution="institution"
+            :design="current"
+            :owed-minor="sample.balance_minor"
           />
         </FeesSheetFrame>
       </section>

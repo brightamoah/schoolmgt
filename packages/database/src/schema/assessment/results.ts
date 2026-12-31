@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { index, uniqueIndex } from "drizzle-orm/pg-core";
 import { academicPeriods } from "../academic/calendar";
 import { classGroups, courses } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { learnerScopePolicy, schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "../student/learners";
 import { gradingSchemes } from "./grading";
 import { assessmentSchema, resultStatusEnum } from "./schema";
@@ -43,6 +43,7 @@ export const resultPublications = assessmentSchema.table(
     uniqueIndex("assessment_result_publications_unique").on(table.tenantId, table.classGroupId, table.academicPeriodId),
     index("assessment_result_publications_scheme_idx").on(table.tenantId, table.schemeId),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -83,6 +84,7 @@ export const subjectResults = assessmentSchema.table(
     ),
     index("assessment_subject_results_learner_idx").on(table.tenantId, table.learnerId),
     tenantIsolationPolicy(table.tenantId),
+    learnerScopePolicy(table.learnerId),
   ],
 );
 
@@ -115,6 +117,7 @@ export const reportRemarks = assessmentSchema.table(
   table => [
     uniqueIndex("assessment_report_remarks_unique").on(table.tenantId, table.learnerId, table.academicPeriodId),
     tenantIsolationPolicy(table.tenantId),
+    learnerScopePolicy(table.learnerId),
   ],
 );
 

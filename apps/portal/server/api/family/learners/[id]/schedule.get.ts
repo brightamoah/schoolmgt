@@ -1,6 +1,14 @@
 import { familyScheduleQuerySchema, idParamsSchema, scheduleWeekResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Family"],
+    summary: "Get learner weekly schedule",
+  },
+});
 
 /** One learner's week. academic-service checks the family link again. */
 export default defineHandler(async (event) => {

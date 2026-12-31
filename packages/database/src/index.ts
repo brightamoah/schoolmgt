@@ -1,4 +1,15 @@
-export { createDatabase, resolveDatabase, setConsoleContext, setUserContext, withConsole, withMailWorker, withTenant } from "./client";
+export {
+  acrossSchools,
+  createDatabase,
+  forSchools,
+  resolveDatabase,
+  setConsoleContext,
+  setSchoolScope,
+  setUserContext,
+  withConsole,
+  withMailWorker,
+  withTenant,
+} from "./client";
 export type {
   CreateDatabaseOptions,
   Database,

@@ -1,6 +1,14 @@
 import { idParamsSchema, okResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Organisation"],
+    summary: "Delete a staff position",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "organisation.manage");

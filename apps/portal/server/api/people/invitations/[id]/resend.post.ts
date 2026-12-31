@@ -1,6 +1,14 @@
 import { idParamsSchema, invitationResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["People"],
+    summary: "Resend an invitation",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "people.manage");

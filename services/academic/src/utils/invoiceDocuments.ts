@@ -17,6 +17,7 @@ export function toInvoiceDesign(row: InvoiceDesignValues): InvoiceDesign {
   return {
     layout: row.layout,
     paper_size: row.paperSize,
+    receipt_paper_size: row.receiptPaperSize,
     accent_color: row.accentColor,
     paid_color: row.paidColor,
     balance_color: row.balanceColor,
@@ -34,6 +35,7 @@ export function designValues(design: InvoiceDesign): InvoiceDesignValues {
   return {
     layout: design.layout,
     paperSize: design.paper_size,
+    receiptPaperSize: design.receipt_paper_size,
     accentColor: design.accent_color,
     paidColor: design.paid_color,
     balanceColor: design.balance_color,

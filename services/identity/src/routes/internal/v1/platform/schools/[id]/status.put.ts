@@ -10,7 +10,7 @@ import { schoolNotFound, toSchoolDetails } from "../../../../../../utils/platfor
 
 defineRouteMeta({
   openAPI: {
-    tags: ["platform"],
+    tags: ["console"],
     summary: "Suspend a school or open it again",
     description: "A suspended school's address stops working for everyone. Its data stays.",
     operationId: "setSchoolStatus",

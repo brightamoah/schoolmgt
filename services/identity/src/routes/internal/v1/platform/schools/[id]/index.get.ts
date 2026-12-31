@@ -9,7 +9,7 @@ import { schoolNotFound, toSchoolDetails } from "../../../../../../utils/platfor
 
 defineRouteMeta({
   openAPI: {
-    tags: ["platform"],
+    tags: ["console"],
     summary: "A school and the state of its first administrator",
     operationId: "getSchool",
     responses: {

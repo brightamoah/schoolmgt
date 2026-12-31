@@ -41,6 +41,7 @@
 | Sign-in safety | Pause after wrong passwords, compulsory two-step sign-in per school, optional Turnstile, content security policy with a nonce, HSTS in production, checked mail server addresses; migration `20261227142757_safety_communication_absences` |
 | Talking to families | Announcements (app and email), absence requests with approval, absence alerts, fee reminders; same migration |
 | Marks import, closed days | Marks from Excel, CSV or pasted cells; registers close on holidays and between terms |
+| People per school | Members belong to one or more schools of an account; the services and a second database policy (`school_scope`, migration `20261230183235_school_scope`) hide the others. School menu in the header, and a summary of all schools for tenant administrators. The policies have not been run against a real PostgreSQL yet |
 | School access | System owners suspend and reopen schools; within a minute nobody can open a suspended one |
 | Phones | Tables become cards, tabs become lists, the menu covers about three quarters of the screen |
 | Family access | Guardians and learners see their own published results, attendance and fees; migration `20261223023325_family_access` |

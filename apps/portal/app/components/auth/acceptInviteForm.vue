@@ -7,7 +7,7 @@ const { token } = defineProps<{
 
 type Step = "checking" | "invalid" | "form" | "done";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const localePath = useLocalePath();
 
 const step = ref<Step>("checking");
@@ -16,6 +16,7 @@ const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
 const state = reactive({ name: "", password: "", confirmation: "" });
 
+const schoolNames = computed<string>(() => new Intl.ListFormat(locale.value).format(preview.value?.school_names ?? []));
 const mismatch = computed<boolean>(() =>
   state.confirmation.length > 0 && state.password !== state.confirmation,
 );
@@ -117,7 +118,7 @@ async function submit() {
     >
       <div class="space-y-1.5 border-b border-default pb-6">
         <p class="text-lg font-semibold tracking-tight text-highlighted">
-          {{ t("auth.acceptInvite.heading", { tenant: preview.tenant_name }) }}
+          {{ t("auth.acceptInvite.heading", { tenant: schoolNames }) }}
         </p>
 
         <p class="text-sm text-muted">

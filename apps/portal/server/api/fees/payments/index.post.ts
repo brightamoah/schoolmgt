@@ -1,5 +1,13 @@
 import { paymentResponseSchema, recordPaymentRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Fees"],
+    summary: "Record a payment",
+  },
+});
 
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, recordPaymentRequestSchema.parse);

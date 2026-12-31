@@ -50,6 +50,9 @@
     "previous": "Previous",
     "next": "Next",
     "pickDate": "Choose a date",
+    "pickTime": "Choose a time",
+    "hour": "Hour",
+    "minute": "Minute",
     "clearDate": "Clear date",
     "print": "Print",
     "refresh": "Refresh this page",
@@ -780,7 +783,31 @@
         "courses": "Subjects",
         "classes": "Classes"
       },
-      "partialError": "Some dashboard sections could not be loaded. Try again in a moment."
+      "partialError": "Some dashboard sections could not be loaded. Try again in a moment.",
+      "allSchools": {
+        "title": "All schools",
+        "loadError": "The schools could not be loaded.",
+        "failed": "{names} could not be loaded, so the totals leave them out.",
+        "learners": "Learners",
+        "learnersMeta": "{count} in a class",
+        "classes": "Classes",
+        "classesMeta": "in {count} school | in {count} schools",
+        "attendance": "Attendance today",
+        "attendanceMeta": "{submitted} of {total} registers submitted",
+        "owed": "Fees owed",
+        "collected": "Fees collected",
+        "learnersChart": "Learners by school",
+        "attendanceChart": "Attendance today by school",
+        "feesChart": "Fees by school ({currency})",
+        "noAttendance": "No registers yet today",
+        "noAttendanceHint": "The rate appears once a school submits its first register.",
+        "noLearners": "No learners yet",
+        "noLearnersHint": "Open a school to add its first learners.",
+        "table": "Schools",
+        "school": "School",
+        "rate": "Attendance today",
+        "open": "Choose a school to work on it"
+      }
     },
     "mail": {
       "title": "Institution email",
@@ -804,7 +831,7 @@
       "testSubmit": "Send test email",
       "testing": "Sending…",
       "testSuccess": "Test message sent through the {source} SMTP configuration.",
-      "testLog": "Test message rendered in the development log; SMTP is only available on Cloudflare.",
+      "testLog": "Not sent: this is a development server without a mail server, or the address is made up. The message is printed in the terminal.",
       "testError": "The SMTP test failed.",
       "loadError": "Could not load the email settings.",
       "loading": "Loading email settings…",
@@ -1279,7 +1306,12 @@
     "NUMBERS_USED": "The next numbers were all used already. Choose a higher next number.",
     "CHANGE_ID_USED": "This change could not be told apart from another one. Make the change again.",
     "CHANGE_OF_SOMEONE_ELSE": "Someone else made this change on this device. They have to sign in to send it.",
-    "TEACHER_NOT_FOUND": "This person is not on the list of teachers."
+    "TEACHER_NOT_FOUND": "This person is not on the list of teachers.",
+    "MEMBER_ELSEWHERE": "This person already belongs to another school here. Ask a tenant administrator to add your school.",
+    "SCHOOL_NOT_ALLOWED": "This also concerns a school you do not belong to. Ask a tenant administrator.",
+    "SCHOOL_REQUIRED": "Choose at least one school for this person.",
+    "EVERY_SCHOOL_NEEDED": "This belongs to every school here. Ask a tenant administrator.",
+    "TENANT_ADMIN_NEEDED": "Only a tenant administrator can add another school."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -1790,13 +1822,19 @@
         "centered": {
           "label": "Letterhead",
           "description": "Logo and school name in the middle"
+        },
+        "modern": {
+          "label": "Modern",
+          "description": "Top accent bar, summary cards and shaded ledger"
         }
       },
-      "paper": "Paper size",
+      "paper": "Invoice paper size",
       "papers": {
         "a4": "A4",
         "a5": "A5 (half of A4)",
-        "letter": "US Letter"
+        "letter": "US Letter",
+        "a6": "A6 (quarter of A4)",
+        "thermal_80": "80 mm receipt roll"
       },
       "show_logo": "Show the logo",
       "show_contact": "Show address and contact details",
@@ -1811,14 +1849,20 @@
       "sample": {
         "title": "Term 1 fees",
         "learner": "Ama Mensah",
-        "class": "Primary 4"
+        "class": "Primary 4",
+        "paidBy": "Kofi Mensah"
       },
       "accent_color": "Main colour",
       "paid_color": "Paid amount",
       "balance_color": "Outstanding balance",
       "schoolColour": "School colour",
       "defaultPaid": "Green",
-      "defaultBalance": "Red"
+      "defaultBalance": "Red",
+      "previewKind": {
+        "invoice": "Invoice",
+        "receipt": "Receipt"
+      },
+      "receiptPaper": "Receipt paper size"
     },
     "numbering": {
       "title": "Numbering",
@@ -2317,7 +2361,8 @@
         "name": "Name",
         "role": "Role",
         "status": "Status",
-        "lastLogin": "Last sign-in"
+        "lastLogin": "Last sign-in",
+        "schools": "Schools"
       },
       "never": "Never",
       "you": "You",
@@ -2355,6 +2400,11 @@
     },
     "invitations": {
       "invite": "Invite people",
+      "mail": {
+        "waiting": "The email is on its way.",
+        "retrying": "The email could not be sent yet and is tried again.",
+        "failed": "The email was not sent."
+      },
       "showClosed": "Show accepted and revoked",
       "empty": {
         "title": "No pending invitations",
@@ -2370,6 +2420,16 @@
       "expires": "Expires {date}",
       "sentAt": "Sent {date}",
       "resend": "Resend",
+      "resendAll": "Resend unsent ({count})",
+      "resendConfirm": {
+        "title": "Send the invitation to {name} again?",
+        "description": "A new link goes to {email}. The link in the earlier email stops working."
+      },
+      "resendAllConfirm": {
+        "title": "Send {count} invitation again? | Send {count} invitation again? | Send {count} invitations again?",
+        "description": "Everyone whose email was not sent gets a new link. Earlier links stop working."
+      },
+      "notResent": "{count} invitation was not sent again | {count} invitation was not sent again | {count} invitations were not sent again",
       "revoke": "Revoke",
       "revokeConfirm": {
         "title": "Revoke the invitation for {email}?",
@@ -2430,6 +2490,11 @@
         "namePlaceholder": "For example, Fees desk",
         "about": "What it is for"
       }
+    },
+    "schools": {
+      "label": "Schools",
+      "description": "They only see and work with these schools.",
+      "required": "Choose at least one school."
     }
   },
   "learners": {
@@ -3746,7 +3811,7 @@
     "receipt": {
       "title": "Payment receipt",
       "amount": "Amount received",
-      "owed": "Still owed today",
+      "owed": "Balance remaining",
       "print": "Print receipt",
       "back": "Back to the account",
       "reversed": "This payment was reversed",
@@ -3755,8 +3820,9 @@
       "for": "Received for",
       "from": "Received from",
       "paidFor": "Paid for",
-      "credit": "Kept as credit for the next invoice",
-      "thanks": "Thank you for your payment. Keep this receipt as proof."
+      "credit": "Credit balance",
+      "thanks": "Keep this receipt as proof of payment.",
+      "details": "Payment details"
     },
     "discount": {
       "action": "Give a discount",
@@ -4240,6 +4306,8 @@
       "description": "The days the school teaches, and the periods and breaks of each day.",
       "weekdays": "School days",
       "kind": "Kind",
+      "duration": "Duration",
+      "timesHint": "Change a start, an end or a duration, and every later period moves along.",
       "kinds": {
         "lesson": "Lesson",
         "break": "Break",
@@ -4963,7 +5031,23 @@
       },
       "people_invitations_resend_post": {
         "title": "Invitation sent again",
-        "description": "The earlier link no longer works."
+        "description": "The new link is on its way by email. The earlier one no longer works."
+      },
+      "people_invitations_resend_post_one": {
+        "title": "Invitation sent again",
+        "description": "{name} gets a new link by email."
+      },
+      "people_invitations_resend_post_many": {
+        "title": "Invitations sent again",
+        "description": "{count} people get a new link by email."
+      },
+      "people_invitations_resend_post_some": {
+        "title": "Some were not sent again",
+        "description": "Sent again: {count}. Not sent: {refused}."
+      },
+      "people_invitations_resend_post_nobody": {
+        "title": "Nothing was sent again",
+        "description": "The reasons are listed above the invitations."
       },
       "people_invitations_revoke_post": {
         "title": "Invitation cancelled",
@@ -5409,7 +5493,8 @@
     "digits": "e.g. 5",
     "subjectsTaught": "e.g. Mathematics, Integrated Science",
     "classesTaught": "e.g. JHS 1 A, JHS 2 B",
-    "staffMany": "Choose one or more people"
+    "staffMany": "Choose one or more people",
+    "minutes": "e.g. 40"
   },
   "confirm": {
     "confirm": {
@@ -5664,7 +5749,8 @@
       "code": "Short and without spaces. It identifies the entry, so a new code adds a new entry.",
       "timezone": "e.g. Africa/Accra",
       "website": "e.g. https://school.edu.gh",
-      "current": "Say Yes for the year that is running now. Later years are made current on the Calendar page."
+      "current": "Say Yes for the year that is running now. Later years are made current on the Calendar page.",
+      "schools": "Leave it empty for this school. Choose another school from the list, or type several with commas between them."
     },
     "languages": {
       "en": "English",
@@ -5723,7 +5809,8 @@
       "year_change": "A term that is not on the Terms sheet would fall outside these dates."
     },
     "notes": {
-      "other_role": "Already on your staff with another role. Change it under People."
+      "other_role": "Already on your staff with another role. Change it under People.",
+      "other_school": "Already works at another school here. Add this school under People, Members."
     },
     "schoolFirst": {
       "title": "The School sheet comes first",
@@ -5746,6 +5833,10 @@
       "learners": "No learners to add. | Next, check the learner in this file. | Next, check the {count} learners in this file.",
       "continue": "Continue with learners",
       "open": "See {list}"
+    },
+    "thisSchool": "This school",
+    "hints": {
+      "schools": "Empty means this school"
     }
   },
   "audience": {
@@ -6129,6 +6220,16 @@
     "menu": {
       "works": "Works without internet",
       "needsInternet": "Needs internet"
+    }
+  },
+  "schoolMenu": {
+    "label": "Working on: {name}. Choose another school",
+    "all": "All schools",
+    "search": "Search schools",
+    "unsaved": {
+      "title": "Change the school without saving?",
+      "description": "Your unsaved changes on this page will be lost.",
+      "confirm": "Change anyway"
     }
   }
 }

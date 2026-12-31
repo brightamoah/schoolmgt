@@ -1,5 +1,13 @@
 import { classResultsQuerySchema, classResultsResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "List term results",
+  },
+});
 
 export default defineHandler(async (event) => {
   const { session, actor } = await requireAssessmentActor(event, { write: false });

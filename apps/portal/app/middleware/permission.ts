@@ -17,7 +17,9 @@ export default defineNuxtRouteMiddleware((to) => {
     : permission;
   const granted = user.value?.permissions ?? [];
 
-  if (!required.some(item => hasPermission(granted, item))) {
+  // What all schools share is only for people who belong to all of them.
+  const sharedOnly = to.meta.everySchool === true && user.value?.someSchools;
+  if (sharedOnly || !required.some(item => hasPermission(granted, item))) {
     return navigateTo(localePath("/dashboard"));
   }
 });

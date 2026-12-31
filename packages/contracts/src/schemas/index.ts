@@ -47,6 +47,7 @@ export * from "./platform/schools";
 export * from "./portal/context";
 export * from "./portal/dashboard";
 export * from "./portal/drafts";
+export * from "./portal/invitations";
 export * from "./portal/setup";
 export * from "./portal/toast";
 export * from "./scheduling/activities";

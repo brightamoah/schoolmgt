@@ -1,5 +1,13 @@
 import { assessmentSetupResponseSchema, setLevelSchemeRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "Assign grading schemes to levels",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "assessment.manage");

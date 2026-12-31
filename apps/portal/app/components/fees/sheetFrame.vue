@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-import type { PaperSize } from "@athena/contracts";
+import type { DocumentPaperSize } from "~/utils/invoiceDesign";
 
 /** Shows paper at its real proportions, shrunk to the space there is. Printing ignores the shrinking. */
-const { paper } = defineProps<{ paper: PaperSize }>();
+const { paper } = defineProps<{ paper: DocumentPaperSize }>();
 
 const frame = useTemplateRef<HTMLElement>("frame");
 const available = ref<number>(0);

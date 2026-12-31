@@ -36,6 +36,25 @@ export function nextRetry(
     : delay;
 }
 
+/** Names that can never receive mail (RFC 2606), as in the examples and the sample data. */
+export function isReservedName(name: string): boolean {
+  return /(?:^|\.)(?:localhost|test|invalid|example|example\.(?:com|net|org))$/i.test(name);
+}
+
+/**
+ * Why `pnpm dev` does not really send an email, or null when it does: that takes a real mail server and a real
+ * address. A mail catcher on this computer (`localhost`) counts as real.
+ */
+export function whyNotSentInDev(host: string, recipient: string): string | null {
+  if (host !== "localhost" && isReservedName(host)) {
+    return "Not sent: this development server has no mail server. Set NITRO_DEFAULT_SMTP_* in "
+      + "services/notification/.env. The email is printed in the terminal.";
+  }
+  return isReservedName(recipient.split("@").at(-1) ?? "")
+    ? "Not sent: this is a made-up address. The email is printed in the terminal."
+    : null;
+}
+
 /** Drawing PDFs takes processor time, and a job only gets a little of it. */
 const INVOICES_PER_JOB = 2;
 export type QueuedMessage = { id: string; template: MailTemplate };

@@ -17,7 +17,8 @@ const { run, pending } = useApiAction();
 const { show } = useServerToast();
 const { items: termItems, defaultId, find, loading: loadingTerms } = useAssessmentPeriods(() => institution);
 
-const chosenTerm = ref<string>("");
+/** Kept while the app is open, so leaving the page and coming back shows the same term. */
+const chosenTerm = useState<string>(`timetable-term-${institution.id}`, () => "");
 const termId = computed<string>({
   get: () => chosenTerm.value || (defaultId.value ?? ""),
   set: (value) => {
@@ -55,13 +56,19 @@ const { data: classData } = useCachedFetch<{ data: ClassGroup[] }>("/api/academi
 });
 const { staff, teachers: teachingStaff, subjects: teacherSubjects } = useTeachers(() => institution.id);
 
-const chosenClass = ref<string>("");
+/** The class last worked on in each school, remembered in this browser. */
+const lastClasses = useCookie<Record<string, string>>("athena_timetable_class", {
+  default: () => ({}),
+  maxAge: 60 * 60 * 24 * 365,
+  sameSite: "lax",
+});
+const chosenClass = computed<string>(() => lastClasses.value[institution.id] ?? "");
 const classId = computed<string>({
   get: () => (timetable.value?.classes.some(item => item.id === chosenClass.value)
     ? chosenClass.value
     : timetable.value?.classes[0]?.id ?? ""),
   set: (value) => {
-    chosenClass.value = value;
+    lastClasses.value = { ...lastClasses.value, [institution.id]: value };
   },
 });
 const classItems = computed<SelectMenuItem[]>(() => (timetable.value?.classes ?? []).map((item) => {
@@ -403,11 +410,11 @@ async function copy(fromId: string) {
               v-for="course in palette"
               :key="course.id"
               :data-drag-course="course.id"
-              class="flex shrink-0 cursor-grab items-center gap-2 rounded-md bg-tone px-3 py-2 text-sm font-medium text-tone-strong select-none hover-tone"
-              :style="subjectTone(course.tone)"
+              class="flex shrink-0 cursor-grab items-center gap-2 rounded-md bg-tone-solid px-3 py-2 text-sm font-medium text-ink-highlighted select-none hover-tone-solid"
+              :style="subjectTone(course.id)"
             >
               {{ course.name }}
-              <span class="text-xs font-normal text-default tabular-nums">{{ course.lessons }}</span>
+              <span class="text-xs font-normal tabular-nums">{{ course.lessons }}</span>
             </li>
           </ul>
         </div>

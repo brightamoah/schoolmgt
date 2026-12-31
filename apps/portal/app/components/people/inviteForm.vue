@@ -15,8 +15,21 @@ const { run, pending } = useApiAction();
 const form = useTemplateRef<{ keepOnly: (indexes: number[]) => void }>("form");
 /** Who was not invited, with the reason; their rows stay in the form. */
 const refused = ref<InvitePeopleResponse["data"]["refused"]>([]);
-watch(open, () => {
+/** Everybody in this form joins the same schools; the one people are working on is chosen first. */
+const { institutions, current } = useCurrentInstitution();
+const schools = ref<string[]>([]);
+const schoolMissing = ref<boolean>(false);
+watch(open, (value) => {
   refused.value = [];
+  schoolMissing.value = false;
+  if (value) {
+    schools.value = current.value
+      ? [current.value.id]
+      : [];
+  }
+}, { immediate: true });
+watch(schools, () => {
+  schoolMissing.value = false;
 });
 
 const fields = computed<BatchField[]>(() => [
@@ -52,11 +65,19 @@ const fields = computed<BatchField[]>(() => [
 ]);
 
 async function send(rows: Row[]) {
+  schoolMissing.value = institutions.value.length > 1 && schools.value.length === 0
+    && rows.some(row => row["role"] !== "tenant_admin");
+  if (schoolMissing.value) return;
   refused.value = [];
   const result = await run(() => $fetch<InvitePeopleResponse>("/api/people/invitations", {
     method: "POST",
     body: {
-      items: rows.map(row => ({ name: row["name"], email: row["email"], role: row["role"] })),
+      items: rows.map(row => ({
+        name: row["name"],
+        email: row["email"],
+        role: row["role"],
+        institution_ids: schools.value,
+      })),
     },
   }));
   if (!result) return;
@@ -79,6 +100,11 @@ async function send(rows: Row[]) {
     @save="send"
   >
     <template #shared>
+      <PeopleSchoolPicker
+        v-model="schools"
+        :error="schoolMissing ? t('people.schools.required') : undefined"
+      />
+
       <InviteRefusals
         v-if="refused.length > 0"
         :refused="refused"

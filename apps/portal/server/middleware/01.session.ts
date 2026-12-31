@@ -1,4 +1,5 @@
 import { createError, defineHandler, setCookie } from "nuxt/server";
+import { belongsToEverySchool } from "../utils/schoolScope";
 
 /** What someone may still use while their school waits for them to set up two-step sign-in. */
 const SETUP_PATHS = [
@@ -9,6 +10,9 @@ const SETUP_PATHS = [
   "/api/_nuxt_icon/",
   "/api/health",
 ];
+
+/** What covers every school of the organisation (`requireEverySchool`). */
+const SHARED_PERMISSIONS = new Set<string>(["settings.manage", "roles.manage", "audit.view"]);
 
 /**
  * Re-validates the sealed session cookie on every page and API request:
@@ -64,10 +68,15 @@ export default defineHandler(async (event) => {
 
   // Kept for the audit log: signing out clears the session before the event is written.
   event.context.auditActor = { id: session.user.id, name: session.user.name };
+  setRequestSchools(event, check);
 
   const permissionsChanged = check.permissions.join() !== (session.user.permissions ?? []).join();
   const setupChanged = check.two_factor_setup_required !== Boolean(session.user.twoFactorSetup);
-  if (check.role !== session.user.role || permissionsChanged || setupChanged) {
+  // Only people with settings to change see the difference, so nobody else waits for it.
+  const someSchools = check.permissions.some(permission => SHARED_PERMISSIONS.has(permission))
+    && !await belongsToEverySchool(event, tenant.id, check.institution_ids);
+  const schoolsChanged = someSchools !== Boolean(session.user.someSchools);
+  if (check.role !== session.user.role || permissionsChanged || setupChanged || schoolsChanged) {
     await replaceUserSession(event, {
       ...session,
       user: {
@@ -75,6 +84,7 @@ export default defineHandler(async (event) => {
         role: check.role,
         permissions: check.permissions,
         twoFactorSetup: check.two_factor_setup_required,
+        someSchools,
       },
     });
   }

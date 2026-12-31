@@ -114,7 +114,7 @@ const printLink = computed(() => localePath({
         />
 
         <template v-else-if="sample">
-          <div class="overflow-x-auto">
+          <div class="flex justify-center overflow-x-auto rounded-xl border border-default bg-muted/40 p-5">
             <LearnersIdCard
               :key="sample.id"
               :learner="sample"

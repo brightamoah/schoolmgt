@@ -22,9 +22,9 @@ defineRouteMeta({
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, positionWithSessionInputSchema.parse);
   const data = await withTenant(getDatabase(event), input.tenant_id, async (tx) => {
-    const { permissions } = await requireSessionUser(tx, input.session_id, input.tenant_id);
+    const { permissions, schools } = await requireSessionUser(tx, input.session_id, input.tenant_id);
     requirePermission(permissions, "organisation.manage");
-    return savePosition(tx, input.tenant_id, input);
+    return savePosition(tx, input.tenant_id, schools, input);
   });
   return positionResponseSchema.parse({ data });
 });

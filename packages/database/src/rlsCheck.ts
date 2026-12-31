@@ -96,6 +96,20 @@ try {
     );
   }
 
+  // Everything that belongs to a school must be hidden from people of the other schools.
+  const unscoped = await sql<{ name: string }[]>`
+    select n.nspname || '.' || c.relname as name
+    from pg_class c
+    join pg_namespace n on n.oid = c.relnamespace
+    join information_schema.columns col
+      on col.table_schema = n.nspname and col.table_name = c.relname and col.column_name in ('institution_id', 'institution_ids')
+    where c.relkind = 'r' and not exists (
+      select 1 from pg_policy p where p.polrelid = c.oid and p.polname = 'school_scope' and not p.polpermissive
+    )
+    order by 1
+  `;
+  report(unscoped.length === 0, "every school's rows are kept apart", unscoped.map(row => row.name).join(", ") || "all tables");
+
   const [noContext] = await sql<{ count: number }[]>`select count(*)::int as count from identity.memberships`;
   report(noContext?.count === 0, "no tenant context hides every membership", `${noContext?.count} visible`);
 

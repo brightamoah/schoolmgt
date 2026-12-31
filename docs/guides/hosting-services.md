@@ -152,7 +152,8 @@ alter default privileges in schema audit grant select, insert on tables to athen
 
 > **Neon:** the default `neondb_owner` role has `BYPASSRLS`. While services connect as
 > `neondb_owner`, RLS is **not enforced** and `pnpm db:doctor` reports it. Create `athena_app` on
-> the Neon branch and point `NITRO_DATABASE_URL` (and Hyperdrive) at it.
+> the Neon branch and point `NITRO_DATABASE_URL` (and Hyperdrive) at it. Members limited to some schools of a tenant
+> cannot work at all until you do: the services refuse them instead of showing other schools.
 
 ### 4.2 Seed safety
 

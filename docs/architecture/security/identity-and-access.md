@@ -158,10 +158,10 @@ Tenant SMTP settings are restricted:
 
 Institution administrators manage the configuration at **Admin → Institution email settings**,
 including a test send (rate-limited). Delivery uses `worker-mailer` over Cloudflare sockets; in
-local Node development the message is logged instead.
+local Node development `src/dev/sockets.ts` provides the same sockets, and made-up servers or addresses are only printed.
 
-Mail is currently sent **synchronously** during the auth request (15 s timeout, best effort): a
-delivery failure does not roll back the account change. Moving delivery to a queue is planned.
+A school's mail goes through a queue after the request was answered: a delivery failure does not roll back the
+account change. See the code guide, section 7.
 
 Not yet implemented (open risks): DNS-resolution checks that block SMTP hosts resolving to private
 or link-local ranges, and SPF/DKIM verification that a tenant's From domain is one the tenant

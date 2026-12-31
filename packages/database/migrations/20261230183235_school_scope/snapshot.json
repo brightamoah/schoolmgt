@@ -1,0 +1,1577 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "708331d0-5077-498c-9f34-dc3d1114ba29",
+  "prevIds": [
+    "9d93d8dd-f55d-40c0-8a11-76fb00370a24"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "invitations",
+        "institution_ids"
+      ],
+      "writes": [
+        "s|col|identity.invitations.institution_ids",
+        "n|col|identity.invitations.institution_ids",
+        "e|col|identity.invitations.institution_ids"
+      ],
+      "reads": [
+        "n|tbl|identity.invitations",
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "memberships",
+        "institution_ids"
+      ],
+      "writes": [
+        "s|col|identity.memberships.institution_ids",
+        "n|col|identity.memberships.institution_ids",
+        "e|col|identity.memberships.institution_ids"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "academic_years"
+      ],
+      "writes": [
+        "s|pol|academic.academic_years.school_scope",
+        "n|pol|academic.academic_years.school_scope",
+        "e|pol|academic.academic_years.school_scope"
+      ],
+      "reads": [
+        "n|tbl|academic.academic_years",
+        "n|sch|academic",
+        "e|rls|academic.academic_years"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "class_groups"
+      ],
+      "writes": [
+        "s|pol|academic.class_groups.school_scope",
+        "n|pol|academic.class_groups.school_scope",
+        "e|pol|academic.class_groups.school_scope"
+      ],
+      "reads": [
+        "n|tbl|academic.class_groups",
+        "n|sch|academic",
+        "e|rls|academic.class_groups"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "courses"
+      ],
+      "writes": [
+        "s|pol|academic.courses.school_scope",
+        "n|pol|academic.courses.school_scope",
+        "e|pol|academic.courses.school_scope"
+      ],
+      "reads": [
+        "n|tbl|academic.courses",
+        "n|sch|academic",
+        "e|rls|academic.courses"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "education_levels"
+      ],
+      "writes": [
+        "s|pol|academic.education_levels.school_scope",
+        "n|pol|academic.education_levels.school_scope",
+        "e|pol|academic.education_levels.school_scope"
+      ],
+      "reads": [
+        "n|tbl|academic.education_levels",
+        "n|sch|academic",
+        "e|rls|academic.education_levels"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "programmes"
+      ],
+      "writes": [
+        "s|pol|academic.programmes.school_scope",
+        "n|pol|academic.programmes.school_scope",
+        "e|pol|academic.programmes.school_scope"
+      ],
+      "reads": [
+        "n|tbl|academic.programmes",
+        "n|sch|academic",
+        "e|rls|academic.programmes"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "academic",
+        "teachers"
+      ],
+      "writes": [
+        "s|pol|academic.teachers.school_scope",
+        "n|pol|academic.teachers.school_scope",
+        "e|pol|academic.teachers.school_scope"
+      ],
+      "reads": [
+        "n|tbl|academic.teachers",
+        "n|sch|academic",
+        "e|rls|academic.teachers"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "application_counters"
+      ],
+      "writes": [
+        "s|pol|admissions.application_counters.school_scope",
+        "n|pol|admissions.application_counters.school_scope",
+        "e|pol|admissions.application_counters.school_scope"
+      ],
+      "reads": [
+        "n|tbl|admissions.application_counters",
+        "n|sch|admissions",
+        "e|rls|admissions.application_counters"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "applications"
+      ],
+      "writes": [
+        "s|pol|admissions.applications.school_scope",
+        "n|pol|admissions.applications.school_scope",
+        "e|pol|admissions.applications.school_scope"
+      ],
+      "reads": [
+        "n|tbl|admissions.applications",
+        "n|sch|admissions",
+        "e|rls|admissions.applications"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "admissions",
+        "intakes"
+      ],
+      "writes": [
+        "s|pol|admissions.intakes.school_scope",
+        "n|pol|admissions.intakes.school_scope",
+        "e|pol|admissions.intakes.school_scope"
+      ],
+      "reads": [
+        "n|tbl|admissions.intakes",
+        "n|sch|admissions",
+        "e|rls|admissions.intakes"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "components"
+      ],
+      "writes": [
+        "s|pol|assessment.components.school_scope",
+        "n|pol|assessment.components.school_scope",
+        "e|pol|assessment.components.school_scope"
+      ],
+      "reads": [
+        "n|tbl|assessment.components",
+        "n|sch|assessment",
+        "e|rls|assessment.components"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "marks"
+      ],
+      "writes": [
+        "s|pol|assessment.marks.school_scope",
+        "n|pol|assessment.marks.school_scope",
+        "e|pol|assessment.marks.school_scope"
+      ],
+      "reads": [
+        "n|tbl|assessment.marks",
+        "n|sch|assessment",
+        "e|rls|assessment.marks"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "assessments"
+      ],
+      "writes": [
+        "s|pol|assessment.assessments.school_scope",
+        "n|pol|assessment.assessments.school_scope",
+        "e|pol|assessment.assessments.school_scope"
+      ],
+      "reads": [
+        "n|tbl|assessment.assessments",
+        "n|sch|assessment",
+        "e|rls|assessment.assessments"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "settings"
+      ],
+      "writes": [
+        "s|pol|assessment.settings.school_scope",
+        "n|pol|assessment.settings.school_scope",
+        "e|pol|assessment.settings.school_scope"
+      ],
+      "reads": [
+        "n|tbl|assessment.settings",
+        "n|sch|assessment",
+        "e|rls|assessment.settings"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "grading_schemes"
+      ],
+      "writes": [
+        "s|pol|assessment.grading_schemes.school_scope",
+        "n|pol|assessment.grading_schemes.school_scope",
+        "e|pol|assessment.grading_schemes.school_scope"
+      ],
+      "reads": [
+        "n|tbl|assessment.grading_schemes",
+        "n|sch|assessment",
+        "e|rls|assessment.grading_schemes"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "level_schemes"
+      ],
+      "writes": [
+        "s|pol|assessment.level_schemes.school_scope",
+        "n|pol|assessment.level_schemes.school_scope",
+        "e|pol|assessment.level_schemes.school_scope"
+      ],
+      "reads": [
+        "n|tbl|assessment.level_schemes",
+        "n|sch|assessment",
+        "e|rls|assessment.level_schemes"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "report_remarks"
+      ],
+      "writes": [
+        "s|pol|assessment.report_remarks.school_scope",
+        "n|pol|assessment.report_remarks.school_scope",
+        "e|pol|assessment.report_remarks.school_scope"
+      ],
+      "reads": [
+        "n|tbl|assessment.report_remarks",
+        "n|sch|assessment",
+        "e|rls|assessment.report_remarks"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "result_publications"
+      ],
+      "writes": [
+        "s|pol|assessment.result_publications.school_scope",
+        "n|pol|assessment.result_publications.school_scope",
+        "e|pol|assessment.result_publications.school_scope"
+      ],
+      "reads": [
+        "n|tbl|assessment.result_publications",
+        "n|sch|assessment",
+        "e|rls|assessment.result_publications"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "assessment",
+        "subject_results"
+      ],
+      "writes": [
+        "s|pol|assessment.subject_results.school_scope",
+        "n|pol|assessment.subject_results.school_scope",
+        "e|pol|assessment.subject_results.school_scope"
+      ],
+      "reads": [
+        "n|tbl|assessment.subject_results",
+        "n|sch|assessment",
+        "e|rls|assessment.subject_results"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "absence_requests"
+      ],
+      "writes": [
+        "s|pol|attendance.absence_requests.school_scope",
+        "n|pol|attendance.absence_requests.school_scope",
+        "e|pol|attendance.absence_requests.school_scope"
+      ],
+      "reads": [
+        "n|tbl|attendance.absence_requests",
+        "n|sch|attendance",
+        "e|rls|attendance.absence_requests"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "records"
+      ],
+      "writes": [
+        "s|pol|attendance.records.school_scope",
+        "n|pol|attendance.records.school_scope",
+        "e|pol|attendance.records.school_scope"
+      ],
+      "reads": [
+        "n|tbl|attendance.records",
+        "n|sch|attendance",
+        "e|rls|attendance.records"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "registers"
+      ],
+      "writes": [
+        "s|pol|attendance.registers.school_scope",
+        "n|pol|attendance.registers.school_scope",
+        "e|pol|attendance.registers.school_scope"
+      ],
+      "reads": [
+        "n|tbl|attendance.registers",
+        "n|sch|attendance",
+        "e|rls|attendance.registers"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "attendance",
+        "settings"
+      ],
+      "writes": [
+        "s|pol|attendance.settings.school_scope",
+        "n|pol|attendance.settings.school_scope",
+        "e|pol|attendance.settings.school_scope"
+      ],
+      "reads": [
+        "n|tbl|attendance.settings",
+        "n|sch|attendance",
+        "e|rls|attendance.settings"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoice_designs"
+      ],
+      "writes": [
+        "s|pol|billing.invoice_designs.school_scope",
+        "n|pol|billing.invoice_designs.school_scope",
+        "e|pol|billing.invoice_designs.school_scope"
+      ],
+      "reads": [
+        "n|tbl|billing.invoice_designs",
+        "n|sch|billing",
+        "e|rls|billing.invoice_designs"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "fee_structures"
+      ],
+      "writes": [
+        "s|pol|billing.fee_structures.school_scope",
+        "n|pol|billing.fee_structures.school_scope",
+        "e|pol|billing.fee_structures.school_scope"
+      ],
+      "reads": [
+        "n|tbl|billing.fee_structures",
+        "n|sch|billing",
+        "e|rls|billing.fee_structures"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "number_counters"
+      ],
+      "writes": [
+        "s|pol|billing.number_counters.school_scope",
+        "n|pol|billing.number_counters.school_scope",
+        "e|pol|billing.number_counters.school_scope"
+      ],
+      "reads": [
+        "n|tbl|billing.number_counters",
+        "n|sch|billing",
+        "e|rls|billing.number_counters"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "invoices"
+      ],
+      "writes": [
+        "s|pol|billing.invoices.school_scope",
+        "n|pol|billing.invoices.school_scope",
+        "e|pol|billing.invoices.school_scope"
+      ],
+      "reads": [
+        "n|tbl|billing.invoices",
+        "n|sch|billing",
+        "e|rls|billing.invoices"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "number_formats"
+      ],
+      "writes": [
+        "s|pol|billing.number_formats.school_scope",
+        "n|pol|billing.number_formats.school_scope",
+        "e|pol|billing.number_formats.school_scope"
+      ],
+      "reads": [
+        "n|tbl|billing.number_formats",
+        "n|sch|billing",
+        "e|rls|billing.number_formats"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "payments"
+      ],
+      "writes": [
+        "s|pol|billing.payments.school_scope",
+        "n|pol|billing.payments.school_scope",
+        "e|pol|billing.payments.school_scope"
+      ],
+      "reads": [
+        "n|tbl|billing.payments",
+        "n|sch|billing",
+        "e|rls|billing.payments"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "billing",
+        "reminders"
+      ],
+      "writes": [
+        "s|pol|billing.reminders.school_scope",
+        "n|pol|billing.reminders.school_scope",
+        "e|pol|billing.reminders.school_scope"
+      ],
+      "reads": [
+        "n|tbl|billing.reminders",
+        "n|sch|billing",
+        "e|rls|billing.reminders"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "communication",
+        "announcements"
+      ],
+      "writes": [
+        "s|pol|communication.announcements.school_scope",
+        "n|pol|communication.announcements.school_scope",
+        "e|pol|communication.announcements.school_scope"
+      ],
+      "reads": [
+        "n|tbl|communication.announcements",
+        "n|sch|communication",
+        "e|rls|communication.announcements"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "invitations"
+      ],
+      "writes": [
+        "s|pol|identity.invitations.school_scope",
+        "n|pol|identity.invitations.school_scope",
+        "e|pol|identity.invitations.school_scope"
+      ],
+      "reads": [
+        "n|tbl|identity.invitations",
+        "n|sch|identity",
+        "e|rls|identity.invitations"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "positions"
+      ],
+      "writes": [
+        "s|pol|identity.positions.school_scope",
+        "n|pol|identity.positions.school_scope",
+        "e|pol|identity.positions.school_scope"
+      ],
+      "reads": [
+        "n|tbl|identity.positions",
+        "n|sch|identity",
+        "e|rls|identity.positions"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "memberships"
+      ],
+      "writes": [
+        "s|pol|identity.memberships.school_scope",
+        "n|pol|identity.memberships.school_scope",
+        "e|pol|identity.memberships.school_scope"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity",
+        "e|rls|identity.memberships"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "activities"
+      ],
+      "writes": [
+        "s|pol|scheduling.activities.school_scope",
+        "n|pol|scheduling.activities.school_scope",
+        "e|pol|scheduling.activities.school_scope"
+      ],
+      "reads": [
+        "n|tbl|scheduling.activities",
+        "n|sch|scheduling",
+        "e|rls|scheduling.activities"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "schedule_settings"
+      ],
+      "writes": [
+        "s|pol|scheduling.schedule_settings.school_scope",
+        "n|pol|scheduling.schedule_settings.school_scope",
+        "e|pol|scheduling.schedule_settings.school_scope"
+      ],
+      "reads": [
+        "n|tbl|scheduling.schedule_settings",
+        "n|sch|scheduling",
+        "e|rls|scheduling.schedule_settings"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "time_slots"
+      ],
+      "writes": [
+        "s|pol|scheduling.time_slots.school_scope",
+        "n|pol|scheduling.time_slots.school_scope",
+        "e|pol|scheduling.time_slots.school_scope"
+      ],
+      "reads": [
+        "n|tbl|scheduling.time_slots",
+        "n|sch|scheduling",
+        "e|rls|scheduling.time_slots"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_entries"
+      ],
+      "writes": [
+        "s|pol|scheduling.timetable_entries.school_scope",
+        "n|pol|scheduling.timetable_entries.school_scope",
+        "e|pol|scheduling.timetable_entries.school_scope"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_entries",
+        "n|sch|scheduling",
+        "e|rls|scheduling.timetable_entries"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "timetable_publications"
+      ],
+      "writes": [
+        "s|pol|scheduling.timetable_publications.school_scope",
+        "n|pol|scheduling.timetable_publications.school_scope",
+        "e|pol|scheduling.timetable_publications.school_scope"
+      ],
+      "reads": [
+        "n|tbl|scheduling.timetable_publications",
+        "n|sch|scheduling",
+        "e|rls|scheduling.timetable_publications"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "enrolments"
+      ],
+      "writes": [
+        "s|pol|student.enrolments.school_scope",
+        "n|pol|student.enrolments.school_scope",
+        "e|pol|student.enrolments.school_scope"
+      ],
+      "reads": [
+        "n|tbl|student.enrolments",
+        "n|sch|student",
+        "e|rls|student.enrolments"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "learner_guardians"
+      ],
+      "writes": [
+        "s|pol|student.learner_guardians.school_scope",
+        "n|pol|student.learner_guardians.school_scope",
+        "e|pol|student.learner_guardians.school_scope"
+      ],
+      "reads": [
+        "n|tbl|student.learner_guardians",
+        "n|sch|student",
+        "e|rls|student.learner_guardians"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "houses"
+      ],
+      "writes": [
+        "s|pol|student.houses.school_scope",
+        "n|pol|student.houses.school_scope",
+        "e|pol|student.houses.school_scope"
+      ],
+      "reads": [
+        "n|tbl|student.houses",
+        "n|sch|student",
+        "e|rls|student.houses"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "admission_counters"
+      ],
+      "writes": [
+        "s|pol|student.admission_counters.school_scope",
+        "n|pol|student.admission_counters.school_scope",
+        "e|pol|student.admission_counters.school_scope"
+      ],
+      "reads": [
+        "n|tbl|student.admission_counters",
+        "n|sch|student",
+        "e|rls|student.admission_counters"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "student",
+        "learners"
+      ],
+      "writes": [
+        "s|pol|student.learners.school_scope",
+        "n|pol|student.learners.school_scope",
+        "e|pol|student.learners.school_scope"
+      ],
+      "reads": [
+        "n|tbl|student.learners",
+        "n|sch|student",
+        "e|rls|student.learners"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "tenant",
+        "campuses"
+      ],
+      "writes": [
+        "s|pol|tenant.campuses.school_scope",
+        "n|pol|tenant.campuses.school_scope",
+        "e|pol|tenant.campuses.school_scope"
+      ],
+      "reads": [
+        "n|tbl|tenant.campuses",
+        "n|sch|tenant",
+        "e|rls|tenant.campuses"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "institution_ids",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "memberships",
+        "name": "institution_ids",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "academic_years",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"academic_years\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"academic_years\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "class_groups",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"class_groups\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"class_groups\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "courses",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"courses\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"courses\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "education_levels",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"education_levels\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"education_levels\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "programmes",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"programmes\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"programmes\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "academic",
+        "table": "teachers",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"teachers\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"academic\".\"teachers\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "application_counters",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"admissions\".\"application_counters\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"admissions\".\"application_counters\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "applications",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"admissions\".\"applications\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"admissions\".\"applications\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "admissions",
+        "table": "intakes",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"admissions\".\"intakes\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"admissions\".\"intakes\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "components",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"components\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"components\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "marks",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"assessment\".\"marks\".\"learner_id\"))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"assessment\".\"marks\".\"learner_id\"))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "assessments",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"assessments\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"assessments\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"settings\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"settings\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "grading_schemes",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"grading_schemes\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"grading_schemes\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "level_schemes",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"level_schemes\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"level_schemes\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "report_remarks",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"assessment\".\"report_remarks\".\"learner_id\"))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"assessment\".\"report_remarks\".\"learner_id\"))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "result_publications",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"result_publications\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"assessment\".\"result_publications\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "subject_results",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"assessment\".\"subject_results\".\"learner_id\"))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"assessment\".\"subject_results\".\"learner_id\"))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "absence_requests",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"attendance\".\"absence_requests\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"attendance\".\"absence_requests\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "records",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"attendance\".\"records\".\"learner_id\"))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"attendance\".\"records\".\"learner_id\"))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "registers",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"attendance\".\"registers\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"attendance\".\"registers\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "attendance",
+        "table": "settings",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"attendance\".\"settings\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"attendance\".\"settings\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoice_designs",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"invoice_designs\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"invoice_designs\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "fee_structures",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"fee_structures\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"fee_structures\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_counters",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"number_counters\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"number_counters\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "invoices",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"invoices\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"invoices\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "number_formats",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"number_formats\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"number_formats\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "payments",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"payments\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"payments\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "billing",
+        "table": "reminders",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"reminders\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"billing\".\"reminders\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "communication",
+        "table": "announcements",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"communication\".\"announcements\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"communication\".\"announcements\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "invitations",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"identity\".\"invitations\".\"institution_ids\" = '{}' or \"identity\".\"invitations\".\"institution_ids\" && nullif(current_setting('app.institution_ids', true), '')::uuid[])",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"identity\".\"invitations\".\"institution_ids\" = '{}' or \"identity\".\"invitations\".\"institution_ids\" && nullif(current_setting('app.institution_ids', true), '')::uuid[])",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "positions",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"identity\".\"positions\".\"institution_id\" is null or \"identity\".\"positions\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"identity\".\"positions\".\"institution_id\" is null or \"identity\".\"positions\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "memberships",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"identity\".\"memberships\".\"institution_ids\" = '{}' or \"identity\".\"memberships\".\"institution_ids\" && nullif(current_setting('app.institution_ids', true), '')::uuid[] or \"identity\".\"memberships\".\"role\" = 'tenant_admin' or \"identity\".\"memberships\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid)",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"identity\".\"memberships\".\"institution_ids\" = '{}' or \"identity\".\"memberships\".\"institution_ids\" && nullif(current_setting('app.institution_ids', true), '')::uuid[] or \"identity\".\"memberships\".\"role\" = 'tenant_admin' or \"identity\".\"memberships\".\"user_id\" = nullif(current_setting('app.user_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "activities",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"activities\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"activities\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "schedule_settings",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"schedule_settings\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"schedule_settings\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "time_slots",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"time_slots\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"time_slots\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_entries",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"timetable_entries\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"timetable_entries\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "timetable_publications",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"timetable_publications\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"timetable_publications\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "enrolments",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"student\".\"enrolments\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"student\".\"enrolments\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learner_guardians",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"student\".\"learner_guardians\".\"learner_id\"))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or exists (select 1 from \"student\".\"learners\" l where l.id = \"student\".\"learner_guardians\".\"learner_id\"))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "houses",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"student\".\"houses\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"student\".\"houses\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "admission_counters",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"student\".\"admission_counters\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"student\".\"admission_counters\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "student",
+        "table": "learners",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"student\".\"learners\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"student\".\"learners\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "campuses",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"tenant\".\"campuses\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"tenant\".\"campuses\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

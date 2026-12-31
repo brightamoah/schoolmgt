@@ -1,5 +1,13 @@
 import { classReportCardsResponseSchema, classResultsQuerySchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "Get class term reports",
+  },
+});
 
 /** Every report card of a class for one term: what the print page shows. */
 export default defineHandler(async (event) => {

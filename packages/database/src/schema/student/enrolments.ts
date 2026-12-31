@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { academicYears } from "../academic/calendar";
 import { classGroups, educationLevels, programmes } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "./learners";
 import { enrolmentStatusEnum, studentSchema } from "./schema";
 
@@ -53,6 +53,7 @@ export const enrolments = studentSchema.table(
     index("student_enrolments_year_level_idx").on(table.tenantId, table.academicYearId, table.educationLevelId),
     check("student_enrolments_dates_check", sql`${table.leftOn} is null or ${table.leftOn} >= ${table.enrolledOn}`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

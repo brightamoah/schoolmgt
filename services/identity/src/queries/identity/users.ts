@@ -25,7 +25,7 @@ export async function listUsersByEmail(db: DbClient, tenantId: string, emails: s
     with: {
       memberships: {
         where: { tenantId },
-        columns: { status: true },
+        columns: { status: true, role: true, institutionIds: true },
       },
     },
   });

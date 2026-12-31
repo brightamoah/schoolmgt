@@ -1,6 +1,14 @@
 import { assessmentScopeQuerySchema, idParamsSchema, okResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "Delete an assessment",
+  },
+});
 
 export default defineHandler(async (event) => {
   const { session, actor } = await requireAssessmentActor(event, { write: true });

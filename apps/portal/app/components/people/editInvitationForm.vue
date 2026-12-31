@@ -13,17 +13,28 @@ const { user } = useUserSession();
 const { run, pending } = useApiAction();
 const confirmSave = useConfirmSave();
 
-const state = reactive<{ name: string; email: string; role: AssignableRole }>({ name: "", email: "", role: "teacher" });
+const { institutions } = useCurrentInstitution();
+const state = reactive<{ name: string; email: string; role: AssignableRole; institution_ids: string[] }>({
+  name: "",
+  email: "",
+  role: "teacher",
+  institution_ids: [],
+});
+/** A family's schools follow from the learner, and tenant administrators have all. */
+const choosesSchools = computed<boolean>(() =>
+  institutions.value.length > 1 && !invitation.family && state.role !== "tenant_admin");
 watch(open, (value) => {
   if (!value) return;
   state.name = invitation.name;
   state.email = invitation.email;
   state.role = invitation.role as AssignableRole;
+  state.institution_ids = [...invitation.institution_ids];
 }, { immediate: true });
 
 const emailChanged = computed<boolean>(() => state.email.trim().toLowerCase() !== invitation.email);
 const changed = computed<boolean>(() =>
-  emailChanged.value || state.name.trim() !== invitation.name || state.role !== invitation.role);
+  emailChanged.value || state.name.trim() !== invitation.name || state.role !== invitation.role
+  || (choosesSchools.value && !sameItems(state.institution_ids, invitation.institution_ids)));
 
 const roles = computed<SelectMenuItem[]>(() => assignableRoleSchema.options
   .filter(role => role !== "tenant_admin" || user.value?.role === "tenant_admin")
@@ -48,6 +59,9 @@ async function submit() {
       ...(invitation.family
         ? {}
         : { role: state.role }),
+      ...(choosesSchools.value
+        ? { institution_ids: state.institution_ids }
+        : {}),
     },
   }));
   if (!result) return;
@@ -111,6 +125,11 @@ async function submit() {
           />
         </UFormField>
 
+        <PeopleSchoolPicker
+          v-if="choosesSchools"
+          v-model="state.institution_ids"
+        />
+
         <div class="flex justify-end gap-2 pt-2">
           <UButton
             :label="t('common.cancel')"
@@ -124,7 +143,7 @@ async function submit() {
             :label="t('people.invitations.edit.submit')"
             icon="i-lucide-send"
             :loading="pending"
-            :disabled="!changed"
+            :disabled="!changed || (choosesSchools && state.institution_ids.length === 0)"
           />
         </div>
       </UForm>

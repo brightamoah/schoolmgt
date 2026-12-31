@@ -33,7 +33,7 @@ export default defineHandler(async (event) => {
         message: "The link in this email no longer works. Ask for a new one.",
       });
     }
-    return requeueMailMessage(tx, tenantId, id, new Date());
+    return requeueMailMessage(tx, tenantId, id);
   });
   if (!message) {
     throw new HTTPError({ status: 409, statusText: "MAIL_NOT_FAILED", message: "This email did not fail." });

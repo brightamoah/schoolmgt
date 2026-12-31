@@ -23,7 +23,7 @@ const { current } = useCurrentInstitution();
 const confirm = useConfirm();
 const { run } = useApiAction();
 const institutionId = computed<string | undefined>(() => current.value?.id);
-const { staff, teachers, subjects, loading, error, refresh } = useTeachers(() => institutionId.value);
+const { staff, colleagues, teachers, subjects, loading, error, refresh } = useTeachers(() => institutionId.value);
 
 const query = { institution_id: institutionId };
 const { data: yearData } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
@@ -170,7 +170,7 @@ const FEW = 3;
     >
       <div
         v-if="rows.length > 0"
-        class="flex flex-wrap gap-2 lg:ms-auto"
+        class="flex flex-wrap gap-2 lg:ms-auto lg:flex-nowrap"
       >
         <UInput
           v-model="search"
@@ -193,6 +193,7 @@ const FEW = 3;
         <UButton
           :label="t('academics.teachers.add')"
           icon="i-lucide-plus"
+          class="shrink-0"
           @click="addOpen = true"
         />
       </div>
@@ -293,7 +294,7 @@ const FEW = 3;
       <AcademicsTeacherAddForm
         v-model:open="addOpen"
         :institution-id="institutionId"
-        :staff="staff"
+        :staff="colleagues"
         :known="new Set(subjects.keys())"
         @saved="refresh()"
       />

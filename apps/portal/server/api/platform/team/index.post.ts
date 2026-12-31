@@ -1,5 +1,13 @@
 import { addTeamMemberRequestSchema, teamMemberChangedResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Owner Console"],
+    summary: "Add a platform operator",
+  },
+});
 
 export default defineHandler(async (event) => {
   const operator = requireOperator(event, "owner");

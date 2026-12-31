@@ -1,5 +1,13 @@
 import { okResponseSchema, schoolRequestInputSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Tenant & Public"],
+    summary: "Submit a school onboarding request",
+  },
+});
 
 /** Public form on the system's own address: a school asks to join. */
 export default defineHandler(async (event) => {

@@ -9,7 +9,15 @@ import {
   schoolDashboardResponseSchema,
   tenantSettingsResponseSchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Dashboard"],
+    summary: "Get school dashboard overview",
+  },
+});
 
 /**
  * The whole dashboard in one request. Fans out to the services in parallel (one call each) and
@@ -21,11 +29,11 @@ export default defineHandler(async (event): Promise<{ data: Dashboard }> => {
   const query = await getValidatedQuery(event, dashboardQuerySchema.parse);
   const tenantId = session.tenant.id;
   const can = (permission: Parameters<typeof hasPermission>[1]) => hasPermission(session.user.permissions, permission);
-  const isAdmin = can("settings.manage");
+  const isAdmin = can("settings.manage") && await hasEverySchool(event, tenantId);
   const account = new URLSearchParams({ tenant_id: tenantId, session_id: session.sessionId });
 
   // The school: the one asked for (checked against the tenant) or the first one.
-  const institutions = await listTenantInstitutions(event, tenantId);
+  const institutions = await listAllowedInstitutions(event, tenantId);
   const institution = query.institution_id
     ? await requireInstitution(event, tenantId, query.institution_id)
     : institutions[0] ?? null;

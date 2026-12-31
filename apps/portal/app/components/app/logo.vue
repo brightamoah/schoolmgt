@@ -87,7 +87,7 @@ onMounted(() => {
   <svg
     v-else
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="8 5 168 52"
+    viewBox="8 5 202 52"
     preserveAspectRatio="xMidYMid meet"
     fill="none"
     aria-hidden="true"
@@ -117,14 +117,14 @@ onMounted(() => {
 
     <text
       x="56"
-      y="44.5"
+      y="53"
       fill="currentColor"
       font-family="var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif)"
-      font-size="37"
+      font-size="60"
       font-weight="600"
-      letter-spacing="-1.2"
+      letter-spacing="-1.8"
     >
-      Athena
+      thena
     </text>
   </svg>
 </template>

@@ -1,5 +1,13 @@
 import { setLessonsRequestSchema, setLessonsResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { createError, defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Schedule"],
+    summary: "Save a timetable lesson slot",
+  },
+});
 
 /** Fills, changes or empties lessons of one class: all are saved or none. */
 export default defineHandler(async (event) => {

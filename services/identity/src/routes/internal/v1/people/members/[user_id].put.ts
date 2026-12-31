@@ -4,7 +4,7 @@ import {
   permissionsForRole,
   updateMemberWithSessionRequestSchema,
 } from "@athena/contracts";
-import { withTenant } from "@athena/database";
+import { acrossSchools, withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import {
@@ -19,6 +19,7 @@ import { requirePermission, requireSessionUser } from "../../../../../utils/acco
 import { getDatabase } from "../../../../../utils/db";
 import { memberDenied, memberNotFound } from "../../../../../utils/memberErrors";
 import { memberChangeDenial, removesActiveTenantAdmin, toMember } from "../../../../../utils/people";
+import { requireSchools, resolveSchools } from "../../../../../utils/schools";
 
 defineRouteMeta({
   openAPI: {
@@ -29,9 +30,9 @@ defineRouteMeta({
     responses: {
       200: { description: "Member updated" },
       401: { description: "Session is invalid" },
-      403: { description: "FORBIDDEN or ROLE_NOT_ALLOWED" },
+      403: { description: "FORBIDDEN, ROLE_NOT_ALLOWED or SCHOOL_NOT_ALLOWED" },
       404: { description: "MEMBER_NOT_FOUND" },
-      409: { description: "SELF_CHANGE, MEMBER_PENDING or LAST_ADMIN" },
+      409: { description: "SELF_CHANGE, MEMBER_PENDING, SCHOOL_REQUIRED or LAST_ADMIN" },
     },
   },
 });
@@ -42,7 +43,7 @@ export default defineHandler(async (event) => {
   const db = getDatabase(event);
 
   const updated = await withTenant(db, input.tenant_id, async (tx) => {
-    const { user: actor, membership: actorMembership, permissions } = await requireSessionUser(
+    const { user: actor, membership: actorMembership, permissions, schools } = await requireSessionUser(
       tx,
       input.session_id,
       input.tenant_id,
@@ -66,6 +67,16 @@ export default defineHandler(async (event) => {
         : undefined,
     });
     if (denial) throw memberDenied(denial);
+    // The role and status count in every school of the person, so the actor needs all of them.
+    if (input.role || input.status) requireSchools(schools, current.institutionIds);
+    const nextRole = input.role ?? current.role;
+    const institutionIds = isStaffRole(nextRole) && nextRole !== "tenant_admin" && (input.role || input.institution_ids)
+      ? await resolveSchools(tx, input.tenant_id, {
+          scope: schools,
+          requested: input.institution_ids ?? current.institutionIds,
+          current: current.institutionIds,
+        })
+      : null;
 
     const change = {
       currentRole: current.role,
@@ -85,12 +96,14 @@ export default defineHandler(async (event) => {
       }
     }
 
-    const membership = await updateMembership(tx, {
+    // Someone taken out of the actor's own school is no longer visible to them afterwards.
+    const membership = await acrossSchools(tx, () => updateMembership(tx, {
       tenantId: input.tenant_id,
       userId: target.id,
       role: input.role,
       status: input.status,
-    });
+      institutionIds: institutionIds ?? undefined,
+    }));
     if (!membership) throw memberNotFound();
 
     // Families never hold staff roles, so moving someone out of the staff revokes theirs.

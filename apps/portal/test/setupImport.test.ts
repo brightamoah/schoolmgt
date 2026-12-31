@@ -147,12 +147,21 @@ const file: Partial<Record<SetupKey, Record<string, string>[]>> = {
   ],
 };
 
+const OTHER = "0190f2b4-7c1a-7d3e-8f00-000000000091";
+
 function plan(rows = file) {
   const inputs = Object.entries(rows).map(([key, lines]): SetupInput => ({
     key: key as SetupKey,
     rows: lines.map((cells, index) => ({ row: index + 6, cells })),
   }));
-  return sheets.planSetup(inputs, empty, { words, dateOrder: "day", periodKind: "term" });
+  return sheets.planSetup(inputs, empty, {
+    words,
+    dateOrder: "day",
+    periodKind: "term",
+    schools: [
+      { id: OTHER, name: "Akoma Nursery", code: "ANUR" },
+    ],
+  });
 }
 
 afterEach(() => vi.useRealTimers());
@@ -230,6 +239,22 @@ describe("saving a new school", () => {
     expect(requests.filter(({ path }) => path === "/api/people/invitations").map(({ body }) => body.items.length)).toEqual([2]);
     expect(outcomes.value.get("staff:6")).toBe("");
     expect(outcomes.value.get("staff:7")).toBe(en.apiErrors.ALREADY_MEMBER);
+  });
+
+  it("gives staff the school of the file, which has no id before it is saved", async () => {
+    const { save } = await load();
+    const [person] = file.staff!;
+    await save(plan({
+      ...file,
+      staff: [
+        person!,
+        { ...person!, email: "esi@akoma.localhost", institution_ids: "All schools" },
+      ],
+    }), empty, "term");
+    expect(requests.at(-1)!.body.items.map((item: { institution_ids: string[] }) => item.institution_ids)).toEqual([
+      ["school-id"],
+      ["school-id", OTHER],
+    ]);
   });
 
   it("waits when invitations go too fast, then sends the same one again", async () => {

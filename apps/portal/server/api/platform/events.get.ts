@@ -1,5 +1,13 @@
 import { consoleEventListQuerySchema, consoleEventListResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Owner Console"],
+    summary: "List owner console activity events",
+  },
+});
 
 export default defineHandler(async (event) => {
   const operator = requireOperator(event, "owner");

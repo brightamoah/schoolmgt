@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { index, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { learnerScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "./learners";
 import { guardianRelationshipEnum, studentSchema } from "./schema";
 
@@ -72,6 +72,7 @@ export const learnerGuardians = studentSchema.table(
       .where(sql`${table.isPrimary}`),
     index("student_learner_guardians_guardian_idx").on(table.tenantId, table.guardianId),
     tenantIsolationPolicy(table.tenantId),
+    learnerScopePolicy(table.learnerId),
   ],
 );
 

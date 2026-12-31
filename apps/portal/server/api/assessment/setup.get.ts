@@ -1,5 +1,13 @@
 import { assessmentSetupResponseSchema, institutionIdQuerySchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "Get assessment setup configuration",
+  },
+});
 
 /** Read by everyone who works with assessments: teachers need the components to file work under. */
 export default defineHandler(async (event) => {

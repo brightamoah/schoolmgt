@@ -28,10 +28,6 @@ const loading = computed<boolean>(() => schoolLoading.value || (status.value ===
 
 <template>
   <div class="space-y-6">
-    <div class="flex justify-end">
-      <AcademicsSchoolSwitcher />
-    </div>
-
     <div v-auto-animate>
       <SettingsSkeleton
         v-if="loading"
@@ -62,6 +58,7 @@ const loading = computed<boolean>(() => schoolLoading.value || (status.value ===
         :institution="current"
         :design="data.data"
         :number-format="numbering?.data.invoice ?? DEFAULT_NUMBER_FORMATS.invoice"
+        :receipt-format="numbering?.data.receipt ?? DEFAULT_NUMBER_FORMATS.receipt"
         :admission-format="numbering?.data.admission ?? DEFAULT_NUMBER_FORMATS.admission"
         @saved="data = { data: $event }"
       />

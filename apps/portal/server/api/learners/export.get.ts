@@ -1,5 +1,13 @@
 import { learnerExportQuerySchema, learnerExportResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Export learners as CSV",
+  },
+});
 
 /** Takes personal details of many families out at once, so it needs more than seeing the list. */
 export default defineHandler(async (event) => {

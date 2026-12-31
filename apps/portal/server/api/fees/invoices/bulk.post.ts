@@ -1,5 +1,13 @@
 import { bulkInvoiceRequestSchema, issueFeesResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Fees"],
+    summary: "Issue invoices in bulk",
+  },
+});
 
 /** The same invoice for a class, some levels, the whole school or chosen learners. */
 export default defineHandler(async (event) => {

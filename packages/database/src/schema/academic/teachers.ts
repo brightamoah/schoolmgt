@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { index, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { academicSchema } from "./calendar";
 import { courses } from "./structure";
 
@@ -18,6 +18,7 @@ export const teachers = academicSchema.table(
   table => [
     uniqueIndex("academic_teachers_unique").on(table.tenantId, table.institutionId, table.userId),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

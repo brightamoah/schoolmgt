@@ -29,8 +29,6 @@ const canManageTab = computed<boolean>(() =>
         :items="academicsLinks"
         :label="t('academics.title')"
       />
-
-      <AcademicsSchoolSwitcher />
     </div>
 
     <div v-auto-animate>

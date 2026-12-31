@@ -20,7 +20,7 @@ import {
 
 defineRouteMeta({
   openAPI: {
-    tags: ["platform"],
+    tags: ["console"],
     summary: "Send the first administrator a new invitation",
     description:
       "Replaces the open administrator invitation, so an earlier link stops working and a mistyped "

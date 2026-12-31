@@ -1,6 +1,7 @@
 import type { Database } from "@athena/database";
 import type { H3Event } from "nitro/h3";
-import { resolveDatabase } from "@athena/database";
+import { forSchools, resolveDatabase } from "@athena/database";
+import { parseSchoolScope, SCHOOL_SCOPE_HEADER } from "@athena/platform";
 import { HTTPError } from "nitro";
 import { useRuntimeConfig } from "nitro/runtime-config";
 import { getBindings } from "./bindings";
@@ -28,5 +29,6 @@ export function getDatabase(event: H3Event): Database {
     });
   }
 
-  return db;
+  // What the person behind this request may see; row-level security does the rest.
+  return forSchools(db, parseSchoolScope(event.req.headers.get(SCHOOL_SCOPE_HEADER)));
 }

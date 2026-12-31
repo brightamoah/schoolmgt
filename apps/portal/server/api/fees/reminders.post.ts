@@ -5,7 +5,15 @@ import {
   remindFeesRequestSchema,
   remindFeesResponseSchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Fees"],
+    summary: "Send fee payment reminders",
+  },
+});
 
 /** Emails whoever pays for the learners behind these invoices, once per learner, about the whole balance. */
 export default defineHandler(async (event) => {
@@ -38,7 +46,7 @@ export default defineHandler(async (event) => {
     actionLabel: "See the fees",
     path: `/family?learner=${reminder.learner_id}`,
   })));
-  const accepted = await sendNotices(event, notices);
+  const accepted = await sendNotices(event, institution.name, notices);
   const reached = new Set(notices.filter((_, index) => accepted[index]).map(notice => notice.learnerId));
   const told = reminders.filter(reminder => reached.has(reminder.learner_id));
   if (told.length > 0) {

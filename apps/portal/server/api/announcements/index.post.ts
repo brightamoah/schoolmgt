@@ -1,5 +1,13 @@
 import { announcementInputSchema, announcementResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Announcements"],
+    summary: "Create an announcement",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "announcements.manage");

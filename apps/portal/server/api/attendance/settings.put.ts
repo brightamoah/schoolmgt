@@ -1,5 +1,13 @@
 import { attendanceSettingsResponseSchema, updateAttendanceSettingsRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Attendance"],
+    summary: "Update attendance settings",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "attendance.manage");

@@ -1,5 +1,13 @@
 import { timetableQuerySchema, timetableResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Schedule"],
+    summary: "Get class or teacher timetable",
+  },
+});
 
 /** A term being planned: drafts included, with the names of the teachers. */
 export default defineHandler(async (event) => {

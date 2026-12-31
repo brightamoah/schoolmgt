@@ -3,6 +3,7 @@ import type { Numbering } from "@athena/contracts";
 
 definePageMeta({
   middleware: ["auth", "admin"],
+  everySchool: false,
 });
 
 const { t } = useI18n();
@@ -21,10 +22,6 @@ const loading = computed<boolean>(() => schoolLoading.value || (status.value ===
 
 <template>
   <div class="space-y-6">
-    <div class="flex justify-end">
-      <AcademicsSchoolSwitcher />
-    </div>
-
     <div v-auto-animate>
       <SettingsSkeleton
         v-if="loading"

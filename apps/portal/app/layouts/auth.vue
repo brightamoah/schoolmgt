@@ -50,7 +50,7 @@ const highlights = computed(() => [
             >
               <AppLogo
                 tone="ink"
-                class="block rounded-lg w-auto max-w-full h-14 xl:h-16"
+                class="block rounded-lg w-auto max-w-full h-10 xl:h-12"
               />
             </ULink>
 
@@ -136,7 +136,7 @@ const highlights = computed(() => [
             :aria-label="tenantName || t('app.name')"
             class="lg:hidden inline-flex items-center rounded-md overflow-hidden"
           >
-            <AppLogo class="block rounded-md w-auto max-w-36 sm:max-w-48 h-10 sm:h-12" />
+            <AppLogo class="block rounded-md w-auto max-w-32 sm:max-w-40 h-8 sm:h-9" />
           </ULink>
 
           <ULink

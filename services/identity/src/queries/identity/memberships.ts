@@ -28,6 +28,7 @@ type CreateMembershipInput = {
   tenantId: string;
   userId: string;
   role: SignupRole;
+  institutionIds: string[];
 };
 
 export async function findActiveMembership(db: DbClient, userId: string, tenantId: string) {
@@ -52,6 +53,7 @@ export async function createInvitedMembership(db: DbClient, input: CreateMembers
       tenantId: input.tenantId,
       userId: input.userId,
       role: input.role,
+      institutionIds: input.institutionIds,
       status: "invited",
     })
     .onConflictDoNothing({
@@ -192,7 +194,7 @@ export async function listActiveStaff(
     with: {
       memberships: {
         where: { tenantId },
-        columns: { role: true },
+        columns: { role: true, institutionIds: true },
         limit: 1,
       },
     },
@@ -248,6 +250,7 @@ export async function updateMembership(
     userId: string;
     role?: AssignableRole | undefined;
     status?: "active" | "disabled" | undefined;
+    institutionIds?: string[] | undefined;
   },
 ) {
   const [membership] = await db
@@ -258,6 +261,9 @@ export async function updateMembership(
         : {}),
       ...(input.status
         ? { status: input.status }
+        : {}),
+      ...(input.institutionIds
+        ? { institutionIds: input.institutionIds }
         : {}),
     })
     .where(
@@ -280,7 +286,7 @@ export async function updateMembership(
  */
 export async function upsertInvitedMembership(
   db: DbClient,
-  input: { id: string; tenantId: string; userId: string; role: MembershipRole },
+  input: { id: string; tenantId: string; userId: string; role: MembershipRole; institutionIds: string[] },
 ) {
   const [inserted] = await db
     .insert(memberships)
@@ -289,11 +295,12 @@ export async function upsertInvitedMembership(
       tenantId: input.tenantId,
       userId: input.userId,
       role: input.role,
+      institutionIds: input.institutionIds,
       status: "active",
     })
     .onConflictDoUpdate({
       target: [memberships.tenantId, memberships.userId],
-      set: { role: input.role, status: "active" },
+      set: { role: input.role, institutionIds: input.institutionIds, status: "active" },
       setWhere: eq(memberships.status, "invited"),
     })
     .returning({ id: memberships.id });

@@ -9,5 +9,10 @@ export function usePermissions() {
     return Boolean(user.value && hasPermission(user.value.permissions ?? [], permission));
   }
 
-  return { can };
+  /** For what all schools share: the organisation, email, roles and the audit log. */
+  function canEverywhere(permission: Permission): boolean {
+    return can(permission) && !user.value?.someSchools;
+  }
+
+  return { can, canEverywhere };
 }

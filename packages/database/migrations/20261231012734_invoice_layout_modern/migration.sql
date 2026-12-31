@@ -1,0 +1,1 @@
+ALTER TYPE "billing"."invoice_layout" ADD VALUE 'modern';

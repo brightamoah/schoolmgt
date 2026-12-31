@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "../student/learners";
 import { invoices } from "./invoices";
 import { billingSchema, paymentMethodEnum, paymentStatusEnum } from "./schema";
@@ -39,6 +39,7 @@ export const payments = billingSchema.table(
     check("billing_payments_amount_check", sql`${table.amountMinor} > 0`),
     check("billing_payments_reversed_check", sql`${table.status} = 'recorded' or ${table.reversalReason} is not null`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

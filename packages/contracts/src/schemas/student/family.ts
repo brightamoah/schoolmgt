@@ -37,6 +37,7 @@ export type GrantFamilyAccessInput = z.infer<typeof grantFamilyAccessRequestSche
 export const inviteFamilyWithSessionRequestSchema = grantFamilyAccessRequestSchema.extend({
   ...accountSessionSchema.shape,
   name: z.string().trim().min(1).max(200),
+  institution_ids: z.array(uuidV7Schema),
   app_url: appUrlSchema,
 });
 
@@ -48,6 +49,8 @@ export const inviteFamilyResponseSchema = apiEnvelopeSchema(z.object({
 export const familySubjectStateResponseSchema = apiEnvelopeSchema(z.object({
   name: z.string(),
   user_id: uuidV7Schema.nullable(),
+  /** The schools of the learner, or of the learners this guardian looks after. */
+  institution_ids: z.array(uuidV7Schema),
 }));
 
 const guardianIdsSchema = z.array(uuidV7Schema).min(1).max(INVITABLE_LIMIT).transform(ids => [
@@ -67,6 +70,7 @@ export const guardianContactsResponseSchema = apiEnvelopeSchema(z.array(z.object
   name: z.string(),
   email: z.string().nullable(),
   user_id: uuidV7Schema.nullable(),
+  institution_ids: z.array(uuidV7Schema),
 })));
 
 export const inviteGuardiansWithSessionRequestSchema = z.object({
@@ -76,6 +80,7 @@ export const inviteGuardiansWithSessionRequestSchema = z.object({
     subject_id: uuidV7Schema,
     name: z.string().trim().min(1).max(200),
     email: emailSchema,
+    institution_ids: z.array(uuidV7Schema),
   })).min(1).max(INVITABLE_LIMIT),
 });
 const guardianRefusalsSchema = z.array(z.object({

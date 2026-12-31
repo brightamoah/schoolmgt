@@ -1,5 +1,13 @@
 import { numberingResponseSchema, saveNumberingRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admin"],
+    summary: "Update document numbering formats",
+  },
+});
 
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, saveNumberingRequestSchema.parse);

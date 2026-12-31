@@ -1,5 +1,13 @@
 import { audienceQuerySchema, invitableGuardiansResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "List guardians eligible for portal invitations",
+  },
+});
 
 /** Guardians of a class, some levels, the whole school or chosen learners, to invite together. */
 export default defineHandler(async (event) => {

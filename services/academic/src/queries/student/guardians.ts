@@ -1,6 +1,6 @@
 import type { GuardianRelationship, GuardianValues } from "@athena/contracts";
-import type { DbClient } from "@athena/database";
-import { guardians, learnerGuardians } from "@athena/database";
+import type { DatabaseTransaction, DbClient } from "@athena/database";
+import { acrossSchools, guardians, learnerGuardians } from "@athena/database";
 import { and, eq, ne } from "drizzle-orm";
 
 export type LinkFlags = {
@@ -26,9 +26,17 @@ function guardianColumns(values: GuardianValues) {
   };
 }
 
+/**
+ * Guardians have no school of their own: people see those of a learner they may see. Row-level security hides
+ * the links to learners of other schools.
+ */
+const ofVisibleLearner = {
+  learnerLinks: true,
+} as const;
+
 export async function findGuardian(db: DbClient, tenantId: string, id: string) {
   const row = await db.query.guardians.findFirst({
-    where: { tenantId, id },
+    where: { tenantId, id, ...ofVisibleLearner },
   });
   return row ?? null;
 }
@@ -38,6 +46,7 @@ export async function findGuardiansByPhone(db: DbClient, tenantId: string, phone
   return db.query.guardians.findMany({
     where: {
       tenantId,
+      ...ofVisibleLearner,
       OR: [
         { phone },
         { altPhone: phone },
@@ -69,6 +78,7 @@ export async function listGuardiansByPhones(db: DbClient, tenantId: string, phon
   return db.query.guardians.findMany({
     where: {
       tenantId,
+      ...ofVisibleLearner,
       phone: { in: phones },
     },
     columns: {
@@ -155,13 +165,17 @@ export async function changeRelationship(
 }
 
 /** Removes a guardian nobody links to any more and who has no portal account. */
-export async function deleteGuardianIfUnused(db: DbClient, tenantId: string, id: string) {
-  const links = await db.$count(
+export async function deleteGuardianIfUnused(db: DatabaseTransaction, tenantId: string, id: string) {
+  // A brother or sister at another school still needs the record, even if this person cannot see them.
+  const links = await acrossSchools(db, () => db.$count(
     learnerGuardians,
     and(eq(learnerGuardians.tenantId, tenantId), eq(learnerGuardians.guardianId, id)),
-  );
+  ));
   if (links > 0) return;
-  const guardian = await findGuardian(db, tenantId, id);
+  const guardian = await db.query.guardians.findFirst({
+    where: { tenantId, id },
+    columns: { userId: true },
+  });
   if (!guardian || guardian.userId) return;
   await db.delete(guardians).where(and(eq(guardians.tenantId, tenantId), eq(guardians.id, id)));
 }

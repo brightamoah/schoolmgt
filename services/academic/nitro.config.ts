@@ -28,12 +28,16 @@ export default defineConfig({
     production: false,
     meta: {
       title: "Athena Academic API",
-      description: "Academic structure: years, periods, levels, programmes, subjects and classes.",
+      description: "Academic structure, learners, admissions, attendance, assessment, fees, schedule, announcements and family.",
       version: "0.1.0",
     },
     ui: {
       swagger: {
         route: "/docs",
+        docExpansion: "none",
+        filter: true,
+        tagsSorter: "alpha",
+        deepLinking: true,
       },
       scalar: false,
     },

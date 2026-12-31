@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { houses } from "./houses";
 import { learnerSexEnum, learnerStatusEnum, residencyEnum, studentSchema } from "./schema";
 
@@ -64,6 +64,7 @@ export const learners = studentSchema.table(
       .on(table.tenantId, table.userId)
       .where(sql`${table.userId} is not null`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -86,6 +87,7 @@ export const admissionCounters = studentSchema.table(
     uniqueIndex("student_admission_counters_unique").on(table.tenantId, table.institutionId, table.year),
     check("student_admission_counters_value_check", sql`${table.lastValue} >= 0`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

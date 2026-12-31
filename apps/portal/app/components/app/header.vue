@@ -34,7 +34,7 @@ const initials = computed<string>(() =>
     }"
   >
     <template #title>
-      <AppLogo class="block rounded-md w-auto max-w-32 sm:max-w-52 md:max-w-60 h-10 sm:h-12 md:h-14 shrink-0" />
+      <AppLogo class="block rounded-md w-auto max-w-36 sm:max-w-44 md:max-w-48 h-8 sm:h-9 md:h-10 shrink-0" />
 
       <span class="sr-only">{{ siteName }}</span>
     </template>

@@ -1,6 +1,14 @@
 import { idParamsSchema, savedMarkSheetResponseSchema, saveMarkSheetRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "Save assessment marks",
+  },
+});
 
 export default defineHandler(async (event) => {
   const { session, actor } = await requireAssessmentActor(event, { write: true });

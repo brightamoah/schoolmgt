@@ -1,10 +1,15 @@
 import type { Invitee } from "../src/utils/invitations";
 import { describe, expect, it } from "vitest";
-import { decideInvitation } from "../src/utils/invitations";
+import { decideInvitation, invitationMail, resendRefusal } from "../src/utils/invitations";
 
 const now = new Date("2026-12-28T10:00:00Z");
 const longAgo = new Date("2026-12-20T10:00:00Z");
-const staff: Invitee = { email: "ama@akoma.localhost", name: "Ama Mensah", role: "teacher" };
+const staff: Invitee = {
+  email: "ama@akoma.localhost",
+  name: "Ama Mensah",
+  role: "teacher",
+  institutionIds: ["s1"],
+};
 const guardian: Invitee = {
   ...staff,
   role: "guardian",
@@ -58,4 +63,57 @@ describe("who is invited", () => {
       open: { ...own, subjectId: "g2" },
     }, now)).toEqual({ kind: "refused", code: "INVITATION_EXISTS" });
   });
+});
+
+describe("sending an invitation again", () => {
+  const open = {
+    acceptedAt: null,
+    revokedAt: null,
+    expiresAt: new Date("2027-01-02T10:00:00Z"),
+    lastSentAt: longAgo,
+    institutionIds: ["s1"],
+  };
+  const actor = {
+    schools: ["s1"],
+    mayAssign: true,
+    now,
+  };
+
+  it("allows open and expired ones", () => {
+    expect(resendRefusal(open, actor)).toBeNull();
+    expect(resendRefusal({ ...open, expiresAt: longAgo }, actor)).toBeNull();
+    expect(resendRefusal(open, { ...actor, schools: null })).toBeNull();
+  });
+
+  it("refuses closed ones, other schools, higher roles and one just sent", () => {
+    expect(resendRefusal({ ...open, acceptedAt: longAgo }, actor)).toBe("INVITATION_CLOSED");
+    expect(resendRefusal({ ...open, revokedAt: longAgo }, actor)).toBe("INVITATION_CLOSED");
+    expect(resendRefusal(open, {
+      ...actor,
+      schools: ["s2"],
+    })).toBe("SCHOOL_NOT_ALLOWED");
+    expect(resendRefusal(open, { ...actor, mayAssign: false })).toBe("ROLE_NOT_ALLOWED");
+    expect(resendRefusal({ ...open, lastSentAt: now }, actor)).toBe("RESEND_TOO_SOON");
+  });
+});
+
+it("invites to the chosen schools, not to the organisation", () => {
+  const { data } = invitationMail({
+    invitation: {
+      email: staff.email,
+      name: staff.name,
+      institutionIds: ["s1", "s2"],
+    },
+    token: "t".repeat(32),
+  }, {
+    tenantName: "Adom Schools",
+    schools: [
+      { id: "s1", name: "Adom Primary" },
+      { id: "s2", name: "Adom Nursery" },
+      { id: "s3", name: "Adom Senior High" },
+    ],
+    inviterName: null,
+    origin: "http://adom.localhost:3000",
+  });
+  expect(data?.["tenant_name"]).toBe("Adom Primary and Adom Nursery");
 });

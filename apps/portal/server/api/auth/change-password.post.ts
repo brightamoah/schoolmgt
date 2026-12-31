@@ -1,5 +1,13 @@
 import { changePasswordRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Auth"],
+    summary: "Change password",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requireAuthenticatedSession(event);

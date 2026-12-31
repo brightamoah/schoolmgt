@@ -14,9 +14,11 @@ const sidebarScrolled = ref<boolean>(false);
 
 /** The panel scrolls, not the window, so the router cannot put a new page at its top. */
 const content = useTemplateRef<HTMLElement>("content");
+const scrollContainer = computed<HTMLElement | null>(() =>
+  content.value?.closest<HTMLElement>("[data-slot=body]") ?? null);
 const route = useRoute();
 watch(() => route.path, () => {
-  content.value?.closest("[data-slot=body]")?.scrollTo({ top: 0 });
+  scrollContainer.value?.scrollTo({ top: 0 });
 }, { flush: "post" });
 
 const openGroups = ref<string[][]>(
@@ -65,7 +67,7 @@ watch(sidebarGroupOpenValues, (next, prev) => {
         overlay: 'bg-inverted/35 backdrop-blur-[1px]',
         header: sidebarCollapsed
           ? 'overflow-hidden p-1.5 h-(--ui-header-height) transition-[padding] duration-300 ease-out-expo'
-          : 'overflow-hidden px-3 pt-3 pb-1 h-auto transition-[padding] duration-300 ease-out-expo',
+          : 'overflow-hidden px-3.5 h-(--ui-header-height) transition-[padding] duration-300 ease-out-expo',
         body: sidebarCollapsed
           ? 'overflow-x-hidden px-2 py-2.5 gap-1.5 transition-[padding,gap] duration-300 ease-out-expo'
           : 'overflow-x-hidden px-3.5 py-4 gap-3.5 transition-[padding,gap] duration-300 ease-out-expo',
@@ -82,9 +84,9 @@ watch(sidebarGroupOpenValues, (next, prev) => {
         >
           <AppLogo
             :variant="collapsed ? 'mark' : 'full'"
-            :fit="collapsed ? 'contain' : 'cover'"
+            fit="contain"
             class="block rounded-lg transition-[height,max-height] duration-300 ease-out-expo"
-            :class="collapsed ? 'h-11 w-full' : ['h-auto w-full', sidebarScrolled ? 'max-h-16' : 'max-h-28']"
+            :class="collapsed ? 'h-11 w-full' : ['w-auto max-w-full', sidebarScrolled ? 'h-8' : 'h-9']"
           />
         </ULink>
       </template>
@@ -175,6 +177,8 @@ watch(sidebarGroupOpenValues, (next, prev) => {
           </template>
 
           <template #right>
+            <AppSchoolMenu />
+
             <UDashboardSearchButton
               :label="t('nav.searchPages')"
               :kbds="['meta', 'K']"
@@ -219,6 +223,8 @@ watch(sidebarGroupOpenValues, (next, prev) => {
 
           <slot />
         </div>
+
+        <AppScrollToTop :target="scrollContainer" />
       </template>
     </UDashboardPanel>
   </UDashboardGroup>

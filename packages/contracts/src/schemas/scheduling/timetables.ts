@@ -88,14 +88,6 @@ const namedSchema = z.object({
 });
 export type NamedItem = z.infer<typeof namedSchema>;
 
-/** How many colours the schedule has; `tone` picks one. */
-export const SCHEDULE_TONES = 8;
-const scheduledCourseSchema = namedSchema.extend({
-  /** Same subject, same colour, for everyone and in every view. */
-  tone: z.number().int().min(0).max(SCHEDULE_TONES - 1),
-});
-export type ScheduledCourse = z.infer<typeof scheduledCourseSchema>;
-
 const periodSchema = z.object({
   id: uuidV7Schema,
   name: z.string(),
@@ -111,7 +103,7 @@ const timetableFields = {
   /** Empty for people who may not see an unpublished timetable. */
   entries: z.array(timetableEntrySchema),
   classes: z.array(namedSchema),
-  courses: z.array(scheduledCourseSchema),
+  courses: z.array(namedSchema),
 };
 
 export const timetableSchema = z.object(timetableFields);

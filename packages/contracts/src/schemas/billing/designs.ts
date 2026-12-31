@@ -11,12 +11,27 @@ import { institutionSchema } from "../tenant/institutions";
 import { invoiceDetailSchema, invoiceFilterSchema } from "./invoices";
 
 /** Mirrors `billing.invoice_layout`. */
-export const invoiceLayoutSchema = z.enum(["classic", "banner", "centered"]);
+export const invoiceLayoutSchema = z.enum([
+  "classic",
+  "banner",
+  "centered",
+  "modern",
+]);
 export type InvoiceLayout = z.infer<typeof invoiceLayoutSchema>;
 
 /** Mirrors `billing.paper_size`. */
 export const paperSizeSchema = z.enum(["a4", "a5", "letter"]);
 export type PaperSize = z.infer<typeof paperSizeSchema>;
+
+/** Mirrors `billing.receipt_paper_size`. */
+export const receiptPaperSizeSchema = z.enum([
+  "a5",
+  "a6",
+  "thermal_80",
+  "a4",
+  "letter",
+]);
+export type ReceiptPaperSize = z.infer<typeof receiptPaperSizeSchema>;
 
 const colorSchema = z.string().regex(/^#[0-9a-f]{6}$/).nullable();
 
@@ -27,6 +42,7 @@ export const DEFAULT_BALANCE_COLOR = "#dc2626";
 const designFields = {
   layout: invoiceLayoutSchema,
   paper_size: paperSizeSchema,
+  receipt_paper_size: receiptPaperSizeSchema.default("a5"),
   /** `#rrggbb`, or null to follow the school's own colour. */
   accent_color: colorSchema,
   /** What was paid; null is `DEFAULT_PAID_COLOR`. */
@@ -54,6 +70,7 @@ export type InvoiceDesign = z.infer<typeof invoiceDesignSchema>;
 export const DEFAULT_INVOICE_DESIGN: InvoiceDesign = {
   layout: "classic",
   paper_size: "a4",
+  receipt_paper_size: "a5",
   accent_color: null,
   paid_color: null,
   balance_color: null,

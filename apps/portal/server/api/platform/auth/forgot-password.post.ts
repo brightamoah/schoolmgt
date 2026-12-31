@@ -1,5 +1,13 @@
 import { okResponseSchema, operatorForgotPasswordRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Owner Console"],
+    summary: "Request an operator password reset",
+  },
+});
 
 export default defineHandler(async (event) => {
   requireConsole(event);

@@ -8,7 +8,7 @@ import { provisionSchool } from "../../../../../utils/platform";
 
 defineRouteMeta({
   openAPI: {
-    tags: ["platform"],
+    tags: ["console"],
     summary: "Create a school",
     description:
       "Creates the school, its address and an invitation for its first administrator in one "

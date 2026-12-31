@@ -1,6 +1,14 @@
 import { endEnrolmentRequestSchema, enrolmentParamsSchema, learnerResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "End a learner enrolment",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "learners.manage");

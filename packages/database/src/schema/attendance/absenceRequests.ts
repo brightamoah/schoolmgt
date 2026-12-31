@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, index } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "../student/learners";
 import { absenceReasonEnum, absenceRequestStatusEnum, attendanceSchema } from "./schema";
 
@@ -30,6 +30,7 @@ export const absenceRequests = attendanceSchema.table(
     index("attendance_absence_requests_learner_idx").on(table.learnerId, table.startsOn),
     check("attendance_absence_requests_dates_check", sql`${table.endsOn} >= ${table.startsOn}`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

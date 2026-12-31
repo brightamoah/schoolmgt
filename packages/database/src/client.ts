@@ -38,6 +38,53 @@ export async function setUserContext(tx: DatabaseTransaction, userId: string): P
   await tx.execute(sql`select set_config('app.user_id', ${userId}, true)`);
 }
 
+const SCHOOL_SCOPE = Symbol("athena.schools");
+type ScopedDatabase = Database & { [SCHOOL_SCOPE]?: readonly string[] };
+
+/** The setting row-level security reads: a PostgreSQL array, or empty for every school. */
+function schoolSetting(schools: readonly string[] | null | undefined): string {
+  if (!schools) return "";
+  for (const id of schools) assertUuid(id, "school scope");
+  return `{${schools.join(",")}}`;
+}
+
+/** The same client, but every `withTenant` on it sees only these schools; `null` means every school. */
+export function forSchools(db: Database, schools: readonly string[] | null): Database {
+  if (!schools) return db;
+  const scoped = Object.create(db) as ScopedDatabase;
+  scoped[SCHOOL_SCOPE] = [...schools];
+  return scoped;
+}
+
+/** Limits the rest of the transaction to these schools; `null` opens every school of the tenant. */
+export async function setSchoolScope(tx: DatabaseTransaction, schools: readonly string[] | null): Promise<void> {
+  const [row] = await tx.execute<{ enforced: boolean }>(sql`
+    select set_config('app.institution_ids', ${schoolSetting(schools)}, true),
+      row_security_active('identity.memberships') as enforced
+  `);
+  // An owner role skips row-level security. Showing somebody every school would be worse than an error.
+  if (schools && !row?.enforced) {
+    throw new Error(
+      "The database role skips row-level security, so schools cannot be kept apart. Connect the services as athena_app "
+      + "(docs/architecture/data/drizzle-and-migrations.md, section \"Database roles\").",
+    );
+  }
+}
+
+/**
+ * Runs one step over every school of the tenant, then limits the transaction again. Only for checks that would
+ * be wrong otherwise, such as whether anybody still needs a record. Never return what it reads to people.
+ */
+export async function acrossSchools<T>(tx: DatabaseTransaction, step: () => Promise<T>): Promise<T> {
+  const [row] = await tx.execute<{ scope: string | null }>(sql`select current_setting('app.institution_ids', true) as scope`);
+  const scope = row?.scope ?? "";
+  if (!scope) return step();
+  await setSchoolScope(tx, null);
+  const result = await step();
+  await tx.execute(sql`select set_config('app.institution_ids', ${scope}, true)`);
+  return result;
+}
+
 /**
  * Runs a transaction with the tenant context set for row-level security. Tenant-scoped tables
  * (memberships, sessions, auth tokens, mail settings) return no rows and reject writes outside it.
@@ -49,9 +96,11 @@ export async function withTenant<T>(
   fn: (tx: DatabaseTransaction) => Promise<T>,
 ): Promise<T> {
   assertUuid(tenantId, "withTenant tenantId");
+  const schools = (db as ScopedDatabase)[SCHOOL_SCOPE] ?? null;
 
   return db.transaction(async (tx) => {
     await tx.execute(sql`select set_config('app.tenant_id', ${tenantId}, true)`);
+    if (schools) await setSchoolScope(tx, schools);
     return fn(tx);
   });
 }

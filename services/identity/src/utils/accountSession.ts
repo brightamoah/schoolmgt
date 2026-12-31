@@ -1,15 +1,18 @@
 import type { Permission } from "@athena/contracts";
-import type { DbClient } from "@athena/database";
+import type { DatabaseTransaction } from "@athena/database";
 import { hasPermission } from "@athena/contracts";
+import { setSchoolScope } from "@athena/database";
 import { HTTPError } from "nitro";
 import { findActiveSession } from "../queries/identity/sessions";
 import { memberPermissions } from "./access";
+import { schoolScopeOf } from "./schools";
 
 /**
  * Resolves the signed-in user from a live session in the tenant. Run inside `withTenant`.
+ * The rest of the transaction sees only this person's schools (`schools`, null for every school).
  * Throws 401 when the session is expired or revoked, or the user or membership is not active.
  */
-export async function requireSessionUser(tx: DbClient, sessionId: string, tenantId: string) {
+export async function requireSessionUser(tx: DatabaseTransaction, sessionId: string, tenantId: string) {
   const session = await findActiveSession(tx, sessionId, tenantId);
   const membership = session?.user?.memberships[0];
 
@@ -21,8 +24,12 @@ export async function requireSessionUser(tx: DbClient, sessionId: string, tenant
     });
   }
 
+  const schools = schoolScopeOf(membership);
+  if (schools) await setSchoolScope(tx, schools);
+
   return {
     session,
+    schools,
     user: session.user,
     membership,
     permissions: memberPermissions(membership),

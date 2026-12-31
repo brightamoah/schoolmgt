@@ -1,0 +1,2 @@
+CREATE TYPE "billing"."receipt_paper_size" AS ENUM('a5', 'a6', 'thermal_80', 'a4', 'letter');--> statement-breakpoint
+ALTER TABLE "billing"."invoice_designs" ADD COLUMN "receipt_paper_size" "billing"."receipt_paper_size" DEFAULT 'a5'::"billing"."receipt_paper_size" NOT NULL;

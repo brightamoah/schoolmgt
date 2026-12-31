@@ -1,5 +1,13 @@
 import { revokeSessionsResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Account"],
+    summary: "Revoke all other sessions",
+  },
+});
 
 /** Signs out every other session of the user in this institution. */
 export default defineHandler(async (event) => {

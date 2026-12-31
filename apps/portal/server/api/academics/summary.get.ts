@@ -2,7 +2,15 @@ import {
   academicSummaryResponseSchema,
   institutionIdQuerySchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Academics"],
+    summary: "Get academic structure summary",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "academics.view");

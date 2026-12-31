@@ -1,5 +1,13 @@
 import { classResultsResponseSchema, publishResultsRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "Reopen published term results",
+  },
+});
 
 export default defineHandler(async (event) => {
   await requirePermission(event, "assessment.manage");

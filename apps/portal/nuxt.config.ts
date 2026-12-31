@@ -208,16 +208,20 @@ export default defineNuxtConfig({
       openAPI: true,
     },
     openAPI: {
-      // route: "/openapi.json",
+      route: "/openapi.json",
       production: false,
       meta: {
         title: "Athena Portal API",
-        description: "Portal authentication, student/teacher personal data, enrollment, fees, grades, timetables and reports.",
+        description: "Portal authentication, school setup, learners, admissions, attendance, assessment, fees, schedule, announcements, family and owner console.",
         version: "0.1.0",
       },
       ui: {
         swagger: {
           route: "/docs",
+          docExpansion: "none",
+          filter: true,
+          tagsSorter: "alpha",
+          deepLinking: true,
         },
         scalar: false,
       },

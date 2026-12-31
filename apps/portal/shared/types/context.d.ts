@@ -12,6 +12,8 @@ type PortalContext = {
   addressError?: { status: number; statusText: string; message: string };
   /** Cloudflare bindings, passed on to the API calls a page makes while it renders. */
   cloudflareEnv?: Record<string, unknown>;
+  /** The schools the signed-in person may work with; `null` for every school (`utils/schoolScope.ts`). */
+  schools?: string[] | null;
   /** Who made the request, for the audit log. */
   auditActor?: { id: string; name: string };
   /** The session belongs to somebody the school blocked (`utils/session.ts`). */

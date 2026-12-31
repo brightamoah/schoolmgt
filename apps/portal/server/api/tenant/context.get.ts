@@ -1,5 +1,13 @@
 import type { TenantContextResponse } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Tenant & Public"],
+    summary: "Get resolved tenant context",
+  },
+});
 
 export default defineHandler(async (event): Promise<TenantContextResponse> => {
   if (event.context.systemAddress) return { data: null };

@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { check, index } from "drizzle-orm/pg-core";
 import { classGroups, educationLevels } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { announcementAudienceEnum, communicationSchema } from "./schema";
 
 /** A message to the school, one level or one class. */
@@ -35,6 +35,7 @@ export const announcements = communicationSchema.table(
     index("communication_announcements_list_idx").on(table.tenantId, table.institutionId, table.createdAt),
     check("communication_announcements_target_check", sql`${table.levelId} is null or ${table.classGroupId} is null`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

@@ -9,6 +9,7 @@ import { requirePermission, requireSessionUser } from "../../../../../../utils/a
 import { getDatabase } from "../../../../../../utils/db";
 import { toMember } from "../../../../../../utils/people";
 import { requireCoverage, roleNotFound } from "../../../../../../utils/roles";
+import { requireSchools } from "../../../../../../utils/schools";
 
 defineRouteMeta({
   openAPI: {
@@ -34,7 +35,7 @@ export default defineHandler(async (event) => {
   const db = getDatabase(event);
 
   const updated = await withTenant(db, input.tenant_id, async (tx) => {
-    const { user: actor, membership, permissions } = await requireSessionUser(tx, input.session_id, input.tenant_id);
+    const { user: actor, membership, permissions, schools } = await requireSessionUser(tx, input.session_id, input.tenant_id);
     requirePermission(permissions, "people.manage", "roles.manage");
     if (actor.id === userId) throw denied(409, "SELF_CHANGE", "You cannot change your own roles.");
 
@@ -47,6 +48,8 @@ export default defineHandler(async (event) => {
     if (current.role === "tenant_admin" && membership.role !== "tenant_admin") {
       throw denied(403, "ROLE_NOT_ALLOWED", "You cannot change this person's roles.");
     }
+
+    requireSchools(schools, current.institutionIds);
 
     // Sorted so concurrent requests take the locks in the same order.
     for (const roleId of [...input.role_ids].sort()) {

@@ -1,6 +1,14 @@
 import { applicationResponseSchema, enrolApplicationRequestSchema, idParamsSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admissions"],
+    summary: "Enrol an admitted applicant",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "admissions.manage");

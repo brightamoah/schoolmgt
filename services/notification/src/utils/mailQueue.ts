@@ -10,6 +10,7 @@ import { withTenant } from "@athena/database";
 import { decryptSecret, encryptSecret } from "@athena/platform";
 import {
   claimMailMessages,
+  dropReplacedMail,
   insertMailMessages,
   markMailFailed,
   markMailSent,
@@ -60,7 +61,13 @@ export async function queueMail(event: H3Event, input: z.output<typeof queueMail
       dataCiphertext: ciphertext,
     };
   }));
-  const messages = await withTenant(db, tenantId, tx => insertMailMessages(tx, values));
+  const messages = await withTenant(db, tenantId, async (tx) => {
+    // Only the newest invitation link works, so an earlier email that still waits must not arrive later.
+    await dropReplacedMail(tx, tenantId, "invitation", input.messages
+      .filter(message => message.template === "invitation")
+      .map(message => message.to));
+    return insertMailMessages(tx, values);
+  });
   await dispatchMail(event, [
     { tenantId, messages },
   ]);
@@ -117,10 +124,12 @@ async function deliverHere(event: H3Event, jobs: MailJob[]): Promise<void> {
 
 /** Sends what is due and returns the seconds until the next try, or null when nothing is left to do. */
 export async function deliverMail(db: Database, files: R2Bucket | undefined, { tenant_id: tenantId, ids }: MailJob): Promise<number | null> {
-  const claimed = await withTenant(db, tenantId, tx => claimMailMessages(tx, tenantId, ids, new Date()));
+  const claimed = await withTenant(db, tenantId, tx => claimMailMessages(tx, tenantId, ids));
   if (claimed.length === 0) return null;
 
   const errors = new Map<string, string>();
+  /** Printed instead of sent (development only). Trying again would change nothing. */
+  const printed = new Set<string>();
   const sent: string[] = [];
   // Each kind of email can have its own sender, so its own connection.
   const purposes = [
@@ -149,8 +158,16 @@ export async function deliverMail(db: Database, files: R2Bucket | undefined, { t
       const results = await sendSmtpMails(resolved.smtp, mails);
       results.forEach((result, index) => {
         const { id } = rows[index]!;
-        if (result instanceof Error) errors.set(id, describeError(result));
-        else sent.push(id);
+        if (result instanceof Error) {
+          errors.set(id, describeError(result));
+        }
+        else if (result.delivered) {
+          sent.push(id);
+        }
+        else {
+          errors.set(id, result.reason);
+          printed.add(id);
+        }
       });
     }
     catch (error) {
@@ -161,29 +178,32 @@ export async function deliverMail(db: Database, files: R2Bucket | undefined, { t
   const now = new Date();
   const waits: number[] = [];
   await withTenant(db, tenantId, async (tx) => {
-    await markMailSent(tx, tenantId, sent, now);
+    await markMailSent(tx, tenantId, sent);
     for (const row of claimed) {
       const lastError = errors.get(row.id);
       if (lastError === undefined) continue;
       const attempts = row.attempts + 1;
-      const wait = nextRetry({ ...row, attempts }, now);
+      const wait = printed.has(row.id)
+        ? null
+        : nextRetry({ ...row, attempts }, now);
       if (wait !== null) waits.push(wait);
       await markMailFailed(tx, tenantId, row.id, {
         attempts,
         lastError,
         // A little early, so the queue's own clock never arrives before it.
-        retryAt: wait === null
+        retryInSeconds: wait === null
           ? null
-          : new Date(now.getTime() + (wait - 5) * 1000),
+          : wait - 5,
         forgetData: wait === null && isShortLived(row.template),
       });
     }
   });
-  if (errors.size > 0) {
+  const refused = [...errors].filter(([id]) => !printed.has(id));
+  if (refused.length > 0) {
     console.error("[notification] emails were refused", {
       tenantId,
-      refused: errors.size,
-      error: errors.values().next().value,
+      refused: refused.length,
+      error: refused[0]?.[1],
     });
   }
   return waits.length > 0

@@ -23,6 +23,7 @@ rows.sort((a, b) => a.name.localeCompare(b.name));
 
 console.log("Athena service APIs");
 console.log("===================");
+console.log(`${"portal".padEnd(16)} http://localhost:3000/docs   http://localhost:3000/openapi.json   http://localhost:3000/api/health`);
 for (const row of rows) {
   const base = `http://localhost:${row.port}`;
   console.log(`${row.name.padEnd(16)} ${base}/docs   ${base}/openapi.json   ${base}/health`);

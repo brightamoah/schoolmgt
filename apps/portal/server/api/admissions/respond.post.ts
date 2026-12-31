@@ -1,5 +1,13 @@
 import { respondApplicationRequestSchema, trackedApplicationResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admissions"],
+    summary: "Respond to an admission offer",
+  },
+});
 
 /** Public: the family accepts or declines an offer, or withdraws. */
 export default defineHandler(async (event) => {

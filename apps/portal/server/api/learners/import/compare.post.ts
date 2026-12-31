@@ -1,5 +1,13 @@
 import { compareLearnerImportRequestSchema, learnerImportCompareResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Compare a learner import against existing records",
+  },
+});
 
 /** What rows of a spreadsheet would change about learners who are already here. */
 export default defineHandler(async (event) => {

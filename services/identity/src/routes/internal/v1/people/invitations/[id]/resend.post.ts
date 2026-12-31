@@ -5,17 +5,13 @@ import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { findInvitationById, rotateInvitationToken } from "../../../../../../queries/identity/invitations";
 import { findRoleOverride } from "../../../../../../queries/identity/roles";
 import { requirePermission, requireSessionUser } from "../../../../../../utils/accountSession";
-import {
-  createInvitationToken,
-  INVITATION_EXPIRES_IN,
-  INVITATION_TTL_MS,
-} from "../../../../../../utils/authTokens";
+import { createInvitationToken, INVITATION_TTL_MS } from "../../../../../../utils/authTokens";
 import { getDatabase } from "../../../../../../utils/db";
-import { buildAuthLink, sendAuthMail } from "../../../../../../utils/notify";
+import { invitationMail, invitationSchools, RESEND_COOLDOWN_MS } from "../../../../../../utils/invitations";
+import { sendAuthMails } from "../../../../../../utils/notify";
 import { invitationStatus, toInvitation } from "../../../../../../utils/people";
+import { requireSchools } from "../../../../../../utils/schools";
 import { requireOpenTenant, requireTenantOrigin } from "../../../../../../utils/tenantAccess";
-
-const RESEND_COOLDOWN_MS = 60 * 1000;
 
 defineRouteMeta({
   openAPI: {
@@ -50,8 +46,8 @@ export default defineHandler(async (event) => {
   const tenant = await requireOpenTenant(db, input.tenant_id);
   const { token, tokenHash } = await createInvitationToken();
 
-  const { invitation, inviterName, origin } = await withTenant(db, tenant.id, async (tx) => {
-    const { membership, permissions } = await requireSessionUser(tx, input.session_id, tenant.id);
+  const { invitation, schools, inviterName, origin } = await withTenant(db, tenant.id, async (tx) => {
+    const { membership, permissions, schools } = await requireSessionUser(tx, input.session_id, tenant.id);
     requirePermission(permissions, "people.manage");
 
     const existing = await findInvitationById(tx, tenant.id, params.id);
@@ -63,6 +59,7 @@ export default defineHandler(async (event) => {
       });
     }
 
+    requireSchools(schools, existing.institutionIds);
     const status = invitationStatus(existing);
     if (status !== "pending" && status !== "expired") {
       throw new HTTPError({
@@ -103,23 +100,22 @@ export default defineHandler(async (event) => {
     // Lost the race to a concurrent resend (or revoke) of the same invitation.
     if (!invitation) throw tooSoon();
 
-    return { invitation, inviterName: existing.invitedBy?.name ?? null, origin };
+    return {
+      invitation,
+      schools: await invitationSchools(tx, tenant.id),
+      inviterName: existing.invitedBy?.name ?? null,
+      origin,
+    };
   });
 
-  sendAuthMail(event, {
-    tenantId: tenant.id,
-    to: invitation.email,
-    template: "invitation",
-    data: {
-      tenant_name: tenant.name,
-      name: invitation.name,
-      ...(inviterName
-        ? { inviter_name: inviterName }
-        : {}),
-      action_url: buildAuthLink(origin, "/auth/accept-invite", token),
-      expires_in: INVITATION_EXPIRES_IN,
-    },
-  });
+  sendAuthMails(event, tenant.id, [
+    invitationMail({ invitation, token }, {
+      tenantName: tenant.name,
+      schools,
+      inviterName,
+      origin,
+    }),
+  ]);
 
   return {
     data: toInvitation(invitation, inviterName),

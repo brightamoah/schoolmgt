@@ -1,7 +1,7 @@
-import type { MailBatchCounts, MailMessageStatus } from "@athena/contracts";
+import type { MailBatchCounts, MailMessageStatus, MailTemplate } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { mailMessages } from "@athena/database";
-import { and, count, eq, inArray, lt, lte } from "drizzle-orm";
+import { and, count, desc, eq, inArray, lt, lte, sql } from "drizzle-orm";
 
 export type NewMailMessage = Pick<
   typeof mailMessages.$inferInsert,
@@ -19,27 +19,52 @@ export async function insertMailMessages(db: DbClient, values: NewMailMessage[])
     .returning({ id: mailMessages.id, template: mailMessages.template });
 }
 
+/**
+ * When an email is due is decided by the database's clock alone. The server's clock can be seconds behind, and a
+ * new email would then not be due yet and be left waiting.
+ */
+const NOW = sql`now()`;
+
+/** Gives up on emails that a newer one of the same kind replaces, before they are tried again. */
+export async function dropReplacedMail(
+  db: DbClient,
+  tenantId: string,
+  template: MailTemplate,
+  recipients: string[],
+): Promise<void> {
+  if (recipients.length === 0) return;
+  await db
+    .update(mailMessages)
+    .set({ status: "failed", lastError: "Replaced by a newer email.", dataCiphertext: null })
+    .where(and(
+      eq(mailMessages.tenantId, tenantId),
+      eq(mailMessages.template, template),
+      inArray(mailMessages.recipient, recipients),
+      eq(mailMessages.status, "queued"),
+    ));
+}
+
 /** Takes the messages that are due. Two deliveries at the same time never get the same one. */
-export async function claimMailMessages(db: DbClient, tenantId: string, ids: string[], now: Date) {
+export async function claimMailMessages(db: DbClient, tenantId: string, ids: string[]) {
   return db
     .update(mailMessages)
-    .set({ status: "sending", claimedAt: now })
+    .set({ status: "sending", claimedAt: NOW })
     .where(and(
       eq(mailMessages.tenantId, tenantId),
       inArray(mailMessages.id, ids),
       eq(mailMessages.status, "queued"),
-      lte(mailMessages.nextAttemptAt, now),
+      lte(mailMessages.nextAttemptAt, NOW),
     ))
     .returning();
 }
 
-export async function markMailSent(db: DbClient, tenantId: string, ids: string[], now: Date): Promise<void> {
+export async function markMailSent(db: DbClient, tenantId: string, ids: string[]): Promise<void> {
   if (ids.length === 0) return;
   await db
     .update(mailMessages)
     .set({
       status: "sent",
-      sentAt: now,
+      sentAt: NOW,
       dataCiphertext: null,
       lastError: null,
       claimedAt: null,
@@ -51,20 +76,20 @@ export async function markMailFailed(
   db: DbClient,
   tenantId: string,
   id: string,
-  values: { attempts: number; lastError: string; retryAt: Date | null; forgetData: boolean },
+  values: { attempts: number; lastError: string; retryInSeconds: number | null; forgetData: boolean },
 ): Promise<void> {
   await db
     .update(mailMessages)
     .set({
-      status: values.retryAt
-        ? "queued"
-        : "failed",
+      status: values.retryInSeconds === null
+        ? "failed"
+        : "queued",
       attempts: values.attempts,
       lastError: values.lastError,
       claimedAt: null,
-      ...(values.retryAt
-        ? { nextAttemptAt: values.retryAt }
-        : {}),
+      ...(values.retryInSeconds === null
+        ? {}
+        : { nextAttemptAt: sql`now() + make_interval(secs => ${values.retryInSeconds})` }),
       ...(values.forgetData
         ? { dataCiphertext: null }
         : {}),
@@ -73,10 +98,10 @@ export async function markMailFailed(
 }
 
 /** Starts a failed message again. Null when it is not there or did not fail. */
-export async function requeueMailMessage(db: DbClient, tenantId: string, id: string, now: Date) {
+export async function requeueMailMessage(db: DbClient, tenantId: string, id: string) {
   const [row] = await db
     .update(mailMessages)
-    .set({ status: "queued", attempts: 0, nextAttemptAt: now })
+    .set({ status: "queued", attempts: 0, nextAttemptAt: NOW })
     .where(and(
       eq(mailMessages.tenantId, tenantId),
       eq(mailMessages.id, id),
@@ -121,6 +146,24 @@ export async function listMailMessages(
     )),
   ]);
   return { rows, total };
+}
+
+/** The newest email of this kind to each address. */
+export async function listLatestMail(db: DbClient, tenantId: string, template: MailTemplate, recipients: string[]) {
+  return db
+    .selectDistinctOn([mailMessages.recipient], {
+      recipient: mailMessages.recipient,
+      status: mailMessages.status,
+      lastError: mailMessages.lastError,
+      createdAt: mailMessages.createdAt,
+    })
+    .from(mailMessages)
+    .where(and(
+      eq(mailMessages.tenantId, tenantId),
+      eq(mailMessages.template, template),
+      inArray(mailMessages.recipient, recipients),
+    ))
+    .orderBy(mailMessages.recipient, desc(mailMessages.createdAt), desc(mailMessages.id));
 }
 
 export async function countMailBatches(

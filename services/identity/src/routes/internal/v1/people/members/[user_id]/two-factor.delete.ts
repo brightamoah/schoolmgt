@@ -10,6 +10,7 @@ import { requirePermission, requireSessionUser } from "../../../../../../utils/a
 import { getDatabase } from "../../../../../../utils/db";
 import { memberDenied, memberNotFound } from "../../../../../../utils/memberErrors";
 import { memberChangeDenial } from "../../../../../../utils/people";
+import { requireSchools } from "../../../../../../utils/schools";
 import { twoFactorErrors } from "../../../../../../utils/twoFactor";
 
 defineRouteMeta({
@@ -31,7 +32,7 @@ export default defineHandler(async (event) => {
   const query = await getValidatedQuery(event, accountSessionQuerySchema.parse);
 
   await withTenant(getDatabase(event), query.tenant_id, async (tx) => {
-    const { user, membership, permissions } = await requireSessionUser(tx, query.session_id, query.tenant_id);
+    const { user, membership, permissions, schools } = await requireSessionUser(tx, query.session_id, query.tenant_id);
     requirePermission(permissions, "people.manage");
 
     const target = await findMember(tx, query.tenant_id, params.user_id);
@@ -46,6 +47,7 @@ export default defineHandler(async (event) => {
       currentStatus: current.status,
     });
     if (denial) throw memberDenied(denial);
+    requireSchools(schools, current.institutionIds);
 
     // The setting is account-wide: one institution must not weaken access to another.
     await setUserContext(tx, target.id);

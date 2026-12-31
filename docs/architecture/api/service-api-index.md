@@ -15,14 +15,15 @@ pnpm apis
 ```text
 Athena service APIs
 ===================
-academic         http://localhost:3008/openapi.json   http://localhost:3008/docs   http://localhost:3008/health
-audit            http://localhost:3005/openapi.json   http://localhost:3005/docs   http://localhost:3005/health
-authorization    http://localhost:3004/openapi.json   http://localhost:3004/docs   http://localhost:3004/health
-gateway          http://localhost:3001/openapi.json   http://localhost:3001/docs   http://localhost:3001/health
-identity         http://localhost:3003/openapi.json   http://localhost:3003/docs   http://localhost:3003/health
-notification     http://localhost:3006/openapi.json   http://localhost:3006/docs   http://localhost:3006/health
-translation      http://localhost:3007/openapi.json   http://localhost:3007/docs   http://localhost:3007/health
-tenant           http://localhost:3002/openapi.json   http://localhost:3002/docs   http://localhost:3002/health
+portal           http://localhost:3000/docs   http://localhost:3000/openapi.json   http://localhost:3000/api/health
+academic         http://localhost:3008/docs   http://localhost:3008/openapi.json   http://localhost:3008/health
+audit            http://localhost:3005/docs   http://localhost:3005/openapi.json   http://localhost:3005/health
+authorization    http://localhost:3004/docs   http://localhost:3004/openapi.json   http://localhost:3004/health
+gateway          http://localhost:3001/docs   http://localhost:3001/openapi.json   http://localhost:3001/health
+identity         http://localhost:3003/docs   http://localhost:3003/openapi.json   http://localhost:3003/health
+notification     http://localhost:3006/docs   http://localhost:3006/openapi.json   http://localhost:3006/health
+tenant           http://localhost:3002/docs   http://localhost:3002/openapi.json   http://localhost:3002/health
+translation      http://localhost:3007/docs   http://localhost:3007/openapi.json   http://localhost:3007/health
 ```
 
 ## 2. Open the UI
@@ -42,6 +43,7 @@ pnpm --filter @athena/tenant-service dev
 
 | Service       | Port | Swagger UI | OpenAPI JSON    | Health                      |
 | ------------- | ---- | ---------- | --------------- | --------------------------- |
+| portal        | 3000 | `/docs`    | `/openapi.json` | `/api/health`               |
 | gateway       | 3001 | `/docs`    | `/openapi.json` | `/health`, `/api/v1/health` |
 | tenant        | 3002 | `/docs`    | `/openapi.json` | `/health`                   |
 | identity      | 3003 | `/docs`    | `/openapi.json` | `/health`                   |

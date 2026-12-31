@@ -3,7 +3,7 @@ import { institutionResponseSchema, institutionWithTenantInputSchema } from "@at
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { readValidatedBody } from "nitro/h3";
-import { insertCampus, insertInstitution } from "../../../../queries/tenant/institutions";
+import { assignFirstSchool, insertCampus, insertInstitution } from "../../../../queries/tenant/institutions";
 import { lockTenant } from "../../../../queries/tenant/tenants";
 import { getDatabase } from "../../../../utils/db";
 import {
@@ -39,6 +39,7 @@ export default defineHandler(async (event): Promise<InstitutionResponse> => {
     if (!tenant || tenant.status === "deleted") throw tenantNotFound();
 
     const institution = await insertInstitution(tx, tenantId, toInstitutionValues(input));
+    await assignFirstSchool(tx, tenantId, institution.id);
     const campus = await insertCampus(tx, tenantId, institution.id, MAIN_CAMPUS_DEFAULTS);
     return {
       ...institution,

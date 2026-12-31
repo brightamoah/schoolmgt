@@ -1,5 +1,13 @@
 import { applicationReceiptResponseSchema, staffApplicationRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admissions"],
+    summary: "Record an admission application",
+  },
+});
 
 /** Staff add an application that arrived on paper. */
 export default defineHandler(async (event) => {
@@ -24,6 +32,7 @@ export default defineHandler(async (event) => {
   );
 
   await mailApplicant(event, {
+    school: institution.name,
     to: input.guardian.email,
     recipient: input.guardian.first_name,
     learner: `${input.first_name} ${input.last_name}`,

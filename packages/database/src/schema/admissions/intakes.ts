@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { academicYears } from "../academic/calendar";
 import { educationLevels } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { admissionsSchema, intakeStatusEnum } from "./schema";
 
 /** A round of applications for one academic year, such as "2027 main intake". */
@@ -31,6 +31,7 @@ export const intakes = admissionsSchema.table(
     index("admissions_intakes_status_idx").on(table.tenantId, table.status),
     check("admissions_intakes_dates_check", sql`${table.closesOn} >= ${table.opensOn}`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

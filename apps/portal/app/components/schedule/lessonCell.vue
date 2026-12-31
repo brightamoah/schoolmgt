@@ -64,10 +64,10 @@ const attributes = computed(() => editable
     v-bind="attributes"
     class="flex h-full min-h-17 flex-col items-start justify-start gap-0.5 rounded-md px-2.5 py-2 text-start print:px-1.5 print:text-xs"
     :class="[
-      lesson ? 'bg-tone' : 'border border-dashed border-accented text-dimmed hover:bg-elevated hover:text-default',
-      lesson && editable ? 'hover-tone' : '',
+      lesson ? 'bg-tone-solid' : 'border border-dashed border-accented text-dimmed hover:bg-elevated hover:text-default',
+      lesson && editable ? 'hover-tone-solid' : '',
       lesson && editable ? 'cursor-grab select-none' : '',
-      lesson && now ? 'outline-tone' : '',
+      lesson && now ? 'ring-2 ring-primary ring-offset-2 ring-offset-default' : '',
       dragging ? 'opacity-40' : '',
       target === 'free' ? 'outline-2 -outline-offset-2 outline-primary' : '',
       target === 'blocked' ? 'cursor-not-allowed outline-2 -outline-offset-2 outline-error' : '',
@@ -75,9 +75,9 @@ const attributes = computed(() => editable
     :style="lesson?.style"
   >
     <template v-if="lesson">
-      <span class="line-clamp-2 w-full leading-snug font-semibold wrap-break-word text-tone-strong print:text-[0.625rem]">{{ lesson.title }}</span>
+      <span class="line-clamp-2 w-full leading-snug font-semibold wrap-break-word text-ink-highlighted print:text-[0.625rem]">{{ lesson.title }}</span>
 
-      <span class="w-full truncate text-xs font-normal text-default print:text-[0.625rem] print:whitespace-normal">{{ lesson.details }}</span>
+      <span class="w-full truncate text-xs font-normal text-ink-highlighted print:text-[0.625rem] print:whitespace-normal">{{ lesson.details }}</span>
 
       <UBadge
         v-if="unsaved"

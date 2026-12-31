@@ -1,5 +1,13 @@
 import { savedRegisterResponseSchema, saveRegisterRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Attendance"],
+    summary: "Save class attendance register",
+  },
+});
 
 export default defineHandler(async (event) => {
   const { session, actor } = await requireAttendanceActor(event, { write: true });
@@ -23,7 +31,7 @@ export default defineHandler(async (event) => {
     payload => savedRegisterResponseSchema.parse(payload),
   );
   if (repeated) markRepeated(event);
-  sendNoticesLater(event, notices.map(notice => ({
+  sendNoticesLater(event, institution.name, notices.map(notice => ({
     to: notice.email,
     name: notice.name,
     subject: `${notice.learner_name} is absent today`,

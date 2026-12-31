@@ -1,7 +1,15 @@
 import type { acceptInvitationResponseSchema } from "@athena/contracts";
 import type { z } from "zod";
 import { acceptedInvitationResponseSchema, acceptInvitationRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Auth"],
+    summary: "Accept a staff or family invitation",
+  },
+});
 
 export default defineHandler(async (event): Promise<z.infer<typeof acceptInvitationResponseSchema>> => {
   const tenant = await resolveTenant(event);

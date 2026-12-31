@@ -1,5 +1,13 @@
 import { positionListResponseSchema, starterPositionsRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Organisation"],
+    summary: "Create starter organisation positions",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "organisation.manage");

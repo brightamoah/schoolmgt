@@ -1,5 +1,13 @@
 import { roleCatalogueResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["People"],
+    summary: "List roles and permissions",
+  },
+});
 
 /** Built-in and custom roles. Identity re-checks the actor's permissions. */
 export default defineHandler(async (event) => {

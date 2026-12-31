@@ -1,4 +1,12 @@
+import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Auth"],
+    summary: "Sign out",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await getUserSession(event);

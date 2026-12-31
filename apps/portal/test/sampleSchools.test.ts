@@ -73,7 +73,12 @@ it("covers every type of school", () => {
 });
 
 describe.each(sampleSchools)("$slug", (school) => {
-  const plan = () => planSetup(inputsOf(sampleWorkbook(template, school, words)), records, { words, dateOrder: "day", periodKind: "term" });
+  const plan = () => planSetup(inputsOf(sampleWorkbook(template, school, words)), records, {
+    words,
+    dateOrder: "day",
+    periodKind: "term",
+    schools: [],
+  });
 
   it("can be set up without a single row to fix", () => {
     const entries = plan();
@@ -88,7 +93,12 @@ describe.each(sampleSchools)("$slug", (school) => {
         ? text(key)
         : text(named);
     };
-    const entries = planSetup(inputsOf(sampleWorkbook(template, school, words)), records, { words: own, dateOrder: "day", periodKind: "term" });
+    const entries = planSetup(inputsOf(sampleWorkbook(template, school, words)), records, {
+      words: own,
+      dateOrder: "day",
+      periodKind: "term",
+      schools: [],
+    });
     expect(entries.flatMap(entry => entry.issues.map(issue => [entry.name, issue]))).toEqual([]);
   });
 

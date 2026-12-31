@@ -821,7 +821,7 @@ function flags(link: LearnerGuardian) {
 
                 <div
                   v-else-if="card && institution"
-                  class="overflow-x-auto"
+                  class="flex justify-center overflow-x-auto rounded-xl border border-default bg-muted/40 p-5"
                 >
                   <LearnersIdCard
                     :key="card.photo_version ?? ''"

@@ -421,8 +421,8 @@
       "value": "E-mail de test envoyé via la configuration SMTP {source}."
     },
     "admin.mail.testLog": {
-      "sourceHash": "f2f84ace612c5d8f88d6f64f803367335ff895cb1f282156ac3b8c7d836add84",
-      "value": "E-mail de test affiché dans le journal de développement ; SMTP n'est disponible que sur Cloudflare."
+      "sourceHash": "2dc18f22b0da3587152c427c505be2e25291c63016675e541b3a3c82d5dd3105",
+      "value": "Non envoyé : il s'agit d'un serveur de développement dépourvu de serveur de messagerie, ou bien l'adresse est fictive. Le message s'affiche dans le terminal."
     },
     "admin.mail.testError": {
       "sourceHash": "7ffa17d9c69654a58c3d3765fe3dcbd0bd59b1f9a89c81365a7fa67ec6af8225",
@@ -8233,8 +8233,8 @@
       "value": "Montant reçu"
     },
     "fees.receipt.owed": {
-      "sourceHash": "c550944b2b20e031f42c7c40f23add7134007216ea419c684acd670f0160b905",
-      "value": "Toujours en attente de paiement aujourd'hui"
+      "sourceHash": "4cba0dc389ac5d6bb4bfe7a4efafca4bff979ace395a6ea48ca21e5358ae7a10",
+      "value": "Solde restant"
     },
     "fees.receipt.print": {
       "sourceHash": "652d6bff4378a306493d90b74dd8e5f7355ee341ad583b35d80e3309785e7a84",
@@ -9001,8 +9001,8 @@
       "value": "Logo et nom de l'établissement au centre"
     },
     "settings.invoices.paper": {
-      "sourceHash": "d02263b7e18d51e83ff3115cbcbfc8abe652361cc83416825bed2003a174b745",
-      "value": "Format du papier"
+      "sourceHash": "b2e6c497ef5313e33c2cfcf7ba42589be5f76562b4b706b2d69bfc3b2bca1f34",
+      "value": "Format du papier (factures)"
     },
     "settings.invoices.papers.a4": {
       "sourceHash": "4e808094851fc2eac7a386fc7d64677b34bda5e41d366ec4943233f9e6f2cd63",
@@ -11425,8 +11425,8 @@
       "value": "Invitation renvoyée"
     },
     "toasts.done.people_invitations_resend_post.description": {
-      "sourceHash": "b0c53be76572a33a184651fce2a33e4023968a66d04c12ca49d176491214b001",
-      "value": "Le lien précédent ne fonctionne plus."
+      "sourceHash": "4de36b17c0dd205ffb49c44c54f084f25c7760f93622d8838b98f8bfecf8a499",
+      "value": "Le nouveau lien va vous être envoyé par e-mail. L'ancien ne fonctionne plus."
     },
     "toasts.done.people_invitations_revoke_post.title": {
       "sourceHash": "c0232d8ecae1cb246deb7f75342d27591b5928d39cea06fa12b3e95f79cff74b",
@@ -17237,12 +17237,12 @@
       "value": "Payé par"
     },
     "fees.receipt.credit": {
-      "sourceHash": "92f5de06673738ad85e6ca9bddcbd873b10c61e9206824c7a805a9608824f41d",
-      "value": "Conservé à titre d'avoir pour la prochaine facture"
+      "sourceHash": "c9a95c748d6c83963a42c281ec5561e1ee5f8571dae921ad46549c28c6d3f4c2",
+      "value": "Solde créditeur"
     },
     "fees.receipt.thanks": {
-      "sourceHash": "49f5ead331369c9c97e4b49c42c34656771ee221d350115b6f3929d2b47f1ff7",
-      "value": "Merci pour votre paiement. Conservez ce reçu comme justificatif."
+      "sourceHash": "e0aabe44bc44f77c433e93b564f70aa66b5f22f176d6de56bf4297685616b244",
+      "value": "Conservez ce reçu comme preuve de paiement."
     },
     "schedule.timetable.paletteHint": {
       "sourceHash": "efb01ad013b14fad116a7c5f292195c0707d3d17a92e6c0bff2b35817fcab60a",
@@ -17375,6 +17375,298 @@
     "offline.menu.needsInternet": {
       "sourceHash": "1901ac0b9ff20327fde7e6e2defed9e28337ceb5eb2255e40eaf36abebcdf491",
       "value": "Nécessite une connexion Internet"
+    },
+    "admin.dashboard.allSchools.title": {
+      "sourceHash": "3e18096e571effdd23af7c2c83c82acee443c1d499379ceb614181da47919bd7",
+      "value": "Toutes les écoles"
+    },
+    "admin.dashboard.allSchools.loadError": {
+      "sourceHash": "07cf3fba8fb849124c28028a31344ec4f3e04b9eeb538d7683f65d7ea333b9d5",
+      "value": "Les établissements scolaires n'ont pas pu être chargés."
+    },
+    "admin.dashboard.allSchools.failed": {
+      "sourceHash": "baab24a831e42e6ab0d3bc43ff595b45e61ce62a6e73c01af67c2a22af18195e",
+      "value": "{names} n'a pas pu être chargé ; ces données ne sont donc pas prises en compte dans les totaux."
+    },
+    "admin.dashboard.allSchools.learners": {
+      "sourceHash": "b8b5ae579b2449d9e621b1baf43476c4b7545447ef09e5669dc0192d6badae95",
+      "value": "Apprenants"
+    },
+    "admin.dashboard.allSchools.learnersMeta": {
+      "sourceHash": "9427505e1cc1e4adbb4f3ed08df4cce064e195b92ecd9f799cd342da442d24b5",
+      "value": "{count} dans une classe"
+    },
+    "admin.dashboard.allSchools.classes": {
+      "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
+      "value": "Cours"
+    },
+    "admin.dashboard.allSchools.classesMeta": {
+      "sourceHash": "4e7fb86713499d230cd50454d7e748d87e680ca5aa2fe56a38a700bc4042a629",
+      "value": "à l'école {count} | dans les écoles {count}"
+    },
+    "admin.dashboard.allSchools.attendance": {
+      "sourceHash": "e3a42095ae27f01e6fe4873ea6b36c08f68d396538d1222bdd97cb7868307f55",
+      "value": "Présences d'aujourd'hui"
+    },
+    "admin.dashboard.allSchools.attendanceMeta": {
+      "sourceHash": "9b13996561da81246be3b8e99c0ca2ad2a0fde4a48670335f036ecdbcaf3fbf8",
+      "value": "{submitted} sur {total} registres soumis"
+    },
+    "admin.dashboard.allSchools.owed": {
+      "sourceHash": "9d08cff8ee288dcd1ea3cb6ce2fc82adb18c1a504ce0e3278662bf41bfd5a4af",
+      "value": "Frais dus"
+    },
+    "admin.dashboard.allSchools.collected": {
+      "sourceHash": "0fbd4ec94cda35e04993cc55bb7311dfbfb37c120b7529140afee360e3c1c3ea",
+      "value": "Frais perçus"
+    },
+    "admin.dashboard.allSchools.learnersChart": {
+      "sourceHash": "4c9e02688a506fd5b098d9be52920b5e18b6de5d59b0f647d688c471e6733fa3",
+      "value": "Élèves par établissement scolaire"
+    },
+    "admin.dashboard.allSchools.attendanceChart": {
+      "sourceHash": "75343df3f526d27b426e783b0c9a76269e225401e2075feb869542a6abc82180",
+      "value": "Présence aujourd'hui, par établissement scolaire"
+    },
+    "admin.dashboard.allSchools.feesChart": {
+      "sourceHash": "ca5e05d2f4d0a0d0e47dfad13b89a008d13b755f67fd1d4f57550f2b60072011",
+      "value": "Frais par établissement ({currency})"
+    },
+    "admin.dashboard.allSchools.noAttendance": {
+      "sourceHash": "99e5a1b156a0b136e1ab97626fc111965705fe87fd33efd7528605dd4af76117",
+      "value": "Aucune inscription pour l'instant aujourd'hui"
+    },
+    "admin.dashboard.allSchools.noAttendanceHint": {
+      "sourceHash": "bcc41308f671709a7da6f0798b48e02d082891056ad8c989d5ffcc7f10cdbcf6",
+      "value": "Le taux s'affiche dès qu'un établissement scolaire transmet son premier registre."
+    },
+    "admin.dashboard.allSchools.noLearners": {
+      "sourceHash": "9141b46d78a7f32d496bb00a74e0f197703d2c2901345c6b4d5ae1c4823dec29",
+      "value": "Aucun apprenant pour l'instant"
+    },
+    "admin.dashboard.allSchools.noLearnersHint": {
+      "sourceHash": "c17e5e953bad6ad20669ed7adbe08a6250fc142ec214d3cf544cbbe24c1d0103",
+      "value": "Ouvrir une école pour accueillir ses premiers élèves."
+    },
+    "admin.dashboard.allSchools.table": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Écoles"
+    },
+    "admin.dashboard.allSchools.school": {
+      "sourceHash": "6cd2e331855da821ec18452ef337985a5dc2f2ee6eb0bc2b0c894768d5a95c32",
+      "value": "École"
+    },
+    "admin.dashboard.allSchools.rate": {
+      "sourceHash": "e3a42095ae27f01e6fe4873ea6b36c08f68d396538d1222bdd97cb7868307f55",
+      "value": "Présences d'aujourd'hui"
+    },
+    "admin.dashboard.allSchools.open": {
+      "sourceHash": "a8e6f5a65b43e594d6181b6ebab1a9bc9127855a1c65a64224a45f9392137479",
+      "value": "Choisissez une école pour y travailler"
+    },
+    "apiErrors.MEMBER_ELSEWHERE": {
+      "sourceHash": "02d98d0792dbfb67bcae50f8736ddc1c7d1aa8f9703ecf4fa2fde5c81c64ab02",
+      "value": "Cette personne est déjà inscrite dans un autre établissement scolaire ici. Demandez à un responsable des inscriptions d'ajouter votre établissement."
+    },
+    "apiErrors.SCHOOL_NOT_ALLOWED": {
+      "sourceHash": "a71e9b2aad50c4099e8cb2d9e29a0116ea2710df1fce026da3af2f4cab6517bf",
+      "value": "Cela concerne également un établissement scolaire dont vous ne faites pas partie. Renseignez-vous auprès d'un responsable des locations."
+    },
+    "apiErrors.SCHOOL_REQUIRED": {
+      "sourceHash": "a1e9bb4569a8bbb44f24f4d0a15ab1e13097bd88f5856e7297b1ef3bd2dbff26",
+      "value": "Choisissez au moins un établissement scolaire pour cette personne."
+    },
+    "apiErrors.EVERY_SCHOOL_NEEDED": {
+      "sourceHash": "5571b656d1ae1a3a676ea91b3adb9f45158989c1a0c66d36630af346fd51ea9a",
+      "value": "Cela concerne toutes les écoles d'ici. Demandez à un responsable des locations."
+    },
+    "apiErrors.TENANT_ADMIN_NEEDED": {
+      "sourceHash": "d9667523b4fc572c565af10df67b462a183f53784f6f6041f9c9929e56e37ab8",
+      "value": "Seul un administrateur de locataires peut ajouter un autre établissement scolaire."
+    },
+    "people.members.columns.schools": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Écoles"
+    },
+    "people.schools.label": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Écoles"
+    },
+    "people.schools.description": {
+      "sourceHash": "fdba4c283c3e5c51b1aa991104615a9aff612ba6c5ca0873dbf7d4638f0fc14a",
+      "value": "Ils ne s'intéressent qu'à ces écoles et ne travaillent qu'avec elles."
+    },
+    "people.schools.required": {
+      "sourceHash": "63c54bb20caebf054ffdafe3c0fb5af789339d0fa6228ed3bc8bcbc12ea36d63",
+      "value": "Choisissez au moins un établissement scolaire."
+    },
+    "schoolMenu.label": {
+      "sourceHash": "15dd78a4df037122997bcb2c5170c9037e2bffecb29bc498616263a9ed66d9dd",
+      "value": "En cours : {name}. Choisissez un autre établissement"
+    },
+    "schoolMenu.all": {
+      "sourceHash": "3e18096e571effdd23af7c2c83c82acee443c1d499379ceb614181da47919bd7",
+      "value": "Toutes les écoles"
+    },
+    "schoolMenu.search": {
+      "sourceHash": "184ca26ded4d07e6c494110592b785308a3498ec5a6bb39495cb1ab9c7a3ecb4",
+      "value": "Rechercher des établissements scolaires"
+    },
+    "schoolMenu.unsaved.title": {
+      "sourceHash": "5f39734cbf39802c60d6c36298556411dde55d43e0dba5aad9e192218c6cc387",
+      "value": "Changer d'école sans enregistrer ?"
+    },
+    "schoolMenu.unsaved.description": {
+      "sourceHash": "a5b2be4bdeb3e18785a3b7e7322902e4c2e96784bec94221265290092583eecf",
+      "value": "Les modifications que vous n'avez pas enregistrées sur cette page seront perdues."
+    },
+    "schoolMenu.unsaved.confirm": {
+      "sourceHash": "0e8aba0c5ee8d324cbf0f97e9bc089db2c9e53d145b92e0f70e998cb24f364dd",
+      "value": "Changer quand même"
+    },
+    "setup.help.schools": {
+      "sourceHash": "58e237de6ffec29c5552db08efbc7b9383f7df407e3e29aa41b5b6586ebe4ec1",
+      "value": "Laissez ce champ vide pour cet établissement. Choisissez un autre établissement dans la liste ou saisissez-en plusieurs en les séparant par des virgules."
+    },
+    "setup.notes.other_school": {
+      "sourceHash": "f61a759e33b6e2e278c209b432080a4ca031309e3fb26f23dff36f8e5557e740",
+      "value": "Il travaille déjà dans un autre établissement de la région. Ajoutez cet établissement dans la rubrique « Personnes », « Membres »."
+    },
+    "setup.thisSchool": {
+      "sourceHash": "dce85076cb11b10fc445ee1b214f2ae534886225ab86396f7ef812775c491492",
+      "value": "Cette école"
+    },
+    "setup.hints.schools": {
+      "sourceHash": "032a189760f44f4ba0ab0c357eb555fb810782df43e2b75bcaf13c7fac591e57",
+      "value": "« Vide » désigne cette école"
+    },
+    "people.invitations.mail.waiting": {
+      "sourceHash": "42906f4df0c2c4514eaacc66fb9ce5e3d61fa6ec335b5296e8f235bd3032d519",
+      "value": "L'e-mail est en cours d'envoi."
+    },
+    "people.invitations.mail.retrying": {
+      "sourceHash": "f10f6532dd4aa5e764962172f63837fd36a19a005b93f62e394db6cd33c674cb",
+      "value": "L'e-mail n'a pas encore pu être envoyé ; une nouvelle tentative est en cours."
+    },
+    "people.invitations.mail.failed": {
+      "sourceHash": "97d60d2dcdf5b3001bcc94e14c35022d5427364d247651ab0e34af6416402274",
+      "value": "L'e-mail n'a pas été envoyé."
+    },
+    "people.invitations.resendAll": {
+      "sourceHash": "2491586c7b4f4dfccd703284269e2cc80e131a0ea7acea1f4575365290a77c86",
+      "value": "Renvoyer les messages non envoyés ({count})"
+    },
+    "people.invitations.resendConfirm.title": {
+      "sourceHash": "10410acdeabb2d75d85e91957006bdf752bb617bf69dedc94b045c5fac873c74",
+      "value": "Envoyer à nouveau l'invitation à {name} ?"
+    },
+    "people.invitations.resendConfirm.description": {
+      "sourceHash": "4b4158edf5cfb0f481608d827e71e2e4ef5f9ea2c73e1a390dd9b03e0ed7f092",
+      "value": "Un nouveau lien redirige vers {email}. Le lien figurant dans l'e-mail précédent ne fonctionne plus."
+    },
+    "people.invitations.resendAllConfirm.title": {
+      "sourceHash": "1b371444493d4276172da62dd99f5196793d483c5f743bdd1e97774c4a7724e5",
+      "value": "Renvoyer l'invitation {count} ? | Renvoyer l'invitation {count} ? | Renvoyer les invitations {count} ?"
+    },
+    "people.invitations.resendAllConfirm.description": {
+      "sourceHash": "e6d512f113890dcc07decaf3e182962a082971a5f4d35b7ae3020d3d13120e5c",
+      "value": "Toutes les personnes dont l'e-mail n'a pas été envoyé reçoivent un nouveau lien. Les liens précédents ne fonctionnent plus."
+    },
+    "people.invitations.notResent": {
+      "sourceHash": "7c9aa00d91a9ed981f9500aad8ad650a45600ab5c9df8faca94e3c5fb8d8f402",
+      "value": "{count} : l'invitation n'a pas été renvoyée | {count} : l'invitation n'a pas été renvoyée | {count} : les invitations n'ont pas été renvoyées"
+    },
+    "toasts.done.people_invitations_resend_post_one.title": {
+      "sourceHash": "31ffca7711bb55bcac77fa938512356a4986e02d8eb3a1c2f9cc82a6247ac476",
+      "value": "Invitation renvoyée"
+    },
+    "toasts.done.people_invitations_resend_post_one.description": {
+      "sourceHash": "3d7b3110520aba8fe2145a5fee1e3b571cca7c5a057dc4be937d4d24392906e0",
+      "value": "{name} reçoit un nouveau lien par e-mail."
+    },
+    "toasts.done.people_invitations_resend_post_many.title": {
+      "sourceHash": "c41f0827e0af0ff7937da4fb059f793ff375d23652e50368303fc7afa08b1b25",
+      "value": "Les invitations ont été renvoyées"
+    },
+    "toasts.done.people_invitations_resend_post_many.description": {
+      "sourceHash": "521ee1e334bdd030ac0134e73c63b27bef949efd06f0cfb931f7adae595e88d1",
+      "value": "{count} personnes reçoivent un nouveau lien par e-mail."
+    },
+    "toasts.done.people_invitations_resend_post_some.title": {
+      "sourceHash": "a1658fb57a4f19084e4da3d0ba3860aab3eb494758430f6cec87d26fedbb7810",
+      "value": "Certains n'ont pas été renvoyés"
+    },
+    "toasts.done.people_invitations_resend_post_some.description": {
+      "sourceHash": "886c6c95fe1c9dd082c8e4a1de3a2dc0890f9fa72cbc6b579b0fa4142acb303f",
+      "value": "Renvoyé : {count}. Non envoyé : {refused}."
+    },
+    "toasts.done.people_invitations_resend_post_nobody.title": {
+      "sourceHash": "5903784e5d410eeb7cd17a8a6d7c6ad9053d901e9fd813ca200684f94b47647a",
+      "value": "Rien n'a été renvoyé"
+    },
+    "toasts.done.people_invitations_resend_post_nobody.description": {
+      "sourceHash": "26d546487b401328abfd486bb76f3b8c4b88a6ed47f87cee699d27a269fdf298",
+      "value": "Les raisons sont indiquées au-dessus des invitations."
+    },
+    "common.pickTime": {
+      "sourceHash": "c32650bdcd218f0adc1288f66fbb6c54efba9b1be99cbf63a99f0126c3816cd0",
+      "value": "Choisissez une heure"
+    },
+    "common.hour": {
+      "sourceHash": "f0063b808736318d3f5038c3a6c3b6349183cc678ed93d2e7963248ae7ed7318",
+      "value": "Heure"
+    },
+    "common.minute": {
+      "sourceHash": "4b78665bec78390a0feb7a1ec09c92f21b0322772778cc5ad025be97d9554ce8",
+      "value": "Procès-verbal"
+    },
+    "schedule.day.duration": {
+      "sourceHash": "4fc52a3c4c558b517c463b22d86d0e3b9cfd4255c98fe3510f9075b37ab419c9",
+      "value": "Durée"
+    },
+    "schedule.day.timesHint": {
+      "sourceHash": "438a35950e8fafc82f17e69f808e81616e08ae8e71b4398a0c132d7e67955310",
+      "value": "Si vous modifiez une date de début, une date de fin ou une durée, toutes les périodes suivantes sont décalées en conséquence."
+    },
+    "placeholders.minutes": {
+      "sourceHash": "a237943905402452b32d8e3229189fd20873ff8cb2dedab47377f74e0576aee3",
+      "value": "par exemple 40"
+    },
+    "settings.invoices.layouts.modern.label": {
+      "sourceHash": "eef6c7f6ddd4067eb8afcea1a2104116ed5c09287b11433ed96a2b3c47cbb55c",
+      "value": "Moderne"
+    },
+    "settings.invoices.layouts.modern.description": {
+      "sourceHash": "42d738309e68dd8e556e0e1812e71e176e10e1d942bf9a8f0c268e0915a956cf",
+      "value": "Barre d'accent en haut, cartes de résumé et tableau nuancé"
+    },
+    "settings.invoices.previewKind.invoice": {
+      "sourceHash": "b832002da297545ff2c6cc36303a5f9b9779a2d7e47ba81c07ef86aca92181c0",
+      "value": "Facture"
+    },
+    "settings.invoices.previewKind.receipt": {
+      "sourceHash": "dad5a969231390f5dc1ddc79ae2582f4c305dc8c2971e6a9d16f501c710c33df",
+      "value": "Reçu"
+    },
+    "settings.invoices.sample.paidBy": {
+      "sourceHash": "76de4ad213da14db7cd38dd6fb2830759649d5b086be2aa5fa4afe351e916cf6",
+      "value": "Kofi Mensah"
+    },
+    "fees.receipt.details": {
+      "sourceHash": "503618293b5ece0167fd28460a44e046a14742ddfa7d64b79900c725af6897a6",
+      "value": "Détails du paiement"
+    },
+    "settings.invoices.receiptPaper": {
+      "sourceHash": "2bf89bb9e45cd2e9a9ed5bf129c963e8d52ae17c2a70b2613c3facdf32e7bf00",
+      "value": "Format du papier (reçus)"
+    },
+    "settings.invoices.papers.a6": {
+      "sourceHash": "eb0cdc0387025ebf971e7eebfeb33dbda2218519586e3c5c495271640019d28d",
+      "value": "A6 (quart d'A4)"
+    },
+    "settings.invoices.papers.thermal_80": {
+      "sourceHash": "4fdcbf017c795fb1d8b763fd9e34d1329e1259f9e06c9e7ca0f751490ea893c5",
+      "value": "Rouleau de reçu 80 mm"
     }
   },
   "es": {
@@ -17799,8 +18091,8 @@
       "value": "Correo de prueba enviado mediante la configuración SMTP {source}."
     },
     "admin.mail.testLog": {
-      "sourceHash": "f2f84ace612c5d8f88d6f64f803367335ff895cb1f282156ac3b8c7d836add84",
-      "value": "Correo de prueba mostrado en el registro de desarrollo; SMTP solo está disponible en Cloudflare."
+      "sourceHash": "2dc18f22b0da3587152c427c505be2e25291c63016675e541b3a3c82d5dd3105",
+      "value": "No enviado: se trata de un servidor de desarrollo sin servidor de correo, o bien la dirección es ficticia. El mensaje se muestra en la terminal."
     },
     "admin.mail.testError": {
       "sourceHash": "7ffa17d9c69654a58c3d3765fe3dcbd0bd59b1f9a89c81365a7fa67ec6af8225",
@@ -25611,8 +25903,8 @@
       "value": "Importe recibido"
     },
     "fees.receipt.owed": {
-      "sourceHash": "c550944b2b20e031f42c7c40f23add7134007216ea419c684acd670f0160b905",
-      "value": "Aún pendiente de pago a día de hoy"
+      "sourceHash": "4cba0dc389ac5d6bb4bfe7a4efafca4bff979ace395a6ea48ca21e5358ae7a10",
+      "value": "Saldo pendiente"
     },
     "fees.receipt.print": {
       "sourceHash": "652d6bff4378a306493d90b74dd8e5f7355ee341ad583b35d80e3309785e7a84",
@@ -26379,8 +26671,8 @@
       "value": "Logotipo y nombre del colegio en el centro"
     },
     "settings.invoices.paper": {
-      "sourceHash": "d02263b7e18d51e83ff3115cbcbfc8abe652361cc83416825bed2003a174b745",
-      "value": "Tamaño del papel"
+      "sourceHash": "b2e6c497ef5313e33c2cfcf7ba42589be5f76562b4b706b2d69bfc3b2bca1f34",
+      "value": "Tamaño de papel (facturas)"
     },
     "settings.invoices.papers.a4": {
       "sourceHash": "4e808094851fc2eac7a386fc7d64677b34bda5e41d366ec4943233f9e6f2cd63",
@@ -28803,8 +29095,8 @@
       "value": "Se ha vuelto a enviar la invitación"
     },
     "toasts.done.people_invitations_resend_post.description": {
-      "sourceHash": "b0c53be76572a33a184651fce2a33e4023968a66d04c12ca49d176491214b001",
-      "value": "El enlace anterior ya no funciona."
+      "sourceHash": "4de36b17c0dd205ffb49c44c54f084f25c7760f93622d8838b98f8bfecf8a499",
+      "value": "Ya te estoy enviando el nuevo enlace por correo electrónico. El anterior ya no funciona."
     },
     "toasts.done.people_invitations_revoke_post.title": {
       "sourceHash": "c0232d8ecae1cb246deb7f75342d27591b5928d39cea06fa12b3e95f79cff74b",
@@ -34615,12 +34907,12 @@
       "value": "Pagado por"
     },
     "fees.receipt.credit": {
-      "sourceHash": "92f5de06673738ad85e6ca9bddcbd873b10c61e9206824c7a805a9608824f41d",
-      "value": "Se retiene como crédito para la próxima factura"
+      "sourceHash": "c9a95c748d6c83963a42c281ec5561e1ee5f8571dae921ad46549c28c6d3f4c2",
+      "value": "Saldo a favor"
     },
     "fees.receipt.thanks": {
-      "sourceHash": "49f5ead331369c9c97e4b49c42c34656771ee221d350115b6f3929d2b47f1ff7",
-      "value": "Gracias por tu pago. Guarda este recibo como justificante."
+      "sourceHash": "e0aabe44bc44f77c433e93b564f70aa66b5f22f176d6de56bf4297685616b244",
+      "value": "Conserve este recibo como comprobante de pago."
     },
     "schedule.timetable.paletteHint": {
       "sourceHash": "efb01ad013b14fad116a7c5f292195c0707d3d17a92e6c0bff2b35817fcab60a",
@@ -34753,6 +35045,298 @@
     "offline.menu.needsInternet": {
       "sourceHash": "1901ac0b9ff20327fde7e6e2defed9e28337ceb5eb2255e40eaf36abebcdf491",
       "value": "Requiere conexión a Internet"
+    },
+    "admin.dashboard.allSchools.title": {
+      "sourceHash": "3e18096e571effdd23af7c2c83c82acee443c1d499379ceb614181da47919bd7",
+      "value": "Todos los colegios"
+    },
+    "admin.dashboard.allSchools.loadError": {
+      "sourceHash": "07cf3fba8fb849124c28028a31344ec4f3e04b9eeb538d7683f65d7ea333b9d5",
+      "value": "No se han podido cargar los centros educativos."
+    },
+    "admin.dashboard.allSchools.failed": {
+      "sourceHash": "baab24a831e42e6ab0d3bc43ff595b45e61ce62a6e73c01af67c2a22af18195e",
+      "value": "No se ha podido cargar {names}, por lo que no se incluyen en los totales."
+    },
+    "admin.dashboard.allSchools.learners": {
+      "sourceHash": "b8b5ae579b2449d9e621b1baf43476c4b7545447ef09e5669dc0192d6badae95",
+      "value": "Estudiantes"
+    },
+    "admin.dashboard.allSchools.learnersMeta": {
+      "sourceHash": "9427505e1cc1e4adbb4f3ed08df4cce064e195b92ecd9f799cd342da442d24b5",
+      "value": "{count} en una clase"
+    },
+    "admin.dashboard.allSchools.classes": {
+      "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
+      "value": "Clases"
+    },
+    "admin.dashboard.allSchools.classesMeta": {
+      "sourceHash": "4e7fb86713499d230cd50454d7e748d87e680ca5aa2fe56a38a700bc4042a629",
+      "value": "en el colegio {count} | en los colegios {count}"
+    },
+    "admin.dashboard.allSchools.attendance": {
+      "sourceHash": "e3a42095ae27f01e6fe4873ea6b36c08f68d396538d1222bdd97cb7868307f55",
+      "value": "Asistencia de hoy"
+    },
+    "admin.dashboard.allSchools.attendanceMeta": {
+      "sourceHash": "9b13996561da81246be3b8e99c0ca2ad2a0fde4a48670335f036ecdbcaf3fbf8",
+      "value": "{submitted} de los registros {total} enviados"
+    },
+    "admin.dashboard.allSchools.owed": {
+      "sourceHash": "9d08cff8ee288dcd1ea3cb6ce2fc82adb18c1a504ce0e3278662bf41bfd5a4af",
+      "value": "Cuotas pendientes de pago"
+    },
+    "admin.dashboard.allSchools.collected": {
+      "sourceHash": "0fbd4ec94cda35e04993cc55bb7311dfbfb37c120b7529140afee360e3c1c3ea",
+      "value": "Tasas recaudadas"
+    },
+    "admin.dashboard.allSchools.learnersChart": {
+      "sourceHash": "4c9e02688a506fd5b098d9be52920b5e18b6de5d59b0f647d688c471e6733fa3",
+      "value": "Alumnos por centro educativo"
+    },
+    "admin.dashboard.allSchools.attendanceChart": {
+      "sourceHash": "75343df3f526d27b426e783b0c9a76269e225401e2075feb869542a6abc82180",
+      "value": "Asistencia de hoy por colegio"
+    },
+    "admin.dashboard.allSchools.feesChart": {
+      "sourceHash": "ca5e05d2f4d0a0d0e47dfad13b89a008d13b755f67fd1d4f57550f2b60072011",
+      "value": "Tarifas por centro educativo ({currency})"
+    },
+    "admin.dashboard.allSchools.noAttendance": {
+      "sourceHash": "99e5a1b156a0b136e1ab97626fc111965705fe87fd33efd7528605dd4af76117",
+      "value": "Hoy todavía no hay registros"
+    },
+    "admin.dashboard.allSchools.noAttendanceHint": {
+      "sourceHash": "bcc41308f671709a7da6f0798b48e02d082891056ad8c989d5ffcc7f10cdbcf6",
+      "value": "La tarifa aparece una vez que el centro educativo envía su primera lista de alumnos."
+    },
+    "admin.dashboard.allSchools.noLearners": {
+      "sourceHash": "9141b46d78a7f32d496bb00a74e0f197703d2c2901345c6b4d5ae1c4823dec29",
+      "value": "Aún no hay alumnos"
+    },
+    "admin.dashboard.allSchools.noLearnersHint": {
+      "sourceHash": "c17e5e953bad6ad20669ed7adbe08a6250fc142ec214d3cf544cbbe24c1d0103",
+      "value": "Abrir un centro educativo para dar la bienvenida a sus primeros alumnos."
+    },
+    "admin.dashboard.allSchools.table": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Centros educativos"
+    },
+    "admin.dashboard.allSchools.school": {
+      "sourceHash": "6cd2e331855da821ec18452ef337985a5dc2f2ee6eb0bc2b0c894768d5a95c32",
+      "value": "Colegio"
+    },
+    "admin.dashboard.allSchools.rate": {
+      "sourceHash": "e3a42095ae27f01e6fe4873ea6b36c08f68d396538d1222bdd97cb7868307f55",
+      "value": "Asistencia de hoy"
+    },
+    "admin.dashboard.allSchools.open": {
+      "sourceHash": "a8e6f5a65b43e594d6181b6ebab1a9bc9127855a1c65a64224a45f9392137479",
+      "value": "Elige un colegio para trabajar en ello"
+    },
+    "apiErrors.MEMBER_ELSEWHERE": {
+      "sourceHash": "02d98d0792dbfb67bcae50f8736ddc1c7d1aa8f9703ecf4fa2fde5c81c64ab02",
+      "value": "Esta persona ya está inscrita en otro centro de aquí. Pide a un administrador de inquilinos que añada tu centro."
+    },
+    "apiErrors.SCHOOL_NOT_ALLOWED": {
+      "sourceHash": "a71e9b2aad50c4099e8cb2d9e29a0116ea2710df1fce026da3af2f4cab6517bf",
+      "value": "Además, esto afecta a un colegio al que no perteneces. Pregunta a un responsable de alquileres."
+    },
+    "apiErrors.SCHOOL_REQUIRED": {
+      "sourceHash": "a1e9bb4569a8bbb44f24f4d0a15ab1e13097bd88f5856e7297b1ef3bd2dbff26",
+      "value": "Elige al menos un colegio para esta persona."
+    },
+    "apiErrors.EVERY_SCHOOL_NEEDED": {
+      "sourceHash": "5571b656d1ae1a3a676ea91b3adb9f45158989c1a0c66d36630af346fd51ea9a",
+      "value": "Esto es cosa de todos los colegios de aquí. Pregúntale a un administrador de alquileres."
+    },
+    "apiErrors.TENANT_ADMIN_NEEDED": {
+      "sourceHash": "d9667523b4fc572c565af10df67b462a183f53784f6f6041f9c9929e56e37ab8",
+      "value": "Solo un administrador de inquilinos puede añadir otro centro educativo."
+    },
+    "people.members.columns.schools": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Centros educativos"
+    },
+    "people.schools.label": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Centros educativos"
+    },
+    "people.schools.description": {
+      "sourceHash": "fdba4c283c3e5c51b1aa991104615a9aff612ba6c5ca0873dbf7d4638f0fc14a",
+      "value": "Solo conocen y colaboran con estos colegios."
+    },
+    "people.schools.required": {
+      "sourceHash": "63c54bb20caebf054ffdafe3c0fb5af789339d0fa6228ed3bc8bcbc12ea36d63",
+      "value": "Elige al menos un colegio."
+    },
+    "schoolMenu.label": {
+      "sourceHash": "15dd78a4df037122997bcb2c5170c9037e2bffecb29bc498616263a9ed66d9dd",
+      "value": "Estás en: {name}. Elige otro centro educativo"
+    },
+    "schoolMenu.all": {
+      "sourceHash": "3e18096e571effdd23af7c2c83c82acee443c1d499379ceb614181da47919bd7",
+      "value": "Todos los colegios"
+    },
+    "schoolMenu.search": {
+      "sourceHash": "184ca26ded4d07e6c494110592b785308a3498ec5a6bb39495cb1ab9c7a3ecb4",
+      "value": "Buscar colegios"
+    },
+    "schoolMenu.unsaved.title": {
+      "sourceHash": "5f39734cbf39802c60d6c36298556411dde55d43e0dba5aad9e192218c6cc387",
+      "value": "¿Se puede cambiar de colegio sin guardar?"
+    },
+    "schoolMenu.unsaved.description": {
+      "sourceHash": "a5b2be4bdeb3e18785a3b7e7322902e4c2e96784bec94221265290092583eecf",
+      "value": "Los cambios que no hayas guardado en esta página se perderán."
+    },
+    "schoolMenu.unsaved.confirm": {
+      "sourceHash": "0e8aba0c5ee8d324cbf0f97e9bc089db2c9e53d145b92e0f70e998cb24f364dd",
+      "value": "Cambia de todos modos"
+    },
+    "setup.help.schools": {
+      "sourceHash": "58e237de6ffec29c5552db08efbc7b9383f7df407e3e29aa41b5b6586ebe4ec1",
+      "value": "Déjalo en blanco para este centro. Elige otro centro de la lista o escribe varios separados por comas."
+    },
+    "setup.notes.other_school": {
+      "sourceHash": "f61a759e33b6e2e278c209b432080a4ca031309e3fb26f23dff36f8e5557e740",
+      "value": "Ya trabaja en otro colegio de aquí. Añade este colegio en la sección «Personas», «Miembros»."
+    },
+    "setup.thisSchool": {
+      "sourceHash": "dce85076cb11b10fc445ee1b214f2ae534886225ab86396f7ef812775c491492",
+      "value": "Este colegio"
+    },
+    "setup.hints.schools": {
+      "sourceHash": "032a189760f44f4ba0ab0c357eb555fb810782df43e2b75bcaf13c7fac591e57",
+      "value": "«Vacío» se refiere a este colegio"
+    },
+    "people.invitations.mail.waiting": {
+      "sourceHash": "42906f4df0c2c4514eaacc66fb9ce5e3d61fa6ec335b5296e8f235bd3032d519",
+      "value": "Ya te he enviado el correo electrónico."
+    },
+    "people.invitations.mail.retrying": {
+      "sourceHash": "f10f6532dd4aa5e764962172f63837fd36a19a005b93f62e394db6cd33c674cb",
+      "value": "El correo electrónico aún no se ha podido enviar y se está intentando de nuevo."
+    },
+    "people.invitations.mail.failed": {
+      "sourceHash": "97d60d2dcdf5b3001bcc94e14c35022d5427364d247651ab0e34af6416402274",
+      "value": "El correo electrónico no se ha enviado."
+    },
+    "people.invitations.resendAll": {
+      "sourceHash": "2491586c7b4f4dfccd703284269e2cc80e131a0ea7acea1f4575365290a77c86",
+      "value": "Reenviar los mensajes no enviados ({count})"
+    },
+    "people.invitations.resendConfirm.title": {
+      "sourceHash": "10410acdeabb2d75d85e91957006bdf752bb617bf69dedc94b045c5fac873c74",
+      "value": "¿Quieres volver a enviar la invitación a {name}?"
+    },
+    "people.invitations.resendConfirm.description": {
+      "sourceHash": "4b4158edf5cfb0f481608d827e71e2e4ef5f9ea2c73e1a390dd9b03e0ed7f092",
+      "value": "Un nuevo enlace lleva a {email}. El enlace del correo electrónico anterior ya no funciona."
+    },
+    "people.invitations.resendAllConfirm.title": {
+      "sourceHash": "1b371444493d4276172da62dd99f5196793d483c5f743bdd1e97774c4a7724e5",
+      "value": "¿Volver a enviar la invitación {count}? | ¿Volver a enviar la invitación {count}? | ¿Volver a enviar las invitaciones {count}?"
+    },
+    "people.invitations.resendAllConfirm.description": {
+      "sourceHash": "e6d512f113890dcc07decaf3e182962a082971a5f4d35b7ae3020d3d13120e5c",
+      "value": "Todas las personas a las que no se les haya enviado el correo electrónico recibirán un nuevo enlace. Los enlaces anteriores dejarán de funcionar."
+    },
+    "people.invitations.notResent": {
+      "sourceHash": "7c9aa00d91a9ed981f9500aad8ad650a45600ab5c9df8faca94e3c5fb8d8f402",
+      "value": "{count}: la invitación no se volvió a enviar | {count}: la invitación no se volvió a enviar | {count}: las invitaciones no se volvieron a enviar"
+    },
+    "toasts.done.people_invitations_resend_post_one.title": {
+      "sourceHash": "31ffca7711bb55bcac77fa938512356a4986e02d8eb3a1c2f9cc82a6247ac476",
+      "value": "Se ha vuelto a enviar la invitación"
+    },
+    "toasts.done.people_invitations_resend_post_one.description": {
+      "sourceHash": "3d7b3110520aba8fe2145a5fee1e3b571cca7c5a057dc4be937d4d24392906e0",
+      "value": "{name} recibe un nuevo enlace por correo electrónico."
+    },
+    "toasts.done.people_invitations_resend_post_many.title": {
+      "sourceHash": "c41f0827e0af0ff7937da4fb059f793ff375d23652e50368303fc7afa08b1b25",
+      "value": "Se han vuelto a enviar las invitaciones"
+    },
+    "toasts.done.people_invitations_resend_post_many.description": {
+      "sourceHash": "521ee1e334bdd030ac0134e73c63b27bef949efd06f0cfb931f7adae595e88d1",
+      "value": "{count} personas reciben un nuevo enlace por correo electrónico."
+    },
+    "toasts.done.people_invitations_resend_post_some.title": {
+      "sourceHash": "a1658fb57a4f19084e4da3d0ba3860aab3eb494758430f6cec87d26fedbb7810",
+      "value": "Algunos no se volvieron a enviar"
+    },
+    "toasts.done.people_invitations_resend_post_some.description": {
+      "sourceHash": "886c6c95fe1c9dd082c8e4a1de3a2dc0890f9fa72cbc6b579b0fa4142acb303f",
+      "value": "Reenviado: {count}. No enviado: {refused}."
+    },
+    "toasts.done.people_invitations_resend_post_nobody.title": {
+      "sourceHash": "5903784e5d410eeb7cd17a8a6d7c6ad9053d901e9fd813ca200684f94b47647a",
+      "value": "No se volvió a enviar nada"
+    },
+    "toasts.done.people_invitations_resend_post_nobody.description": {
+      "sourceHash": "26d546487b401328abfd486bb76f3b8c4b88a6ed47f87cee699d27a269fdf298",
+      "value": "Los motivos se indican encima de las invitaciones."
+    },
+    "common.pickTime": {
+      "sourceHash": "c32650bdcd218f0adc1288f66fbb6c54efba9b1be99cbf63a99f0126c3816cd0",
+      "value": "Elige una hora"
+    },
+    "common.hour": {
+      "sourceHash": "f0063b808736318d3f5038c3a6c3b6349183cc678ed93d2e7963248ae7ed7318",
+      "value": "Hora"
+    },
+    "common.minute": {
+      "sourceHash": "4b78665bec78390a0feb7a1ec09c92f21b0322772778cc5ad025be97d9554ce8",
+      "value": "Acta"
+    },
+    "schedule.day.duration": {
+      "sourceHash": "4fc52a3c4c558b517c463b22d86d0e3b9cfd4255c98fe3510f9075b37ab419c9",
+      "value": "Duración"
+    },
+    "schedule.day.timesHint": {
+      "sourceHash": "438a35950e8fafc82f17e69f808e81616e08ae8e71b4398a0c132d7e67955310",
+      "value": "Si modificas una fecha de inicio, una fecha de finalización o una duración, todos los plazos posteriores se ajustan en consecuencia."
+    },
+    "placeholders.minutes": {
+      "sourceHash": "a237943905402452b32d8e3229189fd20873ff8cb2dedab47377f74e0576aee3",
+      "value": "p. ej., 40"
+    },
+    "settings.invoices.layouts.modern.label": {
+      "sourceHash": "eef6c7f6ddd4067eb8afcea1a2104116ed5c09287b11433ed96a2b3c47cbb55c",
+      "value": "Moderno"
+    },
+    "settings.invoices.layouts.modern.description": {
+      "sourceHash": "42d738309e68dd8e556e0e1812e71e176e10e1d942bf9a8f0c268e0915a956cf",
+      "value": "Barra superior de color, tarjetas de resumen y tabla sombreada"
+    },
+    "settings.invoices.previewKind.invoice": {
+      "sourceHash": "b832002da297545ff2c6cc36303a5f9b9779a2d7e47ba81c07ef86aca92181c0",
+      "value": "Factura"
+    },
+    "settings.invoices.previewKind.receipt": {
+      "sourceHash": "dad5a969231390f5dc1ddc79ae2582f4c305dc8c2971e6a9d16f501c710c33df",
+      "value": "Recibo"
+    },
+    "settings.invoices.sample.paidBy": {
+      "sourceHash": "76de4ad213da14db7cd38dd6fb2830759649d5b086be2aa5fa4afe351e916cf6",
+      "value": "Kofi Mensah"
+    },
+    "fees.receipt.details": {
+      "sourceHash": "503618293b5ece0167fd28460a44e046a14742ddfa7d64b79900c725af6897a6",
+      "value": "Detalles del pago"
+    },
+    "settings.invoices.receiptPaper": {
+      "sourceHash": "2bf89bb9e45cd2e9a9ed5bf129c963e8d52ae17c2a70b2613c3facdf32e7bf00",
+      "value": "Tamaño de papel (recibos)"
+    },
+    "settings.invoices.papers.a6": {
+      "sourceHash": "eb0cdc0387025ebf971e7eebfeb33dbda2218519586e3c5c495271640019d28d",
+      "value": "A6 (cuarto de A4)"
+    },
+    "settings.invoices.papers.thermal_80": {
+      "sourceHash": "4fdcbf017c795fb1d8b763fd9e34d1329e1259f9e06c9e7ca0f751490ea893c5",
+      "value": "Rollo de recibo de 80 mm"
     }
   }
 }

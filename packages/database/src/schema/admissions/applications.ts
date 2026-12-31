@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { educationLevels } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "../student/learners";
 import { guardianRelationshipEnum, learnerSexEnum, residencyEnum } from "../student/schema";
 import { intakes } from "./intakes";
@@ -59,6 +59,7 @@ export const applications = admissionsSchema.table(
     index("admissions_applications_institution_idx").on(table.tenantId, table.institutionId, table.status),
     check("admissions_applications_enrolled_check", sql`(${table.status} = 'enrolled') = (${table.learnerId} is not null)`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -113,6 +114,7 @@ export const applicationCounters = admissionsSchema.table(
   table => [
     uniqueIndex("admissions_application_counters_unique").on(table.tenantId, table.institutionId, table.year),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

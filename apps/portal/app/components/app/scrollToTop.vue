@@ -1,28 +1,44 @@
 <script lang="ts" setup>
 // Custom scroll-to-top floating control; Nuxt UI has no built-in back-to-top component (wraps UButton).
-const { t } = useI18n();
+const { target } = defineProps<{
+  /** Scroll container to watch instead of `window` (for example the scrollable dashboard panel body). */
+  target?: HTMLElement | null;
+}>();
 
+const { t } = useI18n();
 const visible = ref<boolean>(false);
 
+function currentOffset(): number {
+  if (target !== undefined) return target?.scrollTop ?? 0;
+  return window.scrollY;
+}
+
 function updateVisibility() {
-  visible.value = window.scrollY > 320;
+  visible.value = currentOffset() > 320;
 }
 
 function scrollToTop() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({
+  const options: ScrollToOptions = {
     top: 0,
-    behavior: reduced ? "auto" : "smooth",
-  });
+    behavior: reduced
+      ? "auto"
+      : "smooth",
+  };
+  if (target !== undefined) target?.scrollTo(options);
+  else window.scrollTo(options);
 }
 
 onMounted(() => {
-  updateVisibility();
-  window.addEventListener("scroll", updateVisibility, { passive: true });
-});
-
-onBeforeUnmount(() => {
-  window.removeEventListener("scroll", updateVisibility);
+  watch(() => target, (element, _, onCleanup) => {
+    const scroller: EventTarget | null = element === undefined
+      ? window
+      : element;
+    updateVisibility();
+    if (!scroller) return;
+    scroller.addEventListener("scroll", updateVisibility, { passive: true });
+    onCleanup(() => scroller.removeEventListener("scroll", updateVisibility));
+  }, { immediate: true });
 });
 </script>
 

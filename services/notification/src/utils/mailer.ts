@@ -1,4 +1,5 @@
 import type { SmtpConfig } from "../types/mail";
+import { whyNotSentInDev } from "./deliveryRules";
 
 export type OutgoingMail = {
   to: string;
@@ -9,31 +10,24 @@ export type OutgoingMail = {
   attachments?: { filename: string; content: string; mimeType: string }[];
 };
 
-type DeliveryResult = {
-  delivered: boolean;
-  transport: "smtp" | "log";
-};
+type DeliveryResult
+  = | { delivered: true; transport: "smtp" }
+  /** Development only: printed in the terminal instead. */
+    | { delivered: false; transport: "log"; reason: string };
 
-type WorkerMailerModule = typeof import("worker-mailer");
-
-async function loadWorkerMailer(): Promise<WorkerMailerModule["WorkerMailer"] | null> {
-  try {
-    const module = await import("worker-mailer");
-    return module.WorkerMailer;
-  }
-  catch (error) {
-    if (import.meta.dev) {
-      console.warn(
-        "[notification] worker-mailer needs Cloudflare sockets; logging the message in Node dev.",
-        error instanceof Error
-          ? error.message
-          : error,
-      );
-      return null;
-    }
-
-    throw error;
-  }
+function printMail(config: SmtpConfig, mail: OutgoingMail, reason: string): void {
+  console.info(
+    JSON.stringify({
+      level: "info",
+      message: "outbound mail (dev log transport)",
+      reason,
+      to: mail.to,
+      from: config.fromEmail,
+      subject: mail.subject,
+      text: mail.text,
+      attachments: mail.attachments?.map(file => file.filename),
+    }),
+  );
 }
 
 export async function sendSmtpMail(config: SmtpConfig, mail: OutgoingMail): Promise<DeliveryResult> {
@@ -42,31 +36,30 @@ export async function sendSmtpMail(config: SmtpConfig, mail: OutgoingMail): Prom
   return result!;
 }
 
-/** Sends several messages over one connection. One that is refused does not stop the others. */
+/** Sends several messages. One that is refused does not stop the others. */
 export async function sendSmtpMails(
   config: SmtpConfig,
   mails: OutgoingMail[],
 ): Promise<(DeliveryResult | Error)[]> {
-  const WorkerMailer = await loadWorkerMailer();
+  if (!import.meta.dev) return sendOverSmtp(config, mails);
 
-  if (!WorkerMailer) {
-    return mails.map((mail) => {
-      console.info(
-        JSON.stringify({
-          level: "info",
-          message: "outbound mail (dev log transport)",
-          to: mail.to,
-          from: config.fromEmail,
-          subject: mail.subject,
-          text: mail.text,
-          attachments: mail.attachments?.map(file => file.filename),
-        }),
-      );
+  const reasons = mails.map(mail => whyNotSentInDev(config.host, mail.to));
+  const real = mails.filter((_, index) => reasons[index] === null);
+  const sent = real.length > 0
+    ? await sendOverSmtp(config, real)
+    : [];
+  return mails.map((mail, index) => {
+    const reason = reasons[index] ?? null;
+    if (reason === null) return sent.shift()!;
+    printMail(config, mail, reason);
+    return { delivered: false, transport: "log", reason };
+  });
+}
 
-      return { delivered: false, transport: "log" };
-    });
-  }
-
+/** All over one connection. */
+async function sendOverSmtp(config: SmtpConfig, mails: OutgoingMail[]): Promise<(DeliveryResult | Error)[]> {
+  // Loaded late: in development `src/dev/bindings.ts` first provides the sockets it needs.
+  const { WorkerMailer } = await import("worker-mailer");
   const mailer = await WorkerMailer.connect({
     host: config.host,
     port: config.port,

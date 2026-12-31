@@ -9,6 +9,15 @@ const { can } = usePermissions();
 const confirm = useConfirm();
 const { run } = useApiAction();
 
+const { institutions } = useCurrentInstitution();
+const severalSchools = computed<boolean>(() => institutions.value.length > 1);
+
+/** The schools of a member, by name; only those the reader has too. */
+function schoolsOf(member: Member): string {
+  if (member.role === "tenant_admin") return t("schoolMenu.all");
+  return institutions.value.filter(item => member.institution_ids.includes(item.id)).map(item => item.name).join(", ") || "—";
+}
+
 const canManage = computed<boolean>(() => can("people.manage"));
 
 /** The dashboard links here with a group. */
@@ -61,18 +70,36 @@ const columns = computed<TableColumn<Member>[]>(() => [
   {
     accessorKey: "name",
     header: header(t("people.members.columns.name")),
+    meta: {
+      class: { th: "w-[32%]", td: "" },
+    },
   },
   {
     accessorKey: "role",
     header: header(t("people.members.columns.role")),
   },
+  ...(severalSchools.value
+    ? [
+        {
+          id: "schools",
+          accessorFn: schoolsOf,
+          header: header(t("people.members.columns.schools")),
+        } satisfies TableColumn<Member>,
+      ]
+    : []),
   {
     accessorKey: "status",
     header: header(t("people.members.columns.status")),
+    meta: {
+      class: { th: "w-28", td: "" },
+    },
   },
   {
     accessorKey: "last_login_at",
     header: header(t("people.members.columns.lastLogin")),
+    meta: {
+      class: { th: "w-36", td: "" },
+    },
   },
   createActionsColumn(t("common.more"), row => canManage.value
     ? actions(row)
@@ -259,18 +286,23 @@ function actions(member: Member): DropdownMenuItem[][] {
             />
 
             <div class="min-w-0">
-              <p class="flex items-center gap-2 font-medium text-highlighted truncate">
-                {{ row.original.name }}
+              <p class="flex items-center gap-2 font-medium text-highlighted">
+                <span class="min-w-0 wrap-break-word">{{ row.original.name }}</span>
+
                 <UBadge
                   v-if="isSelf(row.original)"
                   :label="t('people.members.you')"
                   color="primary"
                   variant="subtle"
                   size="sm"
+                  class="shrink-0"
                 />
               </p>
 
-              <p class="text-muted text-xs truncate">
+              <p
+                class="text-muted text-xs truncate"
+                :title="row.original.email"
+              >
                 {{ row.original.email }}
               </p>
             </div>

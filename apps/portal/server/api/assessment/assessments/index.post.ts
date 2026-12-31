@@ -1,5 +1,13 @@
 import { createAssessmentRequestSchema, createdAssessmentResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "Create an assessment",
+  },
+});
 
 export default defineHandler(async (event) => {
   const { session, actor } = await requireAssessmentActor(event, { write: true });

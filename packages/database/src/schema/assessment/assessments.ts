@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { academicPeriods } from "../academic/calendar";
 import { classGroups, courses, educationLevels } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { learnerScopePolicy, schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "../student/learners";
 import { assessmentSchema, assessmentStatusEnum, componentKindEnum, markFlagEnum } from "./schema";
 
@@ -33,6 +33,7 @@ export const assessmentComponents = assessmentSchema.table(
     index("assessment_components_scope_idx").on(table.tenantId, table.institutionId, table.levelId),
     check("assessment_components_weight_check", sql`${table.weight} between 1 and 100`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -80,6 +81,7 @@ export const assessments = assessmentSchema.table(
     index("assessment_assessments_course_idx").on(table.tenantId, table.courseId, table.academicPeriodId),
     check("assessment_assessments_max_check", sql`${table.maxScore} > 0 and ${table.maxScore} <= 1000`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -116,6 +118,7 @@ export const assessmentMarks = assessmentSchema.table(
       sql`(${table.score} is null) <> (${table.flag} is null) and (${table.score} is null or ${table.score} >= 0)`,
     ),
     tenantIsolationPolicy(table.tenantId),
+    learnerScopePolicy(table.learnerId),
   ],
 );
 

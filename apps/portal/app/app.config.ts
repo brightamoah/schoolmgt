@@ -31,6 +31,14 @@ export default defineAppConfig({
     },
     // Headings step down from the page title: section (xl), card (lg), group in a form (base).
     pageCard: {
+      // A section heading leaves its buttons the room they need, instead of half the page.
+      compoundVariants: [
+        {
+          variant: "naked",
+          orientation: "horizontal",
+          class: { container: "lg:grid-cols-[minmax(0,1fr)_auto]" },
+        },
+      ],
       variants: {
         variant: {
           naked: {

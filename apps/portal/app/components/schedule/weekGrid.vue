@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 // Nuxt UI has no timetable; this is a plain table on wide screens and one day at a time on phones.
-import type { Activity, NamedItem, ScheduledCourse, SchoolDay, TimeSlot, TimetableEntry } from "@athena/contracts";
+import type { Activity, NamedItem, SchoolDay, TimeSlot, TimetableEntry } from "@athena/contracts";
 import type { TabsItem } from "@nuxt/ui";
 import type { TimetableDragState } from "~/composables/useTimetableDrag";
 import { activityOccurrences, addDays, isoWeekday, isSchoolHoliday } from "@athena/contracts";
@@ -24,7 +24,7 @@ const {
   day: SchoolDay;
   entries: TimetableEntry[];
   classes: NamedItem[];
-  courses: ScheduledCourse[];
+  courses: NamedItem[];
   teachers: NamedItem[];
   /** Whose week it is: that part is left out of every lesson. */
   show: "class" | "teacher" | "room";
@@ -216,7 +216,7 @@ function lesson(weekday: number, slot: TimeSlot) {
   if (!entry) return null;
   return {
     title: names.value.course.get(entry.course_id)?.name ?? "–",
-    style: subjectTone(names.value.course.get(entry.course_id)?.tone ?? 0),
+    style: subjectTone(entry.course_id),
     details: [
       show === "class"
         ? null

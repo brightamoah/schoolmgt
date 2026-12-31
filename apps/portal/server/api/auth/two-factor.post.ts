@@ -1,5 +1,13 @@
 import { identityLoginResponseSchema, verifySignInRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Auth"],
+    summary: "Verify two-factor code during sign-in",
+  },
+});
 
 /** The second step of signing in: a code from the authenticator app, or a recovery code. */
 export default defineHandler(async (event) => {

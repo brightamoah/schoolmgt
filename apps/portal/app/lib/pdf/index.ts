@@ -1,6 +1,6 @@
-import type { PaperSize } from "@athena/contracts";
 import type { Mark, Weight } from "./collect";
 import type { GlyphSet } from "./font";
+import type { DocumentPaperSize } from "~/utils/invoiceDesign";
 import latin400 from "@fontsource/inter/files/inter-latin-400-normal.woff?url";
 import latin500 from "@fontsource/inter/files/inter-latin-500-normal.woff?url";
 import latin600 from "@fontsource/inter/files/inter-latin-600-normal.woff?url";
@@ -21,7 +21,7 @@ import { openStage } from "./stage";
  */
 export type PdfOptions = {
   title: string;
-  paper?: PaperSize;
+  paper?: DocumentPaperSize;
   landscape?: boolean;
   /** Millimetres around the page. */
   margin?: number;
@@ -74,50 +74,48 @@ function fontFile(url: string): Promise<string> {
 
 const POINTS_PER_PIXEL = 0.75;
 const POINTS_PER_MM = 72 / 25.4;
+const THERMAL_WIDTH_PT = 80 * POINTS_PER_MM;
 
 export async function createPdf(sources: HTMLElement[], options: PdfOptions): Promise<Blob> {
   const { title, paper = "a4", landscape = false, margin = 12, layoutWidth, onePage, fillPage, onProgress } = options;
-  const doc = new PdfDocument({
-    unit: "pt",
-    format: paper,
-    orientation: landscape
-      ? "landscape"
-      : "portrait",
-    compress: true,
-  });
-  doc.setProperties({ title, creator: "Athena" });
+  const thermal = paper === "thermal_80";
   const edge = margin * POINTS_PER_MM;
-  const contentWidth = doc.internal.pageSize.getWidth() - edge * 2;
-  const contentHeight = doc.internal.pageSize.getHeight() - edge * 2;
-  const pixelsWide = layoutWidth ?? contentWidth / POINTS_PER_PIXEL;
-  const fullScale = contentWidth / pixelsWide;
-
   const loaded = new Set<string>();
-  async function useFonts(marks: Mark[]) {
+  let doc: PdfDocument | null = null;
+
+  async function useFonts(target: PdfDocument, marks: Mark[]) {
     for (const mark of marks) {
       if (mark.type !== "text") continue;
       const name = `Inter-${mark.set}-${mark.weight}`;
       if (loaded.has(name)) continue;
       loaded.add(name);
-      doc.addFileToVFS(`${name}.ttf`, await fontFile(FONTS[mark.set][mark.weight]));
-      doc.addFont(`${name}.ttf`, name, "normal");
+      target.addFileToVFS(`${name}.ttf`, await fontFile(FONTS[mark.set][mark.weight]));
+      target.addFont(`${name}.ttf`, name, "normal");
     }
   }
 
-  function draw(marks: Mark[], start: number, end: number, scale: number, left: number) {
+  function draw(
+    target: PdfDocument,
+    marks: Mark[],
+    start: number,
+    end: number,
+    scale: number,
+    left: number,
+    contentWidth: number,
+  ) {
     const x = (value: number) => left + value * scale;
     const y = (value: number) => edge + (value - start) * scale;
     function shape(mark: { x: number; y: number; width: number; height: number; radius: number }, style: "F" | "S" | null) {
       const radius = mark.radius * scale;
       // jsPDF accepts null (only the outline, for clipping), but its types do not say so.
-      if (radius > 0) doc.roundedRect(x(mark.x), y(mark.y), mark.width * scale, mark.height * scale, radius, radius, style as "S");
-      else doc.rect(x(mark.x), y(mark.y), mark.width * scale, mark.height * scale, style as "S");
+      if (radius > 0) target.roundedRect(x(mark.x), y(mark.y), mark.width * scale, mark.height * scale, radius, radius, style as "S");
+      else target.rect(x(mark.x), y(mark.y), mark.width * scale, mark.height * scale, style as "S");
     }
     function clip(mark: Parameters<typeof shape>[0]) {
-      doc.saveGraphicsState();
+      target.saveGraphicsState();
       shape(mark, null);
-      doc.clip();
-      doc.discardPath();
+      target.clip();
+      target.discardPath();
     }
 
     // Nothing may run into the margin where a tall box continues on the next page.
@@ -134,61 +132,96 @@ export async function createPdf(sources: HTMLElement[], options: PdfOptions): Pr
         continue;
       }
       if (mark.type === "unclip") {
-        doc.restoreGraphicsState();
+        target.restoreGraphicsState();
         continue;
       }
       if (mark.y >= end - 0.5 || mark.y + mark.height <= start + 0.5) continue;
       if (mark.type === "fill") {
-        doc.setFillColor(...mark.color);
+        target.setFillColor(...mark.color);
         shape(mark, "F");
       }
       else if (mark.type === "outline") {
-        doc.setDrawColor(...mark.color);
-        doc.setLineWidth(mark.line * scale);
+        target.setDrawColor(...mark.color);
+        target.setLineWidth(mark.line * scale);
         shape(mark, "S");
       }
       else if (mark.type === "image") {
-        doc.addImage(mark.data, mark.format, x(mark.x), y(mark.y), mark.width * scale, mark.height * scale, mark.key, "FAST");
+        target.addImage(mark.data, mark.format, x(mark.x), y(mark.y), mark.width * scale, mark.height * scale, mark.key, "FAST");
       }
       else {
-        doc.setFont(`Inter-${mark.set}-${mark.weight}`, "normal");
-        doc.setFontSize(mark.size * scale);
-        doc.setTextColor(...mark.color);
+        target.setFont(`Inter-${mark.set}-${mark.weight}`, "normal");
+        target.setFontSize(mark.size * scale);
+        target.setTextColor(...mark.color);
         // The same width as on screen, whatever the browser did with kerning and figures.
         const length = [...mark.text].length;
         const space = length > 1
-          ? (mark.width * scale - doc.getTextWidth(mark.text)) / (length - 1)
+          ? (mark.width * scale - target.getTextWidth(mark.text)) / (length - 1)
           : 0;
-        doc.text(mark.text, x(mark.x), y(mark.y + mark.height * BASELINE), { charSpace: space, baseline: "alphabetic" });
+        target.text(mark.text, x(mark.x), y(mark.y + mark.height * BASELINE), { charSpace: space, baseline: "alphabetic" });
       }
     }
-    doc.restoreGraphicsState();
+    target.restoreGraphicsState();
   }
+
+  function createDoc(format: string | [number, number]): PdfDocument {
+    const created = new PdfDocument({
+      unit: "pt",
+      format,
+      orientation: landscape && !thermal
+        ? "landscape"
+        : "portrait",
+      compress: true,
+    });
+    created.setProperties({ title, creator: "Athena" });
+    return created;
+  }
+
+  if (!thermal) doc = createDoc(paper);
 
   const stage = await openStage();
   try {
     for (const [index, source] of sources.entries()) {
-      const placed = await stage.place(source, pixelsWide, fillPage
-        ? contentHeight / fullScale - 1
-        : undefined);
+      const contentWidth = thermal
+        ? THERMAL_WIDTH_PT - edge * 2
+        : doc!.internal.pageSize.getWidth() - edge * 2;
+      const pixelsWide = layoutWidth ?? contentWidth / POINTS_PER_PIXEL;
+      const fullScale = contentWidth / pixelsWide;
+      const fixedHeight = !thermal && fillPage
+        ? (doc!.internal.pageSize.getHeight() - edge * 2) / fullScale - 1
+        : undefined;
+
+      const placed = await stage.place(source, pixelsWide, fixedHeight);
       const { marks, blocks, width, height } = await collectMarks(placed);
-      await useFonts(marks);
-      const scale = onePage
-        ? Math.min(fullScale, contentHeight / height)
-        : fullScale;
-      const pageHeight = contentHeight / scale;
-      const starts = pageStarts(blocks, height, pageHeight);
-      const left = edge + Math.max(0, contentWidth - width * scale) / 2 * (onePage
-        ? 1
-        : 0);
-      starts.forEach((start, page) => {
-        if (index > 0 || page > 0) {
-          doc.addPage(paper, landscape
-            ? "landscape"
-            : "portrait");
-        }
-        draw(marks, start, starts[page + 1] ?? start + pageHeight, scale, left);
-      });
+
+      if (thermal) {
+        const slipHeight = Math.max(80 * POINTS_PER_MM, height * fullScale + edge * 2);
+        const format: [number, number] = [THERMAL_WIDTH_PT, slipHeight];
+        if (!doc) doc = createDoc(format);
+        else doc.addPage(format, "portrait");
+        await useFonts(doc, marks);
+        draw(doc, marks, 0, height + 1, fullScale, edge, contentWidth);
+      }
+      else {
+        const target = doc!;
+        const contentHeight = target.internal.pageSize.getHeight() - edge * 2;
+        await useFonts(target, marks);
+        const scale = onePage
+          ? Math.min(fullScale, contentHeight / height)
+          : fullScale;
+        const pageHeight = contentHeight / scale;
+        const starts = pageStarts(blocks, height, pageHeight);
+        const left = edge + Math.max(0, contentWidth - width * scale) / 2 * (onePage
+          ? 1
+          : 0);
+        starts.forEach((start, page) => {
+          if (index > 0 || page > 0) {
+            target.addPage(paper, landscape
+              ? "landscape"
+              : "portrait");
+          }
+          draw(target, marks, start, starts[page + 1] ?? start + pageHeight, scale, left, contentWidth);
+        });
+      }
       onProgress?.(index + 1, sources.length);
       // Lets the page show the progress between documents.
       await new Promise(resolve => setTimeout(resolve));
@@ -197,5 +230,5 @@ export async function createPdf(sources: HTMLElement[], options: PdfOptions): Pr
   finally {
     stage.close();
   }
-  return doc.output("blob");
+  return (doc ?? createDoc("a4")).output("blob");
 }

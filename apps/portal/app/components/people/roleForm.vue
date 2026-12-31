@@ -20,6 +20,19 @@ const { run, pending } = useApiAction();
 
 const role = ref<AssignableRole>("teacher");
 const roleIds = ref<string[]>([]);
+const schools = ref<string[]>([]);
+const { institutions } = useCurrentInstitution();
+/** Only the schools this person may choose; the server keeps the others. */
+const currentSchools = computed<string[]>(() =>
+  institutions.value.filter(item => member.institution_ids.includes(item.id)).map(item => item.id));
+/** Tenant administrators have every school, and a family's follow from the learners. */
+const choosesSchools = computed<boolean>(() =>
+  institutions.value.length > 1 && isStaffRole(role.value) && role.value !== "tenant_admin");
+const schoolsChanged = computed<boolean>(() =>
+  choosesSchools.value && !sameItems(schools.value, currentSchools.value));
+/** Taking somebody out of a school they share with one nobody here can see is fine; the rest need a school. */
+const schoolMissing = computed<boolean>(() => choosesSchools.value && schools.value.length === 0
+  && member.institution_ids.every(id => currentSchools.value.includes(id)));
 
 const { data: catalogue, execute: loadRoles } = useCachedFetch<RoleCatalogueResponse>("/api/people/roles", {
   key: "people-roles",
@@ -36,7 +49,7 @@ const customItems = computed<SelectMenuItem[]>(() =>
 
 const currentIds = computed<string[]>(() => member.custom_roles.map(item => item.id));
 const rolesChanged = computed<boolean>(() =>
-  [...roleIds.value].sort().join() !== [...currentIds.value].sort().join());
+  !sameItems(roleIds.value, currentIds.value));
 
 watch(open, (value) => {
   if (value) {
@@ -44,6 +57,7 @@ watch(open, (value) => {
       ? "teacher"
       : member.role;
     roleIds.value = [...currentIds.value];
+    schools.value = [...currentSchools.value];
     void loadRoles();
   }
 }, { immediate: true });
@@ -61,10 +75,17 @@ async function submit() {
   if (!(await confirmSave(member.name))) return;
   const result = await run(async () => {
     let saved: { data: Member } = { data: member };
-    if (role.value !== member.role) {
+    if (role.value !== member.role || schoolsChanged.value) {
       saved = await $fetch<{ data: Member }>(`/api/people/members/${member.user_id}`, {
         method: "PUT",
-        body: { role: role.value },
+        body: {
+          ...(role.value === member.role
+            ? {}
+            : { role: role.value }),
+          ...(choosesSchools.value
+            ? { institution_ids: schools.value }
+            : {}),
+        },
       });
       // Shown even when the second step fails, so the list never lags behind the server.
       emit("saved", saved.data);
@@ -125,6 +146,11 @@ async function submit() {
           />
         </UFormField>
 
+        <PeopleSchoolPicker
+          v-if="choosesSchools"
+          v-model="schools"
+        />
+
         <div class="flex justify-end gap-2 pt-2">
           <UButton
             :label="t('common.cancel')"
@@ -137,7 +163,7 @@ async function submit() {
             type="submit"
             :label="t('common.save')"
             :loading="pending"
-            :disabled="role === member.role && !rolesChanged"
+            :disabled="schoolMissing || (role === member.role && !rolesChanged && !schoolsChanged)"
           />
         </div>
       </UForm>

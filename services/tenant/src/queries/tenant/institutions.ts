@@ -1,6 +1,6 @@
 import type { DbClient } from "@athena/database";
-import { campuses, institutions } from "@athena/database";
-import { and, eq, ne } from "drizzle-orm";
+import { campuses, institutions, invitations, memberships } from "@athena/database";
+import { and, eq, isNull, ne, sql } from "drizzle-orm";
 
 export type InstitutionValues = Omit<
   typeof institutions.$inferInsert,
@@ -81,6 +81,36 @@ export async function insertInstitution(db: DbClient, tenantId: string, values: 
 
   if (!institution) throw new Error("Institution insert returned no row.");
   return institution;
+}
+
+/**
+ * People invited before the organisation had a school get its first one. In the same transaction as the school,
+ * so nobody is left without any.
+ */
+export async function assignFirstSchool(db: DbClient, tenantId: string, institutionId: string): Promise<void> {
+  if (await db.$count(institutions, eq(institutions.tenantId, tenantId)) !== 1) return;
+  await db
+    .update(memberships)
+    .set({
+      institutionIds: [institutionId],
+    })
+    .where(and(
+      eq(memberships.tenantId, tenantId),
+      ne(memberships.role, "tenant_admin"),
+      eq(memberships.institutionIds, sql`'{}'`),
+    ));
+  await db
+    .update(invitations)
+    .set({
+      institutionIds: [institutionId],
+    })
+    .where(and(
+      eq(invitations.tenantId, tenantId),
+      ne(invitations.role, "tenant_admin"),
+      isNull(invitations.acceptedAt),
+      isNull(invitations.revokedAt),
+      eq(invitations.institutionIds, sql`'{}'`),
+    ));
 }
 
 export async function updateInstitution(

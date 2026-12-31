@@ -23,9 +23,9 @@ export default defineHandler(async (event) => {
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
   const query = await getValidatedQuery(event, accountSessionQuerySchema.parse);
   await withTenant(getDatabase(event), query.tenant_id, async (tx) => {
-    const { permissions } = await requireSessionUser(tx, query.session_id, query.tenant_id);
+    const { permissions, schools } = await requireSessionUser(tx, query.session_id, query.tenant_id);
     requirePermission(permissions, "organisation.manage");
-    await removePosition(tx, query.tenant_id, id);
+    await removePosition(tx, query.tenant_id, schools, id);
   });
   return okResponseSchema.parse({ ok: true });
 });

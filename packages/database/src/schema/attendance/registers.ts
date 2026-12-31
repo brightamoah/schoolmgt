@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { academicPeriods, academicYears } from "../academic/calendar";
 import { classGroups } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { learnerScopePolicy, schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { learners } from "../student/learners";
 import {
   absenceReasonEnum,
@@ -49,6 +49,7 @@ export const registers = attendanceSchema.table(
     index("attendance_registers_day_idx").on(table.tenantId, table.institutionId, table.date),
     index("attendance_registers_class_idx").on(table.tenantId, table.classGroupId, table.date),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 
@@ -83,6 +84,7 @@ export const attendanceRecords = attendanceSchema.table(
     index("attendance_records_learner_idx").on(table.tenantId, table.learnerId),
     check("attendance_records_minutes_check", sql`${table.minutesLate} is null or ${table.minutesLate} between 0 and 600`),
     tenantIsolationPolicy(table.tenantId),
+    learnerScopePolicy(table.learnerId),
   ],
 );
 

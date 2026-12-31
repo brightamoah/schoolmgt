@@ -10,7 +10,7 @@ import type {
 } from "@athena/contracts";
 import type { AcademicPeriod, DbClient, TimeSlotRow, TimetableEntryRow } from "@athena/database";
 import type { listActivities } from "../queries/scheduling/activities";
-import { activityOccurrences, addDays, DEFAULT_WEEKDAYS, isSchoolHoliday, SCHEDULE_TONES, timesOverlap, weekStart } from "@athena/contracts";
+import { activityOccurrences, addDays, DEFAULT_WEEKDAYS, isSchoolHoliday, timesOverlap, weekStart } from "@athena/contracts";
 import { findClass, listClasses } from "../queries/academic/classes";
 import { listCourses } from "../queries/academic/courses";
 import * as activityQueries from "../queries/scheduling/activities";
@@ -156,11 +156,6 @@ async function buildTimetable(
   const courses = await listCourses(db, tenantId, institutionId);
   const taught = new Set(entries.map(entry => entry.classGroupId));
   const used = new Set(entries.map(entry => entry.courseId));
-  // UUIDv7 ids sort by creation, so a new subject takes the next colour and moves nobody else's.
-  const tones = new Map(courses
-    .map(item => item.id)
-    .sort()
-    .map((id, index) => [id, index % SCHEDULE_TONES]));
 
   return {
     day,
@@ -172,7 +167,7 @@ async function buildTimetable(
       .map(item => ({ id: item.id, name: item.name })),
     courses: courses
       .filter(item => item.status === "active" || used.has(item.id))
-      .map(item => ({ id: item.id, name: item.name, tone: tones.get(item.id) ?? 0 })),
+      .map(item => ({ id: item.id, name: item.name })),
   };
 }
 

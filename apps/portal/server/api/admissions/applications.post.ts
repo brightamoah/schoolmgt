@@ -1,5 +1,13 @@
 import { applicationReceiptResponseSchema, intakeListResponseSchema, submitApplicationRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { createError, defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admissions"],
+    summary: "Submit a public admission application",
+  },
+});
 
 /** Public: a family applies. The service checks the intake is open. */
 export default defineHandler(async (event) => {
@@ -42,6 +50,7 @@ export default defineHandler(async (event) => {
   );
 
   await mailApplicant(event, {
+    school: institution.name,
     to: input.guardian.email,
     recipient: input.guardian.first_name,
     learner: `${input.first_name} ${input.last_name}`,

@@ -1,5 +1,13 @@
 import { feeStructureResponseSchema, saveFeeStructureRequestSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Fees"],
+    summary: "Create a fee structure",
+  },
+});
 
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, saveFeeStructureRequestSchema.parse);

@@ -112,7 +112,11 @@ type MemberRow = {
   email: string;
   emailVerifiedAt: Date | null;
   lastLoginAt: Date | null;
-  memberships: (MembershipAccess & { status: "invited" | "active" | "disabled"; createdAt: Date })[];
+  memberships: (MembershipAccess & {
+    status: "invited" | "active" | "disabled";
+    createdAt: Date;
+    institutionIds: string[];
+  })[];
 };
 
 /** Maps a user with their membership in the tenant; null when the membership is missing. */
@@ -126,6 +130,7 @@ export function toMember(row: MemberRow): Member | null {
     email: row.email,
     role: membership.role,
     custom_roles: memberCustomRoles(membership),
+    institution_ids: membership.institutionIds,
     status: membership.status,
     email_verified: row.emailVerifiedAt !== null,
     last_login_at: row.lastLoginAt?.toISOString() ?? null,
@@ -141,6 +146,7 @@ type InvitationRow = InvitationTimestamps & {
   lastSentAt: Date;
   createdAt: Date;
   subjectId: string | null;
+  institutionIds: string[];
 };
 
 export function toInvitation(row: InvitationRow, inviterName: string | null, now: Date = new Date()): Invitation {
@@ -155,6 +161,7 @@ export function toInvitation(row: InvitationRow, inviterName: string | null, now
     last_sent_at: row.lastSentAt.toISOString(),
     created_at: row.createdAt.toISOString(),
     family: row.subjectId !== null,
+    institution_ids: row.institutionIds,
   };
 }
 

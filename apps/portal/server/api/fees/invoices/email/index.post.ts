@@ -1,5 +1,13 @@
 import { emailInvoicesRequestSchema, emailInvoicesResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Fees"],
+    summary: "Email invoices to guardians",
+  },
+});
 
 /** Emails invoices to the guardians who pay. The emails go to the queue, so nobody waits for them. */
 export default defineHandler(async (event) => {

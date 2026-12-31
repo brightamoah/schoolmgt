@@ -5,8 +5,10 @@ import { hashOpaqueToken } from "@athena/platform";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { readValidatedBody } from "nitro/h3";
 import { findPendingInvitationByTokenHash } from "../../../../../queries/identity/invitations";
+import { listSchoolNames } from "../../../../../queries/identity/schools";
 import { findUserByEmail } from "../../../../../queries/identity/users";
 import { getDatabase } from "../../../../../utils/db";
+import { joinedNames } from "../../../../../utils/schools";
 import { requireOpenTenant } from "../../../../../utils/tenantAccess";
 
 defineRouteMeta({
@@ -38,7 +40,10 @@ export default defineHandler(async (event) => {
       email: invitation.email,
       name: invitation.name,
       role: invitation.role,
-      tenant_name: tenant.name,
+      school_names: joinedNames(invitation.institutionIds, {
+        schools: await listSchoolNames(tx, tenant.id),
+        tenantName: tenant.name,
+      }),
       needs_password: !user?.emailVerifiedAt,
       expires_at: invitation.expiresAt.toISOString(),
     };

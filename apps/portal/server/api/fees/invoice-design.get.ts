@@ -1,5 +1,13 @@
 import { invoiceDesignQuerySchema, invoiceDesignResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Fees"],
+    summary: "Get invoice layout settings",
+  },
+});
 
 export default defineHandler(async (event) => {
   const query = await getValidatedQuery(event, invoiceDesignQuerySchema.parse);

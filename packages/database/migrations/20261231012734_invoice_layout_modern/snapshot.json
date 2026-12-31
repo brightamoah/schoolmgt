@@ -1,0 +1,39 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "9d01dc56-b63f-4aa3-8853-b61930a8c49f",
+  "prevIds": [
+    "708331d0-5077-498c-9f34-dc3d1114ba29"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "billing",
+        "invoice_layout"
+      ],
+      "writes": [
+        "s|enum|billing.invoice_layout"
+      ],
+      "reads": [
+        "n|sch|billing"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"billing\",\"invoice_layout\"]",
+      "set": {
+        "values": [
+          "classic",
+          "banner",
+          "centered",
+          "modern"
+        ]
+      }
+    }
+  ]
+}

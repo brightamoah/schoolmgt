@@ -1,7 +1,7 @@
 import type { StoredDraft } from "@athena/contracts";
 import type { RequestEvent } from "nuxt/server";
 import { saveDraftRequestSchema } from "@athena/contracts";
-import { useStorage } from "nitro/storage";
+import { useKV } from "nitro/kv";
 import { createError } from "nuxt/server";
 
 /** The part of a Cloudflare KV namespace that drafts use. */
@@ -16,7 +16,7 @@ const DRAFT_TTL_SECONDS = 60 * 60 * 24 * 30;
 
 /** `pnpm dev` runs in Node, which has no KV: drafts are files in `.data/drafts` there. */
 function localStore(): DraftStore {
-  const files = useStorage("drafts");
+  const files = useKV("drafts");
   return {
     get: key => files.getItem(key),
     put: (key, value) => files.setItem(key, value),

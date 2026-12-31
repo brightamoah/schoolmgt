@@ -12,11 +12,11 @@ import { coversPermissions, permissionSchema } from "@athena/contracts";
 const { t } = useI18n();
 const optimistic = useOptimistic();
 const { user } = useUserSession();
-const { can } = usePermissions();
+const { canEverywhere } = usePermissions();
 const confirm = useConfirm();
 const { run } = useApiAction();
 
-const canManage = computed<boolean>(() => can("roles.manage"));
+const canManage = computed<boolean>(() => canEverywhere("roles.manage"));
 
 const { data, status, error, refresh } = useCachedFetch<RoleCatalogueResponse>("/api/people/roles", {
   key: "people-roles",

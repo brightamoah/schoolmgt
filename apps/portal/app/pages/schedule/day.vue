@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { Institution, SchoolDay, SlotKind, SlotProblem } from "@athena/contracts";
 import type { CheckboxGroupItem, SelectMenuItem } from "@nuxt/ui";
+import type { TimesChange } from "~/utils/schoolDay";
 import { slotKindSchema, slotProblems } from "@athena/contracts";
 
 const { institution } = defineProps<{ institution: Institution }>();
@@ -78,14 +79,22 @@ const preview = computed(() => problems.value.size > 0
       .filter(slot => slot.starts_at && slot.ends_at)
       .map(slot => ({ ...slot, minutes: toMinutes(slot.ends_at) - toMinutes(slot.starts_at) })));
 
-function toMinutes(time: string): number {
-  const [hours = 0, minutes = 0] = time.split(":").map(Number);
-  return hours * 60 + minutes;
+/** The day as it was when a time field was entered. Half-typed times then never push the rest around for good. */
+let before: { starts_at: string; ends_at: string }[] = [];
+function rememberTimes() {
+  before = slots.value.map(({ starts_at, ends_at }) => ({ starts_at, ends_at }));
 }
-function toClock(minutes: number): string {
-  const safe = Math.min(minutes, 23 * 60 + 59);
-  return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
+function changeTime(index: number, change: TimesChange) {
+  if (before.length !== slots.value.length) rememberTimes();
+  changeTimes(before, index, change).forEach((times, place) => Object.assign(slots.value[place]!, times));
 }
+function changeLength(index: number, minutes: number | null | undefined) {
+  if (minutes) changeTime(index, { minutes });
+}
+
+/** Phones show the names above the fields; wider screens have one heading for all rows. */
+const timeFieldUi = { wrapper: "md:hidden", container: "mt-1 md:mt-0" };
+const MINUTES_FORMAT: Intl.NumberFormatOptions = { style: "unit", unit: "minute", unitDisplay: "short" };
 
 /** The next slot follows the last one and is as long as the last lesson. */
 function addSlot() {
@@ -237,6 +246,27 @@ async function save() {
             >{{ slot.name }}</span>
           </div>
 
+          <div class="space-y-1">
+            <p class="text-sm text-muted">
+              {{ t("schedule.day.timesHint") }}
+            </p>
+
+            <div
+              class="hidden gap-3 pt-2 text-xs font-medium text-muted md:grid md:grid-cols-[minmax(8rem,1fr)_8.5rem_8.5rem_8rem_8.5rem_2rem]"
+              aria-hidden="true"
+            >
+              <span>{{ t("common.name") }}</span>
+
+              <span>{{ t("schedule.day.kind") }}</span>
+
+              <span>{{ t("schedule.activity.startsAt") }}</span>
+
+              <span>{{ t("schedule.day.duration") }}</span>
+
+              <span>{{ t("schedule.activity.endsAt") }}</span>
+            </div>
+          </div>
+
           <ul
             v-auto-animate
             class="divide-y divide-default"
@@ -244,7 +274,8 @@ async function save() {
             <li
               v-for="(slot, index) in slots"
               :key="slot.key"
-              class="grid grid-cols-2 items-start gap-3 py-3 first:pt-0 md:grid-cols-[1fr_10rem_8rem_8rem_auto]"
+              class="grid grid-cols-2 items-end gap-3 py-3 first:pt-0 md:grid-cols-[minmax(8rem,1fr)_8.5rem_8.5rem_8rem_8.5rem_2rem]"
+              @focusin="rememberTimes"
             >
               <UInput
                 v-model="slot.name"
@@ -262,22 +293,52 @@ async function save() {
                 class="col-span-2 w-full md:col-span-1"
               />
 
-              <FormTimePicker
-                v-model="slot.starts_at"
-                :aria-label="t('schedule.activity.startsAt')"
-              />
+              <UFormField
+                :label="t('schedule.activity.startsAt')"
+                :ui="timeFieldUi"
+              >
+                <FormTimePicker
+                  :model-value="slot.starts_at"
+                  :aria-label="t('schedule.activity.startsAt')"
+                  @update:model-value="value => changeTime(index, { starts_at: value })"
+                />
+              </UFormField>
 
-              <FormTimePicker
-                v-model="slot.ends_at"
-                :aria-label="t('schedule.activity.endsAt')"
-              />
+              <UFormField
+                :label="t('schedule.day.duration')"
+                :ui="timeFieldUi"
+              >
+                <UInputNumber
+                  :model-value="minutesOf(slot)"
+                  :min="1"
+                  :max="600"
+                  :step="5"
+                  :step-snapping="false"
+                  :format-options="MINUTES_FORMAT"
+                  :placeholder="t('placeholders.minutes')"
+                  :aria-label="t('schedule.day.duration')"
+                  class="w-full"
+                  @update:model-value="value => changeLength(index, value)"
+                />
+              </UFormField>
+
+              <UFormField
+                :label="t('schedule.activity.endsAt')"
+                :ui="timeFieldUi"
+              >
+                <FormTimePicker
+                  :model-value="slot.ends_at"
+                  :aria-label="t('schedule.activity.endsAt')"
+                  @update:model-value="value => changeTime(index, { ends_at: value })"
+                />
+              </UFormField>
 
               <UButton
                 icon="i-lucide-trash-2"
                 color="error"
                 variant="ghost"
                 :aria-label="t('schedule.day.removeSlot', { name: slot.name })"
-                class="col-span-2 justify-self-end md:col-span-1"
+                class="justify-self-end"
                 @click="slots.splice(index, 1)"
               />
 

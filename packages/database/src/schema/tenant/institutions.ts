@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { localeEnum, tenants, tenantSchema } from "./tenants";
 
 /** What kind of school this is; drives defaults (levels, calendar, terminology), never hard rules. */
@@ -209,6 +209,7 @@ export const campuses = tenantSchema.table(
       sql`${table.countryCode} is null or ${table.countryCode} ~ '^[A-Z]{2}$'`,
     ),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

@@ -12,11 +12,11 @@ export function usePortalNavigation() {
 
   const signingOut = ref<boolean>(false);
 
-  const { can } = usePermissions();
+  const { can, canEverywhere } = usePermissions();
   const { learners: familyLearners } = useFamilyLearners();
   const isFamily = computed<boolean>(() => user.value?.role === "guardian" || user.value?.role === "learner");
-  /** People who run the institution's settings. */
-  const isAdmin = computed<boolean>(() => can("settings.manage"));
+  /** People who run the settings all schools share. */
+  const isAdmin = computed<boolean>(() => canEverywhere("settings.manage"));
 
   function isActive(path: string): boolean {
     const target = localePath(path);
@@ -97,7 +97,7 @@ export function usePortalNavigation() {
         key: "numbering",
         icon: "i-lucide-hash",
         path: "/settings/numbering",
-        show: isAdmin.value,
+        show: can("settings.manage"),
       },
       {
         key: "email",
@@ -528,7 +528,7 @@ export function usePortalNavigation() {
             active: isActive("/settings"),
             children: settingsLinks.value,
           },
-          ...(can("audit.view")
+          ...(canEverywhere("audit.view")
             ? [
                 {
                   value: "audit",

@@ -10,6 +10,8 @@ declare module "#auth-utils" {
     permissions: Permission[];
     /** The school requires two-step sign-in: until it is set up, only the security page opens. */
     twoFactorSetup?: boolean;
+    /** Belongs to some of the schools only, so what all schools share is not theirs to change. */
+    someSchools?: boolean;
     tenantId: string;
     tenantSlug: string;
   }

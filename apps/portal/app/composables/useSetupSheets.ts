@@ -12,7 +12,7 @@ export function useSetupSheets() {
   const { t, locale } = useI18n();
   const { user } = useUserSession();
   const { can } = usePermissions();
-  const { current } = useCurrentInstitution();
+  const { current, institutions } = useCurrentInstitution();
   const { defaults, toBody, stageName } = useSchoolForm();
   const { learnerTemplate } = useLearnerSheet();
   const { save } = useExcel();
@@ -43,6 +43,20 @@ export function useSetupSheets() {
         };
   }
 
+  /** The file's own school first: that is also what an empty cell means. */
+  function schoolWords(records: SchoolRecords): string[] {
+    const others = institutions.value.filter(school => school.id !== records.institution?.id).map(school => school.name);
+    return [
+      t("setup.thisSchool"),
+      ...others,
+      ...(others.length > 0
+        ? [
+            t("schoolMenu.all"),
+          ]
+        : []),
+    ];
+  }
+
   function templateColumns(key: SetupKey, included: SetupKey[], records: SchoolRecords): TemplateColumn[] {
     return setupSheets[key].columns.map((column) => {
       const options = key === "staff" && column.key === "role" && user.value?.role !== "tenant_admin"
@@ -64,9 +78,15 @@ export function useSetupSheets() {
             }
           : column.kind === "reference"
             ? choices(column.sheet!, included, records)
-            : column.list && {
-              values: [...column.list],
-            };
+            : column.kind === "schools"
+              ? {
+                  values: schoolWords(records),
+                  // Several schools can be typed, with commas between them.
+                  open: true,
+                }
+              : column.list && {
+                values: [...column.list],
+              };
       return {
         key: column.key,
         label: t(column.label),

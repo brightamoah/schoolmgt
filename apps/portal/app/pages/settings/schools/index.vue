@@ -7,6 +7,7 @@ definePageMeta({
 });
 
 const { t } = useI18n();
+const { user } = useUserSession();
 const { institutions, loading, error, refresh } = useCurrentInstitution();
 
 const schoolOpen = ref<boolean>(false);
@@ -64,7 +65,7 @@ function place(campus: Campus): string {
       orientation="horizontal"
     >
       <UButton
-        v-if="institutions.length > 0"
+        v-if="institutions.length > 0 && user?.role === 'tenant_admin'"
         :label="t('settings.schools.add')"
         icon="i-lucide-plus"
         :to="newSchoolPath"

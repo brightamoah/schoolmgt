@@ -126,9 +126,13 @@ for p in {3001..3008}; do curl -s -m 20 -o /dev/null -w "$p %{http_code}\n" "htt
 **Expect:** 200 from ports 3001–3008; `000` means that service is not running. Port 3000 is the portal: open
 <http://akoma.localhost:3000> instead.
 
-**Emails are not sent in local development.** The notification service prints each message in the
+**Emails in local development.** Without a mail server, the notification service prints each message in the
 `pnpm dev` terminal. Search the output for `dev log transport`; the `text` field contains the link to
-open. Real delivery is tested after hosting (section 16).
+open. The invitation and Settings › Email then say that the email was not sent.
+
+To receive real emails, put the values of your mail server in `NITRO_DEFAULT_SMTP_*` and `NITRO_DEFAULT_MAIL_FROM_EMAIL`
+in `services/notification/.env`, and restart `pnpm dev`. Made-up addresses such as `teacher@akoma.localhost` are still
+only printed. Every other address then really gets its email, so use addresses you own.
 
 ### Test accounts
 
@@ -220,6 +224,7 @@ Do this with a new test school, or save nothing: the preview already shows every
 | 5.14 | Add a class of that level, a class with a space in its code, and rename one level. Choose the file | One new level, one updated, one new class; the code with a space needs fixing. Classes with the old level name are fine |
 | 5.15 | Save | A confirmation with the counts, progress, then "Saved" beside each row; the row that needs fixing is left out |
 | 5.16 | Choose the same file again | "No changes" for everything that was saved |
+| 5.16a | Add two people to "Staff to invite": leave **Schools** empty for one, choose another school for the other | Both are invited; editing each invitation (People › Invitations) shows the right school |
 | 5.17 | Add someone to "Staff to invite", switch the invitations off, and save | No email goes out |
 | 5.18 | With learners in the file, choose "Continue with learners" | The learner preview, with the new classes |
 | 5.19 | Academics › Subjects › Import from Excel, with your own spreadsheet that has the same headings | Only subjects, in the same preview |
@@ -233,6 +238,11 @@ Do this with a new test school, or save nothing: the preview already shows every
 | 6.2 | Open each link in its own browser and set a password | Each person reaches a dashboard with only their menus |
 | 6.3 | Open a used link again | Refused |
 | 6.4 | Invite someone, revoke it, then open the link | Refused |
+| 6.1a | Without a mail server, look at the new invitations | After a few seconds each one says "The email was not sent" with the reason |
+| 6.1b | With a mail server set up, invite an address you own | "The email is on its way" disappears after a few seconds, and the email arrives |
+| 6.1c | In an organisation with several schools, invite one person to one school, one to two schools and one to all | The email and the page behind its link name that school, both schools, and the organisation |
+| 6.1d | Choose **Resend** in the menu of one invitation | You are asked first; the button shows it is working, a message says it was sent, and the invitation says "The email is on its way" |
+| 6.1e | With invitations whose email was not sent, choose **Resend unsent** | The number on the button matches the invitations with a problem. All get a new email, and the button disappears once they are sent. One sent less than a minute ago is listed as refused |
 | 6.4a | Invite someone with a wrong email address, then choose **Edit** in the invitation's menu and correct it | A new email goes to the corrected address and its link works. The link in the first email is refused; "Show accepted and revoked" lists the first invitation as revoked |
 | 6.4b | Edit an invitation and use the address of a member | Refused with the reason; the invitation stays as it was |
 | 6.5 | As admin, try to change your own role | Not possible |
@@ -515,6 +525,8 @@ Sign in as the **administrator** (or a bursar).
 | 12a.5 | Look at Schedule as that teacher before and after you **publish** | Nothing at first, then the lessons |
 | 12a.6 | Activities: add one for staff only, one for families, and one that repeats weekly | Each shows on the right days |
 | 12a.7 | Open Family › Schedule as a guardian | Only the child's class and family activities, not the staff one |
+| 12a.1a | School day: change the duration of the second period, then its start with the clock button, then its end | The other two fields follow, and every later period and break moves along without overlaps |
+| 12a.1b | Schedule › Timetables: choose the second class, open another page and come back; then reload | The same class is still chosen |
 | 12a.8 | Compare a subject in Week, Timetables and Family › Schedule | The same colour everywhere |
 | 12a.9 | Open Week during school hours | Today is highlighted and the current period is marked **Now** |
 | 12a.10 | Add, change and delete an activity | Each toast has a title and a short description; the delete button is red, its toast is not |
@@ -701,6 +713,28 @@ The console is at `http://console.localhost:3000`, and the system's own address 
 | 14.18 | Remove the member while they are signed in | Their next click shows the sign-in page |
 | 14.19 | Leave the console alone for 31 minutes, then click something | You are asked to sign in again |
 | 14.20 | **Activity** | Everything above, with who and when |
+
+### Several schools in one account
+
+The services must connect as `athena_app` (section 1). As `neondb_owner` a member limited to some schools gets an error
+on purpose, because that role ignores the rules that keep schools apart.
+
+As Akoma's tenant administrator, add a second school (**Settings → Schools**) with a level, a class and a learner.
+
+| # | Do | Expect |
+|---|---|---|
+| 14.6 | Look at the header | A school menu. With one school there is none |
+| 14.7 | Change the school on Learners, Fees and Timetable | Each page shows the chosen school, also after a refresh |
+| 14.8 | Open a learner, then change the school | The list of learners of the other school |
+| 14.9 | Type in a form, then change the school | You are asked before your typing is lost |
+| 14.10 | On the dashboard choose **All schools** | Totals, charts and a table of all schools; other pages do not offer it |
+| 14.11 | Select a school in that table | Its own dashboard |
+| 14.12 | **People → Members → Change role** for a teacher: keep only the first school | Saved; the table shows the school |
+| 14.13 | Sign in as that teacher | No school menu, and nothing of the second school anywhere |
+| 14.14 | As the teacher, open `/learners/<id>` of a learner in the second school | Not found |
+| 14.15 | Give an administrator only the first school, and sign in as them | No organisation, email or audit pages; roles can be read, not changed |
+| 14.16 | As that administrator, invite somebody | Only their own school can be given |
+| 14.17 | Sign in as a guardian with a child in each school | Both children on the Family page |
 
 ## 15. When something fails
 

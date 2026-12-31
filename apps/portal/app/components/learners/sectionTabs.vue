@@ -5,12 +5,10 @@ const { learnersLinks } = usePortalNavigation();
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center justify-between gap-4 print:hidden">
+  <div class="print:hidden">
     <AppPageTabs
       :items="learnersLinks"
       :label="t('nav.learners')"
     />
-
-    <AcademicsSchoolSwitcher />
   </div>
 </template>

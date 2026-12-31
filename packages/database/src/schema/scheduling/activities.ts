@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { check, index } from "drizzle-orm/pg-core";
 import { classGroups } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { activityAudienceEnum, activityCategoryEnum, schedulingSchema } from "./schema";
 
 /** Something on the school calendar. Weekly repeats are one row, expanded when read. */
@@ -40,6 +40,7 @@ export const activities = schedulingSchema.table(
     check("scheduling_activities_times_check", sql`(${table.startsAt} is null) = (${table.endsAt} is null)`),
     check("scheduling_activities_repeat_check", sql`${table.repeatUntil} is null or ${table.repeatUntil} > ${table.endsOn}`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

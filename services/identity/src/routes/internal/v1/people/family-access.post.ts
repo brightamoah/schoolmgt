@@ -1,5 +1,5 @@
 import { inviteFamilyWithSessionRequestSchema } from "@athena/contracts";
-import { withTenant } from "@athena/database";
+import { acrossSchools, withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { readValidatedBody } from "nitro/h3";
 import {
@@ -8,12 +8,15 @@ import {
   rotateInvitationToken,
 } from "../../../../queries/identity/invitations";
 import { findMembership } from "../../../../queries/identity/memberships";
+import { addFamilySchools } from "../../../../queries/identity/schools";
 import { findUserByEmail } from "../../../../queries/identity/users";
 import { requirePermission, requireSessionUser } from "../../../../utils/accountSession";
-import { createInvitationToken, INVITATION_EXPIRES_IN, INVITATION_TTL_MS } from "../../../../utils/authTokens";
+import { createInvitationToken, INVITATION_TTL_MS } from "../../../../utils/authTokens";
 import { getDatabase } from "../../../../utils/db";
-import { buildAuthLink, sendAuthMail } from "../../../../utils/notify";
+import { invitationMail, invitationSchools } from "../../../../utils/invitations";
+import { sendAuthMails } from "../../../../utils/notify";
 import { isUniqueViolation } from "../../../../utils/people";
+import { requireSchools } from "../../../../utils/schools";
 import { requireOpenTenant, requireTenantOrigin } from "../../../../utils/tenantAccess";
 
 const RESEND_COOLDOWN_MS = 60 * 1000;
@@ -54,13 +57,14 @@ export default defineHandler(async (event) => {
   const expiresAt = new Date(Date.now() + INVITATION_TTL_MS);
 
   const result = await withTenant(db, tenant.id, async (tx) => {
-    const { user: actor, permissions } = await requireSessionUser(tx, input.session_id, tenant.id);
+    const { user: actor, permissions, schools } = await requireSessionUser(tx, input.session_id, tenant.id);
     requirePermission(permissions, "learners.manage");
     const origin = await requireTenantOrigin(tx, tenant.id, input.app_url);
 
+    requireSchools(schools, input.institution_ids);
     const user = await findUserByEmail(tx, input.email);
     const membership = user
-      ? await findMembership(tx, user.id, tenant.id)
+      ? await acrossSchools(tx, () => findMembership(tx, user.id, tenant.id))
       : null;
     if (membership?.status === "disabled") {
       throw new HTTPError({
@@ -70,9 +74,12 @@ export default defineHandler(async (event) => {
       });
     }
     // Only an address its owner has confirmed may be linked without an invitation.
-    if (user?.emailVerifiedAt && membership?.status === "active") return { userId: user.id };
+    if (user?.emailVerifiedAt && membership?.status === "active") {
+      await acrossSchools(tx, () => addFamilySchools(tx, tenant.id, [user.id], input.institution_ids));
+      return { userId: user.id };
+    }
 
-    const open = await findOpenInvitationByEmail(tx, tenant.id, input.email);
+    const open = await acrossSchools(tx, () => findOpenInvitationByEmail(tx, tenant.id, input.email));
     if (open) {
       if (open.subjectType !== input.subject_type || open.subjectId !== input.subject_id) throw invitationExists();
       const rotated = await rotateInvitationToken(tx, {
@@ -89,7 +96,12 @@ export default defineHandler(async (event) => {
           message: "This invitation was just sent. Wait a minute before sending it again.",
         });
       }
-      return { userId: null, origin, inviterName: actor.name };
+      return {
+        userId: null,
+        schools: await invitationSchools(tx, tenant.id),
+        origin,
+        inviterName: actor.name,
+      };
     }
 
     try {
@@ -103,28 +115,37 @@ export default defineHandler(async (event) => {
         expiresAt,
         subjectType: input.subject_type,
         subjectId: input.subject_id,
+        institutionIds: input.institution_ids,
       });
     }
     catch (error) {
       if (isUniqueViolation(error)) throw invitationExists();
       throw error;
     }
-    return { userId: null, origin, inviterName: actor.name };
+    return {
+      userId: null,
+      schools: await invitationSchools(tx, tenant.id),
+      origin,
+      inviterName: actor.name,
+    };
   });
 
   if (result.userId === null) {
-    sendAuthMail(event, {
-      tenantId: tenant.id,
-      to: input.email,
-      template: "invitation",
-      data: {
-        tenant_name: tenant.name,
-        name: input.name,
-        inviter_name: result.inviterName,
-        action_url: buildAuthLink(result.origin, "/auth/accept-invite", token),
-        expires_in: INVITATION_EXPIRES_IN,
-      },
-    });
+    const { schools, inviterName, origin } = result;
+    sendAuthMails(event, tenant.id, [
+      invitationMail(
+        {
+          invitation: { email: input.email, name: input.name, institutionIds: input.institution_ids },
+          token,
+        },
+        {
+          tenantName: tenant.name,
+          schools,
+          inviterName,
+          origin,
+        },
+      ),
+    ]);
   }
 
   return {

@@ -328,6 +328,10 @@ the services **in parallel**, one call each, asking only for what the member may
 | `school` | academic `/internal/v1/dashboard` — academic summary, learners (with counts per level and sex), attendance today and a 14-day trend, all in **one transaction** (`utils/dashboard.ts`) | `academics.view`, `learners.view`, attendance permissions |
 | `people` | identity `/internal/v1/people/counts` — staff, guardians, learner accounts, pending invitations and the newest four, in one aggregate | `people.view` |
 
+**All schools together** (`components/dashboard/allSchools.vue`) replaces these sections when a tenant administrator chooses
+"All schools" in the header. `GET /api/dashboard/schools` asks academic for each school at the same time, with that
+school's own date and currency. Amounts in different currencies are never added up, and a school that fails is named.
+
 A failing service blanks only its section and is listed in `failed`; the page shows a warning
 with a retry. On the client, `pages/dashboard.vue` calls `provideDashboard()` and every widget in
 `components/dashboard/` reads the same result with `useDashboard()` — widgets never fetch, so the
@@ -352,6 +356,9 @@ classes, staff and learners. `/setup?list=levels` does the same for one list; th
 | Saving | `app/composables/useSetupImport.ts`, through the same routes as the pages, so permissions and the audit log apply. Tested |
 | What the school has | `server/api/setup/index.get.ts`, one request |
 
+- **Staff join the school the file belongs to.** The Schools column of the Staff sheet is only for other schools: one from the
+  list, several with commas, or "All schools". `planSetup()` writes the file's own school as `LATER`, because a new school has no
+  id yet, and saving replaces it. People who are here already keep their role and schools; the review says when they differ.
 - **Order matters.** A sheet only refers to sheets before it in `setupKeys`, and a test checks this. Dropdowns read
   the other sheet live: `list: { sheet: "levels", column: "name" }`.
 - **Codes identify entries** (a name for years and terms, an email for staff). Nothing is ever deleted.
@@ -422,6 +429,16 @@ and any number of the school's own roles, and may do what any of them allows.
 - A tenant admin always has everything; the role cannot be reduced, and the last one cannot be removed.
 - Nobody can create, give or take away a role with access they do not hold (`ROLE_EXCEEDS_ACCESS`).
 - Permissions travel with the live session check, so a change applies within 30 seconds.
+- **Schools of a member:** `identity.memberships.institution_ids`. Roles and permissions count only there; a tenant administrator
+  has every school. One person has the same roles in all of their schools.
+  1. Identity works out the schools with the live session check (`services/identity/src/utils/schools.ts`).
+  2. The portal keeps them for the request (`server/utils/schoolScope.ts`) and sends them with every call
+     (`x-athena-schools`). `requireInstitution()` answers 404 for another school.
+  3. The database hides the other schools' rows (`school_scope` policy), so a forgotten check shows nothing.
+  4. Settings of the whole organisation, email, roles and the audit log need every school (`requireEverySchool()`).
+  5. A device removes what it kept of a school somebody lost (`lib/device/answers.ts`).
+- Families are not limited by school: they see the learners they are linked to (6i).
+- The header menu is `components/app/schoolMenu.vue`; the choice lives in `useCurrentInstitution()`.
 - **New permission:** add it to the catalogue, to the default roles, to the labels in `en.json`, then
   call `requirePermission` in the portal route.
 
@@ -623,8 +640,10 @@ record) come from the service as `data.params` and are written in the reader's l
   square of either. The strength of the colours is `--tone-tint` in `main.css`.
 - Drag and drop: `useTimetableDrag()` (mouse, touch and pen) says what was dropped where; `utils/timetableMoves.ts` (tested)
   works out the move or the clash. Moves are kept with the other unsaved changes. Shift and the arrow keys do the same.
-- Subjects take one of eight colours in the order they were created (`tone`, set by the service), so a
-  subject looks the same in every view. The colours are `--tone-*` in `main.css`.
+- A subject's colour is `generateColor()` of its id (`subjectTone()`), as for avatars, so it looks the same in
+  every view, theme and on paper. Lessons use `bg-tone-solid` with `text-ink-highlighted`.
+- `changeTimes()` in `app/utils/schoolDay.ts` moves the rest of the school day when one time or duration changes. The class
+  last opened in Timetables is kept per school in the `athena_timetable_class` cookie.
 - Anyone with `academics.view` sees the week and activities; `schedule.manage` edits them.
 - A term's timetable is a draft until it is published. Teachers and families only see published ones.
 - A teacher or room cannot be in two lessons at once, also across the schools of one tenant.
@@ -799,7 +818,9 @@ server, so `pnpm dev` has to keep running. A build keeps the code too.
   purpose. `mailPurposeOf` in `contracts/schemas/notification/mail.ts` gives every template its purpose.
 - `routes/internal/v1/mail/settings/senders.put.ts`: a tenant's own sender per purpose.
 - `utils/keyring.ts`: encryption keys and the tenant-bound AAD.
-- `utils/mailer.ts`: `worker-mailer` over Workers sockets; logs instead in Node dev.
+- `utils/mailer.ts`: `worker-mailer` over Workers sockets. `pnpm dev` runs in Node, where `src/dev/sockets.ts` stands in
+  for them. In development a made-up server or address (`whyNotSentInDev()`) is printed instead, and the email counts as
+  failed with that reason, never as sent.
 - `utils/templates.ts`: HTML and text for every `MailTemplate`.
 - `utils/emailLayout.ts`: the page every email uses.
 - `utils/invoiceEmail.ts` and `utils/pdf/`: the invoice email and its attached PDF.
@@ -817,8 +838,15 @@ server, so `pnpm dev` has to keep running. A build keeps the code too.
 4. A schedule calls `mail/sweep` every 3 hours for emails the queue lost, and deletes those older than 30 days.
 
 `worker.ts` is what Cloudflare runs: the built service plus the queue and the schedule, which only call these routes.
-`pnpm dev` has no queue, so the service delivers in its own process. Administrators see every email, and can send a
+`pnpm dev` has no queue, so the service delivers in its own process. When an email is due is decided with the
+database's `now()`, never with the server's clock: the two can differ by seconds, and a new email would then be left waiting.
+`mail/latest` tells other screens how an email is doing, as the Invitations page shows. A new
+invitation email drops an earlier one that still waits (`dropReplacedMail()`), because only the newest link works. Administrators see every email, and can send a
 failed one again, under Settings › Email.
+
+**Whose name an email carries.** Emails about a school name that school: `sendNotices()` and `mailApplicant()` take it, and
+`joinedNames()` in `services/identity/src/utils/schools.ts` decides it for invitations. The organisation's name stands for all of
+its schools, for tenant administrators and for more than three schools.
 
 **The PDF of an invoice** is drawn while the email is sent, from the invoice saved in the queue. Workers get little
 processor time, so `utils/pdf/writer.ts` writes the file itself and copies fonts that were prepared beforehand
@@ -856,7 +884,7 @@ Every `.env.example` lists its service's variables.
 
 | Task | Steps |
 |---|---|
-| New table | schema file in `packages/database/src/schema/<schema>/` → export from that folder's `index.ts` → relations in `relations.ts` → `tenantIsolationPolicy` if tenant-scoped → `pnpm db:generate` → add FORCE RLS to the migration → `pnpm db:migrate` |
+| New table | schema file in `packages/database/src/schema/<schema>/` → export from that folder's `index.ts` → relations in `relations.ts` → `tenantIsolationPolicy` if tenant-scoped, and `schoolScopePolicy` or `learnerScopePolicy` if it belongs to a school → `pnpm db:generate` → add FORCE RLS to the migration → `pnpm db:migrate` |
 | New internal endpoint | contracts schema (public + `WithTenant` variant) → query module → `routes/internal/v1/...` with `readValidatedBody` and `withTenant` → `defineRouteMeta` |
 | New portal API | `apps/portal/server/api/...` → validate with contracts → `enforceRateLimit` for auth-like actions → `callService` → audit action and label if it changes data |
 | New page | `app/pages/...` with `definePageMeta` → components in `app/components/<domain>/` → English strings in `en.json` → `pnpm i18n:sync` |

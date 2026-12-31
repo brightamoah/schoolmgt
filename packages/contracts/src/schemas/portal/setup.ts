@@ -25,6 +25,7 @@ export const setupRecordsSchema = z.object({
     email: z.email(),
     name: z.string(),
     role: membershipRoleSchema,
+    institution_ids: z.array(uuidV7Schema),
   })),
 });
 export type SetupRecords = z.infer<typeof setupRecordsSchema>;

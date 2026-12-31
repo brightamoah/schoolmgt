@@ -1,6 +1,14 @@
 import type { PublicIntake } from "@athena/contracts";
 import { acceptsApplications, intakeListResponseSchema, publicIntakeListResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admissions"],
+    summary: "List public open admission intakes",
+  },
+});
 
 /** Public: the intakes families can apply to today. */
 export default defineHandler(async (event) => {

@@ -1,7 +1,7 @@
 import type { FamilySubjectType } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
-import { guardians, learners } from "@athena/database";
-import { and, eq, isNull, or, sql } from "drizzle-orm";
+import { guardians, learnerGuardians, learners } from "@athena/database";
+import { and, eq, exists, isNull, or, sql } from "drizzle-orm";
 
 /** Columns families may see. Health, identity numbers and staff notes are never read here. */
 const familyLearner = {
@@ -51,18 +51,52 @@ export async function findOwnLearner(db: DbClient, tenantId: string, userId: str
   return row ?? null;
 }
 
+const linkedSchools = {
+  learnerLinks: {
+    columns: {},
+    with: {
+      learner: {
+        columns: { institutionId: true },
+      },
+    },
+  },
+} as const;
+
+/** The schools of the learners a guardian looks after. */
+export function schoolsOf(guardian: { learnerLinks: { learner: { institutionId: string } | null }[] }): string[] {
+  return [
+    ...new Set(guardian.learnerLinks.flatMap(link => link.learner?.institutionId ?? [])),
+  ];
+}
+
+/** The record behind a family account, with the schools of its learners. */
 export async function findFamilySubject(db: DbClient, tenantId: string, type: FamilySubjectType, id: string) {
   const columns = { firstName: true, lastName: true, userId: true } as const;
-  const row = type === "guardian"
-    ? await db.query.guardians.findFirst({
-        where: { tenantId, id },
-        columns,
-      })
-    : await db.query.learners.findFirst({
-        where: { tenantId, id },
-        columns,
-      });
-  return row ?? null;
+  if (type === "learner") {
+    const learner = await db.query.learners.findFirst({
+      where: { tenantId, id },
+      columns: { ...columns, institutionId: true },
+    });
+    return learner
+      ? {
+          ...learner,
+          institutionIds: [learner.institutionId],
+        }
+      : null;
+  }
+
+  const guardian = await db.query.guardians.findFirst({
+    // Only guardians of a learner the caller may see (see `queries/student/guardians.ts`).
+    where: { tenantId, id, learnerLinks: true },
+    columns,
+    with: linkedSchools,
+  });
+  return guardian
+    ? {
+        ...guardian,
+        institutionIds: schoolsOf(guardian),
+      }
+    : null;
 }
 
 /**
@@ -85,6 +119,9 @@ export async function setFamilyAccount(
     .where(and(
       eq(table.tenantId, tenantId),
       eq(table.id, id),
+      type === "guardian"
+        ? exists(db.select({ one: sql`1` }).from(learnerGuardians).where(eq(learnerGuardians.guardianId, guardians.id)))
+        : undefined,
       userId
         ? or(isNull(table.userId), eq(table.userId, userId))
         : undefined,
@@ -108,6 +145,7 @@ export async function listGuardianContacts(db: DbClient, tenantId: string, ids: 
     where: {
       tenantId,
       id: { in: ids },
+      learnerLinks: true,
     },
     columns: {
       id: true,
@@ -116,6 +154,7 @@ export async function listGuardianContacts(db: DbClient, tenantId: string, ids: 
       email: true,
       userId: true,
     },
+    with: linkedSchools,
     orderBy: { lastName: "asc", firstName: "asc", id: "asc" },
   });
 }

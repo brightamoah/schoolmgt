@@ -2,7 +2,15 @@ import {
   programmeListResponseSchema,
   programmeTemplateRequestSchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Academics"],
+    summary: "Apply programme template",
+  },
+});
 
 /** Creates suggested programmes (for example the Ghana SHS electives); existing codes are skipped. */
 export default defineHandler(async (event) => {

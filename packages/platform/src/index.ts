@@ -14,9 +14,12 @@ export { securityHeaders, serviceMetadata } from "./http";
 export {
   CLIENT_IP_HEADER,
   CLIENT_USER_AGENT_HEADER,
+  formatSchoolScope,
   INTERNAL_TOKEN_HEADER,
   INTERNAL_TOKEN_MIN_LENGTH,
   isValidInternalToken,
+  parseSchoolScope,
+  SCHOOL_SCOPE_HEADER,
   timingSafeEqual,
 } from "./internal";
 export {

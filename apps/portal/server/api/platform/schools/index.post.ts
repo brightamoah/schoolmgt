@@ -1,5 +1,13 @@
 import { createSchoolRequestSchema, platformSchoolChangedResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Owner Console"],
+    summary: "Provision a new school tenant",
+  },
+});
 
 export default defineHandler(async (event) => {
   const operator = requireOperator(event);

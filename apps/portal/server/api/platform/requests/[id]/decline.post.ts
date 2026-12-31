@@ -1,6 +1,14 @@
 import { declineSchoolRequestSchema, idParamsSchema, schoolRequestDeclinedResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Owner Console"],
+    summary: "Decline a school onboarding request",
+  },
+});
 
 export default defineHandler(async (event) => {
   const operator = requireOperator(event);

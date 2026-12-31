@@ -1,6 +1,14 @@
 import { memberParamsSchema, okResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["People"],
+    summary: "Reset a member's two-factor authentication",
+  },
+});
 
 /** For someone who lost their phone and their recovery codes. */
 export default defineHandler(async (event) => {

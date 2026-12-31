@@ -7,8 +7,8 @@ Transactional email for Athena. Owns tenant SMTP settings and picks the sender f
    pre-onboarding action.
 
 Delivery uses [`worker-mailer`](https://github.com/zou-yu/worker-mailer) on Cloudflare Workers
-(`nodejs_compat` + `cloudflare:sockets`). In local Node development the module cannot open SMTP
-sockets, so messages are logged to the console instead of being sent.
+(`nodejs_compat` + `cloudflare:sockets`). In local development `src/dev/sockets.ts` provides the same sockets in
+Node. Messages are only printed in the terminal while the mail server in `.env` is a made-up one, or when the address is.
 
 ```bash
 pnpm --filter @athena/notification-service dev
@@ -19,6 +19,7 @@ pnpm --filter @athena/notification-service dev
 | Method | Path                                    | Purpose                                                |
 | ------ | --------------------------------------- | ------------------------------------------------------ |
 | POST   | `/internal/v1/mail/send`                | Send a templated transactional email for a tenant      |
+| POST   | `/internal/v1/mail/latest`              | How the newest email to each address is doing          |
 | GET    | `/internal/v1/mail/settings?tenant_id=` | Read effective settings (password never returned)      |
 | PUT    | `/internal/v1/mail/settings`            | Save tenant SMTP settings (password encrypted at rest) |
 | POST   | `/internal/v1/mail/settings/test`       | Send a test message with the effective settings        |

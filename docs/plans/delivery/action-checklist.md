@@ -461,7 +461,7 @@ An action may be marked ✅ only when all of the following exist:
 The order of features is in the [feature roadmap](../roadmap/feature-roadmap.md). Next:
 
 1. Stage 1, part A: working offline. Registers, assessments, marks and reading the timetable are built; next: learners and classes.
-2. Stage 1, part B: modules per school, roles per school, requests, documents, letters, consent, notifications.
+2. Stage 1, part B: modules per school, different roles in different schools (access per school is built), requests, documents, letters, consent, notifications.
 3. Stage 2: staff records and IDs, contracts, leave and staff self-service.
 
 Alongside, before any real school: production environment, the paid plan with full-strength password hashing,

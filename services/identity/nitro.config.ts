@@ -33,6 +33,10 @@ export default defineConfig({
     ui: {
       swagger: {
         route: "/docs",
+        docExpansion: "none",
+        filter: true,
+        tagsSorter: "alpha",
+        deepLinking: true,
       },
       scalar: false,
     },

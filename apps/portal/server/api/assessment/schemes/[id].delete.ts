@@ -1,6 +1,14 @@
 import { assessmentSetupResponseSchema, idParamsSchema, institutionIdQuerySchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "Delete a grading scheme",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "assessment.manage");

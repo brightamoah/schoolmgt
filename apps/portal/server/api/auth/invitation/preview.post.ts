@@ -1,5 +1,13 @@
 import { invitationPreviewRequestSchema, invitationPreviewResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Auth"],
+    summary: "Preview an invitation",
+  },
+});
 
 export default defineHandler(async (event) => {
   const tenant = await resolveTenant(event);

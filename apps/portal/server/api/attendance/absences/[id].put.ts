@@ -1,12 +1,20 @@
 import { decideAbsenceRequestSchema, decidedAbsenceResponseSchema, idParamsSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Attendance"],
+    summary: "Review an absence notice",
+  },
+});
 
 export default defineHandler(async (event) => {
   const { session, actor } = await requireAttendanceActor(event, { write: true });
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
   const input = await readValidatedBody(event, decideAbsenceRequestSchema.parse);
-  await requireInstitution(event, session.tenant.id, input.institution_id);
+  const institution = await requireInstitution(event, session.tenant.id, input.institution_id);
 
   const { data, notify } = await attendanceRequest(
     event,
@@ -32,7 +40,7 @@ export default defineHandler(async (event) => {
     const outcome = input.decision === "approved"
       ? "was approved"
       : "was not approved";
-    sendNoticesLater(event, [
+    sendNoticesLater(event, institution.name, [
       {
         to: notify.email,
         name: notify.name,

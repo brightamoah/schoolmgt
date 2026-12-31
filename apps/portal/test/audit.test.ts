@@ -27,6 +27,15 @@ describe("routes", () => {
     const files = (readdirSync(API, { recursive: true }) as string[]).filter(file => file.endsWith(".ts"));
     expect(files.filter(file => !readFileSync(join(API, file), "utf8").includes("export default"))).toEqual([]);
   });
+
+  it("groups every API route under an OpenAPI tag", () => {
+    const files = (readdirSync(API, { recursive: true }) as string[]).filter(file => file.endsWith(".ts"));
+    const untagged = files.filter((file) => {
+      const source = readFileSync(join(API, file), "utf8");
+      return !/defineRouteMeta\s*\([\s\S]*?tags\s*:\s*\[[^\]]+\]/.test(source);
+    });
+    expect(untagged).toEqual([]);
+  });
 });
 
 describe("audit coverage", () => {

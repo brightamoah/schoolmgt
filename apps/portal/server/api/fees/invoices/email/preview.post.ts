@@ -1,5 +1,13 @@
 import { invoiceMailPreviewResponseSchema, previewInvoiceMailRequestSchema, UNREACHABLE_SHOWN } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Fees"],
+    summary: "Preview invoice email recipients",
+  },
+});
 
 /** Who would get these invoices by email. Sends nothing. */
 export default defineHandler(async (event) => {

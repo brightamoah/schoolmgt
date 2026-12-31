@@ -1,5 +1,13 @@
 import { deviceKeyResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { createError, defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Account"],
+    summary: "Get offline device encryption key",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "attendance.take", "attendance.manage", "assessment.enter", "assessment.manage");

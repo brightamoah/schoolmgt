@@ -1,5 +1,13 @@
 import { confirmSchoolRequestSchema, schoolRequestConfirmedResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Tenant & Public"],
+    summary: "Confirm a school onboarding request",
+  },
+});
 
 export default defineHandler(async (event) => {
   requireSystemAddress(event);

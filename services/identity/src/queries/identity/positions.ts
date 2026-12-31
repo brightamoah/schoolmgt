@@ -43,7 +43,7 @@ export async function listPositions(db: DbClient, tenantId: string) {
 /** Locks the chart so two moves at once cannot build a cycle. Row locks need the query builder. */
 export async function lockPositions(db: DbClient, tenantId: string) {
   return db
-    .select({ id: positions.id, parent_id: positions.parentId })
+    .select({ id: positions.id, parent_id: positions.parentId, institution_id: positions.institutionId })
     .from(positions)
     .where(eq(positions.tenantId, tenantId))
     .for("update");

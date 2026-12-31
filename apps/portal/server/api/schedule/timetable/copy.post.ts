@@ -1,5 +1,13 @@
 import { copyTimetableRequestSchema, copyTimetableResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Schedule"],
+    summary: "Copy timetable from another term",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "schedule.manage");

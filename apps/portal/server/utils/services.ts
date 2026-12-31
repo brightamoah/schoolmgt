@@ -3,7 +3,9 @@ import { failureParamsSchema } from "@athena/contracts";
 import {
   CLIENT_IP_HEADER,
   CLIENT_USER_AGENT_HEADER,
+  formatSchoolScope,
   INTERNAL_TOKEN_HEADER,
+  SCHOOL_SCOPE_HEADER,
 } from "@athena/platform";
 import { createError, getRequestHeader, getRequestIP, useRuntimeConfig } from "nuxt/server";
 
@@ -86,6 +88,7 @@ export async function fetchService(
 
   const headers: Record<string, string> = {
     [INTERNAL_TOKEN_HEADER]: useRuntimeConfig().internalServiceToken,
+    [SCHOOL_SCOPE_HEADER]: formatSchoolScope(requestSchools(event)),
   };
 
   if (options.file) headers["content-type"] = "application/octet-stream";

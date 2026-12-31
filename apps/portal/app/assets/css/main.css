@@ -145,7 +145,7 @@
   print-color-adjust: exact;
 }
 
-/* A coloured block; `--tone` says which colour (see `scheduleTones` in utils/schedule.ts). */
+/* A coloured block; `--tone` says which colour (see utils/schedule.ts). */
 @utility bg-tone {
   background-color: color-mix(in oklab, var(--tone) var(--tone-tint), var(--ui-bg));
   print-color-adjust: exact;
@@ -154,6 +154,14 @@
 @utility bg-tone-solid {
   background-color: var(--tone);
   print-color-adjust: exact;
+}
+
+@utility hover-tone-solid {
+  transition: filter 0.15s ease;
+
+  &:hover {
+    filter: brightness(0.9);
+  }
 }
 
 @utility hover-tone {
@@ -172,11 +180,6 @@
 /* For words: the same colour, dark or light enough to read. */
 @utility text-tone-strong {
   color: color-mix(in oklab, var(--tone) 30%, var(--ui-text-highlighted));
-}
-
-@utility outline-tone {
-  outline: 2px solid var(--tone);
-  outline-offset: -2px;
 }
 
 @utility text-ink-highlighted {
@@ -533,8 +536,8 @@ h3 {
   pointer-events: none;
 }
 
-.timetable-ghost.bg-tone {
-  background-color: color-mix(in oklab, var(--tone) 30%, var(--ui-bg));
+.timetable-ghost.bg-tone-solid {
+  background-color: var(--tone);
 }
 
 .sortable-placeholder {

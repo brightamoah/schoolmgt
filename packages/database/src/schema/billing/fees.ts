@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { academicPeriods, academicYears } from "../academic/calendar";
 import { educationLevels } from "../academic/structure";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { billingSchema, feeAudienceEnum, feeCategoryEnum } from "./schema";
 
 /** What a group of learners pays for a term or a year. */
@@ -31,6 +31,7 @@ export const feeStructures = billingSchema.table(
     index("billing_fee_structures_institution_idx").on(table.tenantId, table.institutionId, table.academicYearId),
     check("billing_fee_structures_currency_check", sql`${table.currency} ~ '^[A-Z]{3}$'`),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

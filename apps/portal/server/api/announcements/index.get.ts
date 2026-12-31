@@ -5,7 +5,15 @@ import {
   hasPermission,
   mailBatchesResponseSchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Announcements"],
+    summary: "List announcements",
+  },
+});
 
 /** For staff. Those who write announcements also see the ones that ended. */
 export default defineHandler(async (event) => {

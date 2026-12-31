@@ -1,5 +1,13 @@
 import { assessmentOfflineQuerySchema, assessmentPackResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Assessment"],
+    summary: "Download offline assessment bundle",
+  },
+});
 
 /** What a device keeps to enter marks without internet: only the subjects this person teaches. */
 export default defineHandler(async (event) => {

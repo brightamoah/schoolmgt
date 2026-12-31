@@ -1,7 +1,15 @@
 import {
   staffOptionListResponseSchema,
 } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Academics"],
+    summary: "List academic staff candidates",
+  },
+});
 
 /** Active staff for the pickers that assign people. Identity re-checks the permission. */
 export default defineHandler(async (event) => {

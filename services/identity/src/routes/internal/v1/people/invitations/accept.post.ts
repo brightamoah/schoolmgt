@@ -7,6 +7,7 @@ import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { readValidatedBody } from "nitro/h3";
 import { consumeInvitation, setInvitationAcceptedBy } from "../../../../../queries/identity/invitations";
 import { upsertInvitedMembership } from "../../../../../queries/identity/memberships";
+import { addFamilySchools } from "../../../../../queries/identity/schools";
 import { revokeAllUserSessions } from "../../../../../queries/identity/sessions";
 import { invalidateAllUserAuthTokens } from "../../../../../queries/identity/tokens";
 import {
@@ -98,10 +99,13 @@ export default defineHandler(async (event) => {
       tenantId: tenant.id,
       userId: user.id,
       role: invitation.role,
+      institutionIds: invitation.institutionIds,
     });
     // Access was disabled after the invitation was sent: never revive it through an old link.
     if (!membership) throw invitationInvalid();
 
+    // Somebody who already belonged here keeps their membership; a family still gets the learner's school.
+    if (invitation.subjectId) await addFamilySchools(tx, tenant.id, [user.id], invitation.institutionIds);
     await setInvitationAcceptedBy(tx, invitation.id, user.id);
     return {
       email: user.email,

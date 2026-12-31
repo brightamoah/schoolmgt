@@ -38,6 +38,8 @@ export const sessionCheckSchema = z.object({
   user_id: uuidV7Schema,
   role: membershipRoleSchema,
   permissions: z.array(permissionSchema),
+  /** The schools this person may work with; `null` for every school of the tenant. */
+  institution_ids: z.array(uuidV7Schema).nullable(),
   /** The school requires two-step sign-in and this person has not set it up. */
   two_factor_setup_required: z.boolean().default(false),
   expires_at: z.iso.datetime(),

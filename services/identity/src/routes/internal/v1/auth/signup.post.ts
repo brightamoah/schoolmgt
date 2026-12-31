@@ -5,6 +5,7 @@ import { hashPassword } from "@athena/platform";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { readValidatedBody } from "nitro/h3";
 import { createInvitedMembership } from "../../../../queries/identity/memberships";
+import { listSchoolIds } from "../../../../queries/identity/schools";
 import { createUser, findUserByEmail } from "../../../../queries/identity/users";
 import {
   issueAuthToken,
@@ -50,6 +51,11 @@ export default defineHandler(async (event) => {
   const passwordHash = await hashPassword(input.password);
   const existing = await findUserByEmail(db, input.email);
   const common = { tenant_name: tenant.name };
+  // With several schools the learner record says later which one it is.
+  const schools = await withTenant(db, tenant.id, tx => listSchoolIds(tx, tenant.id));
+  const onlySchool = schools.length === 1
+    ? schools
+    : [];
 
   if (!existing) {
     const token = await withTenant(db, tenant.id, async (tx) => {
@@ -66,6 +72,7 @@ export default defineHandler(async (event) => {
         tenantId: tenant.id,
         userId: user.id,
         role: input.role,
+        institutionIds: onlySchool,
       });
 
       return issueAuthToken(tx, {
@@ -113,6 +120,7 @@ export default defineHandler(async (event) => {
         tenantId: tenant.id,
         userId: existing.id,
         role: input.role,
+        institutionIds: onlySchool,
       });
 
       return issueAuthToken(tx, {

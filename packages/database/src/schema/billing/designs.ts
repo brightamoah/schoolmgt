@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { check, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
-import { billingSchema, invoiceLayoutEnum, paperSizeEnum } from "./schema";
+import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { billingSchema, invoiceLayoutEnum, paperSizeEnum, receiptPaperSizeEnum } from "./schema";
 
 /** How one institution's invoices look. A missing row means the default design. */
 export const invoiceDesigns = billingSchema.table(
@@ -12,6 +12,7 @@ export const invoiceDesigns = billingSchema.table(
     institutionId: t.uuid().notNull(),
     layout: invoiceLayoutEnum().notNull().default("classic"),
     paperSize: paperSizeEnum().notNull().default("a4"),
+    receiptPaperSize: receiptPaperSizeEnum().notNull().default("a5"),
     /** `#rrggbb`; null follows the school's own colour. */
     accentColor: t.text(),
     /** Colours of paid and owed amounts; null is the default green and red. */
@@ -39,6 +40,7 @@ export const invoiceDesigns = billingSchema.table(
       sql`(${table.paidColor} is null or ${table.paidColor} ~ '^#[0-9a-f]{6}$') and (${table.balanceColor} is null or ${table.balanceColor} ~ '^#[0-9a-f]{6}$')`,
     ),
     tenantIsolationPolicy(table.tenantId),
+    schoolScopePolicy(table.institutionId),
   ],
 );
 

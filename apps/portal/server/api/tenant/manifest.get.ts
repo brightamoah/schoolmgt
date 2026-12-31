@@ -1,4 +1,12 @@
+import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Tenant & Public"],
+    summary: "Get school web app manifest",
+  },
+});
 
 /** Lets browsers install the portal under the school's own name. */
 export default defineHandler(async (event) => {

@@ -66,7 +66,7 @@ export const setupKeys = [
 ] as const;
 export type SetupKey = typeof setupKeys[number];
 
-export type CellKind = "text" | "code" | "number" | "date" | "choice" | "yesno" | "reference";
+export type CellKind = "text" | "code" | "number" | "date" | "choice" | "yesno" | "reference" | "schools";
 
 export interface SetupColumn {
   /** The contract's name for it. */
@@ -758,6 +758,14 @@ export const setupSheets: Record<SetupKey, SetupSheet> = {
         words: value => `roles.${value}`,
         width: 26,
       },
+      {
+        key: "institution_ids",
+        kind: "schools",
+        label: "people.schools.label",
+        hint: "setup.hints.schools",
+        help: "setup.help.schools",
+        width: 32,
+      },
     ],
   },
 };
@@ -779,7 +787,7 @@ export interface SchoolRecords {
   houses: House[];
   classes: ClassGroup[];
   /** Members and open invitations. */
-  staff: { email: string; name: string; role: string }[];
+  staff: { email: string; name: string; role: string; institution_ids: string[] }[];
 }
 
 type StoredEntry = { id: string; closed: boolean } & Record<string, unknown>;
@@ -821,7 +829,8 @@ export function setupCells(key: SetupKey, records: SchoolRecords, words: Words):
   const all = storedEntries(records);
   return all[key].filter(entry => !entry.closed).map(entry => Object.fromEntries(setupSheets[key].columns.map((column) => {
     const value = entry[column.key];
-    if (value === null || value === undefined) return [column.key, ""];
+    // A file does not change the schools of somebody who is here already.
+    if (value === null || value === undefined || column.kind === "schools") return [column.key, ""];
     if (column.kind === "choice") {
       return [
         column.key,
@@ -887,8 +896,8 @@ export interface SetupEntry {
   body: Record<string, unknown>;
   /** The identity of each entry it refers to, by column. */
   references: Record<string, string>;
-  /** The staff member is here with another role, which is not changed from a file. */
-  note: "other_role" | null;
+  /** The staff member is here already, with another role or only in other schools. A file changes neither. */
+  note: "other_role" | "other_school" | null;
   cells: Record<string, string>;
 }
 
@@ -917,7 +926,7 @@ const NO = [
   "falso",
 ];
 /** Stands for an entry that is only created when the file is saved. */
-const LATER = "01900000-0000-7000-8000-000000000000";
+export const LATER = "01900000-0000-7000-8000-000000000000";
 
 function identityOf(key: SetupKey, entry: object, yearIdentity = ""): string {
   const value = entry as { code?: unknown; name?: unknown; email?: unknown };
@@ -948,6 +957,41 @@ export interface SetupContext {
   dateOrder: DateOrder;
   /** Terms get this kind when the file does not say. */
   periodKind: PeriodKind;
+  /** The schools this person may give to somebody. */
+  schools: { id: string; name: string; code: string }[];
+}
+
+/**
+ * The schools in one cell, separated by commas; the file's own school is `LATER`, because it may not exist yet.
+ * Undefined when one of them is not known.
+ */
+function readSchools(value: string, own: string[], context: SetupContext): string[] | undefined {
+  const ownWords = [
+    context.words("setup.thisSchool"),
+    ...own,
+  ].map(plainText).filter(Boolean);
+  const find = (text: string): string[] | undefined => {
+    const plain = plainText(text);
+    if (ownWords.includes(plain)) return [LATER];
+    if (plain === plainText(context.words("schoolMenu.all"))) {
+      return [
+        LATER,
+        ...context.schools.map(school => school.id),
+      ];
+    }
+    const school = context.schools.find(item => plainText(item.name) === plain)
+      ?? context.schools.find(item => plainText(item.code) === plain);
+    return school && [school.id];
+  };
+  // The name of a school may have a comma itself.
+  const whole = find(value);
+  if (whole) return whole;
+  const found = value.split(/[,;\n]/).filter(part => part.trim()).map(find);
+  return found.length > 0 && found.every(ids => ids !== undefined)
+    ? [
+        ...new Set(found.flat()),
+      ]
+    : undefined;
 }
 
 function readCell(column: SetupColumn, value: string, context: SetupContext): unknown {
@@ -980,6 +1024,15 @@ function readCell(column: SetupColumn, value: string, context: SetupContext): un
 }
 
 type Known = { identity: string; id: string | null; name: string; code: string; before: string; blocked: boolean };
+
+/** Says when somebody who is here already does not have what the file asks for. */
+function staffNote(current: StoredEntry, role: unknown, institutionId: string | undefined): SetupEntry["note"] {
+  if (current.role !== role) return "other_role";
+  if (current.role === "tenant_admin") return null;
+  return institutionId && (current.institution_ids as string[]).includes(institutionId)
+    ? null
+    : "other_school";
+}
 
 /** Reads every sheet, compares it with the school, and finds what cannot be saved as it is. */
 export function planSetup(inputs: SetupInput[], records: SchoolRecords, context: SetupContext): SetupEntry[] {
@@ -1029,11 +1082,13 @@ export function planSetup(inputs: SetupInput[], records: SchoolRecords, context:
           }
           continue;
         }
-        const read = readCell(column, value, context);
+        const read = column.kind === "schools"
+          ? readSchools(value, known.school!.flatMap(school => [school.name, school.code, school.before]), context)
+          : readCell(column, value, context);
         if (read === undefined) {
           issues.push({
             column: column.key,
-            problem: column.kind === "choice" || column.kind === "yesno"
+            problem: column.kind === "choice" || column.kind === "yesno" || column.kind === "schools"
               ? "unknown"
               : "invalid",
           });
@@ -1042,6 +1097,9 @@ export function planSetup(inputs: SetupInput[], records: SchoolRecords, context:
           given[column.key] = read;
         }
       }
+
+      // People join the school the file belongs to, unless it says otherwise.
+      if (key === "staff") given.institution_ids ??= [LATER];
 
       const identity = identityOf(key, given, references.academic_year_id);
       const current = existing.get(identity);
@@ -1117,8 +1175,8 @@ export function planSetup(inputs: SetupInput[], records: SchoolRecords, context:
         changes,
         body,
         references,
-        note: key === "staff" && current && current.role !== given.role
-          ? "other_role"
+        note: key === "staff" && current
+          ? staffNote(current, given.role, records.institution?.id)
           : null,
         cells,
       };

@@ -1,11 +1,14 @@
 import { createLocalBucket } from "@athena/platform/dev";
 import { defineMiddleware } from "nitro";
 import { useNitroHooks } from "nitro/app";
+import { offerSockets } from "./sockets";
 
 /**
  * Development only (see `$development` in nitro.config.ts): `pnpm dev` runs this service in Node, which
- * has no Cloudflare bindings. This adds the local file bucket.
+ * has no Cloudflare bindings. This adds the local file bucket and the connection to a mail server.
  */
+offerSockets();
+
 let files: ReturnType<typeof createLocalBucket> | undefined;
 
 function getLocalFiles() {

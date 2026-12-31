@@ -28,6 +28,10 @@ export default defineHandler(async (event) => {
       : studentErrors.learnerNotFound();
   }
   return familySubjectStateResponseSchema.parse({
-    data: { name: `${subject.firstName} ${subject.lastName}`, user_id: subject.userId },
+    data: {
+      name: `${subject.firstName} ${subject.lastName}`,
+      user_id: subject.userId,
+      institution_ids: subject.institutionIds,
+    },
   });
 });

@@ -1,6 +1,14 @@
 import { hasPermission, idParamsSchema, learnerResponseSchema } from "@athena/contracts";
+import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Learners"],
+    summary: "Get learner profile",
+  },
+});
 
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "learners.view");

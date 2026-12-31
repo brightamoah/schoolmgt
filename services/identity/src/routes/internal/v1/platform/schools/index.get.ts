@@ -10,7 +10,7 @@ import { requireSchoolHostSuffix, toPlatformSchool } from "../../../../../utils/
 
 defineRouteMeta({
   openAPI: {
-    tags: ["platform"],
+    tags: ["console"],
     summary: "Every school on the system",
     operationId: "listSchools",
     responses: {

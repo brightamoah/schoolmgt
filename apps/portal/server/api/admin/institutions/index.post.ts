@@ -4,7 +4,15 @@ import {
   institutionResponseSchema,
   programmeListResponseSchema,
 } from "@athena/contracts";
-import { defineHandler, readValidatedBody } from "nuxt/server";
+import { defineRouteMeta } from "nitro";
+import { createError, defineHandler, readValidatedBody } from "nuxt/server";
+
+defineRouteMeta({
+  openAPI: {
+    tags: ["Admin"],
+    summary: "Create a school",
+  },
+});
 
 /**
  * Creates the institution (with its main campus) in tenant-service, then asks academic-service to
@@ -13,6 +21,14 @@ import { defineHandler, readValidatedBody } from "nuxt/server";
  */
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "settings.manage");
+  // A school is created by a tenant administrator, or by whoever sets up the first one.
+  if (session.user.role !== "tenant_admin" && (await listTenantInstitutions(event, session.tenant.id)).length > 0) {
+    throw createError({
+      status: 403,
+      statusText: "TENANT_ADMIN_NEEDED",
+      message: "Only a tenant administrator can add another school.",
+    });
+  }
   const { levels, programmes, ...input } = await readValidatedBody(
     event,
     createInstitutionRequestSchema.parse,
@@ -29,6 +45,9 @@ export default defineHandler(async (event) => {
     payload => institutionResponseSchema.parse(payload),
   );
   forgetInstitutions(session.tenant.id);
+  // The first school was given to everybody who had none, this person included.
+  forgetAllSessionChecks();
+  if (event.context.schools) event.context.schools = [...event.context.schools, created.data.id];
 
   let levelsCreated = levels.length === 0;
   if (levels.length > 0) {
