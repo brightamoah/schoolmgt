@@ -197,7 +197,7 @@ async function submit() {
 <template>
   <UForm
     :state="state"
-    class="space-y-4"
+    class="@container space-y-4"
     @submit="submit"
   >
     <UPageCard
@@ -234,7 +234,8 @@ async function submit() {
       />
     </div>
 
-    <div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+    <!-- By the room this form has, not the window: zooming or a side panel must not move the preview below. -->
+    <div class="grid grid-cols-1 items-start gap-6 @2xl:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] @4xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
       <UPageCard
         variant="subtle"
         :ui="{ container: 'gap-5' }"
@@ -355,7 +356,7 @@ async function submit() {
         </UFormField>
       </UPageCard>
 
-      <section class="space-y-3 xl:sticky xl:top-0">
+      <section class="space-y-3 @2xl:sticky @2xl:top-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-medium text-muted">
             {{ t("settings.invoices.preview") }}
