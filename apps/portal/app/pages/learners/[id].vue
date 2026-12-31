@@ -35,7 +35,8 @@ const { institutions } = useCurrentInstitution();
 const { can } = usePermissions();
 const confirm = useConfirm();
 const { run } = useApiAction();
-const { online, queuedAdmission, queuedLearner, withUnsent } = useOffline();
+const { online, queuedAdmission, queuedLearner, guardianEdits, requestsOf, withUnsent } = useOffline();
+const saveRequest = useSaveRequest();
 
 const canManage = computed<boolean>(() => can("learners.manage"));
 const canSeeAssessment = computed<boolean>(() =>
@@ -65,10 +66,48 @@ const learner = computed<Learner | null>(() => data.value
 const admission = computed(() => queuedAdmission(learnerId.value));
 const edit = computed(() => queuedLearner(learnerId.value));
 const choosing = ref<boolean>(false);
-watch([admission, edit], (now, before) => {
-  // It arrived at the school, was corrected, or was discarded.
-  if (now.some((change, index) => change?.id !== before[index]?.id)) void refresh();
-});
+/** Class, status, photo and guardians that the school does not have yet. */
+const requested = computed(() => requestsOf([
+  "learner_class",
+  "learner_status",
+  "learner_photo",
+  "guardian_add",
+  "guardian_remove",
+], learnerId.value));
+const guardianChanges = computed(() => guardianEdits(learnerId.value));
+const guardianConflict = computed(() => guardianChanges.value.find(change => change.state === "conflict") ?? null);
+const choosingGuardian = ref<boolean>(false);
+const unsentIds = computed<string>(() => [
+  admission.value,
+  edit.value,
+  ...requested.value,
+  ...guardianChanges.value,
+].map(change => change?.id ?? "").join());
+// Something arrived at the school, was corrected, or was discarded.
+watch(unsentIds, () => void refresh());
+
+const waitingItems = computed(() => [
+  ...requested.value.map(({ id, state, payload, problem }) => ({
+    id,
+    state,
+    title: t(`offline.requests.${payload.action}`),
+    description: problem?.description ?? payload.detail ?? payload.name,
+    to: localePath("/settings/offline"),
+  })),
+  ...guardianChanges.value.map(({ id, state, payload, problem }) => ({
+    id,
+    state,
+    title: t("offline.changes.guardian"),
+    description: problem?.description ?? payload.name,
+    to: localePath("/settings/offline"),
+  })),
+]);
+/** The next class or status depends on what became of the one before. */
+const placing = computed<boolean>(() => requested.value.some(({ state, payload }) =>
+  state === "waiting" && (payload.action === "learner_class" || payload.action === "learner_status")));
+function beingRemoved(guardianId: string) {
+  return requested.value.some(({ target }) => target === `guardian:${learnerId.value}:${guardianId}`);
+}
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);
 const institutionId = computed<string | undefined>(() => learner.value?.institution_id);
 const institution = computed<Institution | null>(() =>
@@ -414,42 +453,44 @@ const actionItems = computed<DropdownMenuItem[][]>(() => {
     "withdrawn",
     "deceased",
   ].includes(value.status);
-  return [
-    [
-      ...(enrolment
-        ? [
-            {
-              label: t("learners.enrolment.moveTitle", {
-                class: terms.value.class.toLowerCase(),
-              }),
-              icon: "i-lucide-arrow-right-left",
-              onSelect: () => openEnrolment("move"),
+  const items: DropdownMenuItem[][] = [
+    placing.value
+      ? []
+      : [
+          ...(enrolment
+            ? [
+                {
+                  label: t("learners.enrolment.moveTitle", {
+                    class: terms.value.class.toLowerCase(),
+                  }),
+                  icon: "i-lucide-arrow-right-left",
+                  onSelect: () => openEnrolment("move"),
+                },
+                {
+                  label: t("learners.enrolment.endTitle"),
+                  icon: "i-lucide-circle-stop",
+                  onSelect: () => openEnrolment("end"),
+                },
+              ]
+            : leaving
+              ? []
+              : [
+                  {
+                    label: t("learners.enrolment.enrolTitle", {
+                      class: terms.value.class.toLowerCase(),
+                    }),
+                    icon: "i-lucide-log-in",
+                    onSelect: () => openEnrolment("enrol"),
+                  },
+                ]),
+          {
+            label: t("learners.status.title"),
+            icon: "i-lucide-user-cog",
+            onSelect: () => {
+              statusOpen.value = true;
             },
-            {
-              label: t("learners.enrolment.endTitle"),
-              icon: "i-lucide-circle-stop",
-              onSelect: () => openEnrolment("end"),
-            },
-          ]
-        : leaving
-          ? []
-          : [
-              {
-                label: t("learners.enrolment.enrolTitle", {
-                  class: terms.value.class.toLowerCase(),
-                }),
-                icon: "i-lucide-log-in",
-                onSelect: () => openEnrolment("enrol"),
-              },
-            ]),
-      {
-        label: t("learners.status.title"),
-        icon: "i-lucide-user-cog",
-        onSelect: () => {
-          statusOpen.value = true;
-        },
-      },
-    ],
+          },
+        ],
     [
       value.has_portal_access
         ? {
@@ -477,6 +518,10 @@ const actionItems = computed<DropdownMenuItem[][]>(() => {
           },
     ],
   ];
+  // Access to the portal starts with an email, which only the server sends.
+  return (online.value
+    ? items
+    : items.slice(0, 1)).filter(group => group.length > 0);
 });
 
 function openEnrolment(action: EnrolmentAction) {
@@ -491,7 +536,7 @@ function openGuardian(link: LearnerGuardian | null) {
 
 function replace(value: Learner) {
   // Without its own changes: `learner` puts those on top.
-  if (online.value && !admission.value && !edit.value) data.value = { data: value };
+  if (online.value && !unsentIds.value.replaceAll(",", "")) data.value = { data: value };
   else void refresh();
 }
 
@@ -534,8 +579,18 @@ async function removeGuardian(link: LearnerGuardian) {
   });
   if (!confirmed || !learner.value) return;
 
-  const result = await run(() => $fetch<LearnerResponse>(`/api/learners/${learner.value!.id}/guardians/${link.guardian.id}`, { method: "DELETE" }));
-  if (result) replace(result.data);
+  const { id, institution_id } = learner.value;
+  const saved = await saveRequest.run<LearnerResponse>(`guardian:${id}:${link.guardian.id}`, {
+    action: "guardian_remove",
+    method: "DELETE",
+    path: `/api/learners/${id}/guardians/${link.guardian.id}`,
+    institution_id,
+    learner_id: id,
+    name: learnerFullName(learner.value),
+    detail: name,
+    open: `/learners/${id}?tab=guardians`,
+  });
+  if (saved?.state === "sent" && saved.result) replace(saved.result.data);
 }
 
 const flagKeys = [
@@ -645,7 +700,7 @@ function flags(link: LearnerGuardian) {
             />
 
             <UPopover
-              v-if="online && !admission"
+              v-if="!admission"
               :content="{ align: 'end' }"
             >
               <UButton
@@ -658,6 +713,7 @@ function flags(link: LearnerGuardian) {
               <template #content>
                 <LearnersPhotoField
                   :learner-id="learner.id"
+                  :institution-id="learner.institution_id"
                   :name="learnerFullName(learner)"
                   :version="learner.photo_version"
                   class="p-4"
@@ -667,7 +723,7 @@ function flags(link: LearnerGuardian) {
             </UPopover>
 
             <UDropdownMenu
-              v-if="online && !admission"
+              v-if="!admission && actionItems.length > 0"
               :items="actionItems"
               :content="{ align: 'end' }"
             >
@@ -707,6 +763,21 @@ function flags(link: LearnerGuardian) {
           icon="i-lucide-hard-drive-download"
           :title="t('offline.saved.title')"
           :description="t('offline.saved.description')"
+        />
+
+        <UAlert
+          v-if="guardianConflict"
+          color="warning"
+          variant="subtle"
+          icon="i-lucide-git-compare-arrows"
+          :title="t('offline.changes.guardianConflict')"
+          :actions="[{ label: t('offline.changes.choose'), color: 'warning', variant: 'outline', onClick: () => { choosingGuardian = true; } }]"
+        />
+
+        <OfflineWaitingList
+          v-if="waitingItems.length > 0"
+          :title="t('learners.offline.unsent')"
+          :items="waitingItems"
         />
 
         <p
@@ -922,7 +993,7 @@ function flags(link: LearnerGuardian) {
           <template #guardians>
             <div class="space-y-4">
               <div
-                v-if="canManage && online && !admission && learner.guardians.length > 0"
+                v-if="canManage && !admission && learner.guardians.length > 0"
                 class="flex justify-end"
               >
                 <UButton
@@ -939,7 +1010,7 @@ function flags(link: LearnerGuardian) {
                   icon="i-lucide-users"
                   :title="t('learners.guardian.none.title')"
                   :description="t('learners.guardian.none.description')"
-                  :actions="canManage && online && !admission ? [{ label: t('learners.guardian.add'), icon: 'i-lucide-plus', onClick: () => openGuardian(null) }] : []"
+                  :actions="canManage && !admission ? [{ label: t('learners.guardian.add'), icon: 'i-lucide-plus', onClick: () => openGuardian(null) }] : []"
                   class="surface py-12"
                 />
 
@@ -1015,10 +1086,11 @@ function flags(link: LearnerGuardian) {
                     </div>
 
                     <div
-                      v-if="canManage && online && !admission"
+                      v-if="canManage && !admission && !beingRemoved(link.guardian.id)"
                       class="flex gap-1"
                     >
                       <UButton
+                        v-if="online"
                         :label="link.guardian.has_portal_access ? t('learners.access.remove') : t('learners.access.action')"
                         :color="link.guardian.has_portal_access ? 'error' : 'neutral'"
                         variant="ghost"
@@ -1053,7 +1125,7 @@ function flags(link: LearnerGuardian) {
           <template #enrolments>
             <div class="space-y-4">
               <div
-                v-if="canManage && online && !learner.current_enrolment && !['graduated', 'transferred', 'withdrawn', 'deceased'].includes(learner.status)"
+                v-if="canManage && !admission && !placing && !learner.current_enrolment && !['graduated', 'transferred', 'withdrawn', 'deceased'].includes(learner.status)"
                 class="flex justify-end"
               >
                 <UButton
@@ -1158,6 +1230,12 @@ function flags(link: LearnerGuardian) {
             v-if="edit?.state === 'conflict'"
             v-model:open="choosing"
             :change="edit"
+          />
+
+          <OfflineGuardianConflict
+            v-if="guardianConflict"
+            v-model:open="choosingGuardian"
+            :change="guardianConflict"
           />
 
           <LearnersStatusForm

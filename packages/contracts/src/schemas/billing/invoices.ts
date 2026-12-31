@@ -8,6 +8,7 @@ import {
   uuidV7Schema,
 } from "../common";
 import { learnerAudienceSchema } from "../student/audience";
+import { optionalChangeField } from "../system/deviceChange";
 import { billingContextSchema, feeCategorySchema, feeLineSchema } from "./fees";
 import { minorAmountSchema, positiveMinorAmountSchema } from "./money";
 
@@ -72,6 +73,10 @@ export const invoiceDetailSchema = invoiceSchema.extend({
 export type InvoiceDetail = z.infer<typeof invoiceDetailSchema>;
 
 export const invoiceDetailResponseSchema = apiEnvelopeSchema(invoiceDetailSchema);
+/** `repeated`: a device had already sent this invoice. */
+export const savedInvoiceResponseSchema = invoiceDetailResponseSchema.extend({
+  repeated: z.boolean(),
+});
 
 export const invoiceListResponseSchema = paginatedSchema(invoiceSchema);
 export type InvoiceListResponse = z.infer<typeof invoiceListResponseSchema>;
@@ -99,6 +104,9 @@ export type InvoiceListWithTenantQuery = z.infer<typeof invoiceListWithTenantQue
 
 /** An invoice for one learner: late admission, a lost book, a trip. */
 export const createInvoiceRequestSchema = z.object({
+  /** Made on the device, for an invoice prepared without internet. */
+  id: uuidV7Schema.optional(),
+  ...optionalChangeField,
   institution_id: uuidV7Schema,
   learner_id: uuidV7Schema,
   title: z.string().trim().min(2).max(80),

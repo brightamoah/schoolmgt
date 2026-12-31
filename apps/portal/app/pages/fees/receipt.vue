@@ -9,10 +9,12 @@ definePageMeta({
 });
 
 const { t } = useI18n();
+const { can } = usePermissions();
 const localePath = useLocalePath();
 const route = useRoute();
 
-const { newPayments, sentPayments } = useOffline();
+const { online, newPayments, sentPayments } = useOffline();
+const emailOpen = ref<boolean>(false);
 
 const learnerId = computed<string>(() => String(route.query.learner ?? ""));
 const paymentId = computed<string>(() => String(route.query.payment ?? ""));
@@ -67,12 +69,26 @@ const loading = computed<boolean>(() => (!unsent.value && (status.value === "pen
         class="-ms-2.5"
       />
 
-      <AppPdfActions
+      <div
         v-if="payment"
-        sheets=".sheet-frame > .sheet"
-        :options="receiptPdf"
-        :name="`${payment.receipt_number || temporaryReference(payment.id)} ${payment.learner.name}`"
-      />
+        class="flex flex-wrap items-center gap-2"
+      >
+        <UButton
+          v-if="can('finance.collect') && !unsent && payment.status === 'recorded'"
+          :label="t('fees.email.action')"
+          icon="i-lucide-mail"
+          color="neutral"
+          variant="outline"
+          :disabled="!online"
+          @click="emailOpen = true"
+        />
+
+        <AppPdfActions
+          sheets=".sheet-frame > .sheet"
+          :options="receiptPdf"
+          :name="`${payment.receipt_number || temporaryReference(payment.id)} ${payment.learner.name}`"
+        />
+      </div>
     </div>
 
     <UAlert
@@ -122,5 +138,12 @@ const loading = computed<boolean>(() => (!unsent.value && (status.value === "pen
         class="surface py-16"
       />
     </div>
+
+    <FeesEmailForm
+      v-if="payment && !unsent && can('finance.collect')"
+      v-model:open="emailOpen"
+      :institution="institution"
+      :target="{ of: 'payments', selection: { kind: 'chosen', payment_ids: [payment.id] } }"
+    />
   </div>
 </template>

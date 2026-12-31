@@ -1,8 +1,9 @@
-import { announcementResponseSchema, announcementWithTenantInputSchema } from "@athena/contracts";
+import { announcementWithTenantInputSchema, savedAnnouncementResponseSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { readValidatedBody } from "nitro/h3";
-import { saveAnnouncement } from "../../../../../utils/announcements";
+import { loadAnnouncement, saveAnnouncement } from "../../../../../utils/announcements";
+import { isRepeated } from "../../../../../utils/changes";
 import { getDatabase } from "../../../../../utils/db";
 
 defineRouteMeta({
@@ -19,7 +20,9 @@ defineRouteMeta({
 
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, announcementWithTenantInputSchema.parse);
-  const data = await withTenant(getDatabase(event), input.tenant_id, tx =>
-    saveAnnouncement(tx, input.tenant_id, input));
-  return announcementResponseSchema.parse({ data });
+  const result = await withTenant(getDatabase(event), input.tenant_id, async tx =>
+    input.id && await isRepeated(tx, input.tenant_id, "announcement", input, input.id)
+      ? { data: await loadAnnouncement(tx, input.tenant_id, input.id), repeated: true }
+      : { data: await saveAnnouncement(tx, input.tenant_id, input), repeated: false });
+  return savedAnnouncementResponseSchema.parse(result);
 });

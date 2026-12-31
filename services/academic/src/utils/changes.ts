@@ -4,6 +4,21 @@ import { findAppliedChange, insertAppliedChange } from "../queries/academic/appl
 import { changeErrors } from "./errors";
 
 /**
+ * For a route that also saves without a device. True when the change was carried out before: answer with how
+ * the record is now.
+ */
+export async function isRepeated(
+  db: DbClient,
+  tenantId: string,
+  kind: AppliedChange["kind"],
+  input: { change?: DeviceChange | undefined; actor_user_id: string },
+  target: string,
+): Promise<boolean> {
+  return input.change !== undefined
+    && !await claimChange(db, tenantId, kind, input.change, { userId: input.actor_user_id, target });
+}
+
+/**
  * Call this first, in the transaction that carries out a change from a device. False means it was carried
  * out before: save nothing and answer with how the record is now. `target` is the record: an ID that comes
  * back for another one is refused, never answered as if it was saved.

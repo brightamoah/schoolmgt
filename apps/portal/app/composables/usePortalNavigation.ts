@@ -290,7 +290,13 @@ export function usePortalNavigation() {
       },
       { key: "invitations", icon: "i-lucide-send", path: "/people/invitations" },
       { key: "roles", icon: "i-lucide-key-round", path: "/people/roles" },
-    ].map(link => ({
+      {
+        key: "devices",
+        icon: "i-lucide-monitor-smartphone",
+        path: "/people/devices",
+        show: can("people.manage"),
+      },
+    ].filter(link => link.show !== false).map(link => ({
       label: t(`people.tabs.${link.key}`),
       icon: link.icon,
       to: localePath(link.path),

@@ -469,7 +469,9 @@ and any number of the school's own roles, and may do what any of them allows.
 - Staff need `finance.view`. Families only get learners whose fees they may see, without staff reasons.
 - An invoice is drawn twice: `invoiceSheet.vue` on screen and `services/notification/src/utils/pdf/invoice.ts` for
   emails. Change both together. To add a layout, also extend `invoiceLayoutSchema` and `billing.invoice_layout`.
-- A receipt (`receipt.vue`) is A5 and uses the colour, logo and contact details of the invoice design.
+- A receipt uses the layout, colours, logo and contact details of the invoice design, and its own paper size
+  (`receipt_paper_size`). It is drawn twice too: `receipt.vue` on screen and `services/notification/src/utils/pdf/receipt.ts`
+  for emails. Change both together. The PDF shrinks a little to stay on one page, and an 80 mm roll is as long as the receipt.
 - `amountColors()` gives the colours of paid and owed amounts: the school's own, or green and red.
 
 **Numbering**
@@ -729,6 +731,7 @@ record) come from the service as `data.params` and are written in the reader's l
 | Absence alerts | `saveClassRegister()` answers `absentIds`; `register.put.ts` in the portal sends the emails and never passes addresses on |
 | Fee reminders | `utils/reminders.ts`, `server/api/fees/reminders.post.ts` |
 | Invoices by email | `utils/invoiceMail.ts` (academic-service) finds the guardians, `server/utils/invoiceMail.ts` hands them to the mail queue, `server/api/fees/invoices/email/` previews and sends. The email and its PDF are made in notification-service (section 7) |
+| Receipts by email | The same way: `utils/receiptMail.ts` in both places, `server/api/fees/payments/email/` (`finance.collect`). Reversed payments are never sent. Both share `server/utils/documentMail.ts` and `components/fees/emailForm.vue`. Needs internet, like all sending of emails: a payment that is still only on the device has no final receipt |
 | Who gets mail about fees | `whoPays()` in `utils/reminders.ts`: fee payers, else the primary contact, else any guardian with an address |
 | Sending | `sendNotices()` in `server/utils/notices.ts` hands them to the mail queue (section 7) |
 | Emailing an announcement | `utils/announcementEmails.ts` and `worker.ts` (academic-service) |
@@ -771,7 +774,7 @@ buttons. Gradients, shadows and rotated elements are not drawn.
 
 ## 6r. Working offline
 
-Why: [ADR-0014](../adr/0014-offline-first.md). Registers, assessments, marks, the timetable, learners with their classes, and receiving payments use it; other modules follow.
+Why: [ADR-0014](../adr/0014-offline-first.md). All daily work uses it. What needs internet, and why, is in the [feature roadmap](../plans/roadmap/feature-roadmap.md), section 3.1.
 
 | Part | Where |
 |---|---|
@@ -784,26 +787,40 @@ Why: [ADR-0014](../adr/0014-offline-first.md). Registers, assessments, marks, th
 | Marks of this term | `GET /api/assessment/offline`: only subjects the person teaches; `sheetFromPack()` and `assessmentsFromPack()` answer like the server |
 | A new assessment | `lib/device/assessmentChange.ts`: its ID is made on the device, so it can be marked at once. `needs` in the queue holds its marks back until the server has it; `newSheetFromPack()` makes its mark sheet |
 | Learners | `lib/device/learnerChange.ts`: a new learner (`admission`) and edited details (`learner`), joined field by field. `GET /api/learners/offline` fills the pack; `learnerListFromPack()` and `rosterFromPack()` answer like the server |
+| Guardians | `lib/device/guardianChange.ts`, joined field by field with `fieldMerge.ts`, like learners. The server compares `base` with what it has (`GUARDIAN_CHANGED`) |
+| Everything sent as it was made | `lib/device/requestChange.ts`: class, status, photo, adding or removing a guardian, invoice, announcement, publishing results. Pages use `useSaveRequest()` |
 | Payments | `lib/device/paymentChange.ts`; `GET /api/fees/offline` holds what each learner owes and when that was true |
 | Receipt numbers | `lib/device/receipts.ts` on the device, `utils/receiptNumbers.ts` in the service, table `billing.reserved_receipts` |
 | Lists and timetable | `loadLists()` in `useOffline.ts` asks for them every two hours; `answers.ts` keeps what was answered |
 | Registers of the coming days | `GET /api/attendance/offline`; `registerFromPack()` and `dayFromPack()` in contracts answer like the server |
 | Opening the app | `public/sw.js`, `modules/offlineFiles.ts` (which files), `/offline-app` in `routeRules`, `middleware/offline.global.ts` |
 | Screens | `pages/auth/offline.vue` (PIN), `pages/settings/offline.vue`, `components/offline/` |
-| Once on the server | `claimChange()` in `services/academic/src/utils/changes.ts`, table `academic.applied_changes` |
+| Devices | `identity.devices` and `identity.refused_changes`; `services/identity/src/queries/identity/devices.ts`, `pages/people/devices.vue` |
+| Once on the server | `claimChange()` and `isRepeated()` in `services/academic/src/utils/changes.ts`, table `academic.applied_changes` |
 
 **One change, from tap to server.** The page calls `saveRegister()` or `saveMarks()`. The change is encrypted and stored, then sent with its own ID.
 The server records the ID and the marks in one transaction. When the answer is lost, the same ID is sent again and the server
 answers without saving twice, without a second email and without a second line in the audit log.
 
 **Learners.** A pack holds the current learners somebody may see: all with `learners.manage`, otherwise those of the classes they
-teach. It comes in parts of 100 and never has health notes; the answer schema removes them. Health notes, photos, guardians of an
-existing learner, class and status need internet. Edits carry the version they started from (`LEARNER_CHANGED`); different
+teach. It comes in parts of 100. It has health notes only when the person has `learners.manage` and an administrator approved this device
+(`mayKeepHealth()`); otherwise they are left out, also from pages that are kept. Changing them needs internet. Edits carry the version they started from (`LEARNER_CHANGED`); different
 fields are put together, the same field is shown to a person (`learnerConflict.vue`). Changes for a learner the school does not have
 yet wait for their admission (`needs`).
 
 **Payments.** Each one is a change of its own and is never joined with another. `request_id` makes sure it is recorded once. Money is
 divided over invoices only on the server, so an offline receipt shows no invoices and no balance.
+
+**Publishing results.** The marks of that class that wait on the device go first: their targets are in `needs`. When one of them is
+refused, publishing waits until the person settles it.
+
+**Devices.** A browser has a random ID (`deviceId()`). It is registered when somebody signs in. When an administrator clears it, the
+session ends, and the device removes that person's data the next time it asks: at sign-in, or from `POST /api/auth/device-check` for
+people who are signed out. A device that never connects again cannot be reached; its data stays encrypted, and the PIN stops
+working after 7 days. Refused changes are reported without their content, so administrators see that somebody's work is stuck.
+
+**Trying it.** `pnpm test:offline` builds the portal into `.data/offline-test` when something changed, starts stand-ins for the services
+(`apps/portal/test/offline/services.mjs`) and drives a browser. A new journey is one entry in `journeys` in `run.mjs`.
 
 **Receipt numbers.** Somebody with `finance.collect` turns them on per device in Settings › Offline. The device then holds 30 numbers,
 topped up while connected, and they belong to that person. A number used once is remembered outside the encrypted data, so
@@ -815,7 +832,7 @@ already has it, does the payment get a new number, and the person is told. Setti
 **Another storage.** Write a file next to `indexedDbStore.ts` that passes `test/device/storeContract.ts`, and return it from
 `openStore.ts`. Nothing else changes. Data already on devices is not moved, so let the queue empty first.
 
-**Another module.** Add its kind to `changeKindEnum` (`packages/database/src/schema/academic/appliedChanges.ts`) and call `claimChange()` in its route; write its
+**Another module.** Use `useSaveRequest()` with a new action in `REQUEST_ACTIONS` when nothing has to be joined. Otherwise add its kind to `changeKindEnum` (`packages/database/src/schema/academic/appliedChanges.ts`) and call `claimChange()` in its route; write its
 `ChangeKind` beside `registerChange.ts` (with `createSheetKind()` when it has one entry per learner) and register it in `useOffline.ts`; then follow rule 9 of "Offline first" in `AGENTS.md`.
 
 **The menu.** Without internet `offlineMenu()` (`utils/offlineMenu.ts`) puts the pages that open first and greys out the rest below. It asks `opensOffline()`,

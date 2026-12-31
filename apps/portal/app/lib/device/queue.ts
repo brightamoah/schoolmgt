@@ -24,6 +24,8 @@ export interface QueuedChange<P = unknown, C = unknown> {
   attempted: boolean;
   problem: (Pick<ServerToast, "title" | "description"> & { code: string }) | null;
   conflict: C | null;
+  /** The refused change this one corrects, so the school can see how that ended. */
+  corrects?: string;
 }
 
 export type Reconciled<P, C> = { payload: P } | { conflict: C };
@@ -42,8 +44,8 @@ export interface ChangeKind<P, R, C> {
    * changed from `before` to `after`, so it does not bring back what was just settled.
    */
   rebase?: (next: P, before: P, after: P) => P;
-  /** The record (`kind:target`) that has to reach the server first, when it is still on this device. */
-  needs?: (payload: P) => string;
+  /** The records (`kind:target`) that have to reach the server first, when they are still on this device. */
+  needs?: (payload: P) => string | string[];
 }
 
 /** What the server answered. `later` keeps the change waiting; `signIn` means nobody (or someone else) is signed in. */
@@ -65,6 +67,12 @@ export interface SendReport {
 
 const MOST_RECONCILES = 3;
 
+/** What became of a change. `refused` again and again counts for the first one. */
+export type Settled = "sent" | "refused" | "discarded";
+
+/** How the server knows a refused change, also after it was corrected. */
+export const reportedId = ({ id, corrects }: Pick<QueuedChange, "id" | "corrects">) => corrects ?? id;
+
 const recordOf = ({ kind, target }: Pick<QueuedChange, "kind" | "target">) => `${kind}:${target}`;
 
 /** Changes made on this device, kept until the server has answered. */
@@ -76,6 +84,7 @@ export function createChangeQueue({
   explain,
   connected = () => true,
   changed = () => {},
+  settled = () => {},
   now = Date.now,
 }: {
   store: DeviceStore;
@@ -87,6 +96,8 @@ export function createChangeQueue({
   connected?: () => boolean;
   /** Something in the queue is different now. */
   changed?: () => void;
+  /** The server took or refused a change, or a person discarded it. */
+  settled?: (change: QueuedChange, outcome: Settled) => void;
   now?: () => number;
 }) {
   const { owner } = vault;
@@ -118,8 +129,18 @@ export function createChangeQueue({
     key,
   });
 
-  function create(kind: string, target: string, payload: unknown): QueuedChange {
+  const needsOf = (change: QueuedChange): string[] => [kinds[change.kind]!.needs?.(change.payload) ?? []].flat();
+
+  /** What a new version of `earlier` corrects. */
+  const correctionOf = (earlier?: QueuedChange) => (earlier && (earlier.corrects || earlier.state === "refused")
+    ? {
+        corrects: reportedId(earlier),
+      }
+    : {});
+
+  function create(kind: string, target: string, payload: unknown, earlier?: QueuedChange): QueuedChange {
     return {
+      ...correctionOf(earlier),
       id: uuidv7(now()),
       kind,
       target,
@@ -139,20 +160,23 @@ export function createChangeQueue({
       const same = entries.filter(entry => entry.change.kind === kind && entry.change.target === target);
       const last = same.at(-1);
       const writes: DeviceWrite[] = [];
+      let earlier: QueuedChange | undefined;
 
       if (same.some(entry => entry.change.state !== "waiting")) {
         // The person has seen the problem and saved again: that is their answer to it.
+        earlier = same.find(entry => entry.change.state !== "waiting")?.change;
         writes.push(...same.map(remove));
       }
       else if (last && !last.change.attempted) {
         const joined: unknown = kinds[kind]!.combine(last.change.payload, payload);
         if (joined !== null) {
           payload = joined;
+          earlier = last.change;
           writes.push(remove(last));
         }
       }
 
-      const created = create(kind, target, payload);
+      const created = create(kind, target, payload, earlier);
       // Later than everything before it, also when the clock was set back.
       const order = Math.max(now(), ...entries.map(entry => Number(entry.key.split("-")[0]) + 1));
       writes.push(await put({ key: `${String(order).padStart(15, "0")}-${created.id}`, change: created }));
@@ -171,7 +195,7 @@ export function createChangeQueue({
     const change = await edit(async () => {
       const entry = (await load()).find(item => item.change.id === id);
       if (!entry || (entry.change.state === "waiting" && entry.change.attempted)) return null;
-      const created = create(entry.change.kind, entry.change.target, payload);
+      const created = create(entry.change.kind, entry.change.target, payload, entry.change);
       await store.write([await put({ key: entry.key, change: created })]);
       return created;
     });
@@ -186,23 +210,25 @@ export function createChangeQueue({
    * while changes are being sent, so nothing disappears that the server is saving.
    */
   async function discard(id: string): Promise<void> {
+    const gone: QueuedChange[] = [];
     await locked(`athena-send-${owner}`, () => edit(async () => {
       const entries = await load();
       const from = entries.findIndex(entry => entry.change.id === id);
       if (from === -1) return;
       const record = recordOf(entries[from]!.change);
-      await store.write(entries
-        .filter(({ change }, index) => (index >= from && recordOf(change) === record)
-          || kinds[change.kind]!.needs?.(change.payload) === record)
-        .map(remove));
+      const removed = entries.filter(({ change }, index) => (index >= from && recordOf(change) === record)
+        || needsOf(change).includes(record));
+      await store.write(removed.map(remove));
+      gone.push(...removed.map(entry => entry.change));
     }));
+    for (const change of gone) settled(change, "discarded");
     changed();
   }
 
   /** Puts an answer in place of a change that needed attention and lets it wait to be sent. */
   async function resolve(id: string, payload: unknown): Promise<void> {
     await update(id, change => ({
-      ...create(change.kind, change.target, payload),
+      ...create(change.kind, change.target, payload, change),
       madeAt: change.madeAt,
     }));
     changed();
@@ -273,8 +299,7 @@ export function createChangeQueue({
         const next = all.find((change) => {
           const record = recordOf(change);
           if (change.state !== "waiting") held.add(record);
-          const needed = kinds[change.kind]!.needs?.(change.payload);
-          return change.state === "waiting" && !held.has(record) && !(needed && here.has(needed));
+          return change.state === "waiting" && !held.has(record) && !needsOf(change).some(needed => here.has(needed));
         });
         if (!next) return report;
         if (!connected()) {
@@ -293,6 +318,7 @@ export function createChangeQueue({
           });
           await finish(change, result);
           report.sent.set(change.id, result);
+          settled(change, "sent");
           changed();
         }
         catch (error) {
@@ -323,7 +349,7 @@ export function createChangeQueue({
             }
           }
           // The server undid it, so its content may change.
-          await update(change.id, item => (answer
+          const after = await update(change.id, item => (answer
             ? applyReconciled({ ...item, attempted: false }, answer)
             : {
                 ...item,
@@ -331,6 +357,7 @@ export function createChangeQueue({
                 state: "refused",
                 problem: failure.problem,
               }));
+          if (after?.state === "refused") settled(after, "refused");
           changed();
         }
       }

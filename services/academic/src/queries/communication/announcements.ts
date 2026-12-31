@@ -105,7 +105,7 @@ export type AnnouncementRowWithTarget = NonNullable<Awaited<ReturnType<typeof fi
 
 export async function insertAnnouncement(
   db: DbClient,
-  values: AnnouncementValues & { tenantId: string; institutionId: string; createdByUserId: string },
+  values: AnnouncementValues & { tenantId: string; id?: string; institutionId: string; createdByUserId: string },
 ): Promise<string> {
   const [row] = await db.insert(announcements).values(values).returning({ id: announcements.id });
   return row!.id;

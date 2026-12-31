@@ -29,7 +29,7 @@ const open = defineModel<boolean>("open", { default: false });
 
 const { t } = useI18n();
 const terms = useAcademicTerms();
-const { showResult } = useServerToast();
+const save = useSaveRequest();
 
 const classGroupId = ref<string>("");
 const date = ref<string>(todayIsoDate());
@@ -89,40 +89,46 @@ const title = computed<string>(() => {
 });
 
 async function submit() {
+  if (action !== "enrol" && !enrolment) return;
   pending.value = true;
   errorMessage.value = "";
   const base = `/api/learners/${learner.id}/enrolments`;
+  const placement = { class_group_id: classGroupId.value, override_capacity: overrideCapacity.value };
+  const request = action === "enrol"
+    ? {
+        path: base,
+        body: { ...placement, enrolled_on: date.value || null },
+      }
+    : action === "move"
+      ? {
+          path: `${base}/${enrolment!.id}/move`,
+          body: { ...placement, moved_on: date.value || null, reason: reason.value },
+        }
+      : {
+          path: `${base}/${enrolment!.id}/end`,
+          body: { status: outcome.value, left_on: date.value || null, reason: reason.value },
+        };
   try {
-    let result: LearnerResponse;
-    if (action === "enrol") {
-      result = await $fetch<LearnerResponse>(base, {
-        method: "POST",
-        body: { class_group_id: classGroupId.value, enrolled_on: date.value || null, override_capacity: overrideCapacity.value },
-      });
-    }
-    else if (action === "move" && enrolment) {
-      result = await $fetch<LearnerResponse>(`${base}/${enrolment.id}/move`, {
-        method: "POST",
-        body: {
-          class_group_id: classGroupId.value,
-          moved_on: date.value || null,
-          reason: reason.value,
-          override_capacity: overrideCapacity.value,
-        },
-      });
-    }
-    else if (enrolment) {
-      result = await $fetch<LearnerResponse>(`${base}/${enrolment.id}/end`, {
-        method: "POST",
-        body: { status: outcome.value, left_on: date.value || null, reason: reason.value },
-      });
-    }
-    else {
+    const saved = await save.submit<LearnerResponse>(`place:${learner.id}`, {
+      ...request,
+      action: "learner_class",
+      method: "POST",
+      institution_id: learner.institution_id,
+      learner_id: learner.id,
+      name: learnerFullName(learner),
+      detail: action === "end"
+        ? t(`learners.enrolmentStatuses.${outcome.value}`)
+        : classes.find(item => item.id === classGroupId.value)?.name ?? "",
+      open: `/learners/${learner.id}`,
+    });
+    if (saved.state === "refused") {
+      fullClass.value = saved.code === "CLASS_FULL";
+      errorMessage.value = saved.description;
       return;
     }
-
-    showResult(result);
-    emit("saved", result.data);
+    emit("saved", saved.state === "sent" && saved.result
+      ? saved.result.data
+      : learner);
     open.value = false;
   }
   catch (error) {

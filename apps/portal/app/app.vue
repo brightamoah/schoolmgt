@@ -5,7 +5,12 @@ useI18nSeo();
 
 const { t, locale } = useI18n();
 /** Also decides the order in date fields: British English is day first. */
-const uiLocale = computed(() => ({ en: en_gb, fr, es })[locale.value]);
+const uiLocale = computed(() => ({
+  en: en_gb,
+  fr,
+  es,
+})[locale.value]);
+
 const { title, description } = useAppPageMeta();
 const { tenant } = useTenant();
 const { initTheme, syncTenantTheme } = useSchoolTheme();
@@ -31,20 +36,49 @@ useHead({
     { name: "theme-color", content: "#121815", media: "(prefers-color-scheme: dark)" },
   ],
   link: () => [
-    { rel: "icon", type: "image/svg+xml", href: "/svgs/favicon.svg" },
+    // Fallback `.ico` comes first with a concrete size so Chromium does not prefer it over the SVG icons below.
+    { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
     {
       rel: "icon",
       type: "image/png",
       sizes: "32x32",
       href: "/icons/favicon-32x32.png",
+      media: "(prefers-color-scheme: light)",
+    },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "32x32",
+      href: "/icons/favicon-dark-32x32.png",
+      media: "(prefers-color-scheme: dark)",
     },
     {
       rel: "icon",
       type: "image/png",
       sizes: "16x16",
       href: "/icons/favicon-16x16.png",
+      media: "(prefers-color-scheme: light)",
     },
-    { rel: "icon", href: "/favicon.ico", sizes: "any" },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "16x16",
+      href: "/icons/favicon-dark-16x16.png",
+      media: "(prefers-color-scheme: dark)",
+    },
+    // Adaptive SVGs last so modern browsers pick them and switch cleanly with the browser theme.
+    {
+      rel: "icon",
+      type: "image/svg+xml",
+      href: "/svgs/mark-light.svg",
+      media: "(prefers-color-scheme: light)",
+    },
+    {
+      rel: "icon",
+      type: "image/svg+xml",
+      href: "/svgs/mark-dark.svg",
+      media: "(prefers-color-scheme: dark)",
+    },
     { rel: "apple-touch-icon", sizes: "180x180", href: "/icons/apple-touch-icon.png" },
     // The installed app has the school's name, so only a school's address offers it.
     ...(tenant.value

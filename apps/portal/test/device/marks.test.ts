@@ -337,9 +337,12 @@ describe("marks kept on the device", () => {
     };
   }
 
-  it("keeps mark sheets, but not other pages about results", () => {
+  it("keeps mark sheets and results, but not absences, which say who was ill", () => {
     expect(isKept(url(SHEET_URL))).toBe(true);
-    expect(isKept(url("/api/assessment/results?class_group_id=1"))).toBe(false);
+    expect(isKept(url("/api/assessment/results?class_group_id=1"))).toBe(true);
+    expect(isKept(url("/api/attendance/absences"))).toBe(false);
+    expect(isKept(url(`/api/family/learners/${SHEET}/absences`))).toBe(false);
+    expect(isKept(url(`/api/family/learners/${SHEET}/schedule`))).toBe(true);
     expect(isKept(url(`/api/assessment/assessments/${SHEET}`))).toBe(false);
   });
 

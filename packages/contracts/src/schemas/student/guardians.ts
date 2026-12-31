@@ -6,6 +6,7 @@ import {
   tenantScopeSchema,
   uuidV7Schema,
 } from "../common";
+import { actorChangeFields, optionalChangeField } from "../system/deviceChange";
 import { DEFAULT_PHONE_COUNTRY, normalisePhoneNumber } from "./phone";
 
 /** Mirrors `student.guardian_relationship`. */
@@ -49,6 +50,21 @@ export const learnerGuardianSchema = z.object({
 });
 
 export type LearnerGuardian = z.infer<typeof learnerGuardianSchema>;
+
+/** Everything an edit of a guardian can change, in one flat record: the person and what they are to this learner. */
+export const guardianDetailsSchema = guardianSchema
+  .omit({ id: true, has_portal_access: true })
+  .extend(learnerGuardianSchema.omit({ guardian: true }).shape);
+export type GuardianDetails = z.infer<typeof guardianDetailsSchema>;
+export const GUARDIAN_DETAILS = guardianDetailsSchema.keyof().options;
+
+export function guardianDetails({ guardian, ...link }: LearnerGuardian): GuardianDetails {
+  const all = {
+    ...guardian,
+    ...link,
+  };
+  return Object.fromEntries(GUARDIAN_DETAILS.map(field => [field, all[field]])) as GuardianDetails;
+}
 
 /** An existing guardian found by phone, with the learners they already look after (siblings). */
 export const guardianMatchSchema = guardianSchema.extend({
@@ -152,25 +168,40 @@ export const guardianLinkInputSchema = z
 export type GuardianLinkInput = z.input<typeof guardianLinkInputSchema>;
 export type GuardianLinkValues = z.output<typeof guardianLinkInputSchema>;
 
-export const addLearnerGuardianRequestSchema = guardianLinkInputSchema;
+const newLinkFields = {
+  guardian_id: uuidV7Schema.nullish().transform(value => value ?? null),
+  guardian: guardianInputSchema.nullish().transform(value => value ?? null),
+  ...linkFlags,
+};
+export const addLearnerGuardianRequestSchema = z
+  .object({
+    ...newLinkFields,
+    ...optionalChangeField,
+  })
+  .refine(existingOrNew, existingOrNewIssue);
 export const addLearnerGuardianWithTenantRequestSchema = z
   .object({
     ...tenantScopeSchema.shape,
-    guardian_id: uuidV7Schema.nullish().transform(value => value ?? null),
-    guardian: guardianInputSchema.nullish().transform(value => value ?? null),
-    ...linkFlags,
+    ...newLinkFields,
+    ...actorChangeFields,
   })
   .refine(existingOrNew, existingOrNewIssue);
 
 /** Changes the link and, when `guardian` is sent, the guardian's own details (shared by siblings). */
-export const updateLearnerGuardianRequestSchema = z.object({
+const editLinkFields = {
   ...linkFlags,
   guardian: guardianInputSchema.nullish().transform(value => value ?? null),
+  /** How they were when the edit started. Refused with `GUARDIAN_CHANGED` when that is no longer so. */
+  base: guardianDetailsSchema.optional(),
+};
+export const updateLearnerGuardianRequestSchema = z.object({
+  ...editLinkFields,
+  ...optionalChangeField,
 });
 export const updateLearnerGuardianWithTenantRequestSchema = z.object({
   ...tenantScopeSchema.shape,
-  ...linkFlags,
-  guardian: guardianInputSchema.nullish().transform(value => value ?? null),
+  ...editLinkFields,
+  ...actorChangeFields,
 });
 
 export const learnerGuardianParamsSchema = z.object({

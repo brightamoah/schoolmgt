@@ -9,7 +9,12 @@ export const LEARNERS_PER_ANSWER = 100;
 /** The last learner of the page before. An ID instead of a page number, so nobody is skipped when the list changes. */
 const afterField = uuidV7Schema.optional();
 
-export const learnersOfflineQuerySchema = z.object({ institution_id: uuidV7Schema, after: afterField });
+export const learnersOfflineQuerySchema = z.object({
+  institution_id: uuidV7Schema,
+  after: afterField,
+  /** Names the device, which may keep health notes when an administrator approved it. */
+  device_id: uuidV7Schema.optional(),
+});
 
 export const learnersOfflineWithTenantQuerySchema = z.object({
   ...institutionScopeSchema.shape,
@@ -17,10 +22,12 @@ export const learnersOfflineWithTenantQuerySchema = z.object({
   actor_user_id: uuidV7Schema,
   /** Set by the portal from the caller's permissions: every learner, or only those of the caller's classes. */
   every_learner: z.stringbool().default(false),
+  /** Set by the portal: the caller manages learners and the device was approved. */
+  health: z.stringbool().default(false),
 });
 
-/** Health notes never leave the server for a device. */
-export const offlineLearnerDetailSchema = learnerSchema.omit({ health: true });
+/** With health notes only on a device an administrator approved. */
+export const offlineLearnerDetailSchema = learnerSchema;
 
 const packClassSchema = z.object({
   id: uuidV7Schema,
@@ -40,7 +47,12 @@ export const learnersPackPageSchema = z.object({
   learners: z.array(offlineLearnerDetailSchema),
 });
 export type LearnersPackPage = z.infer<typeof learnersPackPageSchema>;
-export const learnersPackPageResponseSchema = compiled(apiEnvelopeSchema(learnersPackPageSchema));
+/** Only for a device an administrator approved. */
+export const learnersPackWithHealthResponseSchema = compiled(apiEnvelopeSchema(learnersPackPageSchema));
+/** For every other device: health notes are left out, whatever the service says. */
+export const learnersPackPageResponseSchema = compiled(apiEnvelopeSchema(learnersPackPageSchema.extend({
+  learners: z.array(offlineLearnerDetailSchema.omit({ health: true })),
+})));
 
 /** The pages put together: the current learners a person may see without internet. */
 export type LearnersPack = LearnersPackPage;

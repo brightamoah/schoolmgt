@@ -1,7 +1,7 @@
-import type { FeeReminder } from "@athena/contracts";
+import type { FeeReminder, MailRecipient } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { REMINDER_PAUSE_DAYS } from "@athena/contracts";
-import { listInvoiceLearnerIds, listOpenInvoices, listRemindedSince } from "../queries/billing/reminders";
+import { listGuardiansOf, listInvoiceLearnerIds, listOpenInvoices, listRemindedSince } from "../queries/billing/reminders";
 
 /**
  * Who gets mail about a learner's fees: the guardians who pay, else the primary contact, else anyone with an
@@ -20,6 +20,24 @@ export function whoPays<T extends { isPrimary: boolean; isFeePayer: boolean; gua
   return primary.length > 0
     ? primary
     : reachable;
+}
+
+/** Who gets the invoices and receipts of each learner by email, see `whoPays`. */
+export async function loadFeeRecipients(db: DbClient, tenantId: string, learnerIds: string[]): Promise<Map<string, MailRecipient[]>> {
+  const links = await listGuardiansOf(db, tenantId, learnerIds);
+  const byLearner = Map.groupBy(links.flatMap(link => link.guardian
+    ? [
+        { ...link, guardian: link.guardian },
+      ]
+    : []), link => link.learnerId);
+  return new Map([...byLearner].map(([learnerId, known]) => [
+    learnerId,
+    whoPays(known).map(({ guardian }) => ({
+      email: guardian.email!,
+      name: `${guardian.firstName} ${guardian.lastName}`,
+      has_access: guardian.userId !== null,
+    })),
+  ]));
 }
 
 type Scope = { tenantId: string; institutionId: string; currency: string };

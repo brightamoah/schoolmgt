@@ -27,7 +27,7 @@ export async function listOpenClasses(db: DbClient, tenantId: string, institutio
   });
 }
 
-/** Current learners after `after`: of the school, or only of these classes. Health notes are never read. */
+/** Current learners after `after`: of the school, or only of these classes. Health notes are read apart (`listHealthNotes`). */
 export async function listLearnersForDevice(
   db: DbClient,
   tenantId: string,
@@ -82,5 +82,17 @@ export async function listLearnersForDevice(
         },
       },
     },
+  });
+}
+
+/** Only for a device an administrator approved. */
+export async function listHealthNotes(db: DbClient, tenantId: string, learnerIds: string[]) {
+  if (learnerIds.length === 0) return [];
+  return db.query.learners.findMany({
+    where: {
+      tenantId,
+      id: { in: learnerIds },
+    },
+    columns: { id: true, medicalNotes: true, specialNeeds: true },
   });
 }

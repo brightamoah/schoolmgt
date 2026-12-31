@@ -103,7 +103,8 @@
       }
     },
     "colourCode": "Code couleur",
-    "useDefault": "Utiliser les paramètres par défaut"
+    "useDefault": "Utiliser les paramètres par défaut",
+    "showLess": "Afficher moins"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -1313,7 +1314,9 @@
     "EVERY_SCHOOL_NEEDED": "Cela concerne toutes les écoles d'ici. Demandez à un responsable des locations.",
     "TENANT_ADMIN_NEEDED": "Seul un administrateur de locataires peut ajouter un autre établissement scolaire.",
     "LEARNER_CHANGED": "Une autre personne a modifié ce profil d'apprenant pendant que vous travailliez. Rechargez la fiche pour le voir.",
-    "LEARNER_ALREADY_ADDED": "Cet élève est déjà inscrit à l'école. Cliquez sur son nom dans la liste pour modifier ses informations."
+    "LEARNER_ALREADY_ADDED": "Cet élève est déjà inscrit à l'école. Cliquez sur son nom dans la liste pour modifier ses informations.",
+    "GUARDIAN_CHANGED": "Quelqu'un d'autre a modifié ce « gardien » pendant que vous travailliez. Actualisez la page pour le voir.",
+    "DEVICE_NOT_FOUND": "Cet appareil ne figure plus dans la liste. Veuillez actualiser la page."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -2362,7 +2365,8 @@
     "tabs": {
       "members": "Membres",
       "invitations": "Invitations",
-      "roles": "Rôles"
+      "roles": "Rôles",
+      "devices": "Appareils"
     },
     "members": {
       "search": "Recherche par nom ou par e-mail",
@@ -2510,6 +2514,60 @@
       "label": "Écoles",
       "description": "Ils ne s'intéressent qu'à ces écoles et ne travaillent qu'avec elles.",
       "required": "Choisissez au moins un établissement scolaire."
+    },
+    "devices": {
+      "title": "Appareils",
+      "description": "Pour conserver ses fichiers professionnels afin de pouvoir continuer à travailler sans connexion Internet. Effacer les données d'un appareil perdu ou qui n'est plus utilisé.",
+      "loadError": "Impossible de charger les périphériques",
+      "healthAllowed": "Notes sur la santé autorisées",
+      "columns": {
+        "person": "Personne",
+        "device": "Appareil",
+        "lastSeen": "Dernière connexion",
+        "state": "Statut",
+        "change": "Modifier",
+        "reason": "Pourquoi la demande a-t-elle été rejetée ?",
+        "madeAt": "Réalisé le",
+        "outcome": "Maintenant"
+      },
+      "states": {
+        "active": "En cours d'utilisation",
+        "clearing": "S'efface lorsque l'utilisateur est en ligne",
+        "cleared": "Validé"
+      },
+      "outcomes": {
+        "open": "Ouvrir",
+        "sent": "Corrigé",
+        "discarded": "Écarté"
+      },
+      "empty": {
+        "title": "Aucun appareil pour l'instant",
+        "description": "Un appareil s'affiche ici lorsqu'une personne se connecte dessus."
+      },
+      "clear": {
+        "title": "Effacer l'appareil {name} ?",
+        "description": "Ils sont enregistrés là-bas, et tout ce qui y est stocké est supprimé dès qu'ils se connectent à Internet. Les modifications qui n'ont jamais été envoyées sont perdues.",
+        "action": "Effacer l'appareil"
+      },
+      "allow": {
+        "title": "Autoriser les notes de santé pour {name} ?",
+        "description": "Les dossiers médicaux et les besoins particuliers des apprenants dont ils s'occupent sont ensuite enregistrés sur cet appareil, sous forme cryptée, ce qui leur permet de les consulter sans connexion Internet.",
+        "action": "Autoriser les notes de santé"
+      },
+      "stop": {
+        "title": "Arrêter les notes de santé pour {name} ?",
+        "description": "Elles seront supprimées de cet appareil dès qu'il sera connecté à Internet.",
+        "action": "Fin des notes sur la santé"
+      },
+      "refused": {
+        "title": "Modifications qui n'ont pas été acceptées",
+        "description": "Traitez les documents provenant d'appareils qui ne respectaient pas une règle lors de leur réception. L'utilisateur doit les corriger ou les supprimer depuis son appareil.",
+        "loadError": "Les modifications n'ont pas pu être chargées",
+        "empty": {
+          "title": "Rien n'a été refusé",
+          "description": "Les modifications provenant d'appareils non autorisés par l'établissement apparaissent ici."
+        }
+      }
     }
   },
   "learners": {
@@ -2617,11 +2675,7 @@
       "sending": "Cet élève est en train d'être envoyé à l'école. Veuillez réessayer dans quelques instants.",
       "healthNeedsInternet": "Les notes de santé ne sont jamais conservées sur l'appareil. Connectez-vous à Internet pour les enregistrer, ou effacez-les et enregistrez le reste.",
       "offlineNew": "Il est possible d'ajouter des photos et des notes médicales lorsque l'on dispose d'une connexion Internet. Elles ne sont pas conservées sur cet appareil.",
-      "offlineEdit": "Les fiches santé nécessitent une connexion Internet. Elles restent inchangées.",
-      "photoLater": {
-        "title": "La photo n'a pas été conservée",
-        "description": "Ajoute-le à nouveau sur la page de l'apprenant dès que tu auras une connexion Internet."
-      }
+      "offlineEdit": "Les fiches santé nécessitent une connexion Internet. Elles restent inchangées."
     },
     "guardian": {
       "add": "Ajouter un tuteur",
@@ -3032,10 +3086,10 @@
     },
     "numberLater": "Le numéro suit",
     "offline": {
-      "all": "Pas d'accès à Internet : vous pouvez voir la liste des apprenants actuellement enregistrés sur cet appareil. Vous pouvez ajouter des apprenants et modifier leurs informations.",
+      "all": "Pas d'accès à Internet : vous voyez les apprenants actuellement enregistrés sur cet appareil. Vous pouvez ajouter et modifier des apprenants.",
       "own": "Pas d'Internet : vous voyez les élèves des classes que vous enseignez.",
       "unsent": "Pas encore à l'école",
-      "profile": "Sans connexion Internet, vous pouvez modifier les informations. La photo, les notes médicales, les tuteurs, la classe et le statut nécessitent une connexion."
+      "profile": "Sans Internet, l'accès au portail et la suppression d'une photo nécessitent une connexion. Les notes de santé ne peuvent être modifiées qu'en ligne."
     }
   },
   "attendance": {
@@ -3447,6 +3501,10 @@
       "empty": {
         "title": "Pas encore de notes",
         "description": "Les résultats s'affichent ici dès que les notes ont été saisies pour ce cours et ce semestre."
+      },
+      "publishWaiting": {
+        "title": "En attente de publication",
+        "description": "Ces résultats sont publiés lorsque cet appareil est connecté. Les marques qui attendent ici sont envoyées en premier."
       }
     },
     "report": {
@@ -3955,17 +4013,27 @@
     "email": {
       "action": "E-mail",
       "all": "Envoyer un e-mail à tous",
-      "title": "Envoyer les factures par e-mail aux tuteurs",
-      "description": "Chaque facture est envoyée au format PDF aux tuteurs chargés du paiement, ou à la personne de contact principale si personne n'est indiqué.",
       "facts": {
-        "invoices": "Factures",
         "emails": "E-mails",
         "unreachable": "Aucune adresse e-mail enregistrée"
       },
       "unreachable": "Aucun tuteur de ces élèves ne dispose d'une adresse e-mail",
-      "limit": "Seules les premières factures {limit} sont envoyées. Il y en a {count} d'autres qui correspondent : envoyez-les classe par classe.",
       "note": "Message",
-      "send": "Envoyer un e-mail à {count} | Envoyer un e-mail à {count} | Envoyer des e-mails à {count}"
+      "send": "Envoyer un e-mail à {count} | Envoyer un e-mail à {count} | Envoyer des e-mails à {count}",
+      "invoices": {
+        "title": "Envoyer les factures par e-mail aux tuteurs",
+        "description": "Chaque facture est envoyée au format PDF aux tuteurs chargés du paiement, ou à la personne de contact principale si personne n'est indiqué.",
+        "count": "Factures",
+        "limit": "Seules les premières factures {limit} sont envoyées. Il y en a {count} d'autres qui correspondent : envoyez-les classe par classe."
+      },
+      "payments": {
+        "title": "Envoyer les reçus par e-mail aux tuteurs",
+        "description": "Chaque reçu est envoyé au format PDF, avec le logo de l'établissement, aux tuteurs qui effectuent le paiement ou à la personne de contact principale si aucun contact n'est indiqué. Les paiements annulés ne sont pas pris en compte.",
+        "count": "Reçus",
+        "limit": "Seuls les premiers reçus {limit} sont envoyés. Il y en a {count} d'autres qui correspondent : choisissez des dates plus proches pour envoyer le reste.",
+        "all": "Envoyer tous les justificatifs par e-mail",
+        "many": "Reçus par e-mail"
+      }
     },
     "breakdown": {
       "invoices": "Les factures correspondant à cette partie du tableau.",
@@ -4627,6 +4695,7 @@
       "fees_invoices_bulk_cancel_post": "Plusieurs factures ont été annulées",
       "fees_invoices_bulk_discount_post": "J'ai accordé une remise sur plusieurs factures",
       "fees_invoices_email_post": "Factures envoyées par e-mail aux tuteurs",
+      "fees_payments_email_post": "Envoi des reçus par e-mail aux tuteurs",
       "learners_cards_get": "Cartes d'identité prêtes à être imprimées",
       "auth_login_paused": "Connexion suspendue après la saisie de mots de passe incorrects",
       "announcements_delete": "Suppression d'une annonce",
@@ -4644,7 +4713,9 @@
       "academics_teachers_put": "A modifié le contenu des cours dispensés par un enseignant",
       "academics_teachers_delete": "Suppression d'un enseignant",
       "fees_receipts_reserve_post": "Réserver des numéros de reçu pour un appareil",
-      "fees_receipts_release_post": "A renvoyé les numéros de reçu d'un appareil"
+      "fees_receipts_release_post": "A renvoyé les numéros de reçu d'un appareil",
+      "people_devices_delete": "Suppression d'un appareil",
+      "people_devices_put": "Modification des notes de santé sur un appareil"
     },
     "exportLimitTitle": "L'exportation est incomplète",
     "details": "Quelles informations ont été consignées concernant cette modification ?"
@@ -5275,6 +5346,18 @@
         "title": "Certaines factures n'ont pas été envoyées",
         "description": "Envoyé : {sent}. Non envoyé : {failed}. Réessayez."
       },
+      "fees_payments_email_post_sent": {
+        "title": "Les reçus sont en cours d'envoi",
+        "description": "Reçus : {sent}. E-mails aux tuteurs : {emails}."
+      },
+      "fees_payments_email_post_nobody": {
+        "title": "Aucun reçu n'a été envoyé",
+        "description": "Aucun de ces apprenants n'a de tuteur disposant d'une adresse e-mail."
+      },
+      "fees_payments_email_post_failed": {
+        "title": "Certains justificatifs n'ont pas été envoyés",
+        "description": "Envoyé : {sent}. Non envoyé : {failed}. Réessayez."
+      },
       "announcements_delete": {
         "title": "Annonce supprimée",
         "description": "Personne ne le voit plus."
@@ -5398,6 +5481,18 @@
       "fees_payments_post_renumbered": {
         "title": "Le numéro de reçu a été modifié",
         "description": "Le paiement est enregistré sous la référence {number}. Remettez un nouveau reçu au payeur."
+      },
+      "people_devices_delete": {
+        "title": "Appareil validé",
+        "description": "{name} est connecté là-bas. Les données sont transmises dès que l'appareil est connecté à Internet."
+      },
+      "people_devices_put": {
+        "title": "Notes sur la santé autorisées",
+        "description": "{name} peut les lire sans connexion Internet sur cet appareil."
+      },
+      "people_devices_put_stopped": {
+        "title": "Fin des notes sur la santé",
+        "description": "Elles sont supprimées de l'appareil {name} dès qu'il est connecté à Internet."
       }
     },
     "failed": {
@@ -6128,7 +6223,7 @@
   },
   "offline": {
     "title": "Travailler hors ligne",
-    "description": "Les registres, les notes, les élèves et les paiements fonctionnent sans connexion Internet. Ils sont envoyés dès que la connexion est rétablie.",
+    "description": "Vous pouvez continuer à travailler même sans connexion Internet : registres, notes, apprenants, paiements et bien plus encore. Les modifications seront transmises dès le rétablissement de la connexion.",
     "saved": {
       "title": "Enregistré sur cet appareil",
       "description": "Il est envoyé à l'école dès que le serveur est accessible."
@@ -6191,7 +6286,10 @@
       "admission": "Nouvel apprenant",
       "learner": "Informations sur l'apprenant",
       "payment": "Paiement",
-      "learnerConflict": "Une autre personne a modifié les mêmes informations concernant cet apprenant."
+      "learnerConflict": "Une autre personne a modifié les mêmes informations concernant cet apprenant.",
+      "guardian": "Informations sur le tuteur",
+      "guardianConflict": "Une autre personne a modifié les mêmes informations concernant ce tuteur.",
+      "request": "Modifier"
     },
     "conflict": {
       "title": "Quelles sont les bonnes réponses ?",
@@ -6242,7 +6340,7 @@
     },
     "clear": {
       "section": "Données relatives à cet appareil",
-      "sectionDescription": "Ce dont vous avez besoin pour travailler sans connexion Internet, de manière cryptée : les registres, les notes et les emplois du temps, ainsi que les informations relatives aux apprenants, aux soldes et aux numéros de reçu auxquelles votre fonction vous donne accès. En aucun cas les certificats médicaux. Supprimez-les de tout appareil que vous n'utilisez plus.",
+      "sectionDescription": "Tout ce dont vous avez besoin pour travailler sans Internet, de manière cryptée. Les notes de santé ne sont disponibles ici que si un administrateur l'a autorisé. Supprimez tout du contenu d'un appareil que vous n'utilisez plus.",
       "action": "Supprimer de cet appareil",
       "title": "Souhaitez-vous supprimer vos données de cet appareil ?",
       "description": "Tout ce qui est stocké ici, ainsi que votre code PIN, sont supprimés de cet appareil. Rien ne change au niveau de l'établissement.",
@@ -6257,7 +6355,7 @@
     },
     "pageNeedsInternet": {
       "title": "Cette page nécessite une connexion Internet",
-      "description": "Les registres, les notes, les horaires, les élèves et les paiements s'affichent sans connexion. Les autres pages s'affichent une fois la connexion rétablie."
+      "description": "Il s'ouvre à nouveau dès que la connexion est rétablie. Le menu indique les éléments qui fonctionnent désormais."
     },
     "unlock": {
       "title": "Ouvrir sans connexion Internet",
@@ -6298,6 +6396,30 @@
       "offTitle": "Rendre les numéros de reçu ?",
       "offDescription": "Les numéros non utilisés ne sont jamais réutilisés. L'établissement peut les consulter dans la rubrique « Paramètres », sous « Numérotation », ce qui permet d'expliquer cette lacune.",
       "offAction": "Donner en retour"
+    },
+    "requests": {
+      "learner_class": "Changement de classe",
+      "learner_status": "Changement de statut",
+      "guardian_add": "Nouveau tuteur",
+      "guardian_remove": "Guardian supprimé",
+      "learner_photo": "Nouvelle photo",
+      "announcement": "Nouvelle annonce",
+      "invoice": "Nouvelle facture",
+      "results": "Résultats à publier"
+    },
+    "onItsWay": {
+      "title": "En cours d'envoi",
+      "description": "La version précédente est en cours d'envoi à l'école. Réessayez dans quelques instants."
+    },
+    "sent": {
+      "title": "Envoyé depuis cet appareil",
+      "description": "Voici les dernières modifications que l'école a reçues de votre part.",
+      "at": "Envoyé le {time}",
+      "all": "Tout afficher {count}"
+    },
+    "readOnly": {
+      "title": "Pas d'Internet",
+      "description": "Vous voyez ce qui a été chargé en dernier. Pour modifier quelque chose ici, il faut être connecté."
     }
   },
   "schoolMenu": {

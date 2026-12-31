@@ -20,6 +20,29 @@ export interface NoteStorage {
   setItem: (key: string, value: string) => void;
 }
 
+function readNotes(storage: NoteStorage): Notes | null {
+  try {
+    const kept = JSON.parse(storage.getItem(KEY) ?? "") as Notes;
+    return kept.device_id && kept.people
+      ? kept
+      : null;
+  }
+  catch {
+    // Nothing there yet.
+    return null;
+  }
+}
+
+/** Which device this is, for the school. Made the first time somebody asks. */
+export function deviceId(storage: NoteStorage): string {
+  const notes = readNotes(storage) ?? {
+    device_id: uuidv7(),
+    people: {},
+  };
+  storage.setItem(KEY, JSON.stringify(notes));
+  return notes.device_id;
+}
+
 /** The receipt numbers set aside for one person on this device. */
 export function createReceipts({ owner, storage, locked, read, write }: {
   owner: string;
@@ -30,19 +53,10 @@ export function createReceipts({ owner, storage, locked, read, write }: {
 }) {
   const alone = <T>(work: () => Promise<T>) => locked(`athena-receipts-${owner}`, work);
 
-  function notes(): Notes {
-    try {
-      const kept = JSON.parse(storage.getItem(KEY) ?? "") as Notes;
-      if (kept.device_id && kept.people) return kept;
-    }
-    catch {
-      // Nothing there yet.
-    }
-    return {
-      device_id: uuidv7(),
-      people: {},
-    };
-  }
+  const notes = (): Notes => readNotes(storage) ?? {
+    device_id: uuidv7(),
+    people: {},
+  };
   const own = () => notes().people[owner] ?? { schools: [], spent: [] };
 
   function change(edit: (mine: Notes["people"][string]) => Notes["people"][string]) {

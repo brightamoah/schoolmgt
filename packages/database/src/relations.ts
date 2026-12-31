@@ -319,6 +319,20 @@ export const relations = defineRelations(schema, r => ({
       to: r.roles.id,
     }),
   },
+  devices: {
+    user: r.one.users({
+      from: r.devices.userId,
+      to: r.users.id,
+      optional: false,
+    }),
+  },
+  refusedChanges: {
+    user: r.one.users({
+      from: r.refusedChanges.userId,
+      to: r.users.id,
+      optional: false,
+    }),
+  },
   sessions: {
     tenant: r.one.tenants({
       from: r.sessions.tenantId,

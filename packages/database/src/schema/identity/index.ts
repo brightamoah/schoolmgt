@@ -1,3 +1,4 @@
+export * from "./devices";
 export * from "./invitations";
 export * from "./platformAdmins";
 export * from "./positions";

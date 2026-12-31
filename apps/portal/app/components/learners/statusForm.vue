@@ -15,7 +15,7 @@ const open = defineModel<boolean>("open", { default: false });
 
 const { t } = useI18n();
 const terms = useAcademicTerms();
-const { showResult } = useServerToast();
+const save = useSaveRequest();
 
 const status = ref<LearnerStatus>("active");
 const effectiveOn = ref<string>(todayIsoDate());
@@ -46,12 +46,24 @@ async function submit() {
   pending.value = true;
   errorMessage.value = "";
   try {
-    const result = await $fetch<LearnerResponse>(`/api/learners/${learner.id}/status`, {
+    const saved = await save.submit<LearnerResponse>(`place:${learner.id}`, {
+      action: "learner_status",
       method: "POST",
+      path: `/api/learners/${learner.id}/status`,
       body: { status: status.value, effective_on: effectiveOn.value || null, reason: reason.value },
+      institution_id: learner.institution_id,
+      learner_id: learner.id,
+      name: learnerFullName(learner),
+      detail: t(`learners.statuses.${status.value}`),
+      open: `/learners/${learner.id}`,
     });
-    showResult(result);
-    emit("saved", result.data);
+    if (saved.state === "refused") {
+      errorMessage.value = saved.description;
+      return;
+    }
+    emit("saved", saved.state === "sent" && saved.result
+      ? saved.result.data
+      : learner);
     open.value = false;
   }
   catch (error) {

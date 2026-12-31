@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { apiEnvelopeSchema, compiled, institutionScopeSchema, isoDateSchema, optionalTextSchema, uuidV7Schema } from "../common";
 import { learnerSexSchema } from "../student/learners";
+import { optionalChangeField } from "../system/deviceChange";
 import { assessmentActorSchema } from "./assessments";
 import { componentKindSchema, gradeBandSchema, resultStatusSchema } from "./grading";
 
@@ -67,10 +68,14 @@ export const classResultsWithTenantQuerySchema = z.object({
   academic_period_id: uuidV7Schema,
 });
 
-export const publishResultsRequestSchema = z.object(classResultsFields);
+export const publishResultsRequestSchema = z.object({
+  ...classResultsFields,
+  ...optionalChangeField,
+});
 export type PublishResultsInput = z.infer<typeof publishResultsRequestSchema>;
 
 export const publishResultsWithTenantRequestSchema = z.object({
+  ...optionalChangeField,
   ...institutionScopeSchema.shape,
   ...assessmentActorSchema.shape,
   class_group_id: uuidV7Schema,
@@ -117,6 +122,9 @@ export const classResultsSchema = z.object({
 export type ClassResults = z.infer<typeof classResultsSchema>;
 
 export const classResultsResponseSchema = apiEnvelopeSchema(classResultsSchema);
+export const publishedResultsResponseSchema = classResultsResponseSchema.extend({
+  repeated: z.boolean(),
+});
 
 // ---------------------------------------------------------------------------------------------
 // Report card

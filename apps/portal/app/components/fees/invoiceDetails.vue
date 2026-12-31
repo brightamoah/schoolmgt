@@ -227,7 +227,7 @@ function paid() {
         v-if="can('finance.manage')"
         v-model:open="emailOpen"
         :institution="institution"
-        :selection="{ kind: 'chosen', invoice_ids: [invoice.id] }"
+        :target="{ of: 'invoices', selection: { kind: 'chosen', invoice_ids: [invoice.id] } }"
       />
 
       <FeesPaymentForm

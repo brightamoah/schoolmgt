@@ -1,5 +1,6 @@
+import type { DeviceChange } from "@athena/contracts";
 import type { RequestEvent } from "nuxt/server";
-import { learnerPhotoResponseSchema } from "@athena/contracts";
+import { changeToQuery, learnerPhotoResponseSchema } from "@athena/contracts";
 
 /** Short, because access can be taken away: the browser asks again after this many seconds. */
 const PHOTO_CACHE_SECONDS = 300;
@@ -17,11 +18,22 @@ export async function sendLearnerPhoto(event: RequestEvent, path: string, tenant
 }
 
 /** Stores a new photo, or removes the current one when there is no file. */
-export function changeLearnerPhoto(event: RequestEvent, tenantId: string, id: string, file: Uint8Array<ArrayBuffer> | null) {
+export function changeLearnerPhoto(
+  event: RequestEvent,
+  session: { tenant: { id: string }; user: { id: string } },
+  id: string,
+  file: Uint8Array<ArrayBuffer> | null,
+  change?: DeviceChange,
+) {
+  const query = new URLSearchParams({
+    tenant_id: session.tenant.id,
+    actor_user_id: session.user.id,
+    ...changeToQuery(change),
+  });
   return callService(
     event,
     "ACADEMIC",
-    photoPath(`learners/${encodeId(id)}`, tenantId),
+    `/internal/v1/student/learners/${encodeId(id)}/photo?${query}`,
     file
       ? { method: "PUT", file }
       : { method: "DELETE" },

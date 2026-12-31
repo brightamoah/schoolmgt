@@ -470,6 +470,7 @@ export async function createInvoice(db: DbClient, input: CreateInvoiceRequest & 
   const [id] = await insertInvoices(db, [
     {
       values: {
+        ...(input.id && { id: input.id }),
         tenantId,
         institutionId: input.institution_id,
         learnerId: input.learner_id,

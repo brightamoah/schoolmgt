@@ -1,9 +1,9 @@
-import type { Learner } from "@athena/contracts";
-import { endEnrolmentWithTenantRequestSchema, enrolmentParamsSchema, learnerResponseSchema } from "@athena/contracts";
+import { endEnrolmentWithTenantRequestSchema, enrolmentParamsSchema, savedLearnerResponseSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { closeEnrolment, findEnrolment } from "../../../../../../../../queries/student/enrolments";
+import { isRepeated } from "../../../../../../../../utils/changes";
 import { getDatabase } from "../../../../../../../../utils/db";
 import { today } from "../../../../../../../../utils/enrolmentRules";
 import { studentErrors } from "../../../../../../../../utils/errors";
@@ -25,13 +25,16 @@ defineRouteMeta({
   },
 });
 
-export default defineHandler(async (event): Promise<{ data: Learner }> => {
+export default defineHandler(async (event) => {
   const { id, enrolment_id: enrolmentId } = await getValidatedRouterParams(event, enrolmentParamsSchema.parse);
   const input = await readValidatedBody(event, endEnrolmentWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const tenantId = input.tenant_id;
 
-  const learner = await withTenant(db, tenantId, async (tx) => {
+  const result = await withTenant(db, tenantId, async (tx) => {
+    if (await isRepeated(tx, tenantId, "learner_class", input, id)) {
+      return { data: await loadLearner(tx, tenantId, id, true), repeated: true };
+    }
     const enrolment = await findEnrolment(tx, tenantId, id, enrolmentId);
     if (!enrolment) throw studentErrors.enrolmentNotFound();
 
@@ -44,8 +47,8 @@ export default defineHandler(async (event): Promise<{ data: Learner }> => {
       reason: input.reason,
     });
     if (!closed) throw studentErrors.enrolmentClosed();
-    return loadLearner(tx, tenantId, id, true);
+    return { data: await loadLearner(tx, tenantId, id, true), repeated: false };
   });
 
-  return learnerResponseSchema.parse({ data: learner });
+  return savedLearnerResponseSchema.parse(result);
 });

@@ -123,6 +123,7 @@ export const auditActionSchema = z.enum([
   "fees_invoices_export_get",
   "fees_invoices_post",
   "fees_reminders_post",
+  "fees_payments_email_post",
   "fees_payments_post",
   "fees_payments_reverse_post",
   "fees_receipts_release_post",
@@ -157,6 +158,8 @@ export const auditActionSchema = z.enum([
   "organisation_positions_move_post",
   "organisation_positions_post",
   "organisation_positions_put",
+  "people_devices_delete",
+  "people_devices_put",
   "organisation_positions_starter_post",
   "people_invitations_post",
   "people_invitations_put",
@@ -185,8 +188,12 @@ export type AuditAction = z.infer<typeof auditActionSchema>;
 
 /** Changing routes the portal does not record itself, with the reason. */
 export const auditSkipped: Readonly<Record<string, string>> = {
+  account_device_post: "A device says that it is in use; nothing in the school changes.",
+  account_refused_post: "Reports a change that was not saved.",
+  account_refused_settled_post: "The change itself is recorded when it is saved.",
   account_two_factor_start_post: "Nothing changes until the code is confirmed.",
   admissions_track_post: "Only reads.",
+  auth_device_check_post: "Only reads.",
   auth_forgot_password_post: "Anyone can ask for a link; the reset itself is recorded.",
   auth_invitation_accept_post: "No session yet; the first sign-in is recorded.",
   auth_invitation_preview_post: "Only reads.",
@@ -199,6 +206,7 @@ export const auditSkipped: Readonly<Record<string, string>> = {
   drafts_delete: "A draft is private and nothing in the school changes.",
   drafts_put: "A draft is private and nothing in the school changes.",
   fees_invoices_email_preview_post: "Only reads.",
+  fees_payments_email_preview_post: "Only reads.",
   learners_import_check_post: "Only reads.",
   learners_import_compare_post: "Only reads.",
   platform_auth_forgot_password_post: "Anyone can ask for a link; the new password is in the console's own log.",

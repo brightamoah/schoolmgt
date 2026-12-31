@@ -17,6 +17,8 @@ const content = useTemplateRef<HTMLElement>("content");
 const scrollContainer = computed<HTMLElement | null>(() =>
   content.value?.closest<HTMLElement>("[data-slot=body]") ?? null);
 const route = useRoute();
+const { online } = useOffline();
+const readsOnly = computed<boolean>(() => !online.value && onlyReadsOffline(route.name));
 watch(() => route.path, () => {
   scrollContainer.value?.scrollTo({ top: 0 });
 }, { flush: "post" });
@@ -219,6 +221,15 @@ watch(sidebarGroupOpenValues, (next, prev) => {
           <div
             id="page-notices"
             class="empty:hidden space-y-3"
+          />
+
+          <UAlert
+            v-if="readsOnly"
+            color="warning"
+            variant="subtle"
+            icon="i-lucide-cloud-off"
+            :title="t('offline.readOnly.title')"
+            :description="t('offline.readOnly.description')"
           />
 
           <slot />

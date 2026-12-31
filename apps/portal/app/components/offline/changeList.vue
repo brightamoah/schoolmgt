@@ -1,14 +1,15 @@
 <script lang="ts" setup>
-import type { KnownChange, LearnerQueued, MarksQueued, RegisterQueued } from "~/composables/useOffline";
+import type { GuardianQueued, KnownChange, LearnerQueued, MarksQueued, RegisterQueued } from "~/composables/useOffline";
 import type { PaymentChange } from "~/lib/device/paymentChange";
 import type { QueuedChange } from "~/lib/device/queue";
+import type { RequestChange } from "~/lib/device/requestChange";
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const confirm = useConfirm();
 const { changes, sending, online, send, discard, newPayments } = useOffline();
 
-const resolving = ref<RegisterQueued | MarksQueued | LearnerQueued | null>(null);
+const resolving = ref<RegisterQueued | MarksQueued | LearnerQueued | GuardianQueued | null>(null);
 const resolverOpen = computed<boolean>({
   get: () => resolving.value !== null,
   set: (open) => {
@@ -21,6 +22,11 @@ const looks = {
   refused: { icon: "i-lucide-circle-alert", text: "text-error" },
   conflict: { icon: "i-lucide-git-compare-arrows", text: "text-warning" },
 } as const;
+
+const conflictText: Record<string, string> = {
+  learner: "offline.changes.learnerConflict",
+  guardian: "offline.changes.guardianConflict",
+};
 
 /** Every kind of change that can wait here. */
 const known = (change: QueuedChange) => change as KnownChange;
@@ -36,41 +42,14 @@ function held(change: QueuedChange): boolean {
   return changes.value.some(other => other.id !== change.id && other.state !== "waiting" && records.includes(other.target));
 }
 
-function name(item: QueuedChange): string {
-  const change = known(item);
-  if (change.kind === "marks") {
-    const { title, class_name, course_name } = change.payload;
-    return [title, class_name, course_name].join(" · ");
-  }
-  if (change.kind === "assessment") {
-    const { title, class_name, course_name } = change.payload.assessment;
-    return [title, class_name, course_name].join(" · ");
-  }
-  if (change.kind === "admission") {
-    const { learner } = change.payload;
-    return [
-      learnerFullName(learner),
-      learner.current_enrolment?.class_name,
-    ].filter(Boolean).join(" · ");
-  }
-  if (change.kind === "learner") return change.payload.name;
-  if (change.kind === "payment") {
-    const { payment } = change.payload;
-    return [
-      payment.learner.name,
-      formatMoney(payment.amount_minor, payment.currency, locale.value),
-    ].join(" · ");
-  }
-  const { class_name, date, session } = change.payload;
-  return [
-    class_name,
-    formatDay(date, locale.value),
-    ...(session === "daily"
-      ? []
-      : [
-          t(`attendance.sessions.${session}`),
-        ]),
-  ].join(" · ");
+const name = (change: QueuedChange) => changeName(change, t, locale.value);
+function label(change: QueuedChange) {
+  return t(changeLabelKey({
+    kind: change.kind,
+    action: change.kind === "request"
+      ? (change.payload as RequestChange).action
+      : undefined,
+  }));
 }
 
 function link(item: QueuedChange): string {
@@ -82,6 +61,8 @@ function link(item: QueuedChange): string {
   }
   if (change.kind === "marks") return localePath(`/assessment/${change.payload.assessment_id}`);
   if (change.kind === "admission" || change.kind === "learner") return localePath(`/learners/${change.target}`);
+  if (change.kind === "request") return localePath(change.payload.open);
+  if (change.kind === "guardian") return localePath(`/learners/${change.payload.learner_id}?tab=guardians`);
   if (change.kind === "payment") {
     return localePath({
       path: "/fees/receipt",
@@ -106,6 +87,9 @@ function lost(change: QueuedChange): string {
     : t("offline.discard.admission");
 }
 
+/** What was refused is corrected in its own form; a request is made again on the page it opens. */
+const corrects = (change: QueuedChange) => change.state === "refused" && change.kind !== "request";
+
 async function remove(change: QueuedChange) {
   const confirmed = await confirm({
     type: "delete",
@@ -113,7 +97,7 @@ async function remove(change: QueuedChange) {
     description: lost(change),
     details: [
       {
-        label: t(`offline.changes.${known(change).kind}`),
+        label: label(change),
         value: name(change),
       },
     ],
@@ -144,12 +128,12 @@ async function remove(change: QueuedChange) {
           <div class="min-w-0 space-y-0.5">
             <p class="font-medium text-highlighted">
               {{ name(change) }}
-              <span class="font-normal text-muted">· {{ t(`offline.changes.${known(change).kind}`) }}</span>
+              <span class="font-normal text-muted">· {{ label(change) }}</span>
             </p>
 
             <p class="text-sm text-muted">
               <template v-if="change.state === 'conflict'">
-                {{ t(change.kind === "learner" ? "offline.changes.learnerConflict" : "offline.changes.conflict") }}
+                {{ t(conflictText[change.kind] ?? "offline.changes.conflict") }}
               </template>
 
               <template v-else-if="change.problem">
@@ -176,15 +160,15 @@ async function remove(change: QueuedChange) {
             v-if="change.state === 'conflict'"
             :label="t('offline.changes.choose')"
             size="sm"
-            @click="resolving = change as RegisterQueued | MarksQueued | LearnerQueued"
+            @click="resolving = change as RegisterQueued | MarksQueued | LearnerQueued | GuardianQueued"
           />
 
           <UButton
             v-else
-            :label="t(change.state === 'refused' ? 'offline.changes.correct' : 'offline.changes.open')"
+            :label="t(corrects(change) ? 'offline.changes.correct' : 'offline.changes.open')"
             :to="link(change)"
-            :color="change.state === 'refused' ? 'primary' : 'neutral'"
-            :variant="change.state === 'refused' ? 'solid' : 'outline'"
+            :color="corrects(change) ? 'primary' : 'neutral'"
+            :variant="corrects(change) ? 'solid' : 'outline'"
             size="sm"
           />
 
@@ -214,6 +198,12 @@ async function remove(change: QueuedChange) {
 
     <OfflineLearnerConflict
       v-if="resolving?.kind === 'learner'"
+      v-model:open="resolverOpen"
+      :change="resolving"
+    />
+
+    <OfflineGuardianConflict
+      v-else-if="resolving?.kind === 'guardian'"
       v-model:open="resolverOpen"
       :change="resolving"
     />

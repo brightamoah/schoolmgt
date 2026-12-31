@@ -23,6 +23,19 @@ const { data, status, error, refresh } = useCachedFetch<{ data: LearnerAccount }
 const account = computed<LearnerAccount | null>(() => data.value?.data ?? null);
 const loading = computed<boolean>(() => (status.value === "pending" || status.value === "idle") && !data.value);
 
+const { requestsOf } = useOffline();
+/** Invoices written on this device that the school does not have yet. */
+const unsent = computed(() => requestsOf(["invoice"], learnerId).map(({ id, state, payload, problem }) => ({
+  id,
+  state,
+  title: t("offline.requests.invoice"),
+  description: problem?.description ?? payload.detail ?? payload.name,
+  to: localePath("/settings/offline"),
+})));
+watch(() => unsent.value.length, (now, before) => {
+  if (now < before) void refresh();
+});
+
 const paymentOpen = ref<boolean>(false);
 const invoiceOpen = ref<boolean>(false);
 const changeOpen = ref<boolean>(false);
@@ -107,6 +120,12 @@ function receiptLink(payment: Payment) {
       key="content"
       class="space-y-6"
     >
+      <OfflineWaitingList
+        v-if="unsent.length > 0"
+        :title="t('learners.offline.unsent')"
+        :items="unsent"
+      />
+
       <div class="flex flex-wrap items-center justify-end gap-2">
         <UButton
           v-if="account.invoices.length > 0"

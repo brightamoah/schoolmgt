@@ -1,8 +1,9 @@
-import { createInvoiceWithContextRequestSchema, invoiceDetailResponseSchema } from "@athena/contracts";
+import { createInvoiceWithContextRequestSchema, savedInvoiceResponseSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { readValidatedBody } from "nitro/h3";
 import { createInvoice, loadInvoice } from "../../../../../utils/billing";
+import { isRepeated } from "../../../../../utils/changes";
 import { getDatabase } from "../../../../../utils/db";
 
 defineRouteMeta({
@@ -21,9 +22,12 @@ defineRouteMeta({
 export default defineHandler(async (event) => {
   const input = await readValidatedBody(event, createInvoiceWithContextRequestSchema.parse);
   const db = getDatabase(event);
-  const data = await withTenant(db, input.tenant_id, async (tx) => {
+  const result = await withTenant(db, input.tenant_id, async (tx) => {
+    if (input.id && await isRepeated(tx, input.tenant_id, "invoice", input, input.id)) {
+      return { data: await loadInvoice(tx, input.tenant_id, input.id, input.today), repeated: true };
+    }
     const id = await createInvoice(tx, input);
-    return loadInvoice(tx, input.tenant_id, id, input.today);
+    return { data: await loadInvoice(tx, input.tenant_id, id, input.today), repeated: false };
   });
-  return invoiceDetailResponseSchema.parse({ data });
+  return savedInvoiceResponseSchema.parse(result);
 });

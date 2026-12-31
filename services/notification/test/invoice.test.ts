@@ -2,7 +2,7 @@ import type { MailInvoice } from "@athena/contracts";
 import { Buffer } from "node:buffer";
 import { DEFAULT_INVOICE_DESIGN, mailInvoiceSchema, queueMailRequestSchema } from "@athena/contracts";
 import { describe, expect, it } from "vitest";
-import { invoiceFileName } from "../src/utils/invoiceWords";
+import { documentFileName } from "../src/utils/invoiceWords";
 import { createMailBuilder, mailSubject, storedMail } from "../src/utils/mailContent";
 import { invoicePdf } from "../src/utils/pdf/invoice";
 import { readJpeg } from "../src/utils/pdf/jpeg";
@@ -169,7 +169,7 @@ describe("invoice email", () => {
 
   it("keeps the file name safe for a mail header", () => {
     const { invoice } = invoiceMail({ invoice_number: "A\"\r\nBcc: x/1" });
-    expect(invoiceFileName(invoice)).toMatch(/^[\w.-]+\.pdf$/);
+    expect(documentFileName(invoice.invoice_number, invoice.learner.name, "invoice")).toMatch(/^[\w.-]+\.pdf$/);
   });
 
   it("is only queued with its invoice", () => {

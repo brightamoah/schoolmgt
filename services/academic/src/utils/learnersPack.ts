@@ -1,7 +1,7 @@
 import type { LearnersPackPage } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { LEARNERS_PER_ANSWER } from "@athena/contracts";
-import { listLearnersForDevice, listOpenClasses } from "../queries/student/offline";
+import { listHealthNotes, listLearnersForDevice, listOpenClasses } from "../queries/student/offline";
 import { toLearner } from "./studentMappers";
 
 /**
@@ -10,7 +10,7 @@ import { toLearner } from "./studentMappers";
  */
 export async function loadLearnersPage(
   db: DbClient,
-  input: { tenant_id: string; institution_id: string; actor_user_id: string; every_learner: boolean; after?: string | undefined },
+  input: { tenant_id: string; institution_id: string; actor_user_id: string; every_learner: boolean; health: boolean; after?: string | undefined },
 ): Promise<LearnersPackPage> {
   const { tenant_id: tenantId, institution_id: institutionId, every_learner: everyLearner, after } = input;
   const page: LearnersPackPage = {
@@ -46,9 +46,14 @@ export async function loadLearnersPage(
       year_closed: false,
     }));
   }
-  page.learners = learners.map((row) => {
-    const { health: _health, ...learner } = toLearner({ ...row, medicalNotes: null, specialNeeds: null }, false);
-    return learner;
-  });
+  const notes = input.health
+    ? new Map((await listHealthNotes(db, tenantId, learners.map(learner => learner.id))).map(({ id, ...note }) => [id, note]))
+    : null;
+  page.learners = learners.map(row => toLearner({
+    ...row,
+    medicalNotes: null,
+    specialNeeds: null,
+    ...notes?.get(row.id),
+  }, notes !== null));
   return page;
 }

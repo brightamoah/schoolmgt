@@ -237,6 +237,7 @@ test mode on local and staging. Open foundation items are in [Phase 2 status](ph
 | Configure discounts/scholarships  | Finance admin    | 🟡     | Discount on one or many invoices with a reason; schemes with rules: stage 3 |
 | Issue an invoice                  | Billing officer  | 🔵     | Numbered in the school's own format; never issued twice for the same fees |
 | Email an invoice                  | Finance          | 🔵     | One, several or all that match a filter, to the guardians who pay, with the invoice attached as a PDF |
+| Email a receipt | Finance | 🔵 | One, several or all that match a filter, to the guardians who pay, as a PDF in the school's receipt design; reversed payments are left out |
 | View/print an invoice             | Guardian/learner | 🔵     | Exports in the school's own design, for staff and families; downloads as PDF |
 | Design the invoice | Finance admin | 🔵 | Fees › Invoice design: layout, paper, amount colours, payment instructions, live preview |
 | See fee charts and what is behind them | Finance | 🔵 | Fees overview: click a part of a chart to list it |
@@ -387,13 +388,14 @@ Used by every module. Stage 1 of the [feature roadmap](../roadmap/feature-roadma
 
 | Action | Persona | Status | Notes |
 | ------ | ------- | ------ | ----- |
-| Open and install the app without internet | All | 🟡 | People who take registers, enter marks, see learners or receive payments; attendance, assessments, timetable, learners, classes and payments |
-| Read own data without internet | All | 🟡 | Registers, this term's marks of the subjects somebody teaches, this and next week's timetable, current learners without health notes, balances |
-| Save changes without internet and send them later | All | 🟡 | Registers, new assessments, marks, new learners, learner details and payments; unfinished forms keep a draft on the server |
-| See what waits, was sent or was refused | All | 🟡 | Header and Settings › Offline show what waits or was refused; no list of what was sent |
-| Settle a conflict between two changes | Staff | 🟡 | Registers and marks: per learner, your mark or theirs; learner details: per field |
+| Open and install the app without internet | All | 🔵 | Everybody with work on the pages that open offline, and families; pages about setup, people and settings need internet |
+| Read own data without internet | All | 🔵 | Registers, marks, results, timetable, calendar, learners, classes, balances, fee setup, announcements, and the Family page without absences |
+| Save changes without internet and send them later | All | 🔵 | Registers, assessments, marks, learners with class, status, guardians and photo, payments, single invoices, new announcements, publishing results |
+| See what waits, was sent or was refused | All | 🔵 | Header and Settings › Offline, with the last 50 changes sent; administrators see refused changes in People › Devices |
+| Settle a conflict between two changes | Staff | 🔵 | Registers and marks: per learner; learner and guardian details: per field |
 | Unlock the app offline on a shared device | All | 🔵 | 6-digit PIN per person and device, works 7 days without contact |
-| Clear a lost device | Admin | ⬜ | Stage 1, part A; people can clear the device they are using |
+| Clear a lost device | Admin | 🔵 | People › Devices; the data goes the next time the device has internet |
+| Allow health notes on a device | Admin | 🔵 | People › Devices, per person and device |
 | Collect cash offline with final receipt numbers | Cashier | 🔵 | Numbers set aside per device in Settings › Offline; unused ones are listed in Settings › Numbering |
 | Design a request form and its approval steps | Admin | ⬜ | Stage 1, part B |
 | Send, approve and follow a request | Staff/guardian | ⬜ | Stage 1, part B |
@@ -460,7 +462,7 @@ An action may be marked ✅ only when all of the following exist:
 
 The order of features is in the [feature roadmap](../roadmap/feature-roadmap.md). Next:
 
-1. Stage 1, part A: working offline. Registers, assessments, marks, the timetable, learners and payments are built; next: the school calendar and everything else that is read.
+1. Stage 1, part A: working offline. Built; `pnpm test:offline` tries it in a browser. Next: part B, the shared building blocks.
 2. Stage 1, part B: modules per school, different roles in different schools (access per school is built), requests, documents, letters, consent, notifications.
 3. Stage 2: staff records and IDs, contracts, leave and staff self-service.
 

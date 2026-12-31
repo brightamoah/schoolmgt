@@ -1,4 +1,6 @@
+import type { DeviceChange, Learner } from "@athena/contracts";
 import type { RequestEvent } from "nuxt/server";
+import { changeToQuery, savedLearnerResponseSchema } from "@athena/contracts";
 
 type StudentRequest = {
   method: "GET" | "POST" | "PUT" | "DELETE";
@@ -45,4 +47,40 @@ export function studentRequest<T>(
     },
     parse,
   );
+}
+
+/**
+ * Changes something about a learner, for a route that may get a change from a device late and more than once.
+ * Answers with the learner; a repeated change is not recorded again.
+ */
+export async function changeLearner(
+  event: RequestEvent,
+  session: { tenant: { id: string }; user: { id: string } },
+  request: { method: "POST" | "PUT" | "DELETE"; path: string; body?: Record<string, unknown> },
+  change: DeviceChange | undefined,
+): Promise<{ data: Learner }> {
+  assertOwnChange(change, session.user.id);
+  const actor = { actor_user_id: session.user.id };
+  const { data, repeated } = await studentRequest(
+    event,
+    session.tenant.id,
+    request.method === "DELETE"
+      ? {
+          ...request,
+          query: {
+            ...actor,
+            ...changeToQuery(change),
+          },
+        }
+      : {
+          ...request,
+          body: {
+            ...request.body,
+            ...actor,
+          },
+        },
+    payload => savedLearnerResponseSchema.parse(payload),
+  );
+  if (repeated) markRepeated(event);
+  return { data };
 }

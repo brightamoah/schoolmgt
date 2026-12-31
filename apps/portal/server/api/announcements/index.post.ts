@@ -1,4 +1,4 @@
-import { announcementInputSchema, announcementResponseSchema } from "@athena/contracts";
+import { announcementInputSchema, savedAnnouncementResponseSchema } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
 
@@ -13,8 +13,9 @@ export default defineHandler(async (event) => {
   const session = await requirePermission(event, "announcements.manage");
   const input = await readValidatedBody(event, announcementInputSchema.parse);
   await requireInstitution(event, session.tenant.id, input.institution_id);
+  assertOwnChange(input.change, session.user.id);
 
-  return announcementRequest(
+  const { data, repeated } = await announcementRequest(
     event,
     session.tenant.id,
     {
@@ -22,6 +23,8 @@ export default defineHandler(async (event) => {
       path: "",
       body: { ...input, actor_user_id: session.user.id },
     },
-    payload => announcementResponseSchema.parse(payload),
+    payload => savedAnnouncementResponseSchema.parse(payload),
   );
+  if (repeated) markRepeated(event);
+  return { data };
 });

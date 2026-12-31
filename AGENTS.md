@@ -336,7 +336,7 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     answer. An email about a school carries that school's name (`institution.name`), not the organisation's; only account mail
     (passwords, verification) uses the organisation. Addresses stay on the server. Say that emails are on their way, never that they arrived.
     An invoice is drawn by `invoiceSheet.vue` on screen and by `services/notification/src/utils/pdf/invoice.ts` in
-    emails: change both together. Emails greet first (`greetingHtml()`), then say why they were sent, then give a short
+    emails, a receipt by `receipt.vue` and `pdf/receipt.ts`: change both together. Emails greet first (`greetingHtml()`), then say why they were sent, then give a short
     summary; full details belong in the attached document. Fonts are `FONT` in `emailLayout.ts`. Invoice and receipt numbers only come from `takeNumbers()`.
 43. **Scripts and connections to other addresses need the content security policy**
     (`server/utils/contentSecurity.ts`). Never add `'unsafe-inline'` to `script-src`.
@@ -365,6 +365,8 @@ stage 1 of `docs/plans/roadmap/feature-roadmap.md`. Registers, marks, learners a
    `openStore.ts` the only one that chooses a store. Pages use `useOffline()`. Another store has to pass `test/device/storeContract.ts`.
 9. **A page that opens offline** is added to `opensOffline()` (`app/utils/appFiles.ts`), to `STARTS` in `modules/offlineFiles.ts` and to
    the icon scan in `nuxt.config.ts`; its reads go in `KEPT_PATHS` (`app/lib/device/answers.ts`), with every filter written out.
+10. **Changes that need no joining use `useSaveRequest()`** with an action from `REQUEST_ACTIONS`; `needs` holds one back until others arrived.
+    Run `pnpm test:offline` after changing anything offline, and add a journey to `apps/portal/test/offline/run.mjs` for a new kind.
 
 ## Hand-drawn illustrations and doodles
 

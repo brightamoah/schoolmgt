@@ -4,6 +4,7 @@ import type { Jpeg } from "./jpeg";
 import type { TextStyle } from "./writer";
 import { amountColors, formatMoney } from "@athena/contracts";
 import { formatDate, learnerFacts, lineAmount } from "../invoiceWords";
+import { BODY, fit, INK, isLight, LINE, MUTED } from "./parts";
 import { PdfWriter } from "./writer";
 
 const PAPER: Record<PaperSize, { width: number; height: number; em: number }> = {
@@ -12,23 +13,8 @@ const PAPER: Record<PaperSize, { width: number; height: number; em: number }> = 
   letter: { width: 612, height: 792, em: 9.75 },
 };
 const MARGIN = 34;
-const INK = "#18181b";
-const BODY = "#3f3f46";
-const MUTED = "#71717b";
-const LINE = "#e4e4e7";
 const SURFACE = "#f4f4f5";
 const ZEBRA = "#fafafa";
-
-/** Whether dark text reads better than white on this colour. */
-function isLight(hex: string): boolean {
-  const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((at) => {
-    const channel = Number.parseInt(hex.slice(at, at + 2), 16) / 255;
-    return channel <= 0.04045
-      ? channel / 12.92
-      : ((channel + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue > 0.25;
-}
 
 /**
  * The invoice as a PDF in the school's design. It follows `components/fees/invoiceSheet.vue` in the portal: change
@@ -143,7 +129,7 @@ export function invoicePdf(mail: MailInvoice, schoolColor: string, picture: Jpeg
     const factValue: TextStyle = { size: em * 0.95, bold: true, color: INK };
 
     const nameLines = pdf.wrap(invoice.learner.name, leftWidth, nameStyle);
-    const lFacts = learnerFacts(invoice);
+    const lFacts = learnerFacts(invoice.learner);
     const leftHeight = pad * 2 + micro.size * 1.5 + nameLines.length * nameStyle.size * 1.3 + lFacts.length * em * 1.45;
     const showBalance = design.show_balance;
     const rightHeight = pad * 2 + em * 3.4 + (showBalance
@@ -416,7 +402,7 @@ export function invoicePdf(mail: MailInvoice, schoolColor: string, picture: Jpeg
     paragraph(["Invoice for"], label);
     paragraph(pdf.wrap(invoice.learner.name, width * 0.58, name), name);
     y += em * 0.2;
-    for (const [title, value] of learnerFacts(invoice)) {
+    for (const [title, value] of learnerFacts(invoice.learner)) {
       pdf.text(`${title}  `, left, y + em, { size: em, color: MUTED });
       pdf.text(value, left + pdf.measure(`${title}  `, { size: em }), y + em, { size: em, color: INK, bold: true });
       y += em * 1.5;
@@ -515,9 +501,4 @@ export function invoicePdf(mail: MailInvoice, schoolColor: string, picture: Jpeg
       paragraph(lines, note, paper.width / 2, "center");
     }
   }
-}
-
-function fit(picture: Jpeg, maxWidth: number, maxHeight: number) {
-  const scale = Math.min(maxWidth / picture.width, maxHeight / picture.height);
-  return { width: picture.width * scale, height: picture.height * scale };
 }

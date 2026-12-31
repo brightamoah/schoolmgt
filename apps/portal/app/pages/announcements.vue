@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { Announcement, AnnouncementPageResponse } from "@athena/contracts";
 import type { DropdownMenuItem } from "@nuxt/ui";
+import type { RequestQueued } from "~/composables/useOffline";
 import { localDate } from "@athena/contracts";
 
 definePageMeta({
@@ -38,9 +39,27 @@ const loading = computed<boolean>(() => loadingSchool.value || (Boolean(current.
 
 const formOpen = ref<boolean>(false);
 const chosen = ref<Announcement | null>(null);
-function edit(announcement: Announcement | null) {
+const chosenUnsent = ref<RequestQueued | null>(null);
+function edit(announcement: Announcement | null, unsent: RequestQueued | null = null) {
   chosen.value = announcement;
+  chosenUnsent.value = unsent;
   formOpen.value = true;
+}
+
+const { online, requestsOf, discard } = useOffline();
+/** Written on this device; the school does not have them yet. */
+const unsent = computed<RequestQueued[]>(() =>
+  requestsOf(["announcement"]).filter(({ payload }) => payload.institution_id === institutionId.value));
+watch(() => unsent.value.length, (now, before) => {
+  if (now < before) void refresh();
+});
+async function discardUnsent(change: RequestQueued) {
+  const confirmed = await confirm({
+    type: "delete",
+    title: t("announcements.deleteTitle"),
+    description: t("announcements.deleteDescription", { title: change.payload.name }),
+  });
+  if (confirmed) await discard(change.id);
 }
 
 const emailing = ref<string>("");
@@ -83,9 +102,9 @@ async function askToSend(announcement: Announcement) {
   if (confirmed) await send(announcement);
 }
 
-async function saved(announcement: Announcement, email: boolean) {
+async function saved(announcement: Announcement | null, email: boolean) {
   await refresh();
-  if (email) await send(announcement);
+  if (announcement && email) await send(announcement);
 }
 
 async function remove(announcement: Announcement) {
@@ -148,6 +167,66 @@ function actions(announcement: Announcement): DropdownMenuItem[][] {
       />
     </div>
 
+    <section
+      v-if="canManage && unsent.length > 0"
+      class="space-y-3"
+    >
+      <h2 class="text-base font-semibold text-highlighted">
+        {{ t("learners.offline.unsent") }}
+      </h2>
+
+      <ul
+        v-auto-animate
+        class="divide-y divide-default surface"
+      >
+        <li
+          v-for="change in unsent"
+          :key="change.id"
+          class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5"
+        >
+          <div class="min-w-0 flex-1 basis-48">
+            <p class="break-words font-medium text-highlighted">
+              {{ change.payload.name }}
+            </p>
+
+            <p
+              v-if="change.problem"
+              class="text-sm text-muted"
+            >
+              {{ change.problem.description }}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <UBadge
+              :label="t(unsentUi[change.state].label)"
+              :color="unsentUi[change.state].color"
+              variant="subtle"
+              size="sm"
+            />
+
+            <UButton
+              icon="i-lucide-pencil"
+              color="neutral"
+              variant="ghost"
+              size="sm"
+              :aria-label="t('announcements.edit')"
+              @click="edit(null, change)"
+            />
+
+            <UButton
+              icon="i-lucide-trash-2"
+              color="error"
+              variant="ghost"
+              size="sm"
+              :aria-label="t('offline.discard.action')"
+              @click="discardUnsent(change)"
+            />
+          </div>
+        </li>
+      </ul>
+    </section>
+
     <div v-auto-animate>
       <AppLoadError
         v-if="schoolError || error"
@@ -184,7 +263,7 @@ function actions(announcement: Announcement): DropdownMenuItem[][] {
         >
           <AnnouncementsCard :announcement="item">
             <template
-              v-if="canManage"
+              v-if="canManage && online"
               #actions
             >
               <UDropdownMenu
@@ -233,6 +312,7 @@ function actions(announcement: Announcement): DropdownMenuItem[][] {
       :institution-id="current.id"
       :today="today"
       :announcement="chosen"
+      :unsent="chosenUnsent"
       @saved="saved"
     />
   </div>

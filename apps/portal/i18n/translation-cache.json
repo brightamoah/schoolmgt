@@ -16172,18 +16172,6 @@
       "sourceHash": "db8dfdda7fb28d2dcbe03f6373b912bf6ed3007a85fd5259e2c532b67c20ae59",
       "value": "Envoyer un e-mail à tous"
     },
-    "fees.email.title": {
-      "sourceHash": "ac92779db0b86aa01f859399214532713bff0d851c2dd1717db52217949589d5",
-      "value": "Envoyer les factures par e-mail aux tuteurs"
-    },
-    "fees.email.description": {
-      "sourceHash": "bffede99c409ddea174e0294b775fa206fe749a7fb3fb6e00423e200b511a1f0",
-      "value": "Chaque facture est envoyée au format PDF aux tuteurs chargés du paiement, ou à la personne de contact principale si personne n'est indiqué."
-    },
-    "fees.email.facts.invoices": {
-      "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
-      "value": "Factures"
-    },
     "fees.email.facts.emails": {
       "sourceHash": "373197624e9dd57819641599726081cb4c7ba6389c176616690684218688035d",
       "value": "E-mails"
@@ -16195,10 +16183,6 @@
     "fees.email.unreachable": {
       "sourceHash": "f1507a3b84c7b7ec95876cb6a85251181e29c239a348bf2bcb8675cf60c93b28",
       "value": "Aucun tuteur de ces élèves ne dispose d'une adresse e-mail"
-    },
-    "fees.email.limit": {
-      "sourceHash": "913b55bbf31b1072c6db4e60382396000ad339dcbbc286d59c879541ea2df760",
-      "value": "Seules les premières factures {limit} sont envoyées. Il y en a {count} d'autres qui correspondent : envoyez-les classe par classe."
     },
     "fees.email.note": {
       "sourceHash": "2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91",
@@ -16597,8 +16581,8 @@
       "value": "Travailler hors ligne"
     },
     "offline.description": {
-      "sourceHash": "9699755a4191fdcbd4cf1dfc8c055d5d5f05eb8965439ab63d0599ab1e698465",
-      "value": "Les registres, les notes, les élèves et les paiements fonctionnent sans connexion Internet. Ils sont envoyés dès que la connexion est rétablie."
+      "sourceHash": "424a1f7fa182bff1132b3b6f8c4d790bb924f213e872e99d734f17abbee874a6",
+      "value": "Vous pouvez continuer à travailler même sans connexion Internet : registres, notes, apprenants, paiements et bien plus encore. Les modifications seront transmises dès le rétablissement de la connexion."
     },
     "offline.saved.title": {
       "sourceHash": "ade5400f2170d79f7ea73f31931d0061eab6a8f1245a9724a8831f49a4d16ff2",
@@ -16841,8 +16825,8 @@
       "value": "Données relatives à cet appareil"
     },
     "offline.clear.sectionDescription": {
-      "sourceHash": "7f4fcd5274bee2adbea3f2ef0df2f8293dae3298fba00759f6c9ba64f8018e44",
-      "value": "Ce dont vous avez besoin pour travailler sans connexion Internet, de manière cryptée : les registres, les notes et les emplois du temps, ainsi que les informations relatives aux apprenants, aux soldes et aux numéros de reçu auxquelles votre fonction vous donne accès. En aucun cas les certificats médicaux. Supprimez-les de tout appareil que vous n'utilisez plus."
+      "sourceHash": "75e2f03866bea7253a807cd3788b464cf65508a59bb5f9b6f748f45ab432f629",
+      "value": "Tout ce dont vous avez besoin pour travailler sans Internet, de manière cryptée. Les notes de santé ne sont disponibles ici que si un administrateur l'a autorisé. Supprimez tout du contenu d'un appareil que vous n'utilisez plus."
     },
     "offline.clear.action": {
       "sourceHash": "43b9a522b0eb267db088908a156e56b10e9f48a4bb926f0fb195b040f89a4a2f",
@@ -16885,8 +16869,8 @@
       "value": "Cette page nécessite une connexion Internet"
     },
     "offline.pageNeedsInternet.description": {
-      "sourceHash": "eeebe40c22d7f7bf8e12910f3fba161f9980132cde4b7d3d53fa2ac9d3568c1e",
-      "value": "Les registres, les notes, les horaires, les élèves et les paiements s'affichent sans connexion. Les autres pages s'affichent une fois la connexion rétablie."
+      "sourceHash": "7510eecd419551f6b4a0794ad50c46ddbe605751d5bfade73d34bc3d3e0a3619",
+      "value": "Il s'ouvre à nouveau dès que la connexion est rétablie. Le menu indique les éléments qui fonctionnent désormais."
     },
     "offline.unlock.title": {
       "sourceHash": "e83bd42a9bf24201fd7fbd18ae051421ff92f7dde79783d44e74bbcb9b51d5b4",
@@ -17724,21 +17708,13 @@
       "sourceHash": "098ad2808b8031ccbddaefbe68463964b0e4e12d8b9d159a362fff272178ee40",
       "value": "Les fiches santé nécessitent une connexion Internet. Elles restent inchangées."
     },
-    "learners.form.photoLater.title": {
-      "sourceHash": "d75bd5c6a3cfdc3903f822deacb9fb5cfcbf1dbfeb8bd3a27b3f263bf0c4b51f",
-      "value": "La photo n'a pas été conservée"
-    },
-    "learners.form.photoLater.description": {
-      "sourceHash": "e2cb29dd7733ed9d8127f34dbcf1a6e2d2a95d375765f375905699e1016978ec",
-      "value": "Ajoute-le à nouveau sur la page de l'apprenant dès que tu auras une connexion Internet."
-    },
     "learners.numberLater": {
       "sourceHash": "36e1ec33359d22d417797de2f2d88c42e67bc8a185b533814ba8a071e9791ef6",
       "value": "Le numéro suit"
     },
     "learners.offline.all": {
-      "sourceHash": "825d22f67d66e145aa63692fa773b16b610c4930d0c756e22ac68343ee71f7ac",
-      "value": "Pas d'accès à Internet : vous pouvez voir la liste des apprenants actuellement enregistrés sur cet appareil. Vous pouvez ajouter des apprenants et modifier leurs informations."
+      "sourceHash": "6bea13afa709a07440f99389c6b6ebc402e4192a3c1362586e632aa881c3d8b3",
+      "value": "Pas d'accès à Internet : vous voyez les apprenants actuellement enregistrés sur cet appareil. Vous pouvez ajouter et modifier des apprenants."
     },
     "learners.offline.own": {
       "sourceHash": "3ce8787b0077b03d3a1d22738090642ebb787b8e139c58114fdd8f0462b22289",
@@ -17749,8 +17725,8 @@
       "value": "Pas encore à l'école"
     },
     "learners.offline.profile": {
-      "sourceHash": "206deec7d0b60d120e5a52c0b75c0c08fb9679c4d2f21b23772b2b01ebe54822",
-      "value": "Sans connexion Internet, vous pouvez modifier les informations. La photo, les notes médicales, les tuteurs, la classe et le statut nécessitent une connexion."
+      "sourceHash": "c5576752d5d8426bd0c994f1c29cb23b985b56995d5c3e7561bcbaac23cf87f9",
+      "value": "Sans Internet, l'accès au portail et la suppression d'une photo nécessitent une connexion. Les notes de santé ne peuvent être modifiées qu'en ligne."
     },
     "fees.payment.balanceAsOf": {
       "sourceHash": "b66c4532083ea635df1f5f07093520a3763045aad72db27d7d9b2dc67b9b9304",
@@ -17907,6 +17883,342 @@
     "apiErrors.LEARNER_ALREADY_ADDED": {
       "sourceHash": "0fc57489737c1991ec62fed46e635101a244312a873ccfbc589d920f6c8cef58",
       "value": "Cet élève est déjà inscrit à l'école. Cliquez sur son nom dans la liste pour modifier ses informations."
+    },
+    "fees.email.invoices.title": {
+      "sourceHash": "ac92779db0b86aa01f859399214532713bff0d851c2dd1717db52217949589d5",
+      "value": "Envoyer les factures par e-mail aux tuteurs"
+    },
+    "fees.email.invoices.description": {
+      "sourceHash": "bffede99c409ddea174e0294b775fa206fe749a7fb3fb6e00423e200b511a1f0",
+      "value": "Chaque facture est envoyée au format PDF aux tuteurs chargés du paiement, ou à la personne de contact principale si personne n'est indiqué."
+    },
+    "fees.email.invoices.count": {
+      "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
+      "value": "Factures"
+    },
+    "fees.email.invoices.limit": {
+      "sourceHash": "913b55bbf31b1072c6db4e60382396000ad339dcbbc286d59c879541ea2df760",
+      "value": "Seules les premières factures {limit} sont envoyées. Il y en a {count} d'autres qui correspondent : envoyez-les classe par classe."
+    },
+    "fees.email.payments.title": {
+      "sourceHash": "bd48ff0e2a2ac7225d8ab8ea9e59318fc8529764a70c13a57f0971866631c159",
+      "value": "Envoyer les reçus par e-mail aux tuteurs"
+    },
+    "fees.email.payments.description": {
+      "sourceHash": "ade87a343d77665ce2a49f7b59a08fa592bdd7334f865389ce306ae9d087aa6c",
+      "value": "Chaque reçu est envoyé au format PDF, avec le logo de l'établissement, aux tuteurs qui effectuent le paiement ou à la personne de contact principale si aucun contact n'est indiqué. Les paiements annulés ne sont pas pris en compte."
+    },
+    "fees.email.payments.count": {
+      "sourceHash": "60a627df404ab04f31238e82b09d8ec375d51ea160d65b1b76a413812dd86a7e",
+      "value": "Reçus"
+    },
+    "fees.email.payments.limit": {
+      "sourceHash": "8d128f680cde92de967613652bb69bcfce403f9ccc967d66957639db33d3ec3b",
+      "value": "Seuls les premiers reçus {limit} sont envoyés. Il y en a {count} d'autres qui correspondent : choisissez des dates plus proches pour envoyer le reste."
+    },
+    "fees.email.payments.all": {
+      "sourceHash": "e389e22f326bf2d526110abfafb2a95474a27201acf8da0f14bc86703818d7da",
+      "value": "Envoyer tous les justificatifs par e-mail"
+    },
+    "fees.email.payments.many": {
+      "sourceHash": "c550f5cae5b484d8212530e9de6f2eb6c4e0a762ada4a0cb1add8ed7d765d424",
+      "value": "Reçus par e-mail"
+    },
+    "audit.actions.fees_payments_email_post": {
+      "sourceHash": "2e8cf3ec60c32996043d3ad1f593c902a500bf9a116590f26e75aefd627afde1",
+      "value": "Envoi des reçus par e-mail aux tuteurs"
+    },
+    "toasts.done.fees_payments_email_post_sent.title": {
+      "sourceHash": "8b03b8069fc5187f514145c413a6e020d72eccbaf971756ec5efc9931e145ade",
+      "value": "Les reçus sont en cours d'envoi"
+    },
+    "toasts.done.fees_payments_email_post_sent.description": {
+      "sourceHash": "f31b903f65a030dd37f8cf9b1459e8a149dfea82ba8d14a32f52dc430cffc362",
+      "value": "Reçus : {sent}. E-mails aux tuteurs : {emails}."
+    },
+    "toasts.done.fees_payments_email_post_nobody.title": {
+      "sourceHash": "d847265143df5d902b588df66fc62da104d66c30e00ea71656baacadd7f854e3",
+      "value": "Aucun reçu n'a été envoyé"
+    },
+    "toasts.done.fees_payments_email_post_nobody.description": {
+      "sourceHash": "e7fe98441ce238467447efaea6b656163b7fedfbe914e66d744bfe22596f6171",
+      "value": "Aucun de ces apprenants n'a de tuteur disposant d'une adresse e-mail."
+    },
+    "toasts.done.fees_payments_email_post_failed.title": {
+      "sourceHash": "23194743b471f2ec56a40c75c8633beb800935dff5fc36dcae1da24d4546bf1a",
+      "value": "Certains justificatifs n'ont pas été envoyés"
+    },
+    "toasts.done.fees_payments_email_post_failed.description": {
+      "sourceHash": "5d0bd1c9e57dee1827ada46a320cdcbd22f9ae9f3ecaef7a1ffaabec8c58b44c",
+      "value": "Envoyé : {sent}. Non envoyé : {failed}. Réessayez."
+    },
+    "common.showLess": {
+      "sourceHash": "94ea9b1d33a02975ea6b71d6cf87d461a48de07869c047b5daeb1654e9d539f8",
+      "value": "Afficher moins"
+    },
+    "apiErrors.GUARDIAN_CHANGED": {
+      "sourceHash": "9d36486ab426798d4d0d8ac0729915d9fda772933c4641f0b4e0b6a0545112d9",
+      "value": "Quelqu'un d'autre a modifié ce « gardien » pendant que vous travailliez. Actualisez la page pour le voir."
+    },
+    "apiErrors.DEVICE_NOT_FOUND": {
+      "sourceHash": "c94c9923b996c3fac5fd41ed74e0183268e2cf4177277a66b7824d33b07a00a8",
+      "value": "Cet appareil ne figure plus dans la liste. Veuillez actualiser la page."
+    },
+    "people.tabs.devices": {
+      "sourceHash": "4ba5121d4d1be174a80a063a823df8b496c83ed05ee60af962a9f65d686533bc",
+      "value": "Appareils"
+    },
+    "people.devices.title": {
+      "sourceHash": "4ba5121d4d1be174a80a063a823df8b496c83ed05ee60af962a9f65d686533bc",
+      "value": "Appareils"
+    },
+    "people.devices.description": {
+      "sourceHash": "8c1a3628ddd22f12e6e68fb22c6b5dea878a708f00251e1855540799bb30cb3c",
+      "value": "Pour conserver ses fichiers professionnels afin de pouvoir continuer à travailler sans connexion Internet. Effacer les données d'un appareil perdu ou qui n'est plus utilisé."
+    },
+    "people.devices.loadError": {
+      "sourceHash": "f3623f5543cbf23ff49b4c627523671f47d963b79e036f69bdfd2842bfd5f92a",
+      "value": "Impossible de charger les périphériques"
+    },
+    "people.devices.healthAllowed": {
+      "sourceHash": "8382dffa048117576ee33c2f2fddcfb84a4d04deabf99ad0409c5c43c101527e",
+      "value": "Notes sur la santé autorisées"
+    },
+    "people.devices.columns.person": {
+      "sourceHash": "6007db63e18e532c7399975ed77d2e3900810aa75cad165b8d2e5d8b08085c3d",
+      "value": "Personne"
+    },
+    "people.devices.columns.device": {
+      "sourceHash": "6ba0bdeccb426d7b2ccb601c4e07015f50b6b427ec52c93a3b95f2245b67bdd4",
+      "value": "Appareil"
+    },
+    "people.devices.columns.lastSeen": {
+      "sourceHash": "21fd79c7de52e1cf63f8cf11f8a0eac6965506e09ba6e406e1f6bf40a3b5ed52",
+      "value": "Dernière connexion"
+    },
+    "people.devices.columns.state": {
+      "sourceHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "value": "Statut"
+    },
+    "people.devices.columns.change": {
+      "sourceHash": "c0bf75bd78bf9572596720d596bd5a20a5b9145cde0fe50dec1e783cb184d69b",
+      "value": "Modifier"
+    },
+    "people.devices.columns.reason": {
+      "sourceHash": "0d64be7eea1562a67dce947afe6510ca3b87db37d41d4f76666bed50a4b51a14",
+      "value": "Pourquoi la demande a-t-elle été rejetée ?"
+    },
+    "people.devices.columns.madeAt": {
+      "sourceHash": "20b5f01afb7039089bf0d91ec85beb92a570994d97d0d83bbd65138e21a85830",
+      "value": "Réalisé le"
+    },
+    "people.devices.columns.outcome": {
+      "sourceHash": "fe18013d93d22f4f2a70344d30c00fe62d2ef29189ae5d25ccbda81fbd9c92b0",
+      "value": "Maintenant"
+    },
+    "people.devices.states.active": {
+      "sourceHash": "750af77aa42eea62726061b574cf8ab011cf3f7f60926532aad4b0da028ed046",
+      "value": "En cours d'utilisation"
+    },
+    "people.devices.states.clearing": {
+      "sourceHash": "d11f6fd1929954fa675573611524ab2982afaf8db01c83cc7602de62295f6bd7",
+      "value": "S'efface lorsque l'utilisateur est en ligne"
+    },
+    "people.devices.states.cleared": {
+      "sourceHash": "15f3a2898addfc6c5c4c3795f83a5211e2a895ad7df243746aeeefd4f070f574",
+      "value": "Validé"
+    },
+    "people.devices.outcomes.open": {
+      "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "value": "Ouvrir"
+    },
+    "people.devices.outcomes.sent": {
+      "sourceHash": "eae618cf3750c786ac4fcbc857f058c71e94cef91c964c587a3487258fd0510a",
+      "value": "Corrigé"
+    },
+    "people.devices.outcomes.discarded": {
+      "sourceHash": "7fb156411a966bca8713b9519b25ab36e8756988b3f1466f3003d5d4a9de895e",
+      "value": "Écarté"
+    },
+    "people.devices.empty.title": {
+      "sourceHash": "a149f2bd8b577c4e6b58f5e765928547f6686fbb0afd6996af665370c2102e27",
+      "value": "Aucun appareil pour l'instant"
+    },
+    "people.devices.empty.description": {
+      "sourceHash": "47291745b117471afc1ba4e78556bd942e53c643c2eb2371223949e0bcca7afc",
+      "value": "Un appareil s'affiche ici lorsqu'une personne se connecte dessus."
+    },
+    "people.devices.clear.title": {
+      "sourceHash": "3ff54581c2b5da064a4b0c76328f4d5e2428e46d390c32aea9ed2b94915b6aec",
+      "value": "Effacer l'appareil {name} ?"
+    },
+    "people.devices.clear.description": {
+      "sourceHash": "0a0f578c0e5fd51813071f6d97f252f23c3cccf747f7ac9f3f72117984d382b2",
+      "value": "Ils sont enregistrés là-bas, et tout ce qui y est stocké est supprimé dès qu'ils se connectent à Internet. Les modifications qui n'ont jamais été envoyées sont perdues."
+    },
+    "people.devices.clear.action": {
+      "sourceHash": "3b117be2dc35a2e90eff52cc0a355677e05dd83bed5d1cea6b06c89a99073742",
+      "value": "Effacer l'appareil"
+    },
+    "people.devices.allow.title": {
+      "sourceHash": "51b513c1120c1b7f04cf36b48142b419fe672a723d82b4b9e573375f07814f28",
+      "value": "Autoriser les notes de santé pour {name} ?"
+    },
+    "people.devices.allow.description": {
+      "sourceHash": "7b7c48f3cba8b00fb1f53a129d2186cc2af988608c9b5daaa28e53db38daff74",
+      "value": "Les dossiers médicaux et les besoins particuliers des apprenants dont ils s'occupent sont ensuite enregistrés sur cet appareil, sous forme cryptée, ce qui leur permet de les consulter sans connexion Internet."
+    },
+    "people.devices.allow.action": {
+      "sourceHash": "f32cd400c5503492e3a0ecf32d8b394269e36721a1027830ef03b154256142d4",
+      "value": "Autoriser les notes de santé"
+    },
+    "people.devices.stop.title": {
+      "sourceHash": "fe298bd100ac71c28728dec8a9511137e6b10ea080e04ffd6d79e8956544d4d1",
+      "value": "Arrêter les notes de santé pour {name} ?"
+    },
+    "people.devices.stop.description": {
+      "sourceHash": "6e45c336cd53147924088ebce8d48362436b867a29c38cb00bd5d367dd24fb53",
+      "value": "Elles seront supprimées de cet appareil dès qu'il sera connecté à Internet."
+    },
+    "people.devices.stop.action": {
+      "sourceHash": "3d69d1140608340bd8d73a538e256d87aeeba97eceb0844b125fc115668a8084",
+      "value": "Fin des notes sur la santé"
+    },
+    "people.devices.refused.title": {
+      "sourceHash": "cc0f3dd83b3bcbd60317ace1d2865f40c6fbad77495f1b45a253a6347ae26671",
+      "value": "Modifications qui n'ont pas été acceptées"
+    },
+    "people.devices.refused.description": {
+      "sourceHash": "06f292ba6f59726256e30e910e57eae973b83b2f4500a7c7d9e73be0aea4b738",
+      "value": "Traitez les documents provenant d'appareils qui ne respectaient pas une règle lors de leur réception. L'utilisateur doit les corriger ou les supprimer depuis son appareil."
+    },
+    "people.devices.refused.loadError": {
+      "sourceHash": "9c2a4dde67d60680bb5e6c50253f5ae801341806461371f5bb6cb8adfd3226c5",
+      "value": "Les modifications n'ont pas pu être chargées"
+    },
+    "people.devices.refused.empty.title": {
+      "sourceHash": "1600e56cd9fdbe7697d70a8b894d0c1cc8c5a4211daca464b427604e9be1f20d",
+      "value": "Rien n'a été refusé"
+    },
+    "people.devices.refused.empty.description": {
+      "sourceHash": "691495609c83a71b6913a4720e3d88e0e491af3d0e78ae828e23008e13f4bdbe",
+      "value": "Les modifications provenant d'appareils non autorisés par l'établissement apparaissent ici."
+    },
+    "assessment.results.publishWaiting.title": {
+      "sourceHash": "d8d81c9848ad0483ebb82f36a7aa77284eebb4915aea98b19623aeb1c0681cd3",
+      "value": "En attente de publication"
+    },
+    "assessment.results.publishWaiting.description": {
+      "sourceHash": "2d13f7c5bb87a972f572bb48de9585c8ef44370cbe0401f613ee5c6fa9312bc3",
+      "value": "Ces résultats sont publiés lorsque cet appareil est connecté. Les marques qui attendent ici sont envoyées en premier."
+    },
+    "audit.actions.people_devices_delete": {
+      "sourceHash": "5ca853001cd546dec3bf857dce54cabf71ecb6daefa2601c9079faff8b66ae52",
+      "value": "Suppression d'un appareil"
+    },
+    "audit.actions.people_devices_put": {
+      "sourceHash": "54bdb2317447b4d77b2d7159e1abb92581e65f06ea3769834acada50bf78b369",
+      "value": "Modification des notes de santé sur un appareil"
+    },
+    "toasts.done.people_devices_delete.title": {
+      "sourceHash": "9de8cf1f88e2aec2951c7f748c1a85c7c77904d36d68b933c4cc0dd52ccbb8ca",
+      "value": "Appareil validé"
+    },
+    "toasts.done.people_devices_delete.description": {
+      "sourceHash": "9fdebf639b3b1b3187d9d372fc76f6a92f88b4c9dc45693182881c606d976646",
+      "value": "{name} est connecté là-bas. Les données sont transmises dès que l'appareil est connecté à Internet."
+    },
+    "toasts.done.people_devices_put.title": {
+      "sourceHash": "8382dffa048117576ee33c2f2fddcfb84a4d04deabf99ad0409c5c43c101527e",
+      "value": "Notes sur la santé autorisées"
+    },
+    "toasts.done.people_devices_put.description": {
+      "sourceHash": "92697bafadffecf137fc2c5a27973407531ef1fe6f8b9958ad2e07f5ec26a67f",
+      "value": "{name} peut les lire sans connexion Internet sur cet appareil."
+    },
+    "toasts.done.people_devices_put_stopped.title": {
+      "sourceHash": "35e9f1aa157028fccc460130429846b35d3dd3629b438ecfd4efe9feb710e990",
+      "value": "Fin des notes sur la santé"
+    },
+    "toasts.done.people_devices_put_stopped.description": {
+      "sourceHash": "e49fe696f136dde3a4ac393a7355642b2f25b38dd7b708fcd112205e21a79fac",
+      "value": "Elles sont supprimées de l'appareil {name} dès qu'il est connecté à Internet."
+    },
+    "offline.changes.guardian": {
+      "sourceHash": "687e4a6825e0dd4d0cdae821ff745db28454b4b881eaa87eabfbc82d06912d78",
+      "value": "Informations sur le tuteur"
+    },
+    "offline.changes.guardianConflict": {
+      "sourceHash": "bd34d442fc147621b5ff8a9419f3db5d6abe64690f7ca52c21e90f5b395486b1",
+      "value": "Une autre personne a modifié les mêmes informations concernant ce tuteur."
+    },
+    "offline.changes.request": {
+      "sourceHash": "c0bf75bd78bf9572596720d596bd5a20a5b9145cde0fe50dec1e783cb184d69b",
+      "value": "Modifier"
+    },
+    "offline.requests.learner_class": {
+      "sourceHash": "846d53208c734d43909ad1c16f606fb9cc6b50f3a361f69fd53b8495ed61ed62",
+      "value": "Changement de classe"
+    },
+    "offline.requests.learner_status": {
+      "sourceHash": "711e965de464eeeb642bed493c5a5cc476e85925f8299eb5208ec7e5e10436ff",
+      "value": "Changement de statut"
+    },
+    "offline.requests.guardian_add": {
+      "sourceHash": "aef3bd45db6403abccda0d41bc034831f1562fb9d4e6d8c0e0f10fd76d06ff5f",
+      "value": "Nouveau tuteur"
+    },
+    "offline.requests.guardian_remove": {
+      "sourceHash": "fb9a411cd1cf0ce1718878ec12caffb3fe4f4591a0c6e62304501ead28c79bd2",
+      "value": "Guardian supprimé"
+    },
+    "offline.requests.learner_photo": {
+      "sourceHash": "7a1cf2ca195a10173feadfdbc96e9ffb51a1a018d38f2ddf237ba9c2b0e96adc",
+      "value": "Nouvelle photo"
+    },
+    "offline.requests.announcement": {
+      "sourceHash": "93bff01288a660a0c3da76097cc76479fe660e949c5a6b38bfda60866df33533",
+      "value": "Nouvelle annonce"
+    },
+    "offline.requests.invoice": {
+      "sourceHash": "84918c66a9d7fc7efbdf1ee5d2cd0394a2822e98e2d78b255c6eb399bab48a59",
+      "value": "Nouvelle facture"
+    },
+    "offline.requests.results": {
+      "sourceHash": "38ec17d669d9538ce03a103135f92dc98a0b42acdd224e1ce542d1b064a5e5e8",
+      "value": "Résultats à publier"
+    },
+    "offline.onItsWay.title": {
+      "sourceHash": "69aea42c3e964d9eaa756366edbfcc9c7349a29f9e61192d363bbe0688906bc1",
+      "value": "En cours d'envoi"
+    },
+    "offline.onItsWay.description": {
+      "sourceHash": "fe5950245d04dbd505dae5e05bd5a49d40d5b50c78b7d28f21549a61e4d4faa2",
+      "value": "La version précédente est en cours d'envoi à l'école. Réessayez dans quelques instants."
+    },
+    "offline.sent.title": {
+      "sourceHash": "a4f7192954a7cd263c063bb699f347b05e48da9b550eef4d371229b25d99fa57",
+      "value": "Envoyé depuis cet appareil"
+    },
+    "offline.sent.description": {
+      "sourceHash": "df42c487a558c1130d206c6a4053c1e46da40ecdac445a087429df47fce321cd",
+      "value": "Voici les dernières modifications que l'école a reçues de votre part."
+    },
+    "offline.sent.at": {
+      "sourceHash": "8def7d85d60513099feb7f1f9cab5c8ad7eb2706c5ae553fc2094be72c777300",
+      "value": "Envoyé le {time}"
+    },
+    "offline.sent.all": {
+      "sourceHash": "a6c3860c56d7523fe43cfc166f3034d023eeac5491f722aba74922d03dca769d",
+      "value": "Tout afficher {count}"
+    },
+    "offline.readOnly.title": {
+      "sourceHash": "2a3abd22c2ba13ef0a1871e4bd02b26060e73f2dda039fdf61f962ecd6fb0794",
+      "value": "Pas d'Internet"
+    },
+    "offline.readOnly.description": {
+      "sourceHash": "88260c69df2c5693306c81843845b24a3d3b4b75adcf11db2dbb731005af3062",
+      "value": "Vous voyez ce qui a été chargé en dernier. Pour modifier quelque chose ici, il faut être connecté."
     }
   },
   "es": {
@@ -34082,18 +34394,6 @@
       "sourceHash": "db8dfdda7fb28d2dcbe03f6373b912bf6ed3007a85fd5259e2c532b67c20ae59",
       "value": "Enviar un correo electrónico a todos"
     },
-    "fees.email.title": {
-      "sourceHash": "ac92779db0b86aa01f859399214532713bff0d851c2dd1717db52217949589d5",
-      "value": "Enviar las facturas por correo electrónico a los tutores"
-    },
-    "fees.email.description": {
-      "sourceHash": "bffede99c409ddea174e0294b775fa206fe749a7fb3fb6e00423e200b511a1f0",
-      "value": "Cada factura se envía en formato PDF a los tutores que realizan el pago o, si no se ha indicado a nadie en concreto, a la persona de contacto principal."
-    },
-    "fees.email.facts.invoices": {
-      "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
-      "value": "Facturas"
-    },
     "fees.email.facts.emails": {
       "sourceHash": "373197624e9dd57819641599726081cb4c7ba6389c176616690684218688035d",
       "value": "Correos electrónicos"
@@ -34105,10 +34405,6 @@
     "fees.email.unreachable": {
       "sourceHash": "f1507a3b84c7b7ec95876cb6a85251181e29c239a348bf2bcb8675cf60c93b28",
       "value": "Ningún tutor de estos alumnos tiene dirección de correo electrónico"
-    },
-    "fees.email.limit": {
-      "sourceHash": "913b55bbf31b1072c6db4e60382396000ad339dcbbc286d59c879541ea2df760",
-      "value": "Solo se envían las primeras facturas {limit}. Si hay {count} más que coincidan, envíalas clase por clase."
     },
     "fees.email.note": {
       "sourceHash": "2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91",
@@ -34507,8 +34803,8 @@
       "value": "Trabajar sin conexión"
     },
     "offline.description": {
-      "sourceHash": "9699755a4191fdcbd4cf1dfc8c055d5d5f05eb8965439ab63d0599ab1e698465",
-      "value": "Los registros, las calificaciones, los alumnos y los pagos funcionan sin conexión a Internet. Se envían cuando se restablece la conexión."
+      "sourceHash": "424a1f7fa182bff1132b3b6f8c4d790bb924f213e872e99d734f17abbee874a6",
+      "value": "Tu trabajo sigue adelante sin conexión a Internet: registros, calificaciones, alumnos, pagos y mucho más. Los cambios se envían cuando se restablece la conexión."
     },
     "offline.saved.title": {
       "sourceHash": "ade5400f2170d79f7ea73f31931d0061eab6a8f1245a9724a8831f49a4d16ff2",
@@ -34751,8 +35047,8 @@
       "value": "Datos sobre este dispositivo"
     },
     "offline.clear.sectionDescription": {
-      "sourceHash": "7f4fcd5274bee2adbea3f2ef0df2f8293dae3298fba00759f6c9ba64f8018e44",
-      "value": "Lo que necesitas para trabajar sin conexión a Internet, cifrado: registros, calificaciones y horarios, así como los datos de los alumnos, los saldos y los números de recibo a los que tu puesto te da acceso. Nunca las notas sobre la salud. Elimínalas del dispositivo que ya no utilices."
+      "sourceHash": "75e2f03866bea7253a807cd3788b464cf65508a59bb5f9b6f748f45ab432f629",
+      "value": "Lo que necesitas para trabajar sin conexión a Internet, cifrado. Las notas de salud solo están disponibles aquí si un administrador lo ha autorizado. Elimina todo de un dispositivo que ya no utilices."
     },
     "offline.clear.action": {
       "sourceHash": "43b9a522b0eb267db088908a156e56b10e9f48a4bb926f0fb195b040f89a4a2f",
@@ -34795,8 +35091,8 @@
       "value": "Esta página necesita conexión a Internet"
     },
     "offline.pageNeedsInternet.description": {
-      "sourceHash": "eeebe40c22d7f7bf8e12910f3fba161f9980132cde4b7d3d53fa2ac9d3568c1e",
-      "value": "Los registros, las calificaciones, el horario, los alumnos y los pagos se pueden consultar sin conexión. El resto de páginas se abren cuando se restablece la conexión."
+      "sourceHash": "7510eecd419551f6b4a0794ad50c46ddbe605751d5bfade73d34bc3d3e0a3619",
+      "value": "Se vuelve a abrir cuando se restablece la conexión. El menú muestra lo que funciona ahora."
     },
     "offline.unlock.title": {
       "sourceHash": "e83bd42a9bf24201fd7fbd18ae051421ff92f7dde79783d44e74bbcb9b51d5b4",
@@ -35634,21 +35930,13 @@
       "sourceHash": "098ad2808b8031ccbddaefbe68463964b0e4e12d8b9d159a362fff272178ee40",
       "value": "Las notas sobre salud necesitan conexión a Internet. Se mantienen tal y como están."
     },
-    "learners.form.photoLater.title": {
-      "sourceHash": "d75bd5c6a3cfdc3903f822deacb9fb5cfcbf1dbfeb8bd3a27b3f263bf0c4b51f",
-      "value": "No se conservó la foto"
-    },
-    "learners.form.photoLater.description": {
-      "sourceHash": "e2cb29dd7733ed9d8127f34dbcf1a6e2d2a95d375765f375905699e1016978ec",
-      "value": "Vuelve a añadirlo en la página del alumno cuando tengas conexión a Internet."
-    },
     "learners.numberLater": {
       "sourceHash": "36e1ec33359d22d417797de2f2d88c42e67bc8a185b533814ba8a071e9791ef6",
       "value": "A continuación, el número"
     },
     "learners.offline.all": {
-      "sourceHash": "825d22f67d66e145aa63692fa773b16b610c4930d0c756e22ac68343ee71f7ac",
-      "value": "Sin conexión a Internet: aquí puedes ver los alumnos que están registrados actualmente en este dispositivo. Puedes añadir alumnos y modificar sus datos."
+      "sourceHash": "6bea13afa709a07440f99389c6b6ebc402e4192a3c1362586e632aa881c3d8b3",
+      "value": "Sin conexión a Internet: aquí puedes ver los alumnos registrados actualmente en este dispositivo. Puedes añadir y modificar alumnos."
     },
     "learners.offline.own": {
       "sourceHash": "3ce8787b0077b03d3a1d22738090642ebb787b8e139c58114fdd8f0462b22289",
@@ -35659,8 +35947,8 @@
       "value": "Aún no ha llegado al colegio"
     },
     "learners.offline.profile": {
-      "sourceHash": "206deec7d0b60d120e5a52c0b75c0c08fb9679c4d2f21b23772b2b01ebe54822",
-      "value": "Sin conexión a Internet, puedes editar los datos. La foto, las notas sobre la salud, los tutores, la clase y el estado requieren conexión a Internet."
+      "sourceHash": "c5576752d5d8426bd0c994f1c29cb23b985b56995d5c3e7561bcbaac23cf87f9",
+      "value": "Sin Internet, para acceder al portal y eliminar una foto es necesario disponer de conexión. Las notas de salud solo se pueden modificar en línea."
     },
     "fees.payment.balanceAsOf": {
       "sourceHash": "b66c4532083ea635df1f5f07093520a3763045aad72db27d7d9b2dc67b9b9304",
@@ -35817,6 +36105,342 @@
     "apiErrors.LEARNER_ALREADY_ADDED": {
       "sourceHash": "0fc57489737c1991ec62fed46e635101a244312a873ccfbc589d920f6c8cef58",
       "value": "Este alumno ya está matriculado en el centro. Ábrelo en la lista para modificar algún dato."
+    },
+    "fees.email.invoices.title": {
+      "sourceHash": "ac92779db0b86aa01f859399214532713bff0d851c2dd1717db52217949589d5",
+      "value": "Enviar las facturas por correo electrónico a los tutores"
+    },
+    "fees.email.invoices.description": {
+      "sourceHash": "bffede99c409ddea174e0294b775fa206fe749a7fb3fb6e00423e200b511a1f0",
+      "value": "Cada factura se envía en formato PDF a los tutores que realizan el pago o, si no se ha indicado a nadie en concreto, a la persona de contacto principal."
+    },
+    "fees.email.invoices.count": {
+      "sourceHash": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
+      "value": "Facturas"
+    },
+    "fees.email.invoices.limit": {
+      "sourceHash": "913b55bbf31b1072c6db4e60382396000ad339dcbbc286d59c879541ea2df760",
+      "value": "Solo se envían las primeras facturas {limit}. Hay {count} más que coinciden: envíalas clase por clase."
+    },
+    "fees.email.payments.title": {
+      "sourceHash": "bd48ff0e2a2ac7225d8ab8ea9e59318fc8529764a70c13a57f0971866631c159",
+      "value": "Enviar los recibos por correo electrónico a los tutores"
+    },
+    "fees.email.payments.description": {
+      "sourceHash": "ade87a343d77665ce2a49f7b59a08fa592bdd7334f865389ce306ae9d087aa6c",
+      "value": "Cada recibo se envía en formato PDF, con el diseño de la escuela, a los tutores que realizan el pago o a la persona de contacto principal cuando no se ha indicado nadie. Los pagos anulados no se incluyen."
+    },
+    "fees.email.payments.count": {
+      "sourceHash": "60a627df404ab04f31238e82b09d8ec375d51ea160d65b1b76a413812dd86a7e",
+      "value": "Recibos"
+    },
+    "fees.email.payments.limit": {
+      "sourceHash": "8d128f680cde92de967613652bb69bcfce403f9ccc967d66957639db33d3ec3b",
+      "value": "Solo se envían los primeros recibos {limit}. Hay {count} más que coinciden: elige fechas más cortas para enviar el resto."
+    },
+    "fees.email.payments.all": {
+      "sourceHash": "e389e22f326bf2d526110abfafb2a95474a27201acf8da0f14bc86703818d7da",
+      "value": "Enviar por correo electrónico todos los recibos"
+    },
+    "fees.email.payments.many": {
+      "sourceHash": "c550f5cae5b484d8212530e9de6f2eb6c4e0a762ada4a0cb1add8ed7d765d424",
+      "value": "Recibos por correo electrónico"
+    },
+    "audit.actions.fees_payments_email_post": {
+      "sourceHash": "2e8cf3ec60c32996043d3ad1f593c902a500bf9a116590f26e75aefd627afde1",
+      "value": "Envío de recibos por correo electrónico a los tutores"
+    },
+    "toasts.done.fees_payments_email_post_sent.title": {
+      "sourceHash": "8b03b8069fc5187f514145c413a6e020d72eccbaf971756ec5efc9931e145ade",
+      "value": "Los recibos están en camino"
+    },
+    "toasts.done.fees_payments_email_post_sent.description": {
+      "sourceHash": "f31b903f65a030dd37f8cf9b1459e8a149dfea82ba8d14a32f52dc430cffc362",
+      "value": "Recibos: {sent}. Correos electrónicos a los tutores: {emails}."
+    },
+    "toasts.done.fees_payments_email_post_nobody.title": {
+      "sourceHash": "d847265143df5d902b588df66fc62da104d66c30e00ea71656baacadd7f854e3",
+      "value": "No se ha enviado ningún recibo"
+    },
+    "toasts.done.fees_payments_email_post_nobody.description": {
+      "sourceHash": "e7fe98441ce238467447efaea6b656163b7fedfbe914e66d744bfe22596f6171",
+      "value": "Ninguno de estos alumnos tiene un tutor con dirección de correo electrónico."
+    },
+    "toasts.done.fees_payments_email_post_failed.title": {
+      "sourceHash": "23194743b471f2ec56a40c75c8633beb800935dff5fc36dcae1da24d4546bf1a",
+      "value": "No se han enviado algunos recibos"
+    },
+    "toasts.done.fees_payments_email_post_failed.description": {
+      "sourceHash": "5d0bd1c9e57dee1827ada46a320cdcbd22f9ae9f3ecaef7a1ffaabec8c58b44c",
+      "value": "Enviado: {sent}. No enviado: {failed}. Inténtalo de nuevo."
+    },
+    "common.showLess": {
+      "sourceHash": "94ea9b1d33a02975ea6b71d6cf87d461a48de07869c047b5daeb1654e9d539f8",
+      "value": "Mostrar menos"
+    },
+    "apiErrors.GUARDIAN_CHANGED": {
+      "sourceHash": "9d36486ab426798d4d0d8ac0729915d9fda772933c4641f0b4e0b6a0545112d9",
+      "value": "Otra persona ha cambiado este guardián mientras trabajabas. Actualiza la página para verlo."
+    },
+    "apiErrors.DEVICE_NOT_FOUND": {
+      "sourceHash": "c94c9923b996c3fac5fd41ed74e0183268e2cf4177277a66b7824d33b07a00a8",
+      "value": "Este dispositivo ya no aparece en la lista. Vuelve a cargar la página."
+    },
+    "people.tabs.devices": {
+      "sourceHash": "4ba5121d4d1be174a80a063a823df8b496c83ed05ee60af962a9f65d686533bc",
+      "value": "Dispositivos"
+    },
+    "people.devices.title": {
+      "sourceHash": "4ba5121d4d1be174a80a063a823df8b496c83ed05ee60af962a9f65d686533bc",
+      "value": "Dispositivos"
+    },
+    "people.devices.description": {
+      "sourceHash": "8c1a3628ddd22f12e6e68fb22c6b5dea878a708f00251e1855540799bb30cb3c",
+      "value": "Lugar donde la gente guarda sus trabajos para poder seguir adelante sin conexión a Internet. Borrar los datos de un dispositivo que se ha perdido o que ya no se utiliza."
+    },
+    "people.devices.loadError": {
+      "sourceHash": "f3623f5543cbf23ff49b4c627523671f47d963b79e036f69bdfd2842bfd5f92a",
+      "value": "No se han podido cargar los dispositivos"
+    },
+    "people.devices.healthAllowed": {
+      "sourceHash": "8382dffa048117576ee33c2f2fddcfb84a4d04deabf99ad0409c5c43c101527e",
+      "value": "Se permiten notas sobre salud"
+    },
+    "people.devices.columns.person": {
+      "sourceHash": "6007db63e18e532c7399975ed77d2e3900810aa75cad165b8d2e5d8b08085c3d",
+      "value": "Persona"
+    },
+    "people.devices.columns.device": {
+      "sourceHash": "6ba0bdeccb426d7b2ccb601c4e07015f50b6b427ec52c93a3b95f2245b67bdd4",
+      "value": "Dispositivo"
+    },
+    "people.devices.columns.lastSeen": {
+      "sourceHash": "21fd79c7de52e1cf63f8cf11f8a0eac6965506e09ba6e406e1f6bf40a3b5ed52",
+      "value": "Última vez que se le vio"
+    },
+    "people.devices.columns.state": {
+      "sourceHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "value": "Estado"
+    },
+    "people.devices.columns.change": {
+      "sourceHash": "c0bf75bd78bf9572596720d596bd5a20a5b9145cde0fe50dec1e783cb184d69b",
+      "value": "Cambiar"
+    },
+    "people.devices.columns.reason": {
+      "sourceHash": "0d64be7eea1562a67dce947afe6510ca3b87db37d41d4f76666bed50a4b51a14",
+      "value": "Por qué se denegó"
+    },
+    "people.devices.columns.madeAt": {
+      "sourceHash": "20b5f01afb7039089bf0d91ec85beb92a570994d97d0d83bbd65138e21a85830",
+      "value": "Fabricado el"
+    },
+    "people.devices.columns.outcome": {
+      "sourceHash": "fe18013d93d22f4f2a70344d30c00fe62d2ef29189ae5d25ccbda81fbd9c92b0",
+      "value": "Ahora"
+    },
+    "people.devices.states.active": {
+      "sourceHash": "750af77aa42eea62726061b574cf8ab011cf3f7f60926532aad4b0da028ed046",
+      "value": "En uso"
+    },
+    "people.devices.states.clearing": {
+      "sourceHash": "d11f6fd1929954fa675573611524ab2982afaf8db01c83cc7602de62295f6bd7",
+      "value": "Se desmarca cuando se está conectado"
+    },
+    "people.devices.states.cleared": {
+      "sourceHash": "15f3a2898addfc6c5c4c3795f83a5211e2a895ad7df243746aeeefd4f070f574",
+      "value": "Autorizado"
+    },
+    "people.devices.outcomes.open": {
+      "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "value": "Abrir"
+    },
+    "people.devices.outcomes.sent": {
+      "sourceHash": "eae618cf3750c786ac4fcbc857f058c71e94cef91c964c587a3487258fd0510a",
+      "value": "Corregido"
+    },
+    "people.devices.outcomes.discarded": {
+      "sourceHash": "7fb156411a966bca8713b9519b25ab36e8756988b3f1466f3003d5d4a9de895e",
+      "value": "Descartado"
+    },
+    "people.devices.empty.title": {
+      "sourceHash": "a149f2bd8b577c4e6b58f5e765928547f6686fbb0afd6996af665370c2102e27",
+      "value": "Aún no hay dispositivos"
+    },
+    "people.devices.empty.description": {
+      "sourceHash": "47291745b117471afc1ba4e78556bd942e53c643c2eb2371223949e0bcca7afc",
+      "value": "Aquí aparece un dispositivo cuando alguien inicia sesión en él."
+    },
+    "people.devices.clear.title": {
+      "sourceHash": "3ff54581c2b5da064a4b0c76328f4d5e2428e46d390c32aea9ed2b94915b6aec",
+      "value": "¿Borrar el dispositivo {name}?"
+    },
+    "people.devices.clear.description": {
+      "sourceHash": "0a0f578c0e5fd51813071f6d97f252f23c3cccf747f7ac9f3f72117984d382b2",
+      "value": "Se desconectan ahí fuera, y todo lo que se guarda en ellos se borra la próxima vez que se conectan a Internet. Los cambios que nunca se hayan enviado se pierden."
+    },
+    "people.devices.clear.action": {
+      "sourceHash": "3b117be2dc35a2e90eff52cc0a355677e05dd83bed5d1cea6b06c89a99073742",
+      "value": "Borrar dispositivo"
+    },
+    "people.devices.allow.title": {
+      "sourceHash": "51b513c1120c1b7f04cf36b48142b419fe672a723d82b4b9e573375f07814f28",
+      "value": "¿Permitir notas de salud para {name}?"
+    },
+    "people.devices.allow.description": {
+      "sourceHash": "7b7c48f3cba8b00fb1f53a129d2186cc2af988608c9b5daaa28e53db38daff74",
+      "value": "Las notas médicas y las necesidades especiales de los alumnos a su cargo se guardan en este dispositivo, cifradas, para que puedan consultarlas sin necesidad de conexión a Internet."
+    },
+    "people.devices.allow.action": {
+      "sourceHash": "f32cd400c5503492e3a0ecf32d8b394269e36721a1027830ef03b154256142d4",
+      "value": "Permitir notas sobre la salud"
+    },
+    "people.devices.stop.title": {
+      "sourceHash": "fe298bd100ac71c28728dec8a9511137e6b10ea080e04ffd6d79e8956544d4d1",
+      "value": "¿Se han suspendido las notas sanitarias para {name}?"
+    },
+    "people.devices.stop.description": {
+      "sourceHash": "6e45c336cd53147924088ebce8d48362436b867a29c38cb00bd5d367dd24fb53",
+      "value": "Se eliminan de este dispositivo la próxima vez que se conecte a Internet."
+    },
+    "people.devices.stop.action": {
+      "sourceHash": "3d69d1140608340bd8d73a538e256d87aeeba97eceb0844b125fc115668a8084",
+      "value": "Notas sobre salud: fin"
+    },
+    "people.devices.refused.title": {
+      "sourceHash": "cc0f3dd83b3bcbd60317ace1d2865f40c6fbad77495f1b45a253a6347ae26671",
+      "value": "Cambios que no se aceptaron"
+    },
+    "people.devices.refused.description": {
+      "sourceHash": "06f292ba6f59726256e30e910e57eae973b83b2f4500a7c7d9e73be0aea4b738",
+      "value": "Trabaja con los dispositivos que infringían una norma al llegar. La persona debe corregirlo o descartarlo en su dispositivo."
+    },
+    "people.devices.refused.loadError": {
+      "sourceHash": "9c2a4dde67d60680bb5e6c50253f5ae801341806461371f5bb6cb8adfd3226c5",
+      "value": "No se han podido cargar los cambios"
+    },
+    "people.devices.refused.empty.title": {
+      "sourceHash": "1600e56cd9fdbe7697d70a8b894d0c1cc8c5a4211daca464b427604e9be1f20d",
+      "value": "No se rechazó nada"
+    },
+    "people.devices.refused.empty.description": {
+      "sourceHash": "691495609c83a71b6913a4720e3d88e0e491af3d0e78ae828e23008e13f4bdbe",
+      "value": "Aquí se muestran los cambios procedentes de dispositivos que el centro no admite."
+    },
+    "assessment.results.publishWaiting.title": {
+      "sourceHash": "d8d81c9848ad0483ebb82f36a7aa77284eebb4915aea98b19623aeb1c0681cd3",
+      "value": "A la espera de su publicación"
+    },
+    "assessment.results.publishWaiting.description": {
+      "sourceHash": "2d13f7c5bb87a972f572bb48de9585c8ef44370cbe0401f613ee5c6fa9312bc3",
+      "value": "Estos resultados se publican cuando este dispositivo tiene conexión. Las marcas que están en espera aquí se envían en primer lugar."
+    },
+    "audit.actions.people_devices_delete": {
+      "sourceHash": "5ca853001cd546dec3bf857dce54cabf71ecb6daefa2601c9079faff8b66ae52",
+      "value": "Se ha borrado un dispositivo"
+    },
+    "audit.actions.people_devices_put": {
+      "sourceHash": "54bdb2317447b4d77b2d7159e1abb92581e65f06ea3769834acada50bf78b369",
+      "value": "Se han modificado las notas de salud en un dispositivo"
+    },
+    "toasts.done.people_devices_delete.title": {
+      "sourceHash": "9de8cf1f88e2aec2951c7f748c1a85c7c77904d36d68b933c4cc0dd52ccbb8ca",
+      "value": "Dispositivo autorizado"
+    },
+    "toasts.done.people_devices_delete.description": {
+      "sourceHash": "9fdebf639b3b1b3187d9d372fc76f6a92f88b4c9dc45693182881c606d976646",
+      "value": "{name} está desconectado. Los datos se envían cuando el dispositivo tiene conexión a Internet."
+    },
+    "toasts.done.people_devices_put.title": {
+      "sourceHash": "8382dffa048117576ee33c2f2fddcfb84a4d04deabf99ad0409c5c43c101527e",
+      "value": "Se permiten notas sobre salud"
+    },
+    "toasts.done.people_devices_put.description": {
+      "sourceHash": "92697bafadffecf137fc2c5a27973407531ef1fe6f8b9958ad2e07f5ec26a67f",
+      "value": "{name}: se pueden leer sin conexión a Internet en este dispositivo."
+    },
+    "toasts.done.people_devices_put_stopped.title": {
+      "sourceHash": "35e9f1aa157028fccc460130429846b35d3dd3629b438ecfd4efe9feb710e990",
+      "value": "Se han suspendido las notas sobre salud"
+    },
+    "toasts.done.people_devices_put_stopped.description": {
+      "sourceHash": "e49fe696f136dde3a4ac393a7355642b2f25b38dd7b708fcd112205e21a79fac",
+      "value": "Se eliminan del dispositivo de {name} cuando este tiene conexión a Internet."
+    },
+    "offline.changes.guardian": {
+      "sourceHash": "687e4a6825e0dd4d0cdae821ff745db28454b4b881eaa87eabfbc82d06912d78",
+      "value": "Datos del tutor"
+    },
+    "offline.changes.guardianConflict": {
+      "sourceHash": "bd34d442fc147621b5ff8a9419f3db5d6abe64690f7ca52c21e90f5b395486b1",
+      "value": "Otra persona ha modificado los mismos datos de este tutor."
+    },
+    "offline.changes.request": {
+      "sourceHash": "c0bf75bd78bf9572596720d596bd5a20a5b9145cde0fe50dec1e783cb184d69b",
+      "value": "Cambiar"
+    },
+    "offline.requests.learner_class": {
+      "sourceHash": "846d53208c734d43909ad1c16f606fb9cc6b50f3a361f69fd53b8495ed61ed62",
+      "value": "Cambio de clase"
+    },
+    "offline.requests.learner_status": {
+      "sourceHash": "711e965de464eeeb642bed493c5a5cc476e85925f8299eb5208ec7e5e10436ff",
+      "value": "Cambio de estado"
+    },
+    "offline.requests.guardian_add": {
+      "sourceHash": "aef3bd45db6403abccda0d41bc034831f1562fb9d4e6d8c0e0f10fd76d06ff5f",
+      "value": "Nuevo tutor"
+    },
+    "offline.requests.guardian_remove": {
+      "sourceHash": "fb9a411cd1cf0ce1718878ec12caffb3fe4f4591a0c6e62304501ead28c79bd2",
+      "value": "Se ha eliminado «Guardian»"
+    },
+    "offline.requests.learner_photo": {
+      "sourceHash": "7a1cf2ca195a10173feadfdbc96e9ffb51a1a018d38f2ddf237ba9c2b0e96adc",
+      "value": "Nueva foto"
+    },
+    "offline.requests.announcement": {
+      "sourceHash": "93bff01288a660a0c3da76097cc76479fe660e949c5a6b38bfda60866df33533",
+      "value": "Nuevo anuncio"
+    },
+    "offline.requests.invoice": {
+      "sourceHash": "84918c66a9d7fc7efbdf1ee5d2cd0394a2822e98e2d78b255c6eb399bab48a59",
+      "value": "Nueva factura"
+    },
+    "offline.requests.results": {
+      "sourceHash": "38ec17d669d9538ce03a103135f92dc98a0b42acdd224e1ce542d1b064a5e5e8",
+      "value": "Resultados que se publicarán"
+    },
+    "offline.onItsWay.title": {
+      "sourceHash": "69aea42c3e964d9eaa756366edbfcc9c7349a29f9e61192d363bbe0688906bc1",
+      "value": "Ya se está enviando"
+    },
+    "offline.onItsWay.description": {
+      "sourceHash": "fe5950245d04dbd505dae5e05bd5a49d40d5b50c78b7d28f21549a61e4d4faa2",
+      "value": "La versión anterior ya está de camino al colegio. Inténtalo de nuevo dentro de un momento."
+    },
+    "offline.sent.title": {
+      "sourceHash": "a4f7192954a7cd263c063bb699f347b05e48da9b550eef4d371229b25d99fa57",
+      "value": "Enviado desde este dispositivo"
+    },
+    "offline.sent.description": {
+      "sourceHash": "df42c487a558c1130d206c6a4053c1e46da40ecdac445a087429df47fce321cd",
+      "value": "Los últimos cambios que la escuela ha recibido de ti aquí."
+    },
+    "offline.sent.at": {
+      "sourceHash": "8def7d85d60513099feb7f1f9cab5c8ad7eb2706c5ae553fc2094be72c777300",
+      "value": "Enviado el {time}"
+    },
+    "offline.sent.all": {
+      "sourceHash": "a6c3860c56d7523fe43cfc166f3034d023eeac5491f722aba74922d03dca769d",
+      "value": "Mostrar todo {count}"
+    },
+    "offline.readOnly.title": {
+      "sourceHash": "2a3abd22c2ba13ef0a1871e4bd02b26060e73f2dda039fdf61f962ecd6fb0794",
+      "value": "No hay conexión a Internet"
+    },
+    "offline.readOnly.description": {
+      "sourceHash": "88260c69df2c5693306c81843845b24a3d3b4b75adcf11db2dbb731005af3062",
+      "value": "Ves lo que se ha cargado en último lugar. Para modificar algo aquí es necesario tener conexión."
     }
   }
 }

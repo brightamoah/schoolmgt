@@ -11,7 +11,7 @@ import type {
   InvoiceSelection,
 } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
-import { invoiceFilterSchema, MAX_BULK_INVOICES, MAX_EMAIL_INVOICES, MAX_REMINDER_INVOICES } from "@athena/contracts";
+import { invoiceFilterSchema, MAX_BULK_INVOICES, MAX_EMAIL_DOCUMENTS, MAX_REMINDER_INVOICES } from "@athena/contracts";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
@@ -386,7 +386,7 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
           color="neutral"
           variant="outline"
           size="sm"
-          :disabled="selectedIds.length > MAX_EMAIL_INVOICES"
+          :disabled="selectedIds.length > MAX_EMAIL_DOCUMENTS"
           @click="email('chosen')"
         />
 
@@ -436,7 +436,7 @@ const columns = computed<TableColumn<Invoice>[]>(() => [
       <FeesEmailForm
         v-model:open="emailOpen"
         :institution="institution"
-        :selection="emailed"
+        :target="{ of: 'invoices', selection: emailed }"
         @sent="selection = {}"
       />
 

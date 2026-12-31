@@ -11,6 +11,13 @@ export const changeKindEnum = academicSchema.enum("change_kind", [
   "learner_admission",
   "learner_details",
   "payment",
+  "learner_class",
+  "learner_status",
+  "guardian",
+  "learner_photo",
+  "announcement",
+  "invoice",
+  "results",
 ]);
 
 /**

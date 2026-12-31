@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import type { Institution, Payment, PaymentListResponse, PaymentMethod } from "@athena/contracts";
+import type { Institution, Payment, PaymentListResponse, PaymentMethod, ReceiptSelection } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
-import { paymentMethodSchema } from "@athena/contracts";
+import { MAX_EMAIL_DOCUMENTS, paymentMethodSchema } from "@athena/contracts";
 import { temporaryReference } from "~/lib/device/paymentChange";
 
 const { institution } = defineProps<{ institution: Institution }>();
@@ -25,6 +25,7 @@ const {
   loading,
   updating,
   search,
+  term,
   page,
   sorting,
   header,
@@ -90,6 +91,23 @@ const receiptsLink = computed(() => localePath({
     ids: selectedIds.value.join(","),
   },
 }));
+const emailOpen = ref<boolean>(false);
+const emailed = ref<ReceiptSelection>({ kind: "matching" });
+/** The chosen payments, or everything the filters and the search show. */
+function email(kind: "chosen" | "matching") {
+  emailed.value = kind === "chosen"
+    ? { kind, payment_ids: selectedIds.value }
+    : {
+        kind,
+        method: filter.value === ANY
+          ? undefined
+          : filter.value,
+        from: from.value || undefined,
+        to: to.value || undefined,
+        search: term.value.trim() || undefined,
+      };
+  emailOpen.value = true;
+}
 function openReceipt(_event: Event, row: { original: Payment }) {
   void navigateTo(receiptLink(row.original));
 }
@@ -176,12 +194,25 @@ async function onPaid(payment: Payment) {
         />
       </div>
 
-      <UButton
+      <div
         v-if="can('finance.collect')"
-        :label="t('fees.payment.record')"
-        icon="i-lucide-banknote"
-        @click="formOpen = true"
-      />
+        class="flex flex-wrap gap-2"
+      >
+        <UButton
+          :label="t('fees.email.payments.all')"
+          icon="i-lucide-mail"
+          color="neutral"
+          variant="outline"
+          :disabled="total === 0 || !online"
+          @click="email('matching')"
+        />
+
+        <UButton
+          :label="t('fees.payment.record')"
+          icon="i-lucide-banknote"
+          @click="formOpen = true"
+        />
+      </div>
     </div>
 
     <OfflineWaitingList
@@ -288,10 +319,29 @@ async function onPaid(payment: Payment) {
         target="_blank"
         :label="t('fees.receipt.printMany')"
         icon="i-lucide-printer"
+        color="neutral"
+        variant="outline"
         size="sm"
         :disabled="selectedIds.length > MAX_PRINT || !online"
       />
+
+      <UButton
+        v-if="can('finance.collect')"
+        :label="t('fees.email.payments.many')"
+        icon="i-lucide-mail"
+        size="sm"
+        :disabled="selectedIds.length > MAX_EMAIL_DOCUMENTS || !online"
+        @click="email('chosen')"
+      />
     </AppSelectionBar>
+
+    <FeesEmailForm
+      v-if="can('finance.collect')"
+      v-model:open="emailOpen"
+      :institution="institution"
+      :target="{ of: 'payments', selection: emailed }"
+      @sent="selection = {}"
+    />
 
     <FeesPaymentForm
       v-model:open="formOpen"

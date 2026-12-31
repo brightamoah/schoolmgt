@@ -7,7 +7,7 @@ import type {
 } from "@athena/contracts";
 import type { RequestEvent } from "nuxt/server";
 import type { z } from "zod";
-import { invoiceMailResponseSchema, MAIL_QUEUE_LIMIT } from "@athena/contracts";
+import { invoiceMailResponseSchema } from "@athena/contracts";
 
 /** The invoices to send, with the guardians who should get them. */
 export async function loadInvoiceMail(
@@ -59,27 +59,4 @@ export function invoiceMessage(
       design,
     },
   };
-}
-
-/** Queues the emails and says which ones were accepted. */
-export async function sendInvoiceMail(
-  event: RequestEvent,
-  messages: QueueMailRequest["messages"],
-  logo: string | null,
-): Promise<boolean[]> {
-  const { id } = await resolveTenant(event);
-  const accepted: boolean[] = [];
-  for (let start = 0; start < messages.length; start += MAIL_QUEUE_LIMIT) {
-    const part = messages.slice(start, start + MAIL_QUEUE_LIMIT);
-    let queued = true;
-    try {
-      await queueMail(event, { tenant_id: id, messages: part, logo });
-    }
-    catch (error) {
-      console.error("[portal] invoices could not be queued", error);
-      queued = false;
-    }
-    accepted.push(...part.map(() => queued));
-  }
-  return accepted;
 }

@@ -56,17 +56,18 @@ export function whyNotSentInDev(host: string, recipient: string): string | null 
 }
 
 /** Drawing PDFs takes processor time, and a job only gets a little of it. */
-const INVOICES_PER_JOB = 2;
+const DOCUMENTS_PER_JOB = 2;
+const WITH_PDF = new Set<MailTemplate>(["invoice", "receipt"]);
 export type QueuedMessage = { id: string; template: MailTemplate };
 
 /** Shares emails out over jobs: a job sends all of its emails over one connection. */
 export function mailJobIds(messages: QueuedMessage[]): string[][] {
-  const ids = (invoices: boolean) => messages
-    .filter(message => (message.template === "invoice") === invoices)
+  const ids = (withPdf: boolean) => messages
+    .filter(message => WITH_PDF.has(message.template) === withPdf)
     .map(message => message.id);
   return [
     ...chunk(ids(false), MAIL_BATCH),
-    ...chunk(ids(true), INVOICES_PER_JOB),
+    ...chunk(ids(true), DOCUMENTS_PER_JOB),
   ];
 }
 

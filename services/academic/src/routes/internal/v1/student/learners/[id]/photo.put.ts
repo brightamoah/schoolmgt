@@ -1,10 +1,11 @@
 import type { LearnerPhotoResponse } from "@athena/contracts";
-import { idParamsSchema, learnerPhotoQuerySchema, PHOTO_MAX_BYTES } from "@athena/contracts";
+import { changeWithActorQuerySchema, idParamsSchema, PHOTO_MAX_BYTES } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { detectImageType, newImageRef } from "@athena/platform";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { getValidatedQuery, getValidatedRouterParams } from "nitro/h3";
-import { replaceLearnerPhoto } from "../../../../../../queries/student/learners";
+import { findLearnerPhoto, replaceLearnerPhoto } from "../../../../../../queries/student/learners";
+import { isRepeated } from "../../../../../../utils/changes";
 import { getDatabase } from "../../../../../../utils/db";
 import { studentErrors } from "../../../../../../utils/errors";
 import { getFiles, photoObjectKey, photoVersion } from "../../../../../../utils/photos";
@@ -26,7 +27,8 @@ defineRouteMeta({
 
 export default defineHandler(async (event): Promise<LearnerPhotoResponse> => {
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
-  const { tenant_id: tenantId } = await getValidatedQuery(event, learnerPhotoQuerySchema.parse);
+  const input = await getValidatedQuery(event, changeWithActorQuerySchema.parse);
+  const tenantId = input.tenant_id;
   const bytes = new Uint8Array(await event.req.arrayBuffer());
 
   if (bytes && bytes.byteLength > PHOTO_MAX_BYTES) {
@@ -55,7 +57,13 @@ export default defineHandler(async (event): Promise<LearnerPhotoResponse> => {
   });
 
   // The file goes first so the database never points at a missing one; undo it if saving fails.
-  const previous = await withTenant(getDatabase(event), tenantId, tx => replaceLearnerPhoto(tx, tenantId, id, ref))
+  const previous = await withTenant(getDatabase(event), tenantId, async (tx) => {
+    if (await isRepeated(tx, tenantId, "learner_photo", input, id)) {
+      return { photoRef: (await findLearnerPhoto(tx, tenantId, id))?.photoRef ?? null, repeated: true };
+    }
+    const replaced = await replaceLearnerPhoto(tx, tenantId, id, ref);
+    return replaced && { ...replaced, repeated: false };
+  })
     .catch(async (error) => {
       await files.delete(key);
       throw error;
@@ -63,6 +71,15 @@ export default defineHandler(async (event): Promise<LearnerPhotoResponse> => {
   if (!previous) {
     await files.delete(key);
     throw studentErrors.learnerNotFound();
+  }
+  // The photo of the first time counts, or a newer one: this copy is not needed.
+  if (previous.repeated) {
+    await files.delete(key);
+    return {
+      data: {
+        photo_version: photoVersion(previous.photoRef),
+      },
+    };
   }
 
   const oldKey = photoObjectKey(previous.photoRef, tenantId);

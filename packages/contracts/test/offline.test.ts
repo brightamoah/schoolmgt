@@ -5,6 +5,7 @@ import {
   createLearnerRequestSchema,
   learnerListFromPack,
   learnersPackPageResponseSchema,
+  learnersPackWithHealthResponseSchema,
   receiptFits,
   receiptValidity,
   rosterFromPack,
@@ -120,8 +121,8 @@ describe("learners on a device", () => {
     expect(rosterFromPack(pack, id(99))).toBeNull();
   });
 
-  it("leave without health notes, whatever the service says", () => {
-    const answer = learnersPackPageResponseSchema.parse({
+  it("have health notes only for an approved device, whatever the service says", () => {
+    const answer = {
       data: {
         ...pack,
         learners: [
@@ -131,8 +132,9 @@ describe("learners on a device", () => {
           },
         ],
       },
-    });
-    expect(JSON.stringify(answer)).not.toContain("Asthma");
+    };
+    expect(JSON.stringify(learnersPackPageResponseSchema.parse(answer))).not.toContain("Asthma");
+    expect(JSON.stringify(learnersPackWithHealthResponseSchema.parse(answer))).toContain("Asthma");
   });
 });
 

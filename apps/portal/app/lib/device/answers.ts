@@ -8,6 +8,7 @@ import type {
   Learner,
   LearnersPack,
   MarkSheet,
+  ReportRefusedRequest,
 } from "@athena/contracts";
 import type { DeviceStore } from "./store";
 import type { Sealed, Vault } from "./vault";
@@ -40,16 +41,36 @@ const KEPT_PATHS = new Set([
   "/api/academics/classes",
   "/api/academics/courses",
   "/api/academics/levels",
+  "/api/academics/programmes",
+  "/api/academics/teachers",
   "/api/assessment/setup",
   "/api/assessment/assessments",
+  "/api/assessment/results",
+  "/api/attendance/reports/class",
   "/api/schedule/week",
+  "/api/schedule/day",
+  "/api/schedule/activities",
+  "/api/schedule/timetable",
+  "/api/announcements",
+  "/api/organisation/positions",
+  "/api/dashboard",
   "/api/learners/houses",
   "/api/fees/invoice-design",
   "/api/fees/payments",
+  "/api/fees/overview",
+  "/api/fees/summary",
+  "/api/fees/structures",
+  "/api/family/learners",
+  "/api/family/announcements",
 ]);
 const LEARNER = /^\/api\/learners\/([\da-f]{8}-[\da-f-]{27})$/;
 const ACCOUNT = /^\/api\/fees\/accounts\/[\da-f-]{36}$/;
-/** Only ever answered from the pack, so a device holds no other learners, and no health notes. */
+/** A family's own children. Not their absences: those say who was ill. */
+const FAMILY = /^\/api\/family\/learners\/[\da-f-]{36}(?:\/schedule|\/invoices)?$/;
+/**
+ * Only ever answered from the pack, so a device holds no other learners, and no health notes unless an
+ * administrator approved it.
+ */
 const isLearners = (path: string) => path === "/api/learners" || path === "/api/learners/roster" || LEARNER.test(path);
 
 /** The learner a request is about. */
@@ -61,7 +82,7 @@ export const markSheetId = (url: URL) => MARK_SHEET.exec(url.pathname)?.[1];
 
 export function isKept(url: URL) {
   return KEPT_PATHS.has(url.pathname)
-    || MARK_SHEET.test(url.pathname) || ACCOUNT.test(url.pathname) || isLearners(url.pathname);
+    || MARK_SHEET.test(url.pathname) || ACCOUNT.test(url.pathname) || FAMILY.test(url.pathname) || isLearners(url.pathname);
 }
 
 function keyOf(url: URL) {
@@ -80,6 +101,24 @@ const packKey = (module: keyof Packs, institutionId: string) => `${module}-pack:
 /** The school in the key of an answer or a pack. */
 const SCHOOL_IN_KEY = /(?:[?&]institution_id=|-pack:|^receipts:)([\w-]+)/;
 const receiptsKey = (institutionId: string) => `receipts:${institutionId}`;
+
+/** The last changes the server took, and what it still has to hear about refused ones. */
+const SENT_KEY = "sent:";
+const REPORTS_KEY = "reports:";
+const MOST_SENT = 50;
+
+export interface SentEntry {
+  id: string;
+  kind: string;
+  /** For the kind `request`: what it did. */
+  action?: string;
+  name: string;
+  madeAt: string;
+  sentAt: string;
+}
+export type RefusedReport
+  = { type: "refused"; body: ReportRefusedRequest }
+    | { type: "settled"; body: { change_id: string; outcome: "sent" | "discarded" } };
 
 type Kept = { savedAt: number; value: unknown };
 
@@ -201,10 +240,14 @@ export function createAnswers(store: DeviceStore, vault: Vault | null) {
   }
 
   /** The server just answered with this learner: the pack should know them before it is loaded again. */
-  async function putLearner({ health: _health, ...learner }: Learner) {
-    const key = packKey("learners", learner.institution_id);
+  async function putLearner({ health, ...details }: Learner) {
+    const key = packKey("learners", details.institution_id);
     const pack = await getKept<LearnersPack>(key);
     if (!pack) return;
+    // Only a pack that was loaded for an approved device has health notes.
+    const learner: Learner = health && pack.value.learners.some(item => item.health)
+      ? { ...details, health }
+      : details;
     const others = pack.value.learners.filter(item => item.id !== learner.id);
     const known = others.length < pack.value.learners.length;
     const stays = learner.status === "active" || learner.status === "suspended";
@@ -298,6 +341,13 @@ export function createAnswers(store: DeviceStore, vault: Vault | null) {
     findReceipts: (institutionId: string) => get<HeldReceipts>(receiptsKey(institutionId)),
     keepReceipts: (held: HeldReceipts) => put(receiptsKey(held.institution_id), held),
     putLearner,
+    findSent: async () => await get<SentEntry[]>(SENT_KEY) ?? [],
+    addSent: async (entry: SentEntry) => put(SENT_KEY, [
+      entry,
+      ...await get<SentEntry[]>(SENT_KEY) ?? [],
+    ].slice(0, MOST_SENT)),
+    findReports: async () => await get<RefusedReport[]>(REPORTS_KEY) ?? [],
+    keepReports: (reports: RefusedReport[]) => put(REPORTS_KEY, reports),
     addSheet,
     find,
     newSheet,

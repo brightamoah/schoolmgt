@@ -19,7 +19,7 @@ function value(data: TemplateData, key: string, fallback: string): string {
 }
 
 /** `color` is the school's primary colour; `brand` is the application's own. */
-export function renderMail(template: Exclude<MailTemplate, "invoice">, data: TemplateData, color: ThemePrimaryColor): RenderedMail {
+export function renderMail(template: Exclude<MailTemplate, "invoice" | "receipt">, data: TemplateData, color: ThemePrimaryColor): RenderedMail {
   const colors = emailColors[color];
   const page = (options: PageOptions) => layout(options, colors);
   const tenantName = value(data, "tenant_name", "Athena");

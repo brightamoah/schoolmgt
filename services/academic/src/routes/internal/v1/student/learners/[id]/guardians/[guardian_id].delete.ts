@@ -1,9 +1,9 @@
-import type { Learner } from "@athena/contracts";
-import { learnerGuardianParamsSchema, learnerResponseSchema, tenantScopeSchema } from "@athena/contracts";
+import { changeWithActorQuerySchema, learnerGuardianParamsSchema, savedLearnerResponseSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { getValidatedQuery, getValidatedRouterParams } from "nitro/h3";
 import { deleteGuardianIfUnused, deleteLink } from "../../../../../../../queries/student/guardians";
+import { isRepeated } from "../../../../../../../utils/changes";
 import { getDatabase } from "../../../../../../../utils/db";
 import { studentErrors } from "../../../../../../../utils/errors";
 import { loadLearner } from "../../../../../../../utils/learners";
@@ -22,16 +22,20 @@ defineRouteMeta({
   },
 });
 
-export default defineHandler(async (event): Promise<{ data: Learner }> => {
+export default defineHandler(async (event) => {
   const { id, guardian_id: guardianId } = await getValidatedRouterParams(event, learnerGuardianParamsSchema.parse);
-  const { tenant_id: tenantId } = await getValidatedQuery(event, tenantScopeSchema.parse);
+  const input = await getValidatedQuery(event, changeWithActorQuerySchema.parse);
+  const tenantId = input.tenant_id;
   const db = getDatabase(event);
 
-  const learner = await withTenant(db, tenantId, async (tx) => {
+  const result = await withTenant(db, tenantId, async (tx) => {
+    if (await isRepeated(tx, tenantId, "guardian", input, guardianId)) {
+      return { data: await loadLearner(tx, tenantId, id, true), repeated: true };
+    }
     if (!(await deleteLink(tx, tenantId, id, guardianId))) throw studentErrors.guardianNotFound();
     await deleteGuardianIfUnused(tx, tenantId, guardianId);
-    return loadLearner(tx, tenantId, id, true);
+    return { data: await loadLearner(tx, tenantId, id, true), repeated: false };
   });
 
-  return learnerResponseSchema.parse({ data: learner });
+  return savedLearnerResponseSchema.parse(result);
 });

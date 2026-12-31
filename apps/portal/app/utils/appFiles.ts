@@ -29,16 +29,57 @@ const OFFLINE_PAGES = new Set([
   "attendance-register",
   "assessment",
   "assessment-id",
+  "assessment-results",
+  "attendance-reports",
   "schedule",
+  "schedule-timetable",
+  "schedule-day",
+  "schedule-activities",
+  "academics",
+  "academics-levels",
+  "academics-programmes",
+  "academics-subjects",
+  "academics-houses",
+  "academics-teachers",
+  "announcements",
+  "organisation",
+  "dashboard",
+  "family",
   "learners",
   "learners-id",
   "academics-classes",
+  "fees",
+  "fees-structures",
   "fees-payments",
   "fees-receipt",
   "settings-offline",
   "auth-offline",
 ]);
 
+/** Without internet these only show what was loaded; changing something there needs a connection. */
+const READ_ONLY_PAGES = new Set([
+  "attendance-reports",
+  "schedule-timetable",
+  "schedule-day",
+  "schedule-activities",
+  "academics",
+  "academics-levels",
+  "academics-programmes",
+  "academics-subjects",
+  "academics-houses",
+  "academics-teachers",
+  "academics-classes",
+  "organisation",
+  "fees-structures",
+  "family",
+]);
+
+const pageName = (routeName: unknown) => String(routeName ?? "").split("___")[0]!;
+
 export function opensOffline(routeName: unknown): boolean {
-  return OFFLINE_PAGES.has(String(routeName ?? "").split("___")[0]!);
+  return OFFLINE_PAGES.has(pageName(routeName));
+}
+
+export function onlyReadsOffline(routeName: unknown): boolean {
+  return READ_ONLY_PAGES.has(pageName(routeName));
 }

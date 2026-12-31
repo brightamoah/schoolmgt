@@ -388,7 +388,7 @@ Sign in as an administrator or registrar and open the portal with internet for a
 | # | Do | Expect |
 |---|---|---|
 | 1 | Turn the internet off, open Learners, search and filter by class | The current learners are listed; Export and Invite families cannot be used |
-| 2 | Open a learner you never opened before | Details and guardians are shown, no health notes; a line says what needs internet |
+| 2 | Open a learner you never opened before | Details and guardians are shown, no health notes unless this device was allowed them; a line says what needs internet |
 | 3 | Edit the learner's preferred name and national ID | "Saved on this device"; the page shows the new values |
 | 4 | With another account and internet, change the same learner's preferred name and previous school; reconnect the first | You are asked about the preferred name only; the other two changes are both kept |
 | 5 | Without internet, add a learner with a guardian and a class | They appear under "Not at the school yet" with "Number follows" |
@@ -412,6 +412,32 @@ Sign in as somebody who may receive payments.
 | 7 | Turn the numbers off and record a payment without internet | The receipt shows a temporary reference; it gets its number after reconnecting |
 | 8 | Open Settings › Numbering | Numbers without a payment are listed with who set them aside |
 | 9 | Discard a waiting payment in Settings › Offline | You are warned that the receipt you gave out is not valid without it |
+
+### 8e. Everything else without internet
+
+Sign in as an administrator with internet for a few seconds first. Keep a second account open somewhere else.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Turn the internet off. Move a learner to another class, then change another learner's status | "Saved on this device"; both pages list it under "Not at the school yet" |
+| 2 | Change a guardian's occupation, add a second guardian and choose a new photo | All three wait |
+| 3 | With the other account, change the same guardian's occupation and address; reconnect | You are asked about the occupation only; the address is kept |
+| 4 | Without internet, create an invoice for one learner | It waits on their Fees tab without a number; after reconnecting it has one, once |
+| 5 | Without internet, write an announcement and open it again from "Not at the school yet" | You can correct it. "Email guardians now" is not offered |
+| 6 | Without internet, enter marks for a class and publish its results; reconnect | The marks arrive first, then the results are published |
+| 7 | Open Settings › Offline | "Sent from this device" lists what arrived |
+| 8 | Open Fee setup without internet | A notice says that changing something needs a connection |
+| 9 | Sign in as a guardian, open Family, turn the internet off and reload | Children, timetable and fees are shown; absences are not |
+
+### 8f. Devices (administrator)
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Open People › Devices | Every person's browser with when it was last seen |
+| 2 | Allow health notes on your own device, reload Learners, then turn the internet off and open a learner | Health notes are shown, and can only be changed online |
+| 3 | Stop health notes, reload with internet, then turn it off again | They are gone |
+| 4 | Make a change without internet that the school refuses (a class that was archived meanwhile); reconnect | It is listed under "Changes that were not accepted" as Open; after you correct it, as Corrected |
+| 5 | Clear another person's device | They are signed out there. The next time it has internet, nothing is kept on it |
 
 ## 9. Assessment and report cards
 
@@ -621,6 +647,9 @@ Use addresses you own: these steps send real emails when mail is set up.
 | 12d.9b | Tick several invoices and choose **Email**; then clear them, filter by class and choose **Email all** | Only the ticked ones, then everything the filter finds. Cancelled invoices are never sent |
 | 12d.9c | The same with a learner whose guardians have no email address | The learner is named before sending and left out |
 | 12d.9d | Open the email of a guardian without portal access, then one with it | Only the second has a button that opens the invoice |
+| 12d.9e | Fees › Payments: open a payment, choose **Email**, add a message and send | First how many emails go out. The email greets the guardian, shows the amount received and the balance remaining, and has the receipt attached as a PDF |
+| 12d.9f | Settings › Invoices: change the layout, a colour and the receipt paper size, save, then send the same receipt again | The attached PDF has the new layout, colour and paper size |
+| 12d.9g | Tick several payments and choose **Email receipts**; then clear them, choose dates and a method, and choose **Email all receipts** | Only the ticked ones, then everything the filters find. Reversed payments are never sent |
 | 12d.10 | Mark sheet › Import marks: download the class list, fill it in and choose it | The marks are filled in but not saved until you save |
 | 12d.11 | Settings › Email › Sent emails | The emails above with their status; click one for its details |
 | 12d.12 | After hosting: save a wrong mail server password, invite somebody, then open Sent emails | The invitation is **Waiting** with the reason. Correct the password: it is sent at the next try |

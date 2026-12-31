@@ -6,6 +6,7 @@ import {
   tenantScopeSchema,
   uuidV7Schema,
 } from "../common";
+import { actorChangeFields, optionalChangeField } from "../system/deviceChange";
 
 /** Mirrors `student.enrolment_status`. `moved` closes a row when the learner changes class mid-year. */
 export const enrolmentStatusSchema = z.enum([
@@ -58,11 +59,15 @@ const enrolFields = {
 };
 
 /** Places a learner in a class for the class's academic year. */
-export const enrolLearnerRequestSchema = z.object(enrolFields);
+export const enrolLearnerRequestSchema = z.object({
+  ...enrolFields,
+  ...optionalChangeField,
+});
 export type EnrolLearnerInput = z.input<typeof enrolLearnerRequestSchema>;
 export const enrolLearnerWithTenantRequestSchema = z.object({
   ...tenantScopeSchema.shape,
   ...enrolFields,
+  ...actorChangeFields,
 });
 
 const moveFields = {
@@ -73,10 +78,14 @@ const moveFields = {
 };
 
 /** Moves a learner to another class of the same year: closes the row as `moved` and opens a new one. */
-export const moveEnrolmentRequestSchema = z.object(moveFields);
+export const moveEnrolmentRequestSchema = z.object({
+  ...moveFields,
+  ...optionalChangeField,
+});
 export const moveEnrolmentWithTenantRequestSchema = z.object({
   ...tenantScopeSchema.shape,
   ...moveFields,
+  ...actorChangeFields,
 });
 
 const endFields = {
@@ -85,10 +94,14 @@ const endFields = {
   reason: optionalTextSchema(500),
 };
 
-export const endEnrolmentRequestSchema = z.object(endFields);
+export const endEnrolmentRequestSchema = z.object({
+  ...endFields,
+  ...optionalChangeField,
+});
 export const endEnrolmentWithTenantRequestSchema = z.object({
   ...tenantScopeSchema.shape,
   ...endFields,
+  ...actorChangeFields,
 });
 
 export const enrolmentParamsSchema = z.object({

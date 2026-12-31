@@ -50,19 +50,23 @@ export function toGuardian(row: GuardianRow): Guardian {
 
 export type LinkRow = LearnerGuardianRow & { guardian: GuardianRow };
 
+export function toLearnerGuardian(row: LinkRow): LearnerGuardian {
+  return {
+    guardian: toGuardian(row.guardian),
+    relationship: row.relationship,
+    is_primary: row.isPrimary,
+    is_emergency_contact: row.isEmergencyContact,
+    is_fee_payer: row.isFeePayer,
+    can_pick_up: row.canPickUp,
+    lives_with: row.livesWith,
+  };
+}
+
 /** Primary contact first, then the order the guardians were added. */
 export function toLearnerGuardians(rows: LinkRow[]): LearnerGuardian[] {
   return [...rows]
     .sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary) || a.createdAt.getTime() - b.createdAt.getTime())
-    .map(row => ({
-      guardian: toGuardian(row.guardian),
-      relationship: row.relationship,
-      is_primary: row.isPrimary,
-      is_emergency_contact: row.isEmergencyContact,
-      is_fee_payer: row.isFeePayer,
-      can_pick_up: row.canPickUp,
-      lives_with: row.livesWith,
-    }));
+    .map(toLearnerGuardian);
 }
 
 export type GuardianMatchRow = GuardianRow & {

@@ -1,6 +1,7 @@
-import type { GuardianLinkValues, Learner } from "@athena/contracts";
+import type { GuardianDetails, GuardianLinkValues, Learner } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import type { LearnerValues } from "../queries/student/learners";
+import { GUARDIAN_DETAILS } from "@athena/contracts";
 import { findGuardian, insertGuardian, insertLink } from "../queries/student/guardians";
 import { findHouse } from "../queries/student/houses";
 import {
@@ -143,6 +144,10 @@ export async function linkGuardian(db: DbClient, tenantId: string, learnerId: st
     livesWith: link.lives_with,
   });
   return guardianId;
+}
+
+export function sameGuardian(before: GuardianDetails, now: GuardianDetails): boolean {
+  return GUARDIAN_DETAILS.every(field => before[field] === now[field]);
 }
 
 /** Reads a learner for the response, or throws LEARNER_NOT_FOUND. */

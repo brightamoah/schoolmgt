@@ -151,6 +151,7 @@ Critical journeys (must pass before every release):
 3. Enrol learner → assign fees → issue invoice → pay online → receipt.
 4. Teacher takes attendance online and offline → sync → guardian alert. Every other journey that works offline is also run
    without internet, with the browser closed in between and with a second person changing the same record.
+   `pnpm test:offline` runs the main ones in Edge or Chrome with made-up data; the first run builds the portal.
 5. Teacher enters marks → moderation → publish → guardian sees report card.
 6. Registrar issues transcript → verification QR works.
 7. Finance records payment → allocates → ledger balanced → reconciliation.

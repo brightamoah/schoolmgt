@@ -11,7 +11,7 @@ import {
   tenantScopeSchema,
   uuidV7Schema,
 } from "../common";
-import { deviceChangeSchema } from "../system/deviceChange";
+import { actorChangeFields, deviceChangeSchema, optionalChangeField } from "../system/deviceChange";
 import { countryCodeSchema } from "../tenant/institutions";
 import { enrolmentSchema } from "./enrolments";
 import { guardianLinkInputSchema, guardianRelationshipSchema, learnerGuardianSchema } from "./guardians";
@@ -292,10 +292,14 @@ const statusFields = {
   reason: optionalTextSchema(500),
 };
 
-export const changeLearnerStatusRequestSchema = z.object(statusFields);
+export const changeLearnerStatusRequestSchema = z.object({
+  ...statusFields,
+  ...optionalChangeField,
+});
 export const changeLearnerStatusWithTenantRequestSchema = z.object({
   ...tenantScopeSchema.shape,
   ...statusFields,
+  ...actorChangeFields,
 });
 
 /** A status, or everyone at the school now: active and suspended learners. */

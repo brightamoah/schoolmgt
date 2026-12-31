@@ -12,6 +12,7 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
+    "test:offline": "pnpm --filter @athena/portal test:offline",
     "lint": "eslint . && pnpm --filter @athena/portal lint",
     "lint:fix": "eslint . --fix && pnpm --filter @athena/portal lint:fix",
     "i18n:sync": "pnpm --filter @athena/portal i18n:sync",

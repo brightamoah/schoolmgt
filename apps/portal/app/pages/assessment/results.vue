@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { ClassGroup, ClassResults, Institution } from "@athena/contracts";
 import type { SelectMenuItem, TableColumn } from "@nuxt/ui";
+import type { KnownChange } from "~/composables/useOffline";
 import { UButton } from "#components";
 
 const { institution } = defineProps<{
@@ -18,6 +19,8 @@ const { can } = usePermissions();
 const { user } = useUserSession();
 const confirm = useConfirm();
 const { run, pending: acting } = useApiAction();
+const save = useSaveRequest();
+const { changes, requestsOf } = useOffline();
 
 const periods = useAssessmentPeriods(() => institution);
 
@@ -175,6 +178,24 @@ const printLink = computed(() => localePath({
 
 const bulkPublishOpen = ref<boolean>(false);
 
+const publishing = ref<boolean>(false);
+/** Marks of this class that wait on this device. They have to count, so they are sent first. */
+const unsentMarks = computed<string[]>(() => (changes.value as KnownChange[]).flatMap((change) => {
+  const className = change.kind === "marks"
+    ? change.payload.class_name
+    : change.kind === "assessment"
+      ? change.payload.assessment.class_name
+      : null;
+  return className !== null && className === results.value?.class_name && changeSchool(change) === institution.id
+    ? [`${change.kind}:${change.target}`]
+    : [];
+}));
+const unsentPublish = computed(() =>
+  requestsOf(["results"]).find(change => change.target === `${classId.value}:${periodId.value}`) ?? null);
+watch(unsentPublish, (now, before) => {
+  if (before && !now) void refresh();
+});
+
 async function publish() {
   const current = results.value;
   if (!current) return;
@@ -187,11 +208,20 @@ async function publish() {
     confirmLabel: t("assessment.results.publish"),
   });
   if (!ok) return;
-  const result = await run(() => $fetch<{ data: ClassResults }>("/api/assessment/results/publish", {
+  publishing.value = true;
+  const saved = await save.run<{ data: ClassResults }>(`${current.class_group_id}:${current.period.id}`, {
+    action: "results",
     method: "POST",
+    path: "/api/assessment/results/publish",
     body: { institution_id: institution.id, class_group_id: current.class_group_id, academic_period_id: current.period.id },
-  }));
-  if (result) data.value = result;
+    institution_id: institution.id,
+    name: current.class_name,
+    detail: current.period.name,
+    open: `/assessment/results?term=${current.period.id}&class=${current.class_group_id}`,
+    needs: unsentMarks.value,
+  });
+  publishing.value = false;
+  if (saved?.state === "sent" && saved.result) data.value = saved.result;
 }
 
 async function reopen() {
@@ -262,8 +292,8 @@ async function reopen() {
           v-if="results.can_publish && results.status === 'draft'"
           :label="t('assessment.results.publish')"
           icon="i-lucide-send"
-          :loading="acting"
-          :disabled="graded.length === 0"
+          :loading="publishing"
+          :disabled="graded.length === 0 || unsentPublish?.state === 'waiting'"
           @click="publish"
         />
 
@@ -273,7 +303,8 @@ async function reopen() {
             icon="i-lucide-refresh-cw"
             color="neutral"
             variant="outline"
-            :loading="acting"
+            :loading="publishing"
+            :disabled="unsentPublish?.state === 'waiting'"
             @click="publish"
           />
 
@@ -288,6 +319,15 @@ async function reopen() {
         </template>
       </div>
     </div>
+
+    <UAlert
+      v-if="unsentPublish"
+      :color="unsentPublish.state === 'refused' ? 'error' : 'info'"
+      variant="subtle"
+      :icon="unsentPublish.state === 'refused' ? 'i-lucide-circle-alert' : 'i-lucide-hard-drive-download'"
+      :title="unsentPublish.problem?.title ?? t('assessment.results.publishWaiting.title')"
+      :description="unsentPublish.problem?.description ?? t('assessment.results.publishWaiting.description')"
+    />
 
     <AssessmentBulkPublishForm
       v-if="periodId"

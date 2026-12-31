@@ -1,10 +1,10 @@
-import type { Learner } from "@athena/contracts";
-import { changeLearnerStatusWithTenantRequestSchema, idParamsSchema, learnerResponseSchema } from "@athena/contracts";
+import { changeLearnerStatusWithTenantRequestSchema, idParamsSchema, savedLearnerResponseSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { closeActiveEnrolments } from "../../../../../../queries/student/enrolments";
 import { findLearner, setLearnerStatus } from "../../../../../../queries/student/learners";
+import { isRepeated } from "../../../../../../utils/changes";
 import { getDatabase } from "../../../../../../utils/db";
 import { planStatusChange, today } from "../../../../../../utils/enrolmentRules";
 import { studentErrors } from "../../../../../../utils/errors";
@@ -26,13 +26,16 @@ defineRouteMeta({
   },
 });
 
-export default defineHandler(async (event): Promise<{ data: Learner }> => {
+export default defineHandler(async (event) => {
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
   const input = await readValidatedBody(event, changeLearnerStatusWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const tenantId = input.tenant_id;
 
-  const learner = await withTenant(db, tenantId, async (tx) => {
+  const result = await withTenant(db, tenantId, async (tx) => {
+    if (await isRepeated(tx, tenantId, "learner_status", input, id)) {
+      return { data: await loadLearner(tx, tenantId, id, true), repeated: true };
+    }
     const current = await findLearner(tx, tenantId, id);
     if (!current) throw studentErrors.learnerNotFound();
 
@@ -53,8 +56,8 @@ export default defineHandler(async (event): Promise<{ data: Learner }> => {
         reason: input.reason,
       });
     }
-    return loadLearner(tx, tenantId, id, true);
+    return { data: await loadLearner(tx, tenantId, id, true), repeated: false };
   });
 
-  return learnerResponseSchema.parse({ data: learner });
+  return savedLearnerResponseSchema.parse(result);
 });

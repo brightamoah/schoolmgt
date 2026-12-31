@@ -8,8 +8,8 @@ import { readJpeg } from "./pdf/jpeg";
 const folder = (tenantId: string) => `tenants/${tenantId}/mail/`;
 
 /**
- * Keeps the logo for the invoices of this request and returns its key. The name comes from the content, so
- * sending again never adds a second copy. An unusable logo is left out: the invoice matters more.
+ * Keeps the logo for the documents of this request and returns its key. The name comes from the content, so
+ * sending again never adds a second copy. An unusable logo is left out: the document matters more.
  */
 export async function saveMailLogo(event: H3Event, tenantId: string, base64: string): Promise<string | null> {
   const files = getBindings(event).FILES;

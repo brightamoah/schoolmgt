@@ -103,7 +103,8 @@
       }
     },
     "colourCode": "Colour code",
-    "useDefault": "Use default"
+    "useDefault": "Use default",
+    "showLess": "Show less"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -1313,7 +1314,9 @@
     "EVERY_SCHOOL_NEEDED": "This belongs to every school here. Ask a tenant administrator.",
     "TENANT_ADMIN_NEEDED": "Only a tenant administrator can add another school.",
     "LEARNER_CHANGED": "Someone else changed this learner while you were working. Load the record again to see it.",
-    "LEARNER_ALREADY_ADDED": "This learner is already at the school. Open them in the list to change something."
+    "LEARNER_ALREADY_ADDED": "This learner is already at the school. Open them in the list to change something.",
+    "GUARDIAN_CHANGED": "Someone else changed this guardian while you were working. Load the page again to see it.",
+    "DEVICE_NOT_FOUND": "This device is no longer in the list. Load the page again."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -2362,7 +2365,8 @@
     "tabs": {
       "members": "Members",
       "invitations": "Invitations",
-      "roles": "Roles"
+      "roles": "Roles",
+      "devices": "Devices"
     },
     "members": {
       "search": "Search by name or email",
@@ -2510,6 +2514,60 @@
       "label": "Schools",
       "description": "They only see and work with these schools.",
       "required": "Choose at least one school."
+    },
+    "devices": {
+      "title": "Devices",
+      "description": "Where people keep work so they can go on without internet. Clear a device that was lost or is no longer used.",
+      "loadError": "Devices could not be loaded",
+      "healthAllowed": "Health notes allowed",
+      "columns": {
+        "person": "Person",
+        "device": "Device",
+        "lastSeen": "Last seen",
+        "state": "Status",
+        "change": "Change",
+        "reason": "Why it was refused",
+        "madeAt": "Made on",
+        "outcome": "Now"
+      },
+      "states": {
+        "active": "In use",
+        "clearing": "Clears when online",
+        "cleared": "Cleared"
+      },
+      "outcomes": {
+        "open": "Open",
+        "sent": "Corrected",
+        "discarded": "Discarded"
+      },
+      "empty": {
+        "title": "No devices yet",
+        "description": "A device appears here when somebody signs in on it."
+      },
+      "clear": {
+        "title": "Clear the device of {name}?",
+        "description": "They are signed out there, and everything kept on it is removed the next time it has internet. Changes that were never sent are lost.",
+        "action": "Clear device"
+      },
+      "allow": {
+        "title": "Allow health notes for {name}?",
+        "description": "Medical notes and special needs of the learners they manage are then kept on this device, encrypted, so they can read them without internet.",
+        "action": "Allow health notes"
+      },
+      "stop": {
+        "title": "Stop health notes for {name}?",
+        "description": "They are removed from this device the next time it has internet.",
+        "action": "Stop health notes"
+      },
+      "refused": {
+        "title": "Changes that were not accepted",
+        "description": "Work from devices that broke a rule when it arrived. The person has to correct or discard it on their device.",
+        "loadError": "Changes could not be loaded",
+        "empty": {
+          "title": "Nothing was refused",
+          "description": "Changes from devices that the school does not accept appear here."
+        }
+      }
     }
   },
   "learners": {
@@ -2617,11 +2675,7 @@
       "sending": "This learner is being sent to the school. Try again in a moment.",
       "healthNeedsInternet": "Health notes are never kept on a device. Connect to the internet to save them, or clear them and save the rest.",
       "offlineNew": "Photo and health notes can be added when there is internet. They are not kept on this device.",
-      "offlineEdit": "Health notes need internet. They stay as they are.",
-      "photoLater": {
-        "title": "The photo was not kept",
-        "description": "Add it again on the learner's page when there is internet."
-      }
+      "offlineEdit": "Health notes need internet. They stay as they are."
     },
     "guardian": {
       "add": "Add guardian",
@@ -3032,10 +3086,10 @@
     },
     "numberLater": "Number follows",
     "offline": {
-      "all": "No internet: you see the current learners kept on this device. You can add learners and edit their details.",
+      "all": "No internet: you see the current learners kept on this device. You can add and change learners.",
       "own": "No internet: you see the learners of the classes you teach.",
       "unsent": "Not at the school yet",
-      "profile": "Without internet you can edit the details. Photo, health notes, guardians, class and status need a connection."
+      "profile": "Without internet, portal access and removing a photo need a connection. Health notes can only be changed online."
     }
   },
   "attendance": {
@@ -3447,6 +3501,10 @@
       "empty": {
         "title": "No marks yet",
         "description": "Results appear here once marks are entered for this class and term."
+      },
+      "publishWaiting": {
+        "title": "Waiting to be published",
+        "description": "These results are published when this device has a connection. Marks that wait here are sent first."
       }
     },
     "report": {
@@ -3955,17 +4013,27 @@
     "email": {
       "action": "Email",
       "all": "Email all",
-      "title": "Email invoices to guardians",
-      "description": "Each invoice goes as a PDF to the guardians who pay, or to the main contact when nobody is marked.",
       "facts": {
-        "invoices": "Invoices",
         "emails": "Emails",
         "unreachable": "No email on file"
       },
       "unreachable": "No guardian of these learners has an email address",
-      "limit": "Only the first {limit} invoices are sent. {count} more match: send them class by class.",
       "note": "Message",
-      "send": "Send {count} email | Send {count} email | Send {count} emails"
+      "send": "Send {count} email | Send {count} email | Send {count} emails",
+      "invoices": {
+        "title": "Email invoices to guardians",
+        "description": "Each invoice goes as a PDF to the guardians who pay, or to the main contact when nobody is marked.",
+        "count": "Invoices",
+        "limit": "Only the first {limit} invoices are sent. {count} more match: send them class by class."
+      },
+      "payments": {
+        "title": "Email receipts to guardians",
+        "description": "Each receipt goes as a PDF in the school's design to the guardians who pay, or to the main contact when nobody is marked. Reversed payments are left out.",
+        "count": "Receipts",
+        "limit": "Only the first {limit} receipts are sent. {count} more match: choose shorter dates to send the rest.",
+        "all": "Email all receipts",
+        "many": "Email receipts"
+      }
     },
     "breakdown": {
       "invoices": "The invoices behind this part of the chart.",
@@ -4627,6 +4695,7 @@
       "fees_invoices_bulk_cancel_post": "Cancelled several invoices",
       "fees_invoices_bulk_discount_post": "Gave several invoices a discount",
       "fees_invoices_email_post": "Emailed invoices to guardians",
+      "fees_payments_email_post": "Emailed receipts to guardians",
       "learners_cards_get": "Opened ID cards to print",
       "auth_login_paused": "Sign-in paused after wrong passwords",
       "announcements_delete": "Deleted an announcement",
@@ -4644,7 +4713,9 @@
       "academics_teachers_put": "Changed what a teacher teaches",
       "academics_teachers_delete": "Removed a teacher",
       "fees_receipts_reserve_post": "Set receipt numbers aside for a device",
-      "fees_receipts_release_post": "Gave back receipt numbers of a device"
+      "fees_receipts_release_post": "Gave back receipt numbers of a device",
+      "people_devices_delete": "Cleared a device",
+      "people_devices_put": "Changed health notes on a device"
     },
     "exportLimitTitle": "The export is incomplete",
     "details": "What was recorded for this change."
@@ -5275,6 +5346,18 @@
         "title": "Some invoices were not sent",
         "description": "Sent: {sent}. Not sent: {failed}. Try those again."
       },
+      "fees_payments_email_post_sent": {
+        "title": "Receipts on their way",
+        "description": "Receipts: {sent}. Emails to guardians: {emails}."
+      },
+      "fees_payments_email_post_nobody": {
+        "title": "No receipt was sent",
+        "description": "None of these learners has a guardian with an email address."
+      },
+      "fees_payments_email_post_failed": {
+        "title": "Some receipts were not sent",
+        "description": "Sent: {sent}. Not sent: {failed}. Try those again."
+      },
       "announcements_delete": {
         "title": "Announcement deleted",
         "description": "Nobody sees it any more."
@@ -5398,6 +5481,18 @@
       "fees_payments_post_renumbered": {
         "title": "Receipt number changed",
         "description": "The payment is recorded as {number}. Give the payer a new receipt."
+      },
+      "people_devices_delete": {
+        "title": "Device cleared",
+        "description": "{name} is signed out there. The data goes when the device has internet."
+      },
+      "people_devices_put": {
+        "title": "Health notes allowed",
+        "description": "{name} can read them without internet on this device."
+      },
+      "people_devices_put_stopped": {
+        "title": "Health notes stopped",
+        "description": "They are removed from the device of {name} when it has internet."
       }
     },
     "failed": {
@@ -6128,7 +6223,7 @@
   },
   "offline": {
     "title": "Working offline",
-    "description": "Registers, marks, learners and payments work without internet. They are sent when the connection returns.",
+    "description": "Your work continues without internet: registers, marks, learners, payments and more. Changes are sent when the connection returns.",
     "saved": {
       "title": "Saved on this device",
       "description": "It is sent to the school as soon as the server can be reached."
@@ -6191,7 +6286,10 @@
       "admission": "New learner",
       "learner": "Learner details",
       "payment": "Payment",
-      "learnerConflict": "Someone else changed the same details of this learner."
+      "learnerConflict": "Someone else changed the same details of this learner.",
+      "guardian": "Guardian details",
+      "guardianConflict": "Someone else changed the same details of this guardian.",
+      "request": "Change"
     },
     "conflict": {
       "title": "Which marks are right?",
@@ -6242,7 +6340,7 @@
     },
     "clear": {
       "section": "Data on this device",
-      "sectionDescription": "What you need to work without internet, encrypted: registers, marks and timetable, and the learners, balances and receipt numbers your role may see. Never health notes. Remove them from a device you no longer use.",
+      "sectionDescription": "What you need to work without internet, encrypted. Health notes are only here when an administrator allowed it. Remove everything from a device you no longer use.",
       "action": "Remove from this device",
       "title": "Remove your data from this device?",
       "description": "Everything kept here and your PIN are removed from this device. Nothing changes at the school.",
@@ -6257,7 +6355,7 @@
     },
     "pageNeedsInternet": {
       "title": "This page needs internet",
-      "description": "Registers, marks, the timetable, learners and payments open without a connection. The other pages open when it returns."
+      "description": "It opens again when the connection returns. The menu shows what works now."
     },
     "unlock": {
       "title": "Open without internet",
@@ -6298,6 +6396,30 @@
       "offTitle": "Give the receipt numbers back?",
       "offDescription": "Unused numbers are never used again. The school sees them listed under Settings, Numbering, so the gap can be explained.",
       "offAction": "Give back"
+    },
+    "requests": {
+      "learner_class": "Class change",
+      "learner_status": "Status change",
+      "guardian_add": "New guardian",
+      "guardian_remove": "Guardian removed",
+      "learner_photo": "New photo",
+      "announcement": "New announcement",
+      "invoice": "New invoice",
+      "results": "Results to publish"
+    },
+    "onItsWay": {
+      "title": "Already being sent",
+      "description": "The earlier version is on its way to the school. Try again in a moment."
+    },
+    "sent": {
+      "title": "Sent from this device",
+      "description": "The last changes the school received from you here.",
+      "at": "Sent on {time}",
+      "all": "Show all {count}"
+    },
+    "readOnly": {
+      "title": "No internet",
+      "description": "You see what was loaded last. Changing something here needs a connection."
     }
   },
   "schoolMenu": {

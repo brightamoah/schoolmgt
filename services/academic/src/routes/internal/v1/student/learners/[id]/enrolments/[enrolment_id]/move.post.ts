@@ -1,10 +1,10 @@
-import type { Learner } from "@athena/contracts";
-import { enrolmentParamsSchema, learnerResponseSchema, moveEnrolmentWithTenantRequestSchema } from "@athena/contracts";
+import { enrolmentParamsSchema, moveEnrolmentWithTenantRequestSchema, savedLearnerResponseSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { findClass } from "../../../../../../../../queries/academic/classes";
 import { closeEnrolment, findEnrolment } from "../../../../../../../../queries/student/enrolments";
+import { isRepeated } from "../../../../../../../../utils/changes";
 import { getDatabase } from "../../../../../../../../utils/db";
 import { placeLearners } from "../../../../../../../../utils/enrolment";
 import { today } from "../../../../../../../../utils/enrolmentRules";
@@ -27,14 +27,17 @@ defineRouteMeta({
   },
 });
 
-export default defineHandler(async (event): Promise<{ data: Learner }> => {
+export default defineHandler(async (event) => {
   const { id, enrolment_id: enrolmentId } = await getValidatedRouterParams(event, enrolmentParamsSchema.parse);
   const input = await readValidatedBody(event, moveEnrolmentWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const tenantId = input.tenant_id;
 
   try {
-    const learner = await withTenant(db, tenantId, async (tx) => {
+    const result = await withTenant(db, tenantId, async (tx) => {
+      if (await isRepeated(tx, tenantId, "learner_class", input, id)) {
+        return { data: await loadLearner(tx, tenantId, id, true), repeated: true };
+      }
       const enrolment = await findEnrolment(tx, tenantId, id, enrolmentId);
       if (!enrolment) throw studentErrors.enrolmentNotFound();
       if (enrolment.status !== "active") throw studentErrors.enrolmentClosed();
@@ -61,10 +64,10 @@ export default defineHandler(async (event): Promise<{ data: Learner }> => {
         enrolledOn: movedOn,
         overrideCapacity: input.override_capacity,
       });
-      return loadLearner(tx, tenantId, id, true);
+      return { data: await loadLearner(tx, tenantId, id, true), repeated: false };
     });
 
-    return learnerResponseSchema.parse({ data: learner });
+    return savedLearnerResponseSchema.parse(result);
   }
   catch (error) {
     rethrowStudentUnique(error);

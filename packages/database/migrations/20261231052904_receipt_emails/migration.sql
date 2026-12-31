@@ -1,0 +1,1 @@
+ALTER TYPE "notification"."mail_template" ADD VALUE 'receipt' BEFORE 'mail_test';

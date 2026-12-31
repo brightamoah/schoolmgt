@@ -108,10 +108,16 @@ Built in two parts, offline first, because every later screen is built on it.
 
 ### 3.1 Part A: Offline
 
-**Status:** the shared parts, registers, adding assessments, marks, reading the timetable, learners with their classes, and
-receiving payments with reserved receipt numbers are built. Next: the school calendar, then everything else that is read.
-Not built yet: the list of devices an administrator can clear, refused changes shown to an administrator, and moving learners
-between classes, guardians, photos and health notes without internet.
+**Status:** built. Everything in the table works, and `pnpm test:offline` tries the main journeys in a real browser. What still
+needs internet, and why:
+
+| Needs internet | Why |
+|---|---|
+| Changing health notes, and all absences | They say who is ill. Health notes can be read offline on a device an administrator approved |
+| Removing a photo, reopening results, editing or deleting an announcement | Rare, and other people see the result at once |
+| Issuing invoices or publishing results for many at once | The server works out the amounts and the list of people |
+| Portal access, people, roles, settings, academic setup, audit log | They decide what others may do |
+| Applications and offers | Applicants use the public site, and places are limited |
 
 | Feature | What it does |
 |---|---|

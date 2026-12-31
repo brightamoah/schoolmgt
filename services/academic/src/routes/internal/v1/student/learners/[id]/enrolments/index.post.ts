@@ -1,9 +1,9 @@
-import type { Learner } from "@athena/contracts";
-import { enrolLearnerWithTenantRequestSchema, idParamsSchema, learnerResponseSchema } from "@athena/contracts";
+import { enrolLearnerWithTenantRequestSchema, idParamsSchema, savedLearnerResponseSchema } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { findLearner } from "../../../../../../../queries/student/learners";
+import { isRepeated } from "../../../../../../../utils/changes";
 import { getDatabase } from "../../../../../../../utils/db";
 import { placeLearners } from "../../../../../../../utils/enrolment";
 import { rethrowStudentUnique, studentErrors } from "../../../../../../../utils/errors";
@@ -25,14 +25,17 @@ defineRouteMeta({
   },
 });
 
-export default defineHandler(async (event): Promise<{ data: Learner }> => {
+export default defineHandler(async (event) => {
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
   const input = await readValidatedBody(event, enrolLearnerWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const tenantId = input.tenant_id;
 
   try {
-    const learner = await withTenant(db, tenantId, async (tx) => {
+    const result = await withTenant(db, tenantId, async (tx) => {
+      if (await isRepeated(tx, tenantId, "learner_class", input, id)) {
+        return { data: await loadLearner(tx, tenantId, id, true), repeated: true };
+      }
       const current = await findLearner(tx, tenantId, id);
       if (!current) throw studentErrors.learnerNotFound();
 
@@ -44,11 +47,11 @@ export default defineHandler(async (event): Promise<{ data: Learner }> => {
         enrolledOn: input.enrolled_on,
         overrideCapacity: input.override_capacity,
       });
-      return loadLearner(tx, tenantId, id, true);
+      return { data: await loadLearner(tx, tenantId, id, true), repeated: false };
     });
 
     event.res.status = 201;
-    return learnerResponseSchema.parse({ data: learner });
+    return savedLearnerResponseSchema.parse(result);
   }
   catch (error) {
     rethrowStudentUnique(error);

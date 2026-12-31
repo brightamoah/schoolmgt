@@ -23,6 +23,7 @@ export const mailTemplateEnum = notificationSchema.enum("mail_template", [
   "application_update",
   "notice",
   "invoice",
+  "receipt",
   "mail_test",
 ]);
 

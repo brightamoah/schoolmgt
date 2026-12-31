@@ -163,6 +163,7 @@ export default withNuxt(
       "app/pages/**/*.vue",
       "server/**/*.ts",
       "scripts/**/*.mjs",
+      "test/offline/**/*.mjs",
     ],
     rules: {
       "unicorn/filename-case": "off",

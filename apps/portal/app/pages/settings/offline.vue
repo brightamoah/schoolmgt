@@ -2,15 +2,8 @@
 import { SIGN_OUT_LATER } from "~/lib/device/person";
 
 definePageMeta({
-  middleware: ["auth", "permission"],
-  permission: [
-    "attendance.take",
-    "attendance.manage",
-    "assessment.enter",
-    "assessment.manage",
-    "learners.view",
-    "finance.collect",
-  ],
+  // Everybody who may keep data here: staff and families (`canWorkOffline`).
+  middleware: "auth",
 });
 
 const { t } = useI18n();
@@ -22,6 +15,7 @@ const { can } = usePermissions();
 const {
   online,
   changes,
+  sentChanges,
   needsSignIn,
   needsPin,
   lockedChanges,
@@ -191,6 +185,8 @@ async function clearDevice() {
 
           <OfflineChangeList v-if="changes.length > 0" />
         </section>
+
+        <OfflineSentList v-if="sentChanges.length > 0" />
 
         <section
           v-if="available && !needsPin"

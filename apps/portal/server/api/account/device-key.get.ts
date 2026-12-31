@@ -1,4 +1,4 @@
-import { deviceKeyResponseSchema } from "@athena/contracts";
+import { deviceKeyResponseSchema, mayWorkOffline } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { createError, defineHandler } from "nuxt/server";
 
@@ -10,7 +10,14 @@ defineRouteMeta({
 });
 
 export default defineHandler(async (event) => {
-  const session = await requirePermission(event, "attendance.take", "attendance.manage", "assessment.enter", "assessment.manage");
+  const session = await requireAuthenticatedSession(event);
+  if (!mayWorkOffline(session.user)) {
+    throw createError({
+      status: 403,
+      statusText: "FORBIDDEN",
+      message: "Your account does not have access to this.",
+    });
+  }
   // Paths under `/api/account/` stay open while somebody sets up two-step sign-in; this one must not.
   if (session.user.twoFactorSetup) {
     throw createError({

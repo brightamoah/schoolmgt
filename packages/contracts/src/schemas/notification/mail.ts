@@ -1,7 +1,8 @@
 import { z } from "zod";
-import { mailLogoSchema } from "../billing/invoiceMail";
+import { mailLogoSchema } from "../billing/documentMail";
 import { apiEnvelopeSchema, emailSchema, paginatedSchema, paginationQuerySchema, uuidV7Schema } from "../common";
 import { mailInvoiceSchema } from "./invoiceMail";
+import { mailReceiptSchema } from "./receiptMail";
 
 export const mailTemplateSchema = z.enum([
   "verify_email",
@@ -14,6 +15,7 @@ export const mailTemplateSchema = z.enum([
   "application_update",
   "notice",
   "invoice",
+  "receipt",
   "mail_test",
 ]);
 
@@ -32,6 +34,7 @@ export const mailPurposeOf: Record<MailTemplate, MailPurpose> = {
   password_changed: "account",
   notice: "account",
   invoice: "account",
+  receipt: "account",
   mail_test: "account",
   invitation: "invitation",
   application_received: "admissions",
@@ -67,8 +70,8 @@ export const sendMailRequestSchema = z.object({
   /** Null for the system's own mail (the owner console), which always uses the application's server. */
   tenant_id: uuidV7Schema.nullable(),
   to: emailSchema,
-  /** Invoices only go through the queue, which draws their PDF. */
-  template: mailTemplateSchema.exclude(["invoice"]),
+  /** Invoices and receipts only go through the queue, which draws their PDF. */
+  template: mailTemplateSchema.exclude(["invoice", "receipt"]),
   data: mailTemplateDataSchema.default({}),
 });
 
@@ -81,7 +84,7 @@ export const queueMailRequestSchema = z.object({
   tenant_id: uuidV7Schema,
   /** What these emails belong to, such as an announcement. */
   batch_id: uuidV7Schema.nullish().transform(value => value ?? null),
-  /** Printed on the PDF of every invoice in this request. */
+  /** Printed on the PDF of every invoice and receipt in this request. */
   logo: mailLogoSchema.nullish().transform(value => value ?? null),
   messages: z.array(z.object({
     to: emailSchema,
@@ -89,10 +92,13 @@ export const queueMailRequestSchema = z.object({
     data: mailTemplateDataSchema.default({}),
     /** Only for the `invoice` template, which needs it instead of `data`. */
     invoice: mailInvoiceSchema.optional(),
+    /** Only for the `receipt` template, in the same way. */
+    receipt: mailReceiptSchema.optional(),
     /** The same key is never queued twice. */
     dedupe_key: z.string().max(400).optional(),
-  }).refine(message => (message.template === "invoice") === Boolean(message.invoice), {
-    message: "An invoice email needs its invoice, and no other email has one.",
+  }).refine(message => (message.template === "invoice") === Boolean(message.invoice)
+    && (message.template === "receipt") === Boolean(message.receipt), {
+    message: "An invoice or receipt email needs its document, and no other email has one.",
   })).min(1).max(MAIL_QUEUE_LIMIT),
 });
 export type QueueMailRequest = z.input<typeof queueMailRequestSchema>;

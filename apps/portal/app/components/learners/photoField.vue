@@ -5,8 +5,10 @@ import { imageContentTypeSchema, PHOTO_MAX_BYTES } from "@athena/contracts";
  * Chooses a learner's photo. With a `learnerId` it is saved at once; without one (a new learner) the
  * picture waits in `v-model` until the learner exists.
  */
-const { learnerId, name, version = null } = defineProps<{
+const { learnerId, institutionId, name, version = null } = defineProps<{
   learnerId?: string;
+  /** Needed with a `learnerId`. */
+  institutionId?: string;
   name: string;
   version?: string | null;
 }>();
@@ -20,6 +22,8 @@ const chosen = defineModel<Blob | null>({ default: null });
 const { t } = useI18n();
 const confirm = useConfirm();
 const { run } = useApiAction();
+const save = useSaveRequest();
+const { online } = useOffline();
 
 const selectedFile = ref<File | null>(null);
 const pending = ref<boolean>(false);
@@ -38,7 +42,7 @@ onBeforeUnmount(clearPreview);
 
 const hasPhoto = computed<boolean>(() => Boolean(preview.value || version));
 
-async function save(photo: Blob | null) {
+async function keep(photo: Blob | null) {
   if (!learnerId) {
     chosen.value = photo;
     return;
@@ -51,14 +55,20 @@ async function save(photo: Blob | null) {
     });
     if (!confirmed) return;
   }
-  const result = await run(() => photo
-    ? $fetch<{ data: { photo_version: string | null } }>(`/api/learners/${learnerId}/photo`, {
-        method: "PUT",
-        body: photo,
-        headers: { "content-type": photo.type },
-      })
-    : $fetch<{ data: { photo_version: string | null } }>(`/api/learners/${learnerId}/photo`, { method: "DELETE" }));
-  if (result) emit("changed", result.data.photo_version);
+  if (photo) {
+    const saved = await save.run<{ data: { photo_version: string | null } }>(
+      `photo:${learnerId}`,
+      await photoRequest({ learnerId, institutionId: institutionId!, name }, photo),
+    );
+    if (saved?.state === "sent" && saved.result) emit("changed", saved.result.data.photo_version);
+    // Shown from here until the school has it.
+    else if (saved) chosen.value = photo;
+    return;
+  }
+  const result = await run(() => $fetch<{ data: { photo_version: string | null } }>(`/api/learners/${learnerId}/photo`, { method: "DELETE" }));
+  if (!result) return;
+  chosen.value = null;
+  emit("changed", result.data.photo_version);
 }
 
 watch(selectedFile, async (file) => {
@@ -70,7 +80,7 @@ watch(selectedFile, async (file) => {
       errorMessage.value = t("apiErrors.PHOTO_TYPE_INVALID");
       return;
     }
-    await save(await prepareImage(file, { maxSize: 512, maxBytes: PHOTO_MAX_BYTES, square: true }));
+    await keep(await prepareImage(file, { maxSize: 512, maxBytes: PHOTO_MAX_BYTES, square: true }));
   }
   catch (error) {
     errorMessage.value = error instanceof Error && error.message === "too_large"
@@ -86,7 +96,7 @@ watch(selectedFile, async (file) => {
 async function remove() {
   errorMessage.value = "";
   pending.value = true;
-  await save(null);
+  await keep(null);
   pending.value = false;
 }
 </script>
@@ -125,7 +135,7 @@ async function remove() {
         </UFileUpload>
 
         <UButton
-          v-if="hasPhoto"
+          v-if="hasPhoto && (online || !learnerId)"
           :label="t('learners.photo.remove')"
           icon="i-lucide-trash-2"
           color="error"

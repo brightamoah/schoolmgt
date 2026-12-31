@@ -1,4 +1,4 @@
-import type { InvoiceDetail } from "@athena/contracts";
+import type { InvoiceDetail, PaymentMethod } from "@athena/contracts";
 import { formatMoney } from "@athena/contracts";
 
 /** Emails and their PDFs are in English; dates are day first, as everywhere in Athena. */
@@ -6,15 +6,26 @@ export function formatDate(isoDate: string): string {
   return isoDate.split("-").reverse().join("/");
 }
 
-/** `Ama Mensah` with her class and admission number: who the invoice is for. */
-export function learnerFacts(invoice: InvoiceDetail): [label: string, value: string][] {
+/** As `fees.methods` in the portal. */
+export const PAYMENT_METHODS: Record<PaymentMethod, string> = {
+  cash: "Cash",
+  mobile_money: "Mobile money",
+  bank_transfer: "Bank transfer",
+  bank_deposit: "Bank deposit",
+  card: "Card",
+  cheque: "Cheque",
+  other: "Other",
+};
+
+/** The class and admission number of the learner a document is for. */
+export function learnerFacts(learner: InvoiceDetail["learner"]): [label: string, value: string][] {
   return [
-    ...(invoice.learner.class_name
+    ...(learner.class_name
       ? [
-          ["Class", invoice.learner.class_name] as [string, string],
+          ["Class", learner.class_name] as [string, string],
         ]
       : []),
-    ["Admission no.", invoice.learner.admission_number],
+    ["Admission no.", learner.admission_number],
   ];
 }
 
@@ -35,13 +46,13 @@ const PLAIN: Record<string, string> = {
 };
 
 /** The name of the attached file. It is written into a mail header, so only plain letters are left. */
-export function invoiceFileName(invoice: InvoiceDetail): string {
-  const name = `${invoice.invoice_number} ${invoice.learner.name}`
+export function documentFileName(number: string, learner: string, fallback: string): string {
+  const name = `${number} ${learner}`
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .replace(/[ɔɛŋ]/gi, letter => PLAIN[letter] ?? "")
     .replace(/[^\w.-]+/g, "-")
     .replace(/-{2,}/g, "-")
     .replace(/^-|-$/g, "");
-  return `${name || "invoice"}.pdf`;
+  return `${name || fallback}.pdf`;
 }

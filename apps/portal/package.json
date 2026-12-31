@@ -11,6 +11,7 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
+    "test:offline": "node test/offline/run.mjs",
     "samples": "vitest run sampleSchools --mode write",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

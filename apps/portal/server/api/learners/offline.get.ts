@@ -1,4 +1,4 @@
-import { hasPermission, learnersOfflineQuerySchema, learnersPackPageResponseSchema } from "@athena/contracts";
+import { hasPermission, learnersOfflineQuerySchema, learnersPackPageResponseSchema, learnersPackWithHealthResponseSchema } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
 
@@ -12,8 +12,10 @@ defineRouteMeta({
 /** What a device keeps to look learners up without internet: everybody only for people who manage learners. */
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "learners.view");
-  const query = await getValidatedQuery(event, learnersOfflineQuerySchema.parse);
+  const { device_id: deviceId, ...query } = await getValidatedQuery(event, learnersOfflineQuerySchema.parse);
   await requireInstitution(event, session.tenant.id, query.institution_id);
+
+  const health = await mayKeepHealth(event, session, deviceId);
 
   return studentRequest(
     event,
@@ -25,8 +27,11 @@ export default defineHandler(async (event) => {
         ...query,
         actor_user_id: session.user.id,
         every_learner: hasPermission(session.user.permissions, "learners.manage"),
+        health,
       },
     },
-    payload => learnersPackPageResponseSchema.parse(payload),
+    payload => (health
+      ? learnersPackWithHealthResponseSchema
+      : learnersPackPageResponseSchema).parse(payload),
   );
 });

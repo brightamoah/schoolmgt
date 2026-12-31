@@ -254,3 +254,16 @@ export async function deleteLink(db: DbClient, tenantId: string, learnerId: stri
     .returning({ id: learnerGuardians.id });
   return row ?? null;
 }
+
+/** Holds the guardian until the transaction ends. */
+export async function lockGuardian(db: DbClient, tenantId: string, id: string) {
+  await db.select({ id: guardians.id }).from(guardians).where(and(eq(guardians.tenantId, tenantId), eq(guardians.id, id))).for("update");
+}
+
+export async function findLinkDetails(db: DbClient, tenantId: string, learnerId: string, guardianId: string) {
+  const row = await db.query.learnerGuardians.findFirst({
+    where: { tenantId, learnerId, guardianId },
+    with: { guardian: true },
+  });
+  return row ?? null;
+}

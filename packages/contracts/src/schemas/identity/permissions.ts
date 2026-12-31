@@ -154,6 +154,27 @@ export function hasPermission(granted: readonly Permission[], permission: Permis
   return granted.includes(permission);
 }
 
+/** With any of these somebody has something to open or do without internet. Families have none, and may too. */
+export const OFFLINE_PERMISSIONS = [
+  "attendance.take",
+  "attendance.view",
+  "attendance.manage",
+  "assessment.enter",
+  "assessment.view",
+  "assessment.manage",
+  "academics.view",
+  "learners.view",
+  "finance.view",
+  "finance.collect",
+  "announcements.manage",
+] as const satisfies Permission[];
+
+/** Whether somebody may keep data on a device: staff with work that opens there, and families. */
+export function mayWorkOffline({ role, permissions }: { role: string; permissions: readonly Permission[] }): boolean {
+  return role === "guardian" || role === "learner"
+    || OFFLINE_PERMISSIONS.some(permission => hasPermission(permissions, permission));
+}
+
 /** True when `granted` includes every permission in `required`. */
 export function coversPermissions(granted: readonly Permission[], required: readonly Permission[]): boolean {
   return required.every(permission => granted.includes(permission));

@@ -81,3 +81,19 @@ export function layout(options: PageOptions, colors: EmailColors): string {
   </body>
 </html>`;
 }
+
+const CELL = "border-top:1px solid #d8dee4;padding:9px 0";
+
+/** One line of a summary: what it is, and its value. */
+export function factRow(label: string, value: string, color = "#1f2328"): string {
+  return `<tr><td style="${CELL};color:#57606a">${escapeHtml(label)}</td>`
+    + `<td align="right" style="${CELL} 9px 16px;font-weight:700;color:${color}">${escapeHtml(value)}</td></tr>`;
+}
+
+export function factTable(rows: string[]): string {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="${FONT};font-size:15px;line-height:1.5;border-collapse:collapse">${rows.join("")}</table>`;
+}
+
+export function paragraphHtml(text: string, margin: string): string {
+  return `<p style="margin:${margin};white-space:pre-line">${escapeHtml(text)}</p>`;
+}

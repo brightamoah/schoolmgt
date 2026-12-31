@@ -108,6 +108,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
   // Not before the page is ready: it has to start with exactly what the server rendered.
   onNuxtReady(() => {
+    void offline.removeCleared();
     watch(user, (person, before) => {
       if (!person) {
         if (before) offline.lock();
@@ -123,6 +124,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   // The files of the page may be more than the browser lists by default (`utils/appFiles.ts`).
   performance.setResourceTimingBufferSize(2000);
   window.addEventListener("online", () => {
+    void offline.removeCleared();
     void offline.send();
     if (canWorkOffline(user.value)) void prepareAppFiles();
   });

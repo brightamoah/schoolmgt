@@ -416,7 +416,7 @@ export async function pageInvoices(
   return { rows, total: total?.count ?? 0 };
 }
 
-export async function pagePayments(db: DbClient, query: PaymentListWithTenantQuery) {
+export async function pagePayments(db: DbClient, query: PaymentListWithTenantQuery & { skip_reversed?: boolean }) {
   const pattern = query.search
     ? likePattern(query.search)
     : null;
@@ -431,6 +431,9 @@ export async function pagePayments(db: DbClient, query: PaymentListWithTenantQue
       : undefined,
     query.to
       ? lte(payments.receivedOn, query.to)
+      : undefined,
+    query.skip_reversed
+      ? eq(payments.status, "recorded")
       : undefined,
     query.ids
       ? inArray(payments.id, query.ids)
@@ -764,6 +767,25 @@ export async function listBreakdownPayments(db: DbClient, tenantId: string, ids:
     columns: { id: true, receiptNumber: true, receivedOn: true },
     with: { learner: learnerSummary },
   });
+}
+
+/** What each of these learners still owes on issued invoices, per currency. */
+export async function sumOwedByLearner(db: DbClient, tenantId: string, institutionId: string, learnerIds: string[]) {
+  if (learnerIds.length === 0) return [];
+  return db
+    .select({
+      learnerId: invoices.learnerId,
+      currency: invoices.currency,
+      owed: sum(invoices.balanceMinor),
+    })
+    .from(invoices)
+    .where(and(
+      eq(invoices.tenantId, tenantId),
+      eq(invoices.institutionId, institutionId),
+      eq(invoices.status, "issued"),
+      inArray(invoices.learnerId, learnerIds),
+    ))
+    .groupBy(invoices.learnerId, invoices.currency);
 }
 
 /** What current learners owe and have left over, after `after`, for a device that receives payments. */

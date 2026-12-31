@@ -1,14 +1,15 @@
 <script lang="ts" setup>
-import type { BilledLearner, Institution, InvoiceDetail } from "@athena/contracts";
+import type { BilledLearner, Institution } from "@athena/contracts";
 import type { FeeLineDraft } from "~/utils/feeLines";
 import { localDate } from "@athena/contracts";
+import { uuidv7 } from "@athena/domain-kit";
 
 const { institution, learner = null } = defineProps<{
   institution: Institution;
   learner?: BilledLearner | null;
 }>();
 
-const emit = defineEmits<{ saved: [invoice: InvoiceDetail] }>();
+const emit = defineEmits<{ saved: [] }>();
 const open = defineModel<boolean>("open", { default: false });
 
 type State = { learnerId: string | undefined; title: string; dueOn: string; lines: FeeLineDraft[] };
@@ -16,7 +17,10 @@ type State = { learnerId: string | undefined; title: string; dueOn: string; line
 const { t } = useI18n();
 const money = useMoney(() => institution.currency);
 const confirm = useConfirm();
-const { run, pending } = useApiAction();
+const save = useSaveRequest();
+const pending = ref<boolean>(false);
+/** Made once for each new invoice, so trying again never bills twice. */
+const newId = ref<string>(uuidv7());
 const today = computed<string>(() => localDate(institution.timezone));
 
 function defaults(): State {
@@ -31,7 +35,9 @@ function defaults(): State {
 }
 const state = reactive<State>(defaults());
 watch(open, (value) => {
-  if (value) Object.assign(state, defaults());
+  if (!value) return;
+  Object.assign(state, defaults());
+  newId.value = uuidv7();
 });
 
 const canSubmit = computed<boolean>(() =>
@@ -61,9 +67,18 @@ async function submit() {
     confirmLabel: t("fees.invoice.create"),
   });
   if (!confirmed) return;
-  const result = await run(() => $fetch<{ data: InvoiceDetail }>("/api/fees/invoices", {
+  pending.value = true;
+  const saved = await save.run(newId.value, {
+    action: "invoice",
     method: "POST",
+    path: "/api/fees/invoices",
+    institution_id: institution.id,
+    learner_id: state.learnerId!,
+    name: learner?.name ?? state.title.trim(),
+    detail: `${state.title.trim()} · ${money(total)}`,
+    open: `/learners/${state.learnerId}?tab=fees`,
     body: {
+      id: newId.value,
       institution_id: institution.id,
       learner_id: state.learnerId,
       title: state.title,
@@ -74,11 +89,11 @@ async function submit() {
         amount_minor: line.amount,
       })),
     },
-  }));
-  if (result) {
-    open.value = false;
-    emit("saved", result.data);
-  }
+  });
+  pending.value = false;
+  if (!saved) return;
+  open.value = false;
+  emit("saved");
 }
 </script>
 

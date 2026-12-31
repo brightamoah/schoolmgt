@@ -1,11 +1,11 @@
 <script lang="ts" setup>
-import type { Institution, InvoiceMailPreview, InvoiceSelection } from "@athena/contracts";
-import { MAX_EMAIL_INVOICES, MAX_MAIL_LOGO } from "@athena/contracts";
+import type { DocumentMailPreview, Institution, InvoiceSelection, ReceiptSelection } from "@athena/contracts";
+import { MAX_EMAIL_DOCUMENTS, MAX_MAIL_LOGO } from "@athena/contracts";
 
-/** Emails invoices to the guardians who pay. Shows first who gets one, and who cannot be reached. */
-const { institution, selection } = defineProps<{
+/** Emails invoices, or the receipts of payments, to the guardians who pay. Shows first who gets one, and who cannot be reached. */
+const { institution, target } = defineProps<{
   institution: Institution;
-  selection: InvoiceSelection;
+  target: { of: "invoices"; selection: InvoiceSelection } | { of: "payments"; selection: ReceiptSelection };
 }>();
 const emit = defineEmits<{ sent: [] }>();
 const open = defineModel<boolean>("open", { default: false });
@@ -15,16 +15,16 @@ const { run, pending } = useApiAction();
 const { logoUrl } = useTenant();
 
 const note = ref<string>("");
-const preview = ref<InvoiceMailPreview | null>(null);
+const preview = ref<DocumentMailPreview | null>(null);
 const loadError = ref<unknown>(null);
 
 async function load() {
   preview.value = null;
   loadError.value = null;
   try {
-    const { data } = await $fetch<{ data: InvoiceMailPreview }>("/api/fees/invoices/email/preview", {
+    const { data } = await $fetch<{ data: DocumentMailPreview }>(`/api/fees/${target.of}/email/preview`, {
       method: "POST",
-      body: { institution_id: institution.id, selection },
+      body: { institution_id: institution.id, selection: target.selection },
     });
     preview.value = data;
   }
@@ -40,9 +40,18 @@ watch(open, (value) => {
 
 const facts = computed(() => preview.value
   ? [
-      { key: "invoices", value: preview.value.invoices },
-      { key: "emails", value: preview.value.emails },
-      { key: "unreachable", value: preview.value.unreachable },
+      {
+        label: t(`fees.email.${target.of}.count`),
+        value: preview.value.documents,
+      },
+      {
+        label: t("fees.email.facts.emails"),
+        value: preview.value.emails,
+      },
+      {
+        label: t("fees.email.facts.unreachable"),
+        value: preview.value.unreachable,
+      },
     ]
   : []);
 
@@ -51,11 +60,11 @@ async function send() {
     const logo = logoUrl.value
       ? await mailLogo(logoUrl.value)
       : null;
-    return $fetch("/api/fees/invoices/email", {
+    return $fetch(`/api/fees/${target.of}/email`, {
       method: "POST",
       body: {
         institution_id: institution.id,
-        selection,
+        selection: target.selection,
         note: note.value,
         // Larger than the server takes only for a very unusual picture.
         logo: logo && logo.length <= MAX_MAIL_LOGO
@@ -73,8 +82,8 @@ async function send() {
 <template>
   <UModal
     v-model:open="open"
-    :title="t('fees.email.title')"
-    :description="t('fees.email.description')"
+    :title="t(`fees.email.${target.of}.title`)"
+    :description="t(`fees.email.${target.of}.description`)"
   >
     <template #body>
       <AppLoadError
@@ -98,11 +107,11 @@ async function send() {
         <dl class="grid grid-cols-3 gap-4">
           <div
             v-for="fact in facts"
-            :key="fact.key"
+            :key="fact.label"
             class="space-y-1"
           >
             <dt class="text-sm text-muted">
-              {{ t(`fees.email.facts.${fact.key}`) }}
+              {{ fact.label }}
             </dt>
 
             <dd class="text-xl font-semibold tabular-nums text-highlighted">
@@ -126,7 +135,7 @@ async function send() {
           color="warning"
           variant="subtle"
           icon="i-lucide-info"
-          :title="t('fees.email.limit', { limit: MAX_EMAIL_INVOICES, count: preview.beyond_limit })"
+          :title="t(`fees.email.${target.of}.limit`, { limit: MAX_EMAIL_DOCUMENTS, count: preview.beyond_limit })"
         />
 
         <UFormField

@@ -129,15 +129,13 @@ export default defineNuxtConfig({
     clientBundle: {
       scan: {
         globInclude: [
-          "app/components/{app,assessment,attendance,fees,form,learners,offline,schedule}/**/*.vue",
+          "app/components/{academics,announcements,app,assessment,attendance,dashboard,doodle,family,fees,form,learners,offline,organisation,schedule}/**/*.vue",
           "app/composables/*.ts",
           "app/layouts/*.vue",
-          "app/pages/{assessment,attendance}/*.vue",
+          "app/pages/{academics,assessment,attendance,schedule}/*.vue",
           "app/pages/learners/*.vue",
-          "app/pages/academics/classes.vue",
-          "app/pages/fees/{payments,receipt}.vue",
-          "app/pages/schedule/index.vue",
-          "app/pages/{academics,assessment,attendance,fees,schedule,settings}.vue",
+          "app/pages/fees/{index,structures,payments,receipt}.vue",
+          "app/pages/{academics,announcements,assessment,attendance,dashboard,family,fees,organisation,schedule,settings}.vue",
           "app/pages/settings/offline.vue",
           "app/pages/auth/offline.vue",
           "app/utils/{assessment,attendance,schedule}.ts",

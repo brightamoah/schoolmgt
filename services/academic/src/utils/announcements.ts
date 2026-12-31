@@ -56,12 +56,20 @@ export async function saveAnnouncement(
   };
   if (id && !await updateAnnouncement(db, tenantId, institutionId, id, values)) throw announcementErrors.notFound();
   const savedId = id ?? await insertAnnouncement(db, {
+    ...(input.id && { id: input.id }),
     ...values,
     tenantId,
     institutionId,
     createdByUserId: input.actor_user_id,
   });
   return toAnnouncement((await findAnnouncement(db, tenantId, savedId))!);
+}
+
+/** An announcement the device had already sent. Somebody may have deleted it since. */
+export async function loadAnnouncement(db: DbClient, tenantId: string, id: string): Promise<Announcement> {
+  const row = await findAnnouncement(db, tenantId, id);
+  if (!row) throw announcementErrors.notFound();
+  return toAnnouncement(row);
 }
 
 export async function loadFamilyAnnouncements(

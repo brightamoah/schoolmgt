@@ -72,10 +72,10 @@ const optionWords = useOptionWords();
 const confirmSave = useConfirmSave();
 const terms = useAcademicTerms();
 const { can } = usePermissions();
-const { show, showResult, showError } = useServerToast();
+const { showResult, showError } = useServerToast();
 const { user } = useUserSession();
 const savedOnDevice = useSavedOnDevice();
-const { online, saveAdmission, queuedAdmission, saveLearner, queuedLearner, discard } = useOffline();
+const { online, saveAdmission, queuedAdmission, saveLearner, queuedLearner, saveRequest, discard } = useOffline();
 
 /** Admitted on this device and not at the school yet, so everything can still be corrected. */
 const admission = computed(() => (learner && queuedAdmission(learner.id)) || null);
@@ -357,12 +357,13 @@ async function settle(outcome: ChangeOutcome | "sending" | null, draft: Learner)
   }
   // Somebody else changed the same details: the learner's page asks which are right.
   if (outcome.state === "waiting") savedOnDevice.show();
+  // Sent after the learner, who has to be there first.
   if (photo.value) {
-    show({
-      kind: "warning",
-      title: t("learners.form.photoLater.title"),
-      description: t("learners.form.photoLater.description"),
-    });
+    await saveRequest(`photo:${draft.id}`, await photoRequest({
+      learnerId: draft.id,
+      institutionId: institution.id,
+      name: learnerFullName(draft),
+    }, photo.value));
   }
   emit("saved", draft);
   open.value = false;

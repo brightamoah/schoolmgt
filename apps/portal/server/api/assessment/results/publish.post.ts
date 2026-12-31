@@ -1,4 +1,4 @@
-import { classResultsResponseSchema, publishResultsRequestSchema } from "@athena/contracts";
+import { publishedResultsResponseSchema, publishResultsRequestSchema } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { defineHandler, readValidatedBody } from "nuxt/server";
 
@@ -14,8 +14,9 @@ export default defineHandler(async (event) => {
   const { session, actor } = await requireAssessmentActor(event, { write: true });
   const input = await readValidatedBody(event, publishResultsRequestSchema.parse);
   await requireInstitution(event, session.tenant.id, input.institution_id);
+  assertOwnChange(input.change, session.user.id);
 
-  return assessmentRequest(
+  const { data, repeated } = await assessmentRequest(
     event,
     session.tenant.id,
     {
@@ -26,6 +27,8 @@ export default defineHandler(async (event) => {
         ...actor,
       },
     },
-    payload => classResultsResponseSchema.parse(payload),
+    payload => publishedResultsResponseSchema.parse(payload),
   );
+  if (repeated) markRepeated(event);
+  return { data };
 });

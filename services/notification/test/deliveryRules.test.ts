@@ -46,11 +46,12 @@ it("splits a list into parts", () => {
   expect(chunk([], 2)).toEqual([]);
 });
 
-it("puts few invoices in a job, because each one draws a PDF", () => {
-  const messages = (template: "notice" | "invoice", amount: number) =>
+it("puts few invoices and receipts in a job, because each one draws a PDF", () => {
+  const messages = (template: "notice" | "invoice" | "receipt", amount: number) =>
     Array.from({ length: amount }, (_, index) => ({ id: `${template}${index}`, template }));
   const jobs = mailJobIds([
-    ...messages("invoice", 5),
+    ...messages("invoice", 3),
+    ...messages("receipt", 2),
     ...messages("notice", 12),
   ]);
   expect(jobs.map(ids => ids.length)).toEqual([

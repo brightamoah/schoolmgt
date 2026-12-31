@@ -7,6 +7,7 @@ import {
   uuidV7Schema,
 } from "../common";
 import { mailBatchCountsSchema } from "../notification/mail";
+import { actorChangeFields, optionalChangeField } from "../system/deviceChange";
 
 /** Mirrors `communication.announcement_audience`; `everyone` is staff and families. */
 export const announcementAudienceSchema = z.enum(["everyone", "families", "staff"]);
@@ -31,6 +32,11 @@ export type Announcement = z.infer<typeof announcementSchema>;
 export const announcementListResponseSchema = apiEnvelopeSchema(z.array(announcementSchema));
 export const announcementResponseSchema = apiEnvelopeSchema(announcementSchema);
 
+/** `repeated`: a device had already sent this, so nothing was saved again. */
+export const savedAnnouncementResponseSchema = announcementResponseSchema.extend({
+  repeated: z.boolean(),
+});
+
 export const announcementListQuerySchema = z.object({ institution_id: uuidV7Schema });
 export const announcementListWithTenantQuerySchema = institutionScopeSchema.extend({
   today: isoDateSchema,
@@ -47,6 +53,10 @@ const announcementFields = {
   pinned: z.boolean().default(false),
   expires_on: isoDateSchema.nullish().transform(value => value ?? null),
 };
+/** The ID of a new announcement, when a device made it. */
+const newOnDevice = {
+  id: uuidV7Schema.optional(),
+};
 const oneTarget = {
   check: (input: { level_id: string | null; class_group_id: string | null }) => !input.level_id || !input.class_group_id,
   params: {
@@ -55,14 +65,20 @@ const oneTarget = {
   },
 };
 export const announcementInputSchema = z
-  .object({ institution_id: uuidV7Schema, ...announcementFields })
+  .object({
+    institution_id: uuidV7Schema,
+    ...announcementFields,
+    ...newOnDevice,
+    ...optionalChangeField,
+  })
   .refine(oneTarget.check, oneTarget.params);
 export type AnnouncementInput = z.infer<typeof announcementInputSchema>;
 export const announcementWithTenantInputSchema = z
   .object({
     ...institutionScopeSchema.shape,
     ...announcementFields,
-    actor_user_id: uuidV7Schema,
+    ...newOnDevice,
+    ...actorChangeFields,
   })
   .refine(oneTarget.check, oneTarget.params);
 

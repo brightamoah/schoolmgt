@@ -1,6 +1,7 @@
 import type { CreateLearnerInput, DeviceChange, Learner } from "@athena/contracts";
 import type { ChangeKind } from "./queue";
 import type { GuardianDraft } from "~/utils/guardianDraft";
+import { chooseFields, mergeFields, pickFields } from "./fieldMerge";
 
 /** What an edit made on this device can change. Health notes are never here: a device does not have them. */
 export const LEARNER_FIELDS = [
@@ -58,37 +59,10 @@ export interface LearnerConflict {
 /** Payments and later edits wait for the change with this record. */
 export const admissionRecord = (learnerId: string) => `admission:${learnerId}`;
 
-function clean<T>(value: T): T | null {
-  return typeof value === "string"
-    ? (value.trim() as T) || null
-    : value ?? null;
-}
+export const learnerFields = (learner: LearnerFields): LearnerFields => pickFields(LEARNER_FIELDS, learner);
 
-export function learnerFields(learner: LearnerFields): LearnerFields {
-  return Object.fromEntries(LEARNER_FIELDS.map(field => [
-    field,
-    clean(learner[field]),
-  ])) as LearnerFields;
-}
-
-/** For each detail: the changed one wins over the untouched one. */
 export function mergeLearner(base: LearnerFields, mine: LearnerFields, theirs: LearnerFields) {
-  const fields: LearnerField[] = [];
-  const merged = Object.fromEntries(LEARNER_FIELDS.map((field) => {
-    const [before, here, there] = [
-      clean(base[field]),
-      clean(mine[field]),
-      clean(theirs[field]),
-    ];
-    if (here !== before && there !== before && here !== there) fields.push(field);
-    return [
-      field,
-      here === before
-        ? there
-        : here,
-    ];
-  })) as LearnerFields;
-  return { merged, fields };
+  return mergeFields(LEARNER_FIELDS, base, mine, theirs);
 }
 
 /** The change to send after somebody chose, for each detail both changed, whose value is right. */
@@ -97,12 +71,7 @@ export function resolveLearner(change: LearnerChange, conflict: LearnerConflict,
     ...change,
     version: conflict.version,
     base: conflict.theirs,
-    fields: {
-      ...conflict.merged,
-      ...Object.fromEntries(conflict.fields
-        .filter(field => !keepMine.has(field))
-        .map(field => [field, conflict.theirs[field]])),
-    },
+    fields: chooseFields(conflict, keepMine),
   };
 }
 

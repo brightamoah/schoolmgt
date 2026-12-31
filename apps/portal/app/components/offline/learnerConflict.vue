@@ -11,10 +11,6 @@ const open = defineModel<boolean>("open", { required: true });
 const { t, locale } = useI18n();
 const { resolve } = useOffline();
 
-const choices = ref<Partial<Record<LearnerField, "mine" | "theirs">>>({});
-const saving = ref<boolean>(false);
-const failed = ref<boolean>(false);
-
 const { data: houseData } = useCachedFetch<{ data: House[] }>("/api/learners/houses", {
   key: () => `learner-houses-${change.payload.institution_id}`,
   query: computed(() => ({ institution_id: change.payload.institution_id })),
@@ -56,93 +52,22 @@ const rows = computed(() => {
   return conflict?.fields.map(field => ({
     field,
     label: t(`learners.form.${labels[field]}`),
-    options: [
-      {
-        value: "mine",
-        label: t("offline.learnerConflict.mine"),
-        description: show(field, conflict.merged),
-      },
-      {
-        value: "theirs",
-        label: t("offline.learnerConflict.theirs"),
-        description: show(field, conflict.theirs),
-      },
-    ],
+    mine: show(field, conflict.merged),
+    theirs: show(field, conflict.theirs),
   })) ?? [];
 });
-const complete = computed<boolean>(() => rows.value.every(row => choices.value[row.field]));
 
-async function save() {
-  if (!change.conflict || !complete.value) return;
-  saving.value = true;
-  failed.value = false;
-  try {
-    const mine = new Set(Object.entries(choices.value).filter(([, choice]) => choice === "mine").map(([field]) => field));
-    await resolve(change.id, resolveLearner(toRaw(change.payload), toRaw(change.conflict), mine));
-    open.value = false;
-  }
-  catch {
-    failed.value = true;
-  }
-  finally {
-    saving.value = false;
-  }
+async function save(mine: Set<string>) {
+  if (change.conflict) await resolve(change.id, resolveLearner(toRaw(change.payload), toRaw(change.conflict), mine));
 }
 </script>
 
 <template>
-  <UModal
+  <OfflineFieldConflict
     v-model:open="open"
     :title="t('offline.learnerConflict.title')"
     :description="t('offline.learnerConflict.description', { name: change.payload.name })"
-    :ui="{ content: 'sm:max-w-xl' }"
-  >
-    <template #body>
-      <UForm
-        :state="choices"
-        class="space-y-6"
-        @submit="save"
-      >
-        <UAlert
-          v-if="failed"
-          color="error"
-          variant="subtle"
-          icon="i-lucide-circle-alert"
-          :title="t('offline.conflict.failed')"
-        />
-
-        <UFormField
-          v-for="row in rows"
-          :key="row.field"
-          :label="row.label"
-          required
-        >
-          <URadioGroup
-            :model-value="choices[row.field]"
-            :items="row.options"
-            variant="card"
-            orientation="horizontal"
-            :ui="{ fieldset: 'grid gap-3 sm:grid-cols-2', description: 'break-words' }"
-            @update:model-value="choices[row.field] = $event as 'mine' | 'theirs'"
-          />
-        </UFormField>
-
-        <div class="flex justify-end gap-2">
-          <UButton
-            :label="t('common.cancel')"
-            color="neutral"
-            variant="ghost"
-            @click="open = false"
-          />
-
-          <UButton
-            type="submit"
-            :label="t('offline.conflict.action')"
-            :loading="saving"
-            :disabled="!complete"
-          />
-        </div>
-      </UForm>
-    </template>
-  </UModal>
+    :rows="rows"
+    :save="save"
+  />
 </template>

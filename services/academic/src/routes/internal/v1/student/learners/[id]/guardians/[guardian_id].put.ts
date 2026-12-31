@@ -1,16 +1,18 @@
-import type { Learner } from "@athena/contracts";
 import {
+  guardianDetails,
   learnerGuardianParamsSchema,
-  learnerResponseSchema,
+  savedLearnerResponseSchema,
   updateLearnerGuardianWithTenantRequestSchema,
 } from "@athena/contracts";
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
-import { clearPrimary, findLink, updateGuardian, updateLink } from "../../../../../../../queries/student/guardians";
+import { clearPrimary, findLinkDetails, lockGuardian, updateGuardian, updateLink } from "../../../../../../../queries/student/guardians";
+import { isRepeated } from "../../../../../../../utils/changes";
 import { getDatabase } from "../../../../../../../utils/db";
 import { studentErrors } from "../../../../../../../utils/errors";
-import { loadLearner } from "../../../../../../../utils/learners";
+import { loadLearner, sameGuardian } from "../../../../../../../utils/learners";
+import { toLearnerGuardian } from "../../../../../../../utils/studentMappers";
 
 defineRouteMeta({
   openAPI: {
@@ -22,18 +24,26 @@ defineRouteMeta({
     responses: {
       200: { description: "Updated; returns the learner" },
       404: { description: "GUARDIAN_NOT_FOUND" },
+      409: { description: "GUARDIAN_CHANGED or CHANGE_ID_USED" },
     },
   },
 });
 
-export default defineHandler(async (event): Promise<{ data: Learner }> => {
+export default defineHandler(async (event) => {
   const { id, guardian_id: guardianId } = await getValidatedRouterParams(event, learnerGuardianParamsSchema.parse);
   const input = await readValidatedBody(event, updateLearnerGuardianWithTenantRequestSchema.parse);
   const db = getDatabase(event);
   const tenantId = input.tenant_id;
 
-  const learner = await withTenant(db, tenantId, async (tx) => {
-    if (!(await findLink(tx, tenantId, id, guardianId))) throw studentErrors.guardianNotFound();
+  const result = await withTenant(db, tenantId, async (tx) => {
+    if (await isRepeated(tx, tenantId, "guardian", input, guardianId)) {
+      return { data: await loadLearner(tx, tenantId, id, true), repeated: true };
+    }
+    // Before reading: siblings share the guardian, so somebody may be saving them from another learner's page.
+    await lockGuardian(tx, tenantId, guardianId);
+    const live = await findLinkDetails(tx, tenantId, id, guardianId);
+    if (!live) throw studentErrors.guardianNotFound();
+    if (input.base && !sameGuardian(input.base, guardianDetails(toLearnerGuardian(live)))) throw studentErrors.guardianChanged();
 
     if (input.is_primary) await clearPrimary(tx, tenantId, id, guardianId);
     await updateLink(tx, tenantId, id, guardianId, {
@@ -46,8 +56,8 @@ export default defineHandler(async (event): Promise<{ data: Learner }> => {
     });
     if (input.guardian) await updateGuardian(tx, tenantId, guardianId, input.guardian);
 
-    return loadLearner(tx, tenantId, id, true);
+    return { data: await loadLearner(tx, tenantId, id, true), repeated: false };
   });
 
-  return learnerResponseSchema.parse({ data: learner });
+  return savedLearnerResponseSchema.parse(result);
 });

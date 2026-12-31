@@ -1,26 +1,30 @@
-import type { AssessmentSummary, ClassRegister, DeviceKeyResponse, HeldReceipts, Learner, LearnerBalance, LearnerListItem, Permission } from "@athena/contracts";
-import type { Packs } from "~/lib/device/answers";
+import type { AssessmentSummary, ClassRegister, DeviceKeyResponse, DeviceStateResponse, FamilyLearner, HeldReceipts, Learner, LearnerBalance, LearnerListItem, Permission } from "@athena/contracts";
+import type { Packs, RefusedReport, SentEntry } from "~/lib/device/answers";
 import type { AssessmentChange, SavedAssessment } from "~/lib/device/assessmentChange";
+import type { GuardianChange, GuardianConflict } from "~/lib/device/guardianChange";
 import type { AdmissionChange, LearnerChange, LearnerConflict, LearnerFields, SavedLearner } from "~/lib/device/learnerChange";
 import type { MarksChange, MarksConflict, SavedMarks } from "~/lib/device/marksChange";
 import type { PaymentChange, SavedPayment } from "~/lib/device/paymentChange";
 import type { SessionUser } from "~/lib/device/person";
-import type { ChangeOutcome, ChangeQueue, QueuedChange, SendFailure, SendReport } from "~/lib/device/queue";
+import type { ChangeOutcome, ChangeQueue, QueuedChange, SendFailure, SendReport, Settled } from "~/lib/device/queue";
 import type { RegisterChange, RegisterConflict, SavedRegister } from "~/lib/device/registerChange";
+import type { RequestAction, RequestChange } from "~/lib/device/requestChange";
 import type { DeviceStore } from "~/lib/device/store";
 import type { DevicePerson, UnlockProblem, Vault } from "~/lib/device/vault";
-import { addDays, balanceAfter, hasPermission, localDate, weekStart, withServerToastSchema } from "@athena/contracts";
+import { addDays, balanceAfter, changeToQuery, hasPermission, localDate, mayWorkOffline, weekStart, withServerToastSchema } from "@athena/contracts";
 import { createAnswers, isKept, learnerIdIn, markSheetId } from "~/lib/device/answers";
 import { createAssessmentKind } from "~/lib/device/assessmentChange";
+import { createGuardianKind, guardianTarget, withGuardianChange } from "~/lib/device/guardianChange";
 import { createAdmissionKind, createLearnerKind, withLearnerChange } from "~/lib/device/learnerChange";
 import { createBrowserLocks } from "~/lib/device/locks";
 import { createMarksKind } from "~/lib/device/marksChange";
 import { openDeviceStore } from "~/lib/device/openStore";
 import { createPaymentKind } from "~/lib/device/paymentChange";
 import { SIGN_OUT_LATER } from "~/lib/device/person";
-import { createChangeQueue } from "~/lib/device/queue";
-import { createReceipts } from "~/lib/device/receipts";
+import { createChangeQueue, reportedId } from "~/lib/device/queue";
+import { createReceipts, deviceId } from "~/lib/device/receipts";
 import { createRegisterKind, registerTarget } from "~/lib/device/registerChange";
+import { createRequestKind } from "~/lib/device/requestChange";
 import { findPerson, listPeople, openSignedIn, openWithPin, removePin, renewContact, setPin } from "~/lib/device/vault";
 
 export type RegisterQueued = QueuedChange<RegisterChange, RegisterConflict> & { kind: "register" };
@@ -29,8 +33,11 @@ export type AssessmentQueued = QueuedChange<AssessmentChange, never> & { kind: "
 export type AdmissionQueued = QueuedChange<AdmissionChange, never> & { kind: "admission" };
 export type LearnerQueued = QueuedChange<LearnerChange, LearnerConflict> & { kind: "learner" };
 export type PaymentQueued = QueuedChange<PaymentChange, never> & { kind: "payment" };
+export type GuardianQueued = QueuedChange<GuardianChange, GuardianConflict> & { kind: "guardian" };
+export type RequestQueued = QueuedChange<RequestChange, never> & { kind: "request" };
 export type KnownChange
-  = RegisterQueued | MarksQueued | AssessmentQueued | AdmissionQueued | LearnerQueued | PaymentQueued;
+  = RegisterQueued | MarksQueued | AssessmentQueued | AdmissionQueued | LearnerQueued | PaymentQueued
+    | GuardianQueued | RequestQueued;
 
 /** What a learner owes as far as this device knows, and when that was right. */
 export type DeviceBalance = LearnerBalance & { as_of: string };
@@ -52,6 +59,11 @@ const openedOffline = ref<boolean>(false);
 const available = ref<boolean>(false);
 /** Receipt numbers left on this device, for each school that sets some aside for it. */
 const receiptsLeft = ref<Record<string, number>>({});
+
+/** An administrator allowed health notes on this device. */
+const keepsHealth = ref<boolean>(false);
+/** The last changes the school took from this device, newest first. */
+const sentChanges = shallowRef<SentEntry[]>([]);
 
 /** Payments sent since the app opened: the ID made here and the one the server gave. */
 const sentPayments = shallowRef<Record<string, string>>({});
@@ -76,6 +88,7 @@ const RETRY_MS = 30_000;
 const LONGEST_RETRY_MS = 300_000;
 const PACK_AGE_MS = 15 * 60_000;
 const CHECK_MS = 4000;
+const REPORT_AFTER_MS = 1500;
 /** Classes, subjects and the timetable change less often than marks. */
 const LISTS_AGE_MS = 2 * 60 * 60_000;
 const packLoadedAt = new Map<string, number>();
@@ -83,7 +96,7 @@ const listsLoadedAt = new Map<string, number>();
 let retry: ReturnType<typeof setTimeout> | undefined;
 let wait = RETRY_MS;
 
-type Person = Pick<SessionUser, "permissions"> | null | undefined;
+type Person = Pick<SessionUser, "permissions" | "role"> | null | undefined;
 
 function mayOne(user: Person, permissions: Permission[]) {
   return Boolean(user && permissions.some(permission => hasPermission(user.permissions, permission)));
@@ -94,18 +107,21 @@ const entersMarks = (user: Person) => mayOne(user, ["assessment.enter", "assessm
 const seesLearners = (user: Person) => mayOne(user, ["learners.view"]);
 const receivesPayments = (user: Person) => mayOne(user, ["finance.collect"]);
 
-/** Who gets offline use: more people follow with every module that works offline. */
+/** Who gets offline use: staff with something to open or do there, and families. */
 export function canWorkOffline(user: Person): boolean {
-  return takesRegisters(user) || entersMarks(user) || seesLearners(user) || receivesPayments(user);
+  return Boolean(user && mayWorkOffline(user));
 }
+const isFamily = (user: Person) => user?.role === "guardian" || user?.role === "learner";
 
 /** The first page for somebody who opens the app without internet. */
 export function offlineHome(user: Person): string {
+  if (isFamily(user)) return "/family";
   if (takesRegisters(user)) return "/attendance";
   if (entersMarks(user)) return "/assessment";
-  return receivesPayments(user)
-    ? "/fees/payments"
-    : "/learners";
+  if (receivesPayments(user)) return "/fees/payments";
+  return seesLearners(user)
+    ? "/learners"
+    : "/dashboard";
 }
 
 /**
@@ -146,6 +162,87 @@ export function useOffline() {
     changes.value = queue
       ? await queue.list()
       : [];
+  }
+
+  /** One after the other: two answers may arrive together, and both add to the same lists. */
+  let noting = Promise.resolve();
+  function note(work: () => Promise<void>) {
+    noting = noting.then(work).catch(() => undefined);
+    return noting;
+  }
+
+  /**
+   * Keeps what became of a change: for the person as a list of what was sent, and for the school whether
+   * something was refused and how that ended.
+   */
+  function noteSettled(answers: ReturnType<typeof createAnswers>, change: QueuedChange, outcome: Settled) {
+    const { t, locale } = $i18n;
+    const name = changeName(change, t, locale.value).slice(0, 200);
+    void note(async () => {
+      if (outcome === "sent") {
+        await answers.addSent({
+          id: change.id,
+          kind: change.kind,
+          name,
+          madeAt: change.madeAt,
+          sentAt: new Date().toISOString(),
+          ...(change.kind === "request" && { action: (change.payload as RequestChange).action }),
+        });
+        sentChanges.value = await answers.findSent();
+      }
+      if (outcome === "refused") {
+        // A form that is still open shows the reason itself and keeps nothing: not worth telling the school.
+        await new Promise(resolve => setTimeout(resolve, REPORT_AFTER_MS));
+        if (!changes.value.some(item => item.id === change.id && item.state === "refused")) return;
+      }
+      const id = reportedId(change);
+      const report: RefusedReport | null = outcome === "refused"
+        ? {
+            type: "refused",
+            body: {
+              device_id: deviceId(localStorage),
+              institution_id: changeSchool(change),
+              change_id: id,
+              kind: change.kind as KnownChange["kind"],
+              name,
+              code: change.problem?.code.slice(0, 80) ?? "",
+              reason: change.problem?.description.slice(0, 400) || $i18n.t("toasts.failed.server.description"),
+              made_at: change.madeAt,
+            },
+          }
+        : change.corrects || change.state === "refused"
+          ? {
+              type: "settled",
+              body: { change_id: id, outcome },
+            }
+          : null;
+      if (!report) return;
+      await answers.keepReports([
+        ...await answers.findReports(),
+        report,
+      ]);
+      await sendReports(answers);
+    });
+  }
+
+  /** Tells the school about refused changes. What cannot be told now is told later. */
+  async function sendReports(answers: ReturnType<typeof createAnswers>) {
+    let reports = await answers.findReports();
+    while (reports.length > 0 && online.value) {
+      const [{ type, body }, ...left] = reports as [RefusedReport, ...RefusedReport[]];
+      try {
+        await $fetch(type === "refused"
+          ? "/api/account/refused"
+          : "/api/account/refused-settled", { method: "POST", body, timeout: 20_000 });
+      }
+      catch (error) {
+        const { status } = error as { status?: number };
+        // Tried again later, unless the server will never take it.
+        if (!status || status === 401 || status === 429 || status >= 500) return;
+      }
+      reports = left;
+      await answers.keepReports(reports);
+    }
   }
 
   async function open(store: DeviceStore, opened: Vault) {
@@ -206,6 +303,42 @@ export function useOffline() {
             headers: { "x-athena-live": "1" },
           })).data,
         }),
+        guardian: createGuardianKind({
+          save: async ({ learner_id, guardian_id }, body) => {
+            const saved = await $fetch<SavedLearner>(`/api/learners/${learner_id}/guardians/${guardian_id}`, {
+              method: "PUT",
+              body,
+              timeout: 20_000,
+            });
+            await answers.putLearner(saved.data).catch(() => undefined);
+            return saved;
+          },
+          load: async id => (await $fetch<{ data: Learner }>(`/api/learners/${id}`, {
+            headers: { "x-athena-live": "1" },
+          })).data,
+        }),
+        request: createRequestKind(async ({ method, path, body, file, change }) => {
+          const inQuery = Boolean(file) || method === "DELETE";
+          const saved = await $fetch<{ data?: unknown }>(path, {
+            method,
+            ...(inQuery && {
+              query: changeToQuery(change),
+            }),
+            ...(file
+              ? {
+                  body: file,
+                  headers: { "content-type": file.type },
+                }
+              : !inQuery && {
+                  body: { ...body, change },
+                }),
+            timeout: 30_000,
+          });
+          // Class, status and guardians answer with the whole learner.
+          const learner = saved.data as Partial<Learner> | undefined;
+          if (learner?.guardians && learner.enrolments) await answers.putLearner(learner as Learner).catch(() => undefined);
+          return saved;
+        }),
         payment: createPaymentKind(async (body) => {
           const saved = await $fetch<SavedPayment>("/api/fees/payments", { method: "POST", body, timeout: 20_000 });
           sentPayments.value = { ...sentPayments.value, [String(body["request_id"])]: saved.data.id };
@@ -246,6 +379,7 @@ export function useOffline() {
         void readChanges();
         tabs?.postMessage("changed");
       },
+      settled: (change, outcome) => noteSettled(answers, change, outcome),
     });
     tabs?.close();
     tabs = new BroadcastChannel(`athena-device-${opened.owner}`);
@@ -255,8 +389,43 @@ export function useOffline() {
     lockedChanges.value = 0;
     available.value = true;
     await answers.prune();
+    sentChanges.value = await answers.findSent().catch(() => []);
     await readChanges();
     await countReceipts();
+  }
+
+  /**
+   * Tells the school that this person works on this device. True when an administrator cleared it: everything
+   * of this person has to go first.
+   */
+  async function register(wiped = false): Promise<boolean> {
+    const { data } = await $fetch<DeviceStateResponse>("/api/account/device", {
+      method: "POST",
+      body: {
+        device_id: deviceId(localStorage),
+        wiped,
+      },
+    });
+    keepsHealth.value = data.health_approved;
+    return data.cleared;
+  }
+
+  /** Asks, also for people who are not signed in, whether what is kept here has to go. */
+  async function removeCleared() {
+    const store = await getStore();
+    // Whoever is signed in is told when the device is registered.
+    const known = store
+      ? (await listPeople(store)).filter(person => person.id !== session.value?.user?.id)
+      : [];
+    if (known.length === 0 || !navigator.onLine) return;
+    const answer = await $fetch<{ data: { cleared: string[] } }>("/api/auth/device-check", {
+      method: "POST",
+      body: {
+        device_id: deviceId(localStorage),
+        user_ids: known.slice(0, 20).map(person => person.id),
+      },
+    }).catch(() => null);
+    for (const id of answer?.data.cleared ?? []) await removePerson(id);
   }
 
   /** Prepares this device for the signed-in person. */
@@ -267,6 +436,11 @@ export function useOffline() {
       if (!store) return;
       const { data } = await $fetch<DeviceKeyResponse>("/api/account/device-key");
       if (data.user_id !== user.id) return;
+      // Without an answer about the device it is used as before; the next start asks again.
+      if (await register().catch(() => false)) {
+        await store.forget(user.id);
+        await register(true);
+      }
       const opened = await openSignedIn(store, {
         id: user.id,
         name: user.name,
@@ -305,6 +479,8 @@ export function useOffline() {
     queue = null;
     receipts = null;
     receiptsLeft.value = {};
+    sentChanges.value = [];
+    keepsHealth.value = false;
     changes.value = [];
     hasPin.value = false;
     needsPin.value = false;
@@ -389,6 +565,11 @@ export function useOffline() {
     if (!await restoreSession()) {
       sendLater();
       return null;
+    }
+    const store = await getStore();
+    if (store && vault) {
+      const answers = createAnswers(store, vault);
+      void note(() => sendReports(answers));
     }
     await readChanges();
     if (waiting.value.length === 0) return null;
@@ -525,9 +706,12 @@ export function useOffline() {
   /** A learner, or their line in a list, as this person last saved them here. */
   function withUnsent<T extends LearnerFields & { id: string } | LearnerListItem>(learner: T): T {
     const change = queuedLearner(learner.id);
-    return change
+    const changed = change
       ? withLearnerChange(learner, change.payload)
       : learner;
+    return "guardians" in changed
+      ? guardianEdits(learner.id).reduce((value, { payload }) => withGuardianChange(value as T & Learner, payload), changed)
+      : changed;
   }
 
   /** Admits a learner, or corrects one the server does not have yet. Like `saveAssessment`. */
@@ -557,6 +741,58 @@ export function useOffline() {
     // The form is still open and says why. What waited before has to stay.
     if (outcome?.state === "refused" && !earlier) await discard(outcome.change.id);
     return outcome;
+  }
+
+  /** Changed guardians of a learner that the server does not have yet. */
+  function guardianEdits(learnerId: string): GuardianQueued[] {
+    const own = changes.value.filter(change => change.kind === "guardian") as GuardianQueued[];
+    return [
+      ...new Set(own.filter(change => change.payload.learner_id === learnerId).map(change => change.target)),
+    ]
+      .map(target => shownChange("guardian", target) as GuardianQueued);
+  }
+
+  function queuedGuardian(learnerId: string, guardianId: string): GuardianQueued | null {
+    return shownChange("guardian", guardianTarget(learnerId, guardianId)) as GuardianQueued | null;
+  }
+
+  async function saveGuardian(change: GuardianChange): Promise<ChangeOutcome | null> {
+    const earlier = queuedGuardian(change.learner_id, change.guardian_id);
+    const outcome = await save("guardian", guardianTarget(change.learner_id, change.guardian_id), change);
+    if (outcome?.state === "refused" && !earlier) await discard(outcome.change.id);
+    return outcome;
+  }
+
+  /** Class, status, photo and added guardians of learners, announcements, invoices and results to publish, newest first. */
+  const requests = computed<RequestQueued[]>(() =>
+    (changes.value.filter(change => change.kind === "request") as RequestQueued[]).toReversed());
+
+  function requestsOf(actions: RequestAction[], learnerId?: string): RequestQueued[] {
+    return requests.value.filter(({ payload }) =>
+      actions.includes(payload.action) && (!learnerId || payload.learner_id === learnerId));
+  }
+
+  /**
+   * Keeps a change that is sent as it was made. The same target again corrects it; "sending" when it is on its
+   * way, so it cannot change now. A refusal while the form is open is shown there and nothing stays.
+   */
+  async function saveRequest(target: string, change: RequestChange): Promise<ChangeOutcome | "sending" | null> {
+    if (starting) await starting;
+    if (!queue) return null;
+    const earlier = requests.value.find(item => item.target === target);
+    if (!earlier) {
+      const outcome = await save("request", target, change);
+      if (outcome?.state === "refused") await discard(outcome.change.id);
+      return outcome;
+    }
+    const replaced = await queue.replace(earlier.id, JSON.parse(JSON.stringify(change)));
+    await readChanges();
+    if (!replaced) return "sending";
+    const report = await send();
+    const kept = requests.value.find(item => item.target === target);
+    return kept
+      ? { state: kept.state, change: kept }
+      : { state: "sent", result: report?.sent.get(replaced.id) ?? null };
   }
 
   /** Payments received here that the server does not have yet, newest first. */
@@ -693,7 +929,14 @@ export function useOffline() {
     const owner = vault?.owner;
     const answers = createAnswers((await getStore())!, vault);
     const load = async (after?: string) => (await $fetch<{ data: Packs["learners"] | Packs["fees"] }>(`/api/${module}/offline`, {
-      query: { institution_id: institutionId, after },
+      query: {
+        institution_id: institutionId,
+        after,
+        // Decides whether health notes may be on this device.
+        ...(module === "learners" && {
+          device_id: deviceId(localStorage),
+        }),
+      },
     })).data;
     const pack = await load();
     const learners: unknown[] = [...pack.learners];
@@ -725,6 +968,10 @@ export function useOffline() {
             ["/api/academics/classes"] as [string],
             ["/api/academics/courses"] as [string],
             ["/api/academics/levels"] as [string],
+            ["/api/academics/programmes"] as [string],
+            ["/api/schedule/day"] as [string],
+            ["/api/announcements"] as [string],
+            ["/api/organisation/positions"] as [string],
             [
               "/api/schedule/week",
               { date: week },
@@ -740,6 +987,18 @@ export function useOffline() {
       ...(seesLearners(user)
         ? [
             ["/api/learners/houses"] as [string],
+          ]
+        : []),
+      ...(isFamily(user)
+        ? []
+        : [
+            ["/api/dashboard"] as [string],
+          ]),
+      ...(mayOne(user, ["finance.view"])
+        ? [
+            ["/api/fees/overview"] as [string],
+            ["/api/fees/summary"] as [string],
+            ["/api/fees/structures"] as [string],
           ]
         : []),
       ...(receivesPayments(user)
@@ -766,8 +1025,29 @@ export function useOffline() {
             loadPages("learners", institutionId),
           ]
         : []),
+      ...(isFamily(user)
+        ? [
+            loadFamily(week),
+          ]
+        : []),
     ]);
     if (loaded.some(({ status }) => status === "rejected")) listsLoadedAt.delete(institutionId);
+  }
+
+  /** Everything of a family's own children that opens without internet. */
+  async function loadFamily(week: string) {
+    const [{ data: learners }] = await Promise.all([
+      $fetch<{ data: FamilyLearner[] }>("/api/family/learners"),
+      $fetch("/api/family/announcements"),
+    ]);
+    for (const { id } of learners) {
+      await Promise.all([
+        $fetch(`/api/family/learners/${id}`),
+        $fetch(`/api/family/learners/${id}/schedule`, {
+          query: { date: week },
+        }),
+      ]);
+    }
   }
 
   /** A record the server does not have yet, also when there is a connection: a new learner or mark sheet. */
@@ -907,6 +1187,15 @@ export function useOffline() {
     keepAnswer,
     people,
     changePin,
+    removeCleared,
+    sentChanges: computed<SentEntry[]>(() => sentChanges.value),
+    keepsHealth: readonly(keepsHealth),
+    guardianEdits,
+    queuedGuardian,
+    saveGuardian,
+    requests,
+    requestsOf,
+    saveRequest,
     removePerson,
     forgetDevice,
     leaveDevice,

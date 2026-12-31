@@ -1,4 +1,4 @@
-import { enrolmentParamsSchema, learnerResponseSchema, moveEnrolmentRequestSchema } from "@athena/contracts";
+import { enrolmentParamsSchema, moveEnrolmentRequestSchema } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
 import { defineHandler, readValidatedBody } from "nuxt/server";
@@ -15,10 +15,5 @@ export default defineHandler(async (event) => {
   const { id, enrolment_id: enrolmentId } = await getValidatedRouterParams(event, enrolmentParamsSchema.parse);
   const input = await readValidatedBody(event, moveEnrolmentRequestSchema.parse);
 
-  return studentRequest(
-    event,
-    session.tenant.id,
-    { method: "POST", path: `learners/${encodeId(id)}/enrolments/${encodeId(enrolmentId)}/move`, body: input },
-    payload => learnerResponseSchema.parse(payload),
-  );
+  return changeLearner(event, session, { method: "POST", path: `learners/${encodeId(id)}/enrolments/${encodeId(enrolmentId)}/move`, body: input }, input.change);
 });

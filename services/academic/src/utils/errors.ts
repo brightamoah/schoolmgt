@@ -140,6 +140,8 @@ export const studentErrors = {
   learnerNotFound: () => notFound("LEARNER_NOT_FOUND", "The learner was not found."),
   learnerChanged: () =>
     conflict("LEARNER_CHANGED", "Someone else changed this learner while you were working. Load the record again."),
+  guardianChanged: () =>
+    conflict("GUARDIAN_CHANGED", "Someone else changed this guardian while you were working. Load the record again."),
   guardianNotFound: () => notFound("GUARDIAN_NOT_FOUND", "The guardian was not found."),
   accessAlreadyLinked: () => conflict("ACCESS_ALREADY_LINKED", "This record or account is already linked to someone else."),
   enrolmentNotFound: () => notFound("ENROLMENT_NOT_FOUND", "The enrolment was not found."),
