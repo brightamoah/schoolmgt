@@ -6,7 +6,7 @@ import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { openBrowser, pause } from "./browser.mjs";
 import { build, SERVER } from "./build.mjs";
-import { createServices, GUARDIAN, LEARNER } from "./services.mjs";
+import { createServices, GUARDIAN, LEARNER, SCHOOL } from "./services.mjs";
 
 /**
  * Tries the offline journeys in a real browser: `pnpm test:offline`. It uses a production build, because that is
@@ -298,6 +298,27 @@ const journeys = [
   ],
 
   [
+    "sends a request that was written without internet",
+    async ({ open, see, click, fill, connection, control, reconnect, arrived }) => {
+      await open("/requests");
+      await see("You have not asked for anything yet");
+      connection.drop();
+      await click("New request");
+      await fill("What do you ask for?", "Bus for the museum trip");
+      await fill("Amount", "650");
+      await click("Send");
+      await see("Not at the school yet");
+      control.loseNextAnswer = true;
+      await reconnect();
+      await arrived("request");
+      await pause(1000);
+      await reconnect();
+      await until(() => control.repeated > 1, "the device asks again after the lost answer");
+      expect(control.requests.length === 1, "the request is there once");
+      await see("Bus for the museum trip");
+    },
+  ],
+  [
     "opens again with the PIN, without internet",
     async ({ open, see, sees, connection, typePin, reconnect, profile }) => {
       await open(profile);
@@ -334,6 +355,36 @@ const journeys = [
     },
   ],
 
+  [
+    "closes a part of the system the school switched off",
+    async ({ open, see, sees, run, control }) => {
+      const switchTo = async (modules) => {
+        const status = await run(`return (await fetch("/api/admin/institutions/${SCHOOL}/modules", {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ modules: ${JSON.stringify(modules)} }),
+        })).status`);
+        expect(status === 200, `modules can be changed, got ${status}`);
+      };
+      const all = control.modules;
+      await open("/attendance");
+      await see("Basic 4 Gold");
+      await switchTo(all.filter(key => key !== "attendance"));
+      const answers = await run(`return Promise.all([
+        "/api/attendance/register?institution_id=${SCHOOL}&class_group_id=${SCHOOL}&date=2027-01-11",
+        "/api/learners/${LEARNER}/attendance",
+        "/api/learners/${LEARNER}",
+      ].map(async url => (await fetch(url, { headers: { "x-athena-live": "1" } })).status))`);
+      expect(answers[0] === 403 && answers[1] === 403, `attendance is closed, also below a learner: ${answers}`);
+      expect(answers[2] === 200, "the learner can still be opened");
+      await open("/attendance");
+      await see("Attendance is switched off");
+      expect(!(await sees("Absence requests", 1)), "the menu no longer shows it");
+      await switchTo(all);
+      await open("/attendance");
+      await see("Basic 4 Gold");
+    },
+  ],
   [
     "removes everything when an administrator clears the device",
     async ({ open, see, control, count, browser }) => {

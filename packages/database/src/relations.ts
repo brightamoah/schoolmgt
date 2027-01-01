@@ -551,4 +551,42 @@ export const relations = defineRelations(schema, r => ({
       optional: false,
     }),
   },
+  requestTypes: {
+    steps: r.many.requestTypeSteps({
+      from: r.requestTypes.id,
+      to: r.requestTypeSteps.typeId,
+    }),
+  },
+  requestTypeSteps: {
+    role: r.one.roles({
+      from: r.requestTypeSteps.roleId,
+      to: r.roles.id,
+    }),
+    user: r.one.users({
+      from: r.requestTypeSteps.userId,
+      to: r.users.id,
+    }),
+    position: r.one.positions({
+      from: r.requestTypeSteps.positionId,
+      to: r.positions.id,
+    }),
+  },
+  requests: {
+    requester: r.one.users({
+      from: r.requests.requesterUserId,
+      to: r.users.id,
+      optional: false,
+    }),
+    steps: r.many.requestSteps({
+      from: r.requests.id,
+      to: r.requestSteps.requestId,
+    }),
+  },
+  standIns: {
+    standIn: r.one.users({
+      from: r.standIns.standInUserId,
+      to: r.users.id,
+      optional: false,
+    }),
+  },
 }));

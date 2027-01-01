@@ -145,7 +145,8 @@
     "organisation": "Organigramme",
     "audit": "Journal d'audit",
     "setup": "Configuration d'Excel",
-    "announcements": "Annonces"
+    "announcements": "Annonces",
+    "requests": "Demandes"
   },
   "home": {
     "hero": {
@@ -1421,7 +1422,18 @@
     "LEARNER_CHANGED": "Une autre personne a modifié ce profil d'apprenant pendant que vous travailliez. Rechargez la fiche pour le voir.",
     "LEARNER_ALREADY_ADDED": "Cet élève est déjà inscrit à l'école. Cliquez sur son nom dans la liste pour modifier ses informations.",
     "GUARDIAN_CHANGED": "Quelqu'un d'autre a modifié ce « gardien » pendant que vous travailliez. Actualisez la page pour le voir.",
-    "DEVICE_NOT_FOUND": "Cet appareil ne figure plus dans la liste. Veuillez actualiser la page."
+    "DEVICE_NOT_FOUND": "Cet appareil ne figure plus dans la liste. Veuillez actualiser la page.",
+    "MODULE_OFF": "Votre établissement a désactivé cette fonctionnalité du système.",
+    "MODULE_NOT_ALLOWED": "Cette fonctionnalité n'est pas disponible pour votre organisation. Veuillez vous adresser à l'administrateur du système.",
+    "REQUEST_TYPE_NOT_FOUND": "Ce type de requête n'existe plus. Veuillez recharger la page.",
+    "REQUEST_TYPE_OFF": "Votre établissement n'utilise plus ce type de demande. Veuillez en choisir une autre.",
+    "REQUEST_TYPE_TAKEN": "Il existe déjà une requête portant ce nom.",
+    "REQUEST_NOT_FOUND": "Cette demande n'existe pas, ou elle ne vous est pas destinée.",
+    "REQUEST_AMOUNT_MISSING": "Ce type de demande nécessite l'indication d'un montant.",
+    "APPROVER_MISSING": "Personne ne peut prendre de décision à l'étape {step} : le poste est vacant, ou vous n'avez pas de supérieur hiérarchique dans l'organigramme. Adressez-vous à un administrateur.",
+    "REQUEST_SETTLED": "Cette demande a été traitée entre-temps. Veuillez actualiser la page.",
+    "REQUEST_NOT_YOURS": "Cette demande ne t'attendra pas.",
+    "STAND_IN_NOT_FOUND": "Choisissez un collègue qui peut encore se connecter."
   },
   "recordUses": {
     "lessons": "cours figurant dans l'emploi du temps",
@@ -1495,7 +1507,9 @@
       "attendance": "Présence",
       "assessment": "Évaluation",
       "invoices": "Factures",
-      "offline": "Hors ligne"
+      "offline": "Hors ligne",
+      "modules": "Modules",
+      "requests": "Demandes"
     },
     "profile": {
       "title": "Profil",
@@ -2516,7 +2530,9 @@
         "role": "Rôle principal",
         "customRoles": "Rôles supplémentaires",
         "customRolesHint": "Les autorisations sont ajoutées au rôle principal.",
-        "customRolesPlaceholder": "Pas de rôles supplémentaires"
+        "customRolesPlaceholder": "Pas de rôles supplémentaires",
+        "countsIn": "{role}, le nombre de",
+        "allTheirSchools": "Toutes leurs écoles"
       },
       "range": "{from} – {to} de {total}",
       "loadError": "Impossible de charger les personnes.",
@@ -3790,7 +3806,8 @@
       "organisation": "Organigramme",
       "schedule": "Calendrier",
       "audit": "Journal d'audit",
-      "announcements": "Annonces"
+      "announcements": "Annonces",
+      "requests": "Demandes"
     },
     "items": {
       "settings_manage": "Gérer les paramètres scolaires",
@@ -3816,7 +3833,12 @@
       "organisation_manage": "Changement de postes et de personnes qui les occupent",
       "schedule_manage": "Planifier les horaires et les activités",
       "audit_view": "Consulter et exporter le journal d'audit",
-      "announcements_manage": "Rédiger des communications à l'intention du personnel et des familles"
+      "announcements_manage": "Rédiger des communications à l'intention du personnel et des familles",
+      "requests_manage": "Configurer les demandes et les consulter toutes"
+    },
+    "notHere": {
+      "title": "Pas dans cette école",
+      "description": "Vous pouvez ouvrir ce document dans une autre de vos écoles. Sélectionnez-le dans l'en-tête."
     }
   },
   "fees": {
@@ -4823,7 +4845,15 @@
       "fees_receipts_reserve_post": "Réserver des numéros de reçu pour un appareil",
       "fees_receipts_release_post": "A renvoyé les numéros de reçu d'un appareil",
       "people_devices_delete": "Suppression d'un appareil",
-      "people_devices_put": "Modification des notes de santé sur un appareil"
+      "people_devices_put": "Modification des notes de santé sur un appareil",
+      "admin_institutions_modules_put": "Modification des modules d'un établissement scolaire",
+      "platform_schools_modules_put": "Modification des équipements que les établissements scolaires sont autorisés à utiliser",
+      "requests_post": "A envoyé une demande",
+      "requests_decide_post": "Décision relative à une demande",
+      "requests_withdraw_post": "J'ai annulé une demande",
+      "requests_types_post": "Ajout d'un type de demande",
+      "requests_types_put": "Modification d'un type de demande",
+      "requests_types_delete": "Suppression d'un type de demande"
     },
     "exportLimitTitle": "L'exportation est incomplète",
     "details": "Quelles informations ont été consignées concernant cette modification ?"
@@ -5601,6 +5631,46 @@
       "people_devices_put_stopped": {
         "title": "Fin des notes sur la santé",
         "description": "Elles sont supprimées de l'appareil {name} dès qu'il est connecté à Internet."
+      },
+      "admin_institutions_modules_put": {
+        "title": "Modules modifiés",
+        "description": "{name} utilise désormais ce que vous avez choisi. Les autres utilisateurs le verront d'ici une minute."
+      },
+      "platform_schools_modules_put": {
+        "title": "Modules modifiés",
+        "description": "{name}, à suivre dans une minute."
+      },
+      "requests_post": {
+        "title": "Demande envoyée",
+        "description": "Les personnes chargées de prendre cette décision reçoivent un e-mail."
+      },
+      "requests_decide_post_approved": {
+        "title": "Approuvé",
+        "description": "{name} passe à autre chose."
+      },
+      "requests_decide_post_declined": {
+        "title": "Refusé",
+        "description": "C'est la personne qui a posé la question qui recevra votre commentaire."
+      },
+      "requests_withdraw_post": {
+        "title": "Demande retirée",
+        "description": "{name} ne peut plus être déterminé."
+      },
+      "requests_types_post": {
+        "title": "Type ajouté",
+        "description": "Les utilisateurs peuvent désormais envoyer {name}."
+      },
+      "requests_types_put": {
+        "title": "Type enregistré",
+        "description": "Pour les nouvelles demandes, veuillez suivre les étapes suivantes."
+      },
+      "requests_types_delete": {
+        "title": "Type supprimé",
+        "description": "{name} a disparu."
+      },
+      "requests_types_delete_off": {
+        "title": "Type désactivé",
+        "description": "{name} ayant déjà été utilisé, ses requêtes sont conservées."
       }
     },
     "failed": {
@@ -5751,7 +5821,12 @@
     "subjectsTaught": "par exemple : mathématiques, sciences intégrées",
     "classesTaught": "par exemple : JHS 1 A, JHS 2 B",
     "staffMany": "Sélectionnez une ou plusieurs personnes",
-    "minutes": "par exemple 40"
+    "minutes": "par exemple 40",
+    "requestTitle": "par exemple : le bus pour la sortie au musée",
+    "requestDetails": "Quoi, quand et pourquoi",
+    "requestComment": "Que doivent-ils savoir ?",
+    "requestType": "par exemple : Transports",
+    "requestTypeDescription": "Quand l'utiliser ?"
   },
   "confirm": {
     "confirm": {
@@ -5918,6 +5993,20 @@
         "description": "Corrigez tout ce qui ne va pas. L'établissement est créé et son administrateur reçoit un e-mail l'invitant à s'inscrire.",
         "action": "Valider et créer",
         "review": "Examiner et approuver"
+      },
+      "modules": {
+        "title": "Modules",
+        "description": "Ce que les établissements scolaires de ce client sont susceptibles d'utiliser. Chaque établissement fait ensuite son choix parmi ces options.",
+        "allow": {
+          "title": "{name} peut-il autoriser {school} ?",
+          "description": "Ses établissements scolaires peuvent à nouveau l'utiliser, comme c'était le cas auparavant.",
+          "action": "Autoriser"
+        },
+        "block": {
+          "title": "Arrêter {name} pour {school} ?",
+          "description": "La procédure s'exécute dans toutes les écoles de ce client en moins d'une minute. Aucune donnée n'est supprimée.",
+          "action": "Arrête ça"
+        }
       }
     }
   },
@@ -6300,7 +6389,8 @@
       "school_suspended": "Exclusion d'un établissement scolaire",
       "school_reopened": "Réouverture d'une école",
       "request_approved": "A approuvé une demande",
-      "request_declined": "A rejeté une demande"
+      "request_declined": "A rejeté une demande",
+      "school_modules": "Modification des modules d'un client"
     }
   },
   "requestSchool": {
@@ -6421,7 +6511,8 @@
       "action": "Ignorer",
       "payment": "L'école n'a jamais reçu ce paiement. Si vous avez reçu cette somme, enregistrez-la à nouveau : le reçu que vous avez remis n'est pas valable sans ce paiement.",
       "admission": "L'établissement n'a jamais accueilli cet élève, et il n'est plus possible de le réintégrer.",
-      "admissionPaid": "L'établissement n'a jamais accueilli cet élève. Le seul paiement enregistré à son nom sur cet appareil est également supprimé. | L'établissement n'a jamais accueilli cet élève. Les paiements {count} enregistrés à son nom sur cet appareil sont également supprimés."
+      "admissionPaid": "L'établissement n'a jamais accueilli cet élève. Le seul paiement enregistré à son nom sur cet appareil est également supprimé. | L'établissement n'a jamais accueilli cet élève. Les paiements {count} enregistrés à son nom sur cet appareil sont également supprimés.",
+      "request": "Personne n'a encore vu cette demande. Elle ne peut plus être récupérée."
     },
     "pin": {
       "section": "Code PIN de cet appareil",
@@ -6513,7 +6604,8 @@
       "learner_photo": "Nouvelle photo",
       "announcement": "Nouvelle annonce",
       "invoice": "Nouvelle facture",
-      "results": "Résultats à publier"
+      "results": "Résultats à publier",
+      "staff_request": "Nouvelle demande"
     },
     "onItsWay": {
       "title": "En cours d'envoi",
@@ -6538,6 +6630,226 @@
       "title": "Changer d'école sans enregistrer ?",
       "description": "Les modifications que vous n'avez pas enregistrées sur cette page seront perdues.",
       "confirm": "Changer quand même"
+    }
+  },
+  "birthdays": {
+    "title": "Anniversaires",
+    "month": "Tout le mois",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "staff": "Personnel",
+    "turns": "tours {age}",
+    "noneSoon": "Il n'y a pas d'anniversaire au programme ces deux prochaines semaines.",
+    "none": "Il n'y a pas d'anniversaire ce mois-ci",
+    "noneDescription": "Les dates d'anniversaire s'affichent dès qu'une date de naissance est saisie.",
+    "more": "Encore 1 au cours des deux prochaines semaines | {count} encore au cours des deux prochaines semaines",
+    "loadError": "Impossible de charger les dates d'anniversaire",
+    "dateOfBirth": "Date de naissance",
+    "privacy": "Mes collègues voient le jour et le mois, mais jamais l'année.",
+    "groups": {
+      "all": "Tout le monde",
+      "learner": "Apprenants",
+      "staff": "Personnel"
+    }
+  },
+  "modules": {
+    "title": "Modules",
+    "description": "À quoi sert {school}. Désactiver cette option la masque à tous les utilisateurs du site ; ses enregistrements sont toutefois conservés.",
+    "always": "Les cours, les gens, les étudiants et le calendrier ne s'arrêtent jamais.",
+    "blocked": "Cette fonctionnalité n'est pas disponible pour votre organisation. Veuillez vous adresser à l'administrateur du système.",
+    "loadError": "Impossible de charger les modules",
+    "items": {
+      "admissions": {
+        "name": "Admissions",
+        "description": "Admissions, candidatures en ligne, offres d'admission et inscription."
+      },
+      "attendance": {
+        "name": "Présence",
+        "description": "Registres, demandes d'absence et rapports."
+      },
+      "timetable": {
+        "name": "Horaires",
+        "description": "Cours, professeurs et salles. Le calendrier reste affiché lorsque cette option est désactivée."
+      },
+      "assessment": {
+        "name": "Évaluation",
+        "description": "Notes, résultats et bulletins scolaires."
+      },
+      "fees": {
+        "name": "Frais",
+        "description": "Factures, paiements, reçus et rappels."
+      },
+      "announcements": {
+        "name": "Annonces",
+        "description": "Actualités destinées au personnel et aux familles."
+      },
+      "requests": {
+        "name": "Demandes",
+        "description": "Ce que le personnel demande, et qui donne son accord."
+      }
+    },
+    "switchOn": {
+      "title": "Activer {name} ?",
+      "description": "Il apparaît dans le menu pour toutes les personnes qui y ont accès. Les anciennes entrées sont toujours présentes.",
+      "action": "Allumer"
+    },
+    "switchOff": {
+      "title": "Désactiver {name} pour {school} ?",
+      "description": "Personne ne peut l'ouvrir, pas même les membres de la famille, et les modifications en attente sur les appareils sont refusées. Rien n'est supprimé.",
+      "action": "Éteindre"
+    },
+    "off": {
+      "title": "{name} est désactivé",
+      "description": "Votre établissement n'utilise pas cet outil. Adressez-vous à un administrateur si vous en avez besoin.",
+      "admin": "Votre établissement n'utilise pas cette fonctionnalité. Vous pouvez la réactiver ; les données enregistrées sont toujours disponibles.",
+      "open": "Modules ouverts"
+    }
+  },
+  "dashboardLayout": {
+    "arrange": "Organiser",
+    "done": "Terminé",
+    "help": "Faites glisser une carte en la saisissant par sa poignée, ou utilisez les touches fléchées. Vous êtes le seul à voir cet ordre.",
+    "hide": "Masquer {card}",
+    "hidden": "Cartes cachées",
+    "moveTo": {
+      "top": "Déplacer {card} en haut de la page",
+      "bottom": "Déplacer {card} vers le bas",
+      "main": "Déplacer {card} vers la colonne large",
+      "side": "Déplacez {card} vers la colonne étroite"
+    },
+    "reset": {
+      "title": "Remettre les cartes en place ?",
+      "description": "Le tableau de bord retrouve son ordre habituel et les cartes masquées réapparaissent.",
+      "action": "Commande standard"
+    },
+    "cards": {
+      "kpis": "Chiffres clés",
+      "fees": "Frais",
+      "analytics": "Graphiques",
+      "attendance": "Les registres d'aujourd'hui",
+      "academics": "Année universitaire",
+      "people": "Personnes et invitations",
+      "account": "Compte et établissement",
+      "birthdays": "Anniversaires",
+      "setup": "Organisation scolaire",
+      "schools": "Écoles",
+      "readiness": "État de préparation",
+      "devices": "Appareils connectés",
+      "domains": "Adresses Web",
+      "shortcuts": "Actions rapides"
+    }
+  },
+  "requests": {
+    "title": "Demandes",
+    "description": "Demandez quelque chose et respectez la décision de celui qui en décide.",
+    "new": "Nouvelle demande",
+    "send": "Envoyer",
+    "steps": "Étapes",
+    "decidedBy": "Décidé par",
+    "loadError": "Les requêtes n'ont pas pu être chargées",
+    "commentHelp": "Nécessaire en cas de refus.",
+    "decideOnline": "Il faut vérifier sur Internet avant de prendre une décision, car quelqu'un d'autre a peut-être déjà pris cette décision.",
+    "boxes": {
+      "mine": "Mes demandes",
+      "decide": "Pour décider",
+      "all": "Tout"
+    },
+    "fields": {
+      "type": "Type",
+      "title": "Que demandes-tu ?",
+      "details": "Détails",
+      "comment": "Commentaire"
+    },
+    "columns": {
+      "title": "Demande",
+      "amount": "Montant",
+      "sent": "Envoyé",
+      "from": "De"
+    },
+    "statuses": {
+      "pending": "En attente",
+      "approved": "Approuvé",
+      "declined": "Refusé",
+      "withdrawn": "Retiré"
+    },
+    "approvers": {
+      "manager": "À qui l'expéditeur rend compte",
+      "position": "Un poste",
+      "role": "Un rôle",
+      "person": "Une personne",
+      "missing": "N'est plus sélectionné",
+      "yours": "À qui vous rendez compte"
+    },
+    "decided": {
+      "approved": "Approuvé par {name} le {date}",
+      "declined": "Refusé par {name} le {date}"
+    },
+    "approve": {
+      "title": "Approuver « {title} » ?",
+      "description": "On passe à l'étape suivante, ou bien {name} apprend que la demande a été approuvée.",
+      "action": "Approuver"
+    },
+    "decline": {
+      "title": "Refuser « {title} » ?",
+      "description": "{name} reçoit votre commentaire par e-mail. Cette action est irréversible.",
+      "action": "Baisse"
+    },
+    "withdraw": {
+      "title": "Récupérer « {title} » ?",
+      "description": "Personne ne peut plus en décider. Tu peux en envoyer un nouveau.",
+      "action": "Reprendre"
+    },
+    "empty": {
+      "mine": "Tu n'as encore rien demandé",
+      "decide": "Rien ne t'attend",
+      "all": "Aucune demande pour l'instant",
+      "description": "Les demandes apparaissent ici avec le nom de la personne chargée de les traiter.",
+      "noTypes": "Votre établissement n'a encore mis en place aucune demande.",
+      "noTypesAdmin": "Précisez les types de demandes que les utilisateurs peuvent envoyer, ainsi que la personne chargée de les traiter.",
+      "setup": "Configurer les demandes"
+    },
+    "standIn": {
+      "open": "Pendant mon absence",
+      "title": "Pendant mon absence",
+      "description": "Choisissez un collègue qui pourra statuer sur les demandes à votre place.",
+      "loadError": "Impossible de charger ce fichier",
+      "person": "Collègue",
+      "to": "Jusqu'à ce que",
+      "now": "{name} choisit pour vous entre {from} et {to}.",
+      "end": {
+        "title": "Empêcher {name} de décider à votre place ?",
+        "description": "Les demandes n'attendent plus que toi.",
+        "action": "Mets-y un terme"
+      },
+      "from": "De"
+    },
+    "types": {
+      "title": "Types de demandes",
+      "intro": "Ce que les gens peuvent demander, et qui en décide.",
+      "add": "Ajouter un type",
+      "edit": "Modifier le type",
+      "description": "Description",
+      "asksAmount": "Demande un montant",
+      "asksAmountHelp": "Une augmentation ne peut alors être demandée qu'à partir d'un certain montant.",
+      "active": "En cours d'utilisation",
+      "activeHelp": "Éteignez-le pour empêcher l'apparition de nouveaux messages.",
+      "off": "Hors service",
+      "stepsHelp": "L'une après l'autre. N'importe quelle personne participant à une étape peut en décider, mais jamais celle qui a posé la question.",
+      "decidedBy": "Qui décide ? Étape {number}",
+      "addStep": "Ajouter une étape",
+      "removeStep": "Supprimer l'étape {number}",
+      "oneForAll": "Laissez le champ « un niveau » vide, afin que les demandes mineures soient également prises en compte.",
+      "stepFrom": "{name} (extrait de {amount})",
+      "loadError": "Les types de requêtes n'ont pas pu être chargés",
+      "empty": {
+        "title": "Aucune demande pour l'instant",
+        "description": "Commencez par en choisir une, par exemple « Transports », « Réparations » ou « Fournitures de bureau »."
+      },
+      "delete": {
+        "title": "Supprimer {name} ?",
+        "description": "S'il a déjà été utilisé, il est simplement désactivé ; ses requêtes sont donc conservées."
+      },
+      "from": "Uniquement à partir de ce montant"
     }
   }
 }

@@ -11,3 +11,4 @@ export * from "./platform";
 export * from "./scheduling";
 export * from "./student";
 export * from "./tenant";
+export * from "./workflow";

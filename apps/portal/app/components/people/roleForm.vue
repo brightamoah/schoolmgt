@@ -48,8 +48,32 @@ const customItems = computed<SelectMenuItem[]>(() =>
 );
 
 const currentIds = computed<string[]>(() => member.custom_roles.map(item => item.id));
+/** The schools each role counts in; an empty list for all the schools of this person. */
+const roleSchools = ref<Record<string, string[]>>({});
+/** Schools a role can be limited to: those of this person. */
+const memberSchools = computed<{ label: string; value: string }[]>(() => {
+  const ids = choosesSchools.value
+    ? schools.value
+    : currentSchools.value;
+  return role.value === "tenant_admin"
+    ? []
+    : institutions.value.filter(item => ids.includes(item.id)).map(item => ({ label: item.name, value: item.id }));
+});
+function roleName(id: string) {
+  return catalogue.value?.data.custom.find(item => item.id === id)?.name
+    ?? member.custom_roles.find(item => item.id === id)?.name
+    ?? "";
+}
+const assignments = computed(() => roleIds.value.map(id => ({
+  role_id: id,
+  institution_ids: (roleSchools.value[id] ?? []).filter(school => memberSchools.value.some(item => item.value === school)),
+})));
 const rolesChanged = computed<boolean>(() =>
-  !sameItems(roleIds.value, currentIds.value));
+  !sameItems(roleIds.value, currentIds.value)
+  || assignments.value.some(item => !sameItems(
+    item.institution_ids,
+    member.custom_roles.find(held => held.id === item.role_id)?.institution_ids ?? [],
+  )));
 
 watch(open, (value) => {
   if (value) {
@@ -57,6 +81,10 @@ watch(open, (value) => {
       ? "teacher"
       : member.role;
     roleIds.value = [...currentIds.value];
+    roleSchools.value = Object.fromEntries(member.custom_roles.map(item => [
+      item.id,
+      [...item.institution_ids],
+    ]));
     schools.value = [...currentSchools.value];
     void loadRoles();
   }
@@ -93,7 +121,7 @@ async function submit() {
     if (rolesChanged.value && isStaffRole(role.value)) {
       saved = await $fetch<{ data: Member }>(`/api/people/members/${member.user_id}/roles`, {
         method: "PUT",
-        body: { role_ids: roleIds.value },
+        body: { roles: assignments.value },
       });
     }
     return saved;
@@ -150,6 +178,27 @@ async function submit() {
           v-if="choosesSchools"
           v-model="schools"
         />
+
+        <div
+          v-if="isStaffRole(role) && memberSchools.length > 1 && roleIds.length > 0"
+          class="space-y-3"
+        >
+          <UFormField
+            v-for="id in roleIds"
+            :key="id"
+            :label="t('people.members.roleForm.countsIn', { role: roleName(id) })"
+          >
+            <USelectMenu
+              :model-value="roleSchools[id] ?? []"
+              :items="memberSchools"
+              value-key="value"
+              multiple
+              :placeholder="t('people.members.roleForm.allTheirSchools')"
+              class="w-full"
+              @update:model-value="roleSchools[id] = $event"
+            />
+          </UFormField>
+        </div>
 
         <div class="flex justify-end gap-2 pt-2">
           <UButton

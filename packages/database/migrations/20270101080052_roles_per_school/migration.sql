@@ -1,0 +1,2 @@
+ALTER TABLE "identity"."role_assignments" ADD COLUMN "institution_ids" uuid[] DEFAULT '{}'::uuid[] NOT NULL;--> statement-breakpoint
+ALTER TABLE "identity"."memberships" ADD COLUMN "dashboard_layout" jsonb;

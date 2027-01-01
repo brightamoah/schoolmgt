@@ -33,6 +33,8 @@ export default defineHandler(async (event) => {
       email_verified: user.emailVerifiedAt !== null,
       member_since: membership.createdAt.toISOString(),
       last_login_at: user.lastLoginAt?.toISOString() ?? null,
+      date_of_birth: membership.dateOfBirth,
+      dashboard_layout: membership.dashboardLayout,
     },
   };
 });

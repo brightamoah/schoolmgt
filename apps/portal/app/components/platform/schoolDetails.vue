@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { InviteSchoolAdminRequest, PlatformSchool, PlatformSchoolDetails } from "@athena/contracts";
+import type { InviteSchoolAdminRequest, ModuleKey, PlatformSchool, PlatformSchoolDetails } from "@athena/contracts";
 import { inviteSchoolAdminRequestSchema, isTenantOpen } from "@athena/contracts";
 
 const { school } = defineProps<{ school: PlatformSchool }>();
@@ -64,6 +64,39 @@ async function setStatus(status: "active" | "suspended") {
   if (!result) return;
   await refresh();
   emit("changed");
+}
+
+const savingModule = ref<ModuleKey | null>(null);
+async function allow(key: ModuleKey, value: boolean) {
+  const allowed = details.value?.allowed_modules;
+  if (!allowed) return;
+  const name = t(`modules.items.${key}.name`);
+  const confirmed = await confirm({
+    type: value
+      ? "confirm"
+      : "warning",
+    title: t(`platform.schools.modules.${value
+      ? "allow"
+      : "block"}.title`, { name, school: school.name }),
+    description: t(`platform.schools.modules.${value
+      ? "allow"
+      : "block"}.description`),
+    confirmLabel: t(`platform.schools.modules.${value
+      ? "allow"
+      : "block"}.action`),
+  });
+  if (!confirmed) return;
+  savingModule.value = key;
+  const result = await run(() => $fetch<{ data: PlatformSchoolDetails }>(`/api/platform/schools/${school.id}/modules`, {
+    method: "PUT",
+    body: {
+      allowed: value
+        ? [...allowed, key]
+        : allowed.filter(item => item !== key),
+    },
+  }));
+  if (result) await refresh();
+  savingModule.value = null;
 }
 
 async function invite() {
@@ -145,6 +178,25 @@ async function invite() {
               :loading="pending"
             />
           </UForm>
+        </section>
+
+        <section class="space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-base font-semibold text-highlighted">
+              {{ t("platform.schools.modules.title") }}
+            </h3>
+
+            <p class="text-sm text-pretty text-muted">
+              {{ t("platform.schools.modules.description") }}
+            </p>
+          </div>
+
+          <AppModuleSwitches
+            :on="details.allowed_modules"
+            :saving="savingModule"
+            class="surface"
+            @change="allow"
+          />
         </section>
 
         <section

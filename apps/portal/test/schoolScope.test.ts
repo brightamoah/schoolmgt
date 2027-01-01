@@ -3,8 +3,10 @@ import { join } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   hasEverySchool,
+  limitToPermission,
   listAllowedInstitutions,
   mayUseSchool,
+  permissionsHere,
   requestSchools,
   requireEverySchool,
   setRequestSchools,
@@ -78,5 +80,41 @@ describe("calls to the services", () => {
   it("always say which schools they are for", () => {
     const source = readFileSync(join(import.meta.dirname, "../server/utils/services.ts"), "utf8");
     expect(source).toContain("[SCHOOL_SCOPE_HEADER]: formatSchoolScope(requestSchools(event))");
+  });
+});
+
+describe("roles that count in some schools", () => {
+  const check = {
+    institution_ids: [A, B],
+    school_permissions: {
+      [A]: ["academics.view", "finance.view"],
+      [B]: ["academics.view"],
+    },
+  };
+  function signedIn() {
+    const event = eventFor("/api/fees/overview");
+    setRequestSchools(event, check as unknown as Parameters<typeof setRequestSchools>[1]);
+    return event;
+  }
+
+  it("leave only the schools where the permission is held", () => {
+    const event = signedIn();
+    limitToPermission(event, ["finance.view"]);
+    expect(requestSchools(event)).toEqual([A]);
+  });
+
+  it("refuse what is held nowhere, and do nothing for everybody else", () => {
+    expect(() => limitToPermission(signedIn(), ["finance.manage"])).toThrow();
+    const event = eventFor("/api/fees/overview");
+    setRequestSchools(event, { institution_ids: null });
+    limitToPermission(event, ["finance.manage"]);
+    expect(requestSchools(event)).toBeNull();
+  });
+
+  it("answer for the school a request is about", () => {
+    const event = signedIn();
+    expect(permissionsHere(event, ["finance.view"])).toEqual(["finance.view"]);
+    event.context.schoolHere = B;
+    expect(permissionsHere(event, ["finance.view"])).toEqual(["academics.view"]);
   });
 });

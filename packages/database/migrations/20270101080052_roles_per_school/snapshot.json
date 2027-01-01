@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "f2a44cae-0978-422d-a37b-10f2e0c67d02",
+  "prevIds": [
+    "d48b8532-ae64-4350-ac68-42a79609530b"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "role_assignments",
+        "institution_ids"
+      ],
+      "writes": [
+        "s|col|identity.role_assignments.institution_ids",
+        "n|col|identity.role_assignments.institution_ids",
+        "e|col|identity.role_assignments.institution_ids"
+      ],
+      "reads": [
+        "n|tbl|identity.role_assignments",
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "memberships",
+        "dashboard_layout"
+      ],
+      "writes": [
+        "s|col|identity.memberships.dashboard_layout",
+        "n|col|identity.memberships.dashboard_layout",
+        "e|col|identity.memberships.dashboard_layout"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "institution_ids",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "memberships",
+        "name": "dashboard_layout",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

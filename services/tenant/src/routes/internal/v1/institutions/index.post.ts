@@ -3,12 +3,14 @@ import { institutionResponseSchema, institutionWithTenantInputSchema } from "@at
 import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta } from "nitro";
 import { readValidatedBody } from "nitro/h3";
-import { assignFirstSchool, insertCampus, insertInstitution } from "../../../../queries/tenant/institutions";
+import { assignFirstSchool, findInstitution, insertCampus, insertInstitution } from "../../../../queries/tenant/institutions";
 import { lockTenant } from "../../../../queries/tenant/tenants";
 import { getDatabase } from "../../../../utils/db";
 import {
+  institutionNotFound,
   MAIN_CAMPUS_DEFAULTS,
   mapCodeConflict,
+  startingModules,
   toInstitutionDto,
   toInstitutionValues,
 } from "../../../../utils/institutions";
@@ -38,15 +40,16 @@ export default defineHandler(async (event): Promise<InstitutionResponse> => {
     const tenant = await lockTenant(tx, tenantId);
     if (!tenant || tenant.status === "deleted") throw tenantNotFound();
 
-    const institution = await insertInstitution(tx, tenantId, toInstitutionValues(input));
+    const institution = await insertInstitution(tx, tenantId, {
+      ...toInstitutionValues(input),
+      ...startingModules(input),
+    });
     await assignFirstSchool(tx, tenantId, institution.id);
-    const campus = await insertCampus(tx, tenantId, institution.id, MAIN_CAMPUS_DEFAULTS);
-    return {
-      ...institution,
-      campuses: [campus],
-    };
+    await insertCampus(tx, tenantId, institution.id, MAIN_CAMPUS_DEFAULTS);
+    return findInstitution(tx, tenantId, institution.id);
   }).catch(mapCodeConflict);
 
+  if (!created) throw institutionNotFound();
   event.res.status = 201;
   return institutionResponseSchema.parse({
     data: toInstitutionDto(created),

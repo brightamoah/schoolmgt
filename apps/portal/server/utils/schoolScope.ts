@@ -1,4 +1,4 @@
-import type { Institution, SessionCheck } from "@athena/contracts";
+import type { Institution, Permission, SessionCheck } from "@athena/contracts";
 import type { RequestEvent } from "nuxt/server";
 import { createError } from "nuxt/server";
 
@@ -8,9 +8,15 @@ import { createError } from "nuxt/server";
  */
 const UNSCOPED_PATHS = ["/api/family/", "/api/admissions/"];
 
+/** Whether access is decided by something else than the member's schools. */
+export function isOutsideSchools(event: RequestEvent): boolean {
+  return UNSCOPED_PATHS.some(path => event.url.pathname.startsWith(path));
+}
+
 /** What the services may show for this request; `null` means every school. Called once, by `01.session`. */
-export function setRequestSchools(event: RequestEvent, check: Pick<SessionCheck, "institution_ids">): void {
-  event.context.schools = UNSCOPED_PATHS.some(path => event.url.pathname.startsWith(path))
+export function setRequestSchools(event: RequestEvent, check: Pick<SessionCheck, "institution_ids"> & Partial<Pick<SessionCheck, "school_permissions">>): void {
+  event.context.schoolPermissions = check.school_permissions ?? null;
+  event.context.schools = isOutsideSchools(event)
     ? null
     : check.institution_ids;
 }
@@ -24,6 +30,33 @@ export function requestSchools(event: RequestEvent): string[] | null {
   return event.context.auditActor
     ? []
     : null;
+}
+
+/** What the signed-in person may do in the school this request is about, or in any school while that is not known. */
+export function permissionsHere(event: RequestEvent, everywhere: Permission[]): Permission[] {
+  const { schoolPermissions, schoolHere } = event.context;
+  return schoolPermissions && schoolHere
+    ? schoolPermissions[schoolHere] ?? []
+    : everywhere;
+}
+
+/**
+ * Leaves only the schools where this person holds one of these permissions. Like a module that is off, the services then
+ * hide every other school's records, also a single one that is asked for by its ID.
+ */
+export function limitToPermission(event: RequestEvent, permissions: readonly Permission[]): void {
+  const { schoolPermissions } = event.context;
+  if (!schoolPermissions) return;
+  const open = (requestSchools(event) ?? [])
+    .filter(id => permissions.some(permission => schoolPermissions[id]?.includes(permission)));
+  if (open.length === 0) {
+    throw createError({
+      status: 403,
+      statusText: "FORBIDDEN",
+      message: "You do not have access to this.",
+    });
+  }
+  event.context.schools = open;
 }
 
 export function mayUseSchool(event: RequestEvent, institutionId: string): boolean {

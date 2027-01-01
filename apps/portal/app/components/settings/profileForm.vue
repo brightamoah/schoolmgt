@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { AccountProfile } from "@athena/contracts";
+import { isStaffRole, localDate } from "@athena/contracts";
 
 const { profile } = defineProps<{
   profile: AccountProfile;
@@ -14,16 +15,23 @@ const confirmSave = useConfirmSave();
 const { showResult } = useServerToast();
 const { fetch: refreshSession } = useUserSession();
 
-const state = reactive<{ name: string }>({ name: profile.name });
+/** Families have their children's record instead. */
+const isStaff = computed<boolean>(() => isStaffRole(profile.role));
+const state = reactive<{ name: string; dateOfBirth: string }>({
+  name: profile.name,
+  dateOfBirth: profile.date_of_birth ?? "",
+});
 const pending = ref<boolean>(false);
 const errorMessage = ref<string>("");
 
 // The whole profile, so a refresh also resets a name that was typed but not saved.
-watch(() => profile, ({ name }) => {
-  state.name = name;
+watch(() => profile, (next) => {
+  state.name = next.name;
+  state.dateOfBirth = next.date_of_birth ?? "";
 });
 
-const changed = computed<boolean>(() => state.name.trim() !== profile.name);
+const changed = computed<boolean>(() => state.name.trim() !== profile.name
+  || state.dateOfBirth !== (profile.date_of_birth ?? ""));
 
 const details = computed(() => [
   {
@@ -55,6 +63,9 @@ async function submit() {
       method: "PUT",
       body: {
         name: state.name.trim(),
+        ...(isStaff.value
+          ? { date_of_birth: state.dateOfBirth || null }
+          : {}),
       },
     });
     await refreshSession();
@@ -148,6 +159,23 @@ useUnsavedChanges(() => changed.value);
               </UTooltip>
             </template>
           </UInput>
+        </UFormField>
+
+        <UFormField
+          v-if="isStaff"
+          :label="t('birthdays.dateOfBirth')"
+          :description="t('birthdays.privacy')"
+          name="dateOfBirth"
+          class="flex items-start justify-between gap-4 p-5 max-sm:flex-col"
+          :ui="{ container: 'w-full sm:max-w-xs' }"
+        >
+          <FormDatePicker
+            v-model="state.dateOfBirth"
+            min="1900-01-01"
+            :max="localDate('UTC')"
+            clearable
+            class="w-full"
+          />
         </UFormField>
       </UPageCard>
     </UForm>

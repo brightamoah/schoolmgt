@@ -80,9 +80,14 @@ export const saveBuiltInRoleWithSessionRequestSchema = saveBuiltInRoleRequestSch
 
 /** The complete set of custom roles a member holds; leaving one out revokes it. */
 export const setMemberRolesRequestSchema = z.object({
-  role_ids: z.array(uuidV7Schema).max(20).transform(values => [
-    ...new Set(values),
-  ]),
+  roles: z.array(z.object({
+    role_id: uuidV7Schema,
+    /** Empty for all the schools of this person. */
+    institution_ids: z.array(uuidV7Schema).max(200).default([]),
+  })).max(20).refine(
+    items => new Set(items.map(item => item.role_id)).size === items.length,
+    "Choose each role once.",
+  ),
 });
 
 export const setMemberRolesWithSessionRequestSchema = setMemberRolesRequestSchema.extend(accountSessionSchema.shape);

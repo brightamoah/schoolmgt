@@ -5,8 +5,15 @@ import { hasPermission } from "@athena/contracts";
 export function usePermissions() {
   const { user } = useUserSession();
 
+  /** Only people with different roles per school need the school; everybody else may do the same everywhere. */
+  const school = user.value?.rolesPerSchool
+    ? useCurrentInstitution().current
+    : null;
+
+  /** In the school people work on now. */
   function can(permission: Permission): boolean {
-    return Boolean(user.value && hasPermission(user.value.permissions ?? [], permission));
+    return Boolean(user.value)
+      && hasPermission(school?.value?.my_permissions ?? user.value?.permissions ?? [], permission);
   }
 
   /** For what all schools share: the organisation, email, roles and the audit log. */

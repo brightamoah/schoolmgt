@@ -19,5 +19,6 @@ export async function requirePermission(event: RequestEvent, ...permissions: Per
     });
   }
 
+  limitToPermission(event, permissions);
   return session;
 }

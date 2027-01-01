@@ -1,7 +1,7 @@
 import type { CustomisableRole, MembershipRole, Permission } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { roleAssignments, roles } from "@athena/database";
-import { and, count, eq, isNull, notInArray } from "drizzle-orm";
+import { and, count, eq, isNull, notInArray, sql } from "drizzle-orm";
 
 /** Custom roles and changed built-in roles of the tenant. */
 export async function listRoles(db: DbClient, tenantId: string) {
@@ -111,9 +111,15 @@ export async function saveRoleOverride(
 /** Makes `roleIds` the complete set of custom roles the member holds. */
 export async function replaceRoleAssignments(
   db: DbClient,
-  input: { tenantId: string; userId: string; roleIds: string[]; assignedByUserId: string },
+  input: {
+    tenantId: string;
+    userId: string;
+    assignments: { roleId: string; institutionIds: string[] }[];
+    assignedByUserId: string;
+  },
 ) {
-  const { tenantId, userId, roleIds, assignedByUserId } = input;
+  const { tenantId, userId, assignments, assignedByUserId } = input;
+  const roleIds = assignments.map(item => item.roleId);
   await db
     .delete(roleAssignments)
     .where(and(
@@ -126,11 +132,14 @@ export async function replaceRoleAssignments(
   if (roleIds.length === 0) return;
   await db
     .insert(roleAssignments)
-    .values(roleIds.map(roleId => ({
+    .values(assignments.map(item => ({
+      ...item,
       tenantId,
       userId,
-      roleId,
       assignedByUserId,
     })))
-    .onConflictDoNothing();
+    .onConflictDoUpdate({
+      target: [roleAssignments.tenantId, roleAssignments.userId, roleAssignments.roleId],
+      set: { institutionIds: sql`excluded.institution_ids` },
+    });
 }

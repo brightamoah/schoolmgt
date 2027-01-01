@@ -39,8 +39,9 @@ const { online, queuedAdmission, queuedLearner, guardianEdits, requestsOf, withU
 const saveRequest = useSaveRequest();
 
 const canManage = computed<boolean>(() => can("learners.manage"));
+const { uses } = useModules();
 const canSeeAssessment = computed<boolean>(() =>
-  can("assessment.enter") || can("assessment.view") || can("assessment.manage"));
+  uses("assessment") && (can("assessment.enter") || can("assessment.view") || can("assessment.manage")));
 const learnerId = computed<string>(() => String(route.params.id));
 
 const editOpen = ref<boolean>(false);
@@ -166,12 +167,16 @@ const allTabs = computed<TabsItem[]>(() => [
     value: "enrolments",
     slot: "enrolments" as const,
   },
-  {
-    label: t("learners.profile.tabs.attendance"),
-    icon: "i-lucide-calendar-check",
-    value: "attendance",
-    slot: "attendance" as const,
-  },
+  ...(uses("attendance")
+    ? [
+        {
+          label: t("learners.profile.tabs.attendance"),
+          icon: "i-lucide-calendar-check",
+          value: "attendance",
+          slot: "attendance" as const,
+        },
+      ]
+    : []),
   ...(canSeeAssessment.value
     ? [
         {
@@ -188,7 +193,7 @@ const allTabs = computed<TabsItem[]>(() => [
     value: "id-card",
     slot: "id-card" as const,
   },
-  ...(can("finance.view")
+  ...(can("finance.view") && uses("fees")
     ? [
         {
           label: t("nav.fees"),

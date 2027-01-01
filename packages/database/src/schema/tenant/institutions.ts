@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { check, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { schoolScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
-import { localeEnum, tenants, tenantSchema } from "./tenants";
+import { localeEnum, moduleEnum, tenants, tenantSchema } from "./tenants";
 
 /** What kind of school this is; drives defaults (levels, calendar, terminology), never hard rules. */
 export const institutionTypeEnum = tenantSchema.enum("institution_type", [
@@ -144,6 +144,8 @@ export const institutions = tenantSchema.table(
     postalCode: t.text(),
     /** ISO 3166-1 alpha-2, for example `GH`. */
     countryCode: t.text(),
+    /** What this school switched off. Its records stay. */
+    disabledModules: moduleEnum().array().notNull().default(sql`'{}'`),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: t
       .timestamp({ withTimezone: true })

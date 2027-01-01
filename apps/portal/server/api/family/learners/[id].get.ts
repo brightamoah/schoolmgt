@@ -2,6 +2,7 @@ import type { FamilyPage } from "@athena/contracts";
 import {
   familyOverviewQuerySchema,
   familyOverviewResponseSchema,
+  hasModule,
   idParamsSchema,
 } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
@@ -42,6 +43,12 @@ export default defineHandler(async (event): Promise<{ data: FamilyPage }> => {
     payload => familyOverviewResponseSchema.parse(payload),
   );
   return {
-    data: { ...data, institution },
+    data: {
+      ...data,
+      account: hasModule(institution, "fees")
+        ? data.account
+        : null,
+      institution,
+    },
   };
 });

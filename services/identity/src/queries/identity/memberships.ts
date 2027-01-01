@@ -1,12 +1,13 @@
 import type {
   AssignableRole,
+  DashboardLayout,
   MembershipRole,
   MembershipStatus,
   SignupRole,
 } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { memberships, users } from "@athena/database";
-import { and, count, eq, ilike, inArray, ne, or } from "drizzle-orm";
+import { and, count, eq, ilike, inArray, ne, or, sql } from "drizzle-orm";
 
 /** Loads what `memberPermissions` needs to work out a member's effective permissions. */
 export const membershipAccess = {
@@ -14,7 +15,7 @@ export const membershipAccess = {
     columns: { systemRole: true, permissions: true },
   },
   roleAssignments: {
-    columns: { roleId: true },
+    columns: { roleId: true, institutionIds: true },
     with: {
       role: {
         columns: { id: true, name: true, permissions: true },
@@ -203,6 +204,42 @@ export async function listActiveStaff(
   });
 }
 
+/**
+ * Active staff of a school with a birthday on one of these days (`MM-DD`). Tenant administrators belong to
+ * every school.
+ */
+export async function listStaffBirthdays(
+  db: DbClient,
+  filter: { tenantId: string; institutionId: string; roles: readonly MembershipRole[]; days: string[] },
+) {
+  return db.query.memberships.findMany({
+    where: {
+      tenantId: filter.tenantId,
+      status: "active",
+      role: {
+        in: [...filter.roles],
+      },
+      OR: [
+        {
+          role: "tenant_admin",
+        },
+        {
+          institutionIds: {
+            arrayContains: [filter.institutionId],
+          },
+        },
+      ],
+      RAW: table => inArray(sql`to_char(${table.dateOfBirth}, 'MM-DD')`, filter.days),
+    },
+    columns: { userId: true, dateOfBirth: true },
+    with: {
+      user: {
+        columns: { name: true },
+      },
+    },
+  });
+}
+
 /** A member of the tenant with the user fields the people directory shows. */
 export async function findMember(db: DbClient, tenantId: string, userId: string) {
   const user = await db.query.users.findFirst({
@@ -251,6 +288,8 @@ export async function updateMembership(
     role?: AssignableRole | undefined;
     status?: "active" | "disabled" | undefined;
     institutionIds?: string[] | undefined;
+    dateOfBirth?: string | null | undefined;
+    dashboardLayout?: DashboardLayout | null | undefined;
   },
 ) {
   const [membership] = await db
@@ -265,6 +304,12 @@ export async function updateMembership(
       ...(input.institutionIds
         ? { institutionIds: input.institutionIds }
         : {}),
+      ...(input.dateOfBirth === undefined
+        ? {}
+        : { dateOfBirth: input.dateOfBirth }),
+      ...(input.dashboardLayout === undefined
+        ? {}
+        : { dashboardLayout: input.dashboardLayout }),
     })
     .where(
       and(

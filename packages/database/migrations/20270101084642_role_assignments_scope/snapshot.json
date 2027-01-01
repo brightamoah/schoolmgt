@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "1e460501-a38e-4208-932d-bee38cd7352c",
+  "prevIds": [
+    "8c7c0bd7-6488-4c63-b651-27f61079ca3b"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "identity",
+        "role_assignments"
+      ],
+      "writes": [
+        "s|pol|identity.role_assignments.school_scope",
+        "n|pol|identity.role_assignments.school_scope",
+        "e|pol|identity.role_assignments.school_scope"
+      ],
+      "reads": [
+        "n|tbl|identity.role_assignments",
+        "n|sch|identity",
+        "e|rls|identity.role_assignments"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "role_assignments",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"identity\".\"role_assignments\".\"institution_ids\" = '{}' or \"identity\".\"role_assignments\".\"institution_ids\" && nullif(current_setting('app.institution_ids', true), '')::uuid[])",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"identity\".\"role_assignments\".\"institution_ids\" = '{}' or \"identity\".\"role_assignments\".\"institution_ids\" && nullif(current_setting('app.institution_ids', true), '')::uuid[])",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

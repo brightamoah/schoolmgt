@@ -103,6 +103,9 @@ export default defineHandler(async (event) => {
       role: input.role,
       status: input.status,
       institutionIds: institutionIds ?? undefined,
+      dateOfBirth: isStaffRole(nextRole)
+        ? input.date_of_birth
+        : undefined,
     }));
     if (!membership) throw memberNotFound();
 
@@ -112,7 +115,7 @@ export default defineHandler(async (event) => {
       await replaceRoleAssignments(tx, {
         tenantId: input.tenant_id,
         userId: target.id,
-        roleIds: [],
+        assignments: [],
         assignedByUserId: actor.id,
       });
     }

@@ -1,0 +1,186 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "d48b8532-ae64-4350-ac68-42a79609530b",
+  "prevIds": [
+    "bc8c855e-35be-4aa3-9afb-9e32d7ee013a"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "module"
+      ],
+      "writes": [
+        "s|enum|tenant.module",
+        "n|enum|tenant.module",
+        "e|enum|tenant.module",
+        "n|type|tenant.module"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "platform",
+        "console_action"
+      ],
+      "writes": [
+        "s|enum|platform.console_action"
+      ],
+      "reads": [
+        "n|sch|platform"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "identity",
+        "memberships",
+        "date_of_birth"
+      ],
+      "writes": [
+        "s|col|identity.memberships.date_of_birth",
+        "n|col|identity.memberships.date_of_birth",
+        "e|col|identity.memberships.date_of_birth"
+      ],
+      "reads": [
+        "n|tbl|identity.memberships",
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "institutions",
+        "disabled_modules"
+      ],
+      "writes": [
+        "s|col|tenant.institutions.disabled_modules",
+        "n|col|tenant.institutions.disabled_modules",
+        "e|col|tenant.institutions.disabled_modules"
+      ],
+      "reads": [
+        "n|tbl|tenant.institutions",
+        "n|sch|tenant",
+        "n|enum|tenant.module"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "tenant",
+        "tenants",
+        "blocked_modules"
+      ],
+      "writes": [
+        "s|col|tenant.tenants.blocked_modules",
+        "n|col|tenant.tenants.blocked_modules",
+        "e|col|tenant.tenants.blocked_modules"
+      ],
+      "reads": [
+        "n|tbl|tenant.tenants",
+        "n|sch|tenant",
+        "n|enum|tenant.module"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "name": "module",
+        "values": [
+          "admissions",
+          "attendance",
+          "timetable",
+          "assessment",
+          "fees",
+          "announcements"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "identity",
+        "table": "memberships",
+        "name": "date_of_birth",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "institutions",
+        "name": "disabled_modules",
+        "type": "module",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 1,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "tenant",
+        "table": "tenants",
+        "name": "blocked_modules",
+        "type": "module",
+        "typeSchema": "tenant",
+        "notNull": true,
+        "dimensions": 1,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"platform\",\"console_action\"]",
+      "set": {
+        "values": [
+          "signed_in",
+          "sign_in_refused",
+          "code_refused",
+          "password_set",
+          "member_invited",
+          "member_role_changed",
+          "member_removed",
+          "school_created",
+          "school_invited",
+          "school_modules",
+          "school_suspended",
+          "school_reopened",
+          "request_approved",
+          "request_declined"
+        ]
+      }
+    }
+  ]
+}

@@ -4,12 +4,12 @@ import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { getValidatedRouterParams, readValidatedBody } from "nitro/h3";
 import { findMember } from "../../../../../../queries/identity/memberships";
 import { lockCustomRole, replaceRoleAssignments } from "../../../../../../queries/identity/roles";
-import { memberPermissions } from "../../../../../../utils/access";
+import { memberPermissions, permissionsAt } from "../../../../../../utils/access";
 import { requirePermission, requireSessionUser } from "../../../../../../utils/accountSession";
 import { getDatabase } from "../../../../../../utils/db";
 import { toMember } from "../../../../../../utils/people";
 import { requireCoverage, roleNotFound } from "../../../../../../utils/roles";
-import { requireSchools } from "../../../../../../utils/schools";
+import { requireSchools, schoolNotAllowed } from "../../../../../../utils/schools";
 
 defineRouteMeta({
   openAPI: {
@@ -52,17 +52,24 @@ export default defineHandler(async (event) => {
     requireSchools(schools, current.institutionIds);
 
     // Sorted so concurrent requests take the locks in the same order.
-    for (const roleId of [...input.role_ids].sort()) {
-      const role = await lockCustomRole(tx, input.tenant_id, roleId);
+    for (const item of input.roles.toSorted((a, b) => a.role_id.localeCompare(b.role_id))) {
+      const role = await lockCustomRole(tx, input.tenant_id, item.role_id);
       if (!role) throw roleNotFound();
+      if (item.institution_ids.some(id => !current.institutionIds.includes(id))) throw schoolNotAllowed();
       requireCoverage(permissions, role.permissions);
+      // Nobody hands out in a school what they may not do there themselves.
+      for (const id of item.institution_ids.length > 0
+        ? item.institution_ids
+        : current.institutionIds) {
+        requireCoverage(permissionsAt(membership, id), role.permissions);
+      }
     }
     requireCoverage(permissions, memberPermissions(current));
 
     await replaceRoleAssignments(tx, {
       tenantId: input.tenant_id,
       userId,
-      roleIds: input.role_ids,
+      assignments: input.roles.map(item => ({ roleId: item.role_id, institutionIds: item.institution_ids })),
       assignedByUserId: actor.id,
     });
     return findMember(tx, input.tenant_id, userId);

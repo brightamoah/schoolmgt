@@ -13,6 +13,7 @@ export function usePortalNavigation() {
   const signingOut = ref<boolean>(false);
 
   const { can, canEverywhere } = usePermissions();
+  const { uses } = useModules();
   const { learners: familyLearners } = useFamilyLearners();
   const isFamily = computed<boolean>(() => user.value?.role === "guardian" || user.value?.role === "learner");
   /** People who run the settings all schools share. */
@@ -112,10 +113,22 @@ export function usePortalNavigation() {
         show: can("settings.manage"),
       },
       {
+        key: "modules",
+        icon: "i-lucide-toggle-right",
+        path: "/settings/modules",
+        show: can("settings.manage"),
+      },
+      {
         key: "numbering",
         icon: "i-lucide-hash",
         path: "/settings/numbering",
         show: can("settings.manage"),
+      },
+      {
+        key: "requests",
+        icon: "i-lucide-clipboard-pen",
+        path: "/settings/requests",
+        show: can("requests.manage") && uses("requests"),
       },
       {
         key: "email",
@@ -127,19 +140,19 @@ export function usePortalNavigation() {
         key: "attendance",
         icon: "i-lucide-clipboard-check",
         path: "/settings/attendance",
-        show: can("attendance.manage"),
+        show: can("attendance.manage") && uses("attendance"),
       },
       {
         key: "assessment",
         icon: "i-lucide-notebook-pen",
         path: "/settings/assessment",
-        show: can("assessment.manage"),
+        show: can("assessment.manage") && uses("assessment"),
       },
       {
         key: "invoices",
         icon: "i-lucide-receipt-text",
         path: "/settings/invoices",
-        show: can("finance.manage"),
+        show: can("finance.manage") && uses("fees"),
       },
     ]
       .filter(link => link.show)
@@ -184,7 +197,7 @@ export function usePortalNavigation() {
 
   /** Anyone who takes, follows or manages registers. */
   const canUseAttendance = computed<boolean>(() =>
-    can("attendance.take") || can("attendance.view") || can("attendance.manage"));
+    uses("attendance") && (can("attendance.take") || can("attendance.view") || can("attendance.manage")));
 
   /** Attendance tabs: the day's registers (and the register screen), then reports. */
   const attendanceLinks = computed<NavigationMenuItem[]>(() => [
@@ -218,7 +231,7 @@ export function usePortalNavigation() {
         exact: true,
       },
       { key: "activities", icon: "i-lucide-calendar-heart", path: "/schedule/activities" },
-      ...(can("schedule.manage")
+      ...(can("schedule.manage") && uses("timetable")
         ? [
             { key: "timetable", icon: "i-lucide-table-2", path: "/schedule/timetable" },
             { key: "day", icon: "i-lucide-clock", path: "/schedule/day" },
@@ -234,7 +247,7 @@ export function usePortalNavigation() {
 
   /** Anyone who enters, follows or manages marks. */
   const canUseAssessment = computed<boolean>(() =>
-    can("assessment.enter") || can("assessment.view") || can("assessment.manage"));
+    uses("assessment") && (can("assessment.enter") || can("assessment.view") || can("assessment.manage")));
   const assessmentLinks = useAssessmentLinks();
 
   /** Admissions tabs: the applications to work through, then the intakes they belong to. */
@@ -386,6 +399,17 @@ export function usePortalNavigation() {
             },
           ]
         : []),
+      ...(can("organisation.view") && uses("requests")
+        ? [
+            {
+              value: "requests",
+              label: t("nav.requests"),
+              icon: "i-lucide-clipboard-pen",
+              to: localePath("/requests"),
+              active: isActive("/requests"),
+            },
+          ]
+        : []),
       ...(can("organisation.view")
         ? [
             {
@@ -401,7 +425,7 @@ export function usePortalNavigation() {
 
     // Families apply first; an accepted application becomes a learner.
     const learnersGroup: NavigationMenuItem[] = [
-      ...(can("admissions.view")
+      ...(can("admissions.view") && uses("admissions")
         ? [
             {
               value: "applications",
@@ -428,7 +452,7 @@ export function usePortalNavigation() {
     ];
 
     const teachingGroup: NavigationMenuItem[] = [
-      ...(can("academics.view")
+      ...(can("academics.view") && uses("announcements")
         ? [
             {
               value: "announcements",
@@ -527,7 +551,7 @@ export function usePortalNavigation() {
       {
         key: "finance",
         label: t("nav.groups.finance"),
-        items: can("finance.view")
+        items: can("finance.view") && uses("fees")
           ? [
               {
                 value: "fees",

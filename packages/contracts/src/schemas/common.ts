@@ -22,6 +22,12 @@ export const passwordSchema = z
 
 export const isoDateSchema = z.iso.date();
 
+/** A day somebody could be born on. */
+export const birthDateSchema = isoDateSchema.refine(
+  value => value >= "1900-01-01" && value <= new Date().toISOString().slice(0, 10),
+  "Enter a date in the past.",
+);
+
 export const moneySchema = z.object({
   amount: z.string().regex(/^-?\d+(\.\d{1,4})?$/),
   currency: z.string().length(3),

@@ -55,6 +55,8 @@ export const permissionSchema = z.enum([
   "finance.collect",
   /** Set fees, issue and cancel invoices, give discounts and reverse payments. */
   "finance.manage",
+  /** Set up the kinds of requests and who decides them, see every request, and decide when nobody else can. */
+  "requests.manage",
   /** See and export the record of who changed what. */
   "audit.view",
 ]);
@@ -100,7 +102,7 @@ const FINANCE_STAFF: readonly Permission[] = [
 const rolePermissions: Record<MembershipRole, readonly Permission[]> = {
   tenant_admin: ALL,
   institution_admin: ALL,
-  principal: ALL.filter(permission => permission === "organisation.manage" || ACADEMIC_LEADS.includes(permission)),
+  principal: ALL.filter(permission => permission === "organisation.manage" || permission === "requests.manage" || ACADEMIC_LEADS.includes(permission)),
   registrar: ACADEMIC_LEADS,
   admissions_officer: [
     "organisation.view",
@@ -185,6 +187,7 @@ const permissionNeeds: Partial<Record<Permission, readonly Permission[]>> = {
   "people.manage": ["people.view"],
   "organisation.manage": ["organisation.view"],
   "roles.manage": ["people.view"],
+  "requests.manage": ["organisation.view"],
   "academics.manage": ["academics.view"],
   "schedule.manage": ["academics.view"],
   "learners.view": ["academics.view"],

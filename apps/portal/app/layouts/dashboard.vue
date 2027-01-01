@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import type { ModuleKey } from "@athena/contracts";
+import { moduleOfPage } from "@athena/contracts";
+
 const { t } = useI18n();
 const localePath = useLocalePath();
 const { title, showHeading, widthClass } = useAppPageMeta();
@@ -19,6 +22,20 @@ const scrollContainer = computed<HTMLElement | null>(() =>
 const route = useRoute();
 const { online } = useOffline();
 const readsOnly = computed<boolean>(() => !online.value && onlyReadsOffline(route.name));
+const { uses } = useModules();
+/** The page belongs to a part of the system this school switched off. */
+const closedModule = computed<ModuleKey | null>(() => {
+  const module = moduleOfPage(route.path.replace(/^\/(?:fr|es)(?=\/)/, ""));
+  return module && !uses(module)
+    ? module
+    : null;
+});
+const { can } = usePermissions();
+/** Somebody who may open this page in another of their schools, but not in the one chosen now. */
+const notHere = computed<boolean>(() => {
+  const needed = [route.meta.permission ?? []].flat();
+  return Boolean(user.value?.rolesPerSchool) && needed.length > 0 && !needed.some(item => can(item));
+});
 watch(() => route.path, () => {
   scrollContainer.value?.scrollTo({ top: 0 });
 }, { flush: "post" });
@@ -232,7 +249,20 @@ watch(sidebarGroupOpenValues, (next, prev) => {
             :description="t('offline.readOnly.description')"
           />
 
-          <slot />
+          <AppModuleOff
+            v-if="closedModule"
+            :module="closedModule"
+          />
+
+          <AppEmpty
+            v-else-if="notHere"
+            icon="i-lucide-lock-keyhole"
+            :title="t('permissions.notHere.title')"
+            :description="t('permissions.notHere.description')"
+            class="surface py-16"
+          />
+
+          <slot v-else />
         </div>
 
         <AppScrollToTop :target="scrollContainer" />

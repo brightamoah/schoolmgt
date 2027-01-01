@@ -75,6 +75,7 @@ const institutionRow: Institution = {
   district: "Kumasi Metropolitan",
   postalCode: null,
   countryCode: "GH",
+  disabledModules: ["timetable"],
   createdAt,
   updatedAt: createdAt,
 };
@@ -110,6 +111,9 @@ describe("toInstitutionDto", () => {
   it("maps the institution with its campuses", () => {
     const dto = toInstitutionDto({
       ...institutionRow,
+      tenant: {
+        blockedModules: ["fees"],
+      },
       campuses: [campusRow],
     });
     expect(dto).toMatchObject({
@@ -131,6 +135,14 @@ describe("toInstitutionDto", () => {
       email: "admin@akoma.localhost",
       created_at: "2026-09-01T08:00:00.000Z",
     });
+    expect(dto.modules).toEqual([
+      "admissions",
+      "attendance",
+      "assessment",
+      "announcements",
+      "requests",
+    ]);
+    expect(dto.blocked_modules).toEqual(["fees"]);
     expect(dto.campuses).toHaveLength(1);
     expect(dto.campuses[0]?.is_main).toBe(true);
     expect(dto).not.toHaveProperty("tenant_id");

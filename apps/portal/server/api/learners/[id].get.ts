@@ -14,7 +14,7 @@ export default defineHandler(async (event) => {
   const session = await requirePermission(event, "learners.view");
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
 
-  return studentRequest(
+  const answer = await studentRequest(
     event,
     session.tenant.id,
     {
@@ -27,4 +27,11 @@ export default defineHandler(async (event) => {
     },
     payload => learnerResponseSchema.parse(payload),
   );
+  // Somebody may manage learners in one school and only see them in this one.
+  const { schoolPermissions } = event.context;
+  if (schoolPermissions && !schoolPermissions[answer.data.institution_id]?.includes("learners.manage")) {
+    const { health: _health, ...data } = answer.data;
+    return { data };
+  }
+  return answer;
 });

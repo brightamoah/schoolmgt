@@ -713,6 +713,63 @@ Page tools:
 | 13.T13 | Save your own mail server, set an Admissions address, then send a test as **Admissions** | The email comes from that address |
 | 13.T14 | Choose another main colour in **Settings → Institution**, then ask for a password reset | The email's button and link use that colour |
 
+## 13a. Modules and birthdays
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Settings › Modules: switch Fees off and confirm | Fees leaves the menu, the page search, the dashboard and learner profiles |
+| 2 | Open `/fees` by its address | "Fees is switched off", with a button to Modules |
+| 3 | As a guardian of that school, open Family | No Fees tab |
+| 4 | With two schools, work on the other one | It still has Fees |
+| 5 | Switch Fees on again | Every invoice and payment is still there |
+| 6 | Take a register without internet; switch Attendance off with another account; reconnect | "Not accepted": the school switched this part off |
+| 7 | Owner console › Schools › a customer: stop Timetable | Within a minute it is gone in all its schools, and Settings › Modules says it is not included |
+| 8 | Create a school of the type Early years | It starts without Timetable and Assessment, and can switch them on |
+| 9 | Settings › Profile: fill in your date of birth | Colleagues see the day and month on the dashboard, no year or age |
+| 10 | People › Members › a staff member › Date of birth | Saved; it can be emptied again |
+| 11 | Dashboard › Birthdays › Whole month, then change the month and choose Learners | Names with class and the age they reach; a name opens the learner |
+| 12 | Sign in as somebody without access to learners | Only staff birthdays |
+
+## 13b. Arranging the dashboard
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Dashboard › Arrange: drag Birthdays to the wide column, then move a card with the arrow keys on its handle | It stays where you put it |
+| 2 | Hide Readiness, choose Done and reload | The order is kept and Readiness is gone; on another computer too |
+| 3 | Arrange › Readiness under "Hidden cards", then Normal order | It returns; then everything is as it was at first |
+| 4 | Sign in as a colleague | Their dashboard has its own order |
+
+## 13c. Roles per school
+
+Needs two schools, and a teacher who belongs to both.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | People › Roles: make a role "Cashier" that may see fees and record payments | – |
+| 2 | Give it to the teacher and choose only school A under "Cashier counts in" | Saved; opening the form again shows school A |
+| 3 | As the teacher, work on school A | Fees is in the menu |
+| 4 | Choose school B | Fees is gone; `/fees` says "Not in this school" |
+| 5 | With B chosen, open the address of an invoice of B | Refused |
+| 6 | As somebody who may manage people only in A, try to give a role that counts in B | Refused |
+
+## 13d. Requests and approvals
+
+Set up the organogram first: a head teacher, and a teacher below them.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Settings › Requests: add "Transport" with an amount, step 1 "Their manager", step 2 the bursar from 500 | Listed with its steps |
+| 2 | As the teacher, send one for 200 | The head teacher gets an email with a button |
+| 3 | As the head teacher, open "To decide" and approve | Approved at once; the teacher gets an email |
+| 4 | Send one for 800 and approve the first step | It waits for the bursar, who gets an email |
+| 5 | Decline without a comment, then with one | Only possible with a comment; the teacher reads it |
+| 6 | As the head teacher, send a request | It goes to who they report to; with nobody above them it is refused and says which step |
+| 7 | "While I'm away": choose a colleague for today; send another request | The colleague gets the email too, and can decide |
+| 8 | Without internet, send a request, close the browser, open it with the PIN and reconnect | It arrives once |
+| 9 | Take back a waiting request | Nobody can decide it any more |
+| 10 | Delete "Transport" | It is switched off, because it was used; its requests stay |
+| 11 | Two people of the same step decide at the same moment | The second is told that it was settled |
+
 ## 14. Security between schools
 
 Create a second school account on the **test branch**, as the owner role, in the Neon SQL editor:

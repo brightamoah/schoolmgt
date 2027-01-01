@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { Announcement, FamilyPage } from "@athena/contracts";
 import type { SelectMenuItem, TabsItem } from "@nuxt/ui";
+import { hasModule } from "@athena/contracts";
 
 definePageMeta({
   layout: "dashboard",
@@ -69,16 +70,24 @@ const termItems = computed<SelectMenuItem[]>(() =>
     .filter(item => item.published)
     .map(item => ({ label: item.name, value: item.id })));
 const tabs = computed<TabsItem[]>(() => [
-  {
-    label: t("family.tabs.results"),
-    value: "results",
-    slot: "results" as const,
-  },
-  {
-    label: t("family.tabs.attendance"),
-    value: "attendance",
-    slot: "attendance" as const,
-  },
+  ...(hasModule(page.value?.institution, "assessment")
+    ? [
+        {
+          label: t("family.tabs.results"),
+          value: "results",
+          slot: "results" as const,
+        },
+      ]
+    : []),
+  ...(hasModule(page.value?.institution, "attendance")
+    ? [
+        {
+          label: t("family.tabs.attendance"),
+          value: "attendance",
+          slot: "attendance" as const,
+        },
+      ]
+    : []),
   {
     label: t("family.tabs.schedule"),
     value: "schedule",
@@ -95,7 +104,7 @@ const tabs = computed<TabsItem[]>(() => [
     : []),
 ]);
 watch(tabs, (items) => {
-  if (!items.some(item => item.value === tab.value)) tab.value = "results";
+  if (!items.some(item => item.value === tab.value)) tab.value = String(items[0]?.value ?? "schedule");
 });
 
 const failure = computed(() => learnersError.value ?? error.value);

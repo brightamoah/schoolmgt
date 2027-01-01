@@ -13,6 +13,7 @@ export const consoleActionSchema = z.enum([
   "member_removed",
   "school_created",
   "school_invited",
+  "school_modules",
   "school_suspended",
   "school_reopened",
   "request_approved",

@@ -8,6 +8,7 @@ import { invitationSchema } from "../identity/people";
 import { mailSettingsViewSchema } from "../notification/mail";
 import { learnerCountsSchema } from "../student/learners";
 import { tenantSettingsSchema } from "../tenant/settings";
+import { birthdaySchema } from "./birthdays";
 
 const isoDate = isoDateSchema;
 const flag = z.union([
@@ -114,6 +115,7 @@ export const dashboardSectionSchema = z.enum([
   "devices",
   "institution",
   "mail",
+  "birthdays",
 ]);
 
 export type DashboardSection = z.infer<typeof dashboardSectionSchema>;
@@ -128,6 +130,8 @@ export const dashboardSchema = z.object({
   mail: mailSettingsViewSchema.nullable(),
   school: schoolDashboardSchema.nullable(),
   people: peopleSnapshotSchema.nullable(),
+  /** The next days, today first; null when the person may not see any. */
+  birthdays: z.array(birthdaySchema).nullable(),
   failed: z.array(dashboardSectionSchema),
 });
 

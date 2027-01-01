@@ -9,6 +9,7 @@ import {
   uuidV7Schema,
 } from "../common";
 import { invitationStatusSchema } from "../identity/people";
+import { moduleKeySchema } from "../tenant/modules";
 import { tenantStatusSchema } from "../tenant/tenants";
 import { consoleSessionSchema } from "./operators";
 
@@ -141,6 +142,8 @@ export const setSchoolStatusRequestSchema = z.object({
 export const setSchoolStatusWithSessionRequestSchema = setSchoolStatusRequestSchema.extend(consoleSessionSchema.shape);
 
 export const platformSchoolDetailsSchema = platformSchoolSchema.extend({
+  /** What the schools of this customer may use. */
+  allowed_modules: z.array(moduleKeySchema),
   /** True once somebody can sign in as the school's administrator. */
   has_admin: z.boolean(),
   /** The newest administrator invitation; null for schools created without one. */

@@ -14,7 +14,8 @@ const emit = defineEmits<{ open: [tab: string] }>();
 const { t, locale } = useI18n();
 const { can } = usePermissions();
 const money = useMoney(() => institution.currency);
-const fees = computed<boolean>(() => can("finance.view"));
+const { uses } = useModules();
+const fees = computed<boolean>(() => can("finance.view") && uses("fees"));
 const school = { institution_id: institution.id };
 
 const { data: attendanceData, status: attendanceStatus, error: attendanceError } = useCachedFetch<{ data: LearnerAttendance }>(

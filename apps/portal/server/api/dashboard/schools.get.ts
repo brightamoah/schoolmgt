@@ -1,5 +1,5 @@
 import type { AllSchoolsResponse, Institution, SchoolFigures } from "@athena/contracts";
-import { schoolDashboardResponseSchema } from "@athena/contracts";
+import { hasModule, schoolDashboardResponseSchema } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { createError, defineHandler } from "nuxt/server";
 
@@ -37,8 +37,8 @@ export default defineHandler(async (event): Promise<AllSchoolsResponse> => {
       today: schoolToday(school),
       include_academics: "true",
       include_learners: "true",
-      include_attendance: "true",
-      include_finance: "true",
+      include_attendance: String(hasModule(school, "attendance")),
+      include_finance: String(hasModule(school, "fees")),
       currency: school.currency,
       actor_user_id: session.user.id,
       actor_scope: "all",

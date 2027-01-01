@@ -43,6 +43,7 @@ const OFFLINE_PAGES = new Set([
   "academics-teachers",
   "announcements",
   "organisation",
+  "requests",
   "dashboard",
   "family",
   "learners",

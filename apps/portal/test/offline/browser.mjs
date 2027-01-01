@@ -112,6 +112,9 @@ export async function openBrowser(origin, port) {
             && ((item.innerText || item.textContent).trim() === ${wanted} || item.getAttribute("aria-label") === ${wanted}));
         const item = found.at(-1);
         if (!item) return false;
+        // As with a real press, the field somebody was typing in is left first.
+        document.activeElement?.blur?.();
+        await new Promise(next => setTimeout(next, 30));
         item.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerType: "mouse" }));
         item.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, button: 0, pointerType: "mouse" }));
         item.click();

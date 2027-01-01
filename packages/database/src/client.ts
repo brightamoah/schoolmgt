@@ -71,6 +71,14 @@ export async function setSchoolScope(tx: DatabaseTransaction, schools: readonly 
   }
 }
 
+/** The schools the transaction is limited to now; `null` means every school. */
+export async function readSchoolScope(tx: DatabaseTransaction): Promise<string[] | null> {
+  const [row] = await tx.execute<{ scope: string | null }>(sql`select current_setting('app.institution_ids', true) as scope`);
+  return row?.scope
+    ? row.scope.slice(1, -1).split(",").filter(Boolean)
+    : null;
+}
+
 /**
  * Runs one step over every school of the tenant, then limits the transaction again. Only for checks that would
  * be wrong otherwise, such as whether anybody still needs a record. Never return what it reads to people.

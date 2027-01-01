@@ -844,6 +844,63 @@ database cannot be reached. The last one also happens with `pnpm dev`, where the
 **While developing** the service worker keeps only the empty page (`prepare-development`); the code still comes from the development
 server, so `pnpm dev` has to keep running. A build keeps the code too.
 
+## 6s. Modules and birthdays
+
+**Modules.** Admissions, attendance, timetable, assessment, fees and announcements can be switched off per school
+(`tenant.institutions.disabled_modules`) and not allowed per customer in the owner console (`tenant.tenants.blocked_modules`).
+Nothing is deleted.
+
+| Part | Where |
+|---|---|
+| The list, and which addresses belong to a module | `packages/contracts/src/schemas/tenant/modules.ts`: `moduleOfApi()`, `moduleOfPage()` |
+| What a new school starts without | `modulesOffAtStart()`, used when the tenant service creates a school |
+| The server's check | `apps/portal/server/utils/modules.ts`, called in `middleware/01.session.ts` and by `requireInstitution()` |
+| Menu, page and cards | `useModules().uses("fees")`; the dashboard layout shows `<AppModuleOff>` instead of a page that is off |
+| Choosing them | `pages/settings/modules.vue`; `components/platform/schoolDetails.vue` in the owner console |
+
+The check takes schools without the module out of the request's schools, so row-level security hides their records everywhere,
+also a single invoice. A route needs nothing extra when its address is in `API_MODULES`. A page that mixes modules, such as
+the dashboard, asks `hasModule(institution, key)` itself. Other running copies of the portal notice a change within a minute.
+
+**A new module:** add it to `moduleKeySchema`, `moduleEnum`, both address lists, `moduleIcon` and `modules.items` in `en.json`. When existing
+schools should not get it by themselves, its migration adds it to their `disabled_modules`.
+
+**Birthdays.** `birthdayKeys()` and `birthdayIn()` (`schemas/portal/birthdays.ts`) decide the day; 29 February is the 28th in other years.
+Learners use `student.learners.date_of_birth`, staff `identity.memberships.date_of_birth`. Colleagues get the day and never the year.
+The dashboard has the next 14 days; `GET /api/birthdays` has a whole month.
+
+## 6t. Dashboard order, roles per school, and approvals
+
+**Dashboard.** Each card is a slot of `<DashboardBoard>` named in `DASHBOARD_CARDS` (`schemas/portal/dashboardLayout.ts`). A new card is added
+there, as a slot and to `available` in `pages/dashboard.vue`, and as `dashboardLayout.cards.*` in `en.json`. The order is kept per person in
+`identity.memberships.dashboard_layout`; `completeDashboardLayout()` makes an older one fit.
+
+**Roles per school.** A built-in role counts in all the schools of a person. Each extra role counts in all of them, or in those on its
+assignment (`identity.role_assignments.institution_ids`).
+
+| Part | Where |
+|---|---|
+| What somebody may do where | `permissionsAt()` and `permissionsBySchool()` in `services/identity/src/utils/access.ts` |
+| In a request | `requirePermission()` leaves only the schools where the permission is held (`limitToPermission()`), so row-level security hides the rest. After `requireInstitution()`, `session.user.permissions` are those of that school |
+| In the app | `can()` answers for the chosen school. `GET /api/institutions` sends `my_permissions` to people whose permissions differ |
+| In identity | `requireSessionUser()` only counts the schools the portal left |
+
+So a route checks the permission first, then the school, and reads other permissions only after that.
+
+**Requests and approvals.** In identity-service, which has the positions, roles and people, in the schema `workflow`
+([ADR-0015](../adr/0015-fewer-services.md)).
+
+| Part | Where |
+|---|---|
+| Rules | `packages/contracts/src/schemas/workflow/requests.ts`: `managersOf()`, `stepsFor()`, `mayDecide()` |
+| Engine | `services/identity/src/utils/requests.ts`: `approversOf()`, `sendRequest()`, `decideRequest()` |
+| Screens | `pages/requests.vue`, `pages/settings/requests.vue`, `components/requests/` |
+| Emails | `apps/portal/server/utils/requests.ts` |
+
+The people of each step are written down when a request is sent, so later changes to the steps do not touch it. A request nobody could
+decide is refused when it is sent. Nobody decides their own request. The request's ID is made on the device, so sending twice counts once;
+deciding needs internet, because somebody else may have decided already.
+
 ## 7. Notification service
 
 `services/notification/src/`:

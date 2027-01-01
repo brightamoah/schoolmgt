@@ -1,3 +1,4 @@
+import type { ModuleKey } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { campuses, institutions, invitations, memberships } from "@athena/database";
 import { and, eq, isNull, ne, sql } from "drizzle-orm";
@@ -19,6 +20,9 @@ export async function listInstitutions(db: DbClient, tenantId: string) {
   return db.query.institutions.findMany({
     where: { tenantId },
     with: {
+      tenant: {
+        columns: { blockedModules: true },
+      },
       campuses: {
         where: { tenantId },
         orderBy: campusOrder,
@@ -32,6 +36,9 @@ export async function findInstitution(db: DbClient, tenantId: string, institutio
   const institution = await db.query.institutions.findFirst({
     where: { id: institutionId, tenantId },
     with: {
+      tenant: {
+        columns: { blockedModules: true },
+      },
       campuses: {
         where: { tenantId },
         orderBy: campusOrder,
@@ -126,6 +133,13 @@ export async function updateInstitution(
     .returning({ id: institutions.id });
 
   return institution ?? null;
+}
+
+export async function setDisabledModules(db: DbClient, tenantId: string, institutionId: string, modules: ModuleKey[]) {
+  await db
+    .update(institutions)
+    .set({ disabledModules: modules })
+    .where(and(eq(institutions.tenantId, tenantId), eq(institutions.id, institutionId)));
 }
 
 export async function findCampus(

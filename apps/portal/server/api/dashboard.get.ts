@@ -2,7 +2,10 @@ import type { Dashboard, DashboardSection } from "@athena/contracts";
 import {
   accountProfileResponseSchema,
   accountSessionListResponseSchema,
+  addDays,
+  BIRTHDAY_DAYS,
   dashboardQuerySchema,
+  hasModule,
   hasPermission,
   mailSettingsResponseSchema,
   peopleSnapshotResponseSchema,
@@ -29,7 +32,6 @@ export default defineHandler(async (event): Promise<{ data: Dashboard }> => {
   const query = await getValidatedQuery(event, dashboardQuerySchema.parse);
   const tenantId = session.tenant.id;
   const can = (permission: Parameters<typeof hasPermission>[1]) => hasPermission(session.user.permissions, permission);
-  const isAdmin = can("settings.manage") && await hasEverySchool(event, tenantId);
   const account = new URLSearchParams({ tenant_id: tenantId, session_id: session.sessionId });
 
   // The school: the one asked for (checked against the tenant) or the first one.
@@ -37,11 +39,14 @@ export default defineHandler(async (event): Promise<{ data: Dashboard }> => {
   const institution = query.institution_id
     ? await requireInstitution(event, tenantId, query.institution_id)
     : institutions[0] ?? null;
+  if (institution) event.context.schoolHere = institution.id;
 
+  const isAdmin = can("settings.manage") && !session.user.someSchools && await hasEverySchool(event, tenantId);
   const canAcademics = can("academics.view");
   const canLearners = can("learners.view");
-  const canAttendance = can("attendance.take") || can("attendance.view") || can("attendance.manage");
-  const canFinance = can("finance.view");
+  const canAttendance = hasModule(institution, "attendance")
+    && (can("attendance.take") || can("attendance.view") || can("attendance.manage"));
+  const canFinance = hasModule(institution, "fees") && can("finance.view");
   const seesAllRegisters = can("attendance.manage") || can("attendance.view");
 
   const failed: DashboardSection[] = [];
@@ -81,7 +86,7 @@ export default defineHandler(async (event): Promise<{ data: Dashboard }> => {
     ? schoolToday(institution)
     : null;
 
-  const [profile, devices, settings, mail, school, people] = await Promise.all([
+  const [profile, devices, settings, mail, school, people, birthdays] = await Promise.all([
     section("profile", true, () => callService(
       event,
       "IDENTITY",
@@ -128,6 +133,12 @@ export default defineHandler(async (event): Promise<{ data: Dashboard }> => {
       { method: "GET" },
       payload => peopleSnapshotResponseSchema.parse(payload).data,
     )),
+    section("birthdays", Boolean(institution && today) && (canLearners || can("organisation.view")), () =>
+      loadBirthdays(event, session, {
+        institution_id: institution!.id,
+        from: today!,
+        to: addDays(today!, BIRTHDAY_DAYS - 1),
+      })),
   ]);
 
   return {
@@ -139,6 +150,7 @@ export default defineHandler(async (event): Promise<{ data: Dashboard }> => {
       mail,
       school,
       people,
+      birthdays,
       failed,
     },
   };

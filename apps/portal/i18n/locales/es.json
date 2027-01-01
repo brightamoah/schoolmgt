@@ -145,7 +145,8 @@
     "organisation": "Organigrama",
     "audit": "Registro de auditoría",
     "setup": "Configuración de Excel",
-    "announcements": "Anuncios"
+    "announcements": "Anuncios",
+    "requests": "Solicitudes"
   },
   "home": {
     "hero": {
@@ -1421,7 +1422,18 @@
     "LEARNER_CHANGED": "Otra persona ha modificado este alumno mientras trabajabas. Vuelve a cargar el registro para verlo.",
     "LEARNER_ALREADY_ADDED": "Este alumno ya está matriculado en el centro. Ábrelo en la lista para modificar algún dato.",
     "GUARDIAN_CHANGED": "Otra persona ha cambiado este guardián mientras trabajabas. Actualiza la página para verlo.",
-    "DEVICE_NOT_FOUND": "Este dispositivo ya no aparece en la lista. Vuelve a cargar la página."
+    "DEVICE_NOT_FOUND": "Este dispositivo ya no aparece en la lista. Vuelve a cargar la página.",
+    "MODULE_OFF": "Tu centro educativo ha desactivado esta parte del sistema.",
+    "MODULE_NOT_ALLOWED": "Esta función no está disponible para tu organización. Consulta al administrador del sistema.",
+    "REQUEST_TYPE_NOT_FOUND": "Esta solicitud ya no existe. Vuelve a cargar la página.",
+    "REQUEST_TYPE_OFF": "Tu centro ya no utiliza este tipo de solicitud. Elige otra.",
+    "REQUEST_TYPE_TAKEN": "Ya existe una solicitud con ese nombre.",
+    "REQUEST_NOT_FOUND": "Esta solicitud no existe o no va dirigida a ti.",
+    "REQUEST_AMOUNT_MISSING": "Este tipo de solicitud requiere indicar una cantidad.",
+    "APPROVER_MISSING": "Nadie puede tomar una decisión en el paso {step}: el puesto está vacante o no hay nadie por encima de ti en el organigrama. Pregunta a un administrador.",
+    "REQUEST_SETTLED": "Esta solicitud ya se ha resuelto. Vuelve a cargar la página.",
+    "REQUEST_NOT_YOURS": "Esta solicitud no te va a esperar.",
+    "STAND_IN_NOT_FOUND": "Elige a un compañero que aún pueda iniciar sesión."
   },
   "recordUses": {
     "lessons": "clases del horario",
@@ -1495,7 +1507,9 @@
       "attendance": "Asistencia",
       "assessment": "Evaluación",
       "invoices": "Facturas",
-      "offline": "Sin conexión"
+      "offline": "Sin conexión",
+      "modules": "Módulos",
+      "requests": "Solicitudes"
     },
     "profile": {
       "title": "Perfil",
@@ -2516,7 +2530,9 @@
         "role": "Función principal",
         "customRoles": "Papel secundario",
         "customRolesHint": "Se añaden permisos al rol principal.",
-        "customRolesPlaceholder": "Sin funciones adicionales"
+        "customRolesPlaceholder": "Sin funciones adicionales",
+        "countsIn": "{role} cuenta en",
+        "allTheirSchools": "Todas sus escuelas"
       },
       "range": "{from}–{to} de {total}",
       "loadError": "No se han podido cargar los usuarios.",
@@ -3790,7 +3806,8 @@
       "organisation": "Organigrama",
       "schedule": "Calendario",
       "audit": "Registro de auditoría",
-      "announcements": "Anuncios"
+      "announcements": "Anuncios",
+      "requests": "Solicitudes"
     },
     "items": {
       "settings_manage": "Gestionar la configuración del colegio",
@@ -3816,7 +3833,12 @@
       "organisation_manage": "Cambiar los cargos y quiénes los ocupan",
       "schedule_manage": "Planificar horarios y actividades",
       "audit_view": "Ver y exportar el registro de auditoría",
-      "announcements_manage": "Redactar comunicados para el personal y las familias"
+      "announcements_manage": "Redactar comunicados para el personal y las familias",
+      "requests_manage": "Configurar solicitudes y verlas todas"
+    },
+    "notHere": {
+      "title": "En esta escuela no",
+      "description": "Puedes abrirlo en otro de tus centros educativos. Selecciónalo en la barra de encabezado."
     }
   },
   "fees": {
@@ -4823,7 +4845,15 @@
       "fees_receipts_reserve_post": "Reserva los números de recibo para un dispositivo",
       "fees_receipts_release_post": "Se han facilitado los números de recibo de un dispositivo",
       "people_devices_delete": "Se ha borrado un dispositivo",
-      "people_devices_put": "Se han modificado las notas de salud en un dispositivo"
+      "people_devices_put": "Se han modificado las notas de salud en un dispositivo",
+      "admin_institutions_modules_put": "Se han modificado los módulos de un centro educativo",
+      "platform_schools_modules_put": "Se ha modificado lo que pueden utilizar los centros educativos",
+      "requests_post": "He enviado una solicitud",
+      "requests_decide_post": "Se ha resuelto una solicitud",
+      "requests_withdraw_post": "He retirado una solicitud",
+      "requests_types_post": "Se ha añadido un tipo de solicitud",
+      "requests_types_put": "He modificado un tipo de solicitud",
+      "requests_types_delete": "Se ha eliminado un tipo de solicitud"
     },
     "exportLimitTitle": "La exportación está incompleta",
     "details": "¿Qué se registró en relación con este cambio?"
@@ -5601,6 +5631,46 @@
       "people_devices_put_stopped": {
         "title": "Se han suspendido las notas sobre salud",
         "description": "Se eliminan del dispositivo de {name} cuando este tiene conexión a Internet."
+      },
+      "admin_institutions_modules_put": {
+        "title": "Módulos modificados",
+        "description": "{name} ahora muestra lo que has elegido. Los demás lo verán en menos de un minuto."
+      },
+      "platform_schools_modules_put": {
+        "title": "Módulos modificados",
+        "description": "{name} aparecerá en menos de un minuto."
+      },
+      "requests_post": {
+        "title": "Solicitud enviada",
+        "description": "Las personas encargadas de decidirlo reciben un correo electrónico."
+      },
+      "requests_decide_post_approved": {
+        "title": "Aprobado",
+        "description": "{name} sigue adelante."
+      },
+      "requests_decide_post_declined": {
+        "title": "Rechazado",
+        "description": "La persona que ha hecho la pregunta recibirá tu comentario."
+      },
+      "requests_withdraw_post": {
+        "title": "Solicitud retirada",
+        "description": "Ya no es posible resolver {name}."
+      },
+      "requests_types_post": {
+        "title": "Se ha añadido «Kind»",
+        "description": "Ahora se puede enviar {name}."
+      },
+      "requests_types_put": {
+        "title": "Tipo guardado",
+        "description": "Las nuevas solicitudes deben seguir estos pasos."
+      },
+      "requests_types_delete": {
+        "title": "Tipo eliminado",
+        "description": "{name} ya no existe."
+      },
+      "requests_types_delete_off": {
+        "title": "Tipo desactivado",
+        "description": "{name} ya se había utilizado anteriormente, por lo que sus solicitudes se mantienen."
       }
     },
     "failed": {
@@ -5751,7 +5821,12 @@
     "subjectsTaught": "p. ej., Matemáticas, Ciencias integradas",
     "classesTaught": "p. ej., 1.º de ESO A, 2.º de ESO B",
     "staffMany": "Elige una o varias personas",
-    "minutes": "p. ej., 40"
+    "minutes": "p. ej., 40",
+    "requestTitle": "Por ejemplo: el autobús para la excursión al museo",
+    "requestDetails": "Qué, cuándo y por qué",
+    "requestComment": "¿Qué deberían saber?",
+    "requestType": "p. ej., Transporte",
+    "requestTypeDescription": "Cuándo utilizarlo"
   },
   "confirm": {
     "confirm": {
@@ -5918,6 +5993,20 @@
         "description": "Corrige cualquier error que haya. Se crea el centro educativo y su administrador recibe un correo electrónico para darse de alta.",
         "action": "Aprobar y crear",
         "review": "Revisar y aprobar"
+      },
+      "modules": {
+        "title": "Módulos",
+        "description": "Lo que pueden utilizar los centros educativos de este cliente. A continuación, cada centro elige entre estas opciones.",
+        "allow": {
+          "title": "¿Permitir a {name} acceder a {school}?",
+          "description": "Sus colegios pueden volver a utilizarlo, tal y como lo tenían configurado antes.",
+          "action": "Permitir"
+        },
+        "block": {
+          "title": "¿Detener {name} por {school}?",
+          "description": "Se cierra en todos los centros de este cliente en menos de un minuto. No se borra nada.",
+          "action": "Déjalo ya"
+        }
       }
     }
   },
@@ -6300,7 +6389,8 @@
       "school_suspended": "Se ha suspendido el funcionamiento de un colegio",
       "school_reopened": "Ha vuelto a abrir una escuela",
       "request_approved": "Se ha aprobado una solicitud",
-      "request_declined": "Rechazó una solicitud"
+      "request_declined": "Rechazó una solicitud",
+      "school_modules": "Se han modificado los módulos de un cliente"
     }
   },
   "requestSchool": {
@@ -6421,7 +6511,8 @@
       "action": "Descartar",
       "payment": "El colegio nunca recibió este pago. Si te entregaron el dinero, vuelve a registrarlo: el recibo que emitiste no es válido sin él.",
       "admission": "El centro nunca recibió a este alumno y ya no es posible que vuelva.",
-      "admissionPaid": "El centro nunca recibió a este alumno. También se ha eliminado el único pago registrado a su nombre en este dispositivo. | El centro nunca recibió a este alumno. También se han eliminado los pagos registrados a su nombre en este dispositivo con el código {count}."
+      "admissionPaid": "El centro nunca recibió a este alumno. También se ha eliminado el único pago registrado a su nombre en este dispositivo. | El centro nunca recibió a este alumno. También se han eliminado los pagos registrados a su nombre en este dispositivo con el código {count}.",
+      "request": "Nadie ha visto esta solicitud todavía. No se puede recuperar."
     },
     "pin": {
       "section": "Código PIN de este dispositivo",
@@ -6513,7 +6604,8 @@
       "learner_photo": "Nueva foto",
       "announcement": "Nuevo anuncio",
       "invoice": "Nueva factura",
-      "results": "Resultados que se publicarán"
+      "results": "Resultados que se publicarán",
+      "staff_request": "Nueva solicitud"
     },
     "onItsWay": {
       "title": "Ya se está enviando",
@@ -6538,6 +6630,226 @@
       "title": "¿Se puede cambiar de colegio sin guardar?",
       "description": "Los cambios que no hayas guardado en esta página se perderán.",
       "confirm": "Cambia de todos modos"
+    }
+  },
+  "birthdays": {
+    "title": "Cumpleaños",
+    "month": "Todo el mes",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "staff": "Personal",
+    "turns": "vueltas {age}",
+    "noneSoon": "No hay cumpleaños en las próximas dos semanas.",
+    "none": "Este mes no hay cumpleaños",
+    "noneDescription": "Los cumpleaños aparecen en cuanto se introduce la fecha de nacimiento.",
+    "more": "1 más en las próximas dos semanas | {count} más en las próximas dos semanas",
+    "loadError": "No se han podido cargar los cumpleaños",
+    "dateOfBirth": "Fecha de nacimiento",
+    "privacy": "Los compañeros ven el día y el mes, pero nunca el año.",
+    "groups": {
+      "all": "Todos",
+      "learner": "Estudiantes",
+      "staff": "Personal"
+    }
+  },
+  "modules": {
+    "title": "Módulos",
+    "description": "Para qué sirve {school}. Al desactivar algo, se oculta para todos los usuarios de este sitio; sus registros se conservan.",
+    "always": "Las actividades académicas, la gente, los alumnos y el calendario nunca se detienen.",
+    "blocked": "No está incluido para tu organización. Consulta al administrador del sistema.",
+    "loadError": "No se han podido cargar los módulos",
+    "items": {
+      "admissions": {
+        "name": "Admisiones",
+        "description": "Admisiones, solicitudes en línea, ofertas y matriculación."
+      },
+      "attendance": {
+        "name": "Asistencia",
+        "description": "Registros, solicitudes de ausencia e informes."
+      },
+      "timetable": {
+        "name": "Horario",
+        "description": "Clases, profesores y aulas. El calendario sigue activo cuando esta opción está desactivada."
+      },
+      "assessment": {
+        "name": "Evaluación",
+        "description": "Notas, resultados y boletines de notas."
+      },
+      "fees": {
+        "name": "Tarifas",
+        "description": "Facturas, pagos, recibos y recordatorios."
+      },
+      "announcements": {
+        "name": "Anuncios",
+        "description": "Noticias para el personal y las familias."
+      },
+      "requests": {
+        "name": "Solicitudes",
+        "description": "Qué solicitan los empleados y quién lo aprueba."
+      }
+    },
+    "switchOn": {
+      "title": "¿Activar {name}?",
+      "description": "Aparece en el menú para todas las personas con acceso. Los registros anteriores siguen ahí.",
+      "action": "Encender"
+    },
+    "switchOff": {
+      "title": "¿Desactivar {name} para {school}?",
+      "description": "Nadie puede abrirlo, ni siquiera los familiares, y se rechazan los cambios que se intentan realizar en los dispositivos. No se borra nada.",
+      "action": "Apagar"
+    },
+    "off": {
+      "title": "{name} está desactivado",
+      "description": "En tu centro educativo no se utiliza esto. Si lo necesitas, pregúntale a un administrador.",
+      "admin": "Tu centro educativo no utiliza esta función. Puedes volver a activarla; los registros siguen ahí.",
+      "open": "Módulos abiertos"
+    }
+  },
+  "dashboardLayout": {
+    "arrange": "Organizar",
+    "done": "Hecho",
+    "help": "Arrastra una ficha por su asa o utiliza las teclas de flecha. Solo tú ves este orden.",
+    "hide": "Ocultar {card}",
+    "hidden": "Cartas ocultas",
+    "moveTo": {
+      "top": "Mueve {card} a la parte superior",
+      "bottom": "Mueve {card} al final",
+      "main": "Mueve {card} a la columna ancha",
+      "side": "Mueve {card} a la columna estrecha"
+    },
+    "reset": {
+      "title": "¿Vuelves a poner las cartas en su sitio?",
+      "description": "El panel de control recupera su orden habitual y vuelven a aparecer las tarjetas ocultas.",
+      "action": "Pedido normal"
+    },
+    "cards": {
+      "kpis": "Cifras clave",
+      "fees": "Tarifas",
+      "analytics": "Gráficos",
+      "attendance": "Las entradas de hoy",
+      "academics": "Año académico",
+      "people": "Personas e invitaciones",
+      "account": "Cuenta e institución",
+      "birthdays": "Cumpleaños",
+      "setup": "Organización del colegio",
+      "schools": "Centros educativos",
+      "readiness": "Preparación",
+      "devices": "Dispositivos conectados",
+      "domains": "Direcciones web",
+      "shortcuts": "Acciones rápidas"
+    }
+  },
+  "requests": {
+    "title": "Solicitudes",
+    "description": "Pide algo y acata la decisión de quien la tome.",
+    "new": "Nueva solicitud",
+    "send": "Enviar",
+    "steps": "Pasos",
+    "decidedBy": "Decidido por",
+    "loadError": "No se han podido cargar las solicitudes",
+    "commentHelp": "Es necesario cuando te niegas.",
+    "decideOnline": "Para tomar una decisión hay que consultar Internet, porque puede que otra persona ya la haya tomado.",
+    "boxes": {
+      "mine": "Mis peticiones",
+      "decide": "Decidir",
+      "all": "Todo"
+    },
+    "fields": {
+      "type": "Tipo",
+      "title": "¿Qué pides?",
+      "details": "Detalles",
+      "comment": "Comentario"
+    },
+    "columns": {
+      "title": "Solicitud",
+      "amount": "Importe",
+      "sent": "Enviado",
+      "from": "De"
+    },
+    "statuses": {
+      "pending": "Esperando",
+      "approved": "Aprobado",
+      "declined": "Rechazado",
+      "withdrawn": "Retirado"
+    },
+    "approvers": {
+      "manager": "A quién rinde cuentas el remitente",
+      "position": "Un puesto",
+      "role": "Un papel",
+      "person": "Una persona",
+      "missing": "Ya no se elige",
+      "yours": "A quién debes rendir cuentas"
+    },
+    "decided": {
+      "approved": "Aprobado por {name} el {date}",
+      "declined": "Rechazado por {name} el {date}"
+    },
+    "approve": {
+      "title": "¿Aprobar «{title}»?",
+      "description": "Se pasa al siguiente paso, o bien {name} recibe la notificación de que se ha aprobado.",
+      "action": "Aprobar"
+    },
+    "decline": {
+      "title": "¿Rechazar «{title}»?",
+      "description": "{name} recibe tu comentario por correo electrónico. Esta acción no se puede deshacer.",
+      "action": "Descenso"
+    },
+    "withdraw": {
+      "title": "¿Recuperar «{title}»?",
+      "description": "Ya nadie puede decidirlo. Puedes enviar uno nuevo.",
+      "action": "Recuperar"
+    },
+    "empty": {
+      "mine": "Todavía no has pedido nada",
+      "decide": "Nada te espera",
+      "all": "Aún no hay solicitudes",
+      "description": "Las solicitudes aparecen aquí junto con la persona encargada de resolverlas.",
+      "noTypes": "Tu centro aún no ha configurado ningún tipo de solicitud.",
+      "noTypesAdmin": "Añade los tipos de solicitudes que pueden enviar los usuarios y quién las resuelve.",
+      "setup": "Configurar solicitudes"
+    },
+    "standIn": {
+      "open": "Mientras esté fuera",
+      "title": "Mientras esté fuera",
+      "description": "Elige a un compañero que pueda decidir sobre las solicitudes en tu lugar.",
+      "loadError": "No se ha podido cargar esto",
+      "person": "Compañero de trabajo",
+      "to": "Hasta que",
+      "now": "{name} elige por ti entre {from} y {to}.",
+      "end": {
+        "title": "¿Quieres evitar que {name} decida por ti?",
+        "description": "Las solicitudes vuelven a estar a la espera de ti.",
+        "action": "Acaba con esto"
+      },
+      "from": "De"
+    },
+    "types": {
+      "title": "Tipos de solicitudes",
+      "intro": "Qué se puede solicitar y quién lo decide.",
+      "add": "Añadir un tipo",
+      "edit": "Editar tipo",
+      "description": "Descripción",
+      "asksAmount": "Solicita una cantidad",
+      "asksAmountHelp": "Solo se puede solicitar un incremento a partir de una cantidad determinada.",
+      "active": "En uso",
+      "activeHelp": "Desconéctalo para que no se generen más.",
+      "off": "No se utiliza",
+      "stepsHelp": "Uno tras otro. Cualquiera de los participantes en un paso puede decidirlo, pero nunca la persona que lo ha pedido.",
+      "decidedBy": "¿Quién decide el paso {number}?",
+      "addStep": "Añadir paso",
+      "removeStep": "Eliminar el paso {number}",
+      "oneForAll": "Deja en blanco el valor de un paso, para que también se aprueben las solicitudes pequeñas.",
+      "stepFrom": "{name} (de {amount})",
+      "loadError": "No se han podido cargar los tipos de solicitudes",
+      "empty": {
+        "title": "Aún no hay solicitudes de ningún tipo",
+        "description": "Empieza por una, como «Transporte», «Reparaciones» o «Material de oficina»."
+      },
+      "delete": {
+        "title": "¿Desea eliminar {name}?",
+        "description": "Si se ha utilizado anteriormente, solo se ha desactivado, por lo que sus solicitudes siguen vigentes."
+      },
+      "from": "Solo a partir de esta cantidad"
     }
   }
 }

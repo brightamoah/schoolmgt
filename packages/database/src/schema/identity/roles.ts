@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, foreignKey, index, uniqueIndex } from "drizzle-orm/pg-core";
-import { tenantIsolationPolicy } from "../shared/tenantIsolation";
+import { peopleScopePolicy, tenantIsolationPolicy } from "../shared/tenantIsolation";
 import { identitySchema, membershipRoleEnum, memberships, users } from "./users";
 
 /** Mirrors `permissionSchema` in `@athena/contracts`. */
@@ -28,6 +28,7 @@ export const permissionEnum = identitySchema.enum("permission", [
   "finance.view",
   "finance.collect",
   "finance.manage",
+  "requests.manage",
   "audit.view",
 ]);
 
@@ -71,6 +72,8 @@ export const roleAssignments = identitySchema.table(
     tenantId: t.uuid().notNull(),
     userId: t.uuid().notNull(),
     roleId: t.uuid().notNull(),
+    /** `tenant.institutions.id`, by value; empty for all the schools of the member. */
+    institutionIds: t.uuid().array().notNull().default(sql`'{}'`),
     assignedByUserId: t.uuid().references(() => users.id, { onDelete: "set null" }),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
   }),
@@ -88,6 +91,8 @@ export const roleAssignments = identitySchema.table(
       foreignColumns: [roles.tenantId, roles.id],
     }).onDelete("cascade"),
     tenantIsolationPolicy(table.tenantId),
+    // A role somebody has in another school is not shown, and so never removed by accident.
+    peopleScopePolicy(table.institutionIds),
   ],
 );
 

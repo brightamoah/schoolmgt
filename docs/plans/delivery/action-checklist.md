@@ -102,8 +102,9 @@ test mode on local and staging. Open foundation items are in [Phase 2 status](ph
 | Create a tenant (provision)                      | Platform operator | 🔵     | School, address and administrator invitation in one step, from the console or an approved request |
 | Find a school from the main address | Visitor | 🔵 | `/find-school`: by name, address or school ID |
 | Ask for a school | Visitor | 🔵 | `/request-school` with a confirmed email; an owner approves or declines in the console |
-| Configure plan, entitlements and region          | Platform operator | ⬜     | Stage 1: the owner console allows modules per customer; no plans or regions |
-| Switch modules on and off per school | Admin | ⬜ | Stage 1 |
+| Configure plan, entitlements and region          | Platform operator | 🟡     | The owner console allows modules per customer; no plans or regions |
+| Switch modules on and off per school | Admin | 🔵 | Settings › Modules; the server closes what is off |
+| See birthdays of learners and staff | Staff | 🔵 | Dashboard, and a whole month at a time |
 | Create an institution (school/college/campus)    | Tenant admin      | 🔵     | Built (setup foundation) |
 | Create a campus and address                      | Tenant admin      | 🔵     | Built (setup foundation) |
 | Configure timezone, currency, locale             | Tenant admin      | 🔵     | Per school |
@@ -397,8 +398,10 @@ Used by every module. Stage 1 of the [feature roadmap](../roadmap/feature-roadma
 | Clear a lost device | Admin | 🔵 | People › Devices; the data goes the next time the device has internet |
 | Allow health notes on a device | Admin | 🔵 | People › Devices, per person and device |
 | Collect cash offline with final receipt numbers | Cashier | 🔵 | Numbers set aside per device in Settings › Offline; unused ones are listed in Settings › Numbering |
-| Design a request form and its approval steps | Admin | ⬜ | Stage 1, part B |
-| Send, approve and follow a request | Staff/guardian | ⬜ | Stage 1, part B |
+| Design a request form and its approval steps | Admin | 🟡 | Settings › Requests: kinds with steps by manager, position, role or person, and by amount; no fields of its own yet |
+| Send, approve and follow a request | Staff/guardian | 🟡 | Requests: staff, also without internet, with stand-ins and emails; no reminders, and not for guardians yet |
+| Give a role for chosen schools only | Admin | 🔵 | People › Members › Change role |
+| Arrange the dashboard | Staff | 🔵 | Kept per person |
 | Keep documents with an expiry date | Staff | ⬜ | Stage 1, part B |
 | Design a letter template | Admin | ⬜ | Stage 1, part B |
 
@@ -463,7 +466,7 @@ An action may be marked ✅ only when all of the following exist:
 The order of features is in the [feature roadmap](../roadmap/feature-roadmap.md). Next:
 
 1. Stage 1, part A: working offline. Built; `pnpm test:offline` tries it in a browser. Next: part B, the shared building blocks.
-2. Stage 1, part B: modules per school, different roles in different schools (access per school is built), requests, documents, letters, consent, notifications.
+2. Stage 1, part B: modules, roles per school, and requests with approvals are built. Next: own fields in request forms and reminders, then documents, letters, consent and notifications.
 3. Stage 2: staff records and IDs, contracts, leave and staff self-service.
 
 Alongside, before any real school: production environment, the paid plan with full-strength password hashing,

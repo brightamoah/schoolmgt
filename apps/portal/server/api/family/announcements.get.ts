@@ -1,4 +1,4 @@
-import { announcementListResponseSchema, localDate } from "@athena/contracts";
+import { announcementListResponseSchema, hasModule, localDate } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
 
@@ -16,7 +16,8 @@ defineRouteMeta({
 export default defineHandler(async (event) => {
   const session = await requireAuthenticatedSession(event);
 
-  return announcementRequest(
+  const institutions = await listTenantInstitutions(event, session.tenant.id);
+  const { data } = await announcementRequest(
     event,
     session.tenant.id,
     {
@@ -29,4 +30,7 @@ export default defineHandler(async (event) => {
     },
     payload => announcementListResponseSchema.parse(payload),
   );
+  return {
+    data: data.filter(item => hasModule(institutions.find(school => school.id === item.institution_id), "announcements")),
+  };
 });

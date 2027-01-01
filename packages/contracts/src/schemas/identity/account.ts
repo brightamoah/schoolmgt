@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { apiEnvelopeSchema, uuidV7Schema } from "../common";
+import { apiEnvelopeSchema, birthDateSchema, isoDateSchema, uuidV7Schema } from "../common";
+import { dashboardLayoutSchema, saveDashboardLayoutRequestSchema } from "../portal/dashboardLayout";
 import { membershipRoleSchema } from "./membership";
 
 /**
@@ -24,6 +25,10 @@ export const accountProfileSchema = z.object({
   email_verified: z.boolean(),
   member_since: z.iso.datetime(),
   last_login_at: z.iso.datetime().nullable(),
+  /** Only staff have one here; colleagues see the day, never the year. */
+  date_of_birth: isoDateSchema.nullable(),
+  /** How they arranged their dashboard; null for the normal order. A layout of an older version counts as none. */
+  dashboard_layout: dashboardLayoutSchema.nullable().catch(null),
 });
 
 export type AccountProfile = z.infer<typeof accountProfileSchema>;
@@ -32,6 +37,8 @@ export const accountProfileResponseSchema = apiEnvelopeSchema(accountProfileSche
 
 export const updateProfileRequestSchema = z.object({
   name: z.string().trim().min(2).max(120),
+  /** Left out keeps what is there; null removes it. */
+  date_of_birth: birthDateSchema.nullable().optional(),
 });
 
 export type UpdateProfileRequest = z.infer<typeof updateProfileRequestSchema>;
@@ -39,6 +46,8 @@ export type UpdateProfileRequest = z.infer<typeof updateProfileRequestSchema>;
 export const updateProfileWithSessionRequestSchema = updateProfileRequestSchema.extend(
   accountSessionSchema.shape,
 );
+
+export const saveDashboardLayoutWithSessionRequestSchema = saveDashboardLayoutRequestSchema.extend(accountSessionSchema.shape);
 
 export const accountSessionItemSchema = z.object({
   id: uuidV7Schema,

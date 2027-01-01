@@ -70,6 +70,10 @@ export const memberships = identitySchema.table(
     status: membershipStatusEnum().notNull().default("active"),
     /** Schools (`tenant.institutions.id`, by value) this person belongs to. Tenant admins belong to all, whatever is here. */
     institutionIds: t.uuid().array().notNull().default(sql`'{}'`),
+    /** Staff only, for birthdays. Moves to the staff file once that exists. */
+    dateOfBirth: t.date({ mode: "string" }),
+    /** How they arranged their dashboard (`dashboardLayoutSchema`); null for the normal order. */
+    dashboardLayout: t.jsonb().$type<Record<string, string[]>>(),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: t
       .timestamp({ withTimezone: true })

@@ -12,6 +12,7 @@ export const REQUEST_ACTIONS = [
   "announcement",
   "invoice",
   "results",
+  "staff_request",
 ] as const;
 export type RequestAction = (typeof REQUEST_ACTIONS)[number];
 

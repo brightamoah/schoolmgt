@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { Member, MemberGroup, MemberListResponse, MembershipStatus } from "@athena/contracts";
 import type { BadgeProps, DropdownMenuItem, TableColumn, TabsItem } from "@nuxt/ui";
+import { isStaffRole } from "@athena/contracts";
 
 const { t, locale } = useI18n();
 const optimistic = useOptimistic();
@@ -115,6 +116,12 @@ function openRole(member: Member) {
   roleOpen.value = true;
 }
 
+const birthDateOpen = ref<boolean>(false);
+function openBirthDate(member: Member) {
+  editing.value = member;
+  birthDateOpen.value = true;
+}
+
 const onSelect = computed(() => canManage.value
   ? (_event: Event, row: { original: Member }) => {
       if (actions(row.original).length > 0) openRole(row.original);
@@ -183,6 +190,15 @@ function actions(member: Member): DropdownMenuItem[][] {
         icon: "i-lucide-user-round-cog",
         onSelect: () => openRole(member),
       },
+      ...(isStaffRole(member.role)
+        ? [
+            {
+              label: t("birthdays.dateOfBirth"),
+              icon: "i-lucide-cake",
+              onSelect: () => openBirthDate(member),
+            },
+          ]
+        : []),
       {
         label: t("people.members.resetTwoFactor"),
         icon: "i-lucide-shield-off",
@@ -351,6 +367,13 @@ function actions(member: Member): DropdownMenuItem[][] {
     <PeopleRoleForm
       v-if="canManage && editing"
       v-model:open="roleOpen"
+      :member="editing"
+      @saved="replace"
+    />
+
+    <PeopleBirthDateForm
+      v-if="canManage && editing"
+      v-model:open="birthDateOpen"
       :member="editing"
       @saved="replace"
     />

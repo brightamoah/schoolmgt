@@ -6,8 +6,9 @@ const localePath = useLocalePath();
 const { can } = usePermissions();
 const { data: dashboard, loading } = useDashboard();
 
+const { uses } = useModules();
 const canUseAttendance = computed<boolean>(() =>
-  can("attendance.take") || can("attendance.view") || can("attendance.manage"));
+  uses("attendance") && (can("attendance.take") || can("attendance.view") || can("attendance.manage")));
 const canViewLearners = computed<boolean>(() => can("learners.view"));
 const canManageLearners = computed<boolean>(() => can("learners.manage"));
 const canViewPeople = computed<boolean>(() => can("people.view"));

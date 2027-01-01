@@ -1,4 +1,4 @@
-import type { Operator, ServerToastKind, TenantSummary } from "@athena/contracts";
+import type { Operator, Permission, ServerToastKind, TenantSummary } from "@athena/contracts";
 
 type PortalContext = {
   tenant?: TenantSummary;
@@ -14,6 +14,10 @@ type PortalContext = {
   cloudflareEnv?: Record<string, unknown>;
   /** The schools the signed-in person may work with; `null` for every school (`utils/schoolScope.ts`). */
   schools?: string[] | null;
+  /** What the person may do in each school, when that differs (`utils/schoolScope.ts`). */
+  schoolPermissions?: Record<string, Permission[]> | null;
+  /** The school this request turned out to be about. */
+  schoolHere?: string;
   /** Who made the request, for the audit log. */
   auditActor?: { id: string; name: string };
   /** The session belongs to somebody the school blocked (`utils/session.ts`). */

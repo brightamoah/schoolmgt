@@ -427,7 +427,9 @@ stage 1 of `docs/plans/roadmap/feature-roadmap.md`. Registers, marks, learners a
 
 1. Permissions live in `packages/contracts/src/schemas/identity/permissions.ts`. Roles are data that
    each school can change, so **check permissions, never role names**.
-2. Every portal route calls `requirePermission`; pages set `permission` in `definePageMeta`.
+2. Every portal route calls `requirePermission`; pages set `permission` in `definePageMeta`. A person may have a role in
+   some of their schools only: check the permission first, then `requireInstitution()`, and read other permissions from
+   `session.user.permissions` after that. In the app use `can()`, which answers for the chosen school.
 3. Families are the exception: their access is the link on the guardian or learner record, checked in
    `services/academic/src/utils/family.ts`.
 4. **Every portal route that changes data is recorded in the audit log.** Add its key to

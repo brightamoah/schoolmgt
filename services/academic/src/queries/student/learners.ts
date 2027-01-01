@@ -193,6 +193,38 @@ export async function listLearners(
   });
 }
 
+/** Current learners with a birthday on one of these days (`MM-DD`). */
+export async function listLearnerBirthdays(db: DbClient, tenantId: string, institutionId: string, days: string[]) {
+  return db.query.learners.findMany({
+    where: {
+      tenantId,
+      institutionId,
+      status: "active",
+      RAW: table => inArray(sql`to_char(${table.dateOfBirth}, 'MM-DD')`, days),
+    },
+    columns: {
+      id: true,
+      firstName: true,
+      middleName: true,
+      lastName: true,
+      dateOfBirth: true,
+      photoRef: true,
+    },
+    with: {
+      enrolments: {
+        where: { status: "active" },
+        orderBy: { enrolledOn: "desc" },
+        limit: 1,
+        with: {
+          classGroup: {
+            columns: { name: true },
+          },
+        },
+      },
+    },
+  });
+}
+
 export type LearnerListRow = Awaited<ReturnType<typeof listLearners>>[number];
 
 /** A learner with guardians and the full enrolment history. */

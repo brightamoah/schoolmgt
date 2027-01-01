@@ -51,6 +51,14 @@ export async function requireInstitution(
     institution = await find();
   }
 
+  if (institution && event.context.schoolPermissions?.[institution.id] && !mayUseSchool(event, institution.id)) {
+    throw createError({
+      status: 403,
+      statusText: "FORBIDDEN",
+      message: "You do not have access to this in that school.",
+    });
+  }
+
   // The same answer as for a school that does not exist.
   if (!institution || !mayUseSchool(event, institution.id)) {
     throw createError({
@@ -60,5 +68,7 @@ export async function requireInstitution(
     });
   }
 
+  requireModuleHere(event, institution);
+  event.context.schoolHere = institution.id;
   return institution;
 }

@@ -77,9 +77,16 @@ export async function requireAuthenticatedSession(event: RequestEvent) {
     });
   }
 
+  const everywhere = session.user.permissions ?? [];
   return {
     ...session,
-    user: session.user,
+    user: {
+      ...session.user,
+      /** In the school this request is about, once `requireInstitution` knows it. */
+      get permissions() {
+        return permissionsHere(event, everywhere);
+      },
+    },
     sessionId: session.sessionId,
     tenant: session.tenant,
   };

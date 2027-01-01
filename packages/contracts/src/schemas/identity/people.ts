@@ -3,7 +3,9 @@ import { MAX_NEW_ITEMS } from "../academic/drafts";
 import {
   apiEnvelopeSchema,
   appUrlSchema,
+  birthDateSchema,
   emailSchema,
+  isoDateSchema,
   paginatedSchema,
   paginationQuerySchema,
   passwordSchema,
@@ -27,6 +29,8 @@ export const memberSchoolsSchema = z.array(uuidV7Schema).max(200);
 export const memberCustomRoleSchema = z.object({
   id: uuidV7Schema,
   name: z.string(),
+  /** The schools it counts in; empty for all the schools of this person. */
+  institution_ids: z.array(uuidV7Schema),
 });
 export type MemberCustomRole = z.infer<typeof memberCustomRoleSchema>;
 
@@ -42,6 +46,7 @@ export const memberSchema = z.object({
   email_verified: z.boolean(),
   last_login_at: z.iso.datetime().nullable(),
   joined_at: z.iso.datetime(),
+  date_of_birth: isoDateSchema.nullable(),
 });
 
 export type Member = z.infer<typeof memberSchema>;
@@ -73,14 +78,22 @@ export const memberParamsSchema = z.object({
   user_id: uuidV7Schema,
 });
 
+const MEMBER_CHANGES = new Set([
+  "role",
+  "status",
+  "institution_ids",
+  "date_of_birth",
+]);
+
 export const updateMemberRequestSchema = z
   .object({
     role: assignableRoleSchema.optional(),
     status: z.enum(["active", "disabled"]).optional(),
     institution_ids: memberSchoolsSchema.optional(),
+    date_of_birth: birthDateSchema.nullable().optional(),
   })
-  .refine(value => value.role !== undefined || value.status !== undefined || value.institution_ids !== undefined, {
-    message: "Change the role, the status or the schools.",
+  .refine(value => Object.entries(value).some(([key, item]) => MEMBER_CHANGES.has(key) && item !== undefined), {
+    message: "Change the role, the status, the schools or the date of birth.",
   });
 
 export type UpdateMemberRequest = z.infer<typeof updateMemberRequestSchema>;
@@ -91,9 +104,10 @@ export const updateMemberWithSessionRequestSchema = z
     role: assignableRoleSchema.optional(),
     status: z.enum(["active", "disabled"]).optional(),
     institution_ids: memberSchoolsSchema.optional(),
+    date_of_birth: birthDateSchema.nullable().optional(),
   })
-  .refine(value => value.role !== undefined || value.status !== undefined || value.institution_ids !== undefined, {
-    message: "Change the role, the status or the schools.",
+  .refine(value => Object.entries(value).some(([key, item]) => MEMBER_CHANGES.has(key) && item !== undefined), {
+    message: "Change the role, the status, the schools or the date of birth.",
   });
 
 export const memberResponseSchema = apiEnvelopeSchema(memberSchema);

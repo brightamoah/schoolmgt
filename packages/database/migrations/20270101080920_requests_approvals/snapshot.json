@@ -1,0 +1,2524 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "8c7c0bd7-6488-4c63-b651-27f61079ca3b",
+  "prevIds": [
+    "f2a44cae-0978-422d-a37b-10f2e0c67d02"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "workflow"
+      ],
+      "writes": [
+        "s|sch|workflow",
+        "n|sch|workflow",
+        "e|sch|workflow"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "workflow",
+        "approver_kind"
+      ],
+      "writes": [
+        "s|enum|workflow.approver_kind",
+        "n|enum|workflow.approver_kind",
+        "e|enum|workflow.approver_kind",
+        "n|type|workflow.approver_kind"
+      ],
+      "reads": [
+        "n|sch|workflow"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "workflow",
+        "request_status"
+      ],
+      "writes": [
+        "s|enum|workflow.request_status",
+        "n|enum|workflow.request_status",
+        "e|enum|workflow.request_status",
+        "n|type|workflow.request_status"
+      ],
+      "reads": [
+        "n|sch|workflow"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "workflow",
+        "request_step_status"
+      ],
+      "writes": [
+        "s|enum|workflow.request_step_status",
+        "n|enum|workflow.request_step_status",
+        "e|enum|workflow.request_step_status",
+        "n|type|workflow.request_step_status"
+      ],
+      "reads": [
+        "n|sch|workflow"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "identity",
+        "permission"
+      ],
+      "writes": [
+        "s|enum|identity.permission"
+      ],
+      "reads": [
+        "n|sch|identity"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "tenant",
+        "module"
+      ],
+      "writes": [
+        "s|enum|tenant.module"
+      ],
+      "reads": [
+        "n|sch|tenant"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_steps"
+      ],
+      "writes": [
+        "s|tbl|workflow.request_steps",
+        "n|tbl|workflow.request_steps",
+        "e|tbl|workflow.request_steps",
+        "n|rel|workflow.request_steps",
+        "n|type|workflow.request_steps",
+        "n|rel|workflow.request_steps_pkey"
+      ],
+      "reads": [
+        "n|sch|workflow",
+        "n|enum|workflow.approver_kind",
+        "n|enum|identity.membership_role",
+        "n|enum|workflow.request_step_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_type_steps"
+      ],
+      "writes": [
+        "s|tbl|workflow.request_type_steps",
+        "n|tbl|workflow.request_type_steps",
+        "e|tbl|workflow.request_type_steps",
+        "n|rel|workflow.request_type_steps",
+        "n|type|workflow.request_type_steps",
+        "n|rel|workflow.request_type_steps_pkey"
+      ],
+      "reads": [
+        "n|sch|workflow",
+        "n|enum|workflow.approver_kind",
+        "n|enum|identity.membership_role"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_types"
+      ],
+      "writes": [
+        "s|tbl|workflow.request_types",
+        "n|tbl|workflow.request_types",
+        "e|tbl|workflow.request_types",
+        "n|rel|workflow.request_types",
+        "n|type|workflow.request_types",
+        "n|rel|workflow.request_types_pkey"
+      ],
+      "reads": [
+        "n|sch|workflow"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "requests"
+      ],
+      "writes": [
+        "s|tbl|workflow.requests",
+        "n|tbl|workflow.requests",
+        "e|tbl|workflow.requests",
+        "n|rel|workflow.requests",
+        "n|type|workflow.requests",
+        "n|rel|workflow.requests_pkey"
+      ],
+      "reads": [
+        "n|sch|workflow",
+        "n|enum|workflow.request_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "stand_ins"
+      ],
+      "writes": [
+        "s|tbl|workflow.stand_ins",
+        "n|tbl|workflow.stand_ins",
+        "e|tbl|workflow.stand_ins",
+        "n|rel|workflow.stand_ins",
+        "n|type|workflow.stand_ins",
+        "n|rel|workflow.stand_ins_pkey"
+      ],
+      "reads": [
+        "n|sch|workflow"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "request_steps",
+        "workflow_request_steps_unique"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_request_steps_unique",
+        "n|idx|workflow.workflow_request_steps_unique",
+        "e|idx|workflow.workflow_request_steps_unique",
+        "n|rel|workflow.workflow_request_steps_unique"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_steps",
+        "n|sch|workflow",
+        "n|col|workflow.request_steps.tenant_id",
+        "n|col|workflow.request_steps.request_id",
+        "n|col|workflow.request_steps.sequence"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "request_steps",
+        "workflow_request_steps_open_idx"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_request_steps_open_idx",
+        "n|idx|workflow.workflow_request_steps_open_idx",
+        "e|idx|workflow.workflow_request_steps_open_idx",
+        "n|rel|workflow.workflow_request_steps_open_idx"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_steps",
+        "n|sch|workflow",
+        "n|col|workflow.request_steps.approver_user_ids"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "request_type_steps",
+        "workflow_request_type_steps_unique"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_request_type_steps_unique",
+        "n|idx|workflow.workflow_request_type_steps_unique",
+        "e|idx|workflow.workflow_request_type_steps_unique",
+        "n|rel|workflow.workflow_request_type_steps_unique"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_type_steps",
+        "n|sch|workflow",
+        "n|col|workflow.request_type_steps.tenant_id",
+        "n|col|workflow.request_type_steps.type_id",
+        "n|col|workflow.request_type_steps.sequence"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "request_types",
+        "workflow_request_types_tenant_id_unique"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_request_types_tenant_id_unique",
+        "n|idx|workflow.workflow_request_types_tenant_id_unique",
+        "e|idx|workflow.workflow_request_types_tenant_id_unique",
+        "n|rel|workflow.workflow_request_types_tenant_id_unique"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_types",
+        "n|sch|workflow",
+        "n|col|workflow.request_types.tenant_id",
+        "n|col|workflow.request_types.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "request_types",
+        "workflow_request_types_name_unique"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_request_types_name_unique",
+        "n|idx|workflow.workflow_request_types_name_unique",
+        "e|idx|workflow.workflow_request_types_name_unique",
+        "n|rel|workflow.workflow_request_types_name_unique"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_types",
+        "n|sch|workflow",
+        "n|col|workflow.request_types.tenant_id",
+        "n|col|workflow.request_types.institution_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "requests",
+        "workflow_requests_tenant_id_unique"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_requests_tenant_id_unique",
+        "n|idx|workflow.workflow_requests_tenant_id_unique",
+        "e|idx|workflow.workflow_requests_tenant_id_unique",
+        "n|rel|workflow.workflow_requests_tenant_id_unique"
+      ],
+      "reads": [
+        "n|tbl|workflow.requests",
+        "n|sch|workflow",
+        "n|col|workflow.requests.tenant_id",
+        "n|col|workflow.requests.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "requests",
+        "workflow_requests_school_idx"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_requests_school_idx",
+        "n|idx|workflow.workflow_requests_school_idx",
+        "e|idx|workflow.workflow_requests_school_idx",
+        "n|rel|workflow.workflow_requests_school_idx"
+      ],
+      "reads": [
+        "n|tbl|workflow.requests",
+        "n|sch|workflow",
+        "n|col|workflow.requests.tenant_id",
+        "n|col|workflow.requests.institution_id",
+        "n|col|workflow.requests.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "requests",
+        "workflow_requests_requester_idx"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_requests_requester_idx",
+        "n|idx|workflow.workflow_requests_requester_idx",
+        "e|idx|workflow.workflow_requests_requester_idx",
+        "n|rel|workflow.workflow_requests_requester_idx"
+      ],
+      "reads": [
+        "n|tbl|workflow.requests",
+        "n|sch|workflow",
+        "n|col|workflow.requests.tenant_id",
+        "n|col|workflow.requests.requester_user_id",
+        "n|col|workflow.requests.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "stand_ins",
+        "workflow_stand_ins_user_unique"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_stand_ins_user_unique",
+        "n|idx|workflow.workflow_stand_ins_user_unique",
+        "e|idx|workflow.workflow_stand_ins_user_unique",
+        "n|rel|workflow.workflow_stand_ins_user_unique"
+      ],
+      "reads": [
+        "n|tbl|workflow.stand_ins",
+        "n|sch|workflow",
+        "n|col|workflow.stand_ins.tenant_id",
+        "n|col|workflow.stand_ins.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "workflow",
+        "stand_ins",
+        "workflow_stand_ins_stand_in_idx"
+      ],
+      "writes": [
+        "s|idx|workflow.workflow_stand_ins_stand_in_idx",
+        "n|idx|workflow.workflow_stand_ins_stand_in_idx",
+        "e|idx|workflow.workflow_stand_ins_stand_in_idx",
+        "n|rel|workflow.workflow_stand_ins_stand_in_idx"
+      ],
+      "reads": [
+        "n|tbl|workflow.stand_ins",
+        "n|sch|workflow",
+        "n|col|workflow.stand_ins.tenant_id",
+        "n|col|workflow.stand_ins.stand_in_user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_steps"
+      ],
+      "writes": [
+        "s|fk|workflow.request_steps.request_steps_decided_by_user_id_users_id_fkey",
+        "n|fk|workflow.request_steps.request_steps_decided_by_user_id_users_id_fkey",
+        "e|fk|workflow.request_steps.request_steps_decided_by_user_id_users_id_fkey",
+        "n|con|workflow.request_steps.request_steps_decided_by_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_steps",
+        "n|sch|workflow",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|workflow.request_steps.decided_by_user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_steps"
+      ],
+      "writes": [
+        "s|fk|workflow.request_steps.request_steps_request_fkey",
+        "n|fk|workflow.request_steps.request_steps_request_fkey",
+        "e|fk|workflow.request_steps.request_steps_request_fkey",
+        "n|con|workflow.request_steps.request_steps_request_fkey"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_steps",
+        "n|sch|workflow",
+        "n|tbl|workflow.requests",
+        "n|sch|workflow",
+        "n|col|workflow.request_steps.tenant_id",
+        "n|col|workflow.request_steps.request_id",
+        "n|col|workflow.requests.tenant_id",
+        "n|col|workflow.requests.id",
+        "e|uniqueness|workflow.requests.id.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_type_steps"
+      ],
+      "writes": [
+        "s|fk|workflow.request_type_steps.request_type_steps_role_id_roles_id_fkey",
+        "n|fk|workflow.request_type_steps.request_type_steps_role_id_roles_id_fkey",
+        "e|fk|workflow.request_type_steps.request_type_steps_role_id_roles_id_fkey",
+        "n|con|workflow.request_type_steps.request_type_steps_role_id_roles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_type_steps",
+        "n|sch|workflow",
+        "n|tbl|identity.roles",
+        "n|sch|identity",
+        "n|col|workflow.request_type_steps.role_id",
+        "n|col|identity.roles.id",
+        "e|uniqueness|identity.roles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_type_steps"
+      ],
+      "writes": [
+        "s|fk|workflow.request_type_steps.request_type_steps_user_id_users_id_fkey",
+        "n|fk|workflow.request_type_steps.request_type_steps_user_id_users_id_fkey",
+        "e|fk|workflow.request_type_steps.request_type_steps_user_id_users_id_fkey",
+        "n|con|workflow.request_type_steps.request_type_steps_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_type_steps",
+        "n|sch|workflow",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|workflow.request_type_steps.user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_type_steps"
+      ],
+      "writes": [
+        "s|fk|workflow.request_type_steps.request_type_steps_type_fkey",
+        "n|fk|workflow.request_type_steps.request_type_steps_type_fkey",
+        "e|fk|workflow.request_type_steps.request_type_steps_type_fkey",
+        "n|con|workflow.request_type_steps.request_type_steps_type_fkey"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_type_steps",
+        "n|sch|workflow",
+        "n|tbl|workflow.request_types",
+        "n|sch|workflow",
+        "n|col|workflow.request_type_steps.tenant_id",
+        "n|col|workflow.request_type_steps.type_id",
+        "n|col|workflow.request_types.tenant_id",
+        "n|col|workflow.request_types.id",
+        "e|uniqueness|workflow.request_types.id.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "requests"
+      ],
+      "writes": [
+        "s|fk|workflow.requests.requests_requester_user_id_users_id_fkey",
+        "n|fk|workflow.requests.requests_requester_user_id_users_id_fkey",
+        "e|fk|workflow.requests.requests_requester_user_id_users_id_fkey",
+        "n|con|workflow.requests.requests_requester_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|workflow.requests",
+        "n|sch|workflow",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|workflow.requests.requester_user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "requests"
+      ],
+      "writes": [
+        "s|fk|workflow.requests.requests_type_fkey",
+        "n|fk|workflow.requests.requests_type_fkey",
+        "e|fk|workflow.requests.requests_type_fkey",
+        "n|con|workflow.requests.requests_type_fkey"
+      ],
+      "reads": [
+        "n|tbl|workflow.requests",
+        "n|sch|workflow",
+        "n|tbl|workflow.request_types",
+        "n|sch|workflow",
+        "n|col|workflow.requests.tenant_id",
+        "n|col|workflow.requests.type_id",
+        "n|col|workflow.request_types.tenant_id",
+        "n|col|workflow.request_types.id",
+        "e|uniqueness|workflow.request_types.id.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "stand_ins"
+      ],
+      "writes": [
+        "s|fk|workflow.stand_ins.stand_ins_user_id_users_id_fkey",
+        "n|fk|workflow.stand_ins.stand_ins_user_id_users_id_fkey",
+        "e|fk|workflow.stand_ins.stand_ins_user_id_users_id_fkey",
+        "n|con|workflow.stand_ins.stand_ins_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|workflow.stand_ins",
+        "n|sch|workflow",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|workflow.stand_ins.user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "stand_ins"
+      ],
+      "writes": [
+        "s|fk|workflow.stand_ins.stand_ins_stand_in_user_id_users_id_fkey",
+        "n|fk|workflow.stand_ins.stand_ins_stand_in_user_id_users_id_fkey",
+        "e|fk|workflow.stand_ins.stand_ins_stand_in_user_id_users_id_fkey",
+        "n|con|workflow.stand_ins.stand_ins_stand_in_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|workflow.stand_ins",
+        "n|sch|workflow",
+        "n|tbl|identity.users",
+        "n|sch|identity",
+        "n|col|workflow.stand_ins.stand_in_user_id",
+        "n|col|identity.users.id",
+        "e|uniqueness|identity.users.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_steps"
+      ],
+      "writes": [
+        "s|pol|workflow.request_steps.tenant_isolation",
+        "n|pol|workflow.request_steps.tenant_isolation",
+        "e|pol|workflow.request_steps.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_steps",
+        "n|sch|workflow",
+        "e|rls|workflow.request_steps"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_steps"
+      ],
+      "writes": [
+        "s|pol|workflow.request_steps.school_scope",
+        "n|pol|workflow.request_steps.school_scope",
+        "e|pol|workflow.request_steps.school_scope"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_steps",
+        "n|sch|workflow",
+        "e|rls|workflow.request_steps"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_type_steps"
+      ],
+      "writes": [
+        "s|pol|workflow.request_type_steps.tenant_isolation",
+        "n|pol|workflow.request_type_steps.tenant_isolation",
+        "e|pol|workflow.request_type_steps.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_type_steps",
+        "n|sch|workflow",
+        "e|rls|workflow.request_type_steps"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_type_steps"
+      ],
+      "writes": [
+        "s|pol|workflow.request_type_steps.school_scope",
+        "n|pol|workflow.request_type_steps.school_scope",
+        "e|pol|workflow.request_type_steps.school_scope"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_type_steps",
+        "n|sch|workflow",
+        "e|rls|workflow.request_type_steps"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_types"
+      ],
+      "writes": [
+        "s|pol|workflow.request_types.tenant_isolation",
+        "n|pol|workflow.request_types.tenant_isolation",
+        "e|pol|workflow.request_types.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_types",
+        "n|sch|workflow",
+        "e|rls|workflow.request_types"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "request_types"
+      ],
+      "writes": [
+        "s|pol|workflow.request_types.school_scope",
+        "n|pol|workflow.request_types.school_scope",
+        "e|pol|workflow.request_types.school_scope"
+      ],
+      "reads": [
+        "n|tbl|workflow.request_types",
+        "n|sch|workflow",
+        "e|rls|workflow.request_types"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "requests"
+      ],
+      "writes": [
+        "s|pol|workflow.requests.tenant_isolation",
+        "n|pol|workflow.requests.tenant_isolation",
+        "e|pol|workflow.requests.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|workflow.requests",
+        "n|sch|workflow",
+        "e|rls|workflow.requests"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "requests"
+      ],
+      "writes": [
+        "s|pol|workflow.requests.school_scope",
+        "n|pol|workflow.requests.school_scope",
+        "e|pol|workflow.requests.school_scope"
+      ],
+      "reads": [
+        "n|tbl|workflow.requests",
+        "n|sch|workflow",
+        "e|rls|workflow.requests"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "workflow",
+        "stand_ins"
+      ],
+      "writes": [
+        "s|pol|workflow.stand_ins.tenant_isolation",
+        "n|pol|workflow.stand_ins.tenant_isolation",
+        "e|pol|workflow.stand_ins.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|workflow.stand_ins",
+        "n|sch|workflow",
+        "e|rls|workflow.stand_ins"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "name": "workflow",
+        "entityType": "schemas"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "name": "request_steps",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "name": "request_type_steps",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "name": "request_types",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "name": "requests",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "name": "stand_ins",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "name": "approver_kind",
+        "values": [
+          "manager",
+          "position",
+          "role",
+          "person"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "name": "request_status",
+        "values": [
+          "pending",
+          "approved",
+          "declined",
+          "withdrawn"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "name": "request_step_status",
+        "values": [
+          "waiting",
+          "open",
+          "approved",
+          "declined"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "request_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "sequence",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "approver",
+        "type": "approver_kind",
+        "typeSchema": "workflow",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "label",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "system_role",
+        "type": "membership_role",
+        "typeSchema": "identity",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "approver_user_ids",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "status",
+        "type": "request_step_status",
+        "typeSchema": "workflow",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'waiting'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "decided_by_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "decided_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "comment",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "type_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "sequence",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "approver",
+        "type": "approver_kind",
+        "typeSchema": "workflow",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "position_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "role_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "system_role",
+        "type": "membership_role",
+        "typeSchema": "identity",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "min_amount_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "asks_amount",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "type_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "type_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "requester_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "details",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "amount_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "status",
+        "type": "request_status",
+        "typeSchema": "workflow",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "stand_in_user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "starts_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "ends_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "workflow_request_steps_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "request_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sequence",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "workflow_request_steps_open_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "approver_user_ids",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "status = 'open'",
+        "with": "",
+        "method": "gin",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "workflow_request_type_steps_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "type_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sequence",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "workflow_request_types_tenant_id_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "workflow_request_types_name_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lower(\"name\")",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "workflow_requests_tenant_id_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "workflow_requests_school_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "workflow_requests_requester_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "requester_user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "workflow_stand_ins_user_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "workflow_stand_ins_stand_in_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "stand_in_user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "request_steps_decided_by_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "decided_by_user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "request_steps_request_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "tenant_id",
+          "request_id"
+        ],
+        "schemaTo": "workflow",
+        "tableTo": "requests",
+        "columnsTo": [
+          "tenant_id",
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "request_type_steps_role_id_roles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "role_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "roles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "request_type_steps_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "request_type_steps_type_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "tenant_id",
+          "type_id"
+        ],
+        "schemaTo": "workflow",
+        "tableTo": "request_types",
+        "columnsTo": [
+          "tenant_id",
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "requests_requester_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "requester_user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "requests_type_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "tenant_id",
+          "type_id"
+        ],
+        "schemaTo": "workflow",
+        "tableTo": "request_types",
+        "columnsTo": [
+          "tenant_id",
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "stand_ins_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "stand_ins_stand_in_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "stand_in_user_id"
+        ],
+        "schemaTo": "identity",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "request_steps_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "request_type_steps_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "request_types_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "requests_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "stand_ins_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "workflow_request_steps_decided_check",
+        "value": "(\"status\" in ('approved', 'declined')) = (\"decided_at\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "workflow_request_type_steps_amount_check",
+        "value": "\"min_amount_minor\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "workflow_stand_ins_dates_check",
+        "value": "\"ends_on\" >= \"starts_on\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "workflow_stand_ins_self_check",
+        "value": "\"stand_in_user_id\" <> \"user_id\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"workflow\".\"request_steps\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"workflow\".\"request_steps\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_steps",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"workflow\".\"request_steps\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"workflow\".\"request_steps\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"workflow\".\"request_type_steps\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"workflow\".\"request_type_steps\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_type_steps",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"workflow\".\"request_type_steps\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"workflow\".\"request_type_steps\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"workflow\".\"request_types\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"workflow\".\"request_types\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "request_types",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"workflow\".\"request_types\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"workflow\".\"request_types\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"workflow\".\"requests\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"workflow\".\"requests\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "requests",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"workflow\".\"requests\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"workflow\".\"requests\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "workflow",
+        "table": "stand_ins",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"workflow\".\"stand_ins\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"workflow\".\"stand_ins\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"identity\",\"permission\"]",
+      "set": {
+        "values": [
+          "settings.manage",
+          "people.view",
+          "people.manage",
+          "organisation.view",
+          "organisation.manage",
+          "roles.manage",
+          "academics.view",
+          "academics.manage",
+          "schedule.manage",
+          "learners.view",
+          "learners.manage",
+          "attendance.take",
+          "attendance.view",
+          "attendance.manage",
+          "assessment.enter",
+          "assessment.view",
+          "assessment.manage",
+          "admissions.view",
+          "admissions.manage",
+          "announcements.manage",
+          "finance.view",
+          "finance.collect",
+          "finance.manage",
+          "requests.manage",
+          "audit.view"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"tenant\",\"module\"]",
+      "set": {
+        "values": [
+          "admissions",
+          "attendance",
+          "timetable",
+          "assessment",
+          "fees",
+          "announcements",
+          "requests"
+        ]
+      }
+    }
+  ]
+}

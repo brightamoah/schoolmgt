@@ -1,7 +1,7 @@
-import type { CreateSchoolRequest, InvitationStatus, PlatformSchool, PlatformSchoolChangedResponse, PlatformSchoolDetails } from "@athena/contracts";
+import type { CreateSchoolRequest, InvitationStatus, ModuleKey, PlatformSchool, PlatformSchoolChangedResponse, PlatformSchoolDetails } from "@athena/contracts";
 import type { Database, DatabaseTransaction, Operator } from "@athena/database";
 import type { H3Event } from "nitro/h3";
-import { schoolHost } from "@athena/contracts";
+import { activeModules, schoolHost } from "@athena/contracts";
 import { setConsoleContext, withTenant } from "@athena/database";
 import { uuidv7 } from "@athena/domain-kit";
 import { HTTPError } from "nitro";
@@ -52,6 +52,7 @@ type SchoolRow = {
   id: string;
   name: string;
   slug: string;
+  blockedModules: ModuleKey[];
   status: PlatformSchool["status"];
   createdAt: Date;
   domains: { host: string }[];
@@ -74,6 +75,7 @@ export async function toSchoolDetails(tx: DatabaseTransaction, row: SchoolRow): 
   const status: InvitationStatus | null = invitation && invitationStatus(invitation);
   return {
     ...toPlatformSchool(row),
+    allowed_modules: activeModules([], row.blockedModules),
     has_admin: await hasActiveTenantAdmin(tx, row.id),
     invitation: invitation && status
       ? {

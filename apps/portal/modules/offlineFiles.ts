@@ -15,7 +15,7 @@ const STARTS = [
   /^(?:app\/)?pages\/academics\/(?:index|classes|levels|programmes|subjects|houses|teachers)\.vue$/,
   /^(?:app\/)?pages\/fees\.vue$/,
   /^(?:app\/)?pages\/fees\/(?:index|structures|payments|receipt)\.vue$/,
-  /^(?:app\/)?pages\/(?:announcements|organisation|dashboard|family)\.vue$/,
+  /^(?:app\/)?pages\/(?:announcements|organisation|dashboard|family|requests)\.vue$/,
   /^(?:app\/)?pages\/settings\.vue$/,
   /^(?:app\/)?pages\/settings\/offline\.vue$/,
   /^(?:app\/)?pages\/auth\/offline\.vue$/,

@@ -18,6 +18,8 @@ import {
   tenantScopeSchema,
   uuidV7Schema,
 } from "../common";
+import { permissionSchema } from "../identity/permissions";
+import { moduleKeySchema } from "./modules";
 import { timeZoneSchema } from "./settings";
 
 /** Mirrors `tenant.institution_type`. Drives defaults (levels, calendar, wording), never hard rules. */
@@ -165,6 +167,12 @@ export const institutionSchema = z.object({
   ...addressOutput,
   created_at: z.iso.datetime(),
   campuses: z.array(campusSchema),
+  /** Parts of the system this school uses (`tenant/modules.ts`). */
+  modules: z.array(moduleKeySchema),
+  /** Parts the system owner does not allow here, so nobody can switch them on. */
+  blocked_modules: z.array(moduleKeySchema),
+  /** What the signed-in person may do here. Only when that differs between their schools. */
+  my_permissions: z.array(permissionSchema).optional(),
 });
 
 export type Institution = z.infer<typeof institutionSchema>;

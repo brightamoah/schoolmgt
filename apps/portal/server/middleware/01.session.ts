@@ -1,5 +1,5 @@
 import { createError, defineHandler, setCookie } from "nuxt/server";
-import { belongsToEverySchool } from "../utils/schoolScope";
+import { belongsToEverySchool, isOutsideSchools } from "../utils/schoolScope";
 
 /** What someone may still use while their school waits for them to set up two-step sign-in. */
 const SETUP_PATHS = [
@@ -70,12 +70,18 @@ export default defineHandler(async (event) => {
   event.context.auditActor = { id: session.user.id, name: session.user.name };
   setRequestSchools(event, check);
 
+  if (!isOutsideSchools(event)) await limitToModuleSchools(event, tenant.id);
+
   const permissionsChanged = check.permissions.join() !== (session.user.permissions ?? []).join();
   const setupChanged = check.two_factor_setup_required !== Boolean(session.user.twoFactorSetup);
   // Only people with settings to change see the difference, so nobody else waits for it.
-  const someSchools = check.permissions.some(permission => SHARED_PERMISSIONS.has(permission))
-    && !await belongsToEverySchool(event, tenant.id, check.institution_ids);
-  const schoolsChanged = someSchools !== Boolean(session.user.someSchools);
+  const shared = check.permissions.filter(permission => SHARED_PERMISSIONS.has(permission));
+  const heldInPart = Object.values(check.school_permissions ?? {}).some(held => shared.some(permission => !held.includes(permission)));
+  const someSchools = shared.length > 0
+    && (heldInPart || !await belongsToEverySchool(event, tenant.id, check.institution_ids));
+  const rolesPerSchool = check.school_permissions !== null;
+  const schoolsChanged = someSchools !== Boolean(session.user.someSchools)
+    || rolesPerSchool !== Boolean(session.user.rolesPerSchool);
   if (check.role !== session.user.role || permissionsChanged || setupChanged || schoolsChanged) {
     await replaceUserSession(event, {
       ...session,
@@ -85,6 +91,7 @@ export default defineHandler(async (event) => {
         permissions: check.permissions,
         twoFactorSetup: check.two_factor_setup_required,
         someSchools,
+        rolesPerSchool,
       },
     });
   }

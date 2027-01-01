@@ -972,6 +972,11 @@ export function useOffline() {
             ["/api/schedule/day"] as [string],
             ["/api/announcements"] as [string],
             ["/api/organisation/positions"] as [string],
+            ["/api/requests/setup"] as [string],
+            [
+              "/api/requests",
+              { box: "mine" },
+            ] as [string, Record<string, string>],
             [
               "/api/schedule/week",
               { date: week },

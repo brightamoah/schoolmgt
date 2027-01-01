@@ -12,6 +12,8 @@ declare module "#auth-utils" {
     twoFactorSetup?: boolean;
     /** Belongs to some of the schools only, so what all schools share is not theirs to change. */
     someSchools?: boolean;
+    /** May do different things in different schools: `GET /api/institutions` says what (`my_permissions`). */
+    rolesPerSchool?: boolean;
     tenantId: string;
     tenantSlug: string;
   }

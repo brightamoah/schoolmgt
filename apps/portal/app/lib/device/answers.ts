@@ -53,6 +53,8 @@ const KEPT_PATHS = new Set([
   "/api/schedule/timetable",
   "/api/announcements",
   "/api/organisation/positions",
+  "/api/requests",
+  "/api/requests/setup",
   "/api/dashboard",
   "/api/learners/houses",
   "/api/fees/invoice-design",

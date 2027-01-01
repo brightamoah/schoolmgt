@@ -72,13 +72,22 @@ export async function requireAssessmentActor(event: RequestEvent, options: { wri
     });
   }
 
-  const seesAll = canManage || (!options.write && canView);
+  limitToPermission(event, options.write
+    ? ["assessment.manage", "assessment.enter"]
+    : ["assessment.manage", "assessment.enter", "assessment.view"]);
+
+  // Read when the request is sent: by then `requireInstitution` knows the school, where this person may do more or less.
+  const manages = () => hasPermission(session.user.permissions, "assessment.manage");
   const actor: AssessmentActor = {
     actor_user_id: session.user.id,
-    actor_scope: seesAll
-      ? "all"
-      : "assigned",
-    actor_can_manage: canManage,
+    get actor_scope() {
+      return manages() || (!options.write && hasPermission(session.user.permissions, "assessment.view"))
+        ? "all"
+        : "assigned";
+    },
+    get actor_can_manage() {
+      return manages();
+    },
   };
 
   return { session, actor };

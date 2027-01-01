@@ -37,6 +37,7 @@ export default defineHandler(async (event): Promise<{ data: Invitation }> => {
   // The wrong address came from the guardian's record, which reminders and invoices also use.
   if (guardian && hasPermission(session.user.permissions, "learners.manage")) {
     try {
+      limitToPermission(event, ["learners.manage"]);
       await studentRequest(
         event,
         session.tenant.id,

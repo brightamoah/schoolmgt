@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Permission } from "@athena/contracts";
+import type { ModuleKey, Permission } from "@athena/contracts";
 import { permissionSchema, withNeededPermissions, withoutPermission } from "@athena/contracts";
 
 /** Permissions grouped by area. Those the signed-in person does not hold are read-only. */
@@ -23,15 +23,31 @@ const AREAS = [
   "assessment",
   "admissions",
   "announcements",
+  "requests",
   "finance",
   "audit",
 ] as const;
 
-const groups = AREAS.map(area => ({
+/** Areas that belong to a part of the system a school can switch off. */
+const AREA_MODULES: Partial<Record<typeof AREAS[number], ModuleKey>> = {
+  attendance: "attendance",
+  assessment: "assessment",
+  admissions: "admissions",
+  announcements: "announcements",
+  finance: "fees",
+  requests: "requests",
+};
+const { usedAnywhere } = useModules();
+const shownAreas = computed(() => AREAS.filter((area) => {
+  const module = AREA_MODULES[area];
+  return !module || usedAnywhere(module);
+}));
+
+const groups = computed(() => shownAreas.value.map(area => ({
   area,
   permissions: permissionSchema.options.filter(permission =>
     permission.startsWith(`${area}.`) || (area === "people" && permission === "roles.manage")),
-}));
+})));
 
 function key(permission: Permission): string {
   return permission.replace(".", "_");

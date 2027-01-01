@@ -1,5 +1,5 @@
 import type { PublicIntake } from "@athena/contracts";
-import { acceptsApplications, intakeListResponseSchema, publicIntakeListResponseSchema } from "@athena/contracts";
+import { acceptsApplications, hasModule, intakeListResponseSchema, publicIntakeListResponseSchema } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { defineHandler } from "nuxt/server";
 
@@ -22,7 +22,7 @@ export default defineHandler(async (event) => {
   );
 
   const open = data.flatMap((intake): PublicIntake[] => {
-    const institution = institutions.find(item => item.id === intake.institution_id && item.status === "active");
+    const institution = institutions.find(item => item.id === intake.institution_id && item.status === "active" && hasModule(item, "admissions"));
     if (!institution || !acceptsApplications(intake, schoolToday(institution))) return [];
     return [
       {

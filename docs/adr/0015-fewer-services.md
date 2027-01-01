@@ -29,6 +29,10 @@ together by `academic`, in separate database schemas.
 - Each service that accepts changes keeps the IDs of changes already applied
   ([ADR-0014](0014-offline-first.md)).
 
+**Changed 2027-01-01:** requests and approvals start inside `identity`, in their own schema `workflow`. Finding who decides needs the
+organogram, roles and people in the same transaction, and a new Worker for one table of requests was not worth its setup. They move to
+`operations` when that service starts.
+
 ## Consequences
 
 **Positive:** far fewer deployments, contracts and failure points; salaries stay apart from everything else.

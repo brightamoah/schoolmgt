@@ -30,9 +30,17 @@ const ALSO_CHANGES: Record<string, readonly string[]> = {
     "attendance",
     "assessment",
     "fees",
+    "birthdays",
     "dashboard",
   ],
-  people: ["academics", "organisation", "dashboard"],
+  account: ["people", "birthdays", "dashboard"],
+  people: [
+    "academics",
+    "organisation",
+    "birthdays",
+    "dashboard",
+  ],
+  organisation: ["requests"],
   schedule: ["dashboard"],
   setup: [
     "institutions",

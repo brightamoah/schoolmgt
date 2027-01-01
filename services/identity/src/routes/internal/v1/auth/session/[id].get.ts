@@ -3,7 +3,7 @@ import { withTenant } from "@athena/database";
 import { defineHandler, defineRouteMeta, HTTPError } from "nitro";
 import { getValidatedQuery, getValidatedRouterParams } from "nitro/h3";
 import { findActiveSession, isSessionOwnerBlocked, touchSession } from "../../../../../queries/identity/sessions";
-import { memberPermissions } from "../../../../../utils/access";
+import { memberPermissions, permissionsBySchool } from "../../../../../utils/access";
 import { getDatabase } from "../../../../../utils/db";
 import { schoolScopeOf } from "../../../../../utils/schools";
 import { twoFactorSetupRequired } from "../../../../../utils/twoFactorPolicy";
@@ -42,6 +42,7 @@ export default defineHandler(async (event) => {
       role: membership.role,
       permissions: memberPermissions(membership),
       schools: schoolScopeOf(membership),
+      schoolPermissions: permissionsBySchool(membership),
       twoFactorSetupRequired: await twoFactorSetupRequired(tx, tenantId, found.userId, membership),
     };
   });
@@ -70,6 +71,7 @@ export default defineHandler(async (event) => {
       role: session.role,
       permissions: session.permissions,
       institution_ids: session.schools,
+      school_permissions: session.schoolPermissions,
       two_factor_setup_required: session.twoFactorSetupRequired,
       expires_at: session.expiresAt.toISOString(),
     },

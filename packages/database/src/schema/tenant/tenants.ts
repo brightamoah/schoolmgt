@@ -47,6 +47,17 @@ export const themeNeutralColorEnum = tenantSchema.enum("theme_neutral_color", [
   "olive",
 ]);
 
+/** Parts of the system that can be switched off (`moduleKeySchema` in contracts). */
+export const moduleEnum = tenantSchema.enum("module", [
+  "admissions",
+  "attendance",
+  "timetable",
+  "assessment",
+  "fees",
+  "announcements",
+  "requests",
+]);
+
 /** Who must use two-step sign-in: `managers` hold a permission to manage settings, people, roles or money. */
 export const twoFactorPolicyEnum = tenantSchema.enum("two_factor_policy", ["optional", "managers", "staff"]);
 
@@ -63,6 +74,8 @@ export const tenants = tenantSchema.table("tenants", t => ({
   neutralColor: themeNeutralColorEnum().notNull().default("zinc"),
   /** `r2://files/…` reference into the private bucket; never an address or the image itself. */
   logoUrl: t.text(),
+  /** What the system owner does not allow in any school of this customer. */
+  blockedModules: moduleEnum().array().notNull().default(sql`'{}'`),
   createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
   updatedAt: t
     .timestamp({ withTimezone: true })

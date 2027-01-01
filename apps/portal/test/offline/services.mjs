@@ -13,7 +13,7 @@ const nuxt = realpathSync(fileURLToPath(new URL("../../node_modules/nuxt/package
 const { createJiti } = createRequire(nuxt)("jiti");
 const contracts = await createJiti(import.meta.url).import(fileURLToPath(new URL("../../../../packages/contracts/src/index.ts", import.meta.url)));
 
-const SCHOOL = id(90);
+export const SCHOOL = id(90);
 const TENANT = id(80);
 export const LEARNER = id(1);
 export const GUARDIAN = id(21);
@@ -122,6 +122,33 @@ export function createServices() {
     absences: [],
   };
   const applied = new Set();
+  const step = {
+    approver: "manager",
+    position_id: null,
+    role_id: null,
+    system_role: null,
+    user_id: null,
+    min_amount_minor: null,
+    label: null,
+  };
+  const requestType = {
+    id: id(43),
+    institution_id: SCHOOL,
+    name: "Transport",
+    description: "Buses and drivers",
+    asks_amount: true,
+    active: true,
+    steps: [
+      step,
+      {
+        ...step,
+        approver: "position",
+        position_id: id(40),
+        label: "Head teacher",
+        min_amount_minor: 50_000,
+      },
+    ],
+  };
   /** What a test looks at and changes. */
   const control = {
     /** Changes that were carried out, in order. */
@@ -133,6 +160,10 @@ export function createServices() {
     loseNextAnswer: false,
     refuseNext: null,
     cleared: false,
+    layout: null,
+    requests: [],
+    /** What the school has switched on. */
+    modules: [...contracts.moduleKeySchema.options],
     healthApproved: false,
   };
 
@@ -276,6 +307,8 @@ export function createServices() {
           locale: "en",
           status: "active",
           campuses: [],
+          modules: control.modules,
+          blocked_modules: [],
         },
       ],
     }),
@@ -337,6 +370,64 @@ export function createServices() {
         next: null,
         learners: [],
       },
+    }),
+    "/account/profile": () => ({
+      data: {
+        ...madeUp(contracts.accountProfileSchema),
+        id: user.id,
+        name: user.name,
+        role: user.role,
+        dashboard_layout: control.layout,
+      },
+    }),
+    "/requests": () => ({ data: control.requests }),
+    "/requests/setup": () => ({
+      data: {
+        types: [requestType],
+        choices: {
+          positions: [
+            {
+              id: id(40),
+              title: "Head teacher",
+            },
+          ],
+          roles: [
+            {
+              id: id(41),
+              name: "Buyer",
+            },
+          ],
+          people: [
+            {
+              id: id(42),
+              name: "Kofi Boateng",
+            },
+          ],
+        },
+      },
+    }),
+    "/people/birthdays": query => ({
+      data: [
+        {
+          kind: "staff",
+          id: user.id,
+          name: user.name,
+          date: query.from,
+        },
+      ],
+    }),
+    "/student/learners/birthdays": query => ({
+      data: [
+        {
+          kind: "learner",
+          id: LEARNER,
+          name: "Ama Mensah",
+          date: query.to,
+          turns: 10,
+          class_name: "Basic 4 Gold",
+          photo_version: null,
+        },
+      ],
     }),
     "/people/devices": () => madeUp(contracts.memberDeviceListResponseSchema),
     "/people/devices/refused": () => madeUp(contracts.refusedChangeListResponseSchema),
@@ -411,6 +502,49 @@ export function createServices() {
   function answer(path, method, input, bytes) {
     const known = identity(path, method, input);
     if (known) return known;
+    if (path.endsWith("/account/dashboard")) {
+      control.layout = input.layout;
+      return ok({ ok: true });
+    }
+    if (path.endsWith("/internal/v1/requests") && method === "POST") {
+      const result = change("request", input, () => {
+        control.requests.push({
+          ...input,
+          type_name: "Transport",
+          status: "pending",
+          requester_id: user.id,
+          requester_name: user.name,
+          created_at: new Date().toISOString(),
+          steps: [
+            {
+              sequence: 1,
+              approver: "manager",
+              label: null,
+              system_role: null,
+              status: "open",
+              approvers: ["Kofi Boateng"],
+              decided_by: null,
+              decided_at: null,
+              comment: null,
+            },
+          ],
+          can_decide: false,
+          can_withdraw: true,
+        });
+        return null;
+      });
+      return result.body
+        ? result
+        : ok({
+            data: control.requests.at(-1),
+            notices: [],
+            repeated: result.again,
+          });
+    }
+    if (path.endsWith("/modules") && method === "PUT") {
+      control.modules = input.modules;
+      return ok({ data: schoolData["/institutions"]().data[0] });
+    }
     if (path.endsWith("/attendance/register") && method !== "GET") return saveRegister(input);
     if (/\/student\/learners\/[\da-f-]{36}/.test(path)) {
       if (method !== "GET") return changeLearner(path, method, input, bytes);

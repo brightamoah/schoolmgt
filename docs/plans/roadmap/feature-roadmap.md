@@ -138,10 +138,10 @@ Later stages would otherwise each build their own version of these.
 
 | Feature | What it does |
 |---|---|
-| **Modules** | Owner console: allow modules per customer. Settings › Modules: switch them on per school, with what each needs. Existing schools keep everything they use now |
-| **Roles per school** | A role counts for all schools of a customer, or for chosen ones, such as a bursar for two of three. Roles people have today keep counting for all. Needed before salaries and staff files exist |
-| **Approval steps** | One engine for every approval: steps in order, by position in the organogram, role or named person; limits by amount; a stand-in while somebody is away; reminders; nobody approves their own request |
-| **Request forms** | Schools design forms (text, number, date, choice, person, file) and choose who may send them and who approves. Ready-made: general request, maintenance, transport, stationery, event or trip, letter, IT help |
+| **Modules** (built for the six modules that exist) | Owner console: allow modules per customer. Settings › Modules: switch them on per school, with what each needs. Existing schools keep everything they use now |
+| **Roles per school** (built) | A role counts for all schools of a customer, or for chosen ones, such as a bursar for two of three. Roles people have today keep counting for all. Needed before salaries and staff files exist |
+| **Approval steps** (built, except reminders) | One engine for every approval: steps in order, by position in the organogram, role or named person; limits by amount; a stand-in while somebody is away; reminders; nobody approves their own request |
+| **Request forms** (built with fixed fields; own fields are next) | Schools design forms (text, number, date, choice, person, file) and choose who may send them and who approves. Ready-made: general request, maintenance, transport, stationery, event or trip, letter, IT help |
 | **Documents** | Private files on staff, applicants, learners, assets and requests, with a type, an expiry date and reminders. Checked by content, never public |
 | **Letter templates** | One editor with the school's logo, fields to fill in, signature and a QR code to check it. Used by contracts, offers, transcripts and certificates |
 | **Consent** | One record per learner and purpose (photos, medical care, trips, WhatsApp, data), with who agreed, when, to which text, and withdrawal |
@@ -337,8 +337,7 @@ Until then staff record payments by hand, and nothing in stages 1 to 11 waits fo
 
 ## 17. How it is built
 
-- **Few services** ([ADR-0015](../../adr/0015-fewer-services.md)). `operations` starts in stage 1 with requests, documents and
-  letters; `staff` in stage 2 with staff files and later payroll; `finance` in stage 11. Notifications belong to
+- **Few services** ([ADR-0015](../../adr/0015-fewer-services.md)). `operations` starts with documents and letters; requests are in `identity` until then; `staff` in stage 2 with staff files and later payroll; `finance` in stage 11. Notifications belong to
   `notification`; timetable, admissions, results, fees, homework, health and learner support to `academic`.
 - **Offline first** ([ADR-0014](../../adr/0014-offline-first.md)). A feature is not done until it was tried without internet.
 - **The approval engine is shared.** Leave, petty cash, purchases, loans, results and forms use the same steps.

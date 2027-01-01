@@ -3,11 +3,12 @@ import type {
   CampusInput,
   Institution as InstitutionDto,
   InstitutionInput,
+  ModuleKey,
 } from "@athena/contracts";
 
 import type { Campus, Institution } from "@athena/database";
 import type { CampusValues, InstitutionValues } from "../queries/tenant/institutions";
-import { campusSchema, institutionSchema } from "@athena/contracts";
+import { activeModules, campusSchema, institutionSchema, modulesOffAtStart } from "@athena/contracts";
 import { HTTPError } from "nitro";
 import { isUniqueViolation, uniqueViolationConstraint } from "./uniqueViolation";
 
@@ -55,7 +56,10 @@ export function toCampusDto(campus: Campus): CampusDto {
   });
 }
 
-export function toInstitutionDto(institution: Institution & { campuses: Campus[] }): InstitutionDto {
+type InstitutionRow = Institution & { campuses: Campus[]; tenant: { blockedModules: ModuleKey[] } | null };
+
+export function toInstitutionDto(institution: InstitutionRow): InstitutionDto {
+  const blocked = institution.tenant?.blockedModules ?? [];
   return institutionSchema.parse({
     id: institution.id,
     name: institution.name,
@@ -87,6 +91,8 @@ export function toInstitutionDto(institution: Institution & { campuses: Campus[]
     country_code: institution.countryCode,
     created_at: institution.createdAt.toISOString(),
     campuses: institution.campuses.map(toCampusDto),
+    modules: activeModules(institution.disabledModules, blocked),
+    blocked_modules: blocked,
   });
 }
 
@@ -120,6 +126,21 @@ export function toInstitutionValues(input: InstitutionInput): InstitutionValues 
     postalCode: input.postal_code,
     countryCode: input.country_code,
   };
+}
+
+/** A new school starts with what schools of its kind use. */
+export function startingModules(input: Pick<InstitutionInput, "type" | "stages">): Pick<InstitutionValues, "disabledModules"> {
+  return {
+    disabledModules: modulesOffAtStart(input.type, input.stages),
+  };
+}
+
+export function moduleNotAllowed() {
+  return new HTTPError({
+    status: 409,
+    statusText: "MODULE_NOT_ALLOWED",
+    message: "The system owner does not allow this here.",
+  });
 }
 
 export function toCampusValues(input: CampusInput): CampusValues {

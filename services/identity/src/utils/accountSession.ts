@@ -1,10 +1,10 @@
 import type { Permission } from "@athena/contracts";
 import type { DatabaseTransaction } from "@athena/database";
 import { hasPermission } from "@athena/contracts";
-import { setSchoolScope } from "@athena/database";
+import { readSchoolScope, setSchoolScope } from "@athena/database";
 import { HTTPError } from "nitro";
 import { findActiveSession } from "../queries/identity/sessions";
-import { memberPermissions } from "./access";
+import { memberPermissions, permissionsBySchool } from "./access";
 import { schoolScopeOf } from "./schools";
 
 /**
@@ -24,7 +24,18 @@ export async function requireSessionUser(tx: DatabaseTransaction, sessionId: str
     });
   }
 
-  const schools = schoolScopeOf(membership);
+  let schools = schoolScopeOf(membership);
+  let permissions = memberPermissions(membership);
+  if (schools) {
+    // The portal may have left only some of their schools for this request. Nothing outside those counts.
+    const asked = await readSchoolScope(tx);
+    schools = schools.filter(id => !asked || asked.includes(id));
+  }
+  const bySchool = permissionsBySchool(membership);
+  if (bySchool && schools) {
+    const granted = new Set(schools.flatMap(id => bySchool[id] ?? []));
+    permissions = permissions.filter(permission => granted.has(permission));
+  }
   if (schools) await setSchoolScope(tx, schools);
 
   return {
@@ -32,7 +43,7 @@ export async function requireSessionUser(tx: DatabaseTransaction, sessionId: str
     schools,
     user: session.user,
     membership,
-    permissions: memberPermissions(membership),
+    permissions,
   };
 }
 

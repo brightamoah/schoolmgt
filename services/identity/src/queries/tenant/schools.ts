@@ -1,4 +1,4 @@
-import type { AppLocale } from "@athena/contracts";
+import type { AppLocale, ModuleKey } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { tenantDomains, tenants } from "@athena/database";
 import { eq, ilike, or } from "drizzle-orm";
@@ -23,6 +23,7 @@ const schoolColumns = {
   slug: true,
   status: true,
   createdAt: true,
+  blockedModules: true,
 } as const;
 
 type SchoolPage = { search: string | undefined; limit: number; offset: number };
@@ -74,6 +75,10 @@ export async function lockSchool(db: DbClient, id: string) {
 
 export async function setSchoolStatus(db: DbClient, id: string, status: "active" | "suspended") {
   await db.update(tenants).set({ status }).where(eq(tenants.id, id));
+}
+
+export async function setBlockedModules(db: DbClient, id: string, modules: ModuleKey[]) {
+  await db.update(tenants).set({ blockedModules: modules }).where(eq(tenants.id, id));
 }
 
 type NewSchool = { id: string; name: string; slug: string; timezone: string; defaultLocale: AppLocale };

@@ -18491,6 +18491,870 @@
     "admin.dashboard.greeting.imageAlt.evening": {
       "sourceHash": "be45314b005f4c8f7897ceb69c12372eb82348b3bc98aa4da8091fc7f10d003d",
       "value": "Lune du soir"
+    },
+    "apiErrors.MODULE_OFF": {
+      "sourceHash": "09dbf87cf1b4f848312bc269ba5f268ab4832feeb501e710b8f7e9860a623d69",
+      "value": "Votre établissement a désactivé cette fonctionnalité du système."
+    },
+    "apiErrors.MODULE_NOT_ALLOWED": {
+      "sourceHash": "ab25671b73ca9ac57bc0f8e60a4d61d379efca9083ea877e845d7437864a9790",
+      "value": "Cette fonctionnalité n'est pas disponible pour votre organisation. Veuillez vous adresser à l'administrateur du système."
+    },
+    "settings.tabs.modules": {
+      "sourceHash": "76c86c4c32432be30bdd4037aae3c816045cc2a34a0b41b2322bb2c37927323e",
+      "value": "Modules"
+    },
+    "audit.actions.admin_institutions_modules_put": {
+      "sourceHash": "9ed458d09f7dd7b935fd7c9469ce6d978ec382b2dee9df858874255e7d9c5316",
+      "value": "Modification des modules d'un établissement scolaire"
+    },
+    "audit.actions.platform_schools_modules_put": {
+      "sourceHash": "e1d60bd88503d90f5437b3e6bb4d70507abf4c0aadd3bdbd534ebdc2348e06ed",
+      "value": "Modification des équipements que les établissements scolaires sont autorisés à utiliser"
+    },
+    "toasts.done.admin_institutions_modules_put.title": {
+      "sourceHash": "f27506363c8d8ede79d641e3fee0050935978226da457ec34555d8ac536ccc33",
+      "value": "Modules modifiés"
+    },
+    "toasts.done.admin_institutions_modules_put.description": {
+      "sourceHash": "a624516713f826b366a0341654fbbefbc549dc08817b684c12c51f3a686e442a",
+      "value": "{name} utilise désormais ce que vous avez choisi. Les autres utilisateurs le verront d'ici une minute."
+    },
+    "toasts.done.platform_schools_modules_put.title": {
+      "sourceHash": "f27506363c8d8ede79d641e3fee0050935978226da457ec34555d8ac536ccc33",
+      "value": "Modules modifiés"
+    },
+    "toasts.done.platform_schools_modules_put.description": {
+      "sourceHash": "ef4ad74469631b9a649415645ce659710104267062fe70a4ef1cc44dc48db18f",
+      "value": "{name}, à suivre dans une minute."
+    },
+    "platform.schools.modules.title": {
+      "sourceHash": "76c86c4c32432be30bdd4037aae3c816045cc2a34a0b41b2322bb2c37927323e",
+      "value": "Modules"
+    },
+    "platform.schools.modules.description": {
+      "sourceHash": "5099eda642143499c1d7e4ca71fd32fb2aad20bf935392704c307016b8bbbcac",
+      "value": "Ce que les établissements scolaires de ce client sont susceptibles d'utiliser. Chaque établissement fait ensuite son choix parmi ces options."
+    },
+    "platform.schools.modules.allow.title": {
+      "sourceHash": "fb6912c15292e21b3f2c5a7e77c53e2546a5dbbea134846eff0df4502a07be1d",
+      "value": "{name} peut-il autoriser {school} ?"
+    },
+    "platform.schools.modules.allow.description": {
+      "sourceHash": "5679740e0a78a278d583e95c09d6c4b5e49b6dd6e783ebc1cd3b30504f13ba2a",
+      "value": "Ses établissements scolaires peuvent à nouveau l'utiliser, comme c'était le cas auparavant."
+    },
+    "platform.schools.modules.allow.action": {
+      "sourceHash": "e213c161d5cefa520c8dd4155c9569076d9a40406111465136a6f1b207045761",
+      "value": "Autoriser"
+    },
+    "platform.schools.modules.block.title": {
+      "sourceHash": "40a758d0a0226a6ba09cfe8548c3d64564e8b7d31398559345519248a3fef782",
+      "value": "Arrêter {name} pour {school} ?"
+    },
+    "platform.schools.modules.block.description": {
+      "sourceHash": "12b28182ba16b2f2e897d7f727b29c81e5737dfea4d4d46aa75131727410ec4e",
+      "value": "La procédure s'exécute dans toutes les écoles de ce client en moins d'une minute. Aucune donnée n'est supprimée."
+    },
+    "platform.schools.modules.block.action": {
+      "sourceHash": "a55e808b75c374c8cb27fa825893e4717bf2fcf44baee7573dbc2cb752205073",
+      "value": "Arrête ça"
+    },
+    "console.actions.school_modules": {
+      "sourceHash": "a49cb512af140fabd9cc7bbcbd76e7c7d6503df30b76cb83def16a64c97a6584",
+      "value": "Modification des modules d'un client"
+    },
+    "birthdays.title": {
+      "sourceHash": "a0164f21d8741f56b3997fadc919869f6e24d7d2c2bf322b9a0b895d68c2d41c",
+      "value": "Anniversaires"
+    },
+    "birthdays.month": {
+      "sourceHash": "3b3b42d4ad03859c79c3388ad54f18817bc721bb5fc331a9eb445419d3263beb",
+      "value": "Tout le mois"
+    },
+    "birthdays.today": {
+      "sourceHash": "2b065c7c9ce466e5ebcad757987d5d660ee4c9ea708bc62c43444b53334738ba",
+      "value": "Aujourd'hui"
+    },
+    "birthdays.tomorrow": {
+      "sourceHash": "456a73bbcefb1defc5933f29b894f75f3f9c3692c720f4334a24900680ab385e",
+      "value": "Demain"
+    },
+    "birthdays.staff": {
+      "sourceHash": "681927e34b77e4b91b1f6f305d9ede004ad0b02f7c81ff74d8f7015e1b8f9c4e",
+      "value": "Personnel"
+    },
+    "birthdays.turns": {
+      "sourceHash": "6bde44f07e376954008f9386e6d16a570fe24071c9cb12e3bef33c1bfc5d073e",
+      "value": "tours {age}"
+    },
+    "birthdays.noneSoon": {
+      "sourceHash": "d3a7709bbb7c81ecfb2f25deac987153197f9741b59b7826164772ea742ff05a",
+      "value": "Il n'y a pas d'anniversaire au programme ces deux prochaines semaines."
+    },
+    "birthdays.none": {
+      "sourceHash": "c6927d57d3090ecaf41ef28045dbbbea8c6cff5a069f682b442c79a830f361e0",
+      "value": "Il n'y a pas d'anniversaire ce mois-ci"
+    },
+    "birthdays.noneDescription": {
+      "sourceHash": "974ce88f99d10cd9ddde5f46f7a413ea653b0de300785e6d4d9a943428246491",
+      "value": "Les dates d'anniversaire s'affichent dès qu'une date de naissance est saisie."
+    },
+    "birthdays.more": {
+      "sourceHash": "1253c402015ed5623f584137bc7f242d83830cafa02b248b65e1ead91d3128da",
+      "value": "Encore 1 au cours des deux prochaines semaines | {count} encore au cours des deux prochaines semaines"
+    },
+    "birthdays.loadError": {
+      "sourceHash": "17539c243a3e11f6f6dfcda93f932dbc683d1fa84f1387a1bfbc4bed36adcf9d",
+      "value": "Impossible de charger les dates d'anniversaire"
+    },
+    "birthdays.dateOfBirth": {
+      "sourceHash": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+      "value": "Date de naissance"
+    },
+    "birthdays.privacy": {
+      "sourceHash": "12bc73a0f55814d6798070e8f79ebe5bb3556ae5867fa25d39230d2d83f4064d",
+      "value": "Mes collègues voient le jour et le mois, mais jamais l'année."
+    },
+    "birthdays.groups.all": {
+      "sourceHash": "da2e5dc515b188dcac1afa88c93f859834ad57dfd921581172c9a74ab190e9f1",
+      "value": "Tout le monde"
+    },
+    "birthdays.groups.learner": {
+      "sourceHash": "b8b5ae579b2449d9e621b1baf43476c4b7545447ef09e5669dc0192d6badae95",
+      "value": "Apprenants"
+    },
+    "birthdays.groups.staff": {
+      "sourceHash": "681927e34b77e4b91b1f6f305d9ede004ad0b02f7c81ff74d8f7015e1b8f9c4e",
+      "value": "Personnel"
+    },
+    "modules.title": {
+      "sourceHash": "76c86c4c32432be30bdd4037aae3c816045cc2a34a0b41b2322bb2c37927323e",
+      "value": "Modules"
+    },
+    "modules.description": {
+      "sourceHash": "f5d63917f510f57014d7ca5ee37e9b422e07f40cc953677227da17418e75999d",
+      "value": "À quoi sert {school}. Désactiver cette option la masque à tous les utilisateurs du site ; ses enregistrements sont toutefois conservés."
+    },
+    "modules.always": {
+      "sourceHash": "5514fccfce7fa9f14fb623d427417cf2eed5b1ccf59d631a36beae69e7bb2a3b",
+      "value": "Les cours, les gens, les étudiants et le calendrier ne s'arrêtent jamais."
+    },
+    "modules.blocked": {
+      "sourceHash": "36967614f25e879e0bbf694bfc83bba69f43b38cad5ac8159ed5a91f6fe99dcb",
+      "value": "Cette fonctionnalité n'est pas disponible pour votre organisation. Veuillez vous adresser à l'administrateur du système."
+    },
+    "modules.loadError": {
+      "sourceHash": "bd7ebf1373b5462c302b814d1a6ee569e5660b3e71be83b415781d5c0a9f9baa",
+      "value": "Impossible de charger les modules"
+    },
+    "modules.items.admissions.name": {
+      "sourceHash": "c38fb718057787e33fc4ea50951554a6249f53dcbf52bfccdfad138078659ea8",
+      "value": "Admissions"
+    },
+    "modules.items.admissions.description": {
+      "sourceHash": "e26a009722145072a555580981c805cc05b7bf16ef07fedb632726b577649e1e",
+      "value": "Admissions, candidatures en ligne, offres d'admission et inscription."
+    },
+    "modules.items.attendance.name": {
+      "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
+      "value": "Présence"
+    },
+    "modules.items.attendance.description": {
+      "sourceHash": "a2b11da8194d753c5d34cbbcee44f7c08d0c40cebc19cdfe024ece61631e7dbb",
+      "value": "Registres, demandes d'absence et rapports."
+    },
+    "modules.items.timetable.name": {
+      "sourceHash": "e02ad6e51648c64f724383005480a19312ba2a0237a549dc6a263a3e7bc79990",
+      "value": "Horaires"
+    },
+    "modules.items.timetable.description": {
+      "sourceHash": "433e7910240323c30dbf129afc2a5e11aa57723f89b0ed79b86eead8bf033c81",
+      "value": "Cours, professeurs et salles. Le calendrier reste affiché lorsque cette option est désactivée."
+    },
+    "modules.items.assessment.name": {
+      "sourceHash": "7808eeeb45dfa074e21b1b6b1be5edfca205495c2b46df66ee1005e479948eaa",
+      "value": "Évaluation"
+    },
+    "modules.items.assessment.description": {
+      "sourceHash": "39edff94e8659d1f8dbcc2d82e7901c466fe2631fbe8bf1c72d05ffb268ca860",
+      "value": "Notes, résultats et bulletins scolaires."
+    },
+    "modules.items.fees.name": {
+      "sourceHash": "6d80486cc33a915c7f4e37a813aaef90930f1ed89057b2716fd71cd80ee8c046",
+      "value": "Frais"
+    },
+    "modules.items.fees.description": {
+      "sourceHash": "f9d4a6ecab32b056ca8d683e228249bca46a21bfc21f56415357cf332db57cc1",
+      "value": "Factures, paiements, reçus et rappels."
+    },
+    "modules.items.announcements.name": {
+      "sourceHash": "fe02680f247961a1369a66f681f990ec1e4a8708a2e84871019a93a7287ae7dd",
+      "value": "Annonces"
+    },
+    "modules.items.announcements.description": {
+      "sourceHash": "6db5d551a8be2d5474ef3961e2d2067b1d123370ef4a7a2b5c3174f710eaf797",
+      "value": "Actualités destinées au personnel et aux familles."
+    },
+    "modules.switchOn.title": {
+      "sourceHash": "a4056a056ca6b8c457c92e3fd89505dba16751e2dadd2cafa1cd1c134cd1a28b",
+      "value": "Activer {name} ?"
+    },
+    "modules.switchOn.description": {
+      "sourceHash": "d70ccd110846bdfaee3700197dd51c00628e1532475e7143cb944a09a0701756",
+      "value": "Il apparaît dans le menu pour toutes les personnes qui y ont accès. Les anciennes entrées sont toujours présentes."
+    },
+    "modules.switchOn.action": {
+      "sourceHash": "6d30f572772294ac5b38930a9b1e28f5e62687b063c205e5d210c10899e92b55",
+      "value": "Allumer"
+    },
+    "modules.switchOff.title": {
+      "sourceHash": "3029b9d21f874091c8d08d6c73b81145f27dace2322978c1141f134f667537d0",
+      "value": "Désactiver {name} pour {school} ?"
+    },
+    "modules.switchOff.description": {
+      "sourceHash": "01fcbe9d9518636373c592a17cebb30ea9249a12644fe0d7eba0dda7d865af51",
+      "value": "Personne ne peut l'ouvrir, pas même les membres de la famille, et les modifications en attente sur les appareils sont refusées. Rien n'est supprimé."
+    },
+    "modules.switchOff.action": {
+      "sourceHash": "73b18d522ccefd29bfeac61be86760bfb154a4dd7e8b1bc5acd1285e0e7cc86d",
+      "value": "Éteindre"
+    },
+    "modules.off.title": {
+      "sourceHash": "ea545766cd658b0fd1bdcb3a2b0a67c86e9a9557c46a5f145da18d5e9bbbf2c0",
+      "value": "{name} est désactivé"
+    },
+    "modules.off.description": {
+      "sourceHash": "0c70eb5627c9f7b7946478764eeac54dd2f24b76ee74aad2f0ddbb6f41f67178",
+      "value": "Votre établissement n'utilise pas cet outil. Adressez-vous à un administrateur si vous en avez besoin."
+    },
+    "modules.off.admin": {
+      "sourceHash": "d0b4168bfa69bb428035a68322a1a2b99f764d8e8c8d332283f25d0120b8a12d",
+      "value": "Votre établissement n'utilise pas cette fonctionnalité. Vous pouvez la réactiver ; les données enregistrées sont toujours disponibles."
+    },
+    "modules.off.open": {
+      "sourceHash": "a554e72f11da65f751a5114066ffc8dc54558e0c0c4b3726a4ca927c1ad26aea",
+      "value": "Modules ouverts"
+    },
+    "nav.requests": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Demandes"
+    },
+    "apiErrors.REQUEST_TYPE_NOT_FOUND": {
+      "sourceHash": "67da2a44a32cead21fdbac2d9f77d5eff2a0ea77de97696a1e444ebfc1e40d55",
+      "value": "Ce type de requête n'existe plus. Veuillez recharger la page."
+    },
+    "apiErrors.REQUEST_TYPE_OFF": {
+      "sourceHash": "4da4a493a7e3a1eda4cce6433423a03407eb71fd70fd0da7d1d15b2e704a5c65",
+      "value": "Votre établissement n'utilise plus ce type de demande. Veuillez en choisir une autre."
+    },
+    "apiErrors.REQUEST_TYPE_TAKEN": {
+      "sourceHash": "f712867772876d969334d9b3d45fa350c4eea282d5ce8db43d41fb61c6551738",
+      "value": "Il existe déjà une requête portant ce nom."
+    },
+    "apiErrors.REQUEST_NOT_FOUND": {
+      "sourceHash": "d16e65f7f595239757a57ebe8f99d2c71a39f1a24b49d2385c01faf2ed20163d",
+      "value": "Cette demande n'existe pas, ou elle ne vous est pas destinée."
+    },
+    "apiErrors.REQUEST_AMOUNT_MISSING": {
+      "sourceHash": "b0e09ffdf87a590902102a9c8dc15edf652431d0d6a55b9e7958b38029130687",
+      "value": "Ce type de demande nécessite l'indication d'un montant."
+    },
+    "apiErrors.APPROVER_MISSING": {
+      "sourceHash": "485720309299fb839809a5fbf673237e95083b95fce28546e7b1e0ea77c11e14",
+      "value": "Personne ne peut prendre de décision à l'étape {step} : le poste est vacant, ou vous n'avez pas de supérieur hiérarchique dans l'organigramme. Adressez-vous à un administrateur."
+    },
+    "apiErrors.REQUEST_SETTLED": {
+      "sourceHash": "22deeb943d1ce725880d17fffc80575ad4fdf9672f7e1ddabd6d4e43badff6b4",
+      "value": "Cette demande a été traitée entre-temps. Veuillez actualiser la page."
+    },
+    "apiErrors.REQUEST_NOT_YOURS": {
+      "sourceHash": "37b6d4c1b155f0aaf41de7ac8193f3dc388308b5560ab0f7d96ec87de9dff9f7",
+      "value": "Cette demande ne t'attendra pas."
+    },
+    "apiErrors.STAND_IN_NOT_FOUND": {
+      "sourceHash": "9720135f1f28334c31273f3f4a618302c13c95f8a830b70967b1a94b82aafaf8",
+      "value": "Choisissez un collègue qui peut encore se connecter."
+    },
+    "settings.tabs.requests": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Demandes"
+    },
+    "people.members.roleForm.countsIn": {
+      "sourceHash": "05ab508a0a21abb082107b47e8e546395b1576f72b5f6e08727b1d3781301854",
+      "value": "{role}, le nombre de"
+    },
+    "people.members.roleForm.allTheirSchools": {
+      "sourceHash": "db58193241c574c20ea708b4e6f6113d5cef7da83f782ac48e18b6e41bf90fb0",
+      "value": "Toutes leurs écoles"
+    },
+    "permissions.areas.requests": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Demandes"
+    },
+    "permissions.items.requests_manage": {
+      "sourceHash": "e4072d99e5942a26e4c2d385cfce12e3fa1a0cb204ea899f7112408816b45d4e",
+      "value": "Configurer les demandes et les consulter toutes"
+    },
+    "permissions.notHere.title": {
+      "sourceHash": "314ac582f18491c02c625c96bc6c94cd09437970c09d0e182205126c0e2b4817",
+      "value": "Pas dans cette école"
+    },
+    "permissions.notHere.description": {
+      "sourceHash": "7a06db7e20959698baeec2778c32323a9367218cb48e753f838a68dc02630d20",
+      "value": "Vous pouvez ouvrir ce document dans une autre de vos écoles. Sélectionnez-le dans l'en-tête."
+    },
+    "audit.actions.requests_post": {
+      "sourceHash": "73f3770f9d7977d47b544756df650961a745761a57e7e019c3594eaff451fa05",
+      "value": "A envoyé une demande"
+    },
+    "audit.actions.requests_decide_post": {
+      "sourceHash": "976f0a903aa5a7d039455dbe04bd82bb249a212a743c2d63ca8905960b94eab7",
+      "value": "Décision relative à une demande"
+    },
+    "audit.actions.requests_withdraw_post": {
+      "sourceHash": "7c022df068824d888209c11c1e8ba72ed004686cb2f5d102e697da1268101c4d",
+      "value": "J'ai annulé une demande"
+    },
+    "audit.actions.requests_types_post": {
+      "sourceHash": "74a63d783f00664dd50351e342dfc806e365cd905fc4cf57d3d16432d508e840",
+      "value": "Ajout d'un type de demande"
+    },
+    "audit.actions.requests_types_put": {
+      "sourceHash": "19c3030f4e83df002d02ed5f72d761e105c12f13a793febc277b059e11f568a9",
+      "value": "Modification d'un type de demande"
+    },
+    "audit.actions.requests_types_delete": {
+      "sourceHash": "b349ec2c3f25f6f02d282689b7d91a483c9286e5e5837a6ddafd16ad31a2a81b",
+      "value": "Suppression d'un type de demande"
+    },
+    "toasts.done.requests_post.title": {
+      "sourceHash": "a73f99f6bfc81c3007f60d87ce8f8890ad270d5a25e1d02d0836fd0e91c8eb1e",
+      "value": "Demande envoyée"
+    },
+    "toasts.done.requests_post.description": {
+      "sourceHash": "309d5ee99750f49af9f2a2ef9027812c48f8b2a369af4c8cdec691ba27c69f69",
+      "value": "Les personnes chargées de prendre cette décision reçoivent un e-mail."
+    },
+    "toasts.done.requests_decide_post_approved.title": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Approuvé"
+    },
+    "toasts.done.requests_decide_post_approved.description": {
+      "sourceHash": "af6059b4d684315b639d0fb79dc65c6ec5ac068c6a1e9c1d11c9de8ae938f49f",
+      "value": "{name} passe à autre chose."
+    },
+    "toasts.done.requests_decide_post_declined.title": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Refusé"
+    },
+    "toasts.done.requests_decide_post_declined.description": {
+      "sourceHash": "d20214dc7c853462502271547fd2155cd517ca7128674a899e870a190f1e2932",
+      "value": "C'est la personne qui a posé la question qui recevra votre commentaire."
+    },
+    "toasts.done.requests_withdraw_post.title": {
+      "sourceHash": "2b54e5aec231062a9e7ec05be09b05edb5f8bbc43fcf6b9919bb4a2d37f0e1b3",
+      "value": "Demande retirée"
+    },
+    "toasts.done.requests_withdraw_post.description": {
+      "sourceHash": "15099b3dd25c5cd1e86f296a04661a3373d8c043a5184bf5ecde90710decf00a",
+      "value": "{name} ne peut plus être déterminé."
+    },
+    "toasts.done.requests_types_post.title": {
+      "sourceHash": "671fd35afe80856b6d70bcf1e0262c60094e010d288ee7bda206c444dad2814c",
+      "value": "Type ajouté"
+    },
+    "toasts.done.requests_types_post.description": {
+      "sourceHash": "792a61507af7d410c9d54e6e04ebc5294afe41a4b44086994b5032e0f5e4be1a",
+      "value": "Les utilisateurs peuvent désormais envoyer {name}."
+    },
+    "toasts.done.requests_types_put.title": {
+      "sourceHash": "0f058eb64f8ffde8f85592877c83386dbca2e394af40910d415b55fa5052fa39",
+      "value": "Type enregistré"
+    },
+    "toasts.done.requests_types_put.description": {
+      "sourceHash": "623f4ab97c03273a89e7562a3ff80e5eaaae32e6dfa6b8e32995b22d9510bd7f",
+      "value": "Pour les nouvelles demandes, veuillez suivre les étapes suivantes."
+    },
+    "toasts.done.requests_types_delete.title": {
+      "sourceHash": "9ca59afb1c56c4969ae83bdee1b1c368785266e1e50d12cbbde7c4d65e50cc76",
+      "value": "Type supprimé"
+    },
+    "toasts.done.requests_types_delete.description": {
+      "sourceHash": "7103e6b9c72b571e2ea32e4aa70be48d9353b508dc767743e428716ea6da2c78",
+      "value": "{name} a disparu."
+    },
+    "toasts.done.requests_types_delete_off.title": {
+      "sourceHash": "48302a9c7dafd03d810d373b4e9c9fb4598b08788e0b439627b4e01d999e220e",
+      "value": "Type désactivé"
+    },
+    "toasts.done.requests_types_delete_off.description": {
+      "sourceHash": "175cdec73fcf2308ba0337a2bbb6ae326f9a7fb86ada8278b859403a3c7e80c0",
+      "value": "{name} ayant déjà été utilisé, ses requêtes sont conservées."
+    },
+    "placeholders.requestTitle": {
+      "sourceHash": "e096b0fe0b6db69fe6cab16dd8933c2e8ad46e7787ce37d981921c07f8cc9b1f",
+      "value": "par exemple : le bus pour la sortie au musée"
+    },
+    "placeholders.requestDetails": {
+      "sourceHash": "0f21552d4b7d508dc00b63db0bb0d70c0b25961963e6ca55aec6b04011d24ceb",
+      "value": "Quoi, quand et pourquoi"
+    },
+    "placeholders.requestComment": {
+      "sourceHash": "5930244afa8b452e176862d6b0e1964838d3194ac89547090dc340d099a3ed0d",
+      "value": "Que doivent-ils savoir ?"
+    },
+    "placeholders.requestType": {
+      "sourceHash": "1679da493f1dcbf7b4f5dc7adab40de10d107e3b646228d287806ce727485693",
+      "value": "par exemple : Transports"
+    },
+    "placeholders.requestTypeDescription": {
+      "sourceHash": "13de039dea77ccae8e89c6fca57100f7140011443917c4f78d9ea8061ab6b56d",
+      "value": "Quand l'utiliser ?"
+    },
+    "offline.discard.request": {
+      "sourceHash": "3ad84447b0dec927ef5ccdf7eb09812781c0ffcc8b5277604fa0010d99fa58ae",
+      "value": "Personne n'a encore vu cette demande. Elle ne peut plus être récupérée."
+    },
+    "offline.requests.staff_request": {
+      "sourceHash": "5977ded363b218084c538878f7d774389364b7178275cb951a193733df870a19",
+      "value": "Nouvelle demande"
+    },
+    "modules.items.requests.name": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Demandes"
+    },
+    "modules.items.requests.description": {
+      "sourceHash": "192db8e5ce3a4803e269d5b2d9d662143a9b046667e9d1f19d8b0d91425c45b0",
+      "value": "Ce que le personnel demande, et qui donne son accord."
+    },
+    "dashboardLayout.arrange": {
+      "sourceHash": "d557a972ab065e6c857dc0ee7e5ee2a21aa3c452bc962bcd5d86a3d465fbdd35",
+      "value": "Organiser"
+    },
+    "dashboardLayout.done": {
+      "sourceHash": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516",
+      "value": "Terminé"
+    },
+    "dashboardLayout.help": {
+      "sourceHash": "109b5978ebcb99d2e1ae5c17048baa554b7baf2b515562fbda82a7ebb51bb5f9",
+      "value": "Faites glisser une carte en la saisissant par sa poignée, ou utilisez les touches fléchées. Vous êtes le seul à voir cet ordre."
+    },
+    "dashboardLayout.hide": {
+      "sourceHash": "5ed0b712485723da207e208ff54a50d76df830ed6be5af9aad99e41d884f7962",
+      "value": "Masquer {card}"
+    },
+    "dashboardLayout.hidden": {
+      "sourceHash": "070a2b47e9ecb7f3bde2f328ad3caed0ce6b89ceaba4a64027c9dc3c307c00a1",
+      "value": "Cartes cachées"
+    },
+    "dashboardLayout.moveTo.top": {
+      "sourceHash": "45371d040e7771e96564ee6e2614c5f27699299f67948e253a8a843f5b38d8ca",
+      "value": "Déplacer {card} en haut de la page"
+    },
+    "dashboardLayout.moveTo.bottom": {
+      "sourceHash": "5e8628f916d03a5a09b851baef19e7db5f5b3c8a6369795a8d5f0ed32cac027a",
+      "value": "Déplacer {card} vers le bas"
+    },
+    "dashboardLayout.moveTo.main": {
+      "sourceHash": "9e7f2d87150737b1a38dfe5484a091cca849bd62ee3ec4022546ccf6889ed600",
+      "value": "Déplacer {card} vers la colonne large"
+    },
+    "dashboardLayout.moveTo.side": {
+      "sourceHash": "1ce2573b28fa20242c8701b4616190f781266d1cea01ff3898785a4e4124209b",
+      "value": "Déplacez {card} vers la colonne étroite"
+    },
+    "dashboardLayout.reset.title": {
+      "sourceHash": "9afb62cbb23c619a8fc58013bfe4d7b82a261b3c41afe11b5dd2095a495842d1",
+      "value": "Remettre les cartes en place ?"
+    },
+    "dashboardLayout.reset.description": {
+      "sourceHash": "5488f2792ac35120337aebbe24508223e03ae71026b0e2bcac9b27918a3b0e8d",
+      "value": "Le tableau de bord retrouve son ordre habituel et les cartes masquées réapparaissent."
+    },
+    "dashboardLayout.reset.action": {
+      "sourceHash": "0fecd8ac35aec35dbef227d6a515076dd0ba10bc7ced3be213bc88f5ab047d1e",
+      "value": "Commande standard"
+    },
+    "dashboardLayout.cards.kpis": {
+      "sourceHash": "85bdd0c65a7704d7ec9701bffbebccf204fe3cbc794b971e322055c03bb57e98",
+      "value": "Chiffres clés"
+    },
+    "dashboardLayout.cards.fees": {
+      "sourceHash": "6d80486cc33a915c7f4e37a813aaef90930f1ed89057b2716fd71cd80ee8c046",
+      "value": "Frais"
+    },
+    "dashboardLayout.cards.analytics": {
+      "sourceHash": "f91cf6c6263dc0047d0d0acd5528bce972b6fd03d033a49276774a02b7b7dcb3",
+      "value": "Graphiques"
+    },
+    "dashboardLayout.cards.attendance": {
+      "sourceHash": "acbc59a1458e8f6f38265515cb96e6e45c736bb97a3f8d59c40e605e1e1e9512",
+      "value": "Les registres d'aujourd'hui"
+    },
+    "dashboardLayout.cards.academics": {
+      "sourceHash": "f0b929228eceecb2f08d236f3efbd057089d17d6875737080a11da2894b77454",
+      "value": "Année universitaire"
+    },
+    "dashboardLayout.cards.people": {
+      "sourceHash": "e5eddc80f55e32de5771b99ddf81306928c6ade097129fd8022f1edf98cb5572",
+      "value": "Personnes et invitations"
+    },
+    "dashboardLayout.cards.account": {
+      "sourceHash": "e99154b6fa075a47b94e254441514979ad3a9f498b2a3bd8cc0838d51e8a1fa9",
+      "value": "Compte et établissement"
+    },
+    "dashboardLayout.cards.birthdays": {
+      "sourceHash": "a0164f21d8741f56b3997fadc919869f6e24d7d2c2bf322b9a0b895d68c2d41c",
+      "value": "Anniversaires"
+    },
+    "dashboardLayout.cards.setup": {
+      "sourceHash": "caafbdd8253146190f2725c3b059f2f71beb764c69b5e09565946e59f520b779",
+      "value": "Organisation scolaire"
+    },
+    "dashboardLayout.cards.schools": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Écoles"
+    },
+    "dashboardLayout.cards.readiness": {
+      "sourceHash": "d53d98c1774966ba468529b735a17d59131becf86e929e1f143bc7f057a73a03",
+      "value": "État de préparation"
+    },
+    "dashboardLayout.cards.devices": {
+      "sourceHash": "d223f894cb678848c23401d1c28644fe5cdc5a526d17c0d81a3876c98c12b35a",
+      "value": "Appareils connectés"
+    },
+    "dashboardLayout.cards.domains": {
+      "sourceHash": "74d8f5da55abb07ea43e497e2460986fc01a668607ec27d9d9e2651858b899d2",
+      "value": "Adresses Web"
+    },
+    "dashboardLayout.cards.shortcuts": {
+      "sourceHash": "1810407f5ab7093ccfd1338245353940472c80ace553bd9cdeb2b4767d271cb5",
+      "value": "Actions rapides"
+    },
+    "requests.title": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Demandes"
+    },
+    "requests.description": {
+      "sourceHash": "882d30627cb1c6afc0790e1f04648fbb98c8d8c3ba2d60143f98e3ef86686288",
+      "value": "Demandez quelque chose et respectez la décision de celui qui en décide."
+    },
+    "requests.new": {
+      "sourceHash": "5977ded363b218084c538878f7d774389364b7178275cb951a193733df870a19",
+      "value": "Nouvelle demande"
+    },
+    "requests.send": {
+      "sourceHash": "f6f4688ff23d50c67053963c251fa0ce64a925cf283537cf066b1f362cb9b778",
+      "value": "Envoyer"
+    },
+    "requests.steps": {
+      "sourceHash": "1de3df70ddf4faab9d799e3c45ea53c465aae9fccacd7ac77d8e85435828e6dc",
+      "value": "Étapes"
+    },
+    "requests.decidedBy": {
+      "sourceHash": "33a2ab84fc8c59eae608a66fb3e8277c7c086f23dd2e9907668d67e5143e37c8",
+      "value": "Décidé par"
+    },
+    "requests.loadError": {
+      "sourceHash": "08dd915e3a9d08c5bd09e3aa164e9f3a62624378e87984af102fab6aad8ee6dd",
+      "value": "Les requêtes n'ont pas pu être chargées"
+    },
+    "requests.commentHelp": {
+      "sourceHash": "86cbb44c30fb87313065bb637c24baf0af8f3f0ac9106f4c045ce5262f276db6",
+      "value": "Nécessaire en cas de refus."
+    },
+    "requests.decideOnline": {
+      "sourceHash": "dfdda581ca579fbbeeb4c9108f9229297a805687105fe2addfc44a76f309377d",
+      "value": "Il faut vérifier sur Internet avant de prendre une décision, car quelqu'un d'autre a peut-être déjà pris cette décision."
+    },
+    "requests.boxes.mine": {
+      "sourceHash": "5652aead17dbaeafcdbcc1c6a5959bd4e9c9da31d97722218d3c672bbff7ccb7",
+      "value": "Mes demandes"
+    },
+    "requests.boxes.decide": {
+      "sourceHash": "65862a62e40d3037b5a3b0dd2c2628ce92222d089397a61af23e960a0c2a540b",
+      "value": "Pour décider"
+    },
+    "requests.boxes.all": {
+      "sourceHash": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+      "value": "Tout"
+    },
+    "requests.fields.type": {
+      "sourceHash": "f5387f9bb6ed70315a77fdcb9335facc27a9bf241f35955bd2755c55e0c016c7",
+      "value": "Type"
+    },
+    "requests.fields.title": {
+      "sourceHash": "eadedf2df34d0b2055da73f582c51f346b2e4c974eb40eb0ec95d2ecfbdcd107",
+      "value": "Que demandes-tu ?"
+    },
+    "requests.fields.details": {
+      "sourceHash": "45989de49fb7f66dfe17a8fc26f3a02c7abcd74f7e8e6cf9f39fa0e3775780df",
+      "value": "Détails"
+    },
+    "requests.fields.comment": {
+      "sourceHash": "44f5e3fbec57be75ebfb2e42caf7f5ee1542f84748a0380b6f20238c4a257e1b",
+      "value": "Commentaire"
+    },
+    "requests.columns.title": {
+      "sourceHash": "59f03d642b41e22f4575061e817f9e87c3ced5a0e77d5c92364bd45b7f90d0c9",
+      "value": "Demande"
+    },
+    "requests.columns.amount": {
+      "sourceHash": "49e96d7cdf58069cc793555324e2226642f2f7f8bfff4cebe0c11a61eecef60a",
+      "value": "Montant"
+    },
+    "requests.columns.sent": {
+      "sourceHash": "c16bc82bf1f04ede04d1bc0bdf714b1a2e523ac5fa06fee7b9466c6d2d54af1e",
+      "value": "Envoyé"
+    },
+    "requests.columns.from": {
+      "sourceHash": "218197693424e0154cefc0af31aed96c084b987e08136e91d5528ddbb5461e24",
+      "value": "De"
+    },
+    "requests.statuses.pending": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "En attente"
+    },
+    "requests.statuses.approved": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Approuvé"
+    },
+    "requests.statuses.declined": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Refusé"
+    },
+    "requests.statuses.withdrawn": {
+      "sourceHash": "00c0b03fcfa2ac02fc0be8f640ccb282dc899197395335c38f2051f36f25d98b",
+      "value": "Retiré"
+    },
+    "requests.approvers.manager": {
+      "sourceHash": "e389abb76b89ce7366251265af90aaf8214abd9d0f8c73b44d3ce73473c485a5",
+      "value": "À qui l'expéditeur rend compte"
+    },
+    "requests.approvers.position": {
+      "sourceHash": "d25cbb68c05be6cab0ee6054f270d7e805399063453620f0d9abfa3ff42aaec9",
+      "value": "Un poste"
+    },
+    "requests.approvers.role": {
+      "sourceHash": "bea1ab70b127003b49de986bb4699f0e77f4278e7b6bb751179d1b19014d19b7",
+      "value": "Un rôle"
+    },
+    "requests.approvers.person": {
+      "sourceHash": "94d7f303df8753cfb8d1863fb5d83005956a9e331ac3ff37658581b33cb3425b",
+      "value": "Une personne"
+    },
+    "requests.approvers.missing": {
+      "sourceHash": "c9de2cccd026837971585fc74a5806e8014b607f79a71e144bfe639a2c9c2e5d",
+      "value": "N'est plus sélectionné"
+    },
+    "requests.decided.approved": {
+      "sourceHash": "e1a7e9f4c765a64ce9ef760291b88348abd1997834fa1dd08953b29d747e5c3e",
+      "value": "Approuvé par {name} le {date}"
+    },
+    "requests.decided.declined": {
+      "sourceHash": "5222ca0e797ff2ef15e7b29e7addf0479710c51032ad71bf298a37a0bc69ab01",
+      "value": "Refusé par {name} le {date}"
+    },
+    "requests.approve.title": {
+      "sourceHash": "cf4e8cb79acaa945d5b193ad3e41c2643c2cbe4c408f32f339a1c344a883136f",
+      "value": "Approuver « {title} » ?"
+    },
+    "requests.approve.description": {
+      "sourceHash": "3e2d88c8582c1af897842e3fc1636529375b7562f8b4a9bf59e7ac86a23180bd",
+      "value": "On passe à l'étape suivante, ou bien {name} apprend que la demande a été approuvée."
+    },
+    "requests.approve.action": {
+      "sourceHash": "6007acbe30b2cd98703e83350ea665c06009fcd51f26dd73b309294235f45f21",
+      "value": "Approuver"
+    },
+    "requests.decline.title": {
+      "sourceHash": "101d51cdf741f5f95db4c0a403a6e3da8a26e1707b9d4b6bf1388b32973d7aa7",
+      "value": "Refuser « {title} » ?"
+    },
+    "requests.decline.description": {
+      "sourceHash": "b7157d66038edb892050fba263bf0f967b3fdeb3fabfcabadb508deb8f88afa0",
+      "value": "{name} reçoit votre commentaire par e-mail. Cette action est irréversible."
+    },
+    "requests.decline.action": {
+      "sourceHash": "a2d285b352873457207a34a015267524bb4613c3e8c961c8998da4e08e0d5745",
+      "value": "Baisse"
+    },
+    "requests.withdraw.title": {
+      "sourceHash": "ec9ad1188a6bba3dc0c68251ef6979adadd0de4694889441f675478ae921d6dd",
+      "value": "Récupérer « {title} » ?"
+    },
+    "requests.withdraw.description": {
+      "sourceHash": "9f5f95bbcac7c246323199bfdac768ed7e13bcbe774aa7fabeb5bc8c68c85bb3",
+      "value": "Personne ne peut plus en décider. Tu peux en envoyer un nouveau."
+    },
+    "requests.withdraw.action": {
+      "sourceHash": "7d2a64f5083a730859bd43bbf0d29c4a3c8b337304c21ba4dd90cb37618e07c4",
+      "value": "Reprendre"
+    },
+    "requests.empty.mine": {
+      "sourceHash": "7506c3195c114e5282d19d2aec2af5c34f0cd0943dac3b046144454362f7847a",
+      "value": "Tu n'as encore rien demandé"
+    },
+    "requests.empty.decide": {
+      "sourceHash": "b15c30758393922da7e43bd4cdcae57cf049fef4def914fa35c640c77dab969b",
+      "value": "Rien ne t'attend"
+    },
+    "requests.empty.all": {
+      "sourceHash": "beeb1f954807e8a8a8d2c907373ac1bfc07e6f229fcef6f7df968a16742910ce",
+      "value": "Aucune demande pour l'instant"
+    },
+    "requests.empty.description": {
+      "sourceHash": "5cc02ce67c270b776eb6d357d83e1e75d2cb1ac7cd773916f20a5537aa9bae47",
+      "value": "Les demandes apparaissent ici avec le nom de la personne chargée de les traiter."
+    },
+    "requests.empty.noTypes": {
+      "sourceHash": "5d69e30c71e1404844c28b68c8da76509bb48d4a39248b3442d6bfd9a13a6ccb",
+      "value": "Votre établissement n'a encore mis en place aucune demande."
+    },
+    "requests.empty.noTypesAdmin": {
+      "sourceHash": "4e1cfaa94166ee463b82d774b73afa042bf1836fcff90a72fa2c1b96c2eb6087",
+      "value": "Précisez les types de demandes que les utilisateurs peuvent envoyer, ainsi que la personne chargée de les traiter."
+    },
+    "requests.empty.setup": {
+      "sourceHash": "7530db17d6242312f2097c96d08c7582253b3cf54fbce52fb4c3a0b6e2e0be56",
+      "value": "Configurer les demandes"
+    },
+    "requests.standIn.open": {
+      "sourceHash": "4222e285f719495d5f05dfa23196873121e54f61205de72d34bf72373a766a4f",
+      "value": "Pendant mon absence"
+    },
+    "requests.standIn.title": {
+      "sourceHash": "4222e285f719495d5f05dfa23196873121e54f61205de72d34bf72373a766a4f",
+      "value": "Pendant mon absence"
+    },
+    "requests.standIn.description": {
+      "sourceHash": "60a2c9722f88d33d9dfe2790a89067c77ffcbda65fae8b37f687bc14bbb11714",
+      "value": "Choisissez un collègue qui pourra statuer sur les demandes à votre place."
+    },
+    "requests.standIn.loadError": {
+      "sourceHash": "db290cda5a16989dc79ae2a9b66ac196f210c7d098ce8532a3d7f175e49aba28",
+      "value": "Impossible de charger ce fichier"
+    },
+    "requests.standIn.person": {
+      "sourceHash": "ff1948db56e44c20259e1e8aec47f16a6fd0182101a0c55be9d470fcb2a7fc90",
+      "value": "Collègue"
+    },
+    "requests.standIn.to": {
+      "sourceHash": "7caf856e8015823f6e194f9886fb55a4b49565f8bf81b0f2e54ea3d92e4dd096",
+      "value": "Jusqu'à ce que"
+    },
+    "requests.standIn.now": {
+      "sourceHash": "47a20e56ed709bfbc6289a003e57f43a0be3929c60ae91f57aae6bc25e21cce8",
+      "value": "{name} choisit pour vous entre {from} et {to}."
+    },
+    "requests.standIn.end.title": {
+      "sourceHash": "1873abb8a5c58520080f3f22b89d9d052dda79a286e77526d1f08ed0e0f20c8f",
+      "value": "Empêcher {name} de décider à votre place ?"
+    },
+    "requests.standIn.end.description": {
+      "sourceHash": "e1fc55214a1429ec00a730ebfb7649ad8b95d2886054c2baf502002f33aea199",
+      "value": "Les demandes n'attendent plus que toi."
+    },
+    "requests.standIn.end.action": {
+      "sourceHash": "a3742bd658314fd86f0454d019453d8af9237015918c9ceb196c5a85332f5e3e",
+      "value": "Mets-y un terme"
+    },
+    "requests.standIn.from": {
+      "sourceHash": "218197693424e0154cefc0af31aed96c084b987e08136e91d5528ddbb5461e24",
+      "value": "De"
+    },
+    "requests.types.title": {
+      "sourceHash": "3cc5f3be99032e36b4b07a4befa5b0bceca8843b25c1a4250eb09340cb109606",
+      "value": "Types de demandes"
+    },
+    "requests.types.intro": {
+      "sourceHash": "16e005ab570b32e9295dec9ce745dad2e4c4a68549238c0faf6f2644ab48e946",
+      "value": "Ce que les gens peuvent demander, et qui en décide."
+    },
+    "requests.types.add": {
+      "sourceHash": "7084ba85f5069dd3bdb335947a32a0a7307539d24fd7e6d7939fdea801f817d8",
+      "value": "Ajouter un type"
+    },
+    "requests.types.edit": {
+      "sourceHash": "4a5768f525bedad1c981d21a8660ee2aeeb612d98e8c028bec927dea0ff5da62",
+      "value": "Modifier le type"
+    },
+    "requests.types.description": {
+      "sourceHash": "526e0087cc3f254d9f86f6c7d8e23d954c4dfda2b312efc29194ae8a860106ba",
+      "value": "Description"
+    },
+    "requests.types.asksAmount": {
+      "sourceHash": "5446762b787dd61a2fa55379eab6382173841f0cc0e9165836b9158defe5144a",
+      "value": "Demande un montant"
+    },
+    "requests.types.asksAmountHelp": {
+      "sourceHash": "c16ee9bad77da3714348ed8f0368057c10663ae11b657303da0badef8e5b01c4",
+      "value": "Une augmentation ne peut alors être demandée qu'à partir d'un certain montant."
+    },
+    "requests.types.active": {
+      "sourceHash": "750af77aa42eea62726061b574cf8ab011cf3f7f60926532aad4b0da028ed046",
+      "value": "En cours d'utilisation"
+    },
+    "requests.types.activeHelp": {
+      "sourceHash": "4e7ace6f0e9956d6cb8fed2c874cac3ea12dc632024c53c6b68b79af491cd07f",
+      "value": "Éteignez-le pour empêcher l'apparition de nouveaux messages."
+    },
+    "requests.types.off": {
+      "sourceHash": "e5c557a8f88f10ef910993085485b620d4e4049271d9b2d4d08eba7788246784",
+      "value": "Hors service"
+    },
+    "requests.types.stepsHelp": {
+      "sourceHash": "c18a8fbd4c786a03b3fd8a171b746286a7f5ee8c7e928394334c4ec05fb41526",
+      "value": "L'une après l'autre. N'importe quelle personne participant à une étape peut en décider, mais jamais celle qui a posé la question."
+    },
+    "requests.types.decidedBy": {
+      "sourceHash": "9cf723f0236402cf60d27330be48158dba877ee8ff6dceeabcb80a960815b510",
+      "value": "Qui décide ? Étape {number}"
+    },
+    "requests.types.addStep": {
+      "sourceHash": "839bd5e01e3a04602d29e4ff909f14ec32bb68799c3b25823c04852e8be735d7",
+      "value": "Ajouter une étape"
+    },
+    "requests.types.removeStep": {
+      "sourceHash": "156594f7b7316575ec58268d045b3b3d5f5a8a51e5275f17340ac78619098287",
+      "value": "Supprimer l'étape {number}"
+    },
+    "requests.types.oneForAll": {
+      "sourceHash": "2cbb6993e64100c81353b6b6f385b39e86afc34b0fc80e7688a14f97364f0786",
+      "value": "Laissez le champ « un niveau » vide, afin que les demandes mineures soient également prises en compte."
+    },
+    "requests.types.stepFrom": {
+      "sourceHash": "3088422e11e50c1efdaf76c1901b31c26cb02a647a761a82ab7f4755e5e7dff5",
+      "value": "{name} (extrait de {amount})"
+    },
+    "requests.types.loadError": {
+      "sourceHash": "cf3768a002fb871844937719cdd4bad68a79e723ec676b3bbf8fd93229160bb1",
+      "value": "Les types de requêtes n'ont pas pu être chargés"
+    },
+    "requests.types.empty.title": {
+      "sourceHash": "b02267bcc9b206b1d9364dab8e3483187c4b70cd026bd9f83a15d7720d336704",
+      "value": "Aucune demande pour l'instant"
+    },
+    "requests.types.empty.description": {
+      "sourceHash": "8c5d7731c5d7ca6b81778f695e2b9abe3d3a81369b8e3e22116086e68407df5d",
+      "value": "Commencez par en choisir une, par exemple « Transports », « Réparations » ou « Fournitures de bureau »."
+    },
+    "requests.types.delete.title": {
+      "sourceHash": "a4b982a9e0bc24133bce18717f9db74bd70095b79c24ee45c57a8194fb727d4d",
+      "value": "Supprimer {name} ?"
+    },
+    "requests.types.delete.description": {
+      "sourceHash": "304d9bf52f73fc2bc2c096a716ccc0affd6155f07d0743dd2263787d40892ffd",
+      "value": "S'il a déjà été utilisé, il est simplement désactivé ; ses requêtes sont donc conservées."
+    },
+    "requests.types.from": {
+      "sourceHash": "4ab486c91919e53d923332cccbf4118a898c100bef58f63a49702e276157e0d4",
+      "value": "Uniquement à partir de ce montant"
+    },
+    "requests.approvers.yours": {
+      "sourceHash": "2765078eedc4f91d7e7deefabaed4ba036c75a8c2e4ccf0266e83339b557863f",
+      "value": "À qui vous rendez compte"
     }
   },
   "es": {
@@ -36985,6 +37849,870 @@
     "admin.dashboard.greeting.imageAlt.evening": {
       "sourceHash": "be45314b005f4c8f7897ceb69c12372eb82348b3bc98aa4da8091fc7f10d003d",
       "value": "Luna de la noche"
+    },
+    "apiErrors.MODULE_OFF": {
+      "sourceHash": "09dbf87cf1b4f848312bc269ba5f268ab4832feeb501e710b8f7e9860a623d69",
+      "value": "Tu centro educativo ha desactivado esta parte del sistema."
+    },
+    "apiErrors.MODULE_NOT_ALLOWED": {
+      "sourceHash": "ab25671b73ca9ac57bc0f8e60a4d61d379efca9083ea877e845d7437864a9790",
+      "value": "Esta función no está disponible para tu organización. Consulta al administrador del sistema."
+    },
+    "settings.tabs.modules": {
+      "sourceHash": "76c86c4c32432be30bdd4037aae3c816045cc2a34a0b41b2322bb2c37927323e",
+      "value": "Módulos"
+    },
+    "audit.actions.admin_institutions_modules_put": {
+      "sourceHash": "9ed458d09f7dd7b935fd7c9469ce6d978ec382b2dee9df858874255e7d9c5316",
+      "value": "Se han modificado los módulos de un centro educativo"
+    },
+    "audit.actions.platform_schools_modules_put": {
+      "sourceHash": "e1d60bd88503d90f5437b3e6bb4d70507abf4c0aadd3bdbd534ebdc2348e06ed",
+      "value": "Se ha modificado lo que pueden utilizar los centros educativos"
+    },
+    "toasts.done.admin_institutions_modules_put.title": {
+      "sourceHash": "f27506363c8d8ede79d641e3fee0050935978226da457ec34555d8ac536ccc33",
+      "value": "Módulos modificados"
+    },
+    "toasts.done.admin_institutions_modules_put.description": {
+      "sourceHash": "a624516713f826b366a0341654fbbefbc549dc08817b684c12c51f3a686e442a",
+      "value": "{name} ahora muestra lo que has elegido. Los demás lo verán en menos de un minuto."
+    },
+    "toasts.done.platform_schools_modules_put.title": {
+      "sourceHash": "f27506363c8d8ede79d641e3fee0050935978226da457ec34555d8ac536ccc33",
+      "value": "Módulos modificados"
+    },
+    "toasts.done.platform_schools_modules_put.description": {
+      "sourceHash": "ef4ad74469631b9a649415645ce659710104267062fe70a4ef1cc44dc48db18f",
+      "value": "{name} aparecerá en menos de un minuto."
+    },
+    "platform.schools.modules.title": {
+      "sourceHash": "76c86c4c32432be30bdd4037aae3c816045cc2a34a0b41b2322bb2c37927323e",
+      "value": "Módulos"
+    },
+    "platform.schools.modules.description": {
+      "sourceHash": "5099eda642143499c1d7e4ca71fd32fb2aad20bf935392704c307016b8bbbcac",
+      "value": "Lo que pueden utilizar los centros educativos de este cliente. A continuación, cada centro elige entre estas opciones."
+    },
+    "platform.schools.modules.allow.title": {
+      "sourceHash": "fb6912c15292e21b3f2c5a7e77c53e2546a5dbbea134846eff0df4502a07be1d",
+      "value": "¿Permitir a {name} acceder a {school}?"
+    },
+    "platform.schools.modules.allow.description": {
+      "sourceHash": "5679740e0a78a278d583e95c09d6c4b5e49b6dd6e783ebc1cd3b30504f13ba2a",
+      "value": "Sus colegios pueden volver a utilizarlo, tal y como lo tenían configurado antes."
+    },
+    "platform.schools.modules.allow.action": {
+      "sourceHash": "e213c161d5cefa520c8dd4155c9569076d9a40406111465136a6f1b207045761",
+      "value": "Permitir"
+    },
+    "platform.schools.modules.block.title": {
+      "sourceHash": "40a758d0a0226a6ba09cfe8548c3d64564e8b7d31398559345519248a3fef782",
+      "value": "¿Detener {name} por {school}?"
+    },
+    "platform.schools.modules.block.description": {
+      "sourceHash": "12b28182ba16b2f2e897d7f727b29c81e5737dfea4d4d46aa75131727410ec4e",
+      "value": "Se cierra en todos los centros de este cliente en menos de un minuto. No se borra nada."
+    },
+    "platform.schools.modules.block.action": {
+      "sourceHash": "a55e808b75c374c8cb27fa825893e4717bf2fcf44baee7573dbc2cb752205073",
+      "value": "Déjalo ya"
+    },
+    "console.actions.school_modules": {
+      "sourceHash": "a49cb512af140fabd9cc7bbcbd76e7c7d6503df30b76cb83def16a64c97a6584",
+      "value": "Se han modificado los módulos de un cliente"
+    },
+    "birthdays.title": {
+      "sourceHash": "a0164f21d8741f56b3997fadc919869f6e24d7d2c2bf322b9a0b895d68c2d41c",
+      "value": "Cumpleaños"
+    },
+    "birthdays.month": {
+      "sourceHash": "3b3b42d4ad03859c79c3388ad54f18817bc721bb5fc331a9eb445419d3263beb",
+      "value": "Todo el mes"
+    },
+    "birthdays.today": {
+      "sourceHash": "2b065c7c9ce466e5ebcad757987d5d660ee4c9ea708bc62c43444b53334738ba",
+      "value": "Hoy"
+    },
+    "birthdays.tomorrow": {
+      "sourceHash": "456a73bbcefb1defc5933f29b894f75f3f9c3692c720f4334a24900680ab385e",
+      "value": "Mañana"
+    },
+    "birthdays.staff": {
+      "sourceHash": "681927e34b77e4b91b1f6f305d9ede004ad0b02f7c81ff74d8f7015e1b8f9c4e",
+      "value": "Personal"
+    },
+    "birthdays.turns": {
+      "sourceHash": "6bde44f07e376954008f9386e6d16a570fe24071c9cb12e3bef33c1bfc5d073e",
+      "value": "vueltas {age}"
+    },
+    "birthdays.noneSoon": {
+      "sourceHash": "d3a7709bbb7c81ecfb2f25deac987153197f9741b59b7826164772ea742ff05a",
+      "value": "No hay cumpleaños en las próximas dos semanas."
+    },
+    "birthdays.none": {
+      "sourceHash": "c6927d57d3090ecaf41ef28045dbbbea8c6cff5a069f682b442c79a830f361e0",
+      "value": "Este mes no hay cumpleaños"
+    },
+    "birthdays.noneDescription": {
+      "sourceHash": "974ce88f99d10cd9ddde5f46f7a413ea653b0de300785e6d4d9a943428246491",
+      "value": "Los cumpleaños aparecen en cuanto se introduce la fecha de nacimiento."
+    },
+    "birthdays.more": {
+      "sourceHash": "1253c402015ed5623f584137bc7f242d83830cafa02b248b65e1ead91d3128da",
+      "value": "1 más en las próximas dos semanas | {count} más en las próximas dos semanas"
+    },
+    "birthdays.loadError": {
+      "sourceHash": "17539c243a3e11f6f6dfcda93f932dbc683d1fa84f1387a1bfbc4bed36adcf9d",
+      "value": "No se han podido cargar los cumpleaños"
+    },
+    "birthdays.dateOfBirth": {
+      "sourceHash": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+      "value": "Fecha de nacimiento"
+    },
+    "birthdays.privacy": {
+      "sourceHash": "12bc73a0f55814d6798070e8f79ebe5bb3556ae5867fa25d39230d2d83f4064d",
+      "value": "Los compañeros ven el día y el mes, pero nunca el año."
+    },
+    "birthdays.groups.all": {
+      "sourceHash": "da2e5dc515b188dcac1afa88c93f859834ad57dfd921581172c9a74ab190e9f1",
+      "value": "Todos"
+    },
+    "birthdays.groups.learner": {
+      "sourceHash": "b8b5ae579b2449d9e621b1baf43476c4b7545447ef09e5669dc0192d6badae95",
+      "value": "Estudiantes"
+    },
+    "birthdays.groups.staff": {
+      "sourceHash": "681927e34b77e4b91b1f6f305d9ede004ad0b02f7c81ff74d8f7015e1b8f9c4e",
+      "value": "Personal"
+    },
+    "modules.title": {
+      "sourceHash": "76c86c4c32432be30bdd4037aae3c816045cc2a34a0b41b2322bb2c37927323e",
+      "value": "Módulos"
+    },
+    "modules.description": {
+      "sourceHash": "f5d63917f510f57014d7ca5ee37e9b422e07f40cc953677227da17418e75999d",
+      "value": "Para qué sirve {school}. Al desactivar algo, se oculta para todos los usuarios de este sitio; sus registros se conservan."
+    },
+    "modules.always": {
+      "sourceHash": "5514fccfce7fa9f14fb623d427417cf2eed5b1ccf59d631a36beae69e7bb2a3b",
+      "value": "Las actividades académicas, la gente, los alumnos y el calendario nunca se detienen."
+    },
+    "modules.blocked": {
+      "sourceHash": "36967614f25e879e0bbf694bfc83bba69f43b38cad5ac8159ed5a91f6fe99dcb",
+      "value": "No está incluido para tu organización. Consulta al administrador del sistema."
+    },
+    "modules.loadError": {
+      "sourceHash": "bd7ebf1373b5462c302b814d1a6ee569e5660b3e71be83b415781d5c0a9f9baa",
+      "value": "No se han podido cargar los módulos"
+    },
+    "modules.items.admissions.name": {
+      "sourceHash": "c38fb718057787e33fc4ea50951554a6249f53dcbf52bfccdfad138078659ea8",
+      "value": "Admisiones"
+    },
+    "modules.items.admissions.description": {
+      "sourceHash": "e26a009722145072a555580981c805cc05b7bf16ef07fedb632726b577649e1e",
+      "value": "Admisiones, solicitudes en línea, ofertas y matriculación."
+    },
+    "modules.items.attendance.name": {
+      "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
+      "value": "Asistencia"
+    },
+    "modules.items.attendance.description": {
+      "sourceHash": "a2b11da8194d753c5d34cbbcee44f7c08d0c40cebc19cdfe024ece61631e7dbb",
+      "value": "Registros, solicitudes de ausencia e informes."
+    },
+    "modules.items.timetable.name": {
+      "sourceHash": "e02ad6e51648c64f724383005480a19312ba2a0237a549dc6a263a3e7bc79990",
+      "value": "Horario"
+    },
+    "modules.items.timetable.description": {
+      "sourceHash": "433e7910240323c30dbf129afc2a5e11aa57723f89b0ed79b86eead8bf033c81",
+      "value": "Clases, profesores y aulas. El calendario sigue activo cuando esta opción está desactivada."
+    },
+    "modules.items.assessment.name": {
+      "sourceHash": "7808eeeb45dfa074e21b1b6b1be5edfca205495c2b46df66ee1005e479948eaa",
+      "value": "Evaluación"
+    },
+    "modules.items.assessment.description": {
+      "sourceHash": "39edff94e8659d1f8dbcc2d82e7901c466fe2631fbe8bf1c72d05ffb268ca860",
+      "value": "Notas, resultados y boletines de notas."
+    },
+    "modules.items.fees.name": {
+      "sourceHash": "6d80486cc33a915c7f4e37a813aaef90930f1ed89057b2716fd71cd80ee8c046",
+      "value": "Tarifas"
+    },
+    "modules.items.fees.description": {
+      "sourceHash": "f9d4a6ecab32b056ca8d683e228249bca46a21bfc21f56415357cf332db57cc1",
+      "value": "Facturas, pagos, recibos y recordatorios."
+    },
+    "modules.items.announcements.name": {
+      "sourceHash": "fe02680f247961a1369a66f681f990ec1e4a8708a2e84871019a93a7287ae7dd",
+      "value": "Anuncios"
+    },
+    "modules.items.announcements.description": {
+      "sourceHash": "6db5d551a8be2d5474ef3961e2d2067b1d123370ef4a7a2b5c3174f710eaf797",
+      "value": "Noticias para el personal y las familias."
+    },
+    "modules.switchOn.title": {
+      "sourceHash": "a4056a056ca6b8c457c92e3fd89505dba16751e2dadd2cafa1cd1c134cd1a28b",
+      "value": "¿Activar {name}?"
+    },
+    "modules.switchOn.description": {
+      "sourceHash": "d70ccd110846bdfaee3700197dd51c00628e1532475e7143cb944a09a0701756",
+      "value": "Aparece en el menú para todas las personas con acceso. Los registros anteriores siguen ahí."
+    },
+    "modules.switchOn.action": {
+      "sourceHash": "6d30f572772294ac5b38930a9b1e28f5e62687b063c205e5d210c10899e92b55",
+      "value": "Encender"
+    },
+    "modules.switchOff.title": {
+      "sourceHash": "3029b9d21f874091c8d08d6c73b81145f27dace2322978c1141f134f667537d0",
+      "value": "¿Desactivar {name} para {school}?"
+    },
+    "modules.switchOff.description": {
+      "sourceHash": "01fcbe9d9518636373c592a17cebb30ea9249a12644fe0d7eba0dda7d865af51",
+      "value": "Nadie puede abrirlo, ni siquiera los familiares, y se rechazan los cambios que se intentan realizar en los dispositivos. No se borra nada."
+    },
+    "modules.switchOff.action": {
+      "sourceHash": "73b18d522ccefd29bfeac61be86760bfb154a4dd7e8b1bc5acd1285e0e7cc86d",
+      "value": "Apagar"
+    },
+    "modules.off.title": {
+      "sourceHash": "ea545766cd658b0fd1bdcb3a2b0a67c86e9a9557c46a5f145da18d5e9bbbf2c0",
+      "value": "{name} está desactivado"
+    },
+    "modules.off.description": {
+      "sourceHash": "0c70eb5627c9f7b7946478764eeac54dd2f24b76ee74aad2f0ddbb6f41f67178",
+      "value": "En tu centro educativo no se utiliza esto. Si lo necesitas, pregúntale a un administrador."
+    },
+    "modules.off.admin": {
+      "sourceHash": "d0b4168bfa69bb428035a68322a1a2b99f764d8e8c8d332283f25d0120b8a12d",
+      "value": "Tu centro educativo no utiliza esta función. Puedes volver a activarla; los registros siguen ahí."
+    },
+    "modules.off.open": {
+      "sourceHash": "a554e72f11da65f751a5114066ffc8dc54558e0c0c4b3726a4ca927c1ad26aea",
+      "value": "Módulos abiertos"
+    },
+    "nav.requests": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Solicitudes"
+    },
+    "apiErrors.REQUEST_TYPE_NOT_FOUND": {
+      "sourceHash": "67da2a44a32cead21fdbac2d9f77d5eff2a0ea77de97696a1e444ebfc1e40d55",
+      "value": "Esta solicitud ya no existe. Vuelve a cargar la página."
+    },
+    "apiErrors.REQUEST_TYPE_OFF": {
+      "sourceHash": "4da4a493a7e3a1eda4cce6433423a03407eb71fd70fd0da7d1d15b2e704a5c65",
+      "value": "Tu centro ya no utiliza este tipo de solicitud. Elige otra."
+    },
+    "apiErrors.REQUEST_TYPE_TAKEN": {
+      "sourceHash": "f712867772876d969334d9b3d45fa350c4eea282d5ce8db43d41fb61c6551738",
+      "value": "Ya existe una solicitud con ese nombre."
+    },
+    "apiErrors.REQUEST_NOT_FOUND": {
+      "sourceHash": "d16e65f7f595239757a57ebe8f99d2c71a39f1a24b49d2385c01faf2ed20163d",
+      "value": "Esta solicitud no existe o no va dirigida a ti."
+    },
+    "apiErrors.REQUEST_AMOUNT_MISSING": {
+      "sourceHash": "b0e09ffdf87a590902102a9c8dc15edf652431d0d6a55b9e7958b38029130687",
+      "value": "Este tipo de solicitud requiere indicar una cantidad."
+    },
+    "apiErrors.APPROVER_MISSING": {
+      "sourceHash": "485720309299fb839809a5fbf673237e95083b95fce28546e7b1e0ea77c11e14",
+      "value": "Nadie puede tomar una decisión en el paso {step}: el puesto está vacante o no hay nadie por encima de ti en el organigrama. Pregunta a un administrador."
+    },
+    "apiErrors.REQUEST_SETTLED": {
+      "sourceHash": "22deeb943d1ce725880d17fffc80575ad4fdf9672f7e1ddabd6d4e43badff6b4",
+      "value": "Esta solicitud ya se ha resuelto. Vuelve a cargar la página."
+    },
+    "apiErrors.REQUEST_NOT_YOURS": {
+      "sourceHash": "37b6d4c1b155f0aaf41de7ac8193f3dc388308b5560ab0f7d96ec87de9dff9f7",
+      "value": "Esta solicitud no te va a esperar."
+    },
+    "apiErrors.STAND_IN_NOT_FOUND": {
+      "sourceHash": "9720135f1f28334c31273f3f4a618302c13c95f8a830b70967b1a94b82aafaf8",
+      "value": "Elige a un compañero que aún pueda iniciar sesión."
+    },
+    "settings.tabs.requests": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Solicitudes"
+    },
+    "people.members.roleForm.countsIn": {
+      "sourceHash": "05ab508a0a21abb082107b47e8e546395b1576f72b5f6e08727b1d3781301854",
+      "value": "{role} cuenta en"
+    },
+    "people.members.roleForm.allTheirSchools": {
+      "sourceHash": "db58193241c574c20ea708b4e6f6113d5cef7da83f782ac48e18b6e41bf90fb0",
+      "value": "Todas sus escuelas"
+    },
+    "permissions.areas.requests": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Solicitudes"
+    },
+    "permissions.items.requests_manage": {
+      "sourceHash": "e4072d99e5942a26e4c2d385cfce12e3fa1a0cb204ea899f7112408816b45d4e",
+      "value": "Configurar solicitudes y verlas todas"
+    },
+    "permissions.notHere.title": {
+      "sourceHash": "314ac582f18491c02c625c96bc6c94cd09437970c09d0e182205126c0e2b4817",
+      "value": "En esta escuela no"
+    },
+    "permissions.notHere.description": {
+      "sourceHash": "7a06db7e20959698baeec2778c32323a9367218cb48e753f838a68dc02630d20",
+      "value": "Puedes abrirlo en otro de tus centros educativos. Selecciónalo en la barra de encabezado."
+    },
+    "audit.actions.requests_post": {
+      "sourceHash": "73f3770f9d7977d47b544756df650961a745761a57e7e019c3594eaff451fa05",
+      "value": "He enviado una solicitud"
+    },
+    "audit.actions.requests_decide_post": {
+      "sourceHash": "976f0a903aa5a7d039455dbe04bd82bb249a212a743c2d63ca8905960b94eab7",
+      "value": "Se ha resuelto una solicitud"
+    },
+    "audit.actions.requests_withdraw_post": {
+      "sourceHash": "7c022df068824d888209c11c1e8ba72ed004686cb2f5d102e697da1268101c4d",
+      "value": "He retirado una solicitud"
+    },
+    "audit.actions.requests_types_post": {
+      "sourceHash": "74a63d783f00664dd50351e342dfc806e365cd905fc4cf57d3d16432d508e840",
+      "value": "Se ha añadido un tipo de solicitud"
+    },
+    "audit.actions.requests_types_put": {
+      "sourceHash": "19c3030f4e83df002d02ed5f72d761e105c12f13a793febc277b059e11f568a9",
+      "value": "He modificado un tipo de solicitud"
+    },
+    "audit.actions.requests_types_delete": {
+      "sourceHash": "b349ec2c3f25f6f02d282689b7d91a483c9286e5e5837a6ddafd16ad31a2a81b",
+      "value": "Se ha eliminado un tipo de solicitud"
+    },
+    "toasts.done.requests_post.title": {
+      "sourceHash": "a73f99f6bfc81c3007f60d87ce8f8890ad270d5a25e1d02d0836fd0e91c8eb1e",
+      "value": "Solicitud enviada"
+    },
+    "toasts.done.requests_post.description": {
+      "sourceHash": "309d5ee99750f49af9f2a2ef9027812c48f8b2a369af4c8cdec691ba27c69f69",
+      "value": "Las personas encargadas de decidirlo reciben un correo electrónico."
+    },
+    "toasts.done.requests_decide_post_approved.title": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Aprobado"
+    },
+    "toasts.done.requests_decide_post_approved.description": {
+      "sourceHash": "af6059b4d684315b639d0fb79dc65c6ec5ac068c6a1e9c1d11c9de8ae938f49f",
+      "value": "{name} sigue adelante."
+    },
+    "toasts.done.requests_decide_post_declined.title": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Rechazado"
+    },
+    "toasts.done.requests_decide_post_declined.description": {
+      "sourceHash": "d20214dc7c853462502271547fd2155cd517ca7128674a899e870a190f1e2932",
+      "value": "La persona que ha hecho la pregunta recibirá tu comentario."
+    },
+    "toasts.done.requests_withdraw_post.title": {
+      "sourceHash": "2b54e5aec231062a9e7ec05be09b05edb5f8bbc43fcf6b9919bb4a2d37f0e1b3",
+      "value": "Solicitud retirada"
+    },
+    "toasts.done.requests_withdraw_post.description": {
+      "sourceHash": "15099b3dd25c5cd1e86f296a04661a3373d8c043a5184bf5ecde90710decf00a",
+      "value": "Ya no es posible resolver {name}."
+    },
+    "toasts.done.requests_types_post.title": {
+      "sourceHash": "671fd35afe80856b6d70bcf1e0262c60094e010d288ee7bda206c444dad2814c",
+      "value": "Se ha añadido «Kind»"
+    },
+    "toasts.done.requests_types_post.description": {
+      "sourceHash": "792a61507af7d410c9d54e6e04ebc5294afe41a4b44086994b5032e0f5e4be1a",
+      "value": "Ahora se puede enviar {name}."
+    },
+    "toasts.done.requests_types_put.title": {
+      "sourceHash": "0f058eb64f8ffde8f85592877c83386dbca2e394af40910d415b55fa5052fa39",
+      "value": "Tipo guardado"
+    },
+    "toasts.done.requests_types_put.description": {
+      "sourceHash": "623f4ab97c03273a89e7562a3ff80e5eaaae32e6dfa6b8e32995b22d9510bd7f",
+      "value": "Las nuevas solicitudes deben seguir estos pasos."
+    },
+    "toasts.done.requests_types_delete.title": {
+      "sourceHash": "9ca59afb1c56c4969ae83bdee1b1c368785266e1e50d12cbbde7c4d65e50cc76",
+      "value": "Tipo eliminado"
+    },
+    "toasts.done.requests_types_delete.description": {
+      "sourceHash": "7103e6b9c72b571e2ea32e4aa70be48d9353b508dc767743e428716ea6da2c78",
+      "value": "{name} ya no existe."
+    },
+    "toasts.done.requests_types_delete_off.title": {
+      "sourceHash": "48302a9c7dafd03d810d373b4e9c9fb4598b08788e0b439627b4e01d999e220e",
+      "value": "Tipo desactivado"
+    },
+    "toasts.done.requests_types_delete_off.description": {
+      "sourceHash": "175cdec73fcf2308ba0337a2bbb6ae326f9a7fb86ada8278b859403a3c7e80c0",
+      "value": "{name} ya se había utilizado anteriormente, por lo que sus solicitudes se mantienen."
+    },
+    "placeholders.requestTitle": {
+      "sourceHash": "e096b0fe0b6db69fe6cab16dd8933c2e8ad46e7787ce37d981921c07f8cc9b1f",
+      "value": "Por ejemplo: el autobús para la excursión al museo"
+    },
+    "placeholders.requestDetails": {
+      "sourceHash": "0f21552d4b7d508dc00b63db0bb0d70c0b25961963e6ca55aec6b04011d24ceb",
+      "value": "Qué, cuándo y por qué"
+    },
+    "placeholders.requestComment": {
+      "sourceHash": "5930244afa8b452e176862d6b0e1964838d3194ac89547090dc340d099a3ed0d",
+      "value": "¿Qué deberían saber?"
+    },
+    "placeholders.requestType": {
+      "sourceHash": "1679da493f1dcbf7b4f5dc7adab40de10d107e3b646228d287806ce727485693",
+      "value": "p. ej., Transporte"
+    },
+    "placeholders.requestTypeDescription": {
+      "sourceHash": "13de039dea77ccae8e89c6fca57100f7140011443917c4f78d9ea8061ab6b56d",
+      "value": "Cuándo utilizarlo"
+    },
+    "offline.discard.request": {
+      "sourceHash": "3ad84447b0dec927ef5ccdf7eb09812781c0ffcc8b5277604fa0010d99fa58ae",
+      "value": "Nadie ha visto esta solicitud todavía. No se puede recuperar."
+    },
+    "offline.requests.staff_request": {
+      "sourceHash": "5977ded363b218084c538878f7d774389364b7178275cb951a193733df870a19",
+      "value": "Nueva solicitud"
+    },
+    "modules.items.requests.name": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Solicitudes"
+    },
+    "modules.items.requests.description": {
+      "sourceHash": "192db8e5ce3a4803e269d5b2d9d662143a9b046667e9d1f19d8b0d91425c45b0",
+      "value": "Qué solicitan los empleados y quién lo aprueba."
+    },
+    "dashboardLayout.arrange": {
+      "sourceHash": "d557a972ab065e6c857dc0ee7e5ee2a21aa3c452bc962bcd5d86a3d465fbdd35",
+      "value": "Organizar"
+    },
+    "dashboardLayout.done": {
+      "sourceHash": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516",
+      "value": "Hecho"
+    },
+    "dashboardLayout.help": {
+      "sourceHash": "109b5978ebcb99d2e1ae5c17048baa554b7baf2b515562fbda82a7ebb51bb5f9",
+      "value": "Arrastra una ficha por su asa o utiliza las teclas de flecha. Solo tú ves este orden."
+    },
+    "dashboardLayout.hide": {
+      "sourceHash": "5ed0b712485723da207e208ff54a50d76df830ed6be5af9aad99e41d884f7962",
+      "value": "Ocultar {card}"
+    },
+    "dashboardLayout.hidden": {
+      "sourceHash": "070a2b47e9ecb7f3bde2f328ad3caed0ce6b89ceaba4a64027c9dc3c307c00a1",
+      "value": "Cartas ocultas"
+    },
+    "dashboardLayout.moveTo.top": {
+      "sourceHash": "45371d040e7771e96564ee6e2614c5f27699299f67948e253a8a843f5b38d8ca",
+      "value": "Mueve {card} a la parte superior"
+    },
+    "dashboardLayout.moveTo.bottom": {
+      "sourceHash": "5e8628f916d03a5a09b851baef19e7db5f5b3c8a6369795a8d5f0ed32cac027a",
+      "value": "Mueve {card} al final"
+    },
+    "dashboardLayout.moveTo.main": {
+      "sourceHash": "9e7f2d87150737b1a38dfe5484a091cca849bd62ee3ec4022546ccf6889ed600",
+      "value": "Mueve {card} a la columna ancha"
+    },
+    "dashboardLayout.moveTo.side": {
+      "sourceHash": "1ce2573b28fa20242c8701b4616190f781266d1cea01ff3898785a4e4124209b",
+      "value": "Mueve {card} a la columna estrecha"
+    },
+    "dashboardLayout.reset.title": {
+      "sourceHash": "9afb62cbb23c619a8fc58013bfe4d7b82a261b3c41afe11b5dd2095a495842d1",
+      "value": "¿Vuelves a poner las cartas en su sitio?"
+    },
+    "dashboardLayout.reset.description": {
+      "sourceHash": "5488f2792ac35120337aebbe24508223e03ae71026b0e2bcac9b27918a3b0e8d",
+      "value": "El panel de control recupera su orden habitual y vuelven a aparecer las tarjetas ocultas."
+    },
+    "dashboardLayout.reset.action": {
+      "sourceHash": "0fecd8ac35aec35dbef227d6a515076dd0ba10bc7ced3be213bc88f5ab047d1e",
+      "value": "Pedido normal"
+    },
+    "dashboardLayout.cards.kpis": {
+      "sourceHash": "85bdd0c65a7704d7ec9701bffbebccf204fe3cbc794b971e322055c03bb57e98",
+      "value": "Cifras clave"
+    },
+    "dashboardLayout.cards.fees": {
+      "sourceHash": "6d80486cc33a915c7f4e37a813aaef90930f1ed89057b2716fd71cd80ee8c046",
+      "value": "Tarifas"
+    },
+    "dashboardLayout.cards.analytics": {
+      "sourceHash": "f91cf6c6263dc0047d0d0acd5528bce972b6fd03d033a49276774a02b7b7dcb3",
+      "value": "Gráficos"
+    },
+    "dashboardLayout.cards.attendance": {
+      "sourceHash": "acbc59a1458e8f6f38265515cb96e6e45c736bb97a3f8d59c40e605e1e1e9512",
+      "value": "Las entradas de hoy"
+    },
+    "dashboardLayout.cards.academics": {
+      "sourceHash": "f0b929228eceecb2f08d236f3efbd057089d17d6875737080a11da2894b77454",
+      "value": "Año académico"
+    },
+    "dashboardLayout.cards.people": {
+      "sourceHash": "e5eddc80f55e32de5771b99ddf81306928c6ade097129fd8022f1edf98cb5572",
+      "value": "Personas e invitaciones"
+    },
+    "dashboardLayout.cards.account": {
+      "sourceHash": "e99154b6fa075a47b94e254441514979ad3a9f498b2a3bd8cc0838d51e8a1fa9",
+      "value": "Cuenta e institución"
+    },
+    "dashboardLayout.cards.birthdays": {
+      "sourceHash": "a0164f21d8741f56b3997fadc919869f6e24d7d2c2bf322b9a0b895d68c2d41c",
+      "value": "Cumpleaños"
+    },
+    "dashboardLayout.cards.setup": {
+      "sourceHash": "caafbdd8253146190f2725c3b059f2f71beb764c69b5e09565946e59f520b779",
+      "value": "Organización del colegio"
+    },
+    "dashboardLayout.cards.schools": {
+      "sourceHash": "af2e91296939b127fa0fec451894ce13292397008f69712a8437d87d42947fdf",
+      "value": "Centros educativos"
+    },
+    "dashboardLayout.cards.readiness": {
+      "sourceHash": "d53d98c1774966ba468529b735a17d59131becf86e929e1f143bc7f057a73a03",
+      "value": "Preparación"
+    },
+    "dashboardLayout.cards.devices": {
+      "sourceHash": "d223f894cb678848c23401d1c28644fe5cdc5a526d17c0d81a3876c98c12b35a",
+      "value": "Dispositivos conectados"
+    },
+    "dashboardLayout.cards.domains": {
+      "sourceHash": "74d8f5da55abb07ea43e497e2460986fc01a668607ec27d9d9e2651858b899d2",
+      "value": "Direcciones web"
+    },
+    "dashboardLayout.cards.shortcuts": {
+      "sourceHash": "1810407f5ab7093ccfd1338245353940472c80ace553bd9cdeb2b4767d271cb5",
+      "value": "Acciones rápidas"
+    },
+    "requests.title": {
+      "sourceHash": "ada27592c9578e9072b465934a474d7e2c7a3d057db04101550a3cd4ac93fb0d",
+      "value": "Solicitudes"
+    },
+    "requests.description": {
+      "sourceHash": "882d30627cb1c6afc0790e1f04648fbb98c8d8c3ba2d60143f98e3ef86686288",
+      "value": "Pide algo y acata la decisión de quien la tome."
+    },
+    "requests.new": {
+      "sourceHash": "5977ded363b218084c538878f7d774389364b7178275cb951a193733df870a19",
+      "value": "Nueva solicitud"
+    },
+    "requests.send": {
+      "sourceHash": "f6f4688ff23d50c67053963c251fa0ce64a925cf283537cf066b1f362cb9b778",
+      "value": "Enviar"
+    },
+    "requests.steps": {
+      "sourceHash": "1de3df70ddf4faab9d799e3c45ea53c465aae9fccacd7ac77d8e85435828e6dc",
+      "value": "Pasos"
+    },
+    "requests.decidedBy": {
+      "sourceHash": "33a2ab84fc8c59eae608a66fb3e8277c7c086f23dd2e9907668d67e5143e37c8",
+      "value": "Decidido por"
+    },
+    "requests.loadError": {
+      "sourceHash": "08dd915e3a9d08c5bd09e3aa164e9f3a62624378e87984af102fab6aad8ee6dd",
+      "value": "No se han podido cargar las solicitudes"
+    },
+    "requests.commentHelp": {
+      "sourceHash": "86cbb44c30fb87313065bb637c24baf0af8f3f0ac9106f4c045ce5262f276db6",
+      "value": "Es necesario cuando te niegas."
+    },
+    "requests.decideOnline": {
+      "sourceHash": "dfdda581ca579fbbeeb4c9108f9229297a805687105fe2addfc44a76f309377d",
+      "value": "Para tomar una decisión hay que consultar Internet, porque puede que otra persona ya la haya tomado."
+    },
+    "requests.boxes.mine": {
+      "sourceHash": "5652aead17dbaeafcdbcc1c6a5959bd4e9c9da31d97722218d3c672bbff7ccb7",
+      "value": "Mis peticiones"
+    },
+    "requests.boxes.decide": {
+      "sourceHash": "65862a62e40d3037b5a3b0dd2c2628ce92222d089397a61af23e960a0c2a540b",
+      "value": "Decidir"
+    },
+    "requests.boxes.all": {
+      "sourceHash": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+      "value": "Todo"
+    },
+    "requests.fields.type": {
+      "sourceHash": "f5387f9bb6ed70315a77fdcb9335facc27a9bf241f35955bd2755c55e0c016c7",
+      "value": "Tipo"
+    },
+    "requests.fields.title": {
+      "sourceHash": "eadedf2df34d0b2055da73f582c51f346b2e4c974eb40eb0ec95d2ecfbdcd107",
+      "value": "¿Qué pides?"
+    },
+    "requests.fields.details": {
+      "sourceHash": "45989de49fb7f66dfe17a8fc26f3a02c7abcd74f7e8e6cf9f39fa0e3775780df",
+      "value": "Detalles"
+    },
+    "requests.fields.comment": {
+      "sourceHash": "44f5e3fbec57be75ebfb2e42caf7f5ee1542f84748a0380b6f20238c4a257e1b",
+      "value": "Comentario"
+    },
+    "requests.columns.title": {
+      "sourceHash": "59f03d642b41e22f4575061e817f9e87c3ced5a0e77d5c92364bd45b7f90d0c9",
+      "value": "Solicitud"
+    },
+    "requests.columns.amount": {
+      "sourceHash": "49e96d7cdf58069cc793555324e2226642f2f7f8bfff4cebe0c11a61eecef60a",
+      "value": "Importe"
+    },
+    "requests.columns.sent": {
+      "sourceHash": "c16bc82bf1f04ede04d1bc0bdf714b1a2e523ac5fa06fee7b9466c6d2d54af1e",
+      "value": "Enviado"
+    },
+    "requests.columns.from": {
+      "sourceHash": "218197693424e0154cefc0af31aed96c084b987e08136e91d5528ddbb5461e24",
+      "value": "De"
+    },
+    "requests.statuses.pending": {
+      "sourceHash": "6e293a8c009e001103199768f7bcbea1729c59f9fc1ef2748958757f47ab99ed",
+      "value": "Esperando"
+    },
+    "requests.statuses.approved": {
+      "sourceHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+      "value": "Aprobado"
+    },
+    "requests.statuses.declined": {
+      "sourceHash": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "value": "Rechazado"
+    },
+    "requests.statuses.withdrawn": {
+      "sourceHash": "00c0b03fcfa2ac02fc0be8f640ccb282dc899197395335c38f2051f36f25d98b",
+      "value": "Retirado"
+    },
+    "requests.approvers.manager": {
+      "sourceHash": "e389abb76b89ce7366251265af90aaf8214abd9d0f8c73b44d3ce73473c485a5",
+      "value": "A quién rinde cuentas el remitente"
+    },
+    "requests.approvers.position": {
+      "sourceHash": "d25cbb68c05be6cab0ee6054f270d7e805399063453620f0d9abfa3ff42aaec9",
+      "value": "Un puesto"
+    },
+    "requests.approvers.role": {
+      "sourceHash": "bea1ab70b127003b49de986bb4699f0e77f4278e7b6bb751179d1b19014d19b7",
+      "value": "Un papel"
+    },
+    "requests.approvers.person": {
+      "sourceHash": "94d7f303df8753cfb8d1863fb5d83005956a9e331ac3ff37658581b33cb3425b",
+      "value": "Una persona"
+    },
+    "requests.approvers.missing": {
+      "sourceHash": "c9de2cccd026837971585fc74a5806e8014b607f79a71e144bfe639a2c9c2e5d",
+      "value": "Ya no se elige"
+    },
+    "requests.decided.approved": {
+      "sourceHash": "e1a7e9f4c765a64ce9ef760291b88348abd1997834fa1dd08953b29d747e5c3e",
+      "value": "Aprobado por {name} el {date}"
+    },
+    "requests.decided.declined": {
+      "sourceHash": "5222ca0e797ff2ef15e7b29e7addf0479710c51032ad71bf298a37a0bc69ab01",
+      "value": "Rechazado por {name} el {date}"
+    },
+    "requests.approve.title": {
+      "sourceHash": "cf4e8cb79acaa945d5b193ad3e41c2643c2cbe4c408f32f339a1c344a883136f",
+      "value": "¿Aprobar «{title}»?"
+    },
+    "requests.approve.description": {
+      "sourceHash": "3e2d88c8582c1af897842e3fc1636529375b7562f8b4a9bf59e7ac86a23180bd",
+      "value": "Se pasa al siguiente paso, o bien {name} recibe la notificación de que se ha aprobado."
+    },
+    "requests.approve.action": {
+      "sourceHash": "6007acbe30b2cd98703e83350ea665c06009fcd51f26dd73b309294235f45f21",
+      "value": "Aprobar"
+    },
+    "requests.decline.title": {
+      "sourceHash": "101d51cdf741f5f95db4c0a403a6e3da8a26e1707b9d4b6bf1388b32973d7aa7",
+      "value": "¿Rechazar «{title}»?"
+    },
+    "requests.decline.description": {
+      "sourceHash": "b7157d66038edb892050fba263bf0f967b3fdeb3fabfcabadb508deb8f88afa0",
+      "value": "{name} recibe tu comentario por correo electrónico. Esta acción no se puede deshacer."
+    },
+    "requests.decline.action": {
+      "sourceHash": "a2d285b352873457207a34a015267524bb4613c3e8c961c8998da4e08e0d5745",
+      "value": "Descenso"
+    },
+    "requests.withdraw.title": {
+      "sourceHash": "ec9ad1188a6bba3dc0c68251ef6979adadd0de4694889441f675478ae921d6dd",
+      "value": "¿Recuperar «{title}»?"
+    },
+    "requests.withdraw.description": {
+      "sourceHash": "9f5f95bbcac7c246323199bfdac768ed7e13bcbe774aa7fabeb5bc8c68c85bb3",
+      "value": "Ya nadie puede decidirlo. Puedes enviar uno nuevo."
+    },
+    "requests.withdraw.action": {
+      "sourceHash": "7d2a64f5083a730859bd43bbf0d29c4a3c8b337304c21ba4dd90cb37618e07c4",
+      "value": "Recuperar"
+    },
+    "requests.empty.mine": {
+      "sourceHash": "7506c3195c114e5282d19d2aec2af5c34f0cd0943dac3b046144454362f7847a",
+      "value": "Todavía no has pedido nada"
+    },
+    "requests.empty.decide": {
+      "sourceHash": "b15c30758393922da7e43bd4cdcae57cf049fef4def914fa35c640c77dab969b",
+      "value": "Nada te espera"
+    },
+    "requests.empty.all": {
+      "sourceHash": "beeb1f954807e8a8a8d2c907373ac1bfc07e6f229fcef6f7df968a16742910ce",
+      "value": "Aún no hay solicitudes"
+    },
+    "requests.empty.description": {
+      "sourceHash": "5cc02ce67c270b776eb6d357d83e1e75d2cb1ac7cd773916f20a5537aa9bae47",
+      "value": "Las solicitudes aparecen aquí junto con la persona encargada de resolverlas."
+    },
+    "requests.empty.noTypes": {
+      "sourceHash": "5d69e30c71e1404844c28b68c8da76509bb48d4a39248b3442d6bfd9a13a6ccb",
+      "value": "Tu centro aún no ha configurado ningún tipo de solicitud."
+    },
+    "requests.empty.noTypesAdmin": {
+      "sourceHash": "4e1cfaa94166ee463b82d774b73afa042bf1836fcff90a72fa2c1b96c2eb6087",
+      "value": "Añade los tipos de solicitudes que pueden enviar los usuarios y quién las resuelve."
+    },
+    "requests.empty.setup": {
+      "sourceHash": "7530db17d6242312f2097c96d08c7582253b3cf54fbce52fb4c3a0b6e2e0be56",
+      "value": "Configurar solicitudes"
+    },
+    "requests.standIn.open": {
+      "sourceHash": "4222e285f719495d5f05dfa23196873121e54f61205de72d34bf72373a766a4f",
+      "value": "Mientras esté fuera"
+    },
+    "requests.standIn.title": {
+      "sourceHash": "4222e285f719495d5f05dfa23196873121e54f61205de72d34bf72373a766a4f",
+      "value": "Mientras esté fuera"
+    },
+    "requests.standIn.description": {
+      "sourceHash": "60a2c9722f88d33d9dfe2790a89067c77ffcbda65fae8b37f687bc14bbb11714",
+      "value": "Elige a un compañero que pueda decidir sobre las solicitudes en tu lugar."
+    },
+    "requests.standIn.loadError": {
+      "sourceHash": "db290cda5a16989dc79ae2a9b66ac196f210c7d098ce8532a3d7f175e49aba28",
+      "value": "No se ha podido cargar esto"
+    },
+    "requests.standIn.person": {
+      "sourceHash": "ff1948db56e44c20259e1e8aec47f16a6fd0182101a0c55be9d470fcb2a7fc90",
+      "value": "Compañero de trabajo"
+    },
+    "requests.standIn.to": {
+      "sourceHash": "7caf856e8015823f6e194f9886fb55a4b49565f8bf81b0f2e54ea3d92e4dd096",
+      "value": "Hasta que"
+    },
+    "requests.standIn.now": {
+      "sourceHash": "47a20e56ed709bfbc6289a003e57f43a0be3929c60ae91f57aae6bc25e21cce8",
+      "value": "{name} elige por ti entre {from} y {to}."
+    },
+    "requests.standIn.end.title": {
+      "sourceHash": "1873abb8a5c58520080f3f22b89d9d052dda79a286e77526d1f08ed0e0f20c8f",
+      "value": "¿Quieres evitar que {name} decida por ti?"
+    },
+    "requests.standIn.end.description": {
+      "sourceHash": "e1fc55214a1429ec00a730ebfb7649ad8b95d2886054c2baf502002f33aea199",
+      "value": "Las solicitudes vuelven a estar a la espera de ti."
+    },
+    "requests.standIn.end.action": {
+      "sourceHash": "a3742bd658314fd86f0454d019453d8af9237015918c9ceb196c5a85332f5e3e",
+      "value": "Acaba con esto"
+    },
+    "requests.standIn.from": {
+      "sourceHash": "218197693424e0154cefc0af31aed96c084b987e08136e91d5528ddbb5461e24",
+      "value": "De"
+    },
+    "requests.types.title": {
+      "sourceHash": "3cc5f3be99032e36b4b07a4befa5b0bceca8843b25c1a4250eb09340cb109606",
+      "value": "Tipos de solicitudes"
+    },
+    "requests.types.intro": {
+      "sourceHash": "16e005ab570b32e9295dec9ce745dad2e4c4a68549238c0faf6f2644ab48e946",
+      "value": "Qué se puede solicitar y quién lo decide."
+    },
+    "requests.types.add": {
+      "sourceHash": "7084ba85f5069dd3bdb335947a32a0a7307539d24fd7e6d7939fdea801f817d8",
+      "value": "Añadir un tipo"
+    },
+    "requests.types.edit": {
+      "sourceHash": "4a5768f525bedad1c981d21a8660ee2aeeb612d98e8c028bec927dea0ff5da62",
+      "value": "Editar tipo"
+    },
+    "requests.types.description": {
+      "sourceHash": "526e0087cc3f254d9f86f6c7d8e23d954c4dfda2b312efc29194ae8a860106ba",
+      "value": "Descripción"
+    },
+    "requests.types.asksAmount": {
+      "sourceHash": "5446762b787dd61a2fa55379eab6382173841f0cc0e9165836b9158defe5144a",
+      "value": "Solicita una cantidad"
+    },
+    "requests.types.asksAmountHelp": {
+      "sourceHash": "c16ee9bad77da3714348ed8f0368057c10663ae11b657303da0badef8e5b01c4",
+      "value": "Solo se puede solicitar un incremento a partir de una cantidad determinada."
+    },
+    "requests.types.active": {
+      "sourceHash": "750af77aa42eea62726061b574cf8ab011cf3f7f60926532aad4b0da028ed046",
+      "value": "En uso"
+    },
+    "requests.types.activeHelp": {
+      "sourceHash": "4e7ace6f0e9956d6cb8fed2c874cac3ea12dc632024c53c6b68b79af491cd07f",
+      "value": "Desconéctalo para que no se generen más."
+    },
+    "requests.types.off": {
+      "sourceHash": "e5c557a8f88f10ef910993085485b620d4e4049271d9b2d4d08eba7788246784",
+      "value": "No se utiliza"
+    },
+    "requests.types.stepsHelp": {
+      "sourceHash": "c18a8fbd4c786a03b3fd8a171b746286a7f5ee8c7e928394334c4ec05fb41526",
+      "value": "Uno tras otro. Cualquiera de los participantes en un paso puede decidirlo, pero nunca la persona que lo ha pedido."
+    },
+    "requests.types.decidedBy": {
+      "sourceHash": "9cf723f0236402cf60d27330be48158dba877ee8ff6dceeabcb80a960815b510",
+      "value": "¿Quién decide el paso {number}?"
+    },
+    "requests.types.addStep": {
+      "sourceHash": "839bd5e01e3a04602d29e4ff909f14ec32bb68799c3b25823c04852e8be735d7",
+      "value": "Añadir paso"
+    },
+    "requests.types.removeStep": {
+      "sourceHash": "156594f7b7316575ec58268d045b3b3d5f5a8a51e5275f17340ac78619098287",
+      "value": "Eliminar el paso {number}"
+    },
+    "requests.types.oneForAll": {
+      "sourceHash": "2cbb6993e64100c81353b6b6f385b39e86afc34b0fc80e7688a14f97364f0786",
+      "value": "Deja en blanco el valor de un paso, para que también se aprueben las solicitudes pequeñas."
+    },
+    "requests.types.stepFrom": {
+      "sourceHash": "3088422e11e50c1efdaf76c1901b31c26cb02a647a761a82ab7f4755e5e7dff5",
+      "value": "{name} (de {amount})"
+    },
+    "requests.types.loadError": {
+      "sourceHash": "cf3768a002fb871844937719cdd4bad68a79e723ec676b3bbf8fd93229160bb1",
+      "value": "No se han podido cargar los tipos de solicitudes"
+    },
+    "requests.types.empty.title": {
+      "sourceHash": "b02267bcc9b206b1d9364dab8e3483187c4b70cd026bd9f83a15d7720d336704",
+      "value": "Aún no hay solicitudes de ningún tipo"
+    },
+    "requests.types.empty.description": {
+      "sourceHash": "8c5d7731c5d7ca6b81778f695e2b9abe3d3a81369b8e3e22116086e68407df5d",
+      "value": "Empieza por una, como «Transporte», «Reparaciones» o «Material de oficina»."
+    },
+    "requests.types.delete.title": {
+      "sourceHash": "a4b982a9e0bc24133bce18717f9db74bd70095b79c24ee45c57a8194fb727d4d",
+      "value": "¿Desea eliminar {name}?"
+    },
+    "requests.types.delete.description": {
+      "sourceHash": "304d9bf52f73fc2bc2c096a716ccc0affd6155f07d0743dd2263787d40892ffd",
+      "value": "Si se ha utilizado anteriormente, solo se ha desactivado, por lo que sus solicitudes siguen vigentes."
+    },
+    "requests.types.from": {
+      "sourceHash": "4ab486c91919e53d923332cccbf4118a898c100bef58f63a49702e276157e0d4",
+      "value": "Solo a partir de esta cantidad"
+    },
+    "requests.approvers.yours": {
+      "sourceHash": "2765078eedc4f91d7e7deefabaed4ba036c75a8c2e4ccf0266e83339b557863f",
+      "value": "A quién debes rendir cuentas"
     }
   }
 }

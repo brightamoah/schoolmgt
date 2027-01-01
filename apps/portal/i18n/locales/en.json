@@ -145,7 +145,8 @@
     "organisation": "Organogram",
     "audit": "Audit log",
     "setup": "Excel setup",
-    "announcements": "Announcements"
+    "announcements": "Announcements",
+    "requests": "Requests"
   },
   "home": {
     "hero": {
@@ -1421,7 +1422,18 @@
     "LEARNER_CHANGED": "Someone else changed this learner while you were working. Load the record again to see it.",
     "LEARNER_ALREADY_ADDED": "This learner is already at the school. Open them in the list to change something.",
     "GUARDIAN_CHANGED": "Someone else changed this guardian while you were working. Load the page again to see it.",
-    "DEVICE_NOT_FOUND": "This device is no longer in the list. Load the page again."
+    "DEVICE_NOT_FOUND": "This device is no longer in the list. Load the page again.",
+    "MODULE_OFF": "Your school has switched this part of the system off.",
+    "MODULE_NOT_ALLOWED": "This is not included for your organisation. Ask the system owner.",
+    "REQUEST_TYPE_NOT_FOUND": "This kind of request no longer exists. Load the page again.",
+    "REQUEST_TYPE_OFF": "Your school no longer uses this kind of request. Choose another one.",
+    "REQUEST_TYPE_TAKEN": "There is already a kind of request with this name.",
+    "REQUEST_NOT_FOUND": "This request does not exist, or it is not for you.",
+    "REQUEST_AMOUNT_MISSING": "This kind of request needs an amount.",
+    "APPROVER_MISSING": "Nobody can decide step {step}: the position is empty, or nobody is above you in the organogram. Ask an administrator.",
+    "REQUEST_SETTLED": "This request was settled in the meantime. Load the page again.",
+    "REQUEST_NOT_YOURS": "This request does not wait for you.",
+    "STAND_IN_NOT_FOUND": "Choose a colleague who can still sign in."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -1495,7 +1507,9 @@
       "attendance": "Attendance",
       "assessment": "Assessment",
       "invoices": "Invoices",
-      "offline": "Offline"
+      "offline": "Offline",
+      "modules": "Modules",
+      "requests": "Requests"
     },
     "profile": {
       "title": "Profile",
@@ -2516,7 +2530,9 @@
         "role": "Main role",
         "customRoles": "Extra roles",
         "customRolesHint": "Permissions are added to the main role.",
-        "customRolesPlaceholder": "No extra roles"
+        "customRolesPlaceholder": "No extra roles",
+        "countsIn": "{role} counts in",
+        "allTheirSchools": "All their schools"
       },
       "range": "{from}–{to} of {total}",
       "loadError": "People could not be loaded.",
@@ -3790,7 +3806,8 @@
       "organisation": "Organogram",
       "schedule": "Schedule",
       "audit": "Audit log",
-      "announcements": "Announcements"
+      "announcements": "Announcements",
+      "requests": "Requests"
     },
     "items": {
       "settings_manage": "Manage school settings",
@@ -3816,7 +3833,12 @@
       "organisation_manage": "Change positions and who holds them",
       "schedule_manage": "Plan timetables and activities",
       "audit_view": "See and export the audit log",
-      "announcements_manage": "Write announcements to staff and families"
+      "announcements_manage": "Write announcements to staff and families",
+      "requests_manage": "Set up requests and see all of them"
+    },
+    "notHere": {
+      "title": "Not in this school",
+      "description": "You can open this in another of your schools. Choose it in the header."
     }
   },
   "fees": {
@@ -4823,7 +4845,15 @@
       "fees_receipts_reserve_post": "Set receipt numbers aside for a device",
       "fees_receipts_release_post": "Gave back receipt numbers of a device",
       "people_devices_delete": "Cleared a device",
-      "people_devices_put": "Changed health notes on a device"
+      "people_devices_put": "Changed health notes on a device",
+      "admin_institutions_modules_put": "Changed a school's modules",
+      "platform_schools_modules_put": "Changed what the schools may use",
+      "requests_post": "Sent a request",
+      "requests_decide_post": "Decided a request",
+      "requests_withdraw_post": "Took back a request",
+      "requests_types_post": "Added a kind of request",
+      "requests_types_put": "Changed a kind of request",
+      "requests_types_delete": "Removed a kind of request"
     },
     "exportLimitTitle": "The export is incomplete",
     "details": "What was recorded for this change."
@@ -5601,6 +5631,46 @@
       "people_devices_put_stopped": {
         "title": "Health notes stopped",
         "description": "They are removed from the device of {name} when it has internet."
+      },
+      "admin_institutions_modules_put": {
+        "title": "Modules changed",
+        "description": "{name} now uses what you chose. Others see it within a minute."
+      },
+      "platform_schools_modules_put": {
+        "title": "Modules changed",
+        "description": "{name} follows within a minute."
+      },
+      "requests_post": {
+        "title": "Request sent",
+        "description": "The people who decide it get an email."
+      },
+      "requests_decide_post_approved": {
+        "title": "Approved",
+        "description": "{name} moves on."
+      },
+      "requests_decide_post_declined": {
+        "title": "Declined",
+        "description": "The person who asked gets your comment."
+      },
+      "requests_withdraw_post": {
+        "title": "Request taken back",
+        "description": "{name} can no longer be decided."
+      },
+      "requests_types_post": {
+        "title": "Kind added",
+        "description": "People can now send {name}."
+      },
+      "requests_types_put": {
+        "title": "Kind saved",
+        "description": "New requests follow these steps."
+      },
+      "requests_types_delete": {
+        "title": "Kind deleted",
+        "description": "{name} is gone."
+      },
+      "requests_types_delete_off": {
+        "title": "Kind switched off",
+        "description": "{name} was used before, so its requests stay."
       }
     },
     "failed": {
@@ -5751,7 +5821,12 @@
     "subjectsTaught": "e.g. Mathematics, Integrated Science",
     "classesTaught": "e.g. JHS 1 A, JHS 2 B",
     "staffMany": "Choose one or more people",
-    "minutes": "e.g. 40"
+    "minutes": "e.g. 40",
+    "requestTitle": "e.g. Bus for the museum trip",
+    "requestDetails": "What, when and why",
+    "requestComment": "What should they know?",
+    "requestType": "e.g. Transport",
+    "requestTypeDescription": "When to use it"
   },
   "confirm": {
     "confirm": {
@@ -5918,6 +5993,20 @@
         "description": "Correct anything that is wrong. The school is created and its administrator gets an email to join.",
         "action": "Approve and create",
         "review": "Review and approve"
+      },
+      "modules": {
+        "title": "Modules",
+        "description": "What the schools of this customer may use. Each school then chooses from these.",
+        "allow": {
+          "title": "Allow {name} for {school}?",
+          "description": "Its schools can use it again, as they had it set before.",
+          "action": "Allow"
+        },
+        "block": {
+          "title": "Stop {name} for {school}?",
+          "description": "It closes in every school of this customer within a minute. Nothing is deleted.",
+          "action": "Stop it"
+        }
       }
     }
   },
@@ -6300,7 +6389,8 @@
       "school_suspended": "Suspended a school",
       "school_reopened": "Opened a school again",
       "request_approved": "Approved a request",
-      "request_declined": "Declined a request"
+      "request_declined": "Declined a request",
+      "school_modules": "Changed a customer's modules"
     }
   },
   "requestSchool": {
@@ -6421,7 +6511,8 @@
       "action": "Discard",
       "payment": "The school never received this payment. If you were given the money, record it again: the receipt you gave out is not valid without it.",
       "admission": "The school never received this learner, and they cannot be brought back.",
-      "admissionPaid": "The school never received this learner. 1 payment recorded for them on this device goes too. | The school never received this learner. {count} payments recorded for them on this device go too."
+      "admissionPaid": "The school never received this learner. 1 payment recorded for them on this device goes too. | The school never received this learner. {count} payments recorded for them on this device go too.",
+      "request": "Nobody has seen this request yet. It cannot be brought back."
     },
     "pin": {
       "section": "PIN for this device",
@@ -6513,7 +6604,8 @@
       "learner_photo": "New photo",
       "announcement": "New announcement",
       "invoice": "New invoice",
-      "results": "Results to publish"
+      "results": "Results to publish",
+      "staff_request": "New request"
     },
     "onItsWay": {
       "title": "Already being sent",
@@ -6538,6 +6630,226 @@
       "title": "Change the school without saving?",
       "description": "Your unsaved changes on this page will be lost.",
       "confirm": "Change anyway"
+    }
+  },
+  "birthdays": {
+    "title": "Birthdays",
+    "month": "Whole month",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "staff": "Staff",
+    "turns": "turns {age}",
+    "noneSoon": "No birthdays in the next two weeks.",
+    "none": "No birthdays this month",
+    "noneDescription": "Birthdays show once a date of birth is filled in.",
+    "more": "1 more in the next two weeks | {count} more in the next two weeks",
+    "loadError": "Birthdays could not be loaded",
+    "dateOfBirth": "Date of birth",
+    "privacy": "Colleagues see the day and month, never the year.",
+    "groups": {
+      "all": "Everyone",
+      "learner": "Learners",
+      "staff": "Staff"
+    }
+  },
+  "modules": {
+    "title": "Modules",
+    "description": "What {school} uses. Switching something off hides it for everyone here; its records stay.",
+    "always": "Academics, people, learners and the calendar are always on.",
+    "blocked": "Not included for your organisation. Ask the system owner.",
+    "loadError": "Modules could not be loaded",
+    "items": {
+      "admissions": {
+        "name": "Admissions",
+        "description": "Intakes, online applications, offers and enrolment."
+      },
+      "attendance": {
+        "name": "Attendance",
+        "description": "Registers, absence requests and reports."
+      },
+      "timetable": {
+        "name": "Timetable",
+        "description": "Lessons, teachers and rooms. The calendar stays when this is off."
+      },
+      "assessment": {
+        "name": "Assessment",
+        "description": "Marks, results and report cards."
+      },
+      "fees": {
+        "name": "Fees",
+        "description": "Invoices, payments, receipts and reminders."
+      },
+      "announcements": {
+        "name": "Announcements",
+        "description": "News for staff and families."
+      },
+      "requests": {
+        "name": "Requests",
+        "description": "What staff ask for, and who approves it."
+      }
+    },
+    "switchOn": {
+      "title": "Switch on {name}?",
+      "description": "It appears in the menu for everyone with access. Earlier records are still there.",
+      "action": "Switch on"
+    },
+    "switchOff": {
+      "title": "Switch off {name} for {school}?",
+      "description": "Nobody can open it, families included, and changes waiting on devices are refused. Nothing is deleted.",
+      "action": "Switch off"
+    },
+    "off": {
+      "title": "{name} is switched off",
+      "description": "Your school does not use this. Ask an administrator if you need it.",
+      "admin": "Your school does not use this. You can switch it on again; its records are still there.",
+      "open": "Open modules"
+    }
+  },
+  "dashboardLayout": {
+    "arrange": "Arrange",
+    "done": "Done",
+    "help": "Drag a card by its handle, or use the arrow keys. Only you see this order.",
+    "hide": "Hide {card}",
+    "hidden": "Hidden cards",
+    "moveTo": {
+      "top": "Move {card} to the top",
+      "bottom": "Move {card} to the bottom",
+      "main": "Move {card} to the wide column",
+      "side": "Move {card} to the narrow column"
+    },
+    "reset": {
+      "title": "Put the cards back?",
+      "description": "The dashboard gets its normal order, and hidden cards return.",
+      "action": "Normal order"
+    },
+    "cards": {
+      "kpis": "Key figures",
+      "fees": "Fees",
+      "analytics": "Charts",
+      "attendance": "Today's registers",
+      "academics": "Academic year",
+      "people": "People and invitations",
+      "account": "Account and institution",
+      "birthdays": "Birthdays",
+      "setup": "School setup",
+      "schools": "Schools",
+      "readiness": "Readiness",
+      "devices": "Signed-in devices",
+      "domains": "Web addresses",
+      "shortcuts": "Quick actions"
+    }
+  },
+  "requests": {
+    "title": "Requests",
+    "description": "Ask for something and follow who decides it.",
+    "new": "New request",
+    "send": "Send",
+    "steps": "Steps",
+    "decidedBy": "Decided by",
+    "loadError": "Requests could not be loaded",
+    "commentHelp": "Needed when you decline.",
+    "decideOnline": "Deciding needs internet, because somebody else may have decided already.",
+    "boxes": {
+      "mine": "My requests",
+      "decide": "To decide",
+      "all": "All"
+    },
+    "fields": {
+      "type": "Kind",
+      "title": "What do you ask for?",
+      "details": "Details",
+      "comment": "Comment"
+    },
+    "columns": {
+      "title": "Request",
+      "amount": "Amount",
+      "sent": "Sent",
+      "from": "From"
+    },
+    "statuses": {
+      "pending": "Waiting",
+      "approved": "Approved",
+      "declined": "Declined",
+      "withdrawn": "Withdrawn"
+    },
+    "approvers": {
+      "manager": "Who the sender reports to",
+      "position": "A position",
+      "role": "A role",
+      "person": "A person",
+      "missing": "Not chosen any more",
+      "yours": "Who you report to"
+    },
+    "decided": {
+      "approved": "Approved by {name} on {date}",
+      "declined": "Declined by {name} on {date}"
+    },
+    "approve": {
+      "title": "Approve “{title}”?",
+      "description": "It goes to the next step, or {name} hears that it is approved.",
+      "action": "Approve"
+    },
+    "decline": {
+      "title": "Decline “{title}”?",
+      "description": "{name} gets your comment by email. This cannot be undone.",
+      "action": "Decline"
+    },
+    "withdraw": {
+      "title": "Take back “{title}”?",
+      "description": "Nobody can decide it any more. You can send a new one.",
+      "action": "Take back"
+    },
+    "empty": {
+      "mine": "You have not asked for anything yet",
+      "decide": "Nothing waits for you",
+      "all": "No requests yet",
+      "description": "Requests appear here with who decides them.",
+      "noTypes": "Your school has not set up any kinds of requests yet.",
+      "noTypesAdmin": "Add the kinds of requests people can send, and who decides them.",
+      "setup": "Set up requests"
+    },
+    "standIn": {
+      "open": "While I'm away",
+      "title": "While I'm away",
+      "description": "Choose a colleague who can decide requests in your place.",
+      "loadError": "This could not be loaded",
+      "person": "Colleague",
+      "to": "Until",
+      "now": "{name} decides for you from {from} to {to}.",
+      "end": {
+        "title": "Stop {name} from deciding for you?",
+        "description": "Requests only wait for you again.",
+        "action": "End it"
+      },
+      "from": "From"
+    },
+    "types": {
+      "title": "Kinds of requests",
+      "intro": "What people can ask for, and who decides it.",
+      "add": "Add a kind",
+      "edit": "Edit kind",
+      "description": "Description",
+      "asksAmount": "Asks for an amount",
+      "asksAmountHelp": "A step can then be asked only from an amount on.",
+      "active": "In use",
+      "activeHelp": "Switch off to stop new ones.",
+      "off": "Not in use",
+      "stepsHelp": "One after the other. Any one of the people in a step can decide it, never the person who asked.",
+      "decidedBy": "Who decides step {number}",
+      "addStep": "Add step",
+      "removeStep": "Remove step {number}",
+      "oneForAll": "Leave the amount of one step empty, so small requests are decided too.",
+      "stepFrom": "{name} (from {amount})",
+      "loadError": "The kinds of requests could not be loaded",
+      "empty": {
+        "title": "No kinds of requests yet",
+        "description": "Start with one, such as Transport, Repairs or Stationery."
+      },
+      "delete": {
+        "title": "Delete {name}?",
+        "description": "If it was used before, it is only switched off, so its requests stay."
+      },
+      "from": "Only from this amount"
     }
   }
 }

@@ -2,6 +2,7 @@ export {
   acrossSchools,
   createDatabase,
   forSchools,
+  readSchoolScope,
   resolveDatabase,
   setConsoleContext,
   setSchoolScope,

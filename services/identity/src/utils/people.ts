@@ -116,6 +116,7 @@ type MemberRow = {
     status: "invited" | "active" | "disabled";
     createdAt: Date;
     institutionIds: string[];
+    dateOfBirth: string | null;
   })[];
 };
 
@@ -135,6 +136,7 @@ export function toMember(row: MemberRow): Member | null {
     email_verified: row.emailVerifiedAt !== null,
     last_login_at: row.lastLoginAt?.toISOString() ?? null,
     joined_at: membership.createdAt.toISOString(),
+    date_of_birth: membership.dateOfBirth,
   };
 }
 
