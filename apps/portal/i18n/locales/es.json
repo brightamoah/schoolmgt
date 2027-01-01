@@ -107,6 +107,7 @@
     "showLess": "Mostrar menos"
   },
   "nav": {
+    "home": "Inicio",
     "dashboard": "Panel",
     "changePassword": "Cambiar contraseña",
     "mailSettings": "Correo del centro",
@@ -377,6 +378,101 @@
           }
         }
       }
+    },
+    "showcase": {
+      "switcherLabel": "Explorar vistas del espacio",
+      "quickJump": "Ir a…",
+      "offlineReady": "Listo sin conexión",
+      "tabs": {
+        "overview": "Resumen",
+        "attendance": "Asistencia",
+        "fees": "Cuotas",
+        "family": "Familia"
+      },
+      "nav": {
+        "academics": "Académico",
+        "assessment": "Evaluación",
+        "schedule": "Horario"
+      },
+      "overview": {
+        "metrics": {
+          "learners": {
+            "label": "Estudiantes",
+            "meta": "Activos este periodo"
+          },
+          "attendance": {
+            "label": "Asistencia",
+            "meta": "+0,6 % esta semana"
+          },
+          "fees": {
+            "label": "Cuotas cobradas",
+            "meta": "Facturación T1"
+          },
+          "classes": {
+            "label": "Clases",
+            "meta": "Todas cubiertas"
+          }
+        },
+        "weeklyTitle": "Asistencia semanal",
+        "weeklySubtitle": "Pase de lista diario",
+        "days": {
+          "mon": "Lun",
+          "tue": "Mar",
+          "wed": "Mié",
+          "thu": "Jue",
+          "fri": "Vie"
+        }
+      },
+      "attendance": {
+        "title": "Primary 4 Gold · Lista matutina",
+        "subtitle": "28 estudiantes inscritos · Sincronizado",
+        "present": "Presente",
+        "late": "Tarde"
+      },
+      "fees": {
+        "title": "Recaudación Trimestre 1",
+        "subtitle": "Facturas y recibos al instante",
+        "paid": "Pagado",
+        "partPaid": "Parcial"
+      },
+      "family": {
+        "subtitle": "Primary 4 · Matrícula STD-2026-001",
+        "attendanceBadge": "5 / 5 días presente"
+      },
+      "rail": {
+        "overview": {
+          "eyebrow": "Pulso diario",
+          "title": "Registros enviados",
+          "description": "Cada lista, nota y factura se mantiene sincronizada.",
+          "b1": "Base aislada por institución",
+          "b2": "Funciona sin conexión",
+          "b3": "PDFs y carnés listos"
+        },
+        "attendance": {
+          "eyebrow": "Estado de listas",
+          "title": "Completados antes de 08:30",
+          "description": "Los docentes pasan lista en cualquier dispositivo, incluso sin red.",
+          "b1": "Cola sin conexión automática",
+          "b2": "Justificantes de familias",
+          "b3": "Informes por periodo"
+        },
+        "fees": {
+          "eyebrow": "Tasa de cobro",
+          "title": "En curso para el T1",
+          "description": "Emite en lote, registra pagos parciales e imprime recibos.",
+          "b1": "Numeración personalizada",
+          "b2": "Formatos A4, A5, A6 y 80 mm",
+          "b3": "Facturas PDF por correo"
+        },
+        "family": {
+          "eyebrow": "Portal familiar",
+          "title": "Avisos claros, sin ruido",
+          "description": "Las familias ven asistencia, horarios, facturas y avisos.",
+          "b1": "Limitado a hijos vinculados",
+          "b2": "Recibos al instante",
+          "b3": "Avisar ausencia en un toque"
+        }
+      }
     }
   },
   "about": {
@@ -430,7 +526,6 @@
       "submitting": "Iniciando sesión…",
       "error": "Correo o contraseña incorrectos, o sin acceso a este centro.",
       "genericError": "No se pudo iniciar sesión. Inténtalo de nuevo.",
-      "signingInTo": "Iniciar sesión en",
       "needHelp": "¿Necesitas ayuda para iniciar sesión?"
     },
     "signup": {
@@ -604,7 +699,17 @@
       "greeting": {
         "morning": "Buenos días, {name}",
         "afternoon": "Buenas tardes, {name}",
-        "evening": "Buenas noches, {name}"
+        "evening": "Buenas noches, {name}",
+        "plain": {
+          "morning": "Buenos días",
+          "afternoon": "Buenas tardes",
+          "evening": "Buenas noches"
+        },
+        "imageAlt": {
+          "morning": "Sol de la mañana detrás de una nube",
+          "afternoon": "Sol de la tarde",
+          "evening": "Luna de la noche"
+        }
       },
       "activeSessions": "Dispositivos conectados",
       "verificationLabel": "Verificación del correo electrónico",
@@ -1501,7 +1606,11 @@
         "slate": "Pizarra",
         "stone": "Piedra",
         "gray": "Gris",
-        "neutral": "Neutro"
+        "neutral": "Neutro",
+        "mauve": "Malva",
+        "mist": "Bruma",
+        "taupe": "Topo",
+        "olive": "Oliva"
       },
       "schoolColour": "El color de tu colegio",
       "schoolColourHint": "Código de color hexadecimal",
@@ -4440,10 +4549,9 @@
       "holiday": "Vacaciones"
     },
     "holidays": {
-      "add": "Añadir días festivos",
-      "title": "Días festivos",
-      "description": "Esos días no hay clases. El Gobierno puede modificar las fechas de los días festivos, así que comprueba cada fecha con el anuncio oficial.",
-      "announced": "Fija la fecha en cuanto se anuncie.",
+      "add": "Añadir los días festivos anunciados",
+      "title": "Días festivos anunciados",
+      "description": "Ya hay otros días festivos en el calendario. Añádelos en cuanto el Gobierno anuncie sus fechas. Si se cambia la fecha de un día festivo, modifícalo en el calendario.",
       "action": "Añadir días festivos | Añadir el día festivo {count} | Añadir los días festivos {count}",
       "noYear": {
         "title": "No hay curso escolar en curso",

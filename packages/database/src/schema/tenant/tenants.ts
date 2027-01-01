@@ -41,6 +41,10 @@ export const themeNeutralColorEnum = tenantSchema.enum("theme_neutral_color", [
   "stone",
   "gray",
   "neutral",
+  "mauve",
+  "mist",
+  "taupe",
+  "olive",
 ]);
 
 /** Who must use two-step sign-in: `managers` hold a permission to manage settings, people, roles or money. */

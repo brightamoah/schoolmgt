@@ -34,6 +34,7 @@ const currentFlag = computed<string>(
 
 <template>
   <UDropdownMenu
+    arrow
     :items="items"
     :content="{ align: 'end' }"
   >
@@ -44,7 +45,7 @@ const currentFlag = computed<string>(
       color="neutral"
       variant="ghost"
       size="sm"
-      class="max-md:h-9"
+      class="max-md:h-9 cursor-pointer"
       :class="tone === 'ink' ? 'text-ink-muted hover:text-ink-highlighted hover:bg-ink-elevated' : ''"
     />
   </UDropdownMenu>

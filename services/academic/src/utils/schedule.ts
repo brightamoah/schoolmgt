@@ -9,13 +9,13 @@ import type {
   TimetableEntry,
 } from "@athena/contracts";
 import type { AcademicPeriod, DbClient, TimeSlotRow, TimetableEntryRow } from "@athena/database";
-import type { listActivities } from "../queries/scheduling/activities";
 import { activityOccurrences, addDays, DEFAULT_WEEKDAYS, isSchoolHoliday, timesOverlap, weekStart } from "@athena/contracts";
 import { findClass, listClasses } from "../queries/academic/classes";
 import { listCourses } from "../queries/academic/courses";
 import * as activityQueries from "../queries/scheduling/activities";
 import * as queries from "../queries/scheduling/timetables";
 import { listLearnerClassIds } from "../queries/student/family";
+import { clock, toActivity } from "./activities";
 import {
   academicErrors,
   assessmentErrors,
@@ -26,31 +26,7 @@ import {
   violatedConstraint,
 } from "./errors";
 import { loadFamilyLearners } from "./family";
-
-type ActivityRowWithClass = Awaited<ReturnType<typeof listActivities>>[number];
-
-/** Postgres `time` arrives as `HH:MM:SS`. */
-function clock(value: string): string {
-  return value.slice(0, 5);
-}
-
-export function toActivity(row: ActivityRowWithClass): Activity {
-  return {
-    id: row.id,
-    title: row.title,
-    description: row.description,
-    category: row.category,
-    audience: row.audience,
-    starts_on: row.startsOn,
-    ends_on: row.endsOn,
-    starts_at: row.startsAt && clock(row.startsAt),
-    ends_at: row.endsAt && clock(row.endsAt),
-    location: row.location,
-    class_group_id: row.classGroupId,
-    class_name: row.classGroup?.name ?? null,
-    repeat_until: row.repeatUntil,
-  };
-}
+import { loadActivities } from "./holidays";
 
 function toSlot(row: TimeSlotRow) {
   return {
@@ -187,11 +163,11 @@ export async function loadScheduleWeek(
   const to = addDays(from, 6);
   const period = await queries.findPeriodBetween(db, tenantId, input.institution_id, from, to);
   const timetable = await buildTimetable(db, tenantId, input.institution_id, period, input.drafts);
-  const rows = await activityQueries.listActivities(db, tenantId, input.institution_id, { from, to });
+  const activities = await loadActivities(db, tenantId, input.institution_id, { from, to });
   return {
     ...timetable,
     week_start: from,
-    activities: happeningBetween(rows.map(toActivity), from, to),
+    activities: happeningBetween(activities, from, to),
   };
 }
 
@@ -248,7 +224,7 @@ export async function loadFamilyWeek(
   const timetable = await buildTimetable(db, tenantId, query.institution_id, period, false);
   const entries = timetable.entries.filter(entry => classGroupIds.includes(entry.class_group_id));
   const courseIds = new Set(entries.map(entry => entry.course_id));
-  const rows = await activityQueries.listActivities(db, tenantId, query.institution_id, { from, to }, { classGroupIds });
+  const activities = await loadActivities(db, tenantId, query.institution_id, { from, to }, { classGroupIds });
 
   return {
     ...timetable,
@@ -256,7 +232,7 @@ export async function loadFamilyWeek(
     classes: timetable.classes.filter(item => classGroupIds.includes(item.id)),
     courses: timetable.courses.filter(item => courseIds.has(item.id)),
     week_start: from,
-    activities: happeningBetween(rows.map(toActivity), from, to),
+    activities: happeningBetween(activities, from, to),
   };
 }
 

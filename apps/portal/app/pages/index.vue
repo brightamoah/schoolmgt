@@ -8,7 +8,6 @@ definePageMeta({
 const { t } = useI18n();
 const localePath = useLocalePath();
 const { loggedIn } = useUserSession();
-const { name: tenantName } = useTenant();
 const levels = useEducationLevels();
 
 const primaryLink = computed<ButtonProps>(() => loggedIn.value
@@ -100,81 +99,11 @@ const steps = computed(() =>
 
 <template>
   <div>
-    <!-- Hero: 12-column asymmetric split filling desktop viewport -->
-    <section class="bg-default">
-      <UContainer class="py-14 sm:py-20 lg:py-24">
-        <div class="items-center gap-10 lg:gap-12 grid lg:grid-cols-12">
-          <div class="space-y-6 lg:col-span-5">
-            <div class="flex animate-rise">
-              <p class="inline-flex items-center gap-2 bg-default shadow-xs px-3.5 py-1 border border-default rounded-full font-medium text-muted text-xs">
-                <span class="bg-primary rounded-full size-1.5" />
-
-                <span>{{ tenantName || t("home.hero.eyebrow") }}</span>
-              </p>
-            </div>
-
-            <h1
-              class="text-highlighted animate-rise type-display"
-              style="--delay: 1"
-            >
-              {{ t("home.hero.titlePrimary") }}
-
-              <span class="inline-block relative text-primary">
-                {{ t("home.hero.titleAccent") }}
-
-                <DoodleUnderline class="-bottom-1.5 left-0 absolute w-full h-3 text-primary/80" />
-              </span>
-            </h1>
-
-            <p
-              class="text-muted sm:text-lg animate-rise type-lead"
-              style="--delay: 2"
-            >
-              {{ t("home.hero.lead") }}
-            </p>
-
-            <div
-              class="flex flex-wrap xl:flex-nowrap items-center gap-3 pt-1 animate-rise"
-              style="--delay: 2"
-            >
-              <UButton v-bind="primaryLink" />
-
-              <UButton v-bind="secondaryLink" />
-
-              <DoodleSpark
-                variant="arrow"
-                class="hidden xl:block w-14 text-primary/65 shrink-0"
-              />
-            </div>
-
-            <ul
-              class="flex flex-wrap gap-x-5 gap-y-2 pt-5 border-default border-t text-muted text-xs animate-rise"
-              style="--delay: 3"
-            >
-              <li
-                v-for="item in heroHighlights"
-                :key="item.label"
-                class="flex items-center gap-1.5"
-              >
-                <UIcon
-                  :name="item.icon"
-                  class="size-4 text-primary shrink-0"
-                />
-
-                <span>{{ item.label }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="lg:col-span-7">
-            <HomePortalPreview
-              class="animate-rise"
-              style="--delay: 2"
-            />
-          </div>
-        </div>
-      </UContainer>
-    </section>
+    <HomeHeroShowcase
+      :primary-link="primaryLink"
+      :secondary-link="secondaryLink"
+      :highlights="heroHighlights"
+    />
 
     <!-- 6-stage precision index band -->
     <section class="bg-muted/35 border-default border-y">
@@ -452,7 +381,7 @@ const steps = computed(() =>
 
           <DoodleCampusSketch
             variant="classroom"
-            class="mt-6 w-72 max-w-full sm:w-80 text-muted"
+            class="mt-6 w-72 sm:w-80 max-w-full text-muted"
           />
         </div>
 

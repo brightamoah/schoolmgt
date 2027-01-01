@@ -100,9 +100,16 @@ const calendars: Record<string, { fixed: (year: number) => HolidaySuggestion[]; 
   },
 };
 
+/** The country whose holidays a school has. Many schools never filled in a country, but all have a time zone. */
+export function schoolCountry(institution: { country_code: string | null; timezone: string }): string | null {
+  return institution.country_code ?? (institution.timezone === "Africa/Accra"
+    ? "GH"
+    : null);
+}
+
 /**
- * Likely public holidays between two dates. The government announces the real days each year, so a
- * person always checks these before they are added. Empty for countries without a list.
+ * Likely public holidays between two dates. They are put on a school's calendar by themselves, where the school
+ * can move them: the government announces the real days each year. Empty for countries without a list.
  */
 export function suggestHolidays(countryCode: string | null, from: string, to: string): HolidaySuggestion[] {
   const calendar = calendars[countryCode ?? ""];

@@ -107,6 +107,7 @@
     "showLess": "Show less"
   },
   "nav": {
+    "home": "Home",
     "dashboard": "Dashboard",
     "changePassword": "Change password",
     "mailSettings": "Institution email",
@@ -377,6 +378,101 @@
           }
         }
       }
+    },
+    "showcase": {
+      "switcherLabel": "Explore workspace views",
+      "quickJump": "Jump to…",
+      "offlineReady": "Offline ready",
+      "tabs": {
+        "overview": "Overview",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "family": "Family"
+      },
+      "nav": {
+        "academics": "Academics",
+        "assessment": "Assessment",
+        "schedule": "Schedule"
+      },
+      "overview": {
+        "metrics": {
+          "learners": {
+            "label": "Learners",
+            "meta": "Active this term"
+          },
+          "attendance": {
+            "label": "Attendance",
+            "meta": "+0.6% this week"
+          },
+          "fees": {
+            "label": "Fees collected",
+            "meta": "Term 1 billing"
+          },
+          "classes": {
+            "label": "Classes",
+            "meta": "All staffed"
+          }
+        },
+        "weeklyTitle": "Weekly attendance",
+        "weeklySubtitle": "School-wide daily roll",
+        "days": {
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri"
+        }
+      },
+      "attendance": {
+        "title": "Primary 4 Gold · Morning roll",
+        "subtitle": "28 enrolled learners · Synced",
+        "present": "Present",
+        "late": "Late"
+      },
+      "fees": {
+        "title": "Term 1 collection",
+        "subtitle": "Invoices and instant receipts",
+        "paid": "Paid",
+        "partPaid": "Part paid"
+      },
+      "family": {
+        "subtitle": "Primary 4 · Admission STD-2026-001",
+        "attendanceBadge": "5 / 5 days present"
+      },
+      "rail": {
+        "overview": {
+          "eyebrow": "Daily pulse",
+          "title": "Registers submitted",
+          "description": "Every homeroom roll, mark sheet and invoice stays in sync across campuses.",
+          "b1": "Tenant-isolated database",
+          "b2": "Works without internet",
+          "b3": "Print-ready PDFs & IDs"
+        },
+        "attendance": {
+          "eyebrow": "Register health",
+          "title": "Marked before 08:30",
+          "description": "Teachers take attendance on any device, even when campus Wi-Fi drops.",
+          "b1": "Automatic offline queue",
+          "b2": "Guardian absence notes",
+          "b3": "Termly class reports"
+        },
+        "fees": {
+          "eyebrow": "Collection rate",
+          "title": "On track for Term 1",
+          "description": "Issue bulk invoices, record partial payments and print receipts in seconds.",
+          "b1": "Custom school numbering",
+          "b2": "A4, A5, A6 & 80 mm slips",
+          "b3": "PDF invoices by email"
+        },
+        "family": {
+          "eyebrow": "Family portal",
+          "title": "Clear updates, zero clutter",
+          "description": "Guardians see attendance, timetables, invoices and school notices in one view.",
+          "b1": "Scoped to linked children",
+          "b2": "Instant fee receipts",
+          "b3": "Report absence in one tap"
+        }
+      }
     }
   },
   "about": {
@@ -430,7 +526,6 @@
       "submitting": "Signing in…",
       "error": "Invalid email or password, or no access to this institution.",
       "genericError": "Unable to sign in. Please try again.",
-      "signingInTo": "Signing in to",
       "needHelp": "Need help signing in?"
     },
     "signup": {
@@ -604,7 +699,17 @@
       "greeting": {
         "morning": "Good morning, {name}",
         "afternoon": "Good afternoon, {name}",
-        "evening": "Good evening, {name}"
+        "evening": "Good evening, {name}",
+        "plain": {
+          "morning": "Good morning",
+          "afternoon": "Good afternoon",
+          "evening": "Good evening"
+        },
+        "imageAlt": {
+          "morning": "Morning sun behind a cloud",
+          "afternoon": "Afternoon sun",
+          "evening": "Evening moon"
+        }
       },
       "activeSessions": "Signed-in devices",
       "verificationLabel": "Email verification",
@@ -1501,7 +1606,11 @@
         "slate": "Slate",
         "stone": "Stone",
         "gray": "Gray",
-        "neutral": "Neutral"
+        "neutral": "Neutral",
+        "mauve": "Mauve",
+        "mist": "Mist",
+        "taupe": "Taupe",
+        "olive": "Olive"
       },
       "schoolColour": "Your school colour",
       "schoolColourHint": "Hex colour code",
@@ -4440,10 +4549,9 @@
       "holiday": "Holiday"
     },
     "holidays": {
-      "add": "Add public holidays",
-      "title": "Public holidays",
-      "description": "There are no lessons on these days. The government can move holidays, so check each date against the official announcement.",
-      "announced": "Set the date once it is announced.",
+      "add": "Add announced holidays",
+      "title": "Announced holidays",
+      "description": "Other public holidays are already on the calendar. Add these once the government announces their dates. If a holiday is moved, edit it on the calendar.",
       "action": "Add holidays | Add {count} holiday | Add {count} holidays",
       "noYear": {
         "title": "No current school year",

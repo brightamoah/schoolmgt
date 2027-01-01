@@ -18,9 +18,15 @@ export function usePortalNavigation() {
   /** People who run the settings all schools share. */
   const isAdmin = computed<boolean>(() => canEverywhere("settings.manage"));
 
-  function isActive(path: string): boolean {
-    const target = localePath(path);
-    return route.path === target || route.path.startsWith(`${target}/`);
+  function normalizePath(path: string): string {
+    return path.replace(/\/+$/, "") || "/";
+  }
+
+  function isActive(path: string, exact = false): boolean {
+    const current = normalizePath(route.path);
+    const target = normalizePath(localePath(path));
+    if (exact) return current === target;
+    return current === target || current.startsWith(`${target}/`);
   }
 
   /** Whether an entry's page is on this device. */
@@ -31,25 +37,37 @@ export function usePortalNavigation() {
   const publicLinks = computed<NavigationMenuItem[]>(() =>
     [
       {
+        label: t("nav.home"),
+        icon: "i-lucide-house",
+        path: "/",
+        exact: true,
+      },
+      {
         label: t("nav.programmes"),
+        icon: "i-lucide-graduation-cap",
         path: "/programmes",
       },
       {
         label: t("nav.admissions"),
+        icon: "i-lucide-clipboard-check",
         path: "/admissions",
       },
       {
         label: t("nav.about"),
+        icon: "i-lucide-building-2",
         path: "/about",
       },
       {
         label: t("nav.help"),
+        icon: "i-lucide-circle-help",
         path: "/help",
       },
     ].map(link => ({
       label: link.label,
+      icon: link.icon,
       to: localePath(link.path),
-      active: isActive(link.path),
+      exact: link.exact,
+      active: isActive(link.path, link.exact),
     })),
   );
 

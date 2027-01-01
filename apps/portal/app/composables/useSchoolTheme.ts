@@ -43,6 +43,10 @@ export const SCHOOL_NEUTRAL_COLORS: readonly ThemeSwatch<ThemeNeutralColor>[] = 
   { value: "stone", swatch: "oklch(0.553 0.013 58.071)" },
   { value: "gray", swatch: "oklch(0.551 0.027 264.364)" },
   { value: "neutral", swatch: "oklch(0.556 0 0)" },
+  { value: "mauve", swatch: "oklch(0.542 0.034 322.5)" },
+  { value: "mist", swatch: "oklch(0.56 0.021 213.5)" },
+  { value: "taupe", swatch: "oklch(0.547 0.021 43.1)" },
+  { value: "olive", swatch: "oklch(0.58 0.031 107.3)" },
 ];
 
 export const RADIUS_OPTIONS: readonly RadiusOption[] = [

@@ -52,6 +52,10 @@ export const themeNeutralColorSchema = z.enum([
   "stone",
   "gray",
   "neutral",
+  "mauve",
+  "mist",
+  "taupe",
+  "olive",
 ]);
 
 export type ThemeNeutralColor = z.infer<typeof themeNeutralColorSchema>;

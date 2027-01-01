@@ -1,0 +1,287 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "bc8c855e-35be-4aa3-9afb-9e32d7ee013a",
+  "prevIds": [
+    "82150aed-63a1-460d-afe4-a544dc11cc4c"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "holiday_years"
+      ],
+      "writes": [
+        "s|tbl|scheduling.holiday_years",
+        "n|tbl|scheduling.holiday_years",
+        "e|tbl|scheduling.holiday_years",
+        "n|rel|scheduling.holiday_years",
+        "n|type|scheduling.holiday_years",
+        "n|rel|scheduling.holiday_years_pkey"
+      ],
+      "reads": [
+        "n|sch|scheduling"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "scheduling",
+        "activities",
+        "created_by_user_id"
+      ],
+      "writes": [
+        "s|colprop|scheduling.activities.created_by_user_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|scheduling.activities",
+        "n|sch|scheduling",
+        "n|col|scheduling.activities.created_by_user_id"
+      ],
+      "sqlHash": "7003d2801e9cb910"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "scheduling",
+        "holiday_years",
+        "scheduling_holiday_years_unique"
+      ],
+      "writes": [
+        "s|idx|scheduling.scheduling_holiday_years_unique",
+        "n|idx|scheduling.scheduling_holiday_years_unique",
+        "e|idx|scheduling.scheduling_holiday_years_unique",
+        "n|rel|scheduling.scheduling_holiday_years_unique"
+      ],
+      "reads": [
+        "n|tbl|scheduling.holiday_years",
+        "n|sch|scheduling",
+        "n|col|scheduling.holiday_years.tenant_id",
+        "n|col|scheduling.holiday_years.institution_id",
+        "n|col|scheduling.holiday_years.year"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "holiday_years"
+      ],
+      "writes": [
+        "s|pol|scheduling.holiday_years.tenant_isolation",
+        "n|pol|scheduling.holiday_years.tenant_isolation",
+        "e|pol|scheduling.holiday_years.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|scheduling.holiday_years",
+        "n|sch|scheduling",
+        "e|rls|scheduling.holiday_years"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "scheduling",
+        "holiday_years"
+      ],
+      "writes": [
+        "s|pol|scheduling.holiday_years.school_scope",
+        "n|pol|scheduling.holiday_years.school_scope",
+        "e|pol|scheduling.holiday_years.school_scope"
+      ],
+      "reads": [
+        "n|tbl|scheduling.holiday_years",
+        "n|sch|scheduling",
+        "e|rls|scheduling.holiday_years"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "name": "holiday_years",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "holiday_years",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "holiday_years",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "holiday_years",
+        "name": "institution_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "holiday_years",
+        "name": "year",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "holiday_years",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "holiday_years",
+        "name": "scheduling_holiday_years_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "institution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "year",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "holiday_years",
+        "name": "holiday_years_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "holiday_years",
+        "name": "tenant_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "\"scheduling\".\"holiday_years\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "withCheck": "\"scheduling\".\"holiday_years\".\"tenant_id\" = nullif(current_setting('app.tenant_id', true), '')::uuid",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "scheduling",
+        "table": "holiday_years",
+        "name": "school_scope",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"holiday_years\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "withCheck": "(nullif(current_setting('app.institution_ids', true), '') is null or \"scheduling\".\"holiday_years\".\"institution_id\" = any(nullif(current_setting('app.institution_ids', true), '')::uuid[]))",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"scheduling\",\"activities\",\"created_by_user_id\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

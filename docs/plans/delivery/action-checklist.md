@@ -121,7 +121,7 @@ test mode on local and staging. Open foundation items are in [Phase 2 status](ph
 | Configure grading schemes                        | Academic lead     | 🔵     | Settings › Assessment |
 | Set the formats of numbers | Admin | 🔵 | Settings › Numbering: admission, application, staff, invoice and receipt numbers; the staff format is not used yet |
 | Maintain the organogram | Admin | 🔵 | Organisation: positions, who holds them, directory and tree view |
-| Configure calendar/holidays                      | Registrar         | 🔵     | Schedule: holidays and vacations; registers close on them and between terms |
+| Configure calendar/holidays                      | Registrar         | 🔵     | Schedule: known public holidays (Ghana) are added by themselves; registers close on holidays and between terms |
 | Bulk import institution setup                    | Tenant admin      | 🔵     | Set up from Excel (`/setup`) |
 | Roll over to a new academic year                 | Registrar         | 🔵     | Learners › Next year: promote, repeat or graduate, and copy classes |
 

@@ -74,6 +74,10 @@ describe("input normalisation", () => {
     expect(themeNeutralColorSchema.parse("zinc")).toBe("zinc");
     expect(themeNeutralColorSchema.parse("slate")).toBe("slate");
     expect(themeNeutralColorSchema.parse("stone")).toBe("stone");
+    expect(themeNeutralColorSchema.parse("mauve")).toBe("mauve");
+    expect(themeNeutralColorSchema.parse("mist")).toBe("mist");
+    expect(themeNeutralColorSchema.parse("taupe")).toBe("taupe");
+    expect(themeNeutralColorSchema.parse("olive")).toBe("olive");
     expect(() => themeNeutralColorSchema.parse("warm-gray")).toThrow();
   });
 

@@ -588,7 +588,9 @@ Sign in as the **administrator** (or a bursar).
 | 12a.8 | Compare a subject in Week, Timetables and Family › Schedule | The same colour everywhere |
 | 12a.9 | Open Week during school hours | Today is highlighted and the current period is marked **Now** |
 | 12a.10 | Add, change and delete an activity | Each toast has a title and a short description; the delete button is red, its toast is not |
-| 12a.10a | Activities: **Add public holidays**, check the dates and add them | They show in green with a palm tree; adding them again adds nothing |
+| 12a.10a | Open Activities in a new school in Ghana | The year's public holidays are there already, in green with a palm tree |
+| 12a.10a2 | Delete one, move another to the next day, then reload | They stay as you left them |
+| 12a.10a3 | **Add announced holidays**, give Eid al-Fitr a date | Only holidays without a fixed date are listed; adding it twice adds nothing |
 | 12a.10b | Open Week for a week with a holiday, and one during a vacation | Holiday, weekend and vacation days are marked, with an icon and no lessons |
 | 12a.11 | Switch to French and save something | The toast is in French |
 
@@ -641,7 +643,7 @@ Use addresses you own: these steps send real emails when mail is set up.
 | 12d.5 | Attendance › Absence requests: open it and approve | The guardian gets an email; the request shows "Approved" |
 | 12d.6 | Open today's register of that class | The learner is already marked, with "Approved absence" |
 | 12d.7 | Settings › Attendance: turn on "Tell guardians about absences", then submit a register with an absent learner | The main contact gets one email |
-| 12d.8 | Add a holiday for today in Schedule, then open another class's register | It cannot be taken, and the page says it is a holiday |
+| 12d.8 | On a public holiday, or after adding a holiday for today in Schedule, open a class whose register was not taken yet | It cannot be taken, and the page says it is a holiday |
 | 12d.9 | Fees › Invoices: choose unpaid invoices, Send reminder, then again | Emails arrive once; the second time says no reminders were sent |
 | 12d.9a | Fees › Invoices: open an invoice, choose **Email**, add a message and send | First how many emails go out. The email greets the guardian by name in bold, says what it is for, then gives a short summary: amount owed, due date, learner, class, invoice number, total and paid. The fees themselves are only in the PDF. The invoice is attached as a PDF in the school's design, with its logo |
 | 12d.9b | Tick several invoices and choose **Email**; then clear them, filter by class and choose **Email all** | Only the ticked ones, then everything the filter finds. Cancelled invoices are never sent |

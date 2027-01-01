@@ -33,6 +33,7 @@ async function submit() {
       method: "POST",
       body: { challenge, code: code.value },
     });
+    // Keeps loading until the page that follows has replaced this one.
     emit("done");
   }
   catch (error) {
@@ -44,8 +45,6 @@ async function submit() {
     errorMessage.value = message;
     digits.value = [];
     recoveryCode.value = "";
-  }
-  finally {
     pending.value = false;
   }
 }

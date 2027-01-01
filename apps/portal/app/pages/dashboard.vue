@@ -47,21 +47,17 @@ const canUseAttendance = computed<boolean>(() =>
 
 const { data: dashboard, loading } = provideDashboard();
 
-const drawnAt = useRenderTime();
-const greetingKey = computed<string>(() => {
-  // The school's clock: the server runs in UTC and must greet like the browser does.
-  const hour = Number(new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    hourCycle: "h23",
-    timeZone: currentSchool.value?.timezone ?? "UTC",
-  }).format(drawnAt));
-  if (hour < 12) return "admin.dashboard.greeting.morning";
-  return hour < 18
-    ? "admin.dashboard.greeting.afternoon"
-    : "admin.dashboard.greeting.evening";
-});
-
 const firstName = computed<string>(() => user.value?.name?.split(/\s+/)[0] ?? "");
+
+const {
+  greeting,
+  imageAlt,
+  dayNightImageUrlLight,
+  dayNightImageUrlDark,
+} = useGreetings({
+  name: firstName,
+  timeZone: () => currentSchool.value?.timezone,
+});
 
 const activeTermLine = computed<string>(() => {
   const year = dashboard.value?.school?.academics?.active_year;
@@ -414,19 +410,42 @@ const shortcuts = computed(() => {
   <div class="space-y-8">
     <!-- Top header bar -->
     <section class="flex flex-wrap justify-between items-end gap-4 animate-rise">
-      <div class="space-y-1">
-        <p class="font-medium text-muted text-xs">
-          {{ (showsAll ? [tenantName, t('admin.dashboard.allSchools.title')] : [tenantName, currentSchool?.name, activeTermLine]).filter(Boolean).join(" · ") }}
-        </p>
+      <div class="flex flex-1 items-center gap-3.5 min-w-0">
+        <DashboardSunMoon
+          :day-night-image-url-light="dayNightImageUrlLight"
+          :day-night-image-url-dark="dayNightImageUrlDark"
+          :alt="imageAlt"
+        />
 
-        <h1 class="inline-flex items-center gap-2 font-semibold text-highlighted text-3xl tracking-tight">
-          <span>{{ t(greetingKey, { name: firstName }) }}</span>
+        <div class="space-y-1 min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-medium text-muted text-xs">
+            <template v-if="tenantName && (showsAll || currentSchool?.name)">
+              <span class="hidden sm:inline">{{ tenantName }}</span>
 
-          <!-- <DoodleSpark
-            variant="burst"
-            class="size-5 text-primary/70 shrink-0"
-          /> -->
-        </h1>
+              <span
+                class="hidden sm:inline text-dimmed"
+                aria-hidden="true"
+              >·</span>
+            </template>
+
+            <span class="max-w-full truncate">
+              {{ showsAll ? t('admin.dashboard.allSchools.title') : (currentSchool?.name || tenantName) }}
+            </span>
+
+            <template v-if="!showsAll && activeTermLine">
+              <span
+                class="text-dimmed"
+                aria-hidden="true"
+              >·</span>
+
+              <span class="shrink-0 text-toned">{{ activeTermLine }}</span>
+            </template>
+          </div>
+
+          <h1 class="font-semibold text-highlighted text-2xl sm:text-3xl tracking-tight">
+            {{ greeting }}
+          </h1>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">

@@ -12,9 +12,8 @@ import {
 import { listApprovedAbsences } from "../queries/attendance/absences";
 import { findYearForDate, listYearPeriods } from "../queries/attendance/calendar";
 import { listRegisterClasses, listRegistersBetween, listRosterBetween } from "../queries/attendance/registers";
-import { listActivities } from "../queries/scheduling/activities";
 import { loadAttendanceSettings } from "./attendance";
-import { toActivity } from "./schedule";
+import { loadActivities } from "./holidays";
 
 /**
  * What a device keeps to take registers without internet. Only classes the person teaches, also for people
@@ -53,14 +52,14 @@ export async function loadAttendancePack(
   const ids = classes.map(item => item.id);
   const [periods, activities, roster, registers] = await Promise.all([
     listYearPeriods(db, tenantId, year.id),
-    listActivities(db, tenantId, institutionId, range),
+    loadActivities(db, tenantId, institutionId, range),
     listRosterBetween(db, tenantId, ids, range),
     listRegistersBetween(db, tenantId, ids, range),
   ]);
   const absences = await listApprovedAbsences(db, tenantId, [
     ...new Set(roster.map(row => row.learner.id)),
   ], range);
-  const holidays = activities.map(toActivity).filter(isSchoolHoliday);
+  const holidays = activities.filter(isSchoolHoliday);
 
   for (let date = from; date <= to; date = addDays(date, 1)) {
     const period = periods.find(item => item.startsOn <= date && item.endsOn >= date);

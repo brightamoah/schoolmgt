@@ -43,11 +43,10 @@ import {
   upsertMarks,
 } from "../queries/attendance/registers";
 import { findAttendanceSettings } from "../queries/attendance/settings";
-import { listActivities } from "../queries/scheduling/activities";
 import { findLearner } from "../queries/student/learners";
 import { normaliseMark, statusChanges, unmarkedLearners } from "./attendanceRules";
 import { academicErrors, attendanceErrors, studentErrors } from "./errors";
-import { toActivity } from "./schedule";
+import { loadActivities } from "./holidays";
 
 export type Actor = {
   userId: string;
@@ -98,8 +97,7 @@ async function findClosure(
 ): Promise<SchoolClosure | null> {
   const { institutionId, date } = key;
   if (!settings.weekend_registers && isWeekend(date)) return "weekend";
-  const holidays = (await listActivities(db, tenantId, institutionId, { from: date, to: date }))
-    .map(toActivity)
+  const holidays = (await loadActivities(db, tenantId, institutionId, { from: date, to: date }))
     .filter(isSchoolHoliday);
   if (activityOccurrences(holidays, date, date).length > 0) return "holiday";
   return year.periods.length === 0 && await yearHasPeriods(db, tenantId, year.id)

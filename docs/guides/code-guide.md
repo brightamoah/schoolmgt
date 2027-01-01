@@ -632,7 +632,7 @@ record) come from the service as `data.params` and are written in the reader's l
 | Piece | Where |
 |---|---|
 | Tables | `packages/database/src/schema/scheduling/`: school days, slots, lessons, activities |
-| Public holidays | `suggestHolidays` in `contracts/.../scheduling/holidays.ts` (Ghana); a person checks the dates in `components/schedule/holidaysForm.vue`, and they are saved as whole-school holiday activities |
+| Public holidays | `suggestHolidays` in `contracts/.../scheduling/holidays.ts` (Ghana). `loadActivities()` in `services/academic/src/utils/holidays.ts` puts a year's known holidays on the calendar the first time the year is read, once per school and year (`scheduling.holiday_years`), so read the calendar with it, never with `listActivities()`. Dates announced later, such as the Eids, are added in `components/schedule/holidaysForm.vue` |
 | Weekends, holidays and vacations | `closure` in `components/schedule/weekGrid.vue` and `pages/schedule/activities.vue`; icons in `utils/schedule.ts` |
 | Rules (pure, tested) | `packages/contracts/src/schemas/scheduling/rules.ts` |
 | Service | academic: `utils/schedule.ts`, `queries/scheduling/*`, routes `internal/v1/schedule/**` |

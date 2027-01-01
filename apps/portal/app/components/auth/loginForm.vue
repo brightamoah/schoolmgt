@@ -8,7 +8,6 @@ const { t } = useI18n();
 const { fetch: refreshSession } = useUserSession();
 const localePath = useLocalePath();
 const home = useHomePath();
-const { name: tenantName, host: tenantHost } = useTenant();
 
 const state = reactive<LoginState>({
   email: "",
@@ -22,13 +21,25 @@ const challenge = ref<string>("");
 
 async function finish() {
   await refreshSession();
-  // Replaces the sign-in page, so the browser's back button does not return to it.
-  await navigateTo(home.value, { replace: true });
+  // Replaces the sign-in page, so the browser's back button does not return to it. The button keeps loading:
+  // this page stays on screen until the next one is ready.
+  const stopped = await navigateTo(home.value, { replace: true });
+  if (stopped) startAgain();
+}
+
+async function finishSecondStep() {
+  try {
+    await finish();
+  }
+  catch (error) {
+    startAgain(messageFromError(error, t("apiErrors.SERVICE_UNAVAILABLE")));
+  }
 }
 
 function startAgain(message = "") {
   challenge.value = "";
   state.password = "";
+  pending.value = false;
   errorMessage.value = message;
 }
 
@@ -48,6 +59,7 @@ async function submit() {
     if (result.challenge) {
       challenge.value = result.challenge;
       state.password = "";
+      pending.value = false;
       return;
     }
     await finish();
@@ -59,8 +71,6 @@ async function submit() {
       ? "auth.login.error"
       : "apiErrors.SERVICE_UNAVAILABLE";
     errorMessage.value = messageFromError(error, t(fallback));
-  }
-  finally {
     pending.value = false;
   }
 }
@@ -71,29 +81,6 @@ async function submit() {
     v-auto-animate
     class="space-y-5"
   >
-    <div
-      v-if="tenantName || tenantHost"
-      class="flex items-center justify-between gap-3 border-b border-default pb-4 text-xs"
-    >
-      <span class="flex min-w-0 items-center gap-2 text-muted">
-        <UIcon
-          name="i-lucide-building-2"
-          class="size-4 shrink-0 text-primary"
-        />
-
-        <span class="truncate font-medium text-highlighted">
-          {{ tenantName || t("auth.login.signingInTo") }}
-        </span>
-      </span>
-
-      <span
-        v-if="tenantHost"
-        class="shrink-0 text-dimmed"
-      >
-        {{ tenantHost }}
-      </span>
-    </div>
-
     <UAlert
       v-if="errorMessage"
       color="error"
@@ -105,7 +92,7 @@ async function submit() {
     <AuthSecondStep
       v-if="challenge"
       :challenge="challenge"
-      @done="finish"
+      @done="finishSecondStep"
       @expired="startAgain"
       @back="startAgain()"
     />
@@ -141,7 +128,7 @@ async function submit() {
         <template #hint>
           <ULink
             :to="localePath('/auth/forgot-password')"
-            class="text-xs font-medium text-primary transition-opacity hover:opacity-80"
+            class="hover:opacity-80 font-medium text-primary text-sm transition-opacity"
           >
             {{ t("auth.login.forgot") }}
           </ULink>
@@ -169,13 +156,13 @@ async function submit() {
 
     <div
       v-if="!challenge"
-      class="flex flex-wrap items-center justify-between gap-4 border-t border-default pt-4 text-xs text-muted"
+      class="flex flex-wrap justify-between items-center gap-4 pt-4 border-default border-t text-muted text-sm"
     >
       <p>
         {{ t("auth.login.noAccount") }}
         <ULink
           :to="localePath('/auth/signup')"
-          class="font-medium text-primary transition-opacity hover:opacity-80"
+          class="hover:opacity-80 font-medium text-primary transition-opacity"
         >
           {{ t("auth.login.createAccount") }}
         </ULink>
@@ -183,7 +170,7 @@ async function submit() {
 
       <ULink
         :to="localePath('/help')"
-        class="transition-colors hover:text-highlighted"
+        class="hover:text-highlighted transition-colors"
       >
         {{ t("auth.login.needHelp") }}
       </ULink>

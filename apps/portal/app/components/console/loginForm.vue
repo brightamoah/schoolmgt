@@ -62,16 +62,19 @@ async function confirmApp() {
         code: digits.value.join(""),
       },
     });
-    if (data.recovery_codes) recoveryCodes.value = data.recovery_codes;
-    else await finish();
+    if (!data.recovery_codes) {
+      // Keeps loading until the console has replaced this page.
+      await finish();
+      return;
+    }
+    recoveryCodes.value = data.recovery_codes;
+    pending.value = false;
   }
   catch (error) {
     const message = messageFromError(error, t("auth.twoFactor.error"));
     if ((error as { status?: number }).status === 401) startAgain(message);
     else errorMessage.value = message;
     digits.value = [];
-  }
-  finally {
     pending.value = false;
   }
 }

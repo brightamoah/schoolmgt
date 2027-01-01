@@ -25,8 +25,8 @@ export const activities = schedulingSchema.table(
     classGroupId: t.uuid().references(() => classGroups.id, { onDelete: "cascade" }),
     /** Repeats every week until this day (included); null happens once. */
     repeatUntil: t.date({ mode: "string" }),
-    /** `identity.users.id`, by value. */
-    createdByUserId: t.uuid().notNull(),
+    /** `identity.users.id`, by value. Null for a public holiday the system added. */
+    createdByUserId: t.uuid(),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: t
       .timestamp({ withTimezone: true })

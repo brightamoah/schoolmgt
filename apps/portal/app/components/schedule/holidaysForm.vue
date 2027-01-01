@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import type { AcademicYearListResponse, Institution } from "@athena/contracts";
-import { suggestHolidays } from "@athena/contracts";
+import { schoolCountry, suggestHolidays } from "@athena/contracts";
 
-/** Suggests the year's public holidays; a person corrects the dates before they are added. */
+/** Holidays whose date is only known once announced. All others are on the calendar by themselves. */
 const { institution } = defineProps<{ institution: Institution }>();
 const emit = defineEmits<{ added: [] }>();
 const open = defineModel<boolean>("open", { default: false });
@@ -12,7 +12,6 @@ interface HolidayRow {
   title: string;
   date: string;
   included: boolean;
-  announced: boolean;
 }
 
 const { t } = useI18n();
@@ -33,12 +32,11 @@ const chosen = computed<HolidayRow[]>(() => rows.value.filter(row => row.include
 
 function suggest() {
   rows.value = year.value
-    ? suggestHolidays(scheduleCountry(institution), year.value.starts_on, year.value.ends_on).map(item => ({
-        key: `${item.key}-${item.date}`,
+    ? suggestHolidays(schoolCountry(institution), year.value.starts_on, year.value.ends_on).filter(item => item.date === null).map(item => ({
+        key: item.key,
         title: t(`schedule.holidays.names.${item.key}`),
-        date: item.date ?? "",
-        included: item.date !== null,
-        announced: item.date === null,
+        date: "",
+        included: false,
       }))
     : [];
 }
@@ -102,7 +100,6 @@ async function submit() {
           <UCheckbox
             v-model="row.included"
             :label="row.title"
-            :description="row.announced ? t('schedule.holidays.announced') : undefined"
           />
 
           <FormDatePicker

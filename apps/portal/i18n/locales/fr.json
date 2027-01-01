@@ -107,6 +107,7 @@
     "showLess": "Afficher moins"
   },
   "nav": {
+    "home": "Accueil",
     "dashboard": "Tableau de bord",
     "changePassword": "Changer le mot de passe",
     "mailSettings": "E-mail de l'établissement",
@@ -377,6 +378,101 @@
           }
         }
       }
+    },
+    "showcase": {
+      "switcherLabel": "Explorer les vues de l'espace",
+      "quickJump": "Aller à…",
+      "offlineReady": "Prêt hors ligne",
+      "tabs": {
+        "overview": "Aperçu",
+        "attendance": "Présence",
+        "fees": "Frais",
+        "family": "Famille"
+      },
+      "nav": {
+        "academics": "Scolarité",
+        "assessment": "Évaluations",
+        "schedule": "Emploi du temps"
+      },
+      "overview": {
+        "metrics": {
+          "learners": {
+            "label": "Apprenants",
+            "meta": "Actifs ce trimestre"
+          },
+          "attendance": {
+            "label": "Présence",
+            "meta": "+0,6 % cette semaine"
+          },
+          "fees": {
+            "label": "Frais perçus",
+            "meta": "Facturation T1"
+          },
+          "classes": {
+            "label": "Classes",
+            "meta": "Toutes dotées"
+          }
+        },
+        "weeklyTitle": "Présence hebdomadaire",
+        "weeklySubtitle": "Appel quotidien global",
+        "days": {
+          "mon": "Lun",
+          "tue": "Mar",
+          "wed": "Mer",
+          "thu": "Jeu",
+          "fri": "Ven"
+        }
+      },
+      "attendance": {
+        "title": "Primary 4 Gold · Appel du matin",
+        "subtitle": "28 apprenants inscrits · Synchronisé",
+        "present": "Présent",
+        "late": "En retard"
+      },
+      "fees": {
+        "title": "Encaissement Trimestre 1",
+        "subtitle": "Factures et reçus instantanés",
+        "paid": "Payé",
+        "partPaid": "Partiel"
+      },
+      "family": {
+        "subtitle": "Primary 4 · Matricule STD-2026-001",
+        "attendanceBadge": "5 / 5 jours présent"
+      },
+      "rail": {
+        "overview": {
+          "eyebrow": "Point du jour",
+          "title": "Registres soumis",
+          "description": "Chaque appel, feuille de notes et facture reste synchronisé.",
+          "b1": "Base isolée par établissement",
+          "b2": "Fonctionne hors ligne",
+          "b3": "PDF et cartes prêts à imprimer"
+        },
+        "attendance": {
+          "eyebrow": "État des appels",
+          "title": "Complétés avant 08h30",
+          "description": "Les enseignants font l'appel sur tout appareil, même hors ligne.",
+          "b1": "File hors ligne automatique",
+          "b2": "Justificatifs des familles",
+          "b3": "Rapports trimestriels"
+        },
+        "fees": {
+          "eyebrow": "Taux d'encaissement",
+          "title": "Dans les temps pour T1",
+          "description": "Émettez en lot, enregistrez les paiements et imprimez les reçus.",
+          "b1": "Numérotation personnalisée",
+          "b2": "Formats A4, A5, A6 et 80 mm",
+          "b3": "Factures PDF par e-mail"
+        },
+        "family": {
+          "eyebrow": "Portail famille",
+          "title": "Suivi clair, sans bruit",
+          "description": "Les familles consultent présences, emplois du temps et factures.",
+          "b1": "Limité aux enfants liés",
+          "b2": "Reçus instantanés",
+          "b3": "Signaler une absence en un clic"
+        }
+      }
     }
   },
   "about": {
@@ -430,7 +526,6 @@
       "submitting": "Connexion…",
       "error": "E-mail ou mot de passe invalide, ou accès refusé à cet établissement.",
       "genericError": "Impossible de se connecter. Veuillez réessayer.",
-      "signingInTo": "Se connecter à",
       "needHelp": "Besoin d'aide pour vous connecter ?"
     },
     "signup": {
@@ -604,7 +699,17 @@
       "greeting": {
         "morning": "Bonjour, {name}",
         "afternoon": "Bonjour, {name}",
-        "evening": "Bonsoir, {name}"
+        "evening": "Bonsoir, {name}",
+        "plain": {
+          "morning": "Bonjour",
+          "afternoon": "Bonjour",
+          "evening": "Bonsoir"
+        },
+        "imageAlt": {
+          "morning": "Soleil matinal derrière un nuage",
+          "afternoon": "Soleil de l'après-midi",
+          "evening": "Lune du soir"
+        }
       },
       "activeSessions": "Appareils connectés",
       "verificationLabel": "Vérification de l'adresse e-mail",
@@ -1501,7 +1606,11 @@
         "slate": "Ardoise",
         "stone": "Pierre",
         "gray": "Gris",
-        "neutral": "Neutre"
+        "neutral": "Neutre",
+        "mauve": "Mauve",
+        "mist": "Brume",
+        "taupe": "Taupe",
+        "olive": "Olive"
       },
       "schoolColour": "La couleur de votre école",
       "schoolColourHint": "Code couleur hexadécimal",
@@ -4440,10 +4549,9 @@
       "holiday": "Vacances"
     },
     "holidays": {
-      "add": "Ajouter les jours fériés",
-      "title": "Jours fériés",
-      "description": "Il n'y a pas de cours ces jours-là. Le gouvernement pouvant modifier les jours fériés, veuillez vérifier chaque date par rapport à l'annonce officielle.",
-      "announced": "Fixez la date dès qu'elle sera annoncée.",
+      "add": "Ajouter les jours fériés annoncés",
+      "title": "Jours fériés annoncés",
+      "description": "D'autres jours fériés figurent déjà dans le calendrier. Ajoutez-les dès que le gouvernement en annoncera les dates. Si un jour férié est déplacé, modifiez-le dans le calendrier.",
       "action": "Ajouter des jours fériés | Ajouter le jour férié {count} | Ajouter les jours fériés {count}",
       "noYear": {
         "title": "Pas d'année scolaire en cours",

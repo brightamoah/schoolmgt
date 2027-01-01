@@ -1,4 +1,4 @@
-import type { ActivityCategory, Institution, SlotKind } from "@athena/contracts";
+import type { ActivityCategory, SlotKind } from "@athena/contracts";
 import { addDays } from "@athena/contracts";
 import { generateColor } from "./user";
 
@@ -63,13 +63,6 @@ export const dayClosureIcon: Record<DayClosure, string> = {
   weekend: "i-lucide-armchair",
   break: "i-lucide-luggage",
 };
-
-/** The country whose public holidays a school keeps. */
-export function scheduleCountry(institution: Pick<Institution, "country_code" | "timezone">): string | null {
-  return institution.country_code ?? (institution.timezone === "Africa/Accra"
-    ? "GH"
-    : null);
-}
 
 /** Colour of each part of the school day. */
 export const slotKindStyle: Record<SlotKind, ToneStyle> = {

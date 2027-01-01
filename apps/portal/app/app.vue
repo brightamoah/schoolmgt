@@ -107,7 +107,6 @@ useSeoMeta({
     ? `${title.value} · ${tenant.value?.name || t("app.name")}`
     : `${tenant.value?.name || t("app.name")} · ${t("app.tagline")}`),
   twitterDescription: () => description.value ?? t("app.tagline"),
-  twitterImage: () => ogImageUrl.value,
 });
 </script>
 

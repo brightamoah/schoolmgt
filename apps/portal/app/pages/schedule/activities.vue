@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 // UCalendar picks dates and cannot hold events, so the month is a plain grid of Nuxt UI buttons.
 import type { Activity, ActivityCategory, Institution, SchoolDay } from "@athena/contracts";
-import { activityCategorySchema, activityOccurrences, addDays, DEFAULT_WEEKDAYS, isoWeekday, isSchoolHoliday, localDate, suggestHolidays, weekStart } from "@athena/contracts";
+import { activityCategorySchema, activityOccurrences, addDays, DEFAULT_WEEKDAYS, isoWeekday, isSchoolHoliday, localDate, schoolCountry, suggestHolidays, weekStart } from "@athena/contracts";
 
 const { institution } = defineProps<{ institution: Institution }>();
 
@@ -37,7 +37,7 @@ const weekdays = computed<readonly number[]>(() => dayData.value?.data.weekdays 
 
 const holidaysOpen = ref<boolean>(false);
 const knowsHolidays = computed<boolean>(() =>
-  suggestHolidays(scheduleCountry(institution), today.value, addDays(today.value, 365)).length > 0);
+  suggestHolidays(schoolCountry(institution), today.value, addDays(today.value, 365)).length > 0);
 
 const allOccurrences = computed(() => activityOccurrences(data.value?.data ?? [], from.value, to.value));
 const occurrences = computed(() =>

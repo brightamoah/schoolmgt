@@ -207,7 +207,7 @@ of date, or when a change to the import would refuse one of these schools.
 
 - Grade points and a GPA on report cards, and credits counted towards a degree (university, college).
 - Online applications for a cohort: an admissions intake needs a level, and a training provider may have none.
-- Registers know weekends, not holidays or the gap between two terms or intakes: they can be opened on those days.
+- Public holidays are known for Ghana only. Schools elsewhere add theirs in Schedule › Activities.
 - A certificate at the end of a course (training, technical).
 
 The full list is in the [action checklist](../plans/delivery/action-checklist.md).

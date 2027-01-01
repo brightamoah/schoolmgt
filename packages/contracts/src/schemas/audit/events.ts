@@ -188,6 +188,7 @@ export type AuditAction = z.infer<typeof auditActionSchema>;
 
 /** Changing routes the portal does not record itself, with the reason. */
 export const auditSkipped: Readonly<Record<string, string>> = {
+  _auth_session_delete: "Only empties the browser's copy of the session; signing out itself is recorded as auth_logout_post.",
   account_device_post: "A device says that it is in use; nothing in the school changes.",
   account_refused_post: "Reports a change that was not saved.",
   account_refused_settled_post: "The change itself is recorded when it is saved.",

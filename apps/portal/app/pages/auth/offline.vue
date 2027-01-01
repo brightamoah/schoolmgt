@@ -63,7 +63,8 @@ async function submit() {
   try {
     const refused = await unlock(chosen.value, pin.value.join(""));
     if (!refused) {
-      await navigateTo(target(), { replace: true });
+      // Keeps loading until the next page has replaced this one.
+      if (await navigateTo(target(), { replace: true })) pending.value = false;
       return;
     }
     errorMessage.value = refused.problem === "wait"
@@ -72,9 +73,11 @@ async function submit() {
         })
       : t(`offline.unlock.${refused.problem}`);
     pin.value = [];
-  }
-  finally {
     pending.value = false;
+  }
+  catch (error) {
+    pending.value = false;
+    throw error;
   }
 }
 

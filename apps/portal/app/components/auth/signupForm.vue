@@ -15,7 +15,6 @@ interface SignupState {
 
 const { t } = useI18n();
 const localePath = useLocalePath();
-const { host: tenantHost } = useTenant();
 
 const state = reactive<SignupState>({
   name: "",
@@ -99,29 +98,6 @@ async function resend() {
     v-auto-animate
     class="space-y-5"
   >
-    <div
-      v-if="tenantName || tenantHost"
-      class="flex items-center justify-between gap-3 border-b border-default pb-4 text-xs"
-    >
-      <span class="flex min-w-0 items-center gap-2 text-muted">
-        <UIcon
-          name="i-lucide-building-2"
-          class="size-4 shrink-0 text-primary"
-        />
-
-        <span class="truncate font-medium text-highlighted">
-          {{ tenantName || t("auth.login.signingInTo") }}
-        </span>
-      </span>
-
-      <span
-        v-if="tenantHost"
-        class="shrink-0 text-dimmed"
-      >
-        {{ tenantHost }}
-      </span>
-    </div>
-
     <UAlert
       v-if="errorMessage"
       color="error"

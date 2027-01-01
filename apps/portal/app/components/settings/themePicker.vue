@@ -141,7 +141,7 @@ function selectNeutral(color: ThemeNeutralColor) {
       <div
         role="radiogroup"
         :aria-label="t('settings.theme.neutralTitle')"
-        class="grid grid-cols-2 gap-2 sm:grid-cols-5"
+        class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5"
       >
         <UButton
           v-for="item in SCHOOL_NEUTRAL_COLORS"

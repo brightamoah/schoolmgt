@@ -1580,10 +1580,6 @@
       "sourceHash": "730d46df6da69713ddaeecfae6427ae66f48e94743fe5370e6b49f207848ba21",
       "value": "Isolement des locataires"
     },
-    "auth.login.signingInTo": {
-      "sourceHash": "d9f93d58e396cec98151d903fc11d01cfc5cd56842f18547eb30ec48cf1719ad",
-      "value": "Se connecter à"
-    },
     "auth.signup.roleLearnerHint": {
       "sourceHash": "0fdcc34181366619a4b9827edf87c54ac5fad4ca9780ec751b678060a79aa43e",
       "value": "Je fais mes études ici"
@@ -12469,20 +12465,16 @@
       "value": "Vacances"
     },
     "schedule.holidays.add": {
-      "sourceHash": "0f5cdb9242e763b855f98f9626695d4b0867ccbf947e550f216458efe153b0c6",
-      "value": "Ajouter les jours fériés"
+      "sourceHash": "c53517b6986d8f22b1e1a3e76752837190c3ced88846e90180f35b1e6464dbcc",
+      "value": "Ajouter les jours fériés annoncés"
     },
     "schedule.holidays.title": {
-      "sourceHash": "74d7779353e446627b43654ec0e49e4c6a6adb12369ac3544f05165c50ab82b4",
-      "value": "Jours fériés"
+      "sourceHash": "a25eac1840d6540e24bc858b5e0ab6708d5c4fd5d5b90ad5c470ca6498420025",
+      "value": "Jours fériés annoncés"
     },
     "schedule.holidays.description": {
-      "sourceHash": "dff8fe2d87d8586569b805c95a5ca9cf7c43f9ae2ab02ca0aa145829ec6b3941",
-      "value": "Il n'y a pas de cours ces jours-là. Le gouvernement pouvant modifier les jours fériés, veuillez vérifier chaque date par rapport à l'annonce officielle."
-    },
-    "schedule.holidays.announced": {
-      "sourceHash": "a9397e3f8a49c6add4b6c427cc691adacf944f84f0e28cc6577deb6ad6c5a36e",
-      "value": "Fixez la date dès qu'elle sera annoncée."
+      "sourceHash": "b617ae62c8d24de5f994caaada3bbf3b2e8b5f802afc0ee7cc5047b161b9aa1f",
+      "value": "D'autres jours fériés figurent déjà dans le calendrier. Ajoutez-les dès que le gouvernement en annoncera les dates. Si un jour férié est déplacé, modifiez-le dans le calendrier."
     },
     "schedule.holidays.action": {
       "sourceHash": "5486a752802c51aac745f8cfc7d351bb352a405df1eb91a1050ce3d252479b5c",
@@ -18219,6 +18211,286 @@
     "offline.readOnly.description": {
       "sourceHash": "88260c69df2c5693306c81843845b24a3d3b4b75adcf11db2dbb731005af3062",
       "value": "Vous voyez ce qui a été chargé en dernier. Pour modifier quelque chose ici, il faut être connecté."
+    },
+    "home.showcase.switcherLabel": {
+      "sourceHash": "7dde29aefe842f29b62570d944c5cd63dcd4560bfb193a0ac259f82133bd5c93",
+      "value": "Explorer les vues de l'espace"
+    },
+    "home.showcase.quickJump": {
+      "sourceHash": "bf48883b6dc53fa19c0cab79127213684f8856e2e5743cdb6eb4db312d335cda",
+      "value": "Aller à…"
+    },
+    "home.showcase.offlineReady": {
+      "sourceHash": "66c8564575a6a22627cd500e801d6a9c02bc1d2fabd9f6a035271ff30aec4612",
+      "value": "Prêt hors ligne"
+    },
+    "home.showcase.tabs.overview": {
+      "sourceHash": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
+      "value": "Aperçu"
+    },
+    "home.showcase.tabs.attendance": {
+      "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
+      "value": "Présence"
+    },
+    "home.showcase.tabs.fees": {
+      "sourceHash": "6d80486cc33a915c7f4e37a813aaef90930f1ed89057b2716fd71cd80ee8c046",
+      "value": "Frais"
+    },
+    "home.showcase.tabs.family": {
+      "sourceHash": "bd2d677b2ed4381b48bb1d0841052c6d076e7d634d5052e85dcbe0b8a0dedd80",
+      "value": "Famille"
+    },
+    "home.showcase.nav.academics": {
+      "sourceHash": "21de0aaf79b263c2ec6348dd21d9de898648e00bb6002eb23aee05ce4ac8d935",
+      "value": "Scolarité"
+    },
+    "home.showcase.nav.assessment": {
+      "sourceHash": "7808eeeb45dfa074e21b1b6b1be5edfca205495c2b46df66ee1005e479948eaa",
+      "value": "Évaluations"
+    },
+    "home.showcase.nav.schedule": {
+      "sourceHash": "f4830a1dae2980447c716bd4b5779b7013575ef09f70ef4731457218792487b3",
+      "value": "Emploi du temps"
+    },
+    "home.showcase.overview.metrics.learners.label": {
+      "sourceHash": "b8b5ae579b2449d9e621b1baf43476c4b7545447ef09e5669dc0192d6badae95",
+      "value": "Apprenants"
+    },
+    "home.showcase.overview.metrics.learners.meta": {
+      "sourceHash": "f0cf227ede150d4c80158b406580ec8d6207945c6bdd91ec9cc33896e4a34834",
+      "value": "Actifs ce trimestre"
+    },
+    "home.showcase.overview.metrics.attendance.label": {
+      "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
+      "value": "Présence"
+    },
+    "home.showcase.overview.metrics.attendance.meta": {
+      "sourceHash": "6319002152a281017d261739008356f3594d38c8a72cf31b9ce929d052876527",
+      "value": "+0,6 % cette semaine"
+    },
+    "home.showcase.overview.metrics.fees.label": {
+      "sourceHash": "0fbd4ec94cda35e04993cc55bb7311dfbfb37c120b7529140afee360e3c1c3ea",
+      "value": "Frais perçus"
+    },
+    "home.showcase.overview.metrics.fees.meta": {
+      "sourceHash": "bd5df0d8f7bd3b2b39957e8169f73df0b04930eca2e99ffab0903680496d4ef5",
+      "value": "Facturation T1"
+    },
+    "home.showcase.overview.metrics.classes.label": {
+      "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
+      "value": "Classes"
+    },
+    "home.showcase.overview.metrics.classes.meta": {
+      "sourceHash": "50d667634280bd1e532e97f05c27ab99dd0263225a9cda490eb53ddab888d18c",
+      "value": "Toutes dotées"
+    },
+    "home.showcase.overview.weeklyTitle": {
+      "sourceHash": "6464e3011f69e49b72e3edab05bb555fe1db05ab9a604dd8dcc5cf20e0b99884",
+      "value": "Présence hebdomadaire"
+    },
+    "home.showcase.overview.weeklySubtitle": {
+      "sourceHash": "d17b55226c1c9fac86ceb43c1a09033725529328d7e1bdfba7bc4390b159bf4f",
+      "value": "Appel quotidien global"
+    },
+    "home.showcase.overview.days.mon": {
+      "sourceHash": "f40d7f51f69edfaffa29c42910fbc6af6a822f1279162d486b4a7e11c3e0ae9b",
+      "value": "Lun"
+    },
+    "home.showcase.overview.days.tue": {
+      "sourceHash": "d1eb39b09bf52b68d1c4cb75b98211855dcff0bb908c62c7b969b04ef9ce81f0",
+      "value": "Mar"
+    },
+    "home.showcase.overview.days.wed": {
+      "sourceHash": "58339f45df960408051cce029b5b76f049c70c0cb1059b97ff3d4d6ed7a68644",
+      "value": "Mer"
+    },
+    "home.showcase.overview.days.thu": {
+      "sourceHash": "7da11212ed340ea7976a39891c56c6f1e791a175a4bad537ba1cf21f5c83f6fd",
+      "value": "Jeu"
+    },
+    "home.showcase.overview.days.fri": {
+      "sourceHash": "66dab40cea1dea5c070c83f775b1ebc2b612b1b9cca1c62ad38815c4ff47b25d",
+      "value": "Ven"
+    },
+    "home.showcase.attendance.title": {
+      "sourceHash": "92c8a2bd7e26989d9329bac47986035f187f5fa7b5a02563626e73dceceaa4fc",
+      "value": "Primary 4 Gold · Appel du matin"
+    },
+    "home.showcase.attendance.subtitle": {
+      "sourceHash": "033764dc78a04cf73df8a2bd4119523a276c4d8d08adf4751488e2e6a6a0ba18",
+      "value": "28 apprenants inscrits · Synchronisé"
+    },
+    "home.showcase.attendance.present": {
+      "sourceHash": "43f9b89c0b9d22d8110ead813ea3949f20592a8bfc3c777d2d49e64da3b0cc9b",
+      "value": "Présent"
+    },
+    "home.showcase.attendance.late": {
+      "sourceHash": "0f950da185fc88f4093db03f228d89a858b2c327a403d7df6f14f6386748d6b1",
+      "value": "En retard"
+    },
+    "home.showcase.fees.title": {
+      "sourceHash": "2e783e7ffdfd459b8a31c441cdadc9e6e822f58f22a4faf984e77f498f48c040",
+      "value": "Encaissement Trimestre 1"
+    },
+    "home.showcase.fees.subtitle": {
+      "sourceHash": "f5a9f5f701a27a23adde868f25062ca9fa9f806d3afaac5851159ed3b6ccfe40",
+      "value": "Factures et reçus instantanés"
+    },
+    "home.showcase.fees.paid": {
+      "sourceHash": "fb81b961af456e5e748db7e1b1bff9a5e621b62718234c1937738d1adc317a17",
+      "value": "Payé"
+    },
+    "home.showcase.fees.partPaid": {
+      "sourceHash": "bf4198630df4066ba5b30d6222b5bc7241273c8513df48653e672506814196ab",
+      "value": "Partiel"
+    },
+    "home.showcase.family.subtitle": {
+      "sourceHash": "33fec224042700ac6106c9c0b6a029a58b4d6b97da66e62c1fa7b7abf77274a6",
+      "value": "Primary 4 · Matricule STD-2026-001"
+    },
+    "home.showcase.family.attendanceBadge": {
+      "sourceHash": "9e9bd6016299dd905905877ae6d00c3abce1d336086911127139e45e0a2d4933",
+      "value": "5 / 5 jours présent"
+    },
+    "home.showcase.rail.overview.eyebrow": {
+      "sourceHash": "89532b504c2a0d912d10366ffb0aa4a4b51f902d92d25d1fb8d5bb194182513f",
+      "value": "Point du jour"
+    },
+    "home.showcase.rail.overview.title": {
+      "sourceHash": "f8bd61326888fef65037cb7b4770a3272af0d04a42057d7136e4ca67624a0056",
+      "value": "Registres soumis"
+    },
+    "home.showcase.rail.overview.description": {
+      "sourceHash": "b367fc34c9fd40ab0cafd01346a6d003493dd2fb8734f0cc9c3d38134966cb91",
+      "value": "Chaque appel, feuille de notes et facture reste synchronisé."
+    },
+    "home.showcase.rail.overview.b1": {
+      "sourceHash": "fe83887cd6de2d184ad07f92005d8cdecbd8e052d6c85f3804cd1a24288cfab3",
+      "value": "Base isolée par établissement"
+    },
+    "home.showcase.rail.overview.b2": {
+      "sourceHash": "886421162a44528b2b20e34b715ce0ad597db49b0dd4702cacfe7685b28302df",
+      "value": "Fonctionne hors ligne"
+    },
+    "home.showcase.rail.overview.b3": {
+      "sourceHash": "2964a830a892543b66f60eb33983a6457d0d670c844ae231175a8340bd134abe",
+      "value": "PDF et cartes prêts à imprimer"
+    },
+    "home.showcase.rail.attendance.eyebrow": {
+      "sourceHash": "9a292ea4db606a9040bdf5d6ee27b5c6ad50d887c9c25c295dd777db1cf2e6b7",
+      "value": "État des appels"
+    },
+    "home.showcase.rail.attendance.title": {
+      "sourceHash": "f2180bc461eed8e2fa398673ce5b2bd388eb89425eb9443eef597c77f8303d68",
+      "value": "Complétés avant 08h30"
+    },
+    "home.showcase.rail.attendance.description": {
+      "sourceHash": "262f448b3a215242f438f2b1c5c205ae272b3d109e9d42bfbcdc375444d48f01",
+      "value": "Les enseignants font l'appel sur tout appareil, même hors ligne."
+    },
+    "home.showcase.rail.attendance.b1": {
+      "sourceHash": "0c91c514d8278ff0b788397265ac2931559aafff4906dd9fd157ea21fb579163",
+      "value": "File hors ligne automatique"
+    },
+    "home.showcase.rail.attendance.b2": {
+      "sourceHash": "eb316cde8f3949e6948c5db333cd5eb05fa8af65d039cc34292cbe86b401af40",
+      "value": "Justificatifs des familles"
+    },
+    "home.showcase.rail.attendance.b3": {
+      "sourceHash": "17e915bd46ce451c551f1ed7ca5a08ee3d1092b6bbde2a0f36435173fef1b96b",
+      "value": "Rapports trimestriels"
+    },
+    "home.showcase.rail.fees.eyebrow": {
+      "sourceHash": "aad72fc866719ce7b2d212017e5e39d337e76bba317ef94b82aa9d89645aecdf",
+      "value": "Taux d'encaissement"
+    },
+    "home.showcase.rail.fees.title": {
+      "sourceHash": "206cf9aab4bc9d3c133bffc72726c088d571baf0ae80565caecbf5397dda00bf",
+      "value": "Dans les temps pour T1"
+    },
+    "home.showcase.rail.fees.description": {
+      "sourceHash": "fa38948d1429904f570e89e5203e5c3346696d24be6643a87410430b36f84e92",
+      "value": "Émettez en lot, enregistrez les paiements et imprimez les reçus."
+    },
+    "home.showcase.rail.fees.b1": {
+      "sourceHash": "fad675c185360c7aad4642e8ae42d008d165e48599f017570322fd30f39c98f0",
+      "value": "Numérotation personnalisée"
+    },
+    "home.showcase.rail.fees.b2": {
+      "sourceHash": "541c2820c53c2287d408602703ee21545652ced74b8e46b6ce711b430a0e046f",
+      "value": "Formats A4, A5, A6 et 80 mm"
+    },
+    "home.showcase.rail.fees.b3": {
+      "sourceHash": "6d1dd587f535dddf0d423103cacf47d211380e9ae0091dd62b1a2b345e33fb93",
+      "value": "Factures PDF par e-mail"
+    },
+    "home.showcase.rail.family.eyebrow": {
+      "sourceHash": "a947d6154e642a185e729079881eac5c7ac49e7ee706cc51097ebd8d3cae0d75",
+      "value": "Portail famille"
+    },
+    "home.showcase.rail.family.title": {
+      "sourceHash": "006b694a86abc9e6b1628e2a410adcb4fbf92ab97972e8ebe31ebbf2b05b9b79",
+      "value": "Suivi clair, sans bruit"
+    },
+    "home.showcase.rail.family.description": {
+      "sourceHash": "80fad878c7494d2ff82584ba2567bdb72c877edc92b6773bb85b931d06b322f6",
+      "value": "Les familles consultent présences, emplois du temps et factures."
+    },
+    "home.showcase.rail.family.b1": {
+      "sourceHash": "2bb093cb65a1c38b12d4d973ae64896b5be8dc2e34244efe58dd1e1883c692ec",
+      "value": "Limité aux enfants liés"
+    },
+    "home.showcase.rail.family.b2": {
+      "sourceHash": "ce8092cd28fc9f92e37269429ced27199aa7b8cd73ee573d58ae15e7214bb766",
+      "value": "Reçus instantanés"
+    },
+    "home.showcase.rail.family.b3": {
+      "sourceHash": "da8f98026ecb3d67431b35c1a032cc4d57556134b25fda93a218b59e09397efe",
+      "value": "Signaler une absence en un clic"
+    },
+    "settings.theme.neutrals.mauve": {
+      "sourceHash": "6197c42ca6eff755aa514356690e9b755de297fecfde402de9ea89733ba96106",
+      "value": "Mauve"
+    },
+    "settings.theme.neutrals.mist": {
+      "sourceHash": "eaae3408200c7fcf423244b05af04f235a81e7c8d93262246ca4f62283d2787f",
+      "value": "Brume"
+    },
+    "settings.theme.neutrals.taupe": {
+      "sourceHash": "69b16848e29114bf375a4b618e60894b1197b9098e937cf2413305efe624630f",
+      "value": "Taupe"
+    },
+    "settings.theme.neutrals.olive": {
+      "sourceHash": "3038ab334a538ddc32d6e1758bd414aab792aa307924ac0d00df74134327f085",
+      "value": "Olive"
+    },
+    "nav.home": {
+      "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+      "value": "Accueil"
+    },
+    "admin.dashboard.greeting.plain.morning": {
+      "sourceHash": "90a90a48e23dcc51ad4a821a301e3440ffeb5e986bd69d7bf347a2ba2da23bd3",
+      "value": "Bonjour"
+    },
+    "admin.dashboard.greeting.plain.afternoon": {
+      "sourceHash": "d325e1bbfd1c5681d165e3b8d709469492c1b4ee8a5086da24ca56d79b72d379",
+      "value": "Bonjour"
+    },
+    "admin.dashboard.greeting.plain.evening": {
+      "sourceHash": "15a421e4cf7651fe408f10eb19d401b65dd0e9ae7a60c50d126500c5902d37d7",
+      "value": "Bonsoir"
+    },
+    "admin.dashboard.greeting.imageAlt.morning": {
+      "sourceHash": "1f3b38ca1b76aecb76e2ec5a875c685f5d63d42c9e01474ba5203ae6b2deaa0e",
+      "value": "Soleil matinal derrière un nuage"
+    },
+    "admin.dashboard.greeting.imageAlt.afternoon": {
+      "sourceHash": "fb3592dc1603f6727086a21c4056013fbb8f034bf614782f8de674b2b09d10b3",
+      "value": "Soleil de l'après-midi"
+    },
+    "admin.dashboard.greeting.imageAlt.evening": {
+      "sourceHash": "be45314b005f4c8f7897ceb69c12372eb82348b3bc98aa4da8091fc7f10d003d",
+      "value": "Lune du soir"
     }
   },
   "es": {
@@ -19801,10 +20073,6 @@
     "about.stats.isolation": {
       "sourceHash": "730d46df6da69713ddaeecfae6427ae66f48e94743fe5370e6b49f207848ba21",
       "value": "Aislamiento de los inquilinos"
-    },
-    "auth.login.signingInTo": {
-      "sourceHash": "d9f93d58e396cec98151d903fc11d01cfc5cd56842f18547eb30ec48cf1719ad",
-      "value": "Iniciar sesión en"
     },
     "auth.signup.roleLearnerHint": {
       "sourceHash": "0fdcc34181366619a4b9827edf87c54ac5fad4ca9780ec751b678060a79aa43e",
@@ -30691,20 +30959,16 @@
       "value": "Vacaciones"
     },
     "schedule.holidays.add": {
-      "sourceHash": "0f5cdb9242e763b855f98f9626695d4b0867ccbf947e550f216458efe153b0c6",
-      "value": "Añadir días festivos"
+      "sourceHash": "c53517b6986d8f22b1e1a3e76752837190c3ced88846e90180f35b1e6464dbcc",
+      "value": "Añadir los días festivos anunciados"
     },
     "schedule.holidays.title": {
-      "sourceHash": "74d7779353e446627b43654ec0e49e4c6a6adb12369ac3544f05165c50ab82b4",
-      "value": "Días festivos"
+      "sourceHash": "a25eac1840d6540e24bc858b5e0ab6708d5c4fd5d5b90ad5c470ca6498420025",
+      "value": "Días festivos anunciados"
     },
     "schedule.holidays.description": {
-      "sourceHash": "dff8fe2d87d8586569b805c95a5ca9cf7c43f9ae2ab02ca0aa145829ec6b3941",
-      "value": "Esos días no hay clases. El Gobierno puede modificar las fechas de los días festivos, así que comprueba cada fecha con el anuncio oficial."
-    },
-    "schedule.holidays.announced": {
-      "sourceHash": "a9397e3f8a49c6add4b6c427cc691adacf944f84f0e28cc6577deb6ad6c5a36e",
-      "value": "Fija la fecha en cuanto se anuncie."
+      "sourceHash": "b617ae62c8d24de5f994caaada3bbf3b2e8b5f802afc0ee7cc5047b161b9aa1f",
+      "value": "Ya hay otros días festivos en el calendario. Añádelos en cuanto el Gobierno anuncie sus fechas. Si se cambia la fecha de un día festivo, modifícalo en el calendario."
     },
     "schedule.holidays.action": {
       "sourceHash": "5486a752802c51aac745f8cfc7d351bb352a405df1eb91a1050ce3d252479b5c",
@@ -36441,6 +36705,286 @@
     "offline.readOnly.description": {
       "sourceHash": "88260c69df2c5693306c81843845b24a3d3b4b75adcf11db2dbb731005af3062",
       "value": "Ves lo que se ha cargado en último lugar. Para modificar algo aquí es necesario tener conexión."
+    },
+    "home.showcase.switcherLabel": {
+      "sourceHash": "7dde29aefe842f29b62570d944c5cd63dcd4560bfb193a0ac259f82133bd5c93",
+      "value": "Explorar vistas del espacio"
+    },
+    "home.showcase.quickJump": {
+      "sourceHash": "bf48883b6dc53fa19c0cab79127213684f8856e2e5743cdb6eb4db312d335cda",
+      "value": "Ir a…"
+    },
+    "home.showcase.offlineReady": {
+      "sourceHash": "66c8564575a6a22627cd500e801d6a9c02bc1d2fabd9f6a035271ff30aec4612",
+      "value": "Listo sin conexión"
+    },
+    "home.showcase.tabs.overview": {
+      "sourceHash": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
+      "value": "Resumen"
+    },
+    "home.showcase.tabs.attendance": {
+      "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
+      "value": "Asistencia"
+    },
+    "home.showcase.tabs.fees": {
+      "sourceHash": "6d80486cc33a915c7f4e37a813aaef90930f1ed89057b2716fd71cd80ee8c046",
+      "value": "Cuotas"
+    },
+    "home.showcase.tabs.family": {
+      "sourceHash": "bd2d677b2ed4381b48bb1d0841052c6d076e7d634d5052e85dcbe0b8a0dedd80",
+      "value": "Familia"
+    },
+    "home.showcase.nav.academics": {
+      "sourceHash": "21de0aaf79b263c2ec6348dd21d9de898648e00bb6002eb23aee05ce4ac8d935",
+      "value": "Académico"
+    },
+    "home.showcase.nav.assessment": {
+      "sourceHash": "7808eeeb45dfa074e21b1b6b1be5edfca205495c2b46df66ee1005e479948eaa",
+      "value": "Evaluación"
+    },
+    "home.showcase.nav.schedule": {
+      "sourceHash": "f4830a1dae2980447c716bd4b5779b7013575ef09f70ef4731457218792487b3",
+      "value": "Horario"
+    },
+    "home.showcase.overview.metrics.learners.label": {
+      "sourceHash": "b8b5ae579b2449d9e621b1baf43476c4b7545447ef09e5669dc0192d6badae95",
+      "value": "Estudiantes"
+    },
+    "home.showcase.overview.metrics.learners.meta": {
+      "sourceHash": "f0cf227ede150d4c80158b406580ec8d6207945c6bdd91ec9cc33896e4a34834",
+      "value": "Activos este periodo"
+    },
+    "home.showcase.overview.metrics.attendance.label": {
+      "sourceHash": "4cecc708584fc197b32b39cac65d3e4bf3fe15cf7b0d8bb4d1faa0af363a6d3b",
+      "value": "Asistencia"
+    },
+    "home.showcase.overview.metrics.attendance.meta": {
+      "sourceHash": "6319002152a281017d261739008356f3594d38c8a72cf31b9ce929d052876527",
+      "value": "+0,6 % esta semana"
+    },
+    "home.showcase.overview.metrics.fees.label": {
+      "sourceHash": "0fbd4ec94cda35e04993cc55bb7311dfbfb37c120b7529140afee360e3c1c3ea",
+      "value": "Cuotas cobradas"
+    },
+    "home.showcase.overview.metrics.fees.meta": {
+      "sourceHash": "bd5df0d8f7bd3b2b39957e8169f73df0b04930eca2e99ffab0903680496d4ef5",
+      "value": "Facturación T1"
+    },
+    "home.showcase.overview.metrics.classes.label": {
+      "sourceHash": "84637286c5b731d749ff9574416ae2de473f72c85aca744fcd192a35c70913ca",
+      "value": "Clases"
+    },
+    "home.showcase.overview.metrics.classes.meta": {
+      "sourceHash": "50d667634280bd1e532e97f05c27ab99dd0263225a9cda490eb53ddab888d18c",
+      "value": "Todas cubiertas"
+    },
+    "home.showcase.overview.weeklyTitle": {
+      "sourceHash": "6464e3011f69e49b72e3edab05bb555fe1db05ab9a604dd8dcc5cf20e0b99884",
+      "value": "Asistencia semanal"
+    },
+    "home.showcase.overview.weeklySubtitle": {
+      "sourceHash": "d17b55226c1c9fac86ceb43c1a09033725529328d7e1bdfba7bc4390b159bf4f",
+      "value": "Pase de lista diario"
+    },
+    "home.showcase.overview.days.mon": {
+      "sourceHash": "f40d7f51f69edfaffa29c42910fbc6af6a822f1279162d486b4a7e11c3e0ae9b",
+      "value": "Lun"
+    },
+    "home.showcase.overview.days.tue": {
+      "sourceHash": "d1eb39b09bf52b68d1c4cb75b98211855dcff0bb908c62c7b969b04ef9ce81f0",
+      "value": "Mar"
+    },
+    "home.showcase.overview.days.wed": {
+      "sourceHash": "58339f45df960408051cce029b5b76f049c70c0cb1059b97ff3d4d6ed7a68644",
+      "value": "Mié"
+    },
+    "home.showcase.overview.days.thu": {
+      "sourceHash": "7da11212ed340ea7976a39891c56c6f1e791a175a4bad537ba1cf21f5c83f6fd",
+      "value": "Jue"
+    },
+    "home.showcase.overview.days.fri": {
+      "sourceHash": "66dab40cea1dea5c070c83f775b1ebc2b612b1b9cca1c62ad38815c4ff47b25d",
+      "value": "Vie"
+    },
+    "home.showcase.attendance.title": {
+      "sourceHash": "92c8a2bd7e26989d9329bac47986035f187f5fa7b5a02563626e73dceceaa4fc",
+      "value": "Primary 4 Gold · Lista matutina"
+    },
+    "home.showcase.attendance.subtitle": {
+      "sourceHash": "033764dc78a04cf73df8a2bd4119523a276c4d8d08adf4751488e2e6a6a0ba18",
+      "value": "28 estudiantes inscritos · Sincronizado"
+    },
+    "home.showcase.attendance.present": {
+      "sourceHash": "43f9b89c0b9d22d8110ead813ea3949f20592a8bfc3c777d2d49e64da3b0cc9b",
+      "value": "Presente"
+    },
+    "home.showcase.attendance.late": {
+      "sourceHash": "0f950da185fc88f4093db03f228d89a858b2c327a403d7df6f14f6386748d6b1",
+      "value": "Tarde"
+    },
+    "home.showcase.fees.title": {
+      "sourceHash": "2e783e7ffdfd459b8a31c441cdadc9e6e822f58f22a4faf984e77f498f48c040",
+      "value": "Recaudación Trimestre 1"
+    },
+    "home.showcase.fees.subtitle": {
+      "sourceHash": "f5a9f5f701a27a23adde868f25062ca9fa9f806d3afaac5851159ed3b6ccfe40",
+      "value": "Facturas y recibos al instante"
+    },
+    "home.showcase.fees.paid": {
+      "sourceHash": "fb81b961af456e5e748db7e1b1bff9a5e621b62718234c1937738d1adc317a17",
+      "value": "Pagado"
+    },
+    "home.showcase.fees.partPaid": {
+      "sourceHash": "bf4198630df4066ba5b30d6222b5bc7241273c8513df48653e672506814196ab",
+      "value": "Parcial"
+    },
+    "home.showcase.family.subtitle": {
+      "sourceHash": "33fec224042700ac6106c9c0b6a029a58b4d6b97da66e62c1fa7b7abf77274a6",
+      "value": "Primary 4 · Matrícula STD-2026-001"
+    },
+    "home.showcase.family.attendanceBadge": {
+      "sourceHash": "9e9bd6016299dd905905877ae6d00c3abce1d336086911127139e45e0a2d4933",
+      "value": "5 / 5 días presente"
+    },
+    "home.showcase.rail.overview.eyebrow": {
+      "sourceHash": "89532b504c2a0d912d10366ffb0aa4a4b51f902d92d25d1fb8d5bb194182513f",
+      "value": "Pulso diario"
+    },
+    "home.showcase.rail.overview.title": {
+      "sourceHash": "f8bd61326888fef65037cb7b4770a3272af0d04a42057d7136e4ca67624a0056",
+      "value": "Registros enviados"
+    },
+    "home.showcase.rail.overview.description": {
+      "sourceHash": "b367fc34c9fd40ab0cafd01346a6d003493dd2fb8734f0cc9c3d38134966cb91",
+      "value": "Cada lista, nota y factura se mantiene sincronizada."
+    },
+    "home.showcase.rail.overview.b1": {
+      "sourceHash": "fe83887cd6de2d184ad07f92005d8cdecbd8e052d6c85f3804cd1a24288cfab3",
+      "value": "Base aislada por institución"
+    },
+    "home.showcase.rail.overview.b2": {
+      "sourceHash": "886421162a44528b2b20e34b715ce0ad597db49b0dd4702cacfe7685b28302df",
+      "value": "Funciona sin conexión"
+    },
+    "home.showcase.rail.overview.b3": {
+      "sourceHash": "2964a830a892543b66f60eb33983a6457d0d670c844ae231175a8340bd134abe",
+      "value": "PDFs y carnés listos"
+    },
+    "home.showcase.rail.attendance.eyebrow": {
+      "sourceHash": "9a292ea4db606a9040bdf5d6ee27b5c6ad50d887c9c25c295dd777db1cf2e6b7",
+      "value": "Estado de listas"
+    },
+    "home.showcase.rail.attendance.title": {
+      "sourceHash": "f2180bc461eed8e2fa398673ce5b2bd388eb89425eb9443eef597c77f8303d68",
+      "value": "Completados antes de 08:30"
+    },
+    "home.showcase.rail.attendance.description": {
+      "sourceHash": "262f448b3a215242f438f2b1c5c205ae272b3d109e9d42bfbcdc375444d48f01",
+      "value": "Los docentes pasan lista en cualquier dispositivo, incluso sin red."
+    },
+    "home.showcase.rail.attendance.b1": {
+      "sourceHash": "0c91c514d8278ff0b788397265ac2931559aafff4906dd9fd157ea21fb579163",
+      "value": "Cola sin conexión automática"
+    },
+    "home.showcase.rail.attendance.b2": {
+      "sourceHash": "eb316cde8f3949e6948c5db333cd5eb05fa8af65d039cc34292cbe86b401af40",
+      "value": "Justificantes de familias"
+    },
+    "home.showcase.rail.attendance.b3": {
+      "sourceHash": "17e915bd46ce451c551f1ed7ca5a08ee3d1092b6bbde2a0f36435173fef1b96b",
+      "value": "Informes por periodo"
+    },
+    "home.showcase.rail.fees.eyebrow": {
+      "sourceHash": "aad72fc866719ce7b2d212017e5e39d337e76bba317ef94b82aa9d89645aecdf",
+      "value": "Tasa de cobro"
+    },
+    "home.showcase.rail.fees.title": {
+      "sourceHash": "206cf9aab4bc9d3c133bffc72726c088d571baf0ae80565caecbf5397dda00bf",
+      "value": "En curso para el T1"
+    },
+    "home.showcase.rail.fees.description": {
+      "sourceHash": "fa38948d1429904f570e89e5203e5c3346696d24be6643a87410430b36f84e92",
+      "value": "Emite en lote, registra pagos parciales e imprime recibos."
+    },
+    "home.showcase.rail.fees.b1": {
+      "sourceHash": "fad675c185360c7aad4642e8ae42d008d165e48599f017570322fd30f39c98f0",
+      "value": "Numeración personalizada"
+    },
+    "home.showcase.rail.fees.b2": {
+      "sourceHash": "541c2820c53c2287d408602703ee21545652ced74b8e46b6ce711b430a0e046f",
+      "value": "Formatos A4, A5, A6 y 80 mm"
+    },
+    "home.showcase.rail.fees.b3": {
+      "sourceHash": "6d1dd587f535dddf0d423103cacf47d211380e9ae0091dd62b1a2b345e33fb93",
+      "value": "Facturas PDF por correo"
+    },
+    "home.showcase.rail.family.eyebrow": {
+      "sourceHash": "a947d6154e642a185e729079881eac5c7ac49e7ee706cc51097ebd8d3cae0d75",
+      "value": "Portal familiar"
+    },
+    "home.showcase.rail.family.title": {
+      "sourceHash": "006b694a86abc9e6b1628e2a410adcb4fbf92ab97972e8ebe31ebbf2b05b9b79",
+      "value": "Avisos claros, sin ruido"
+    },
+    "home.showcase.rail.family.description": {
+      "sourceHash": "80fad878c7494d2ff82584ba2567bdb72c877edc92b6773bb85b931d06b322f6",
+      "value": "Las familias ven asistencia, horarios, facturas y avisos."
+    },
+    "home.showcase.rail.family.b1": {
+      "sourceHash": "2bb093cb65a1c38b12d4d973ae64896b5be8dc2e34244efe58dd1e1883c692ec",
+      "value": "Limitado a hijos vinculados"
+    },
+    "home.showcase.rail.family.b2": {
+      "sourceHash": "ce8092cd28fc9f92e37269429ced27199aa7b8cd73ee573d58ae15e7214bb766",
+      "value": "Recibos al instante"
+    },
+    "home.showcase.rail.family.b3": {
+      "sourceHash": "da8f98026ecb3d67431b35c1a032cc4d57556134b25fda93a218b59e09397efe",
+      "value": "Avisar ausencia en un toque"
+    },
+    "settings.theme.neutrals.mauve": {
+      "sourceHash": "6197c42ca6eff755aa514356690e9b755de297fecfde402de9ea89733ba96106",
+      "value": "Malva"
+    },
+    "settings.theme.neutrals.mist": {
+      "sourceHash": "eaae3408200c7fcf423244b05af04f235a81e7c8d93262246ca4f62283d2787f",
+      "value": "Bruma"
+    },
+    "settings.theme.neutrals.taupe": {
+      "sourceHash": "69b16848e29114bf375a4b618e60894b1197b9098e937cf2413305efe624630f",
+      "value": "Topo"
+    },
+    "settings.theme.neutrals.olive": {
+      "sourceHash": "3038ab334a538ddc32d6e1758bd414aab792aa307924ac0d00df74134327f085",
+      "value": "Oliva"
+    },
+    "nav.home": {
+      "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+      "value": "Inicio"
+    },
+    "admin.dashboard.greeting.plain.morning": {
+      "sourceHash": "90a90a48e23dcc51ad4a821a301e3440ffeb5e986bd69d7bf347a2ba2da23bd3",
+      "value": "Buenos días"
+    },
+    "admin.dashboard.greeting.plain.afternoon": {
+      "sourceHash": "d325e1bbfd1c5681d165e3b8d709469492c1b4ee8a5086da24ca56d79b72d379",
+      "value": "Buenas tardes"
+    },
+    "admin.dashboard.greeting.plain.evening": {
+      "sourceHash": "15a421e4cf7651fe408f10eb19d401b65dd0e9ae7a60c50d126500c5902d37d7",
+      "value": "Buenas noches"
+    },
+    "admin.dashboard.greeting.imageAlt.morning": {
+      "sourceHash": "1f3b38ca1b76aecb76e2ec5a875c685f5d63d42c9e01474ba5203ae6b2deaa0e",
+      "value": "Sol de la mañana detrás de una nube"
+    },
+    "admin.dashboard.greeting.imageAlt.afternoon": {
+      "sourceHash": "fb3592dc1603f6727086a21c4056013fbb8f034bf614782f8de674b2b09d10b3",
+      "value": "Sol de la tarde"
+    },
+    "admin.dashboard.greeting.imageAlt.evening": {
+      "sourceHash": "be45314b005f4c8f7897ceb69c12372eb82348b3bc98aa4da8091fc7f10d003d",
+      "value": "Luna de la noche"
     }
   }
 }
