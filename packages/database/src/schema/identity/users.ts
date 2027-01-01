@@ -73,7 +73,7 @@ export const memberships = identitySchema.table(
     /** Staff only, for birthdays. Moves to the staff file once that exists. */
     dateOfBirth: t.date({ mode: "string" }),
     /** How they arranged their dashboard (`dashboardLayoutSchema`); null for the normal order. */
-    dashboardLayout: t.jsonb().$type<Record<string, string[]>>(),
+    dashboardLayout: t.jsonb().$type<Record<string, unknown>>(),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: t
       .timestamp({ withTimezone: true })

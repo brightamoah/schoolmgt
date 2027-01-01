@@ -734,7 +734,10 @@ Page tools:
 
 | # | Do | Expect |
 |---|---|---|
-| 1 | Dashboard › Arrange: drag Birthdays to the wide column, then move a card with the arrow keys on its handle | It stays where you put it |
+| 1 | Dashboard › Arrange: drag Birthdays beside Attendance trend, then move a card with the arrow keys on its handle | It stays where you put it |
+| 1a | Change the width of a card, then Undo and Redo (or Ctrl+Z and Ctrl+Y) | The width changes, returns and changes again |
+| 1b | On a phone: Arrange, swipe over a card, then hold a card for a moment and drag it | The swipe scrolls the page; the drag moves the card |
+| 1c | With more than ten classes, look at Today by class and Attendance › Reports, also on a phone | Every bar has its name, slanted where there is little room |
 | 2 | Hide Readiness, choose Done and reload | The order is kept and Readiness is gone; on another computer too |
 | 3 | Arrange › Readiness under "Hidden cards", then Normal order | It returns; then everything is as it was at first |
 | 4 | Sign in as a colleague | Their dashboard has its own order |

@@ -234,7 +234,7 @@ const learnerRateData = computed(() => {
     .slice(0, 12)
     .map(learner => ({
       id: learner.learner_id,
-      learner: learnerDisplayName(learner).split(/\s+/)[0] || learner.admission_number,
+      learner: learnerDisplayName(learner) || learner.admission_number,
       rate: Math.round((learner.totals.rate ?? 0) * 10) / 10,
     }));
 });
@@ -245,15 +245,13 @@ const classRateData = computed(() => (report.value?.classes ?? [])
   .sort((a, b) => a.totals.rate! - b.totals.rate!)
   .map(item => ({ id: item.id, class: item.name, rate: item.totals.rate! })));
 
-function openClass(point: { datum: unknown } | null) {
-  const name = (point?.datum as { x?: unknown } | undefined)?.x;
-  const row = classRateData.value.find(item => item.class === name);
+function openClass(bar: { index: number }) {
+  const row = classRateData.value[bar.index];
   if (row) classId.value = row.id;
 }
 
-function openRate(point: { datum: unknown } | null) {
-  const name = (point?.datum as { x?: unknown } | undefined)?.x;
-  const row = learnerRateData.value.find(item => item.learner === name);
+function openRate(bar: { index: number }) {
+  const row = learnerRateData.value[bar.index];
   if (row) {
     openLearner.value?.(new Event("select"), {
       original: { learner_id: row.id },
@@ -563,15 +561,13 @@ function exportCsv() {
               v-slot="{ height }"
               :min="220"
             >
-              <UChart
-                type="bar"
+              <ChartBars
                 :data="classRateData"
                 index="class"
                 :categories="[{ key: 'rate', label: t('attendance.reports.rate'), color: 'primary' }]"
                 :format="formatPercent"
                 :height="height"
-                :legend="false"
-                :aria-label="t('attendance.reports.charts.classesTitle', { class: terms.class.toLowerCase() })"
+                :label="t('attendance.reports.charts.classesTitle', { class: terms.class.toLowerCase() })"
                 class="cursor-pointer"
                 @select="openClass"
               />
@@ -582,15 +578,13 @@ function exportCsv() {
               v-slot="{ height }"
               :min="220"
             >
-              <UChart
-                type="bar"
+              <ChartBars
                 :data="learnerRateData"
                 index="learner"
                 :categories="[{ key: 'rate', label: t('attendance.reports.rate'), color: 'primary' }]"
                 :format="formatPercent"
                 :height="height"
-                :legend="false"
-                :aria-label="t('attendance.reports.charts.learnersTitle')"
+                :label="t('attendance.reports.charts.learnersTitle')"
                 :class="openLearner ? 'cursor-pointer' : ''"
                 @select="openRate"
               />

@@ -839,7 +839,6 @@
       },
       "sections": {
         "operationsEyebrow": "Daily operations",
-        "operationsTitle": "Activity & readiness",
         "shortcutsEyebrow": "Workflow"
       },
       "analytics": {
@@ -6708,15 +6707,12 @@
   "dashboardLayout": {
     "arrange": "Arrange",
     "done": "Done",
-    "help": "Drag a card by its handle, or use the arrow keys. Only you see this order.",
+    "undo": "Undo",
+    "redo": "Redo",
+    "help": "Drag any card to rearrange, adjust its width, or use the arrow keys. Only you see this order.",
     "hide": "Hide {card}",
+    "resize": "Change width of {card}",
     "hidden": "Hidden cards",
-    "moveTo": {
-      "top": "Move {card} to the top",
-      "bottom": "Move {card} to the bottom",
-      "main": "Move {card} to the wide column",
-      "side": "Move {card} to the narrow column"
-    },
     "reset": {
       "title": "Put the cards back?",
       "description": "The dashboard gets its normal order, and hidden cards return.",
@@ -6725,11 +6721,16 @@
     "cards": {
       "kpis": "Key figures",
       "fees": "Fees",
-      "analytics": "Charts",
+      "chartTrend": "Attendance trend",
+      "chartCommunity": "School community",
+      "chartAttendanceByClass": "Today by class",
+      "chartLevels": "Learners by level",
+      "chartSex": "Learners by sex",
       "attendance": "Today's registers",
       "academics": "Academic year",
       "people": "People and invitations",
-      "account": "Account and institution",
+      "account": "Your account",
+      "institution": "Institution",
       "birthdays": "Birthdays",
       "setup": "School setup",
       "schools": "Schools",

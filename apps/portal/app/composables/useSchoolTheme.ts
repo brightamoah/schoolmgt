@@ -50,7 +50,7 @@ export const SCHOOL_NEUTRAL_COLORS: readonly ThemeSwatch<ThemeNeutralColor>[] = 
 ];
 
 export const RADIUS_OPTIONS: readonly RadiusOption[] = [
-  { value: "sharp", rem: "0.125rem" },
+  { value: "sharp", rem: "0rem" },
   { value: "balanced", rem: "0.375rem" },
   { value: "soft", rem: "0.625rem" },
   { value: "rounded", rem: "0.875rem" },

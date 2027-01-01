@@ -56,7 +56,7 @@ onMounted(() => {
       color="neutral"
       variant="outline"
       size="lg"
-      class="fixed right-5 bottom-6 z-40 rounded-full bg-default/95 shadow-raised backdrop-blur-sm transition-transform hover:-translate-y-0.5 sm:right-8 sm:bottom-8"
+      class="fixed right-5 bottom-6 z-40 rounded-lg bg-default/95 shadow-raised backdrop-blur-sm transition-transform hover:-translate-y-0.5 sm:right-8 sm:bottom-8"
       @click="scrollToTop"
     />
   </Transition>

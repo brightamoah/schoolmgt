@@ -839,7 +839,6 @@
       },
       "sections": {
         "operationsEyebrow": "Operaciones diarias",
-        "operationsTitle": "Actividad y preparación",
         "shortcutsEyebrow": "Flujo de trabajo"
       },
       "analytics": {
@@ -6708,15 +6707,12 @@
   "dashboardLayout": {
     "arrange": "Organizar",
     "done": "Hecho",
-    "help": "Arrastra una ficha por su asa o utiliza las teclas de flecha. Solo tú ves este orden.",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "help": "Arrastra cualquier tarjeta para moverla, cambia su ancho o utiliza las teclas de flecha. Solo tú ves este orden.",
     "hide": "Ocultar {card}",
+    "resize": "Cambiar el ancho de {card}",
     "hidden": "Cartas ocultas",
-    "moveTo": {
-      "top": "Mueve {card} a la parte superior",
-      "bottom": "Mueve {card} al final",
-      "main": "Mueve {card} a la columna ancha",
-      "side": "Mueve {card} a la columna estrecha"
-    },
     "reset": {
       "title": "¿Vuelves a poner las cartas en su sitio?",
       "description": "El panel de control recupera su orden habitual y vuelven a aparecer las tarjetas ocultas.",
@@ -6725,11 +6721,16 @@
     "cards": {
       "kpis": "Cifras clave",
       "fees": "Tarifas",
-      "analytics": "Gráficos",
+      "chartTrend": "Tendencia de asistencia",
+      "chartCommunity": "Comunidad escolar",
+      "chartAttendanceByClass": "Asistencia por clase",
+      "chartLevels": "Estudiantes por nivel",
+      "chartSex": "Estudiantes por sexo",
       "attendance": "Las entradas de hoy",
       "academics": "Año académico",
       "people": "Personas e invitaciones",
-      "account": "Cuenta e institución",
+      "account": "Tu cuenta",
+      "institution": "Institución",
       "birthdays": "Cumpleaños",
       "setup": "Organización del colegio",
       "schools": "Centros educativos",

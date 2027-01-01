@@ -106,14 +106,14 @@ onBeforeUnmount(() => {
       <span class="sr-only">{{ siteName }}</span>
     </template>
 
-    <!-- Segmented floating nav pill rail with smoothly gliding primary indicator -->
+    <!-- Segmented floating nav rail with smoothly gliding primary indicator -->
     <div
       ref="navRail"
-      class="relative inline-flex items-center rounded-full border border-default bg-muted/60 p-1 shadow-xs"
+      class="relative inline-flex items-center rounded-lg border border-default bg-muted/60 p-1 shadow-xs"
     >
       <span
         aria-hidden="true"
-        class="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-primary shadow-button"
+        class="pointer-events-none absolute top-1 bottom-1 left-0 rounded-md bg-primary shadow-button"
         :class="pillAnimated ? 'transition-[transform,width,opacity] duration-300 ease-[var(--ease-out-expo)]' : ''"
         :style="pillStyle"
       />
@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
           root: 'relative z-10 inline-flex',
           list: 'inline-flex items-center gap-0.5',
           item: 'py-0',
-          link: 'gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium text-toned transition-colors duration-200 hover:text-highlighted before:inset-0 before:rounded-full before:transition-colors before:duration-200 hover:before:bg-default/80 data-active:text-inverted data-active:before:bg-transparent data-active:hover:before:bg-transparent',
+          link: 'gap-1.5 rounded-md px-3.5 py-1.5 text-sm font-medium text-toned transition-colors duration-200 hover:text-highlighted before:inset-0 before:rounded-md before:transition-colors before:duration-200 hover:before:bg-default/80 data-active:text-inverted data-active:before:bg-transparent data-active:hover:before:bg-transparent',
           linkLeadingIcon: 'size-4 shrink-0 text-dimmed transition-colors duration-200 group-hover:text-highlighted group-data-active:text-inverted',
         }"
       />

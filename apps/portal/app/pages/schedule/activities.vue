@@ -218,7 +218,7 @@ function newDate(): string {
           >
             <div class="flex h-6 items-center justify-between">
               <span
-                class="flex h-6 min-w-6 items-center justify-center rounded-full text-sm font-medium tabular-nums"
+                class="flex h-6 min-w-6 items-center justify-center rounded-md text-sm font-medium tabular-nums"
                 :class="day.date === today ? 'bg-primary text-inverted' : day.inMonth ? 'text-highlighted' : 'text-dimmed'"
                 :aria-current="day.date === today ? 'date' : undefined"
               >{{ day.number }}</span>

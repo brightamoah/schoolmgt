@@ -88,22 +88,13 @@ function openShare(kind: "state" | "category" | "method", items: ShareItem[], ke
   openPart({ kind, value: key } as BillingPart, items.find(item => item.key === key)?.label ?? "");
 }
 
-type BarPoint = { datum: unknown } | null;
-/** The bar someone chose: which group along the axis, and which series. */
-function chosenBar(point: BarPoint, labels: string[]) {
-  const datum = point?.datum as { x?: unknown; category?: unknown; value?: unknown } | undefined;
-  const index = labels.indexOf(String(datum?.x));
-  return index === -1 || !datum?.value
-    ? null
-    : {
-        index,
-        series: String(datum.category),
-        label: labels[index]!,
-      };
+interface ChosenBar {
+  index: number;
+  series: string;
+  value: number;
 }
-function openMonth(point: BarPoint) {
-  const bar = chosenBar(point, months.value.map(row => row.month));
-  if (!bar) return;
+function openMonth(bar: ChosenBar) {
+  if (!bar.value) return;
   const billed = bar.series === "billed";
   openPart(
     {
@@ -112,15 +103,14 @@ function openMonth(point: BarPoint) {
         : "collected_month",
       value: overview.billed_by_month[bar.index]!.month,
     },
-    bar.label,
+    months.value[bar.index]!.month,
     t(billed
       ? "fees.stats.billed"
       : "fees.stats.collected"),
   );
 }
-function openLevel(point: BarPoint) {
-  const bar = chosenBar(point, levels.value.map(row => row.level));
-  if (!bar) return;
+function openLevel(bar: ChosenBar) {
+  if (!bar.value) return;
   const paid = bar.series === "paid";
   openPart(
     {
@@ -129,15 +119,14 @@ function openLevel(point: BarPoint) {
         : "level_owed",
       value: overview.by_level[bar.index]!.level_id ?? "none",
     },
-    bar.label,
+    levels.value[bar.index]!.level,
     t(paid
       ? "fees.states.paid"
       : "fees.stats.owed"),
   );
 }
-function openAge(point: BarPoint) {
-  const bar = chosenBar(point, ages.value.map(row => row.age));
-  if (bar) openPart({ kind: "age", value: overview.by_age[bar.index]!.age }, bar.label);
+function openAge(bar: ChosenBar) {
+  if (bar.value) openPart({ kind: "age", value: overview.by_age[bar.index]!.age }, ages.value[bar.index]!.age);
 }
 </script>
 
@@ -153,8 +142,7 @@ function openAge(point: BarPoint) {
         v-slot="{ height }"
         :min="250"
       >
-        <UChart
-          type="bar"
+        <ChartBars
           class="cursor-pointer"
           :data="months"
           index="month"
@@ -164,7 +152,7 @@ function openAge(point: BarPoint) {
           ]"
           :format="axis"
           :height="height"
-          :aria-label="t('fees.overview.billedAndReceived')"
+          :label="t('fees.overview.billedAndReceived')"
           @select="openMonth"
         />
       </ChartFill>
@@ -204,8 +192,7 @@ function openAge(point: BarPoint) {
         v-slot="{ height }"
         :min="250"
       >
-        <UChart
-          type="bar"
+        <ChartBars
           stacked
           class="cursor-pointer"
           :data="levels"
@@ -216,7 +203,7 @@ function openAge(point: BarPoint) {
           ]"
           :format="axis"
           :height="height"
-          :aria-label="t('fees.overview.byLevel', { level: terms.level.toLowerCase() })"
+          :label="t('fees.overview.byLevel', { level: terms.level.toLowerCase() })"
           @select="openLevel"
         />
       </ChartFill>
@@ -248,16 +235,14 @@ function openAge(point: BarPoint) {
         v-slot="{ height }"
         :min="220"
       >
-        <UChart
-          type="bar"
+        <ChartBars
           class="cursor-pointer"
           :data="ages"
           index="age"
           :categories="[{ key: 'amount', label: t('fees.stats.owed'), color: 'warning' }]"
           :format="axis"
           :height="height"
-          :legend="false"
-          :aria-label="t('fees.overview.byAge')"
+          :label="t('fees.overview.byAge')"
           @select="openAge"
         />
       </ChartFill>

@@ -518,12 +518,12 @@ h3 {
 
 ::-webkit-scrollbar-thumb {
   background: rgba(128, 128, 128, 0.2);
-  border-radius: 3px;
+  border-radius: var(--ui-radius);
 }
 
 ::-webkit-scrollbar-thumb:active {
   background: rgba(128, 128, 128, 0.5);
-  border-radius: 3px;
+  border-radius: var(--ui-radius);
 }
 
 /* Drag and drop (components/form/sortableList.vue): the entry's new place, and the copy under the pointer. */

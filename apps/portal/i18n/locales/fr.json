@@ -839,7 +839,6 @@
       },
       "sections": {
         "operationsEyebrow": "Activités quotidiennes",
-        "operationsTitle": "Activité et état de préparation",
         "shortcutsEyebrow": "Flux de travail"
       },
       "analytics": {
@@ -6708,15 +6707,12 @@
   "dashboardLayout": {
     "arrange": "Organiser",
     "done": "Terminé",
-    "help": "Faites glisser une carte en la saisissant par sa poignée, ou utilisez les touches fléchées. Vous êtes le seul à voir cet ordre.",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "help": "Faites glisser n'importe quelle carte pour la déplacer, ajustez sa largeur ou utilisez les touches fléchées. Vous êtes le seul à voir cet ordre.",
     "hide": "Masquer {card}",
+    "resize": "Modifier la largeur de {card}",
     "hidden": "Cartes cachées",
-    "moveTo": {
-      "top": "Déplacer {card} en haut de la page",
-      "bottom": "Déplacer {card} vers le bas",
-      "main": "Déplacer {card} vers la colonne large",
-      "side": "Déplacez {card} vers la colonne étroite"
-    },
     "reset": {
       "title": "Remettre les cartes en place ?",
       "description": "Le tableau de bord retrouve son ordre habituel et les cartes masquées réapparaissent.",
@@ -6725,11 +6721,16 @@
     "cards": {
       "kpis": "Chiffres clés",
       "fees": "Frais",
-      "analytics": "Graphiques",
+      "chartTrend": "Tendance de présence",
+      "chartCommunity": "Communauté scolaire",
+      "chartAttendanceByClass": "Présences par classe",
+      "chartLevels": "Apprenants par niveau",
+      "chartSex": "Apprenants par sexe",
       "attendance": "Les registres d'aujourd'hui",
       "academics": "Année universitaire",
       "people": "Personnes et invitations",
-      "account": "Compte et établissement",
+      "account": "Votre compte",
+      "institution": "Établissement",
       "birthdays": "Anniversaires",
       "setup": "Organisation scolaire",
       "schools": "Écoles",

@@ -115,7 +115,7 @@ const highlights = computed(() => [
           <div class="flex flex-col flex-1 justify-center gap-5 min-h-0">
             <div class="space-y-3.5">
               <p
-                class="inline-flex items-center gap-2 px-3 py-1 border border-ink-accented rounded-full max-w-full font-medium text-ink-default text-xs animate-rise"
+                class="inline-flex items-center gap-2 px-3 py-1 border border-ink-accented rounded-md max-w-full font-medium text-ink-default text-xs animate-rise"
                 style="--delay: 1"
               >
                 <span class="bg-ink-accent rounded-full size-1.5 shrink-0" />

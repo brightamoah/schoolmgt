@@ -408,19 +408,26 @@ const shortcuts = computed(() => {
 });
 
 const arranging = ref<boolean>(false);
-/** The cards this person has in this school; the board puts them in their own order. */
+/** Every individual card this person has in this school; the board puts them in their own order. */
 const available = computed<DashboardCard[]>(() => {
+  const showAttendanceCharts = canUseAttendance.value && Boolean(dashboard.value?.school?.attendance?.day.year);
+  const showLearnerCharts = canViewLearners.value && Boolean(dashboard.value?.school?.learners);
   const shown: Record<DashboardCard, boolean> = {
     kpis: true,
     fees: (dashboard.value?.school?.finance?.billed_minor ?? 0) > 0,
-    analytics: true,
+    chartTrend: loading.value || showAttendanceCharts,
+    chartCommunity: canViewPeople.value && (loading.value || Boolean(dashboard.value?.people)),
+    chartAttendanceByClass: !loading.value && showAttendanceCharts,
+    chartLevels: loading.value || showLearnerCharts,
+    chartSex: loading.value || showLearnerCharts,
     attendance: canUseAttendance.value,
-    academics: canViewAcademics.value,
-    people: canViewPeople.value,
-    account: true,
     birthdays: loading.value || Boolean(dashboard.value?.birthdays),
+    academics: canViewAcademics.value,
     setup: isAdmin.value,
+    people: canViewPeople.value,
     schools: institutions.value.length > 0,
+    account: true,
+    institution: isAdmin.value,
     readiness: true,
     devices: true,
     domains: isAdmin.value,
@@ -527,7 +534,6 @@ const available = computed<DashboardCard[]>(() => {
       v-model:arranging="arranging"
       :available="available"
       :saved="dashboard?.profile?.dashboard_layout"
-      :side-title="t('admin.dashboard.sections.operationsTitle')"
       class="animate-rise"
       style="--delay: 1"
     >
@@ -602,8 +608,24 @@ const available = computed<DashboardCard[]>(() => {
         </section>
       </template>
 
-      <template #analytics>
-        <DashboardAnalyticsOverview />
+      <template #chartTrend>
+        <DashboardAnalyticsCard kind="trend" />
+      </template>
+
+      <template #chartCommunity>
+        <DashboardAnalyticsCard kind="community" />
+      </template>
+
+      <template #chartAttendanceByClass>
+        <DashboardAnalyticsCard kind="byClass" />
+      </template>
+
+      <template #chartLevels>
+        <DashboardAnalyticsCard kind="levels" />
+      </template>
+
+      <template #chartSex>
+        <DashboardAnalyticsCard kind="sex" />
       </template>
 
       <template #attendance>
@@ -619,27 +641,24 @@ const available = computed<DashboardCard[]>(() => {
       </template>
 
       <template #account>
-        <div
-          class="gap-6 grid"
-          :class="isAdmin ? 'md:grid-cols-2' : ''"
-        >
-          <DashboardSummary
-            :title="t('admin.dashboard.accountTitle')"
-            :to="localePath('/settings')"
-            :link-label="t('admin.dashboard.manage')"
-            :items="accountItems"
-            :loading="loading"
-          />
+        <DashboardSummary
+          :title="t('admin.dashboard.accountTitle')"
+          :to="localePath('/settings')"
+          :link-label="t('admin.dashboard.manage')"
+          :items="accountItems"
+          :loading="loading"
+        />
+      </template>
 
-          <DashboardSummary
-            v-if="isAdmin"
-            :title="t('admin.dashboard.institutionTitle')"
-            :to="localePath('/settings/institution')"
-            :link-label="t('admin.dashboard.manage')"
-            :items="institutionItems"
-            :loading="loading"
-          />
-        </div>
+      <template #institution>
+        <DashboardSummary
+          v-if="isAdmin"
+          :title="t('admin.dashboard.institutionTitle')"
+          :to="localePath('/settings/institution')"
+          :link-label="t('admin.dashboard.manage')"
+          :items="institutionItems"
+          :loading="loading"
+        />
       </template>
 
       <template #birthdays>

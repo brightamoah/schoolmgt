@@ -226,7 +226,7 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
 
 17. **Dates, colours and charts use Nuxt UI too.** Dates go through `<FormDatePicker>` (a thin
     `UInputDate` + `UCalendar` adapter for ISO `YYYY-MM-DD` strings), never `<input type="date">`;
-    colours use `UColorPicker`; charts use `UChart` (`line`, `area`, `bar`, `donut`) with theme
+    colours use `UColorPicker`; charts use `UChart` (`line`, `area`) and, for bars, `<ChartBars>`, which keeps the name under every bar, with theme
     colours (`primary`, `success`, `warning`, `error`, `info`) or the default `--ui-chart-*`
     series colours. A chart beside another card goes in `<ChartFill v-slot="{ height }">`, so it fills
     the card, and such grids start with `grid-cols-1`, or they grow wider than a phone. Shares of a whole use `<ChartShare>` (never a bare donut): a `donut` when the total matters, a
@@ -344,6 +344,12 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     shadows or rotated elements, which the PDF does not draw.
 45. **People in a select show their picture or initials**: `avatar: personAvatar(id, name, photo?)` on the item and
     `:avatar="chosenAvatar(items, value)"` on the `USelectMenu`.
+46. **Always follow user and school theme preferences.** Never hardcode styles that bypass user
+    preferences (corner style `--ui-radius`, colour mode, primary/neutral palette). Use Tailwind's
+    `--ui-radius`-backed scale (`rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`)
+    for buttons, toolbars, nav rails, badges, inputs, and cards — never `rounded-full` or literal
+    pixel/rem `border-radius` values on non-circular UI elements (reserve `rounded-full` strictly for
+    true circles such as status dots, avatars, and colour swatches).
 
 ## Offline first
 

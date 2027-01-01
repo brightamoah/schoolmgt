@@ -5864,10 +5864,6 @@
       "sourceHash": "0f72366924cdd012675624326189fb9ddc59107facc6b7537548799774069ab3",
       "value": "Activités quotidiennes"
     },
-    "admin.dashboard.sections.operationsTitle": {
-      "sourceHash": "ecfb043777fde9a4bfb59a6d5d981e0b8341a7b72a51c24d61b6c9998a0050bd",
-      "value": "Activité et état de préparation"
-    },
     "admin.dashboard.sections.shortcutsEyebrow": {
       "sourceHash": "2e2d5c5649b718b542fae80e72768b9cfcfea9bcfa51ecc25bf6f3ce532eb5b3",
       "value": "Flux de travail"
@@ -18937,8 +18933,8 @@
       "value": "Terminé"
     },
     "dashboardLayout.help": {
-      "sourceHash": "109b5978ebcb99d2e1ae5c17048baa554b7baf2b515562fbda82a7ebb51bb5f9",
-      "value": "Faites glisser une carte en la saisissant par sa poignée, ou utilisez les touches fléchées. Vous êtes le seul à voir cet ordre."
+      "sourceHash": "1279d5cdc41ee7c3c1f5abbced680b5280f812a8a6b74b1efbb1346f6467ad7d",
+      "value": "Faites glisser n'importe quelle carte pour la déplacer, ajustez sa largeur ou utilisez les touches fléchées. Vous êtes le seul à voir cet ordre."
     },
     "dashboardLayout.hide": {
       "sourceHash": "5ed0b712485723da207e208ff54a50d76df830ed6be5af9aad99e41d884f7962",
@@ -18947,22 +18943,6 @@
     "dashboardLayout.hidden": {
       "sourceHash": "070a2b47e9ecb7f3bde2f328ad3caed0ce6b89ceaba4a64027c9dc3c307c00a1",
       "value": "Cartes cachées"
-    },
-    "dashboardLayout.moveTo.top": {
-      "sourceHash": "45371d040e7771e96564ee6e2614c5f27699299f67948e253a8a843f5b38d8ca",
-      "value": "Déplacer {card} en haut de la page"
-    },
-    "dashboardLayout.moveTo.bottom": {
-      "sourceHash": "5e8628f916d03a5a09b851baef19e7db5f5b3c8a6369795a8d5f0ed32cac027a",
-      "value": "Déplacer {card} vers le bas"
-    },
-    "dashboardLayout.moveTo.main": {
-      "sourceHash": "9e7f2d87150737b1a38dfe5484a091cca849bd62ee3ec4022546ccf6889ed600",
-      "value": "Déplacer {card} vers la colonne large"
-    },
-    "dashboardLayout.moveTo.side": {
-      "sourceHash": "1ce2573b28fa20242c8701b4616190f781266d1cea01ff3898785a4e4124209b",
-      "value": "Déplacez {card} vers la colonne étroite"
     },
     "dashboardLayout.reset.title": {
       "sourceHash": "9afb62cbb23c619a8fc58013bfe4d7b82a261b3c41afe11b5dd2095a495842d1",
@@ -18984,10 +18964,6 @@
       "sourceHash": "6d80486cc33a915c7f4e37a813aaef90930f1ed89057b2716fd71cd80ee8c046",
       "value": "Frais"
     },
-    "dashboardLayout.cards.analytics": {
-      "sourceHash": "f91cf6c6263dc0047d0d0acd5528bce972b6fd03d033a49276774a02b7b7dcb3",
-      "value": "Graphiques"
-    },
     "dashboardLayout.cards.attendance": {
       "sourceHash": "acbc59a1458e8f6f38265515cb96e6e45c736bb97a3f8d59c40e605e1e1e9512",
       "value": "Les registres d'aujourd'hui"
@@ -19001,8 +18977,8 @@
       "value": "Personnes et invitations"
     },
     "dashboardLayout.cards.account": {
-      "sourceHash": "e99154b6fa075a47b94e254441514979ad3a9f498b2a3bd8cc0838d51e8a1fa9",
-      "value": "Compte et établissement"
+      "sourceHash": "dbb5f6371b6a2a677f09c24d17fdc581132a41881a818469a92b58588e8764bc",
+      "value": "Votre compte"
     },
     "dashboardLayout.cards.birthdays": {
       "sourceHash": "a0164f21d8741f56b3997fadc919869f6e24d7d2c2bf322b9a0b895d68c2d41c",
@@ -19355,6 +19331,42 @@
     "requests.approvers.yours": {
       "sourceHash": "2765078eedc4f91d7e7deefabaed4ba036c75a8c2e4ccf0266e83339b557863f",
       "value": "À qui vous rendez compte"
+    },
+    "dashboardLayout.resize": {
+      "sourceHash": "18755e02e874463f6537910129cc9b44cdad004ecb51bfa9232b682f89836639",
+      "value": "Modifier la largeur de {card}"
+    },
+    "dashboardLayout.cards.chartTrend": {
+      "sourceHash": "19ac67bc747ea6faf918d93d951b85fa87a466b3462338e35fe68435cff8e578",
+      "value": "Tendance de présence"
+    },
+    "dashboardLayout.cards.chartCommunity": {
+      "sourceHash": "c4ed5d4eaa5d766be34688762b2ba46fe7bded280005a29c7ee14c0ba01ef93d",
+      "value": "Communauté scolaire"
+    },
+    "dashboardLayout.cards.chartAttendanceByClass": {
+      "sourceHash": "ac7d54bb059410194275a34b4c83cc9a2e306c3db1c4e4c18abbf2b1b3f15c27",
+      "value": "Présences par classe"
+    },
+    "dashboardLayout.cards.chartLevels": {
+      "sourceHash": "c725b744b7482ade972510e7934442699ea22be53e0a4ddd11d9f2caa41addfe",
+      "value": "Apprenants par niveau"
+    },
+    "dashboardLayout.cards.chartSex": {
+      "sourceHash": "87f133e3820fbb029e6e3036b2209eec44fda59544f25acd5318483ce65df50e",
+      "value": "Apprenants par sexe"
+    },
+    "dashboardLayout.cards.institution": {
+      "sourceHash": "65a1553729e30faf7ed329a80f1f3d6999751d84f49a117d1d8be87f25175fb3",
+      "value": "Établissement"
+    },
+    "dashboardLayout.undo": {
+      "sourceHash": "a8283ade31856f71220db0e6f60a257c6889dc4dad0f275f66ad44b9ed9bf8d5",
+      "value": "Annuler"
+    },
+    "dashboardLayout.redo": {
+      "sourceHash": "74273989b0966e2369b6d01aadb23af4ad6a9e724643fa88f2bde99202a36708",
+      "value": "Rétablir"
     }
   },
   "es": {
@@ -25221,10 +25233,6 @@
     "admin.dashboard.sections.operationsEyebrow": {
       "sourceHash": "0f72366924cdd012675624326189fb9ddc59107facc6b7537548799774069ab3",
       "value": "Operaciones diarias"
-    },
-    "admin.dashboard.sections.operationsTitle": {
-      "sourceHash": "ecfb043777fde9a4bfb59a6d5d981e0b8341a7b72a51c24d61b6c9998a0050bd",
-      "value": "Actividad y preparación"
     },
     "admin.dashboard.sections.shortcutsEyebrow": {
       "sourceHash": "2e2d5c5649b718b542fae80e72768b9cfcfea9bcfa51ecc25bf6f3ce532eb5b3",
@@ -38295,8 +38303,8 @@
       "value": "Hecho"
     },
     "dashboardLayout.help": {
-      "sourceHash": "109b5978ebcb99d2e1ae5c17048baa554b7baf2b515562fbda82a7ebb51bb5f9",
-      "value": "Arrastra una ficha por su asa o utiliza las teclas de flecha. Solo tú ves este orden."
+      "sourceHash": "1279d5cdc41ee7c3c1f5abbced680b5280f812a8a6b74b1efbb1346f6467ad7d",
+      "value": "Arrastra cualquier tarjeta para moverla, cambia su ancho o utiliza las teclas de flecha. Solo tú ves este orden."
     },
     "dashboardLayout.hide": {
       "sourceHash": "5ed0b712485723da207e208ff54a50d76df830ed6be5af9aad99e41d884f7962",
@@ -38305,22 +38313,6 @@
     "dashboardLayout.hidden": {
       "sourceHash": "070a2b47e9ecb7f3bde2f328ad3caed0ce6b89ceaba4a64027c9dc3c307c00a1",
       "value": "Cartas ocultas"
-    },
-    "dashboardLayout.moveTo.top": {
-      "sourceHash": "45371d040e7771e96564ee6e2614c5f27699299f67948e253a8a843f5b38d8ca",
-      "value": "Mueve {card} a la parte superior"
-    },
-    "dashboardLayout.moveTo.bottom": {
-      "sourceHash": "5e8628f916d03a5a09b851baef19e7db5f5b3c8a6369795a8d5f0ed32cac027a",
-      "value": "Mueve {card} al final"
-    },
-    "dashboardLayout.moveTo.main": {
-      "sourceHash": "9e7f2d87150737b1a38dfe5484a091cca849bd62ee3ec4022546ccf6889ed600",
-      "value": "Mueve {card} a la columna ancha"
-    },
-    "dashboardLayout.moveTo.side": {
-      "sourceHash": "1ce2573b28fa20242c8701b4616190f781266d1cea01ff3898785a4e4124209b",
-      "value": "Mueve {card} a la columna estrecha"
     },
     "dashboardLayout.reset.title": {
       "sourceHash": "9afb62cbb23c619a8fc58013bfe4d7b82a261b3c41afe11b5dd2095a495842d1",
@@ -38342,10 +38334,6 @@
       "sourceHash": "6d80486cc33a915c7f4e37a813aaef90930f1ed89057b2716fd71cd80ee8c046",
       "value": "Tarifas"
     },
-    "dashboardLayout.cards.analytics": {
-      "sourceHash": "f91cf6c6263dc0047d0d0acd5528bce972b6fd03d033a49276774a02b7b7dcb3",
-      "value": "Gráficos"
-    },
     "dashboardLayout.cards.attendance": {
       "sourceHash": "acbc59a1458e8f6f38265515cb96e6e45c736bb97a3f8d59c40e605e1e1e9512",
       "value": "Las entradas de hoy"
@@ -38359,8 +38347,8 @@
       "value": "Personas e invitaciones"
     },
     "dashboardLayout.cards.account": {
-      "sourceHash": "e99154b6fa075a47b94e254441514979ad3a9f498b2a3bd8cc0838d51e8a1fa9",
-      "value": "Cuenta e institución"
+      "sourceHash": "dbb5f6371b6a2a677f09c24d17fdc581132a41881a818469a92b58588e8764bc",
+      "value": "Tu cuenta"
     },
     "dashboardLayout.cards.birthdays": {
       "sourceHash": "a0164f21d8741f56b3997fadc919869f6e24d7d2c2bf322b9a0b895d68c2d41c",
@@ -38713,6 +38701,42 @@
     "requests.approvers.yours": {
       "sourceHash": "2765078eedc4f91d7e7deefabaed4ba036c75a8c2e4ccf0266e83339b557863f",
       "value": "A quién debes rendir cuentas"
+    },
+    "dashboardLayout.resize": {
+      "sourceHash": "18755e02e874463f6537910129cc9b44cdad004ecb51bfa9232b682f89836639",
+      "value": "Cambiar el ancho de {card}"
+    },
+    "dashboardLayout.cards.chartTrend": {
+      "sourceHash": "19ac67bc747ea6faf918d93d951b85fa87a466b3462338e35fe68435cff8e578",
+      "value": "Tendencia de asistencia"
+    },
+    "dashboardLayout.cards.chartCommunity": {
+      "sourceHash": "c4ed5d4eaa5d766be34688762b2ba46fe7bded280005a29c7ee14c0ba01ef93d",
+      "value": "Comunidad escolar"
+    },
+    "dashboardLayout.cards.chartAttendanceByClass": {
+      "sourceHash": "ac7d54bb059410194275a34b4c83cc9a2e306c3db1c4e4c18abbf2b1b3f15c27",
+      "value": "Asistencia por clase"
+    },
+    "dashboardLayout.cards.chartLevels": {
+      "sourceHash": "c725b744b7482ade972510e7934442699ea22be53e0a4ddd11d9f2caa41addfe",
+      "value": "Estudiantes por nivel"
+    },
+    "dashboardLayout.cards.chartSex": {
+      "sourceHash": "87f133e3820fbb029e6e3036b2209eec44fda59544f25acd5318483ce65df50e",
+      "value": "Estudiantes por sexo"
+    },
+    "dashboardLayout.cards.institution": {
+      "sourceHash": "65a1553729e30faf7ed329a80f1f3d6999751d84f49a117d1d8be87f25175fb3",
+      "value": "Institución"
+    },
+    "dashboardLayout.undo": {
+      "sourceHash": "a8283ade31856f71220db0e6f60a257c6889dc4dad0f275f66ad44b9ed9bf8d5",
+      "value": "Deshacer"
+    },
+    "dashboardLayout.redo": {
+      "sourceHash": "74273989b0966e2369b6d01aadb23af4ad6a9e724643fa88f2bde99202a36708",
+      "value": "Rehacer"
     }
   }
 }

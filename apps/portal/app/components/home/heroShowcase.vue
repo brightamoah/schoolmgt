@@ -507,7 +507,7 @@ const sideSummary = computed(() => ({
         ref="copy"
         class="mx-auto flex max-w-3xl flex-col items-center text-center"
       >
-        <p class="inline-flex items-center gap-2 rounded-full border border-default bg-default px-3.5 py-1 text-xs font-medium text-default shadow-xs animate-rise">
+        <p class="inline-flex items-center gap-2 rounded-md border border-default bg-default px-3.5 py-1 text-xs font-medium text-default shadow-xs animate-rise">
           <span class="size-1.5 rounded-full bg-primary" />
 
           <span class="max-w-64 truncate sm:max-w-sm">{{ tenantName || t("home.hero.eyebrow") }}</span>

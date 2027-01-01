@@ -6,8 +6,6 @@
  * When `group` is set, a `palette` list can drag entries carrying `data-drag-value` into a target
  * list with the same `group`, which removes the cloned node and emits `add(value, index)`.
  *
- * Lists with the same `exchange` and a `name` of their own also give entries to each other: `transfer` names both lists.
- *
  * Mark a heading inside an entry with `data-drag-hide` to leave it behind while dragging.
  * Do not add `v-auto-animate` to it: Sortable animates the entries itself.
  */
@@ -19,8 +17,6 @@ const {
   group,
   palette = false,
   wholeItem = false,
-  exchange,
-  name,
 } = defineProps<{
   as?: "ul" | "ol";
   disabled?: boolean;
@@ -30,14 +26,11 @@ const {
   palette?: boolean;
   /** Allow dragging by the whole entry instead of only `[data-drag-handle]`; mark buttons with `data-drag-ignore`. */
   wholeItem?: boolean;
-  exchange?: string;
-  name?: string;
 }>();
 
 const emit = defineEmits<{
   move: [from: number, to: number];
   add: [value: string, to: number];
-  transfer: [change: { from: string; fromIndex: number; to: string; toIndex: number }];
 }>();
 
 const list = useTemplateRef<HTMLElement>("list");
@@ -53,7 +46,14 @@ onMounted(async () => {
     disabled,
     draggable: "[data-sortable]",
     ...(wholeItem || palette
-      ? { filter: "[data-drag-ignore]", preventOnFilter: false }
+      ? {
+          filter: "[data-drag-ignore]",
+          preventOnFilter: false,
+          // A finger scrolls the page; holding still for a moment picks the entry up.
+          delay: 200,
+          delayOnTouchOnly: true,
+          touchStartThreshold: 5,
+        }
       : { handle: "[data-drag-handle]" }),
     ...(group
       ? {
@@ -61,9 +61,6 @@ onMounted(async () => {
             ? { name: group, pull: "clone", put: false }
             : { name: group, pull: false, put: true },
         }
-      : {}),
-    ...(exchange
-      ? { group: exchange, emptyInsertThreshold: 24 }
       : {}),
     sort: !palette,
     animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -83,7 +80,6 @@ onMounted(async () => {
       });
     },
     onAdd({ item, newDraggableIndex, newIndex }) {
-      if (exchange) return;
       const value = item.dataset["dragValue"];
       // Vue owns the list markup: remove Sortable's cloned DOM node before updating reactive state.
       item.remove();
@@ -91,18 +87,7 @@ onMounted(async () => {
       emit("add", value, newDraggableIndex ?? newIndex ?? 0);
     },
     onEnd({ item, from, to, oldDraggableIndex, newDraggableIndex }) {
-      if (palette) return;
-      if (from !== to) {
-        if (!exchange) return;
-        from.insertBefore(item, next);
-        emit("transfer", {
-          from: from.dataset["list"] ?? "",
-          fromIndex: oldDraggableIndex ?? 0,
-          to: to.dataset["list"] ?? "",
-          toIndex: newDraggableIndex ?? 0,
-        });
-        return;
-      }
+      if (palette || from !== to) return;
       // Put the element back: Vue moves it when the parent changes the order.
       from.insertBefore(item, next);
       if (oldDraggableIndex === undefined || newDraggableIndex === undefined) return;
@@ -123,7 +108,6 @@ onBeforeUnmount(() => {
   <component
     :is="as"
     ref="list"
-    :data-list="name"
   >
     <slot />
   </component>

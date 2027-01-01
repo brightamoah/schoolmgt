@@ -335,8 +335,10 @@ school's own date and currency. Amounts in different currencies are never added 
 A failing service blanks only its section and is listed in `failed`; the page shows a warning
 with a retry. On the client, `pages/dashboard.vue` calls `provideDashboard()` and every widget in
 `components/dashboard/` reads the same result with `useDashboard()` — widgets never fetch, so the
-whole page renders in one step. Charts use Nuxt UI's `UChart`
-(`analyticsOverview.vue`). Donuts and pies go through `components/chart/share.vue`, which adds the legend with values.
+whole page renders in one step. Lines use Nuxt UI's `UChart`, every bar chart `components/chart/bars.vue` and every donut or pie
+`components/chart/share.vue`, which adds the legend with values. `UChart` leaves out names that would touch each other, so `<ChartBars>`
+slants them instead (`planChartLabels()` in `app/utils/chartLabels.ts`): 40, 60 or 90 degrees, whatever the width needs.
+Names longer than 16 characters are shortened under the chart and complete in the tooltip.
 
 A part of a chart opens what is behind it: learners and people open their list with the filter in the address
 (`/learners?level=…&sex=…&status=…`, `/people?group=…`), a class its register, and fees `<FeesBreakdown>`
@@ -872,8 +874,11 @@ The dashboard has the next 14 days; `GET /api/birthdays` has a whole month.
 ## 6t. Dashboard order, roles per school, and approvals
 
 **Dashboard.** Each card is a slot of `<DashboardBoard>` named in `DASHBOARD_CARDS` (`schemas/portal/dashboardLayout.ts`). A new card is added
-there, as a slot and to `available` in `pages/dashboard.vue`, and as `dashboardLayout.cards.*` in `en.json`. The order is kept per person in
-`identity.memberships.dashboard_layout`; `completeDashboardLayout()` makes an older one fit.
+there, as a slot and to `available` in `pages/dashboard.vue`, and as `dashboardLayout.cards.*` in `en.json`. The number there
+is its normal width in a grid of 12. Order, hidden cards and changed widths are kept per person in
+`identity.memberships.dashboard_layout`; `completeDashboardLayout()` makes an older one fit and puts a new card after the one it normally
+follows. A card that renders nothing leaves no gap. Changes show at once and are saved one request at a time; a failed one puts the last
+saved order back.
 
 **Roles per school.** A built-in role counts in all the schools of a person. Each extra role counts in all of them, or in those on its
 assignment (`identity.role_assignments.institution_ids`).

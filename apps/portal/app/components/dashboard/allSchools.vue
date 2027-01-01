@@ -156,8 +156,7 @@ const columns = computed<TableColumn<SchoolFigures>[]>(() => {
   ];
 });
 
-function openByCode(point: { datum: unknown } | null) {
-  const code = String((point?.datum as { x?: unknown } | undefined)?.x ?? "");
+function openByCode(code: string | undefined) {
   const school = schools.value.find(item => item.code === code);
   if (school) select(school.institution_id);
 }
@@ -244,17 +243,15 @@ function openByCode(point: { datum: unknown } | null) {
             v-slot="{ height }"
             :min="240"
           >
-            <UChart
-              type="bar"
+            <ChartBars
               :data="byLearners"
               index="school"
               :categories="[{ key: 'learners', label: t('admin.dashboard.allSchools.learners'), color: 'primary' }]"
               :format="whole"
               :height="height"
-              :legend="false"
-              :aria-label="t('admin.dashboard.allSchools.learnersChart')"
+              :label="t('admin.dashboard.allSchools.learnersChart')"
               class="cursor-pointer"
-              @select="openByCode"
+              @select="openByCode(byLearners[$event.index]?.school)"
             />
           </ChartFill>
 
@@ -278,17 +275,15 @@ function openByCode(point: { datum: unknown } | null) {
             v-slot="{ height }"
             :min="240"
           >
-            <UChart
-              type="bar"
+            <ChartBars
               :data="byAttendance"
               index="school"
               :categories="[{ key: 'rate', label: t('admin.dashboard.allSchools.rate'), color: 'success' }]"
               :format="percent"
               :height="height"
-              :legend="false"
-              :aria-label="t('admin.dashboard.allSchools.attendanceChart')"
+              :label="t('admin.dashboard.allSchools.attendanceChart')"
               class="cursor-pointer"
-              @select="openByCode"
+              @select="openByCode(byAttendance[$event.index]?.school)"
             />
           </ChartFill>
 
@@ -315,8 +310,7 @@ function openByCode(point: { datum: unknown } | null) {
             v-slot="{ height }"
             :min="260"
           >
-            <UChart
-              type="bar"
+            <ChartBars
               :data="chart.rows"
               index="school"
               :categories="[
@@ -325,9 +319,9 @@ function openByCode(point: { datum: unknown } | null) {
               ]"
               :format="chart.axis"
               :height="height"
-              :aria-label="t('admin.dashboard.allSchools.feesChart', { currency: chart.currency })"
+              :label="t('admin.dashboard.allSchools.feesChart', { currency: chart.currency })"
               class="cursor-pointer"
-              @select="openByCode"
+              @select="openByCode(chart.rows[$event.index]?.school)"
             />
           </ChartFill>
         </article>

@@ -4,7 +4,8 @@ const { index, count, disabled = false, axis = "vertical", size = "sm" } = defin
   index: number;
   count: number;
   disabled?: boolean;
-  axis?: "vertical" | "horizontal";
+  /** `both` for a grid, where the next entry is beside or below. */
+  axis?: "vertical" | "horizontal" | "both";
   size?: "xs" | "sm";
 }>();
 
@@ -23,26 +24,22 @@ async function move(event: KeyboardEvent, offset: -1 | 1) {
   handle.focus();
 }
 
+const KEYS = {
+  vertical: { ArrowUp: -1, ArrowDown: 1 },
+  horizontal: { ArrowLeft: -1, ArrowRight: 1 },
+  both: {
+    ArrowUp: -1,
+    ArrowLeft: -1,
+    ArrowDown: 1,
+    ArrowRight: 1,
+  },
+} as const;
+
 function onKeydown(event: KeyboardEvent) {
-  if (axis === "horizontal") {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      void move(event, -1);
-    }
-    else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      void move(event, 1);
-    }
-    return;
-  }
-  if (event.key === "ArrowUp") {
-    event.preventDefault();
-    void move(event, -1);
-  }
-  else if (event.key === "ArrowDown") {
-    event.preventDefault();
-    void move(event, 1);
-  }
+  const offset = (KEYS[axis] as Record<string, -1 | 1 | undefined>)[event.key];
+  if (!offset) return;
+  event.preventDefault();
+  void move(event, offset);
 }
 </script>
 

@@ -97,15 +97,13 @@ const axis = (value: number) => formatMoneyCompact(value, summary.currency, loca
           v-slot="{ height }"
           :min="240"
         >
-          <UChart
-            type="bar"
+          <ChartBars
             :data="months"
             index="month"
             :categories="[{ key: 'amount', label: t('fees.stats.collected'), color: 'primary' }]"
             :format="axis"
             :height="height"
-            :legend="false"
-            :aria-label="t('fees.overview.byMonth')"
+            :label="t('fees.overview.byMonth')"
           />
         </ChartFill>
       </article>
