@@ -3681,7 +3681,8 @@
           "title": "Este trimestre no hay boletín de notas",
           "description": "El alumno no asistió a clase durante este trimestre."
         }
-      }
+      },
+      "signature": "Firma y fecha"
     },
     "learner": {
       "none": "Aún no se ha publicado el boletín de notas.",
@@ -4043,7 +4044,8 @@
       "paid": "Recibido",
       "owed": "Aún pendiente de pago",
       "credit": "Créditos",
-      "noInvoices": "Aún no hay facturas"
+      "noInvoices": "Aún no hay facturas",
+      "itemCount": "{count} concepto | {count} concepto | {count} conceptos"
     },
     "receipt": {
       "title": "Recibo de pago",
@@ -4330,7 +4332,8 @@
       "doneDescription": "Tu número de referencia es {reference}. Guárdalo para tus registros.",
       "linkTitle": "Guarda tu enlace privado",
       "linkDescription": "La página siguiente es el único lugar donde puedes hacer un seguimiento de esta solicitud y responder a una oferta. Añádela a tus favoritos ahora mismo. Si nos has facilitado una dirección de correo electrónico, también te hemos enviado el enlace a esa dirección.",
-      "follow": "Abrir mi solicitud"
+      "follow": "Abrir mi solicitud",
+      "openIntakes": "Convocatorias abiertas"
     },
     "track": {
       "title": "Tu solicitud",
@@ -4425,6 +4428,13 @@
       "withdraw": "Retirar",
       "withdrawTitle": "¿Quieres retirar esta solicitud?",
       "emptyHint": "Avisa al colegio cuando tu hijo no pueda asistir."
+    },
+    "summary": {
+      "pending": "Aún sin publicar",
+      "noRecords": "Sin registros",
+      "settled": "Saldado",
+      "pinnedCount": "{count} fijada(s)",
+      "latestNotices": "Avisos escolares"
     }
   },
   "schedule": {

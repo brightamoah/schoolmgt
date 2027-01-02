@@ -82,20 +82,13 @@ export default defineNuxtConfig({
     transpile: ["@athena/contracts", "@athena/domain-kit", "@athena/platform"],
   },
   runtimeConfig: {
-    // nuxt-auth-utils seals the session cookie with a key derived from this (NUXT_APP_SECRET,
-    // 32+ chars, validated at server start).
     appSecret: "",
     // The secret before it was changed, so devices can still open what they keep (NUXT_PREVIOUS_APP_SECRET).
     // Remove it a week after the change.
     previousAppSecret: "",
-    // Shared secret presented on every internal service call (NUXT_INTERNAL_SERVICE_TOKEN).
     internalServiceToken: "",
-    // Cloudflare Turnstile on public forms; off while empty (NUXT_TURNSTILE_SECRET_KEY).
     turnstileSecretKey: "",
-    // The owner console's own address (NUXT_CONSOLE_URL). Development uses http://console.localhost.
     consoleUrl: "",
-    // Cloudflare Access in front of the console; the portal checks its signature once both are set
-    // (NUXT_CLOUDFLARE_ACCESS_TEAM, NUXT_CLOUDFLARE_ACCESS_AUDIENCE).
     cloudflareAccessTeam: "",
     cloudflareAccessAudience: "",
     tenantServiceUrl: "http://localhost:3002",

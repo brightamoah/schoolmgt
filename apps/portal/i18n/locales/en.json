@@ -3681,7 +3681,8 @@
           "title": "No report card for this term",
           "description": "The learner was not in a class during this term."
         }
-      }
+      },
+      "signature": "Signature & date"
     },
     "learner": {
       "none": "No published report card yet.",
@@ -4043,7 +4044,8 @@
       "paid": "Received",
       "owed": "Still owed",
       "credit": "Credit",
-      "noInvoices": "No invoices yet"
+      "noInvoices": "No invoices yet",
+      "itemCount": "{count} item | {count} item | {count} items"
     },
     "receipt": {
       "title": "Payment receipt",
@@ -4330,7 +4332,8 @@
       "doneDescription": "Your reference is {reference}. Keep it for your records.",
       "linkTitle": "Save your private link",
       "linkDescription": "The next page is the only place to follow this application and answer an offer. Bookmark it now. If you gave an email address, we sent the link there too.",
-      "follow": "Open my application"
+      "follow": "Open my application",
+      "openIntakes": "Open intakes"
     },
     "track": {
       "title": "Your application",
@@ -4425,6 +4428,13 @@
       "withdraw": "Withdraw",
       "withdrawTitle": "Withdraw this request?",
       "emptyHint": "Tell the school when your child cannot come."
+    },
+    "summary": {
+      "pending": "Not published yet",
+      "noRecords": "No registers yet",
+      "settled": "Settled",
+      "pinnedCount": "{count} pinned",
+      "latestNotices": "School notices"
     }
   },
   "schedule": {

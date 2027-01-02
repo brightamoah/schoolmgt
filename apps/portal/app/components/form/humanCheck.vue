@@ -8,6 +8,7 @@ type TurnstileOptions = {
   "sitekey": string;
   "action": HumanCheckAction;
   "appearance": "interaction-only";
+  "size": "flexible" | "compact";
   "language": string;
   "theme": "light" | "dark";
   "callback": (token: string) => void;
@@ -28,6 +29,8 @@ const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=exp
 const WAIT_MS = 20_000;
 /** Longer once Cloudflare shows its checkbox, so people have time to tick it. */
 const CHECKBOX_WAIT_MS = 120_000;
+/** Cloudflare's `flexible` widget requires at least 300px; narrower mobile containers use `compact`. */
+const FLEXIBLE_MIN_WIDTH = 300;
 
 const siteKey = useRuntimeConfig().public.turnstileSiteKey;
 const { locale } = useI18n();
@@ -36,6 +39,7 @@ const box = useTemplateRef<HTMLElement>("box");
 
 const token = ref<string>("");
 const checkboxShown = ref<boolean>(false);
+const compact = ref<boolean>(false);
 let widget: string | undefined;
 /** A token works once: the next request needs a new one. */
 let used = false;
@@ -43,10 +47,15 @@ const turnstile = () => (window as { turnstile?: Turnstile }).turnstile;
 
 function render() {
   if (!box.value || widget) return;
+  const availableWidth = box.value.parentElement?.clientWidth || box.value.clientWidth || window.innerWidth;
+  compact.value = availableWidth > 0 && availableWidth < FLEXIBLE_MIN_WIDTH;
   widget = turnstile()?.render(box.value, {
     "sitekey": siteKey,
     action,
     "appearance": "interaction-only",
+    "size": compact.value
+      ? "compact"
+      : "flexible",
     "language": locale.value,
     "theme": colorMode.value === "dark"
       ? "dark"
@@ -94,6 +103,13 @@ defineExpose({ headers });
 <template>
   <div
     v-if="siteKey"
-    ref="box"
-  />
+    class="flex w-full min-w-0 max-w-full overflow-hidden"
+    :class="compact ? 'justify-center' : 'justify-start'"
+  >
+    <div
+      ref="box"
+      class="min-w-0 max-w-full"
+      :class="compact ? 'w-auto' : 'w-full'"
+    />
+  </div>
 </template>

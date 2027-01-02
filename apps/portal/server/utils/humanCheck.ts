@@ -34,8 +34,11 @@ export async function requireHumanCheck(event: RequestEvent, action: HumanCheckA
       body: JSON.stringify({ secret, response: token }),
       signal: AbortSignal.timeout(8000),
     });
+
     if (!response.ok) throw new Error(`Turnstile answered ${response.status}`);
+
     const answer = turnstileAnswerSchema.parse(await response.json());
+
     accepted = answer.success && (import.meta.dev || (answer.action === action && answer.hostname === event.url.hostname));
   }
   catch (error) {

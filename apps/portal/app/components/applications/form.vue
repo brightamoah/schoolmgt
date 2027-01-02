@@ -135,259 +135,302 @@ function submit() {
 <template>
   <UForm
     :state="state"
-    class="space-y-8"
+    class="min-w-0 space-y-7"
     @submit="submit"
   >
-    <fieldset class="grid gap-4 sm:grid-cols-2">
-      <legend class="mb-4 font-semibold text-highlighted">
-        {{ t("applications.form.sections.place") }}
-      </legend>
+    <section class="min-w-0 space-y-4">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xs font-semibold tabular-nums text-primary">01</span>
 
-      <UFormField
-        :label="t('applications.form.intake')"
-        name="intakeId"
-        required
-      >
-        <USelectMenu
-          v-model="state.intakeId"
-          :placeholder="t('placeholders.choose')"
-          :items="intakeItems"
-          value-key="value"
-          class="w-full"
+        <h2 class="text-base font-semibold text-highlighted">
+          {{ t("applications.form.sections.place") }}
+        </h2>
+      </div>
+
+      <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+        <UFormField
+          :label="t('applications.form.intake')"
+          name="intakeId"
+          required
+          class="min-w-0"
+        >
+          <USelectMenu
+            v-model="state.intakeId"
+            :placeholder="t('placeholders.choose')"
+            :items="intakeItems"
+            value-key="value"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t(`academics.vocab.level.${intake?.levelTerm ?? 'grade'}.one`)"
+          name="levelId"
+          required
+          class="min-w-0"
+        >
+          <USelectMenu
+            v-model="state.levelId"
+            :placeholder="t('placeholders.choose')"
+            :items="levelItems"
+            value-key="value"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('applications.form.residency')"
+          name="residency"
+          required
+          class="min-w-0 sm:col-span-2"
+        >
+          <URadioGroup
+            v-model="state.residency"
+            :items="residencyItems"
+            variant="card"
+            size="sm"
+            :ui="{ fieldset: 'grid grid-cols-2 gap-2.5 sm:max-w-sm' }"
+          />
+        </UFormField>
+      </div>
+    </section>
+
+    <section class="min-w-0 space-y-4 border-t border-default pt-7">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xs font-semibold tabular-nums text-primary">02</span>
+
+        <h2 class="text-base font-semibold text-highlighted">
+          {{ t("applications.form.sections.child") }}
+        </h2>
+      </div>
+
+      <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+        <UFormField
+          :label="t('learners.form.firstName')"
+          name="firstName"
+          required
+          class="min-w-0"
+        >
+          <UInput
+            v-model="state.firstName"
+            :placeholder="t('placeholders.firstName')"
+            :maxlength="80"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('learners.form.lastName')"
+          name="lastName"
+          required
+          class="min-w-0"
+        >
+          <UInput
+            v-model="state.lastName"
+            :placeholder="t('placeholders.lastName')"
+            :maxlength="80"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('learners.form.middleName')"
+          name="middleName"
+          class="min-w-0"
+        >
+          <UInput
+            v-model="state.middleName"
+            :placeholder="t('placeholders.middleName')"
+            :maxlength="120"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('learners.form.dateOfBirth')"
+          name="dateOfBirth"
+          required
+          class="min-w-0"
+        >
+          <FormDatePicker
+            v-model="state.dateOfBirth"
+            :aria-label="t('learners.form.dateOfBirth')"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('learners.form.sex')"
+          name="sex"
+          class="min-w-0"
+        >
+          <URadioGroup
+            v-model="state.sex"
+            :items="sexItems"
+            variant="card"
+            size="sm"
+            :ui="{ fieldset: 'grid grid-cols-2 gap-2.5' }"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('learners.form.previousSchool')"
+          name="previousSchool"
+          class="min-w-0"
+        >
+          <UInput
+            v-model="state.previousSchool"
+            :placeholder="t('placeholders.previousSchool')"
+            :maxlength="160"
+            class="w-full"
+          />
+        </UFormField>
+      </div>
+    </section>
+
+    <section class="min-w-0 space-y-4 border-t border-default pt-7">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xs font-semibold tabular-nums text-primary">03</span>
+
+        <h2 class="text-base font-semibold text-highlighted">
+          {{ t("applications.form.sections.guardian") }}
+        </h2>
+      </div>
+
+      <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+        <UFormField
+          :label="t('learners.form.firstName')"
+          name="guardianFirstName"
+          required
+          class="min-w-0"
+        >
+          <UInput
+            v-model="state.guardianFirstName"
+            :placeholder="t('placeholders.guardianFirstName')"
+            :maxlength="80"
+            autocomplete="given-name"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('learners.form.lastName')"
+          name="guardianLastName"
+          required
+          class="min-w-0"
+        >
+          <UInput
+            v-model="state.guardianLastName"
+            :placeholder="t('placeholders.lastName')"
+            :maxlength="80"
+            autocomplete="family-name"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('applications.form.relationship')"
+          name="relationship"
+          required
+          class="min-w-0"
+        >
+          <USelectMenu
+            v-model="state.relationship"
+            :placeholder="t('placeholders.choose')"
+            :items="relationshipItems"
+            value-key="value"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('applications.form.phone')"
+          name="phone"
+          required
+          class="min-w-0"
+        >
+          <UInput
+            v-model="state.phone"
+            :placeholder="t('placeholders.phone')"
+            type="tel"
+            :maxlength="32"
+            autocomplete="tel"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('common.email')"
+          :help="t('applications.form.emailHint')"
+          name="email"
+          class="min-w-0"
+        >
+          <UInput
+            v-model="state.email"
+            :placeholder="t('placeholders.email')"
+            type="email"
+            :maxlength="254"
+            autocomplete="email"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('applications.form.occupation')"
+          name="occupation"
+          class="min-w-0"
+        >
+          <UInput
+            v-model="state.occupation"
+            :placeholder="t('placeholders.occupation')"
+            :maxlength="80"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('applications.form.address')"
+          name="address"
+          class="min-w-0 sm:col-span-2"
+        >
+          <UInput
+            v-model="state.address"
+            :placeholder="t('placeholders.address')"
+            :maxlength="240"
+            autocomplete="street-address"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="t('applications.form.message')"
+          name="message"
+          class="min-w-0 sm:col-span-2"
+        >
+          <UTextarea
+            v-model="state.message"
+            :placeholder="t('placeholders.applicationMessage')"
+            :maxlength="2000"
+            :rows="3"
+            class="w-full"
+          />
+        </UFormField>
+      </div>
+    </section>
+
+    <div class="min-w-0 space-y-4 border-t border-default pt-6">
+      <slot name="before-submit" />
+
+      <div class="flex justify-end">
+        <UButton
+          type="submit"
+          :label="submitLabel"
+          :loading="pending"
+          :disabled="!canSubmit"
+          trailing-icon="i-lucide-arrow-right"
+          size="lg"
+          class="w-full justify-center sm:w-auto"
         />
-      </UFormField>
-
-      <UFormField
-        :label="t(`academics.vocab.level.${intake?.levelTerm ?? 'grade'}.one`)"
-        name="levelId"
-        required
-      >
-        <USelectMenu
-          v-model="state.levelId"
-          :placeholder="t('placeholders.choose')"
-          :items="levelItems"
-          value-key="value"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('applications.form.residency')"
-        name="residency"
-        required
-      >
-        <URadioGroup
-          v-model="state.residency"
-          :items="residencyItems"
-          orientation="horizontal"
-        />
-      </UFormField>
-    </fieldset>
-
-    <fieldset class="grid gap-4 sm:grid-cols-2">
-      <legend class="mb-4 font-semibold text-highlighted">
-        {{ t("applications.form.sections.child") }}
-      </legend>
-
-      <UFormField
-        :label="t('learners.form.firstName')"
-        name="firstName"
-        required
-      >
-        <UInput
-          v-model="state.firstName"
-          :placeholder="t('placeholders.firstName')"
-          :maxlength="80"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('learners.form.lastName')"
-        name="lastName"
-        required
-      >
-        <UInput
-          v-model="state.lastName"
-          :placeholder="t('placeholders.lastName')"
-          :maxlength="80"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('learners.form.middleName')"
-        name="middleName"
-      >
-        <UInput
-          v-model="state.middleName"
-          :placeholder="t('placeholders.middleName')"
-          :maxlength="120"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('learners.form.dateOfBirth')"
-        name="dateOfBirth"
-        required
-      >
-        <FormDatePicker
-          v-model="state.dateOfBirth"
-          :aria-label="t('learners.form.dateOfBirth')"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('learners.form.sex')"
-        name="sex"
-      >
-        <URadioGroup
-          v-model="state.sex"
-          :items="sexItems"
-          orientation="horizontal"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('learners.form.previousSchool')"
-        name="previousSchool"
-      >
-        <UInput
-          v-model="state.previousSchool"
-          :placeholder="t('placeholders.previousSchool')"
-          :maxlength="160"
-          class="w-full"
-        />
-      </UFormField>
-    </fieldset>
-
-    <fieldset class="grid gap-4 sm:grid-cols-2">
-      <legend class="mb-4 font-semibold text-highlighted">
-        {{ t("applications.form.sections.guardian") }}
-      </legend>
-
-      <UFormField
-        :label="t('learners.form.firstName')"
-        name="guardianFirstName"
-        required
-      >
-        <UInput
-          v-model="state.guardianFirstName"
-          :placeholder="t('placeholders.guardianFirstName')"
-          :maxlength="80"
-          autocomplete="given-name"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('learners.form.lastName')"
-        name="guardianLastName"
-        required
-      >
-        <UInput
-          v-model="state.guardianLastName"
-          :placeholder="t('placeholders.lastName')"
-          :maxlength="80"
-          autocomplete="family-name"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('applications.form.relationship')"
-        name="relationship"
-        required
-      >
-        <USelectMenu
-          v-model="state.relationship"
-          :placeholder="t('placeholders.choose')"
-          :items="relationshipItems"
-          value-key="value"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('applications.form.phone')"
-        name="phone"
-        required
-      >
-        <UInput
-          v-model="state.phone"
-          :placeholder="t('placeholders.phone')"
-          type="tel"
-          :maxlength="32"
-          autocomplete="tel"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('common.email')"
-        :help="t('applications.form.emailHint')"
-        name="email"
-      >
-        <UInput
-          v-model="state.email"
-          :placeholder="t('placeholders.email')"
-          type="email"
-          :maxlength="254"
-          autocomplete="email"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('applications.form.occupation')"
-        name="occupation"
-      >
-        <UInput
-          v-model="state.occupation"
-          :placeholder="t('placeholders.occupation')"
-          :maxlength="80"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('applications.form.address')"
-        name="address"
-        class="sm:col-span-2"
-      >
-        <UInput
-          v-model="state.address"
-          :placeholder="t('placeholders.address')"
-          :maxlength="240"
-          autocomplete="street-address"
-          class="w-full"
-        />
-      </UFormField>
-
-      <UFormField
-        :label="t('applications.form.message')"
-        name="message"
-        class="sm:col-span-2"
-      >
-        <UTextarea
-          v-model="state.message"
-          :placeholder="t('placeholders.applicationMessage')"
-          :maxlength="2000"
-          :rows="3"
-          class="w-full"
-        />
-      </UFormField>
-    </fieldset>
-
-    <div class="flex justify-end">
-      <UButton
-        type="submit"
-        :label="submitLabel"
-        :loading="pending"
-        :disabled="!canSubmit"
-        size="lg"
-      />
+      </div>
     </div>
   </UForm>
 </template>

@@ -3681,7 +3681,8 @@
           "title": "Pas de bulletin scolaire pour ce trimestre",
           "description": "L'étudiant n'a suivi aucun cours ce semestre."
         }
-      }
+      },
+      "signature": "Signature et date"
     },
     "learner": {
       "none": "Aucun bulletin scolaire n'a encore été publié.",
@@ -4043,7 +4044,8 @@
       "paid": "Reçu",
       "owed": "Encore dû",
       "credit": "Crédit",
-      "noInvoices": "Pas encore de factures"
+      "noInvoices": "Pas encore de factures",
+      "itemCount": "{count} ligne | {count} ligne | {count} lignes"
     },
     "receipt": {
       "title": "Reçu de paiement",
@@ -4330,7 +4332,8 @@
       "doneDescription": "Votre numéro de référence est {reference}. Conservez-le pour vos archives.",
       "linkTitle": "Enregistrez votre lien privé",
       "linkDescription": "La page suivante est le seul endroit où vous pouvez suivre votre candidature et répondre à une offre. Ajoutez-la dès maintenant à vos favoris. Si vous avez indiqué une adresse e-mail, nous vous y avons également envoyé le lien.",
-      "follow": "Ouvrir mon application"
+      "follow": "Ouvrir mon application",
+      "openIntakes": "Sessions ouvertes"
     },
     "track": {
       "title": "Votre candidature",
@@ -4425,6 +4428,13 @@
       "withdraw": "Retrait",
       "withdrawTitle": "Retirer cette demande ?",
       "emptyHint": "Prévenez l'école lorsque votre enfant ne peut pas venir."
+    },
+    "summary": {
+      "pending": "Pas encore publié",
+      "noRecords": "Aucun registre",
+      "settled": "Soldé",
+      "pinnedCount": "{count} épinglée(s)",
+      "latestNotices": "Avis de l'école"
     }
   },
   "schedule": {

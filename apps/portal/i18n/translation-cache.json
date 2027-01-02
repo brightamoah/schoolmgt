@@ -19483,6 +19483,38 @@
     "applications.intakes.levelCount": {
       "sourceHash": "a0002023c32c9b8a67ab451d5695d44cefe40494e661de049736000a0c9fde77",
       "value": "Aucun niveau | {count} niveau | {count} niveaux"
+    },
+    "applications.public.openIntakes": {
+      "sourceHash": "3350449605389dc30542d9b9530630502773ca1191d075f108d35548c61141fc",
+      "value": "Sessions ouvertes"
+    },
+    "family.summary.pending": {
+      "sourceHash": "d785c25ab4e131d47515ffacd08019c82cd80dbead829bd089a4d18181cfccf2",
+      "value": "Pas encore publié"
+    },
+    "family.summary.noRecords": {
+      "sourceHash": "de2eac4d7015bc838f1390bc2d17c80e34734216233754b116bc24e751ee91a5",
+      "value": "Aucun registre"
+    },
+    "family.summary.settled": {
+      "sourceHash": "cc9bec8d2f506b8ec6b679c33495f0848e57bcdda08c7ecca3ae950b5b5f724a",
+      "value": "Soldé"
+    },
+    "family.summary.pinnedCount": {
+      "sourceHash": "8421e9e38d04ff79c31abffe7acc38204a1583c5221f48cdc10e71be46786560",
+      "value": "{count} épinglée(s)"
+    },
+    "family.summary.latestNotices": {
+      "sourceHash": "3ffca7ee24fbeca7e8c0bd9482c879be265ca5ac4e409dce007ce5f438a30bba",
+      "value": "Avis de l'école"
+    },
+    "assessment.report.signature": {
+      "sourceHash": "f741924b071dbbd6d8e45cedc63b00a4339f78a25b8eaef0846eb4bd4b7c27b7",
+      "value": "Signature et date"
+    },
+    "fees.account.itemCount": {
+      "sourceHash": "0cfb6045b864c7972faa676c70a4ed320bb5bdf022a741d9e6a3d25dbc5d373b",
+      "value": "{count} ligne | {count} ligne | {count} lignes"
     }
   },
   "es": {
@@ -38969,6 +39001,38 @@
     "applications.intakes.levelCount": {
       "sourceHash": "a0002023c32c9b8a67ab451d5695d44cefe40494e661de049736000a0c9fde77",
       "value": "Sin niveles | {count} nivel | {count} niveles"
+    },
+    "applications.public.openIntakes": {
+      "sourceHash": "3350449605389dc30542d9b9530630502773ca1191d075f108d35548c61141fc",
+      "value": "Convocatorias abiertas"
+    },
+    "family.summary.pending": {
+      "sourceHash": "d785c25ab4e131d47515ffacd08019c82cd80dbead829bd089a4d18181cfccf2",
+      "value": "Aún sin publicar"
+    },
+    "family.summary.noRecords": {
+      "sourceHash": "de2eac4d7015bc838f1390bc2d17c80e34734216233754b116bc24e751ee91a5",
+      "value": "Sin registros"
+    },
+    "family.summary.settled": {
+      "sourceHash": "cc9bec8d2f506b8ec6b679c33495f0848e57bcdda08c7ecca3ae950b5b5f724a",
+      "value": "Saldado"
+    },
+    "family.summary.pinnedCount": {
+      "sourceHash": "8421e9e38d04ff79c31abffe7acc38204a1583c5221f48cdc10e71be46786560",
+      "value": "{count} fijada(s)"
+    },
+    "family.summary.latestNotices": {
+      "sourceHash": "3ffca7ee24fbeca7e8c0bd9482c879be265ca5ac4e409dce007ce5f438a30bba",
+      "value": "Avisos escolares"
+    },
+    "assessment.report.signature": {
+      "sourceHash": "f741924b071dbbd6d8e45cedc63b00a4339f78a25b8eaef0846eb4bd4b7c27b7",
+      "value": "Firma y fecha"
+    },
+    "fees.account.itemCount": {
+      "sourceHash": "0cfb6045b864c7972faa676c70a4ed320bb5bdf022a741d9e6a3d25dbc5d373b",
+      "value": "{count} concepto | {count} concepto | {count} conceptos"
     }
   }
 }
