@@ -52,7 +52,7 @@ watch(open, async (value) => {
   matches.value = matchResult.status === "fulfilled"
     ? matchResult.value.data
     : [];
-});
+}, { immediate: true });
 
 const classItems = computed<SelectMenuItem[]>(() => [
   {
@@ -63,6 +63,16 @@ const classItems = computed<SelectMenuItem[]>(() => [
     .filter(item => item.academic_year_id === application.academic_year_id
       && item.level_id === application.level_id && item.status === "active")
     .map(item => ({ label: item.name, value: item.id })),
+]);
+const residencyItems = computed(() => [
+  {
+    label: t("applications.form.day"),
+    value: "day",
+  },
+  {
+    label: t("applications.form.boarding"),
+    value: "boarding",
+  },
 ]);
 const guardianItems = computed(() => [
   {
@@ -104,6 +114,7 @@ async function submit() {
     v-model:open="open"
     :title="t('applications.enrol.title', { name: application.first_name })"
     :description="t('applications.enrol.description')"
+    :ui="{ content: 'sm:max-w-xl' }"
   >
     <template #body>
       <UForm
@@ -111,50 +122,55 @@ async function submit() {
         class="space-y-5"
         @submit="submit"
       >
-        <UFormField
-          :label="t('applications.enrol.date')"
-          name="admissionDate"
-          required
-        >
-          <FormDatePicker
-            v-model="state.admissionDate"
-            :aria-label="t('applications.enrol.date')"
-          />
-        </UFormField>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <UFormField
+            :label="t('applications.enrol.date')"
+            name="admissionDate"
+            required
+          >
+            <FormDatePicker
+              v-model="state.admissionDate"
+              :aria-label="t('applications.enrol.date')"
+            />
+          </UFormField>
 
-        <UFormField
-          :label="t('applications.form.residency')"
-          name="residency"
-          required
-        >
-          <URadioGroup
-            v-model="state.residency"
-            :items="[
-              { label: t('applications.form.day'), value: 'day' },
-              { label: t('applications.form.boarding'), value: 'boarding' },
-            ]"
-            orientation="horizontal"
-          />
-        </UFormField>
+          <UFormField
+            :label="terms.class"
+            name="classId"
+          >
+            <USelectMenu
+              v-model="state.classId"
+              :placeholder="t('placeholders.choose')"
+              :items="classItems"
+              value-key="value"
+              class="w-full"
+            />
+          </UFormField>
 
-        <UFormField
-          :label="terms.class"
-          name="classId"
-        >
-          <USelectMenu
-            v-model="state.classId"
-            :placeholder="t('placeholders.choose')"
-            :items="classItems"
-            value-key="value"
-            class="w-full"
-          />
-        </UFormField>
+          <UFormField
+            :label="t('applications.form.residency')"
+            name="residency"
+            required
+          >
+            <URadioGroup
+              v-model="state.residency"
+              :items="residencyItems"
+              variant="card"
+              size="sm"
+              :ui="{ fieldset: 'grid grid-cols-2 gap-2' }"
+            />
+          </UFormField>
 
-        <USwitch
-          v-if="state.classId !== NONE"
-          v-model="state.override"
-          :label="t('applications.enrol.override')"
-        />
+          <div
+            v-if="state.classId !== NONE"
+            class="flex items-end pb-1.5"
+          >
+            <USwitch
+              v-model="state.override"
+              :label="t('applications.enrol.override')"
+            />
+          </div>
+        </div>
 
         <UFormField
           v-if="matches.length > 0"
@@ -162,14 +178,18 @@ async function submit() {
           :description="t('applications.enrol.guardianHint')"
           name="guardianId"
           required
+          class="border-t border-default pt-4"
         >
           <URadioGroup
             v-model="state.guardianId"
             :items="guardianItems"
+            variant="card"
+            size="sm"
+            :ui="{ fieldset: 'grid grid-cols-1 gap-2.5 sm:grid-cols-2' }"
           />
         </UFormField>
 
-        <div class="flex justify-end gap-2 pt-2">
+        <div class="flex justify-end gap-2 border-t border-default pt-4">
           <UButton
             :label="t('common.cancel')"
             color="neutral"

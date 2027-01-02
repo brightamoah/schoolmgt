@@ -1432,7 +1432,9 @@
     "APPROVER_MISSING": "Nobody can decide step {step}: the position is empty, or nobody is above you in the organogram. Ask an administrator.",
     "REQUEST_SETTLED": "This request was settled in the meantime. Load the page again.",
     "REQUEST_NOT_YOURS": "This request does not wait for you.",
-    "STAND_IN_NOT_FOUND": "Choose a colleague who can still sign in."
+    "STAND_IN_NOT_FOUND": "Choose a colleague who can still sign in.",
+    "PERIOD_IN_USE": "{name} is still used by {uses}. Remove those first, then try again.",
+    "YEAR_CHANGED": "Somebody else changed the terms of this year. Close this form, refresh the page and try again."
   },
   "recordUses": {
     "lessons": "lessons on the timetable",
@@ -2129,14 +2131,17 @@
         "split": "Split into",
         "splitNone": "Don't split",
         "count": "How many",
-        "breakWeeks": "Break between them",
-        "breakWeeksUnit": "No break | {count} week | {count} weeks",
-        "plan": "Dates",
-        "planHint": "Check these against your school calendar.",
+        "plan": "Terms and breaks",
+        "planHint": "Type the dates or choose the breaks. Each follows the other.",
         "tooShort": "The year is too short for this many with these breaks. Shorten the breaks or extend the year.",
         "planOrder": "{name} must end after it starts, inside the year and after the one before it.",
         "starts": "{name} starts on",
-        "ends": "{name} ends on"
+        "ends": "{name} ends on",
+        "evenOut": "Even out the lengths",
+        "termName": "Name of number {number}",
+        "remove": "Delete {name}",
+        "removed": "Will be deleted",
+        "noRoom": "The year is full. End one earlier or move the year's end date to make room."
       },
       "outside": {
         "description": "The year runs {year}, but its terms run {terms}. This is fine if the extra days are vacation. If not, match them.",
@@ -2146,7 +2151,6 @@
     "periods": {
       "title": "Periods",
       "add": "Add period",
-      "edit": "Edit period",
       "empty": "No periods yet.",
       "activate": "Make current",
       "close": "Close",
@@ -2161,7 +2165,7 @@
         "endsOn": "Ends on"
       },
       "break": "Break · {duration}",
-      "breakDays": "{count} day | {count} days",
+      "breakDays": "{count} school day | {count} school days",
       "breakWeeks": "{count} week | {count} weeks",
       "noBreak": "No break",
       "noBreakConfirm": {
@@ -2169,7 +2173,10 @@
         "description": "{next} starts right after {previous} ends. Most schools have a vacation in between.",
         "action": "Yes, no break"
       },
-      "emptyHint": "Add the terms or semesters of this year."
+      "emptyHint": "Add the terms or semesters of this year, with the breaks between them.",
+      "breakUntil": "Vacation until {name}: {duration}",
+      "noBreakUntil": "No vacation before {name}",
+      "plan": "Plan them now"
     },
     "levels": {
       "description": "Listed from first to last. Classes and learners are grouped by these.",
@@ -2479,6 +2486,14 @@
         "noYear": "Create an academic year to give them classes.",
         "closed": "This academic year is closed, so its classes cannot change."
       }
+    },
+    "breaks": {
+      "label": "Break",
+      "after": "After {name}",
+      "weeks": "week | weeks",
+      "days": "school day | school days",
+      "amount": "Length of the break before {name}",
+      "unit": "Unit of the break before {name}"
     }
   },
   "people": {
@@ -4251,15 +4266,15 @@
       }
     },
     "enrol": {
-      "action": "Enrol as learner",
+      "action": "Enrol learner",
       "title": "Enrol {name}",
-      "description": "Creates the learner and links the guardian. The admission number is generated.",
+      "description": "Create the learner record and assign a class.",
       "date": "Admission date",
       "noClass": "Choose a class later",
-      "override": "Enrol even if the class is full",
-      "guardian": "This phone number is already on file",
-      "guardianHint": "Select the existing guardian so siblings share one record.",
-      "newGuardian": "Someone new: {name}"
+      "override": "Allow over class capacity",
+      "guardian": "Matching guardian",
+      "guardianHint": "Link an existing guardian or create a new one.",
+      "newGuardian": "New guardian: {name}"
     },
     "intakes": {
       "create": "New intake",
@@ -4294,7 +4309,10 @@
       "empty": {
         "title": "No intakes yet",
         "description": "Open an intake to let families apply online."
-      }
+      },
+      "details": "Details",
+      "placesByLevel": "Places by level",
+      "levelCount": "No levels | {count} level | {count} levels"
     },
     "public": {
       "title": "Apply for a place",
@@ -4347,7 +4365,14 @@
         "rejected": "The school can't offer a place this time.",
         "withdrawn": "This application was withdrawn.",
         "enrolled": "Your child is enrolled. Welcome!"
-      }
+      },
+      "noLinkTitle": "Private tracking link needed",
+      "submittedOn": "Submitted {date}",
+      "copyReference": "Copy reference",
+      "referenceCopied": "Reference copied",
+      "schoolMessage": "Message from the school",
+      "detailsTitle": "Application details",
+      "programme": "Level"
     },
     "bulk": {
       "action": "Decide together",
@@ -4356,6 +4381,14 @@
       "decision": "Decision",
       "leftOut": "{count} application cannot take this step and is left out. | {count} application cannot take this step and is left out. | {count} applications cannot take this step and are left out.",
       "submit": "Apply to {count} application | Apply to {count} application | Apply to {count} applications"
+    },
+    "timeline": {
+      "title": "Application progress",
+      "upcoming": "Upcoming",
+      "updatesTitle": "Updates",
+      "byYou": "by you",
+      "bySchool": "by the school",
+      "fromStatus": "from {status}"
     }
   },
   "family": {

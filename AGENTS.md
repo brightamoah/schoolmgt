@@ -306,8 +306,10 @@ Do not use generic placeholder names such as `acme`. The demo tenant is **Akoma 
     as `undefined`.
 34. **Keep overviews short.** Show a list item's key facts, and open the rest in a `USlideover` or `UModal`
     (`AssessmentSchemeCard` is the model).
-35. **Terms have a vacation between them.** Plan them with `planPeriods()`; terms without a break need the
-    administrator's explicit choice (`usePeriodBreaks().confirmNoBreak`).
+35. **Terms have a vacation between them.** Each break has its own length, counted in school days
+    (`breakLength()`), and is never stored: it is worked out from the dates, and choosing one moves the next start
+    (`startAfterBreak()`). Plan with `planPeriods()`; terms without a break need the administrator's explicit choice
+    (`usePeriodBreaks().confirmNoBreak`).
 36. **Lists people fill in are added many at a time.** Subjects, classes and similar use `<FormBatchModal>`: the
     route takes `items` (`newItemsSchema`), saves all or none, names used codes with `assertCodesFree()` and
     calls `announceCreated()`. Editing stays one at a time.

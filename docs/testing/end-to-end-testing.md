@@ -200,11 +200,15 @@ Follow the dashboard checklist; it uses the same order as the menu.
 | 5.4a | Academics › Levels: drag a level by its grip; then focus a grip and press the up or down arrow | The order changes at once and is still there after reloading |
 | 5.5 | In the Wording step, rename a level; create the school | Your wording is used across the portal |
 | 5.6 | Add a second school (senior high) | A school switcher appears; each school has its own levels and years |
-| 5.7 | Academics › Calendar: create the year with three terms, a 3-week break and make it current | The form suggests dates for each term; the list shows the vacation between terms |
+| 5.7 | Academics › Calendar: create the year with three terms, a 2-week break after the first and a 1-week break after the second, and make it current | The form suggests dates for each term; the list shows exactly 2 weeks and 1 week |
+| 5.7c | In the same form, type another start date for a term, then set the break back to what it was | The break follows the date, and the date follows the break |
+| 5.7d | Choose **Edit** on the year, delete the second term, choose **Add period**, then save | The term returns between the others; the question before saving names the deleted term |
+| 5.7e | Delete every term of a planned year, then choose **Plan them now** | The form opens with terms and breaks filled in |
+| 5.7f | Plan the next academic year | It starts with the vacation after this year's last term, which can be changed |
 | 5.7a | Edit a term so it starts the Monday after the one before | You are asked whether to plan them without a break |
 | 5.7b | Shorten the last term so it ends before the year does | The year card says the dates differ and offers **Use the term dates** |
 | 5.8 | Try to add a term that overlaps another, or falls outside the year | Refused, naming the other term or the year and its dates |
-| 5.8a | Delete a term that has lessons on the timetable | Refused: "It is still used by lessons on the timetable" |
+| 5.8a | Delete a term that has lessons on the timetable, from its menu and in the year's form | Refused both times, saying that lessons on the timetable still use it |
 | 5.9 | Academics › Subjects: add Mathematics and English | Both listed |
 | 5.9a | Add another subject and open its department | Departments you used come first, then common ones; you can still type your own |
 | 5.10 | Academics › Classes: add "JHS 1 A" with a capacity of 4 | Class listed for the current year |

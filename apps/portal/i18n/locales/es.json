@@ -1432,7 +1432,9 @@
     "APPROVER_MISSING": "Nadie puede tomar una decisión en el paso {step}: el puesto está vacante o no hay nadie por encima de ti en el organigrama. Pregunta a un administrador.",
     "REQUEST_SETTLED": "Esta solicitud ya se ha resuelto. Vuelve a cargar la página.",
     "REQUEST_NOT_YOURS": "Esta solicitud no te va a esperar.",
-    "STAND_IN_NOT_FOUND": "Elige a un compañero que aún pueda iniciar sesión."
+    "STAND_IN_NOT_FOUND": "Elige a un compañero que aún pueda iniciar sesión.",
+    "PERIOD_IN_USE": "{name} sigue siendo utilizado por {uses}. Elimina primero esos y vuelve a intentarlo.",
+    "YEAR_CHANGED": "Otra persona ha modificado las condiciones de este año. Cierra este formulario, actualiza la página e inténtalo de nuevo."
   },
   "recordUses": {
     "lessons": "clases del horario",
@@ -2129,14 +2131,17 @@
         "split": "Dividido en",
         "splitNone": "No te separes",
         "count": "¿Cuántos?",
-        "breakWeeks": "Deja un espacio entre ellos",
-        "breakWeeksUnit": "Sin descanso | {count} semana | {count} semanas",
-        "plan": "Fechas",
-        "planHint": "Compáralas con el calendario escolar.",
+        "plan": "Plazos y descansos",
+        "planHint": "Escribe las fechas o selecciona los periodos. Uno sigue al otro.",
         "tooShort": "El curso es demasiado corto para que haya tantas vacaciones. Hagan las vacaciones más cortas o alarguen el curso.",
         "planOrder": "{name} debe terminar después de su inicio, dentro del año y después del año anterior.",
         "starts": "{name} comienza el",
-        "ends": "{name} termina el"
+        "ends": "{name} termina el",
+        "evenOut": "Iguala las longitudes",
+        "termName": "Nombre del número {number}",
+        "remove": "Eliminar {name}",
+        "removed": "Se eliminará",
+        "noRoom": "El año está completo. Cierra uno anterior o cambia la fecha de fin de año para hacer espacio."
       },
       "outside": {
         "description": "El año dura {year}, pero sus trimestres duran {terms}. No hay problema si los días adicionales corresponden a vacaciones. Si no es así, hay que ajustarlos.",
@@ -2146,7 +2151,6 @@
     "periods": {
       "title": "Períodos",
       "add": "Añadir punto",
-      "edit": "Período de edición",
       "empty": "Aún no me ha venido la regla.",
       "activate": "Poner al día",
       "close": "Cerrar",
@@ -2161,7 +2165,7 @@
         "endsOn": "Finaliza el"
       },
       "break": "Pausa · {duration}",
-      "breakDays": "{count} día | {count} días",
+      "breakDays": "{count} día lectivo | {count} días lectivos",
       "breakWeeks": "{count} semana | {count} semanas",
       "noBreak": "Sin pausa",
       "noBreakConfirm": {
@@ -2169,7 +2173,10 @@
         "description": "{next} comienza justo después de que termine {previous}. La mayoría de los colegios tienen unas vacaciones entre ambas.",
         "action": "Sí, sin descanso"
       },
-      "emptyHint": "Añade los períodos o semestres de este año."
+      "emptyHint": "Añade los períodos o semestres de este año, indicando los descansos entre ellos.",
+      "breakUntil": "De vacaciones hasta el {name}: {duration}",
+      "noBreakUntil": "No hay vacaciones antes del {name}",
+      "plan": "Planifícalos ya"
     },
     "levels": {
       "description": "Se muestran de primero a último. Las clases y los alumnos se agrupan según estos criterios.",
@@ -2479,6 +2486,14 @@
         "noYear": "Establecer un curso académico para impartirles clases.",
         "closed": "Este curso académico ya ha finalizado, por lo que no se pueden modificar las clases."
       }
+    },
+    "breaks": {
+      "label": "Pausa",
+      "after": "Después de {name}",
+      "weeks": "semana | semanas",
+      "days": "día escolar | días escolares",
+      "amount": "Duración del descanso antes de {name}",
+      "unit": "Unidad de la pausa antes de {name}"
     }
   },
   "people": {
@@ -4251,15 +4266,15 @@
       }
     },
     "enrol": {
-      "action": "Inscríbete como alumno",
+      "action": "Matricular alumno",
       "title": "Inscríbete {name}",
-      "description": "Crea el perfil del alumno y vincula al tutor. Se genera el número de matrícula.",
+      "description": "Crea el expediente del alumno y asigna una clase.",
       "date": "Fecha de admisión",
       "noClass": "Elige una clase más tarde",
-      "override": "Inscríbete aunque la clase esté completa",
-      "guardian": "Este número de teléfono ya figura en nuestros registros",
-      "guardianHint": "Selecciona el tutor actual para que los hermanos compartan un mismo registro.",
-      "newGuardian": "Alguien nuevo: {name}"
+      "override": "Permitir superar el cupo",
+      "guardian": "Tutor coincidente",
+      "guardianHint": "Vincular un tutor existente o crear uno nuevo.",
+      "newGuardian": "Nuevo tutor: {name}"
     },
     "intakes": {
       "create": "Nuevas admisiones",
@@ -4294,7 +4309,10 @@
       "empty": {
         "title": "Aún no hay inscripciones",
         "description": "Abre un proceso de inscripción para que las familias puedan presentar su solicitud por Internet."
-      }
+      },
+      "details": "Detalles",
+      "placesByLevel": "Plazas por nivel",
+      "levelCount": "Sin niveles | {count} nivel | {count} niveles"
     },
     "public": {
       "title": "Solicitar una plaza",
@@ -4347,7 +4365,14 @@
         "rejected": "El colegio no puede ofrecer una plaza esta vez.",
         "withdrawn": "Esta solicitud fue retirada.",
         "enrolled": "Tu hijo ya está matriculado. ¡Bienvenido!"
-      }
+      },
+      "noLinkTitle": "Se requiere un enlace privado de seguimiento",
+      "submittedOn": "Enviada el {date}",
+      "copyReference": "Copiar referencia",
+      "referenceCopied": "Referencia copiada",
+      "schoolMessage": "Mensaje de la escuela",
+      "detailsTitle": "Detalles de la solicitud",
+      "programme": "Nivel"
     },
     "bulk": {
       "action": "Decididlo juntos",
@@ -4356,6 +4381,14 @@
       "decision": "Decisión",
       "leftOut": "La aplicación {count} no puede realizar este paso y se omite. | La aplicación {count} no puede realizar este paso y se omite. | Las aplicaciones {count} no pueden realizar este paso y se omiten.",
       "submit": "Solicitar la convocatoria {count} | Solicitar la convocatoria {count} | Solicitar las convocatorias {count}"
+    },
+    "timeline": {
+      "title": "Progreso de la solicitud",
+      "upcoming": "Próximamente",
+      "updatesTitle": "Actualizaciones",
+      "byYou": "por usted",
+      "bySchool": "por la escuela",
+      "fromStatus": "desde {status}"
     }
   },
   "family": {

@@ -35,7 +35,7 @@ Any `DELETE` blocked by other records answers 409 `IN_USE` with `params.uses`.
 | GET | `summary` | `academicSummaryResponseSchema` | — |
 | GET | `years` | years (newest first) with periods and `class_count` | — |
 | POST | `years` | year (201), with the dated periods sent along | 409 `YEAR_NAME_TAKEN` |
-| PUT | `years/:id` | year | 404 `YEAR_NOT_FOUND`, 409 `YEAR_CLOSED` / `PERIODS_OUTSIDE_YEAR` / `YEAR_NAME_TAKEN` |
+| PUT | `years/:id` | year; saves all its periods too when they are sent | 404 `YEAR_NOT_FOUND`, 409 `YEAR_CLOSED` / `YEAR_CHANGED` / `PERIODS_OUTSIDE_YEAR` / `PERIOD_CLOSED` / `PERIOD_STARTED` / `PERIOD_IN_USE` / `YEAR_NAME_TAKEN` |
 | POST | `years/:id/status` | year | 404 `YEAR_NOT_FOUND`, 409 `INVALID_STATUS_CHANGE` |
 | DELETE | `years/:id` | `{ ok: true }` | 404 `YEAR_NOT_FOUND`, 409 `YEAR_STARTED` / `IN_USE` |
 | POST | `years/:id/periods` | parent year (201) | 404 `YEAR_NOT_FOUND`, 409 `YEAR_CLOSED` / `PERIOD_OUTSIDE_YEAR` / `PERIOD_OVERLAP` |

@@ -185,6 +185,24 @@ function onSaved(value: Application) {
           </div>
         </header>
 
+        <section class="surface space-y-4 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-highlighted">
+              {{ t("applications.timeline.title") }}
+            </h2>
+
+            <span class="text-xs text-muted tabular-nums">
+              {{ t("applications.track.submittedOn", { date: formatDate(application.submitted_at, locale) }) }}
+            </span>
+          </div>
+
+          <ApplicationsTimeline
+            :status="application.status"
+            :submitted-at="application.submitted_at"
+            :events="application.events"
+          />
+        </section>
+
         <div class="grid gap-6 lg:grid-cols-2">
           <section
             v-for="section in sections"
@@ -226,37 +244,16 @@ function onSaved(value: Application) {
           </p>
         </section>
 
-        <section class="surface space-y-4 p-5">
+        <section class="surface space-y-4 p-5 sm:p-6">
           <h3 class="text-sm font-semibold text-highlighted">
             {{ t("applications.detail.history") }}
           </h3>
 
-          <ol class="space-y-3 text-sm">
-            <li
-              v-for="event in application.events"
-              :key="event.id"
-              class="flex justify-between gap-4"
-            >
-              <div>
-                <p class="text-highlighted">
-                  {{ t(`applications.statuses.${event.to_status}`) }}
-                  <span class="text-muted">· {{ event.by_family ? t("applications.detail.byFamily") : t("applications.detail.byStaff") }}</span>
-                </p>
-
-                <p
-                  v-if="event.note"
-                  class="whitespace-pre-line text-muted"
-                >
-                  {{ event.note }}
-                </p>
-              </div>
-
-              <time
-                :datetime="event.created_at"
-                class="shrink-0 text-muted"
-              >{{ formatDay(event.created_at.slice(0, 10), locale) }}</time>
-            </li>
-          </ol>
+          <ApplicationsActivityTimeline
+            :events="application.events"
+            show-notes
+            audience="staff"
+          />
         </section>
 
         <ApplicationsDecisionForm

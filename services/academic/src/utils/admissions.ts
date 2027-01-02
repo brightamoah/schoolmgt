@@ -312,6 +312,12 @@ function toTracked(row: ApplicationRow, dates: SchoolDates): TrackedApplication 
     decision_note: row.decisionNote,
     submitted_at: row.createdAt.toISOString(),
     moves: applicationMoves(row.status, "family").filter(status => !(expired && status === "accepted")),
+    events: row.events.map(event => ({
+      id: event.id,
+      to_status: event.toStatus,
+      by_family: event.actorUserId === null,
+      created_at: event.createdAt.toISOString(),
+    })),
   };
 }
 

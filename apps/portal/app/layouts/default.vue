@@ -21,9 +21,9 @@ const localePath = useLocalePath();
             :key="title"
             class="border-b border-default bg-muted/35"
           >
-            <UContainer class="py-12 sm:py-16">
+            <UContainer class="py-5 sm:py-7">
               <div
-                class="mx-auto space-y-4"
+                class="mx-auto space-y-2"
                 :class="widthClass"
               >
                 <div class="flex items-center gap-2 text-xs text-muted">
@@ -51,13 +51,13 @@ const localePath = useLocalePath();
                   </span>
                 </div>
 
-                <h1 class="type-page-title text-highlighted">
+                <h1 class="text-2xl font-semibold tracking-tight text-highlighted sm:text-3xl">
                   {{ title }}
                 </h1>
 
                 <p
                   v-if="description"
-                  class="type-lead max-w-2xl text-muted sm:text-lg"
+                  class="max-w-2xl text-sm text-muted sm:text-base"
                 >
                   {{ description }}
                 </p>
@@ -66,9 +66,9 @@ const localePath = useLocalePath();
           </section>
         </Transition>
 
-        <UContainer class="py-12 sm:py-16">
+        <UContainer class="py-7 sm:py-10">
           <div
-            class="mx-auto space-y-12"
+            class="mx-auto space-y-10"
             :class="widthClass"
           >
             <slot />

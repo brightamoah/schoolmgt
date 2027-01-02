@@ -3052,10 +3052,6 @@
       "sourceHash": "5e3050f47305567e1a9ac2646e358e8e0e3be8bf16036a933602029004001e11",
       "value": "Ajouter un point"
     },
-    "academics.periods.edit": {
-      "sourceHash": "b65ef16665bfb7a4d2a8df227833396095df2ad2951eeed9e00db38ba31ce2aa",
-      "value": "Période de modification"
-    },
     "academics.periods.empty": {
       "sourceHash": "02514ca50660a778cbed8309dbdb34c5700d93e8dad3d701650d0cd8183b643f",
       "value": "Je n'ai pas encore eu mes règles."
@@ -8541,16 +8537,16 @@
       "value": "Retrait"
     },
     "applications.enrol.action": {
-      "sourceHash": "e804be628fc6154c7ddffe0161e1af997c0daf11ce2b656977771914a19df33b",
-      "value": "S'inscrire en tant qu'apprenant"
+      "sourceHash": "1fdcfdea73ad36b174e81157e9e6d35dfbc48878c947b4cad32513c58ff09226",
+      "value": "Inscrire l'élève"
     },
     "applications.enrol.title": {
       "sourceHash": "eae24fc4d57c774db96480a3ea4aaa1633af773baf6b3267994a2ea90e688c38",
       "value": "S'inscrire {name}"
     },
     "applications.enrol.description": {
-      "sourceHash": "fe7022c74f3438f1d15127dbe2a5c06e90f31c96d80f8fedffe68ef6a1d6ff7f",
-      "value": "Crée le profil de l'élève et associe le tuteur. Le numéro d'inscription est généré."
+      "sourceHash": "58a3e43f843fd9ce552e8b2cd2f2c0ed0952c9ec21fedbea7ba5b6a46047d1e3",
+      "value": "Crée le dossier de l'élève et attribue une classe."
     },
     "applications.enrol.date": {
       "sourceHash": "ad5111210cc88d254b750085e39951a48ea9fac87dffc818cd04b250c37f1c3d",
@@ -8561,20 +8557,20 @@
       "value": "Choisissez un cours plus tard"
     },
     "applications.enrol.override": {
-      "sourceHash": "100cbc885870426e0f574c3db9715c45fdf12320addb4a65ea7c2299047df2a3",
-      "value": "Inscrivez-vous même si le cours est complet"
+      "sourceHash": "88509df109d00777f84d580bba87fa3f31cdcc2cdfbe98d6d1d545a78509c2da",
+      "value": "Autoriser le dépassement d'effectif"
     },
     "applications.enrol.guardian": {
-      "sourceHash": "937d4724cb0d3fb5a8e13def1c872afeac0cc27995df898ebe6c55d41a438072",
-      "value": "Ce numéro de téléphone figure déjà dans nos fichiers"
+      "sourceHash": "50f3584842babe3f10774ba94bef4bff1d1c5abf3a604734db28f7af0ed765fb",
+      "value": "Responsable correspondant"
     },
     "applications.enrol.guardianHint": {
-      "sourceHash": "fb72ca491086d642aca019debb803cb4d9090c5a1970410d4e107621a6e6905e",
-      "value": "Sélectionnez le tuteur existant afin que les frères et sœurs partagent une même fiche."
+      "sourceHash": "bc0ba055699ef13af014f21b5db5d6314771718755edc5721e6659d050bf16e3",
+      "value": "Associer un responsable existant ou en créer un nouveau."
     },
     "applications.enrol.newGuardian": {
-      "sourceHash": "e5fee78bc69af1616c3ff1c5ede730acefad46435eedac4e724e245c7a41eca4",
-      "value": "Un nouveau venu : {name}"
+      "sourceHash": "033832553dd962118d218528adf723922b21166f48d358c82f430130bfa13012",
+      "value": "Nouveau responsable : {name}"
     },
     "applications.intakes.create": {
       "sourceHash": "3a484180cca63f739b19a860f07353c15d47c24c7b6a82dff190e720e47ff954",
@@ -12376,21 +12372,13 @@
       "sourceHash": "5a3740f3bde661e1a8774fdcc914f6e7a0434b4f9cc2926c9fb9b20cb0b331d3",
       "value": "autres documents"
     },
-    "academics.years.form.breakWeeks": {
-      "sourceHash": "283ef185faa0283292f336773160227bc729c0d80b0634b21478803f0f17d59f",
-      "value": "Faire une pause entre les deux"
-    },
-    "academics.years.form.breakWeeksUnit": {
-      "sourceHash": "9481255d40b5be000e0f92e34bb0eed14e3f4391678a6fccc905d75ac6891ead",
-      "value": "Pas de pause | {count} semaine | {count} semaines"
-    },
     "academics.years.form.plan": {
-      "sourceHash": "78963905f399ce6fe0e1b9ca063e591c314b3f5c944677a8bca89e3d3425c4b7",
-      "value": "Dates"
+      "sourceHash": "fe35b266d70c50382b4d86a588be5cc8fd69bdf5aadbdfb64ba96befd95119f9",
+      "value": "Conditions et pauses"
     },
     "academics.years.form.planHint": {
-      "sourceHash": "040aca9221fba1d5fcb8a048f9658060aa134a27205d64388c6cfd6fc1cd2fab",
-      "value": "Vérifiez ces dates par rapport au calendrier scolaire."
+      "sourceHash": "d2642f8625ea5e4c0bdb5801f79b46701ddb4fb93562b83ed484ce797c2d4921",
+      "value": "Saisissez les dates ou sélectionnez les périodes. Elles se succèdent les unes après les autres."
     },
     "academics.years.form.tooShort": {
       "sourceHash": "f9fb67bc2aa257e9259392663de922e3f611b14a4b934a45245ce10c2a28756e",
@@ -12421,8 +12409,8 @@
       "value": "Pause · {duration}"
     },
     "academics.periods.breakDays": {
-      "sourceHash": "963e4ad5da392686cc3a707dc91eff30d051ab28a7c32067ec96b32cfaf3a638",
-      "value": "{count} jour | {count} jours"
+      "sourceHash": "0735b550bbd478df0731a51d07a8ad3a73316db2f37a4d07cd028442372c106e",
+      "value": "{count} journée scolaire | {count} journées scolaires"
     },
     "academics.periods.breakWeeks": {
       "sourceHash": "423f27914ce42a1fe513aa3cf54eaa49bf0b93b6f568e2fbb67992296a2a0aeb",
@@ -16017,8 +16005,8 @@
       "value": "Cet e-mail a bien été envoyé ; il ne sera donc pas renvoyé."
     },
     "academics.periods.emptyHint": {
-      "sourceHash": "e4d17c88ac84b8975823cc5481d3ab18d8856db53c703f476680597afc4061db",
-      "value": "Ajoutez les trimestres ou semestres de cette année."
+      "sourceHash": "793be7781333752f62a8a06086076a17328c117ea65f09a7fd335acfd1e922fe",
+      "value": "Indiquez les trimestres ou semestres de cette année, en précisant les vacances entre chacun d'entre eux."
     },
     "assessment.learner.noneHint": {
       "sourceHash": "1f163c1d82f8f607d730c735045cec99f44f447264433f3d73d1336c8ab531b8",
@@ -19367,6 +19355,134 @@
     "dashboardLayout.redo": {
       "sourceHash": "74273989b0966e2369b6d01aadb23af4ad6a9e724643fa88f2bde99202a36708",
       "value": "Rétablir"
+    },
+    "apiErrors.PERIOD_IN_USE": {
+      "sourceHash": "91a0ccd63a572d9fc7a989594ccbd42c20e678d283e46a1ded0512688a02c00d",
+      "value": "{name} est toujours utilisé par {uses}. Supprimez-les d'abord, puis réessayez."
+    },
+    "apiErrors.YEAR_CHANGED": {
+      "sourceHash": "0bb1283fcbaa85e17045388b9ebfdb7156d41f37de9fb002bdb74ce5c2d95468",
+      "value": "Une autre personne a modifié les conditions cette année. Fermez ce formulaire, actualisez la page et réessayez."
+    },
+    "academics.years.form.evenOut": {
+      "sourceHash": "4eb0d12e783fe340a65f661092ca518dad55507cecc354cbe16d6e15cf7d2744",
+      "value": "Égaliser les longueurs"
+    },
+    "academics.years.form.termName": {
+      "sourceHash": "26320b1250f8df3a4b6cedbcf3ab9017b5e955f96033b347fe0632b4606eb208",
+      "value": "Nom du numéro {number}"
+    },
+    "academics.years.form.remove": {
+      "sourceHash": "3cf8146e529f1e4296d40d7ea32ffc63bc2647d416851ed43921bfedf3097cb3",
+      "value": "Supprimer {name}"
+    },
+    "academics.years.form.removed": {
+      "sourceHash": "6f36dd2498f49dd54d355bd4dbab9b4e0fea2195b50a2a044695308ee520cf87",
+      "value": "Sera supprimé"
+    },
+    "academics.years.form.noRoom": {
+      "sourceHash": "de8793ee84cb61fd2d2f7584b1044d01591afde7b6b0159a58a9f8852a969e5e",
+      "value": "L'année est complète. Terminez-en une plus tôt ou modifiez la date de fin de l'année pour libérer de l'espace."
+    },
+    "academics.periods.breakUntil": {
+      "sourceHash": "60505df05fa0521ad8c2eff4a3b158879a46b3fc802fa7cbeaa49cf096466ace",
+      "value": "En vacances jusqu'au {name} : {duration}"
+    },
+    "academics.periods.noBreakUntil": {
+      "sourceHash": "00b5a44b92ad3ac51813b9e7e9d6067d41e45b65df56de83f0a5a01970c21f7d",
+      "value": "Pas de vacances avant le {name}"
+    },
+    "academics.periods.plan": {
+      "sourceHash": "bd428affa18a0904105d1a1dee0fed4c85bd52415d53f491ee50658506a541d9",
+      "value": "Préparez-les dès maintenant"
+    },
+    "academics.breaks.label": {
+      "sourceHash": "f71081fb0af48ae614362bb396a02f189c24358d014a7daa12940aa6fc2ae29e",
+      "value": "Pause"
+    },
+    "academics.breaks.after": {
+      "sourceHash": "2e096db5b42b0ded4bbd9e0344ba67b0404d2e7a27252482c4b883acc8d2e841",
+      "value": "Après {name}"
+    },
+    "academics.breaks.weeks": {
+      "sourceHash": "b1e8e9c121978d7ed1da756492ad2f400dee32a4b31580f81be50b8f577bb187",
+      "value": "semaine | semaines"
+    },
+    "academics.breaks.days": {
+      "sourceHash": "5ccb21728e8e73e4369bdef509ac5b06634f3a9037ea2a1507159a47ff757321",
+      "value": "journée d'école | journées d'école"
+    },
+    "academics.breaks.amount": {
+      "sourceHash": "fd8431ae4ffa51d41d2b99914f1105bec9094989f66b2018341b189cb77ad4e5",
+      "value": "Durée de la pause avant {name}"
+    },
+    "academics.breaks.unit": {
+      "sourceHash": "43b47698b5229e0d58fa95b077c3d71a0cb6a48bd24d71a471c0462575a9d726",
+      "value": "Unité de la pause avant {name}"
+    },
+    "applications.timeline.title": {
+      "sourceHash": "68db1e0dca6e573539bf6baad0ec731ec8bee610c7819697ff90f6b50218a7cb",
+      "value": "Avancement de la candidature"
+    },
+    "applications.timeline.upcoming": {
+      "sourceHash": "5f1a2542e4e4ca5ed784e15fb756dbfc32f4b68ae08bc1d44f957761566c8c41",
+      "value": "À venir"
+    },
+    "applications.timeline.updatesTitle": {
+      "sourceHash": "22e2bada8f1c65cd83f4ba976f0027c5dd7cb81d5d2199cd1b0130792841eef4",
+      "value": "Mises à jour"
+    },
+    "applications.timeline.byYou": {
+      "sourceHash": "a698a500c09b09f6cb44d2bc0c2dcbd34349664039c85df7a3401c06725be990",
+      "value": "par vous"
+    },
+    "applications.timeline.bySchool": {
+      "sourceHash": "8d35ebbe458df3f55e1ec43cc80e9a554605dd4cd25a29e6581fe1ffd5f861c8",
+      "value": "par l'établissement"
+    },
+    "applications.timeline.fromStatus": {
+      "sourceHash": "a8ede2eefa0a28a9671ca14511ce5d893448047328ff65a09b55bb41ecdbce16",
+      "value": "depuis {status}"
+    },
+    "applications.track.noLinkTitle": {
+      "sourceHash": "26b8a3a5b4bd7b926ea9db5496822c689f551a06e2ef99dc11cdbe09cce824fa",
+      "value": "Lien de suivi privé requis"
+    },
+    "applications.track.submittedOn": {
+      "sourceHash": "16e00e0ff211578bf2257597cdbb18ceb39c3f881a81b967ae5dfb7747ad6a2a",
+      "value": "Envoyée le {date}"
+    },
+    "applications.track.copyReference": {
+      "sourceHash": "141ae3df92ab5e5174f75a8ec76ce67b2ec8cffaa743a31e53fe5f69e2221add",
+      "value": "Copier la référence"
+    },
+    "applications.track.referenceCopied": {
+      "sourceHash": "0cc103cf6e165ffc992e3ff6652a7926a7433f838ce2c61da06ea6c195f3a771",
+      "value": "Référence copiée"
+    },
+    "applications.track.schoolMessage": {
+      "sourceHash": "a92d999cb0b22bc836d78b62d786e221d3f20d8123bec5cb2586afe8ade1c48b",
+      "value": "Message de l'établissement"
+    },
+    "applications.track.detailsTitle": {
+      "sourceHash": "d9094d538a44973ba75b704b6944022352639a4675d0e98ea00a43aa1c4ab37a",
+      "value": "Détails de la candidature"
+    },
+    "applications.track.programme": {
+      "sourceHash": "1709305c9fa966d14f56f0da3c3614bbc10adcf53d72f90341bb96d24afcfca3",
+      "value": "Niveau"
+    },
+    "applications.intakes.details": {
+      "sourceHash": "45989de49fb7f66dfe17a8fc26f3a02c7abcd74f7e8e6cf9f39fa0e3775780df",
+      "value": "Détails"
+    },
+    "applications.intakes.placesByLevel": {
+      "sourceHash": "21a4183e26f76dd8d2b6e090a47ec8d43657d806185740d7950fdb8a99885300",
+      "value": "Places par niveau"
+    },
+    "applications.intakes.levelCount": {
+      "sourceHash": "a0002023c32c9b8a67ab451d5695d44cefe40494e661de049736000a0c9fde77",
+      "value": "Aucun niveau | {count} niveau | {count} niveaux"
     }
   },
   "es": {
@@ -22421,10 +22537,6 @@
     "academics.periods.add": {
       "sourceHash": "5e3050f47305567e1a9ac2646e358e8e0e3be8bf16036a933602029004001e11",
       "value": "Añadir punto"
-    },
-    "academics.periods.edit": {
-      "sourceHash": "b65ef16665bfb7a4d2a8df227833396095df2ad2951eeed9e00db38ba31ce2aa",
-      "value": "Período de edición"
     },
     "academics.periods.empty": {
       "sourceHash": "02514ca50660a778cbed8309dbdb34c5700d93e8dad3d701650d0cd8183b643f",
@@ -27911,16 +28023,16 @@
       "value": "Retirar"
     },
     "applications.enrol.action": {
-      "sourceHash": "e804be628fc6154c7ddffe0161e1af997c0daf11ce2b656977771914a19df33b",
-      "value": "Inscríbete como alumno"
+      "sourceHash": "1fdcfdea73ad36b174e81157e9e6d35dfbc48878c947b4cad32513c58ff09226",
+      "value": "Matricular alumno"
     },
     "applications.enrol.title": {
       "sourceHash": "eae24fc4d57c774db96480a3ea4aaa1633af773baf6b3267994a2ea90e688c38",
       "value": "Inscríbete {name}"
     },
     "applications.enrol.description": {
-      "sourceHash": "fe7022c74f3438f1d15127dbe2a5c06e90f31c96d80f8fedffe68ef6a1d6ff7f",
-      "value": "Crea el perfil del alumno y vincula al tutor. Se genera el número de matrícula."
+      "sourceHash": "58a3e43f843fd9ce552e8b2cd2f2c0ed0952c9ec21fedbea7ba5b6a46047d1e3",
+      "value": "Crea el expediente del alumno y asigna una clase."
     },
     "applications.enrol.date": {
       "sourceHash": "ad5111210cc88d254b750085e39951a48ea9fac87dffc818cd04b250c37f1c3d",
@@ -27931,20 +28043,20 @@
       "value": "Elige una clase más tarde"
     },
     "applications.enrol.override": {
-      "sourceHash": "100cbc885870426e0f574c3db9715c45fdf12320addb4a65ea7c2299047df2a3",
-      "value": "Inscríbete aunque la clase esté completa"
+      "sourceHash": "88509df109d00777f84d580bba87fa3f31cdcc2cdfbe98d6d1d545a78509c2da",
+      "value": "Permitir superar el cupo"
     },
     "applications.enrol.guardian": {
-      "sourceHash": "937d4724cb0d3fb5a8e13def1c872afeac0cc27995df898ebe6c55d41a438072",
-      "value": "Este número de teléfono ya figura en nuestros registros"
+      "sourceHash": "50f3584842babe3f10774ba94bef4bff1d1c5abf3a604734db28f7af0ed765fb",
+      "value": "Tutor coincidente"
     },
     "applications.enrol.guardianHint": {
-      "sourceHash": "fb72ca491086d642aca019debb803cb4d9090c5a1970410d4e107621a6e6905e",
-      "value": "Selecciona el tutor actual para que los hermanos compartan un mismo registro."
+      "sourceHash": "bc0ba055699ef13af014f21b5db5d6314771718755edc5721e6659d050bf16e3",
+      "value": "Vincular un tutor existente o crear uno nuevo."
     },
     "applications.enrol.newGuardian": {
-      "sourceHash": "e5fee78bc69af1616c3ff1c5ede730acefad46435eedac4e724e245c7a41eca4",
-      "value": "Alguien nuevo: {name}"
+      "sourceHash": "033832553dd962118d218528adf723922b21166f48d358c82f430130bfa13012",
+      "value": "Nuevo tutor: {name}"
     },
     "applications.intakes.create": {
       "sourceHash": "3a484180cca63f739b19a860f07353c15d47c24c7b6a82dff190e720e47ff954",
@@ -31746,21 +31858,13 @@
       "sourceHash": "5a3740f3bde661e1a8774fdcc914f6e7a0434b4f9cc2926c9fb9b20cb0b331d3",
       "value": "otros registros"
     },
-    "academics.years.form.breakWeeks": {
-      "sourceHash": "283ef185faa0283292f336773160227bc729c0d80b0634b21478803f0f17d59f",
-      "value": "Deja un espacio entre ellos"
-    },
-    "academics.years.form.breakWeeksUnit": {
-      "sourceHash": "9481255d40b5be000e0f92e34bb0eed14e3f4391678a6fccc905d75ac6891ead",
-      "value": "Sin descanso | {count} semana | {count} semanas"
-    },
     "academics.years.form.plan": {
-      "sourceHash": "78963905f399ce6fe0e1b9ca063e591c314b3f5c944677a8bca89e3d3425c4b7",
-      "value": "Fechas"
+      "sourceHash": "fe35b266d70c50382b4d86a588be5cc8fd69bdf5aadbdfb64ba96befd95119f9",
+      "value": "Plazos y descansos"
     },
     "academics.years.form.planHint": {
-      "sourceHash": "040aca9221fba1d5fcb8a048f9658060aa134a27205d64388c6cfd6fc1cd2fab",
-      "value": "Compáralas con el calendario escolar."
+      "sourceHash": "d2642f8625ea5e4c0bdb5801f79b46701ddb4fb93562b83ed484ce797c2d4921",
+      "value": "Escribe las fechas o selecciona los periodos. Uno sigue al otro."
     },
     "academics.years.form.tooShort": {
       "sourceHash": "f9fb67bc2aa257e9259392663de922e3f611b14a4b934a45245ce10c2a28756e",
@@ -31791,8 +31895,8 @@
       "value": "Pausa · {duration}"
     },
     "academics.periods.breakDays": {
-      "sourceHash": "963e4ad5da392686cc3a707dc91eff30d051ab28a7c32067ec96b32cfaf3a638",
-      "value": "{count} día | {count} días"
+      "sourceHash": "0735b550bbd478df0731a51d07a8ad3a73316db2f37a4d07cd028442372c106e",
+      "value": "{count} día lectivo | {count} días lectivos"
     },
     "academics.periods.breakWeeks": {
       "sourceHash": "423f27914ce42a1fe513aa3cf54eaa49bf0b93b6f568e2fbb67992296a2a0aeb",
@@ -35387,8 +35491,8 @@
       "value": "Este correo electrónico se ha enviado correctamente, por lo que no se volverá a enviar."
     },
     "academics.periods.emptyHint": {
-      "sourceHash": "e4d17c88ac84b8975823cc5481d3ab18d8856db53c703f476680597afc4061db",
-      "value": "Añade los períodos o semestres de este año."
+      "sourceHash": "793be7781333752f62a8a06086076a17328c117ea65f09a7fd335acfd1e922fe",
+      "value": "Añade los períodos o semestres de este año, indicando los descansos entre ellos."
     },
     "assessment.learner.noneHint": {
       "sourceHash": "1f163c1d82f8f607d730c735045cec99f44f447264433f3d73d1336c8ab531b8",
@@ -38737,6 +38841,134 @@
     "dashboardLayout.redo": {
       "sourceHash": "74273989b0966e2369b6d01aadb23af4ad6a9e724643fa88f2bde99202a36708",
       "value": "Rehacer"
+    },
+    "apiErrors.PERIOD_IN_USE": {
+      "sourceHash": "91a0ccd63a572d9fc7a989594ccbd42c20e678d283e46a1ded0512688a02c00d",
+      "value": "{name} sigue siendo utilizado por {uses}. Elimina primero esos y vuelve a intentarlo."
+    },
+    "apiErrors.YEAR_CHANGED": {
+      "sourceHash": "0bb1283fcbaa85e17045388b9ebfdb7156d41f37de9fb002bdb74ce5c2d95468",
+      "value": "Otra persona ha modificado las condiciones de este año. Cierra este formulario, actualiza la página e inténtalo de nuevo."
+    },
+    "academics.years.form.evenOut": {
+      "sourceHash": "4eb0d12e783fe340a65f661092ca518dad55507cecc354cbe16d6e15cf7d2744",
+      "value": "Iguala las longitudes"
+    },
+    "academics.years.form.termName": {
+      "sourceHash": "26320b1250f8df3a4b6cedbcf3ab9017b5e955f96033b347fe0632b4606eb208",
+      "value": "Nombre del número {number}"
+    },
+    "academics.years.form.remove": {
+      "sourceHash": "3cf8146e529f1e4296d40d7ea32ffc63bc2647d416851ed43921bfedf3097cb3",
+      "value": "Eliminar {name}"
+    },
+    "academics.years.form.removed": {
+      "sourceHash": "6f36dd2498f49dd54d355bd4dbab9b4e0fea2195b50a2a044695308ee520cf87",
+      "value": "Se eliminará"
+    },
+    "academics.years.form.noRoom": {
+      "sourceHash": "de8793ee84cb61fd2d2f7584b1044d01591afde7b6b0159a58a9f8852a969e5e",
+      "value": "El año está completo. Cierra uno anterior o cambia la fecha de fin de año para hacer espacio."
+    },
+    "academics.periods.breakUntil": {
+      "sourceHash": "60505df05fa0521ad8c2eff4a3b158879a46b3fc802fa7cbeaa49cf096466ace",
+      "value": "De vacaciones hasta el {name}: {duration}"
+    },
+    "academics.periods.noBreakUntil": {
+      "sourceHash": "00b5a44b92ad3ac51813b9e7e9d6067d41e45b65df56de83f0a5a01970c21f7d",
+      "value": "No hay vacaciones antes del {name}"
+    },
+    "academics.periods.plan": {
+      "sourceHash": "bd428affa18a0904105d1a1dee0fed4c85bd52415d53f491ee50658506a541d9",
+      "value": "Planifícalos ya"
+    },
+    "academics.breaks.label": {
+      "sourceHash": "f71081fb0af48ae614362bb396a02f189c24358d014a7daa12940aa6fc2ae29e",
+      "value": "Pausa"
+    },
+    "academics.breaks.after": {
+      "sourceHash": "2e096db5b42b0ded4bbd9e0344ba67b0404d2e7a27252482c4b883acc8d2e841",
+      "value": "Después de {name}"
+    },
+    "academics.breaks.weeks": {
+      "sourceHash": "b1e8e9c121978d7ed1da756492ad2f400dee32a4b31580f81be50b8f577bb187",
+      "value": "semana | semanas"
+    },
+    "academics.breaks.days": {
+      "sourceHash": "5ccb21728e8e73e4369bdef509ac5b06634f3a9037ea2a1507159a47ff757321",
+      "value": "día escolar | días escolares"
+    },
+    "academics.breaks.amount": {
+      "sourceHash": "fd8431ae4ffa51d41d2b99914f1105bec9094989f66b2018341b189cb77ad4e5",
+      "value": "Duración del descanso antes de {name}"
+    },
+    "academics.breaks.unit": {
+      "sourceHash": "43b47698b5229e0d58fa95b077c3d71a0cb6a48bd24d71a471c0462575a9d726",
+      "value": "Unidad de la pausa antes de {name}"
+    },
+    "applications.timeline.title": {
+      "sourceHash": "68db1e0dca6e573539bf6baad0ec731ec8bee610c7819697ff90f6b50218a7cb",
+      "value": "Progreso de la solicitud"
+    },
+    "applications.timeline.upcoming": {
+      "sourceHash": "5f1a2542e4e4ca5ed784e15fb756dbfc32f4b68ae08bc1d44f957761566c8c41",
+      "value": "Próximamente"
+    },
+    "applications.timeline.updatesTitle": {
+      "sourceHash": "22e2bada8f1c65cd83f4ba976f0027c5dd7cb81d5d2199cd1b0130792841eef4",
+      "value": "Actualizaciones"
+    },
+    "applications.timeline.byYou": {
+      "sourceHash": "a698a500c09b09f6cb44d2bc0c2dcbd34349664039c85df7a3401c06725be990",
+      "value": "por usted"
+    },
+    "applications.timeline.bySchool": {
+      "sourceHash": "8d35ebbe458df3f55e1ec43cc80e9a554605dd4cd25a29e6581fe1ffd5f861c8",
+      "value": "por la escuela"
+    },
+    "applications.timeline.fromStatus": {
+      "sourceHash": "a8ede2eefa0a28a9671ca14511ce5d893448047328ff65a09b55bb41ecdbce16",
+      "value": "desde {status}"
+    },
+    "applications.track.noLinkTitle": {
+      "sourceHash": "26b8a3a5b4bd7b926ea9db5496822c689f551a06e2ef99dc11cdbe09cce824fa",
+      "value": "Se requiere un enlace privado de seguimiento"
+    },
+    "applications.track.submittedOn": {
+      "sourceHash": "16e00e0ff211578bf2257597cdbb18ceb39c3f881a81b967ae5dfb7747ad6a2a",
+      "value": "Enviada el {date}"
+    },
+    "applications.track.copyReference": {
+      "sourceHash": "141ae3df92ab5e5174f75a8ec76ce67b2ec8cffaa743a31e53fe5f69e2221add",
+      "value": "Copiar referencia"
+    },
+    "applications.track.referenceCopied": {
+      "sourceHash": "0cc103cf6e165ffc992e3ff6652a7926a7433f838ce2c61da06ea6c195f3a771",
+      "value": "Referencia copiada"
+    },
+    "applications.track.schoolMessage": {
+      "sourceHash": "a92d999cb0b22bc836d78b62d786e221d3f20d8123bec5cb2586afe8ade1c48b",
+      "value": "Mensaje de la escuela"
+    },
+    "applications.track.detailsTitle": {
+      "sourceHash": "d9094d538a44973ba75b704b6944022352639a4675d0e98ea00a43aa1c4ab37a",
+      "value": "Detalles de la solicitud"
+    },
+    "applications.track.programme": {
+      "sourceHash": "1709305c9fa966d14f56f0da3c3614bbc10adcf53d72f90341bb96d24afcfca3",
+      "value": "Nivel"
+    },
+    "applications.intakes.details": {
+      "sourceHash": "45989de49fb7f66dfe17a8fc26f3a02c7abcd74f7e8e6cf9f39fa0e3775780df",
+      "value": "Detalles"
+    },
+    "applications.intakes.placesByLevel": {
+      "sourceHash": "21a4183e26f76dd8d2b6e090a47ec8d43657d806185740d7950fdb8a99885300",
+      "value": "Plazas por nivel"
+    },
+    "applications.intakes.levelCount": {
+      "sourceHash": "a0002023c32c9b8a67ab451d5695d44cefe40494e661de049736000a0c9fde77",
+      "value": "Sin niveles | {count} nivel | {count} niveles"
     }
   }
 }

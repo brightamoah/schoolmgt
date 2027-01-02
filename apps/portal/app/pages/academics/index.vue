@@ -8,6 +8,7 @@ const { can } = usePermissions();
 const canManage = computed<boolean>(() => can("academics.manage"));
 const formOpen = ref<boolean>(false);
 const editing = ref<AcademicYear | null>(null);
+const addTerm = ref<boolean>(false);
 
 const { data, status, error, refresh } = useCachedFetch<AcademicYearListResponse>("/api/academics/years", {
   key: () => `academic-years-${current.value?.id}`,
@@ -19,8 +20,9 @@ const { data, status, error, refresh } = useCachedFetch<AcademicYearListResponse
 const years = computed<AcademicYear[]>(() => data.value?.data ?? []);
 const loading = computed<boolean>(() => status.value === "pending" && !data.value);
 
-function openForm(year: AcademicYear | null) {
+function openForm(year: AcademicYear | null, withNewTerm = false) {
   editing.value = year;
+  addTerm.value = withNewTerm;
   formOpen.value = true;
 }
 
@@ -89,13 +91,14 @@ function onUpdated(year: AcademicYear) {
 
       <template v-else>
         <AcademicsYearCard
-          v-for="year in years"
+          v-for="(year, index) in years"
           :key="year.id"
           :year="year"
+          :next="years[index - 1] ?? null"
           :can-manage="canManage"
           @updated="onUpdated"
           @deleted="refresh()"
-          @edit="openForm(year)"
+          @edit="withNewTerm => openForm(year, withNewTerm)"
         />
       </template>
     </div>
@@ -105,6 +108,8 @@ function onUpdated(year: AcademicYear) {
       v-model:open="formOpen"
       :institution="current"
       :year="editing"
+      :years="years"
+      :add-term="addTerm"
       @saved="refresh()"
     />
   </div>

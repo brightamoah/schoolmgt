@@ -1,4 +1,4 @@
-import type { PeriodStatus } from "@athena/contracts";
+import type { PeriodKind, PeriodStatus } from "@athena/contracts";
 
 type DateRange = { startsOn: string; endsOn: string };
 
@@ -38,6 +38,40 @@ export function periodPlacementProblem<T extends DateRange>(
 /** The periods that would no longer lie inside the (new) year dates. */
 export function periodsOutsideYear<T extends DateRange>(year: DateRange, periods: T[]): T[] {
   return periods.filter(period => !rangeWithin(period, year));
+}
+
+type PeriodDetails = DateRange & { kind: PeriodKind; name: string };
+
+/**
+ * Compares the terms the year form sent with the saved ones. `unknown` lists saved terms that were
+ * neither sent nor removed, because somebody else added them meanwhile.
+ */
+export function comparePeriods<Saved extends PeriodDetails & { id: string }, Sent extends PeriodDetails & { id?: string }>(
+  saved: Saved[],
+  sent: Sent[],
+  removedIds: string[],
+) {
+  const sentById = new Map(sent.flatMap(period => (period.id
+    ? [
+        [period.id, period] as const,
+      ]
+    : [])));
+  const removed = saved.filter(period => removedIds.includes(period.id) && !sentById.has(period.id));
+  return {
+    removed,
+    unknown: saved.filter(period => !sentById.has(period.id) && !removed.includes(period)),
+    /** Sent with an id the year does not have any more. */
+    missing: [
+      ...sentById.keys(),
+    ].filter(id => !saved.some(period => period.id === id)),
+    changed: saved.filter((period) => {
+      const next = sentById.get(period.id);
+      return next !== undefined && (next.name !== period.name
+        || next.kind !== period.kind
+        || next.startsOn !== period.startsOn
+        || next.endsOn !== period.endsOn);
+    }),
+  };
 }
 
 /** True when `ids` is exactly the set of `expected` ids, each once. */

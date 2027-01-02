@@ -9,7 +9,7 @@ import {
   resultPublications,
   timetableEntries,
 } from "@athena/database";
-import { and, eq, inArray, ne } from "drizzle-orm";
+import { and, eq, inArray, ne, sql } from "drizzle-orm";
 
 type PeriodValues = {
   kind: PeriodKind;
@@ -55,7 +55,7 @@ export async function updatePeriod(
   tenantId: string,
   academicYearId: string,
   id: string,
-  values: PeriodValues,
+  values: PeriodValues & { sequence?: number },
 ) {
   const [period] = await db
     .update(academicPeriods)
@@ -69,6 +69,14 @@ export async function updatePeriod(
     )
     .returning({ id: academicPeriods.id });
   return period ?? null;
+}
+
+/** Moves the numbers of a year's periods out of the way, so they can be given again in one transaction. */
+export async function setAsidePeriodSequences(db: DbClient, tenantId: string, academicYearId: string) {
+  await db
+    .update(academicPeriods)
+    .set({ sequence: sql`${academicPeriods.sequence} + 1000` })
+    .where(and(eq(academicPeriods.tenantId, tenantId), eq(academicPeriods.academicYearId, academicYearId)));
 }
 
 /** Moves a period from one status to another; returns null when it was not in `from` any more. */

@@ -123,6 +123,15 @@ export const applicationReceiptSchema = z.object({
 export const applicationReceiptResponseSchema = apiEnvelopeSchema(applicationReceiptSchema);
 export type ApplicationReceiptResponse = z.infer<typeof applicationReceiptResponseSchema>;
 
+/** Family-visible milestone entry on the tracking timeline (never carries internal staff notes). */
+export const trackedApplicationEventSchema = z.object({
+  id: uuidV7Schema,
+  to_status: applicationStatusSchema,
+  by_family: z.boolean(),
+  created_at: z.iso.datetime(),
+});
+export type TrackedApplicationEvent = z.infer<typeof trackedApplicationEventSchema>;
+
 /** What a family sees through their private link. */
 export const trackedApplicationSchema = z.object({
   reference: z.string(),
@@ -137,6 +146,7 @@ export const trackedApplicationSchema = z.object({
   decision_note: z.string().nullable(),
   submitted_at: z.iso.datetime(),
   moves: z.array(applicationStatusSchema),
+  events: z.array(trackedApplicationEventSchema).default([]),
 });
 export type TrackedApplication = z.infer<typeof trackedApplicationSchema>;
 export const trackedApplicationResponseSchema = apiEnvelopeSchema(trackedApplicationSchema);

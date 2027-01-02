@@ -87,17 +87,20 @@ const periodFields = {
   ends_on: isoDateSchema,
 };
 
+/** More than any calendar structure needs. */
+export const MAX_YEAR_PERIODS = 12;
+
 const newPeriodsSchema = z
   .array(z.object(periodFields).refine(value => value.ends_on >= value.starts_on, endsAfterStartIssue))
-  .max(12)
+  .max(MAX_YEAR_PERIODS)
   .default([]);
 
-type YearWithPeriods = { starts_on: string; ends_on: string; periods: { starts_on: string; ends_on: string }[] };
+type YearWithPeriods = { starts_on: string; ends_on: string; periods?: { starts_on: string; ends_on: string }[] | undefined };
 
-/** The terms sent with a new year lie inside it, in order, without overlapping. */
+/** The terms sent with a year lie inside it, in order, without overlapping. */
 function checkPeriods(value: YearWithPeriods, ctx: z.RefinementCtx) {
-  value.periods.forEach((period, index) => {
-    const before = value.periods[index - 1];
+  value.periods?.forEach((period, index) => {
+    const before = value.periods?.[index - 1];
     if (!datesWithin(period, value) || (before && period.starts_on <= before.ends_on)) {
       ctx.addIssue({
         code: "custom",
@@ -134,14 +137,38 @@ export const createAcademicYearWithTenantRequestSchema = z
   .refine(endsAfterStart, endsAfterStartIssue)
   .superRefine(checkPeriods);
 
+/** A term as the year form sends it: with its id, or without one when it is new. */
+const savedPeriodSchema = z
+  .object({
+    id: uuidV7Schema.optional(),
+    ...periodFields,
+  })
+  .refine(value => value.ends_on >= value.starts_on, endsAfterStartIssue);
+
+const updateYearFields = {
+  name: z.string().trim().min(2).max(40),
+  starts_on: isoDateSchema,
+  ends_on: isoDateSchema,
+  /** Every term of the year, in order; left out, the terms stay as they are. */
+  periods: z.array(savedPeriodSchema).max(MAX_YEAR_PERIODS).optional(),
+  /** Terms to delete. Named on their own, so a term somebody else just added is never lost. */
+  removed_period_ids: z.array(uuidV7Schema).max(MAX_YEAR_PERIODS).default([]),
+};
+
+export const updateAcademicYearRequestSchema = z
+  .object(updateYearFields)
+  .refine(endsAfterStart, endsAfterStartIssue)
+  .superRefine(checkPeriods);
+
+export type UpdateAcademicYearRequest = z.input<typeof updateAcademicYearRequestSchema>;
+
 export const updateAcademicYearWithTenantRequestSchema = z
   .object({
     ...tenantScopeSchema.shape,
-    name: z.string().trim().min(2).max(40),
-    starts_on: isoDateSchema,
-    ends_on: isoDateSchema,
+    ...updateYearFields,
   })
-  .refine(endsAfterStart, endsAfterStartIssue);
+  .refine(endsAfterStart, endsAfterStartIssue)
+  .superRefine(checkPeriods);
 
 /** Activating a year closes the institution's previous active year. */
 export const academicStatusChangeSchema = z.object({

@@ -1,7 +1,7 @@
 import {
-  academicYearInputSchema,
   academicYearResponseSchema,
   idParamsSchema,
+  updateAcademicYearRequestSchema,
 } from "@athena/contracts";
 import { defineRouteMeta } from "nitro";
 import { getValidatedRouterParams } from "nitro/h3";
@@ -17,7 +17,7 @@ defineRouteMeta({
 export default defineHandler(async (event) => {
   const session = await requirePermission(event, "academics.manage");
   const { id } = await getValidatedRouterParams(event, idParamsSchema.parse);
-  const input = await readValidatedBody(event, academicYearInputSchema.parse);
+  const input = await readValidatedBody(event, updateAcademicYearRequestSchema.parse);
 
   return academicRequest(
     event,

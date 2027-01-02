@@ -3,25 +3,33 @@ import type { AcademicPeriod, AcademicYear, PeriodStatus } from "@athena/contrac
 import type { BadgeProps, DropdownMenuItem } from "@nuxt/ui";
 import { hasBreak } from "@athena/contracts";
 
-const { year, canManage } = defineProps<{
+const { year, next = null, canManage } = defineProps<{
   year: AcademicYear;
+  /** The year that follows, to show the vacation between the two. */
+  next?: AcademicYear | null;
   canManage: boolean;
 }>();
 
 const emit = defineEmits<{
   updated: [year: AcademicYear];
   deleted: [];
-  edit: [];
+  /** `addTerm` opens the form with another term in it. */
+  edit: [addTerm: boolean];
 }>();
 
 const { t, locale } = useI18n();
 const confirm = useConfirm();
 const confirmSave = useConfirmSave();
 const { run, pending } = useApiAction();
-const { breakLabel } = usePeriodBreaks();
+const { breakLabel, yearBreakLabel } = usePeriodBreaks();
 
-const periodFormOpen = ref<boolean>(false);
-const editingPeriod = ref<AcademicPeriod | null>(null);
+const yearBreak = computed<string | null>(() => {
+  const last = year.periods.at(-1);
+  const first = next?.periods[0] ?? next;
+  return next && first && last && last.ends_on < first.starts_on
+    ? yearBreakLabel(last, first, next.name)
+    : null;
+});
 
 const STATUS_COLOR: Record<PeriodStatus, BadgeProps["color"]> = {
   planned: "neutral",
@@ -138,23 +146,18 @@ async function deletePeriod(period: AcademicPeriod) {
   }
 }
 
-function openPeriodForm(period: AcademicPeriod | null) {
-  editingPeriod.value = period;
-  periodFormOpen.value = true;
-}
-
 const yearActions = computed<DropdownMenuItem[][]>(() => {
   const main: DropdownMenuItem[] = [];
   if (year.status !== "closed") {
     main.push({
       label: t("common.edit"),
       icon: "i-lucide-pencil",
-      onSelect: () => emit("edit"),
+      onSelect: () => emit("edit", false),
     });
     main.push({
       label: t("academics.periods.add"),
       icon: "i-lucide-plus",
-      onSelect: () => openPeriodForm(null),
+      onSelect: () => emit("edit", true),
     });
   }
   if (year.status === "planned") {
@@ -190,7 +193,7 @@ function periodActions(period: AcademicPeriod): DropdownMenuItem[][] {
     {
       label: t("common.edit"),
       icon: "i-lucide-pencil",
-      onSelect: () => openPeriodForm(period),
+      onSelect: () => emit("edit", false),
     },
   ];
   if (period.status === "planned" && year.status === "active") {
@@ -359,17 +362,23 @@ function periodActions(period: AcademicPeriod): DropdownMenuItem[][] {
           icon="i-lucide-calendar-plus"
           :title="t('academics.periods.empty')"
           :description="t('academics.periods.emptyHint')"
+          :actions="canManage && year.status !== 'closed'
+            ? [{ label: t('academics.periods.plan'), icon: 'i-lucide-calendar-plus', onClick: () => emit('edit', true) }]
+            : []"
           class="px-5 py-6"
         />
       </li>
-    </ul>
 
-    <AcademicsPeriodForm
-      v-if="canManage"
-      v-model:open="periodFormOpen"
-      :year="year"
-      :period="editingPeriod"
-      @saved="value => emit('updated', value)"
-    />
+      <li
+        v-if="yearBreak"
+        class="flex items-center gap-2 px-5 py-2 text-xs text-muted"
+      >
+        <UIcon
+          name="i-lucide-luggage"
+          class="size-4 text-primary"
+        />
+        {{ yearBreak }}
+      </li>
+    </ul>
   </article>
 </template>

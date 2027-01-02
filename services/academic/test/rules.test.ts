@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  comparePeriods,
   isAllowedStatusChange,
   isExactIdSet,
   periodPlacementProblem,
@@ -48,6 +49,46 @@ describe("periodsOutsideYear", () => {
   it("names the periods that no longer fit", () => {
     expect(periodsOutsideYear(year, [year])).toEqual([]);
     expect(periodsOutsideYear({ startsOn: "2026-09-02", endsOn: "2027-07-31" }, [year])).toEqual([year]);
+  });
+});
+
+describe("comparePeriods", () => {
+  const period = (id: string, endsOn = "2026-12-18") => ({
+    id,
+    kind: "term" as const,
+    name: `Term ${id}`,
+    startsOn: "2026-09-01",
+    endsOn,
+  });
+  const { id: _, ...added } = period("new");
+
+  it("finds what was removed and what changed", () => {
+    const saved = [
+      period("1"),
+      period("2"),
+      period("3"),
+    ];
+    const result = comparePeriods(saved, [
+      period("1"),
+      period("3", "2026-12-11"),
+      added,
+    ], ["2"]);
+    expect(result.removed).toEqual([saved[1]]);
+    expect(result.changed).toEqual([saved[2]]);
+    expect(result.unknown).toEqual([]);
+    expect(result.missing).toEqual([]);
+  });
+
+  it("notices terms somebody else added or deleted", () => {
+    const result = comparePeriods([
+      period("1"),
+      period("2"),
+    ], [
+      period("1"),
+      period("9"),
+    ], []);
+    expect(result.unknown.map(item => item.id)).toEqual(["2"]);
+    expect(result.missing).toEqual(["9"]);
   });
 });
 

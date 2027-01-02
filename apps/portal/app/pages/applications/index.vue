@@ -19,6 +19,14 @@ const { can } = usePermissions();
 const { run, pending } = useApiAction();
 
 const ALL = "all";
+const PIPELINE_STAGES: readonly ApplicationStatus[] = [
+  "submitted",
+  "under_review",
+  "waitlisted",
+  "offered",
+  "accepted",
+  "enrolled",
+];
 const intakeFilter = ref<string>(ALL);
 const statusFilter = ref<ApplicationStatus | typeof ALL>(ALL);
 const formOpen = ref<boolean>(false);
@@ -68,6 +76,21 @@ const intakeItems = computed<SelectMenuItem[]>(() => [
   },
   ...intakes.value.map(item => ({ label: item.name, value: item.id })),
 ]);
+const pipeline = computed(() => {
+  const counts = data.value?.counts ?? {};
+  return PIPELINE_STAGES.map(stage => ({
+    stage,
+    label: t(`applications.statuses.${stage}`),
+    icon: applicationStatusIcon[stage],
+    count: counts[stage] ?? 0,
+    active: statusFilter.value === stage,
+  }));
+});
+function toggleStage(stage: ApplicationStatus) {
+  statusFilter.value = statusFilter.value === stage
+    ? ALL
+    : stage;
+}
 const statusItems = computed<SelectMenuItem[]>(() => {
   const counts = data.value?.counts ?? {};
   return [
@@ -168,7 +191,47 @@ async function add(input: SubmitApplicationInput) {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-5">
+    <div
+      v-if="intakes.length > 0 && !error"
+      class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6"
+    >
+      <UButton
+        v-for="step in pipeline"
+        :key="step.stage"
+        color="neutral"
+        variant="ghost"
+        :aria-pressed="step.active"
+        class="h-auto flex-col items-start gap-1.5 rounded-lg border p-3.5 text-left transition-colors"
+        :class="step.active
+          ? 'border-primary bg-primary/8 hover:bg-primary/10'
+          : 'border-default bg-default hover:bg-muted/50'"
+        @click="toggleStage(step.stage)"
+      >
+        <div class="flex w-full items-center justify-between gap-2">
+          <UIcon
+            :name="step.icon"
+            class="size-4 shrink-0"
+            :class="step.active ? 'text-primary' : 'text-muted'"
+          />
+
+          <span
+            class="text-lg font-semibold leading-none tabular-nums"
+            :class="step.active ? 'text-primary' : 'text-highlighted'"
+          >
+            {{ step.count }}
+          </span>
+        </div>
+
+        <span
+          class="w-full truncate text-xs font-medium"
+          :class="step.active ? 'text-highlighted' : 'text-muted'"
+        >
+          {{ step.label }}
+        </span>
+      </UButton>
+    </div>
+
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex w-full flex-wrap gap-2 sm:w-auto">
         <UInput
