@@ -394,6 +394,7 @@ function retry() {
                   v-if="page.report.status === 'published'"
                   :card="page.report"
                   :institution="page.institution"
+                  family
                 />
 
                 <AppEmpty

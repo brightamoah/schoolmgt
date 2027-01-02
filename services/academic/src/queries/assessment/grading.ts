@@ -1,4 +1,4 @@
-import type { GradeBand, GradingPreset } from "@athena/contracts";
+import type { GradeBand, GradingPreset, ReportCardDesign } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import { assessmentSettings, gradeBands, gradingSchemes, levelGradingSchemes, resultPublications } from "@athena/database";
 import { and, eq } from "drizzle-orm";
@@ -133,15 +133,21 @@ export async function upsertAssessmentSettings(
   db: DbClient,
   tenantId: string,
   institutionId: string,
-  values: { defaultSchemeId?: string | null; showPositions?: boolean },
+  values: { defaultSchemeId?: string | null; showPositions?: boolean; reportDesign?: ReportCardDesign | null },
 ) {
+  const rowValues = {
+    ...values,
+    ...(values.reportDesign !== undefined
+      ? { reportDesign: values.reportDesign as Record<string, unknown> | null }
+      : {}),
+  };
   await db
     .insert(assessmentSettings)
-    .values({ tenantId, institutionId, ...values })
+    .values({ tenantId, institutionId, ...rowValues })
     .onConflictDoUpdate({
       target: [assessmentSettings.tenantId, assessmentSettings.institutionId],
       set: {
-        ...values,
+        ...rowValues,
         updatedAt: new Date(),
       },
     });

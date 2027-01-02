@@ -149,6 +149,12 @@ export function usePortalNavigation() {
         show: can("assessment.manage") && uses("assessment"),
       },
       {
+        key: "reportCards",
+        icon: "i-lucide-file-badge-2",
+        path: "/settings/report-cards",
+        show: can("assessment.manage") && uses("assessment"),
+      },
+      {
         key: "invoices",
         icon: "i-lucide-receipt-text",
         path: "/settings/invoices",

@@ -4,6 +4,7 @@ import { learnerSexSchema } from "../student/learners";
 import { optionalChangeField } from "../system/deviceChange";
 import { assessmentActorSchema } from "./assessments";
 import { componentKindSchema, gradeBandSchema, resultStatusSchema } from "./grading";
+import { DEFAULT_REPORT_CARD_DESIGN, reportCardDesignSchema } from "./reportDesign";
 
 export const assessmentRefSchema = z.object({
   id: uuidV7Schema,
@@ -176,6 +177,7 @@ export const reportCardSchema = z.object({
     last_name: z.string(),
     preferred_name: z.string().nullable(),
     sex: learnerSexSchema.nullable(),
+    photo_version: z.string().nullable().default(null),
   }),
   class: z.object({
     id: uuidV7Schema,
@@ -184,6 +186,8 @@ export const reportCardSchema = z.object({
   }).nullable(),
   year: assessmentRefSchema.nullable(),
   period: assessmentRefSchema.nullable(),
+  /** Last day of the current term ("vacation date"). */
+  period_ends_on: isoDateSchema.nullable().default(null),
   /** Terms of the year, to switch between report cards. */
   periods: z.array(assessmentRefSchema.extend({
     published: z.boolean(),
@@ -197,6 +201,7 @@ export const reportCardSchema = z.object({
   ]),
   published_at: z.iso.datetime({ offset: true }).nullable(),
   show_positions: z.boolean(),
+  design: reportCardDesignSchema.default(DEFAULT_REPORT_CARD_DESIGN),
   scheme: resultSchemeSchema.nullable(),
   components: z.array(resultComponentSchema),
   subjects: z.array(reportCardSubjectSchema),

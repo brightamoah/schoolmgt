@@ -19515,6 +19515,302 @@
     "fees.account.itemCount": {
       "sourceHash": "0cfb6045b864c7972faa676c70a4ed320bb5bdf022a741d9e6a3d25dbc5d373b",
       "value": "{count} ligne | {count} ligne | {count} lignes"
+    },
+    "settings.tabs.reportCards": {
+      "sourceHash": "b38c8f0de0add8f42eedd1aa9d084662b234b6dd764b1fbd9216b5d1b22deba7",
+      "value": "Bulletins"
+    },
+    "audit.actions.assessment_report_design_put": {
+      "sourceHash": "e4f4166987d5f94454600e9c097ae5bf48a4a8fdb3a83b60ad850d48e5e4ca10",
+      "value": "A modifié le modèle de bulletin"
+    },
+    "toasts.done.assessment_report_design_put.title": {
+      "sourceHash": "90e7cb748bf322746bfe7616ff49dc383ff6e0b306d94177644a0d264309fb38",
+      "value": "Modèle de bulletin enregistré"
+    },
+    "toasts.done.assessment_report_design_put.description": {
+      "sourceHash": "f5bd3a51af4c9de0c39e41a3fd05170b56f8cf0ba06df6d0fd328feb1ab5bc14",
+      "value": "Tous les bulletins de cet établissement utilisent désormais cette mise en page."
+    },
+    "settings.reportCards.title": {
+      "sourceHash": "3f51b1f11b1e03126da39c1991519c71a9982aa875ad3d28ba3dc44664a0c8c1",
+      "value": "Modèle de bulletin"
+    },
+    "settings.reportCards.description": {
+      "sourceHash": "88b392b7480c9620bdc4a003721d5288d9bb5fd4a0555683b94b9c6d04bf2a24",
+      "value": "Choisissez un modèle de bulletin ou glissez les sections dans l'ordre souhaité pour {school}."
+    },
+    "settings.reportCards.saveError": {
+      "sourceHash": "342cc63e89e9dcba633c41eab50bf12a9a303cf4de8bc85240db8a6496876228",
+      "value": "Impossible d'enregistrer le modèle de bulletin."
+    },
+    "settings.reportCards.template": {
+      "sourceHash": "0575f29df888a27e85b607111bd2fca420fd47432231bab2b9de8b81204ca4f2",
+      "value": "Modèle"
+    },
+    "settings.reportCards.schoolDefault": {
+      "sourceHash": "a7389bfec54981d0bc73e0d7877d30089b15886c564d2da7ba04db2f354811d1",
+      "value": "Modèle de l'école"
+    },
+    "settings.reportCards.customize": {
+      "sourceHash": "c5276e27afba47df67704ededdb5cf2cfaaf0a9d7d1be1eabb0d4087dd2b724b",
+      "value": "Personnaliser"
+    },
+    "settings.reportCards.headerStyle": {
+      "sourceHash": "784a2412ad66aa1429abff9b07e1c196d6b06f8054ea70ae0cdae47f82117068",
+      "value": "Style d'en-tête"
+    },
+    "settings.reportCards.tableStyle": {
+      "sourceHash": "7b02325c4a5ae528d029aacb92b526af8645d870e1d9d9d9a2f0a32a8004c18e",
+      "value": "Style de tableau"
+    },
+    "settings.reportCards.accentColor": {
+      "sourceHash": "2ccfbde3affb8c61e3729d4a35061e595f35ed4a8407da31b727f9880e9d5c47",
+      "value": "Couleur principale"
+    },
+    "settings.reportCards.secondaryColor": {
+      "sourceHash": "efdfe3afb7a94baa9d4fcf2f662307617011513f6f9898297cc4c85a6b1c7162",
+      "value": "Couleur secondaire"
+    },
+    "settings.reportCards.defaultGold": {
+      "sourceHash": "e710e9d214792b5bb09dafb9598d5e2dafa94da9570838c0838a20ed77200dce",
+      "value": "Or classique"
+    },
+    "settings.reportCards.heading": {
+      "sourceHash": "2a95a303793165695636244d48fd060a346b9c0be0a3ceca6c111f62af89d7be",
+      "value": "Titre du bulletin"
+    },
+    "settings.reportCards.sectionsTitle": {
+      "sourceHash": "6d900fb043630cd899776cb06e369acb393e87f44537b70830a14967bfcf8a56",
+      "value": "Sections et ordre"
+    },
+    "settings.reportCards.sectionsHint": {
+      "sourceHash": "4e6e8dd5df61fb1240a0f8dcbe148f7116ea0e7e75496c415ac7a62ffda7605f",
+      "value": "Glissez les sections pour les réorganiser ou activez/désactivez chacune d'elles."
+    },
+    "settings.reportCards.templates.royal.label": {
+      "sourceHash": "19fc581d0d6e2c48ee871d6985b8b99a119b4a272342db188bce20bbba798989",
+      "value": "Bannière royale"
+    },
+    "settings.reportCards.templates.royal.description": {
+      "sourceHash": "cea7bff2210b9979bb1fee271d91ec417201cc0e514c32169c0bf39e56784079",
+      "value": "En-tête coloré, filet doré, tableau encadré et graphique."
+    },
+    "settings.reportCards.templates.classic.label": {
+      "sourceHash": "77e0cc64c0748cfa73a5c1d3f4ff825ba7f976ca0aee2bfe81c3112651d049aa",
+      "value": "Blason classique"
+    },
+    "settings.reportCards.templates.classic.description": {
+      "sourceHash": "aae4162ee0139f7448c6bb3d6837dc6b2b9c3337e7be9c435839240de6240fce",
+      "value": "Blason centré, titre classique, grille bordée et graphique."
+    },
+    "settings.reportCards.templates.minimal.label": {
+      "sourceHash": "b4bef1629da385ecf03810ad5670af86c4876933ddc96c95a3a96374a81844fc",
+      "value": "Minimaliste"
+    },
+    "settings.reportCards.templates.minimal.description": {
+      "sourceHash": "a07fdabd60d5a63e566a4ba31eb09d992abec7044d2340887cfd0294a12b3d6d",
+      "value": "En-tête aéré, tableau à lignes fines et graphique."
+    },
+    "settings.reportCards.templates.executive.label": {
+      "sourceHash": "f7fb9001d9139243fbe001472744fe3fb08693d8d0c2a2b76ef1964278505ca5",
+      "value": "Exécutif"
+    },
+    "settings.reportCards.templates.executive.description": {
+      "sourceHash": "6d19a3a7daf891b493bff60662b912ddfec38323565696948dcf0ff3ade7e244",
+      "value": "Barre supérieure, en-tête foncé, lignes alternées et bilan."
+    },
+    "settings.reportCards.templates.formal.label": {
+      "sourceHash": "2683215f0dd7684fbdf09381fc3c90c0d8bf1d7d9a9d47ea83db3a1038c54151",
+      "value": "Officiel formel"
+    },
+    "settings.reportCards.templates.formal.description": {
+      "sourceHash": "ee50d12134880e1f1c17f7426f6dfa869a0996627ec9b7538df8497fffb57021",
+      "value": "En-tête avec blason, bandeau foncé, bilan et barème complet."
+    },
+    "settings.reportCards.templates.custom.label": {
+      "sourceHash": "2ea938e44831bc88247661d2ae3f2e854eb17ddf290affd88e0c075e24df495b",
+      "value": "Personnalisé"
+    },
+    "settings.reportCards.templates.custom.description": {
+      "sourceHash": "a9ac51a8485bb5bd777e135bfb8a945b144da7ed3169eea07c90f509bc2d70f3",
+      "value": "Combinez les styles et réorganisez les sections librement."
+    },
+    "settings.reportCards.headers.banner": {
+      "sourceHash": "bed9fc0f723da9c791ec3b950349371fef2841beb665fc5e840fa4d2c44a11b2",
+      "value": "Bannière colorée"
+    },
+    "settings.reportCards.headers.centered": {
+      "sourceHash": "14bbff7446fbf4141afe1f62129f88d1940a301e8302bf70b37c205081e56181",
+      "value": "Blason centré"
+    },
+    "settings.reportCards.headers.horizontal": {
+      "sourceHash": "23354518d731775d56f9b9e88c82a2928cd34c3c86dac842058cac045ce234ce",
+      "value": "Barre horizontale"
+    },
+    "settings.reportCards.headers.formal_bar": {
+      "sourceHash": "b51d6d26248c3248fb39684cb07859e9c6a0699523bf988170f0062e0c09d55e",
+      "value": "Bandeau officiel"
+    },
+    "settings.reportCards.tables.boxed": {
+      "sourceHash": "8cd88568292062c8932c21b13af01f86fe9114a6f1464aac6aed9ab449c72ea9",
+      "value": "Grille encadrée"
+    },
+    "settings.reportCards.tables.lined": {
+      "sourceHash": "a1c33583923ada1f42f527d62668bd802a641195ebebb563f9f1e164fe2a9597",
+      "value": "Lignes horizontales"
+    },
+    "settings.reportCards.tables.dark_header": {
+      "sourceHash": "1f39c31b445143370b6fe2b699c01a4dd3fbb5f2797c2c8c15064eb6614acffa",
+      "value": "En-tête foncé"
+    },
+    "settings.reportCards.options.show_logo": {
+      "sourceHash": "d07abf50891012d68bb40aaadc810ad9bc94cdd4cfcc8516c76347851ff8927d",
+      "value": "Afficher le logo de l'école"
+    },
+    "settings.reportCards.options.show_photo": {
+      "sourceHash": "45b8585107e7da477e9b0ac7931dd66ef1186afbcb193f19b24fee437f2bfe9e",
+      "value": "Afficher la photo de l'élève"
+    },
+    "settings.reportCards.options.show_watermark": {
+      "sourceHash": "47b0b5d5bbe53e013f1f18ea069426e33476e8465af1b608b1e2ae0804cc656d",
+      "value": "Afficher le filigrane du blason"
+    },
+    "settings.reportCards.options.show_contact": {
+      "sourceHash": "1fa95b6d0b15a84feed065e06b5424bed17b1436da56bd10a44472a5fd4703c3",
+      "value": "Afficher les coordonnées de l'école"
+    },
+    "settings.reportCards.options.show_signatures": {
+      "sourceHash": "0d59728134146ad5f6258d1d7d0a6f84330a5d91506403b9bd9bdcad759e0d65",
+      "value": "Afficher les lignes de signature"
+    },
+    "settings.reportCards.sections.student_info": {
+      "sourceHash": "8e59ac2bfc9a17834d1c78aec8e69c8f8bd8e38d052aa5436a3a78f7e0cb2739",
+      "value": "Informations de l'élève"
+    },
+    "settings.reportCards.sections.subjects_table": {
+      "sourceHash": "a15060ff73183dd2a8cd4c459fede2123e9e58619e402cbc1fef7385506ab3f4",
+      "value": "Matières et notes"
+    },
+    "settings.reportCards.sections.summary": {
+      "sourceHash": "77dffead0e5dc7d620d5c63936ee66cbbf4bdf7b359f49fe7dcafd9ced903576",
+      "value": "Bilan des résultats"
+    },
+    "settings.reportCards.sections.performance_chart": {
+      "sourceHash": "d3f14285a85f3bdb2335e9a27550b90141df0d2f18b831cf7d055bb3635d69a5",
+      "value": "Graphique par matière"
+    },
+    "settings.reportCards.sections.grading_scale": {
+      "sourceHash": "d7aeaaeda8b03260140544c876b1225d6f2188eba07de94c9448f2505f60d9c2",
+      "value": "Barème de notation"
+    },
+    "settings.reportCards.sections.behaviour": {
+      "sourceHash": "8e6d35be9d4d142b0dfb698943316112abef7e7c3a33b9fb5b81dcaf974778af",
+      "value": "Comportement et attitude"
+    },
+    "settings.reportCards.sections.remarks": {
+      "sourceHash": "3c01c2bc526166d907487aa2b50827d97337433c5cb99210ac23369e70bb24da",
+      "value": "Appréciations et signatures"
+    },
+    "assessment.report.studentPhoto": {
+      "sourceHash": "c76c64dd3f33ebf8253c06fe59f42536eae4b718cb03d968f44c626db40c5d69",
+      "value": "Photo élève"
+    },
+    "assessment.report.academicYear": {
+      "sourceHash": "f0b929228eceecb2f08d236f3efbd057089d17d6875737080a11da2894b77454",
+      "value": "Année scolaire"
+    },
+    "assessment.report.numberOnRoll": {
+      "sourceHash": "81018ec5a93cb047fdb0ae9ac77fc4eac584af44f77df0650218119f2d08566b",
+      "value": "Effectif de la classe"
+    },
+    "assessment.report.vacationDate": {
+      "sourceHash": "b17f0447ada1d664a672f64ee7d75a3f31799ddd29d67182ee2ab15ada295a80",
+      "value": "Fin de trimestre"
+    },
+    "assessment.report.reopeningDate": {
+      "sourceHash": "f0a3185d44a1ceb280bf2de68631267494d5fdfde995c0ecea21c789d16e7d27",
+      "value": "Date de rentrée"
+    },
+    "assessment.report.positionInClass": {
+      "sourceHash": "0c7472294e0ff5dcfeba5e863fbe1d69f2cfb3acdbf9d97e8bf1e3e7bb3522e6",
+      "value": "Rang en classe"
+    },
+    "assessment.report.dateIssued": {
+      "sourceHash": "bf49d8410c820812260592d942544799209febe12a8b1efdaef8c09817f522f6",
+      "value": "Date d'émission"
+    },
+    "assessment.report.grandTotal": {
+      "sourceHash": "d88867c4bac7af9262b708bbb9acdf6062cfe140c729ec2a4972b0d122680e9a",
+      "value": "Total général"
+    },
+    "assessment.report.resultLabel": {
+      "sourceHash": "6e7d50e84f4731ef74187cf8cfa2672184eed8866b0b0074a772f4a64e0f4ba2",
+      "value": "Résultat"
+    },
+    "assessment.report.passed": {
+      "sourceHash": "ebdf8cc00bc4d9ceee633c56c63b49955769a92ca060825c9b08e4af61326e2b",
+      "value": "Admis"
+    },
+    "assessment.report.needsReview": {
+      "sourceHash": "4ed86c9d9dc21b9acaaddb18b70954d8b467056a80140471f03f61fb9b17ee2f",
+      "value": "À renforcer"
+    },
+    "assessment.report.subjectsPassed": {
+      "sourceHash": "1d285438b0b1671a4e10d50288c3bc4b91b82a4f9c75ffbf9d9812a49eb5a54a",
+      "value": "{passed} sur {total} matières réussies"
+    },
+    "assessment.report.performanceSummary": {
+      "sourceHash": "77dffead0e5dc7d620d5c63936ee66cbbf4bdf7b359f49fe7dcafd9ced903576",
+      "value": "Bilan des résultats"
+    },
+    "assessment.report.subjectsCount": {
+      "sourceHash": "1a7529ab14fd6195f5dd87d8e4beccb72c33d9fe45537877349cd639a8fb3bac",
+      "value": "Matières"
+    },
+    "assessment.report.gradingScale": {
+      "sourceHash": "d7aeaaeda8b03260140544c876b1225d6f2188eba07de94c9448f2505f60d9c2",
+      "value": "Barème de notation"
+    },
+    "assessment.report.scoreRange": {
+      "sourceHash": "357fd14664e957b5d779517f551ef5b24b032b7c71d50b4fe1c90285cd181dae",
+      "value": "Plage de notes"
+    },
+    "assessment.report.behaviourTitle": {
+      "sourceHash": "8e6d35be9d4d142b0dfb698943316112abef7e7c3a33b9fb5b81dcaf974778af",
+      "value": "Comportement et attitude"
+    },
+    "assessment.report.remarksAndSignatures": {
+      "sourceHash": "3c01c2bc526166d907487aa2b50827d97337433c5cb99210ac23369e70bb24da",
+      "value": "Appréciations et signatures"
+    },
+    "assessment.report.classTeacherSignature": {
+      "sourceHash": "08d565a659c1a397348817fd470c7f5c361e4e01386e7c60e7cd159e1cd8cef0",
+      "value": "Signature du professeur principal"
+    },
+    "assessment.report.headTeacherSignature": {
+      "sourceHash": "115b1d41fd8701c598815ca707673f43f9697047c3954596aef704d3be65ef7c",
+      "value": "Signature du chef d'établissement"
+    },
+    "assessment.report.chart.title": {
+      "sourceHash": "bc484ffd84d4e5e20b60faa2fb3b9ed53a19c5a16de0f05c976be4a552acd05b",
+      "value": "Analyse des performances par matière"
+    },
+    "assessment.report.chart.subtitle": {
+      "sourceHash": "05a043aa74349d094a48088c737f0ee68f218ba1e41d95c4b8dc659642f13fa3",
+      "value": "Comparaison avec la moyenne de la classe et la meilleure note (0–100)"
+    },
+    "assessment.report.chart.learnerScore": {
+      "sourceHash": "f2b91d35e9e041404d49b7afbae64e31bad3bb1c5682175d7e5371af8b48a6a9",
+      "value": "Note de {name}"
+    },
+    "assessment.report.chart.topper": {
+      "sourceHash": "368a8d9472ea8d319ae9d0216eadedc3d101563c4598ca81900f58feaed745b5",
+      "value": "Meilleure note"
+    },
+    "settings.reportCards.options.alternating_rows": {
+      "sourceHash": "d7d3d353cf9fb0aae29d9cd455e13bf343faab9cf7762a89754e3f4fb545adbe",
+      "value": "Couleurs de lignes alternées"
     }
   },
   "es": {
@@ -39033,6 +39329,302 @@
     "fees.account.itemCount": {
       "sourceHash": "0cfb6045b864c7972faa676c70a4ed320bb5bdf022a741d9e6a3d25dbc5d373b",
       "value": "{count} concepto | {count} concepto | {count} conceptos"
+    },
+    "settings.tabs.reportCards": {
+      "sourceHash": "b38c8f0de0add8f42eedd1aa9d084662b234b6dd764b1fbd9216b5d1b22deba7",
+      "value": "Boletines"
+    },
+    "audit.actions.assessment_report_design_put": {
+      "sourceHash": "e4f4166987d5f94454600e9c097ae5bf48a4a8fdb3a83b60ad850d48e5e4ca10",
+      "value": "Cambió el diseño del boletín"
+    },
+    "toasts.done.assessment_report_design_put.title": {
+      "sourceHash": "90e7cb748bf322746bfe7616ff49dc383ff6e0b306d94177644a0d264309fb38",
+      "value": "Diseño del boletín guardado"
+    },
+    "toasts.done.assessment_report_design_put.description": {
+      "sourceHash": "f5bd3a51af4c9de0c39e41a3fd05170b56f8cf0ba06df6d0fd328feb1ab5bc14",
+      "value": "Todos los boletines de esta escuela usan ahora el diseño actualizado."
+    },
+    "settings.reportCards.title": {
+      "sourceHash": "3f51b1f11b1e03126da39c1991519c71a9982aa875ad3d28ba3dc44664a0c8c1",
+      "value": "Diseño del boletín"
+    },
+    "settings.reportCards.description": {
+      "sourceHash": "88b392b7480c9620bdc4a003721d5288d9bb5fd4a0555683b94b9c6d04bf2a24",
+      "value": "Elija una plantilla de boletín o arrastre las secciones en el orden preferido para {school}."
+    },
+    "settings.reportCards.saveError": {
+      "sourceHash": "342cc63e89e9dcba633c41eab50bf12a9a303cf4de8bc85240db8a6496876228",
+      "value": "No se pudo guardar el diseño del boletín."
+    },
+    "settings.reportCards.template": {
+      "sourceHash": "0575f29df888a27e85b607111bd2fca420fd47432231bab2b9de8b81204ca4f2",
+      "value": "Plantilla"
+    },
+    "settings.reportCards.schoolDefault": {
+      "sourceHash": "a7389bfec54981d0bc73e0d7877d30089b15886c564d2da7ba04db2f354811d1",
+      "value": "Plantilla escolar"
+    },
+    "settings.reportCards.customize": {
+      "sourceHash": "c5276e27afba47df67704ededdb5cf2cfaaf0a9d7d1be1eabb0d4087dd2b724b",
+      "value": "Personalizar"
+    },
+    "settings.reportCards.headerStyle": {
+      "sourceHash": "784a2412ad66aa1429abff9b07e1c196d6b06f8054ea70ae0cdae47f82117068",
+      "value": "Estilo de encabezado"
+    },
+    "settings.reportCards.tableStyle": {
+      "sourceHash": "7b02325c4a5ae528d029aacb92b526af8645d870e1d9d9d9a2f0a32a8004c18e",
+      "value": "Estilo de tabla"
+    },
+    "settings.reportCards.accentColor": {
+      "sourceHash": "2ccfbde3affb8c61e3729d4a35061e595f35ed4a8407da31b727f9880e9d5c47",
+      "value": "Color principal"
+    },
+    "settings.reportCards.secondaryColor": {
+      "sourceHash": "efdfe3afb7a94baa9d4fcf2f662307617011513f6f9898297cc4c85a6b1c7162",
+      "value": "Acento secundario"
+    },
+    "settings.reportCards.defaultGold": {
+      "sourceHash": "e710e9d214792b5bb09dafb9598d5e2dafa94da9570838c0838a20ed77200dce",
+      "value": "Dorado clásico"
+    },
+    "settings.reportCards.heading": {
+      "sourceHash": "2a95a303793165695636244d48fd060a346b9c0be0a3ceca6c111f62af89d7be",
+      "value": "Título del boletín"
+    },
+    "settings.reportCards.sectionsTitle": {
+      "sourceHash": "6d900fb043630cd899776cb06e369acb393e87f44537b70830a14967bfcf8a56",
+      "value": "Secciones y orden"
+    },
+    "settings.reportCards.sectionsHint": {
+      "sourceHash": "4e6e8dd5df61fb1240a0f8dcbe148f7116ea0e7e75496c415ac7a62ffda7605f",
+      "value": "Arrastre las secciones para reordenarlas o active y desactive cada una."
+    },
+    "settings.reportCards.templates.royal.label": {
+      "sourceHash": "19fc581d0d6e2c48ee871d6985b8b99a119b4a272342db188bce20bbba798989",
+      "value": "Encabezado real"
+    },
+    "settings.reportCards.templates.royal.description": {
+      "sourceHash": "cea7bff2210b9979bb1fee271d91ec417201cc0e514c32169c0bf39e56784079",
+      "value": "Encabezado en color, línea dorada, tabla enmarcada y gráfico."
+    },
+    "settings.reportCards.templates.classic.label": {
+      "sourceHash": "77e0cc64c0748cfa73a5c1d3f4ff825ba7f976ca0aee2bfe81c3112651d049aa",
+      "value": "Escudo clásico"
+    },
+    "settings.reportCards.templates.classic.description": {
+      "sourceHash": "aae4162ee0139f7448c6bb3d6837dc6b2b9c3337e7be9c435839240de6240fce",
+      "value": "Escudo centrado, título clásico, cuadrícula y gráfico."
+    },
+    "settings.reportCards.templates.minimal.label": {
+      "sourceHash": "b4bef1629da385ecf03810ad5670af86c4876933ddc96c95a3a96374a81844fc",
+      "value": "Editorial minimalista"
+    },
+    "settings.reportCards.templates.minimal.description": {
+      "sourceHash": "a07fdabd60d5a63e566a4ba31eb09d992abec7044d2340887cfd0294a12b3d6d",
+      "value": "Encabezado limpio, tabla con líneas finas y gráfico."
+    },
+    "settings.reportCards.templates.executive.label": {
+      "sourceHash": "f7fb9001d9139243fbe001472744fe3fb08693d8d0c2a2b76ef1964278505ca5",
+      "value": "Ejecutivo"
+    },
+    "settings.reportCards.templates.executive.description": {
+      "sourceHash": "6d19a3a7daf891b493bff60662b912ddfec38323565696948dcf0ff3ade7e244",
+      "value": "Barra superior, encabezado oscuro, filas alternas y resumen."
+    },
+    "settings.reportCards.templates.formal.label": {
+      "sourceHash": "2683215f0dd7684fbdf09381fc3c90c0d8bf1d7d9a9d47ea83db3a1038c54151",
+      "value": "Oficial formal"
+    },
+    "settings.reportCards.templates.formal.description": {
+      "sourceHash": "ee50d12134880e1f1c17f7426f6dfa869a0996627ec9b7538df8497fffb57021",
+      "value": "Membrete con escudo, barra oscura, resumen y escala completa."
+    },
+    "settings.reportCards.templates.custom.label": {
+      "sourceHash": "2ea938e44831bc88247661d2ae3f2e854eb17ddf290affd88e0c075e24df495b",
+      "value": "Personalizado"
+    },
+    "settings.reportCards.templates.custom.description": {
+      "sourceHash": "a9ac51a8485bb5bd777e135bfb8a945b144da7ed3169eea07c90f509bc2d70f3",
+      "value": "Combine estilos y arrastre las secciones en cualquier orden."
+    },
+    "settings.reportCards.headers.banner": {
+      "sourceHash": "bed9fc0f723da9c791ec3b950349371fef2841beb665fc5e840fa4d2c44a11b2",
+      "value": "Banner de color"
+    },
+    "settings.reportCards.headers.centered": {
+      "sourceHash": "14bbff7446fbf4141afe1f62129f88d1940a301e8302bf70b37c205081e56181",
+      "value": "Escudo centrado"
+    },
+    "settings.reportCards.headers.horizontal": {
+      "sourceHash": "23354518d731775d56f9b9e88c82a2928cd34c3c86dac842058cac045ce234ce",
+      "value": "Barra horizontal"
+    },
+    "settings.reportCards.headers.formal_bar": {
+      "sourceHash": "b51d6d26248c3248fb39684cb07859e9c6a0699523bf988170f0062e0c09d55e",
+      "value": "Franja de título oficial"
+    },
+    "settings.reportCards.tables.boxed": {
+      "sourceHash": "8cd88568292062c8932c21b13af01f86fe9114a6f1464aac6aed9ab449c72ea9",
+      "value": "Cuadrícula enmarcada"
+    },
+    "settings.reportCards.tables.lined": {
+      "sourceHash": "a1c33583923ada1f42f527d62668bd802a641195ebebb563f9f1e164fe2a9597",
+      "value": "Líneas horizontales"
+    },
+    "settings.reportCards.tables.dark_header": {
+      "sourceHash": "1f39c31b445143370b6fe2b699c01a4dd3fbb5f2797c2c8c15064eb6614acffa",
+      "value": "Encabezado oscuro"
+    },
+    "settings.reportCards.options.show_logo": {
+      "sourceHash": "d07abf50891012d68bb40aaadc810ad9bc94cdd4cfcc8516c76347851ff8927d",
+      "value": "Mostrar escudo o logotipo"
+    },
+    "settings.reportCards.options.show_photo": {
+      "sourceHash": "45b8585107e7da477e9b0ac7931dd66ef1186afbcb193f19b24fee437f2bfe9e",
+      "value": "Mostrar foto del estudiante"
+    },
+    "settings.reportCards.options.show_watermark": {
+      "sourceHash": "47b0b5d5bbe53e013f1f18ea069426e33476e8465af1b608b1e2ae0804cc656d",
+      "value": "Mostrar marca de agua del escudo"
+    },
+    "settings.reportCards.options.show_contact": {
+      "sourceHash": "1fa95b6d0b15a84feed065e06b5424bed17b1436da56bd10a44472a5fd4703c3",
+      "value": "Mostrar dirección y contacto"
+    },
+    "settings.reportCards.options.show_signatures": {
+      "sourceHash": "0d59728134146ad5f6258d1d7d0a6f84330a5d91506403b9bd9bdcad759e0d65",
+      "value": "Mostrar líneas de firma"
+    },
+    "settings.reportCards.sections.student_info": {
+      "sourceHash": "8e59ac2bfc9a17834d1c78aec8e69c8f8bd8e38d052aa5436a3a78f7e0cb2739",
+      "value": "Datos del estudiante"
+    },
+    "settings.reportCards.sections.subjects_table": {
+      "sourceHash": "a15060ff73183dd2a8cd4c459fede2123e9e58619e402cbc1fef7385506ab3f4",
+      "value": "Asignaturas y calificaciones"
+    },
+    "settings.reportCards.sections.summary": {
+      "sourceHash": "77dffead0e5dc7d620d5c63936ee66cbbf4bdf7b359f49fe7dcafd9ced903576",
+      "value": "Resumen de rendimiento"
+    },
+    "settings.reportCards.sections.performance_chart": {
+      "sourceHash": "d3f14285a85f3bdb2335e9a27550b90141df0d2f18b831cf7d055bb3635d69a5",
+      "value": "Gráfico por asignatura"
+    },
+    "settings.reportCards.sections.grading_scale": {
+      "sourceHash": "d7aeaaeda8b03260140544c876b1225d6f2188eba07de94c9448f2505f60d9c2",
+      "value": "Sistema de calificación"
+    },
+    "settings.reportCards.sections.behaviour": {
+      "sourceHash": "8e6d35be9d4d142b0dfb698943316112abef7e7c3a33b9fb5b81dcaf974778af",
+      "value": "Conducta y carácter"
+    },
+    "settings.reportCards.sections.remarks": {
+      "sourceHash": "3c01c2bc526166d907487aa2b50827d97337433c5cb99210ac23369e70bb24da",
+      "value": "Observaciones y firmas"
+    },
+    "assessment.report.studentPhoto": {
+      "sourceHash": "c76c64dd3f33ebf8253c06fe59f42536eae4b718cb03d968f44c626db40c5d69",
+      "value": "Foto estudiante"
+    },
+    "assessment.report.academicYear": {
+      "sourceHash": "f0b929228eceecb2f08d236f3efbd057089d17d6875737080a11da2894b77454",
+      "value": "Año escolar"
+    },
+    "assessment.report.numberOnRoll": {
+      "sourceHash": "81018ec5a93cb047fdb0ae9ac77fc4eac584af44f77df0650218119f2d08566b",
+      "value": "Total en clase"
+    },
+    "assessment.report.vacationDate": {
+      "sourceHash": "b17f0447ada1d664a672f64ee7d75a3f31799ddd29d67182ee2ab15ada295a80",
+      "value": "Fin del periodo"
+    },
+    "assessment.report.reopeningDate": {
+      "sourceHash": "f0a3185d44a1ceb280bf2de68631267494d5fdfde995c0ecea21c789d16e7d27",
+      "value": "Fecha de reapertura"
+    },
+    "assessment.report.positionInClass": {
+      "sourceHash": "0c7472294e0ff5dcfeba5e863fbe1d69f2cfb3acdbf9d97e8bf1e3e7bb3522e6",
+      "value": "Posición en clase"
+    },
+    "assessment.report.dateIssued": {
+      "sourceHash": "bf49d8410c820812260592d942544799209febe12a8b1efdaef8c09817f522f6",
+      "value": "Fecha de emisión"
+    },
+    "assessment.report.grandTotal": {
+      "sourceHash": "d88867c4bac7af9262b708bbb9acdf6062cfe140c729ec2a4972b0d122680e9a",
+      "value": "Total general"
+    },
+    "assessment.report.resultLabel": {
+      "sourceHash": "6e7d50e84f4731ef74187cf8cfa2672184eed8866b0b0074a772f4a64e0f4ba2",
+      "value": "Resultado"
+    },
+    "assessment.report.passed": {
+      "sourceHash": "ebdf8cc00bc4d9ceee633c56c63b49955769a92ca060825c9b08e4af61326e2b",
+      "value": "Aprobado"
+    },
+    "assessment.report.needsReview": {
+      "sourceHash": "4ed86c9d9dc21b9acaaddb18b70954d8b467056a80140471f03f61fb9b17ee2f",
+      "value": "Requiere apoyo"
+    },
+    "assessment.report.subjectsPassed": {
+      "sourceHash": "1d285438b0b1671a4e10d50288c3bc4b91b82a4f9c75ffbf9d9812a49eb5a54a",
+      "value": "{passed} de {total} materias aprobadas"
+    },
+    "assessment.report.performanceSummary": {
+      "sourceHash": "77dffead0e5dc7d620d5c63936ee66cbbf4bdf7b359f49fe7dcafd9ced903576",
+      "value": "Resumen de rendimiento"
+    },
+    "assessment.report.subjectsCount": {
+      "sourceHash": "1a7529ab14fd6195f5dd87d8e4beccb72c33d9fe45537877349cd639a8fb3bac",
+      "value": "Asignaturas"
+    },
+    "assessment.report.gradingScale": {
+      "sourceHash": "d7aeaaeda8b03260140544c876b1225d6f2188eba07de94c9448f2505f60d9c2",
+      "value": "Escala de calificación"
+    },
+    "assessment.report.scoreRange": {
+      "sourceHash": "357fd14664e957b5d779517f551ef5b24b032b7c71d50b4fe1c90285cd181dae",
+      "value": "Rango de nota"
+    },
+    "assessment.report.behaviourTitle": {
+      "sourceHash": "8e6d35be9d4d142b0dfb698943316112abef7e7c3a33b9fb5b81dcaf974778af",
+      "value": "Conducta y carácter"
+    },
+    "assessment.report.remarksAndSignatures": {
+      "sourceHash": "3c01c2bc526166d907487aa2b50827d97337433c5cb99210ac23369e70bb24da",
+      "value": "Observaciones y firmas"
+    },
+    "assessment.report.classTeacherSignature": {
+      "sourceHash": "08d565a659c1a397348817fd470c7f5c361e4e01386e7c60e7cd159e1cd8cef0",
+      "value": "Firma del profesor titular"
+    },
+    "assessment.report.headTeacherSignature": {
+      "sourceHash": "115b1d41fd8701c598815ca707673f43f9697047c3954596aef704d3be65ef7c",
+      "value": "Firma del director"
+    },
+    "assessment.report.chart.title": {
+      "sourceHash": "bc484ffd84d4e5e20b60faa2fb3b9ed53a19c5a16de0f05c976be4a552acd05b",
+      "value": "Análisis de rendimiento por asignatura"
+    },
+    "assessment.report.chart.subtitle": {
+      "sourceHash": "05a043aa74349d094a48088c737f0ee68f218ba1e41d95c4b8dc659642f13fa3",
+      "value": "Comparación con el promedio de la clase y la nota más alta (0–100)"
+    },
+    "assessment.report.chart.learnerScore": {
+      "sourceHash": "f2b91d35e9e041404d49b7afbae64e31bad3bb1c5682175d7e5371af8b48a6a9",
+      "value": "Nota de {name}"
+    },
+    "assessment.report.chart.topper": {
+      "sourceHash": "368a8d9472ea8d319ae9d0216eadedc3d101563c4598ca81900f58feaed745b5",
+      "value": "Mejor de la clase"
+    },
+    "settings.reportCards.options.alternating_rows": {
+      "sourceHash": "d7d3d353cf9fb0aae29d9cd455e13bf343faab9cf7762a89754e3f4fb545adbe",
+      "value": "Colores de filas alternos"
     }
   }
 }

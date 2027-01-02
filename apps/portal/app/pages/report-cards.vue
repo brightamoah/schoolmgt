@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-import type { ClassReportCards, Institution } from "@athena/contracts";
+import type { ClassReportCards, Institution, ReportCardDesign, ReportCardPresetKey } from "@athena/contracts";
+import type { SelectMenuItem } from "@nuxt/ui";
+import { REPORT_CARD_TEMPLATE_PRESETS } from "@athena/contracts";
 
 /** Every report card of one class and term, one sheet each, to print or save as PDF. */
 definePageMeta({
@@ -11,6 +13,23 @@ definePageMeta({
 
 const { t } = useI18n();
 const route = useRoute();
+const DEFAULT_TEMPLATE = "__school__";
+const templateOverride = ref<string>(DEFAULT_TEMPLATE);
+
+const templateItems = computed<SelectMenuItem[]>(() => [
+  {
+    label: t("settings.reportCards.schoolDefault"),
+    value: DEFAULT_TEMPLATE,
+  },
+  ...(Object.keys(REPORT_CARD_TEMPLATE_PRESETS) as ReportCardPresetKey[]).map(key => ({
+    label: t(`settings.reportCards.templates.${key}.label`),
+    value: key,
+  })),
+]);
+const activeDesign = computed<ReportCardDesign | null>(() => {
+  if (templateOverride.value === DEFAULT_TEMPLATE) return null;
+  return REPORT_CARD_TEMPLATE_PRESETS[templateOverride.value as ReportCardPresetKey] ?? null;
+});
 
 function param(name: string): string | undefined {
   const value = route.query[name];
@@ -59,12 +78,22 @@ useHead({
         </p>
       </div>
 
-      <AppPdfActions
-        sheets=".report-card"
-        :options="REPORT_CARD_PDF"
-        :name="fileName"
-        :disabled="!result || result.cards.length === 0"
-      />
+      <div class="flex flex-wrap items-center gap-2">
+        <USelectMenu
+          v-model="templateOverride"
+          :items="templateItems"
+          value-key="value"
+          :aria-label="t('settings.reportCards.template')"
+          class="w-44"
+        />
+
+        <AppPdfActions
+          sheets=".report-card"
+          :options="REPORT_CARD_PDF"
+          :name="fileName"
+          :disabled="!result || result.cards.length === 0"
+        />
+      </div>
     </div>
 
     <SettingsSkeleton
@@ -103,6 +132,8 @@ useHead({
           :key="card.learner.id"
           :card="card"
           :institution="result.institution"
+          :design="activeDesign"
+          preview
         />
       </div>
     </template>

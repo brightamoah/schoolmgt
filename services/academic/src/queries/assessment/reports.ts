@@ -13,6 +13,7 @@ export async function findReportLearner(db: DbClient, tenantId: string, learnerI
       lastName: true,
       preferredName: true,
       sex: true,
+      photoRef: true,
     },
   });
   return row ?? null;
@@ -93,6 +94,7 @@ export async function listReportLearners(db: DbClient, tenantId: string, learner
       lastName: true,
       preferredName: true,
       sex: true,
+      photoRef: true,
     },
     orderBy: { lastName: "asc", firstName: "asc", id: "asc" },
   });

@@ -21,7 +21,7 @@ const ALSO_CHANGES: Record<string, readonly string[]> = {
   ],
   admin: ["institutions", "tenant", "fees"],
   applications: ["learners", "dashboard"],
-  assessment: ["learners", "dashboard"],
+  assessment: ["learners", "family", "dashboard"],
   attendance: ["learners", "dashboard"],
   fees: ["dashboard"],
   institutions: ["academics", "setup", "dashboard"],

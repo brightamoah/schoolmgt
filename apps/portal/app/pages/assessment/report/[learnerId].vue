@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import type { Institution, ReportCard, ReportRemarks } from "@athena/contracts";
+import type { Institution, ReportCard, ReportCardDesign, ReportCardPresetKey, ReportRemarks } from "@athena/contracts";
 import type { SelectMenuItem } from "@nuxt/ui";
+import { REPORT_CARD_TEMPLATE_PRESETS } from "@athena/contracts";
 
 const { institution } = defineProps<{
   institution: Institution;
@@ -14,6 +15,26 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
 const router = useRouter();
+const { can } = usePermissions();
+
+const DEFAULT_TEMPLATE = "__school__";
+const templateOverride = ref<string>(DEFAULT_TEMPLATE);
+
+const templateItems = computed<SelectMenuItem[]>(() => [
+  {
+    label: t("settings.reportCards.schoolDefault"),
+    value: DEFAULT_TEMPLATE,
+  },
+  ...(Object.keys(REPORT_CARD_TEMPLATE_PRESETS) as ReportCardPresetKey[]).map(key => ({
+    label: t(`settings.reportCards.templates.${key}.label`),
+    value: key,
+  })),
+]);
+
+const activeDesign = computed<ReportCardDesign | null>(() => {
+  if (templateOverride.value === DEFAULT_TEMPLATE) return null;
+  return REPORT_CARD_TEMPLATE_PRESETS[templateOverride.value as ReportCardPresetKey] ?? null;
+});
 
 const learnerId = computed<string>(() => String(route.params.learnerId));
 const term = computed<string | undefined>({
@@ -80,8 +101,25 @@ function onRemarksSaved(remarks: ReportRemarks) {
           :items="periodItems"
           value-key="value"
           :aria-label="t('assessment.report.term')"
-          class="w-full sm:w-56"
+          class="w-full sm:w-52"
           @update:model-value="term = $event as string"
+        />
+
+        <USelectMenu
+          v-model="templateOverride"
+          :items="templateItems"
+          value-key="value"
+          :aria-label="t('settings.reportCards.template')"
+          class="w-full sm:w-44"
+        />
+
+        <UButton
+          v-if="can('assessment.manage')"
+          :label="t('settings.reportCards.customize')"
+          :to="localePath('/settings/report-cards')"
+          icon="i-lucide-sliders-horizontal"
+          color="neutral"
+          variant="outline"
         />
 
         <UButton
@@ -131,6 +169,7 @@ function onRemarksSaved(remarks: ReportRemarks) {
         key="card"
         :card="card"
         :institution="institution"
+        :design="activeDesign"
       />
     </div>
 

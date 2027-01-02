@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { apiEnvelopeSchema, institutionScopeSchema, uuidV7Schema } from "../common";
+import { DEFAULT_REPORT_CARD_DESIGN, reportCardDesignSchema } from "./reportDesign";
 
 /** Mirrors `assessment.grading_preset`. */
 export const gradingPresetSchema = z.enum([
@@ -199,6 +200,7 @@ export const setLevelSchemeWithTenantRequestSchema = z.object({
 export const assessmentSetupSchema = z.object({
   institution_id: uuidV7Schema,
   ...settingsFields,
+  report_design: reportCardDesignSchema.default(DEFAULT_REPORT_CARD_DESIGN),
   schemes: z.array(gradingSchemeSchema),
   components: z.array(assessmentComponentSchema),
   level_schemes: z.array(z.object({ level_id: uuidV7Schema, scheme_id: uuidV7Schema })),

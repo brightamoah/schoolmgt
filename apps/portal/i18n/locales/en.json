@@ -1510,7 +1510,8 @@
       "invoices": "Invoices",
       "offline": "Offline",
       "modules": "Modules",
-      "requests": "Requests"
+      "requests": "Requests",
+      "reportCards": "Report cards"
     },
     "profile": {
       "title": "Profile",
@@ -2055,6 +2056,76 @@
           "held": "On a device",
           "released": "Not used"
         }
+      }
+    },
+    "reportCards": {
+      "title": "Report card design",
+      "description": "Choose a terminal report template or drag sections into your preferred order for {school}.",
+      "saveError": "The report card design could not be saved.",
+      "template": "Template",
+      "schoolDefault": "School template",
+      "customize": "Customize",
+      "headerStyle": "Header style",
+      "tableStyle": "Table style",
+      "accentColor": "Primary colour",
+      "secondaryColor": "Secondary accent",
+      "defaultGold": "Classic gold",
+      "heading": "Report title",
+      "sectionsTitle": "Sections & order",
+      "sectionsHint": "Drag sections to reorder them or toggle any section on and off.",
+      "templates": {
+        "royal": {
+          "label": "Royal banner",
+          "description": "Coloured letterhead banner, gold rule, boxed table & chart."
+        },
+        "classic": {
+          "label": "Classic crest",
+          "description": "Centered crest, serif school title, bordered grid & chart."
+        },
+        "minimal": {
+          "label": "Minimal editorial",
+          "description": "Airy centered header, crisp lined table & performance chart."
+        },
+        "executive": {
+          "label": "Executive",
+          "description": "Top accent bar, solid table header, zebra rows & summary."
+        },
+        "formal": {
+          "label": "Formal official",
+          "description": "Crest letterhead, dark title bar, 4-column summary & scale."
+        },
+        "custom": {
+          "label": "Custom layout",
+          "description": "Mix header and table styles and drag sections in any order."
+        }
+      },
+      "headers": {
+        "banner": "Coloured banner",
+        "centered": "Centered crest",
+        "horizontal": "Horizontal bar",
+        "formal_bar": "Formal title strip"
+      },
+      "tables": {
+        "boxed": "Boxed grid",
+        "lined": "Horizontal lines",
+        "dark_header": "Solid dark header"
+      },
+      "options": {
+        "show_logo": "Show school crest / logo",
+        "show_photo": "Show student passport photo",
+        "show_watermark": "Show faint crest watermark",
+        "show_contact": "Show school address & contact",
+        "show_signatures": "Show teacher signature lines",
+        "alternating_rows": "Alternating row colours"
+      },
+      "sections": {
+        "student_info": "Student details",
+        "subjects_table": "Subjects & scores",
+        "summary": "Performance summary",
+        "performance_chart": "Subject performance chart",
+        "grading_scale": "Grading system",
+        "behaviour": "Behaviour & character",
+        "remarks": "Remarks & signatures"
       }
     }
   },
@@ -3682,7 +3753,33 @@
           "description": "The learner was not in a class during this term."
         }
       },
-      "signature": "Signature & date"
+      "signature": "Signature & date",
+      "studentPhoto": "Student photo",
+      "academicYear": "Academic year",
+      "numberOnRoll": "Number on roll",
+      "vacationDate": "Vacation date",
+      "reopeningDate": "Reopening date",
+      "positionInClass": "Position in class",
+      "dateIssued": "Date issued",
+      "grandTotal": "Grand total",
+      "resultLabel": "Result",
+      "passed": "Pass",
+      "needsReview": "Needs support",
+      "subjectsPassed": "{passed} of {total} subjects passed",
+      "performanceSummary": "Performance summary",
+      "subjectsCount": "Subjects",
+      "gradingScale": "Grading system",
+      "scoreRange": "Score range",
+      "behaviourTitle": "Behaviour & character",
+      "remarksAndSignatures": "Remarks & signatures",
+      "classTeacherSignature": "Class teacher's signature",
+      "headTeacherSignature": "Headteacher's signature",
+      "chart": {
+        "title": "Subject performance analysis",
+        "subtitle": "Comparison of achievement against class average and highest score (0–100)",
+        "learnerScore": "{name}'s score",
+        "topper": "Class topper"
+      }
     },
     "learner": {
       "none": "No published report card yet.",
@@ -4895,7 +4992,8 @@
       "requests_withdraw_post": "Took back a request",
       "requests_types_post": "Added a kind of request",
       "requests_types_put": "Changed a kind of request",
-      "requests_types_delete": "Removed a kind of request"
+      "requests_types_delete": "Removed a kind of request",
+      "assessment_report_design_put": "Changed the report card design"
     },
     "exportLimitTitle": "The export is incomplete",
     "details": "What was recorded for this change."
@@ -5713,6 +5811,10 @@
       "requests_types_delete_off": {
         "title": "Kind switched off",
         "description": "{name} was used before, so its requests stay."
+      },
+      "assessment_report_design_put": {
+        "title": "Report card design saved",
+        "description": "Every report card for this school now uses the updated layout."
       }
     },
     "failed": {

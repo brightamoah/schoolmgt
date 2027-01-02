@@ -9,6 +9,7 @@ export * from "./admissions/intakes";
 export * from "./assessment/assessments";
 export * from "./assessment/grading";
 export * from "./assessment/offline";
+export * from "./assessment/reportDesign";
 export * from "./assessment/results";
 export * from "./assessment/rules";
 export * from "./attendance/absences";

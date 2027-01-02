@@ -97,6 +97,7 @@ export const auditActionSchema = z.enum([
   "assessment_reports_remarks_put",
   "assessment_results_publish_post",
   "assessment_results_reopen_post",
+  "assessment_report_design_put",
   "assessment_schemes_delete",
   "assessment_schemes_post",
   "assessment_schemes_put",

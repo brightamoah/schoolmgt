@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "313ccb55-ca34-4944-b336-a08b3e7fdb6c",
+  "prevIds": [
+    "1e460501-a38e-4208-932d-bee38cd7352c"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "assessment",
+        "settings",
+        "report_design"
+      ],
+      "writes": [
+        "s|col|assessment.settings.report_design",
+        "n|col|assessment.settings.report_design",
+        "e|col|assessment.settings.report_design"
+      ],
+      "reads": [
+        "n|tbl|assessment.settings",
+        "n|sch|assessment"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "assessment",
+        "table": "settings",
+        "name": "report_design",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

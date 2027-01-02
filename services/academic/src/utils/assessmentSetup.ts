@@ -1,7 +1,7 @@
-import type { AssessmentSetup, GradeBand, GradingPreset, GradingScheme } from "@athena/contracts";
+import type { AssessmentSetup, GradeBand, GradingPreset, GradingScheme, ReportCardDesign } from "@athena/contracts";
 import type { DbClient } from "@athena/database";
 import type { SchemeWithBands } from "../queries/assessment/grading";
-import { bandProblems, DEFAULT_ASSESSMENT_SETTINGS, roundTo, sortBands } from "@athena/contracts";
+import { bandProblems, DEFAULT_ASSESSMENT_SETTINGS, normalizeReportCardDesign, roundTo, sortBands } from "@athena/contracts";
 import {
   deleteComponents,
   insertComponents,
@@ -84,6 +84,7 @@ export async function loadAssessmentSetup(db: DbClient, tenantId: string, instit
     institution_id: institutionId,
     default_scheme_id: settings?.defaultSchemeId ?? DEFAULT_ASSESSMENT_SETTINGS.default_scheme_id,
     show_positions: settings?.showPositions ?? DEFAULT_ASSESSMENT_SETTINGS.show_positions,
+    report_design: normalizeReportCardDesign(settings?.reportDesign as Partial<ReportCardDesign> | null | undefined),
     schemes: schemes.map(scheme => toScheme(scheme, locked.has(scheme.id))),
     components: components.map(component => ({
       id: component.id,
@@ -182,6 +183,17 @@ export async function saveSettings(
     defaultSchemeId: input.default_scheme_id,
     showPositions: input.show_positions,
   });
+}
+
+export async function saveReportCardDesign(
+  db: DbClient,
+  tenantId: string,
+  institutionId: string,
+  input: ReportCardDesign,
+): Promise<ReportCardDesign> {
+  const normalized = normalizeReportCardDesign(input);
+  await upsertAssessmentSettings(db, tenantId, institutionId, { reportDesign: normalized });
+  return normalized;
 }
 
 export async function saveLevelScheme(

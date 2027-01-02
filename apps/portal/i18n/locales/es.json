@@ -1510,7 +1510,8 @@
       "invoices": "Facturas",
       "offline": "Sin conexión",
       "modules": "Módulos",
-      "requests": "Solicitudes"
+      "requests": "Solicitudes",
+      "reportCards": "Boletines"
     },
     "profile": {
       "title": "Perfil",
@@ -2055,6 +2056,76 @@
           "held": "En un dispositivo",
           "released": "No se utiliza"
         }
+      }
+    },
+    "reportCards": {
+      "title": "Diseño del boletín",
+      "description": "Elija una plantilla de boletín o arrastre las secciones en el orden preferido para {school}.",
+      "saveError": "No se pudo guardar el diseño del boletín.",
+      "template": "Plantilla",
+      "schoolDefault": "Plantilla escolar",
+      "customize": "Personalizar",
+      "headerStyle": "Estilo de encabezado",
+      "tableStyle": "Estilo de tabla",
+      "accentColor": "Color principal",
+      "secondaryColor": "Acento secundario",
+      "defaultGold": "Dorado clásico",
+      "heading": "Título del boletín",
+      "sectionsTitle": "Secciones y orden",
+      "sectionsHint": "Arrastre las secciones para reordenarlas o active y desactive cada una.",
+      "templates": {
+        "royal": {
+          "label": "Encabezado real",
+          "description": "Encabezado en color, línea dorada, tabla enmarcada y gráfico."
+        },
+        "classic": {
+          "label": "Escudo clásico",
+          "description": "Escudo centrado, título clásico, cuadrícula y gráfico."
+        },
+        "minimal": {
+          "label": "Editorial minimalista",
+          "description": "Encabezado limpio, tabla con líneas finas y gráfico."
+        },
+        "executive": {
+          "label": "Ejecutivo",
+          "description": "Barra superior, encabezado oscuro, filas alternas y resumen."
+        },
+        "formal": {
+          "label": "Oficial formal",
+          "description": "Membrete con escudo, barra oscura, resumen y escala completa."
+        },
+        "custom": {
+          "label": "Personalizado",
+          "description": "Combine estilos y arrastre las secciones en cualquier orden."
+        }
+      },
+      "headers": {
+        "banner": "Banner de color",
+        "centered": "Escudo centrado",
+        "horizontal": "Barra horizontal",
+        "formal_bar": "Franja de título oficial"
+      },
+      "tables": {
+        "boxed": "Cuadrícula enmarcada",
+        "lined": "Líneas horizontales",
+        "dark_header": "Encabezado oscuro"
+      },
+      "options": {
+        "show_logo": "Mostrar escudo o logotipo",
+        "show_photo": "Mostrar foto del estudiante",
+        "show_watermark": "Mostrar marca de agua del escudo",
+        "show_contact": "Mostrar dirección y contacto",
+        "show_signatures": "Mostrar líneas de firma",
+        "alternating_rows": "Colores de filas alternos"
+      },
+      "sections": {
+        "student_info": "Datos del estudiante",
+        "subjects_table": "Asignaturas y calificaciones",
+        "summary": "Resumen de rendimiento",
+        "performance_chart": "Gráfico por asignatura",
+        "grading_scale": "Sistema de calificación",
+        "behaviour": "Conducta y carácter",
+        "remarks": "Observaciones y firmas"
       }
     }
   },
@@ -3682,7 +3753,33 @@
           "description": "El alumno no asistió a clase durante este trimestre."
         }
       },
-      "signature": "Firma y fecha"
+      "signature": "Firma y fecha",
+      "studentPhoto": "Foto estudiante",
+      "academicYear": "Año escolar",
+      "numberOnRoll": "Total en clase",
+      "vacationDate": "Fin del periodo",
+      "reopeningDate": "Fecha de reapertura",
+      "positionInClass": "Posición en clase",
+      "dateIssued": "Fecha de emisión",
+      "grandTotal": "Total general",
+      "resultLabel": "Resultado",
+      "passed": "Aprobado",
+      "needsReview": "Requiere apoyo",
+      "subjectsPassed": "{passed} de {total} materias aprobadas",
+      "performanceSummary": "Resumen de rendimiento",
+      "subjectsCount": "Asignaturas",
+      "gradingScale": "Escala de calificación",
+      "scoreRange": "Rango de nota",
+      "behaviourTitle": "Conducta y carácter",
+      "remarksAndSignatures": "Observaciones y firmas",
+      "classTeacherSignature": "Firma del profesor titular",
+      "headTeacherSignature": "Firma del director",
+      "chart": {
+        "title": "Análisis de rendimiento por asignatura",
+        "subtitle": "Comparación con el promedio de la clase y la nota más alta (0–100)",
+        "learnerScore": "Nota de {name}",
+        "topper": "Mejor de la clase"
+      }
     },
     "learner": {
       "none": "Aún no se ha publicado el boletín de notas.",
@@ -4895,7 +4992,8 @@
       "requests_withdraw_post": "He retirado una solicitud",
       "requests_types_post": "Se ha añadido un tipo de solicitud",
       "requests_types_put": "He modificado un tipo de solicitud",
-      "requests_types_delete": "Se ha eliminado un tipo de solicitud"
+      "requests_types_delete": "Se ha eliminado un tipo de solicitud",
+      "assessment_report_design_put": "Cambió el diseño del boletín"
     },
     "exportLimitTitle": "La exportación está incompleta",
     "details": "¿Qué se registró en relación con este cambio?"
@@ -5713,6 +5811,10 @@
       "requests_types_delete_off": {
         "title": "Tipo desactivado",
         "description": "{name} ya se había utilizado anteriormente, por lo que sus solicitudes se mantienen."
+      },
+      "assessment_report_design_put": {
+        "title": "Diseño del boletín guardado",
+        "description": "Todos los boletines de esta escuela usan ahora el diseño actualizado."
       }
     },
     "failed": {

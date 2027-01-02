@@ -1,0 +1,1 @@
+ALTER TABLE "assessment"."settings" ADD COLUMN "report_design" jsonb;

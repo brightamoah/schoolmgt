@@ -1510,7 +1510,8 @@
       "invoices": "Factures",
       "offline": "Hors ligne",
       "modules": "Modules",
-      "requests": "Demandes"
+      "requests": "Demandes",
+      "reportCards": "Bulletins"
     },
     "profile": {
       "title": "Profil",
@@ -2055,6 +2056,76 @@
           "held": "Sur un appareil",
           "released": "Non utilisé"
         }
+      }
+    },
+    "reportCards": {
+      "title": "Modèle de bulletin",
+      "description": "Choisissez un modèle de bulletin ou glissez les sections dans l'ordre souhaité pour {school}.",
+      "saveError": "Impossible d'enregistrer le modèle de bulletin.",
+      "template": "Modèle",
+      "schoolDefault": "Modèle de l'école",
+      "customize": "Personnaliser",
+      "headerStyle": "Style d'en-tête",
+      "tableStyle": "Style de tableau",
+      "accentColor": "Couleur principale",
+      "secondaryColor": "Couleur secondaire",
+      "defaultGold": "Or classique",
+      "heading": "Titre du bulletin",
+      "sectionsTitle": "Sections et ordre",
+      "sectionsHint": "Glissez les sections pour les réorganiser ou activez/désactivez chacune d'elles.",
+      "templates": {
+        "royal": {
+          "label": "Bannière royale",
+          "description": "En-tête coloré, filet doré, tableau encadré et graphique."
+        },
+        "classic": {
+          "label": "Blason classique",
+          "description": "Blason centré, titre classique, grille bordée et graphique."
+        },
+        "minimal": {
+          "label": "Minimaliste",
+          "description": "En-tête aéré, tableau à lignes fines et graphique."
+        },
+        "executive": {
+          "label": "Exécutif",
+          "description": "Barre supérieure, en-tête foncé, lignes alternées et bilan."
+        },
+        "formal": {
+          "label": "Officiel formel",
+          "description": "En-tête avec blason, bandeau foncé, bilan et barème complet."
+        },
+        "custom": {
+          "label": "Personnalisé",
+          "description": "Combinez les styles et réorganisez les sections librement."
+        }
+      },
+      "headers": {
+        "banner": "Bannière colorée",
+        "centered": "Blason centré",
+        "horizontal": "Barre horizontale",
+        "formal_bar": "Bandeau officiel"
+      },
+      "tables": {
+        "boxed": "Grille encadrée",
+        "lined": "Lignes horizontales",
+        "dark_header": "En-tête foncé"
+      },
+      "options": {
+        "show_logo": "Afficher le logo de l'école",
+        "show_photo": "Afficher la photo de l'élève",
+        "show_watermark": "Afficher le filigrane du blason",
+        "show_contact": "Afficher les coordonnées de l'école",
+        "show_signatures": "Afficher les lignes de signature",
+        "alternating_rows": "Couleurs de lignes alternées"
+      },
+      "sections": {
+        "student_info": "Informations de l'élève",
+        "subjects_table": "Matières et notes",
+        "summary": "Bilan des résultats",
+        "performance_chart": "Graphique par matière",
+        "grading_scale": "Barème de notation",
+        "behaviour": "Comportement et attitude",
+        "remarks": "Appréciations et signatures"
       }
     }
   },
@@ -3682,7 +3753,33 @@
           "description": "L'étudiant n'a suivi aucun cours ce semestre."
         }
       },
-      "signature": "Signature et date"
+      "signature": "Signature et date",
+      "studentPhoto": "Photo élève",
+      "academicYear": "Année scolaire",
+      "numberOnRoll": "Effectif de la classe",
+      "vacationDate": "Fin de trimestre",
+      "reopeningDate": "Date de rentrée",
+      "positionInClass": "Rang en classe",
+      "dateIssued": "Date d'émission",
+      "grandTotal": "Total général",
+      "resultLabel": "Résultat",
+      "passed": "Admis",
+      "needsReview": "À renforcer",
+      "subjectsPassed": "{passed} sur {total} matières réussies",
+      "performanceSummary": "Bilan des résultats",
+      "subjectsCount": "Matières",
+      "gradingScale": "Barème de notation",
+      "scoreRange": "Plage de notes",
+      "behaviourTitle": "Comportement et attitude",
+      "remarksAndSignatures": "Appréciations et signatures",
+      "classTeacherSignature": "Signature du professeur principal",
+      "headTeacherSignature": "Signature du chef d'établissement",
+      "chart": {
+        "title": "Analyse des performances par matière",
+        "subtitle": "Comparaison avec la moyenne de la classe et la meilleure note (0–100)",
+        "learnerScore": "Note de {name}",
+        "topper": "Meilleure note"
+      }
     },
     "learner": {
       "none": "Aucun bulletin scolaire n'a encore été publié.",
@@ -4895,7 +4992,8 @@
       "requests_withdraw_post": "J'ai annulé une demande",
       "requests_types_post": "Ajout d'un type de demande",
       "requests_types_put": "Modification d'un type de demande",
-      "requests_types_delete": "Suppression d'un type de demande"
+      "requests_types_delete": "Suppression d'un type de demande",
+      "assessment_report_design_put": "A modifié le modèle de bulletin"
     },
     "exportLimitTitle": "L'exportation est incomplète",
     "details": "Quelles informations ont été consignées concernant cette modification ?"
@@ -5713,6 +5811,10 @@
       "requests_types_delete_off": {
         "title": "Type désactivé",
         "description": "{name} ayant déjà été utilisé, ses requêtes sont conservées."
+      },
+      "assessment_report_design_put": {
+        "title": "Modèle de bulletin enregistré",
+        "description": "Tous les bulletins de cet établissement utilisent désormais cette mise en page."
       }
     },
     "failed": {

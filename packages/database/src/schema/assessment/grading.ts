@@ -76,6 +76,8 @@ export const assessmentSettings = assessmentSchema.table(
     defaultSchemeId: t.uuid().references(() => gradingSchemes.id, { onDelete: "set null" }),
     /** Show positions in subject and class. Off by default: GES discourages ranking. */
     showPositions: t.boolean().notNull().default(false),
+    /** School report card template, header/table style, colours and ordered sections (`reportCardDesignSchema`). */
+    reportDesign: t.jsonb().$type<Record<string, unknown>>(),
     createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: t
       .timestamp({ withTimezone: true })

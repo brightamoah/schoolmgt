@@ -4,6 +4,7 @@ import type {
   ClassResults,
   ComponentScore,
   ReportCard,
+  ReportCardDesign,
   RuleBand,
   SubjectOutcome,
 } from "@athena/contracts";
@@ -15,6 +16,7 @@ import {
   buildClassResults,
   DEFAULT_ASSESSMENT_SETTINGS,
   finaliseClassResults,
+  normalizeReportCardDesign,
   summariseMarks,
 } from "@athena/contracts";
 import { findPeriodWithYear, listClassTermAssessments, listMarksOf } from "../queries/assessment/assessments";
@@ -46,6 +48,7 @@ import { lockClass } from "../queries/student/enrolments";
 import { assertCanRead, canWrite, loadClass, loadClassPeriod, teachesClass } from "./assessment";
 import { bandsFromRows } from "./assessmentSetup";
 import { academicErrors, assessmentErrors, studentErrors } from "./errors";
+import { photoVersion } from "./photos";
 
 type Scheme = { id: string; name: string; version: number; bands: ReturnType<typeof bandsFromRows> };
 
@@ -427,6 +430,7 @@ function toReportLearner(learner: NonNullable<Awaited<ReturnType<typeof findRepo
     last_name: learner.lastName,
     preferred_name: learner.preferredName,
     sex: learner.sex,
+    photo_version: photoVersion(learner.photoRef),
   };
 }
 
@@ -487,18 +491,25 @@ export async function loadReportCard(
   query: { institution_id: string; academic_period_id?: string | undefined; today: string; published_only: boolean },
   actor: AssessmentActorContext,
 ): Promise<ReportCard> {
-  const learner = await findReportLearner(db, tenantId, learnerId);
+  const [learner, settings] = await Promise.all([
+    findReportLearner(db, tenantId, learnerId),
+    findAssessmentSettings(db, tenantId, query.institution_id),
+  ]);
   if (!learner || learner.institutionId !== query.institution_id) throw studentErrors.learnerNotFound();
+
+  const design = normalizeReportCardDesign(settings?.reportDesign as Partial<ReportCardDesign> | null | undefined);
 
   const empty: ReportCard = {
     learner: toReportLearner(learner),
     class: null,
     year: null,
     period: null,
+    period_ends_on: null,
     periods: [],
     status: "no_class",
     published_at: null,
     show_positions: false,
+    design,
     scheme: null,
     components: [],
     subjects: [],
@@ -529,6 +540,7 @@ export async function loadReportCard(
     ...empty,
     year: { id: period.academicYear.id, name: period.academicYear.name },
     period: { id: period.id, name: period.name },
+    period_ends_on: period.endsOn,
     next_term_begins: nextPeriod?.startsOn ?? null,
   };
   if (!enrolment) {
@@ -603,16 +615,18 @@ export async function loadClassReportCards(
   const attendanceTo = key.today < period.endsOn
     ? key.today
     : period.endsOn;
-  const [learners, remarks, marks, nextPeriod] = await Promise.all([
+  const [learners, remarks, marks, nextPeriod, settings] = await Promise.all([
     listReportLearners(db, tenantId, ids),
     listReportRemarks(db, tenantId, ids, period.id),
     attendanceTo < period.startsOn
       ? Promise.resolve([])
       : listMarkStatuses(db, tenantId, ids, period.startsOn, attendanceTo),
     findNextPeriod(db, tenantId, key.institutionId, period.endsOn),
+    findAssessmentSettings(db, tenantId, key.institutionId),
   ]);
   const remarksByLearner = new Map(remarks.map(row => [row.learnerId, row]));
   const marksByLearner = Map.groupBy(marks, mark => mark.learnerId);
+  const design = normalizeReportCardDesign(settings?.reportDesign as Partial<ReportCardDesign> | null | undefined);
 
   return {
     ...summary,
@@ -621,7 +635,9 @@ export async function loadClassReportCards(
       class: { id: classGroup.id, name: classGroup.name, level_name: classGroup.level?.name ?? null },
       year: { id: period.academicYear.id, name: period.academicYear.name },
       period: { id: period.id, name: period.name },
+      period_ends_on: period.endsOn,
       periods: [],
+      design,
       ...resultsPart(computed, learner.id, true),
       attendance: toReportAttendance((marksByLearner.get(learner.id) ?? []).map(mark => mark.status)),
       remarks: toReportRemarks(remarksByLearner.get(learner.id) ?? null),
